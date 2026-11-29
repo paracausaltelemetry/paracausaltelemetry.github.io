@@ -17,17 +17,19 @@ references:
 
 ## When to reach for it
 
-You have a login-bearing service and either a username, a short user list, or a likely-weak default, and want to test credentials against it. Keep lists small and targeted: online guessing is slow and locks accounts.
+You have a login-bearing service and either a username, a short user list, or a likely-weak default, and want to test credentials against it. Keep lists small and targeted: online guessing is slow and locks accounts. For how it fits the wider attack (choosing the attack type, filtering to policy, web-auth mechanics), see [Login brute-forcing](/cpts/#tool-brute-forcing).
 
 ## Key flags
 
 - `-l user` / `-L users.txt`: a single username, or a file of them.
 - `-p pass` / `-P passwords.txt`: a single password, or a file of them.
+- `-M targets.txt`: attack many hosts at once (one per line).
 - `-s PORT`: non-standard port.
 - `-t 4`: parallel tasks (keep low to avoid lockouts and false negatives).
 - `-f`: stop after the first valid pair for a host.
 - `-V`: verbose: show each attempt.
 - `-e nsr`: also try no password (`n`), login as password (`s`), reversed (`r`).
+- `-x MIN:MAX:CHARSET`: generate passwords instead of a list (e.g. `6:8:a-zA-Z0-9`) — pure brute force, slow; tiny keyspaces only.
 
 ## Commands
 
@@ -44,11 +46,24 @@ A password spray: one password across many users (quieter, avoids lockouts):
 hydra -L users.txt -p 'Winter2026!' -t 4 ssh://HOST
 ```
 
+HTTP basic auth (the `401` / `WWW-Authenticate` kind) with a known user, on a non-default port:
+
+```bash
+hydra -l basic-auth-user -P passwords.txt HOST http-get / -s 81
+```
+
 HTTP POST login form (the `^USER^`/`^PASS^` markers and a failure string):
 
 ```bash
 hydra -L users.txt -P passwords.txt HOST \
   http-post-form "/login:username=^USER^&password=^PASS^:Invalid credentials"
+```
+
+Pure brute force over a charset, and many hosts at once:
+
+```bash
+hydra -l administrator -x 6:8:a-zA-Z0-9 HOST rdp     # generate, don't list
+hydra -l root -p toor -M targets.txt ssh             # one pair across every host
 ```
 
 Other services take the same shape, just swap the module:
