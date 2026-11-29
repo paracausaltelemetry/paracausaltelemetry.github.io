@@ -3,40 +3,27 @@
    sets data-state to "in", "on" and "out" in turn; this sheet is only fetched
    on the homepage, when the browser is idle.
 
-   Everything is scoped to .hero-signal, which carries its own colours, so the
-   card underneath and the rest of the page are untouched. */
+   While it plays, the script also sets data-signal on the hero card, and the
+   card's title, buttons and corner link cut out in the same stepped rhythm as
+   the emblem cuts in, then come back as it cuts out. The card's background is
+   never touched. */
 
 .hero-signal {
-  /* A night sea: Turner's "The Fighting Temeraire" taken down to a cold
-     blue-black by scripts/build-hero-signal.py, so only the ships, the low sun
-     and the water survive. It is the same in both site modes, so on a light
-     page the cut reads as something else taking over. */
-  --signal-bg: #05080b;
-  --signal-text: #d4dad3;
-  --signal-rule: rgba(150, 172, 180, 0.22);
+  /* No background of its own: the emblem appears over the card's own dither
+     field, with only a soft pool of the page ground behind it so the type
+     stays legible over the moving pattern. It is drawn in the page's ink, so
+     it is white on the dark site and near-black on the light one. */
+  --signal-text: var(--text);
   position: absolute;
   inset: 0;
   z-index: 3;
   overflow: hidden;
-  background:
-    /* a pool of shadow behind the emblem, then the corners fall away */
-    radial-gradient(ellipse var(--signal-pool, 30%) 58% at 50% 52%, rgba(3, 5, 7, 0.72), transparent 82%),
-    radial-gradient(ellipse 80% 90% at 50% 50%, transparent 40%, rgba(2, 3, 5, 0.82) 100%),
-    url("src/hero-signal/backdrop.webp") 30% 64% / cover no-repeat,
-    var(--signal-bg);
+  background: radial-gradient(ellipse var(--signal-pool, 26%) 52% at 50% 52%, color-mix(in srgb, var(--bg) 70%, transparent), transparent 85%);
   pointer-events: none;
 }
 
 .hero-signal[hidden] {
   display: none;
-}
-
-/* An inner rule, set in from the edge like the plate mark on a print. */
-.hero-signal::before {
-  content: "";
-  position: absolute;
-  inset: 0.5rem;
-  border: 1px solid var(--signal-rule);
 }
 
 .hero-signal-emblem {
@@ -226,12 +213,87 @@
   }
 }
 
-/* The script never plays it for a visitor who prefers reduced motion or on
-   the light site; these are the belt to that pair of braces. */
-body.light-mode .hero-signal {
-  display: none;
+/* ── The card's own copy, cut out while the signal holds ─────────────────── */
+
+.hero-card[data-signal="in"] :is(.hero-copy, .hero-exercise) {
+  animation: hero-copy-cut-out 460ms steps(1, end) both;
 }
 
+.hero-card[data-signal="on"] :is(.hero-copy, .hero-exercise) {
+  visibility: hidden;
+}
+
+.hero-card[data-signal="out"] :is(.hero-copy, .hero-exercise) {
+  animation: hero-copy-cut-in 380ms steps(1, end) both;
+}
+
+@keyframes hero-copy-cut-out {
+  0% {
+    opacity: 1;
+  }
+
+  9% {
+    opacity: 0;
+    transform: translateX(0.6rem);
+  }
+
+  20% {
+    opacity: 1;
+    transform: none;
+  }
+
+  33% {
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 0.6;
+    transform: translateX(-0.4rem);
+  }
+
+  57%,
+  100% {
+    opacity: 0;
+    transform: none;
+    visibility: hidden;
+  }
+}
+
+@keyframes hero-copy-cut-in {
+  0% {
+    opacity: 0;
+    visibility: visible;
+  }
+
+  24% {
+    opacity: 0.6;
+    transform: translateX(0.4rem);
+  }
+
+  38% {
+    opacity: 0;
+  }
+
+  56% {
+    opacity: 1;
+    transform: translateX(-0.5rem);
+  }
+
+  70% {
+    opacity: 0;
+    transform: none;
+  }
+
+  82%,
+  100% {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+/* The script never plays it for a visitor who prefers reduced motion; this is
+   the belt to that pair of braces. */
 @media (prefers-reduced-motion: reduce) {
   .hero-signal {
     display: none;
