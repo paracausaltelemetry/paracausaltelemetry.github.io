@@ -38,7 +38,7 @@ CI runs these with `--check` and fails if committed output is stale. Run them (w
 
 | Script | Output |
 |---|---|
-| `build-social-card.py` | The one site-wide social preview card (`src/social-preview.png`): the dark hero signal, tartan and emblem, no text. Rendered with Playwright from `styles.css`, `hero-signal.css` and `src/hero-signal/emblem.svg`. Every page's `og:image` points at it (`lib/share-image.mjs` hashes it into the URL). |
+| `build-og-card.py` | The one site-wide social preview card (`src/social-preview.png`): the homepage hero, the dither field behind the "Paracausal Telemetry." title. Every page's `og:image` points at it (`lib/share-image.mjs` hashes it into the URL). |
 | `build-heatmap-photos.py` | Operation Heatmap photo pack (`activity/footprint/photos/*.jpg` + zip). Keeps each photo's EXIF byte-for-byte. Needs Windows fonts. |
 | `build-webfonts.py` | Self-hosted subset webfonts (`src/fonts/`, referenced from `styles.css`). |
 | `build-observer-wordmark-font.py` | Observer wordmark font (referenced from `observer/observer.css`). |
