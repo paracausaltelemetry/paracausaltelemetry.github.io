@@ -1,20 +1,22 @@
 // The homepage hero card's hidden signal. The card is the ordinary one, but
-// in dark mode, every so often, it cuts out for a second or two, like a feed being
-// overridden, and shows something else: tartan, and an octopus emblem set in
-// type. Then it cuts back. Nothing announces it and there is no control for
-// it; it is there for whoever happens to be looking.
+// every so often, its title, buttons and corner link cut out for
+// a second or two, like a feed being overridden, and an octopus emblem set in
+// type appears over the card's own dither field. Then it cuts back. Nothing
+// announces it and there is no control for it; it is there for whoever
+// happens to be looking.
 //
-// The signal is an overlay inside the card, so the card's own title, buttons
-// and dither field are untouched underneath and come straight back. It is
-// decorative: hidden from assistive technology, never focusable, and it lets
-// clicks through. It never plays for a visitor who prefers reduced motion, in
+// The emblem is an overlay inside the card with no background of its own, so
+// the dither keeps running behind it. While it plays, data-signal on the card
+// lets the stylesheet cut the copy out and back. The overlay is decorative:
+// hidden from assistive technology, never focusable, and it lets clicks
+// through. It never plays for a visitor who prefers reduced motion, in
 // a hidden tab, with the card off screen, or while the buttons are in use.
 //
 // /hero-signal.css draws it and /src/hero-signal/emblem.svg (written by
 // scripts/build-hero-signal.py) is the emblem; both are fetched when the
 // browser is idle, well after the page has painted.
 
-const STYLESHEET = "/hero-signal.css?v=signal4";
+const STYLESHEET = "/hero-signal.css?v=signal5";
 const EMBLEM = "/src/hero-signal/emblem.svg?v=signal1";
 
 // All in milliseconds. The cut in and the cut out are CSS animations of these
@@ -73,15 +75,13 @@ export function initHeroSignal() {
   const step = (name, duration) =>
     new Promise((resolve) => {
       signal.dataset.state = name;
+      card.dataset.signal = name;
       window.setTimeout(resolve, duration);
     });
 
   async function play() {
     if (playing) return;
-    // Dark mode only: on the light site the card stays as it is. The check is
-    // made each time, so switching to dark picks it up without a reload.
-    const lightMode = document.body.classList.contains("light-mode");
-    if (!signal || lightMode || document.hidden || !onScreen || inUse() || reducedMotion.matches) {
+    if (!signal || document.hidden || !onScreen || inUse() || reducedMotion.matches) {
       schedule(RETRY);
       return;
     }
@@ -92,6 +92,7 @@ export function initHeroSignal() {
     await step("out", CUT_OUT);
     signal.hidden = true;
     delete signal.dataset.state;
+    delete card.dataset.signal;
     playing = false;
     schedule(between(WAIT));
   }
