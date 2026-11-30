@@ -5,9 +5,9 @@ stages: [pre-compromise]
 targets: [windows, linux]
 category: Validating usernames over SMTP
 platforms: [linux, network]
-services: [smtp]
-ports: [25, 587]
-tags: [enumeration, smtp, mail, users, footprinting]
+services: [smtp, pop3]
+ports: [25, 587, 110]
+tags: [enumeration, smtp, pop3, mail, users, footprinting]
 attack: [T1087, T1589.002]
 summary: Asks a mail server whether a username exists using the SMTP verbs VRFY, EXPN and RCPT TO. A server that answers differently for valid and invalid users hands you a verified account list to spray or feed into other services — a quiet win from an open port 25.
 references:
@@ -48,6 +48,14 @@ Manual check with netcat (confirm the behaviour by hand):
 nc -nv HOST 25
 VRFY root
 VRFY nonexistentuser
+```
+
+POP3 leaks usernames too: `USER <name>` answered `+OK` means the account exists, `-ERR` means it does not — a second oracle on port 110 when SMTP VRFY/EXPN/RCPT are all locked down:
+
+```bash
+nc -nv HOST 110
+USER john        # +OK  -> exists
+USER nobody      # -ERR -> unknown
 ```
 
 ## Workflow
