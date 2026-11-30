@@ -8,9 +8,9 @@ category: Records, subdomains and zone transfers
 platforms: [linux, network]
 services: [dns]
 ports: [53]
-tags: [enumeration, dns, zone transfer, subdomains, records]
-attack: [T1590.002, T1596, T1046]
-summary: Pulling structure out of DNS: resolve the standard records, try a zone transfer that hands you the whole zone at once, and brute-force subdomains when it does not. A misconfigured DNS server leaking its zone is one of the fastest wins in external and internal enumeration.
+tags: [enumeration, dns, zone transfer, subdomains, records, subfinder, takeover, subdomain-takeover]
+attack: [T1590.002, T1596, T1046, T1584.001]
+summary: Pulling structure out of DNS: resolve the standard records, try a zone transfer that hands you the whole zone at once, and enumerate subdomains passively and by brute force. A misconfigured DNS server leaking its zone — or a dangling CNAME you can re-register — is one of the fastest wins in external enumeration.
 references:
   - dig man page | https://linux.die.net/man/1/dig
   - dnsenum | https://github.com/fwaeytens/dnsenum
@@ -57,6 +57,25 @@ AD service records (locate DCs and services):
 dig @HOST SRV _ldap._tcp.dc._msdcs.DOMAIN
 ```
 
+## Subdomain enumeration
+
+When AXFR is refused, enumerate subdomains — passively from OSINT sources first (no packets to the target), then brute force. `subfinder` scrapes crt.sh, DNSdumpster and friends; `sublist3r`/`subbrute` brute-force against a wordlist and let you point at your own resolvers for internal, air-gapped targets:
+
+```bash
+subfinder -d DOMAIN -all -silent              # passive, OSINT sources
+gobuster dns -d DOMAIN -w subdomains-5000.txt # brute force a wordlist
+host sub.DOMAIN                               # resolve a hit; follow the CNAME
+```
+
+## Subdomain takeover
+
+A subdomain whose `CNAME` points at a third-party service (S3, GitHub Pages, Azure, Heroku…) that has been deprovisioned is a takeover candidate: the record still resolves, but the target returns `NoSuchBucket` / `404 / there isn't a GitHub Pages site here`. Re-register that same bucket or page name with the provider and the subdomain is yours — served under the company's trusted name, ideal for phishing. Match the fingerprint against [can-i-take-over-xyz](https://github.com/EdOverflow/can-i-take-over-xyz) to confirm the service is vulnerable before claiming it.
+
+```bash
+host support.DOMAIN   # -> support.DOMAIN is an alias for <name>.s3.amazonaws.com
+curl -s https://support.DOMAIN | grep -i -e nosuchbucket -e "no such" -e "not found"
+```
+
 ## Workflow
 
 1. Query `NS` to find the authoritative servers for the domain.
@@ -67,4 +86,4 @@ dig @HOST SRV _ldap._tcp.dc._msdcs.DOMAIN
 
 ## Notes
 
-AXFR should be restricted to secondary name servers; when it is not, it is a free map of the network. Internal AD DNS is especially rich — SRV records point straight at domain controllers, Kerberos and LDAP. `fierce` and `gobuster dns` cover the brute-force side; `dig` is the precise instrument when you want one record from one server.
+AXFR should be restricted to secondary name servers; when it is not, it is a free map of the network. Internal AD DNS is especially rich — SRV records point straight at domain controllers, Kerberos and LDAP. `fierce` and `gobuster dns` cover the brute-force side; `dig` is the precise instrument when you want one record from one server. A subdomain takeover is a real, reportable finding — register the dangling target only with authorisation and in scope, and never leave a claimed takeover live. On a local network, DNS cache poisoning (redirecting a name to your host) is a MITM attack run with `ettercap`/`bettercap`; for the AD name-resolution version see [Responder](/cpts/#tool-responder) and [mitm6](/cpts/#tool-mitm6).
