@@ -29,7 +29,9 @@ You are on an internal network with (or without) a credential and need the lay o
 - `--shares`: list shares and the access the credential has.
 - `--users`, `--groups`, `--pass-pol`: enumerate domain users, groups, password policy.
 - `--sam`, `--lsa`: dump local secrets (needs admin).
-- `-x "cmd"` / `-X "ps"`: run a command (needs admin).
+- `-x "cmd"` / `-X "ps"`: run a command (needs admin); `--exec-method smbexec|atexec` picks how.
+- `--continue-on-success`: keep going after the first valid hit (one password vs a big user list).
+- `--loggedon-users`: list who is logged on to each host — map where admins are active.
 
 ## Commands
 
@@ -61,6 +63,13 @@ Enumerate the domain (users, groups, password policy):
 
 ```bash
 netexec smb DC01 -u jsmith -p 'Winter2026!' --users --groups --pass-pol
+```
+
+Spray one password across a user list, then map where admins are logged on:
+
+```bash
+netexec smb 10.10.10.0/24 -u users.txt -p 'Company01!' --continue-on-success
+netexec smb 10.10.10.0/24 -u administrator -p 'Password123!' --loggedon-users
 ```
 
 ## Workflow
