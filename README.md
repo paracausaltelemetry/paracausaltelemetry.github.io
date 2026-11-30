@@ -7,14 +7,6 @@ Static site for [paracausaltelemetry.com](https://paracausaltelemetry.com) — a
 - **Observer** (`observer/`) — searchable evidence/artefact catalogue
 - **Threat actor dossiers** (`threat-actors/`) — generated from content JSON
 - **Writeups** (`writeups/`) — generated from the `CTF-Writeups` repo
-- **Projects, credentials, detection rules** — portfolio content
-
-## Subdomains
-
-| Host | Repo |
-|---|---|
-| `paracausaltelemetry.com` | this repo |
-| `alchemist.paracausaltelemetry.com` | `alchemist-ot-sandbox` (Vite app) |
 
 ## Local development
 

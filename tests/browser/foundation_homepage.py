@@ -8,7 +8,7 @@ from playwright.sync_api import Browser, Page, sync_playwright
 
 
 BASE_URL = os.environ.get("FOUNDATION_BASE_URL", "http://127.0.0.1:8765").rstrip("/")
-CORE_NAV = ["Home", "Writeups", "CPTS", "Links", "Talks", "Alchemist"]
+CORE_NAV = ["Home", "Writeups", "CPTS", "Links", "Talks"]
 # A generated writeup article. These pages carry the full shell and now load
 # the reader enhancements, so they are the right surface for the menu checks.
 ARTICLE = "/writeups/thm/blue/thm-juicydetails/"
@@ -23,9 +23,6 @@ def assert_no_overflow(page: Page) -> None:
 def assert_core_navigation(page: Page, active: str | None) -> None:
     nav = page.locator(".site-header .site-nav")
     assert nav.locator(":scope > a").all_text_contents() == CORE_NAV
-    assert nav.locator(":scope > a", has_text="Alchemist").get_attribute("href") == (
-        "https://alchemist.paracausaltelemetry.com/"
-    )
     assert page.locator(".site-header .brand-mark svg").count() == 1
     current = nav.locator('[aria-current="page"]')
     if active is None:

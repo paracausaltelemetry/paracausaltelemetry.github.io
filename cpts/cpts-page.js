@@ -4,7 +4,7 @@
 // it is resolved to its service so the tools for that service surface. Without
 // scripts the page is the whole reference, every tool expandable, every stage
 // anchored.
-import { initCommandPalette } from "../js/command-palette.js?v=search2";
+import { initCommandPalette } from "../js/command-palette.js?v=search4";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { copyTextToClipboard } from "../js/markdown.js?v=276fa973-th";
