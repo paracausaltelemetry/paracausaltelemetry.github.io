@@ -1,6 +1,6 @@
 // Theme preference is mirrored to a cookie scoped to the registrable domain
 // (.paracausaltelemetry.com) so the choice carries across the site and its
-// subdomains (ctf., alchemist.), which don't share localStorage. localStorage
+// subdomains, which don't share localStorage. localStorage
 // is kept as a same-origin fallback. On other hosts (localhost, *.github.io)
 // the cookie is written host-only so local testing still exercises the path.
 import { initHeroSignal } from "./hero-signal.js?v=signal4";
