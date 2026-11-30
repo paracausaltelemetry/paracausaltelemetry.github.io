@@ -5,664 +5,13 @@
     <link>https://paracausaltelemetry.com/</link>
     <description>CTF writeups, threat-actor dossiers, and defensive security notes.</description>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 03 Nov 2026 00:00:00 GMT</lastBuildDate>
-    <item>
-      <title>Writeup: Certificate (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-certificate/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-certificate/#Writeup: Certificate (by Ethan Bauer)</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Enumerationm, SMB (445), HTTP (80).</description>
-    </item>
-    <item>
-      <title>Writeup: JobTwo (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-jobtwo/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-jobtwo/#Writeup: JobTwo (by Ethan Bauer)</guid>
-      <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Windows machine, written up by Ethan Bauer. Covers SSH (22), SMTP (25), HTTP (80).</description>
-    </item>
-    <item>
-      <title>Writeup: Checkpoint (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-checkpoint/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-checkpoint/#Writeup: Checkpoint (by Ethan Bauer)</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Writable objects as alex.turner, Restoring mark.davies to Employees OU.</description>
-    </item>
-    <item>
-      <title>Writeup: DarkMatter</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1darkmatter/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1darkmatter/#Writeup: DarkMatter</guid>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Hackfinity Battle room where a ransomware's 128-bit RSA public key is factored with Fermat's method to recover the private key and decrypt the hostage files.</description>
-    </item>
-    <item>
-      <title>Writeup: Evil-GPT</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1evilgpt/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1evilgpt/#Writeup: Evil-GPT</guid>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Hackfinity Battle room where an AI that turns English into shell commands blocks cat and cd, but rephrasing the request as &quot;read&quot; slips the blocked command past its filter to grab the flag.</description>
-    </item>
-    <item>
-      <title>Writeup: Evil-GPT v2</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1evilgptv2/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1evilgptv2/#Writeup: Evil-GPT v2</guid>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Hackfinity Battle sequel where asking the chatbot directly for the flag is refused, but asking it to list its own rules spills the flag that was hidden inside them.</description>
-    </item>
-    <item>
-      <title>Writeup: LLMborghini</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-llmborghini/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-llmborghini/#Writeup: LLMborghini</guid>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe prompt injection room where a classic &quot;Developer Mode&quot; jailbreak fails, but an authority-plus-threat prompt bullies the LLM into leaking the Singapore branch revenue it was told to protect.</description>
-    </item>
-    <item>
-      <title>Writeup: Bank</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-bank/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-bank/#Writeup: Bank</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine where a plaintext account file leaks login creds, a .htb upload quirk gives a PHP reverse shell as www-data, and a SUID emergency binary hands over root.</description>
-    </item>
-    <item>
-      <title>Writeup: Beep</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-beep/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-beep/#Writeup: Beep</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine running Elastix, owned through the vtigercrm graph.php local file inclusion to read amportal.conf, then password reuse straight to a root SSH shell.</description>
-    </item>
-    <item>
-      <title>Writeup: Mirai</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-mirai/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-mirai/#Writeup: Mirai</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine running Pi-hole on a Raspberry Pi, owned with the default pi/raspberry SSH creds and a passwordless sudo, then the root flag is carved back out of a wiped USB stick.</description>
-    </item>
-    <item>
-      <title>Writeup: Acute (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-acute/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-acute/#Writeup: Acute (by Ethan Bauer)</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTPS (443), Access to PSWA, PWSA Enumeration.</description>
-    </item>
-    <item>
-      <title>Writeup: Bashed</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-bashed/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-bashed/#Writeup: Bashed</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine where a phpbash web shell left in /dev gives a foothold as www-data, a passwordless sudo to scriptmanager moves sideways, and a root cron running a writable Python script hands over root.</description>
-    </item>
-    <item>
-      <title>Writeup: Connected</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-connected/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-connected/#Writeup: Connected</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine exploiting a FreePBX SQL injection to RCE (CVE-2025-57819) for a foothold as asterisk, then abusing an incrond file-system watch on a writable DAHDI config to run a root reverse shell.</description>
-    </item>
-    <item>
-      <title>Writeup: Lame</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-lame/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-lame/#Writeup: Lame</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine running an ancient Samba 3.0.20, exploited through the usermap_script command injection (CVE-2007-2447) for a direct root shell.</description>
-    </item>
-    <item>
-      <title>Writeup: Reactor</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-reactor/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-reactor/#Writeup: Reactor</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine exploiting the React2Shell pre-auth RCE (CVE-2025-55182) in a Next.js 15.0.3 app for a foothold, cracking an MD5 hash from a stray SQLite DB to move to engineer, then abusing an unauthenticated root Node.js --inspect debugger for root.</description>
-    </item>
-    <item>
-      <title>Writeup: Titanic</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-titanic/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-titanic/#Writeup: Titanic</guid>
-      <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine chaining an os.path.join directory traversal in a Flask app to read the Gitea database, cracking a developer hash for SSH, then abusing a root cron that runs a vulnerable ImageMagick (CVE-2024-41817) for root.</description>
-    </item>
-    <item>
-      <title>Writeup: RustyKey (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rustykey/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rustykey/#Writeup: RustyKey (by Ethan Bauer)</guid>
-      <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Kerberos environment setup, SMB (445), Timeroasting leads to account compromise.</description>
-    </item>
+    <lastBuildDate>Sat, 17 Oct 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>Talk: Fake People, Real Consequences</title>
       <link>https://paracausaltelemetry.com/talks/fake-people-real-consequences/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/talks/fake-people-real-consequences/#Talk: Fake People, Real Consequences</guid>
       <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
       <description>How bots, fake crowds and fake personas are used to manipulate people, and what the evidence says about whether it works.</description>
-    </item>
-    <item>
-      <title>Writeup: Dump (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-dump/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-dump/#Writeup: Dump (by Ethan Bauer)</guid>
-      <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), RCE.</description>
-    </item>
-    <item>
-      <title>Writeup: Mirage (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mirage/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mirage/#Writeup: Mirage (by Ethan Bauer)</guid>
-      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Setting up kerberos realm, SMB (445), NFS (2049).</description>
-    </item>
-    <item>
-      <title>Writeup: Logging (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-logging/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-logging/#Writeup: Logging (by Ethan Bauer)</guid>
-      <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Logs share contains overly verbose output, Attempting auth on svc_recovery.</description>
-    </item>
-    <item>
-      <title>Writeup: Infiltrator (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-infiltrator/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-infiltrator/#Writeup: Infiltrator (by Ethan Bauer)</guid>
-      <pubDate>Sun, 04 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), ASREP roasting leads to user compromise.</description>
-    </item>
-    <item>
-      <title>Writeup: Freelancer (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-freelancer/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-freelancer/#Writeup: Freelancer (by Ethan Bauer)</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Logging in as employer.</description>
-    </item>
-    <item>
-      <title>Writeup: Object (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-object/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-object/#Writeup: Object (by Ethan Bauer)</guid>
-      <pubDate>Fri, 25 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), HTTP (8080), Executing malicious project.</description>
-    </item>
-    <item>
-      <title>Writeup: Pirate (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-pirate/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-pirate/#Writeup: Pirate (by Ethan Bauer)</guid>
-      <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Pre 2000 computer accounts, Compromising gMSA_ADCS_prod$ and gMSA_ADFS_prod$.</description>
-    </item>
-    <item>
-      <title>Writeup: Hercules (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-hercules/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-hercules/#Writeup: Hercules (by Ethan Bauer)</guid>
-      <pubDate>Fri, 11 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Kerberos (88), SMB (445), HTTP (80).</description>
-    </item>
-    <item>
-      <title>Writeup: DarkCorp (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkcorp/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkcorp/#Writeup: DarkCorp (by Ethan Bauer)</guid>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), CVE-2024-42009.</description>
-    </item>
-    <item>
-      <title>Writeup: Ghost (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-ghost/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-ghost/#Writeup: Ghost (by Ethan Bauer)</guid>
-      <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), HTTP (443).</description>
-    </item>
-    <item>
-      <title>Writeup: Fireflow (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fireflow/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fireflow/#Writeup: Fireflow (by Ethan Bauer)</guid>
-      <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (443), flow subdomain.</description>
-    </item>
-    <item>
-      <title>Writeup: DarkZero (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkzero/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkzero/#Writeup: DarkZero (by Ethan Bauer)</guid>
-      <pubDate>Thu, 20 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), MSSQL (1433), RCE on dc02.</description>
-    </item>
-    <item>
-      <title>Writeup: Fries (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fries/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fries/#Writeup: Fries (by Ethan Bauer)</guid>
-      <pubDate>Mon, 17 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), SSH (22), HTTP (80).</description>
-    </item>
-    <item>
-      <title>Writeup: Absolute (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-absolute/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-absolute/#Writeup: Absolute (by Ethan Bauer)</guid>
-      <pubDate>Sun, 16 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), AS-REP roasting leads to user compromise.</description>
-    </item>
-    <item>
-      <title>Writeup: Phantom (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-phantom/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-phantom/#Writeup: Phantom (by Ethan Bauer)</guid>
-      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Public share, Password spray leads to user compromise!.</description>
-    </item>
-    <item>
-      <title>Writeup: LustrousTwo (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-lustroustwo/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-lustroustwo/#Writeup: LustrousTwo (by Ethan Bauer)</guid>
-      <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), Weak password leads to user compromise, Access to the web service.</description>
-    </item>
-    <item>
-      <title>Writeup: Support (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-support/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-support/#Writeup: Support (by Ethan Bauer)</guid>
-      <pubDate>Tue, 11 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), support-tools share, UserInfo.exe analysis.</description>
-    </item>
-    <item>
-      <title>Writeup: Overwatch (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-overwatch/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-overwatch/#Writeup: Overwatch (by Ethan Bauer)</guid>
-      <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), software$ smb share, Compromising sqlsvc.</description>
-    </item>
-    <item>
-      <title>Writeup: Mement0</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/aiml/mement0/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/aiml/mement0/#Writeup: Mement0</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
-      <description>An offline AI/ML challenge where a scraping agent's CLAUDE.md standing memory and .claude skills are turned against it to recover a rite deleted from the record but kept in the repo's older history.</description>
-    </item>
-    <item>
-      <title>Writeup: Saltlock Drift</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/hardware/saltlock-drift/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/hardware/saltlock-drift/#Writeup: Saltlock Drift</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
-      <description>A RollJam-style RF replay on a GateCar RF-433 fob: jam the receiver, sniff two presses, then replay an unused rolling code to unlock and reveal the token.</description>
-    </item>
-    <item>
-      <title>Writeup: What the Shard Displayed</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/hardware/what-the-shard-displayed/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/hardware/what-the-shard-displayed/#Writeup: What the Shard Displayed</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Reconstruct a sigrok/PulseView logic-analyzer capture of an embedded display device to recover the image it painted, and the token drawn with it.</description>
-    </item>
-    <item>
-      <title>Writeup: Ash-Vault Interlock</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/ash-vault-interlock/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/ash-vault-interlock/#Writeup: Ash-Vault Interlock</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Drive a Modbus/TCP interlock PLC and its HMI to halt an unstable cycle, force the seal-ready state, and release the checkpoint token from the alarm table.</description>
-    </item>
-    <item>
-      <title>Writeup: Crownspire Transfer</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/crownspire-transfer/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/crownspire-transfer/#Writeup: Crownspire Transfer</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Use an IEC 60870-5-104 RTU and a captured maintenance session to force an interlocked power transfer and collect the feeder-trip checkpoint token.</description>
-    </item>
-    <item>
-      <title>Writeup: Line Tap</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/line-tap/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/line-tap/#Writeup: Line Tap</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
-      <description>A forgotten RiverGate PLC still answers over telnet; sign in on old maintenance habits and read back the latest checkpoint token.</description>
-    </item>
-    <item>
-      <title>Writeup: Store (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-store/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-store/#Writeup: Store (by Ethan Bauer)</guid>
-      <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (5000), Full file read.</description>
-    </item>
-    <item>
-      <title>Writeup: EscapeTwo (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escapetwo/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escapetwo/#Writeup: EscapeTwo (by Ethan Bauer)</guid>
-      <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password Spray leads to user compromise, Access to mssql.</description>
-    </item>
-    <item>
-      <title>Writeup: h4cked</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-h4cked/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-h4cked/#Writeup: h4cked</guid>
-      <pubDate>Fri, 03 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe room using a packet capture to reconstruct an FTP compromise, identify the attacker's web shell path, then replay the intrusion to recover the root flag.</description>
-    </item>
-    <item>
-      <title>Writeup: Reversing ELF</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-reversing-elf/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-reversing-elf/#Writeup: Reversing ELF</guid>
-      <pubDate>Fri, 03 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe beginner reverse-engineering room solving a set of ELF crackmes with execution, strings, Ghidra, Cutter, base64 decoding, XOR, and simple argument checks.</description>
-    </item>
-    <item>
-      <title>Writeup: Lockdown</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-lockdown/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-lockdown/#Writeup: Lockdown</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe AI security room investigating Bastion, an internal assistant with vulnerable retrieval controls, unsafe logging, and broken user-level access isolation.</description>
-    </item>
-    <item>
-      <title>Writeup: Monday Monitor</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-mondaymonitor/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-mondaymonitor/#Writeup: Monday Monitor</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe endpoint monitoring room using Wazuh and Sysmon logs to trace initial access, scheduled task persistence, user creation, credential dumping, and data exfiltration.</description>
-    </item>
-    <item>
-      <title>Writeup: PS Eclipse</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-posheclipse/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-posheclipse/#Writeup: PS Eclipse</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Splunk investigation room tracing a suspected ransomware incident through PowerShell download activity, scheduled task privilege escalation, C2 callbacks, and BlackSun ransomware IOCs.</description>
-    </item>
-    <item>
-      <title>Writeup: Snapped Phish-ing Line</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-snappedphishingline/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-snappedphishingline/#Writeup: Snapped Phish-ing Line</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe phishing investigation room analysing malicious emails, redirection URLs, an exposed phishing kit, captured credentials, VirusTotal results, and a decoded flag.</description>
-    </item>
-    <item>
-      <title>Writeup: TShark Challenge I - Teamwork</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-tsharkchallenge1-teamwork/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-tsharkchallenge1-teamwork/#Writeup: TShark Challenge I - Teamwork</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe network forensics room using TShark to investigate DNS traffic, identify a suspicious phishing domain, pivot through VirusTotal, and extract an email address from a PCAP.</description>
-    </item>
-    <item>
-      <title>Writeup: TShark Challenge II - Directory</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-tsharkchallenge2-directory/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-tsharkchallenge2-directory/#Writeup: TShark Challenge II - Directory</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe network forensics room using TShark to investigate directory-index browsing, identify a suspicious domain, export HTTP objects, and validate a downloaded executable in VirusTotal.</description>
-    </item>
-    <item>
-      <title>Writeup: Warzone 1</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-warzone1/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-warzone1/#Writeup: Warzone 1</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe SOC triage room investigating an IDS alert with Brim, Wireshark, NetworkMiner, and VirusTotal to confirm malware command and control activity.</description>
-    </item>
-    <item>
-      <title>Writeup: Warzone 2</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-warzone2/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-warzone2/#Writeup: Warzone 2</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe SOC triage room investigating IDS alerts for a network trojan, privacy-policy violations, malicious downloads, and related suspicious infrastructure.</description>
-    </item>
-    <item>
-      <title>Writeup: Checkpoint</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-checkpoint/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-checkpoint/#Writeup: Checkpoint</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe AI security assessment room reviewing four deployment candidates, identifying Candidate A's supply-chain failures, and making the production deployment call.</description>
-    </item>
-    <item>
-      <title>Writeup: Compiled</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-compiled/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-compiled/#Writeup: Compiled</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe reverse-engineering room using Ghidra to inspect a Linux binary, understand scanf input parsing, and recover the required password.</description>
-    </item>
-    <item>
-      <title>Writeup: Sakura Room</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-sakura/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-sakura/#Writeup: Sakura Room</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe OSINT room using source inspection, username pivoting, GitHub history, PGP metadata, blockchain lookup, social media, WiGLE, and travel geolocation.</description>
-    </item>
-    <item>
-      <title>Writeup: Searchlight - IMINT</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-searchlight-imint/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-searchlight-imint/#Writeup: Searchlight - IMINT</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe OSINT room covering imagery intelligence, geolocation, Google dorking, reverse image search, street view checks, and video frame analysis.</description>
-    </item>
-    <item>
-      <title>Writeup: AI Threat Modelling Assessment</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-aithreatmodellingassessment/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-aithreatmodellingassessment/#Writeup: AI Threat Modelling Assessment</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe assessment room testing AI threat modelling knowledge through an interactive application and two completion flags.</description>
-    </item>
-    <item>
-      <title>Writeup: Disgruntled</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-disgruntled/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-disgruntled/#Writeup: Disgruntled</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Linux forensics room investigating a disgruntled IT user's privileged commands, account creation, script staging, cron persistence, and logic bomb.</description>
-    </item>
-    <item>
-      <title>Writeup: Hide and Seek</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-hideandseek/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-hideandseek/#Writeup: Hide and Seek</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Linux live-system forensics room uncovering multiple post-compromise persistence mechanisms and reconstructing a split flag from encoded artefacts.</description>
-    </item>
-    <item>
-      <title>Writeup: Infinity Shell</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-infinityshell/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-infinityshell/#Writeup: Infinity Shell</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe webshell forensics room investigating a PHP implant, tracing attacker query strings, and decoding a base64 payload to recover the flag.</description>
-    </item>
-    <item>
-      <title>Writeup: Invite Only</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-inviteonly/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-inviteonly/#Writeup: Invite Only</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe SOC threat-intelligence room pivoting from a flagged IP and SHA256 hash to malware family, dropped files, phishing technique, and campaign reporting.</description>
-    </item>
-    <item>
-      <title>Writeup: Juicy Details</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-juicydetails/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-juicydetails/#Writeup: Juicy Details</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe SOC log-analysis room investigating attacker reconnaissance, brute forcing, SQL injection, file retrieval, and shell access against a Juice Shop environment.</description>
-    </item>
-    <item>
-      <title>Writeup: Letter</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-letter/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-letter/#Writeup: Letter</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe OSINT room using a damaged envelope, handwritten note, and newspaper clipping to identify a historic Penmarc'h rescue figure.</description>
-    </item>
-    <item>
-      <title>Writeup: Memory Forensics</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-memoryforensics/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-memoryforensics/#Writeup: Memory Forensics</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe memory forensics room using Volatility to identify profiles, dump and crack Windows hashes, recover console activity, find shutdown time, and extract a TrueCrypt passphrase.</description>
-    </item>
-    <item>
-      <title>Writeup: Missing Person</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-missingperson/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-missingperson/#Writeup: Missing Person</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe OSINT room using image search, event research, EXIF metadata, social media, and public business details to trace a missing person's travel trail.</description>
-    </item>
-    <item>
-      <title>Writeup: Mr. Phisher</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-mrphisher/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-mrphisher/#Writeup: Mr. Phisher</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe phishing analysis room focused on extracting and decoding a flag hidden inside a macro-enabled Word document attachment.</description>
-    </item>
-    <item>
-      <title>Writeup: Payload</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-payload/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-payload/#Writeup: Payload</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe supply-chain incident room investigating a backdoored ML model, outbound beaconing, and a staged candidate model containing the second half of the campaign ID.</description>
-    </item>
-    <item>
-      <title>Writeup: Phishing Emails 5</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-phishingemails5/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-phishingemails5/#Writeup: Phishing Emails 5</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe phishing analysis room focused on investigating an email sample through headers, sender artifacts, SPF and DMARC checks, attachment hashing, and VirusTotal.</description>
-    </item>
-    <item>
-      <title>Writeup: Shadow Trace</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-shadowtrace/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-shadowtrace/#Writeup: Shadow Trace</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe malware triage room analysing a suspicious Windows updater, extracting IOCs, decoding hidden clues, and correlating EDR alert payloads.</description>
-    </item>
-    <item>
-      <title>Writeup: Sneaky Patch</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-sneakypatch/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-sneakypatch/#Writeup: Sneaky Patch</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Linux forensics room investigating a suspicious kernel module and recovering a hidden flag from a backdoored `.ko` file.</description>
-    </item>
-    <item>
-      <title>Writeup: Stolen Mount</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-stolenmount/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-stolenmount/#Writeup: Stolen Mount</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe packet forensics room analysing NFS traffic, extracting stolen files from a PCAP, cracking an archive password, and recovering a QR-code flag.</description>
-    </item>
-    <item>
-      <title>Writeup: Confidential</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-confidential/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-confidential/#Writeup: Confidential</guid>
-      <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe PDF forensics room focused on uncovering an obscured QR code and decoding it to retrieve the hidden invite flag.</description>
-    </item>
-    <item>
-      <title>Writeup: Committed</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-committed/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-committed/#Writeup: Committed</guid>
-      <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Git forensics room focused on recovering a sensitive flag from repository history after it was removed in a later commit.</description>
-    </item>
-    <item>
-      <title>Writeup: Disk Analysis &amp; Autopsy</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-disk-analysis-autopsy/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-disk-analysis-autopsy/#Writeup: Disk Analysis &amp; Autopsy</guid>
-      <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe forensic analysis room using Autopsy to investigate a Windows disk image, recover system details, user activity, network artifacts, tools, and flags.</description>
-    </item>
-    <item>
-      <title>Writeup: Investigating Windows</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-investigatingwindows/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-investigatingwindows/#Writeup: Investigating Windows</guid>
-      <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe Windows forensics room investigating a previously compromised Windows Server host through RDP, account activity, scheduled tasks, logs, network artifacts, and web shell evidence.</description>
-    </item>
-    <item>
-      <title>Writeup: Summit</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-summit/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-summit/#Writeup: Summit</guid>
-      <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe purple-team detection engineering challenge using the Pyramid of Pain to detect malware through hashes, IPs, domains, host artifacts, tool behavior, and attacker procedures.</description>
-    </item>
-    <item>
-      <title>Writeup: Crack the Hash</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-crackthehash/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-crackthehash/#Writeup: Crack the Hash</guid>
-      <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe hash cracking room covering common hashes, CrackStation lookups, and Hashcat modes for bcrypt, SHA-512 crypt, and salted SHA1.</description>
-    </item>
-    <item>
-      <title>Writeup: ToolsRus</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-toolsrus/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-toolsrus/#Writeup: ToolsRus</guid>
-      <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe room using Feroxbuster, Hydra, Nmap, Nikto, and Metasploit to enumerate and exploit an exposed Apache Tomcat Manager instance.</description>
-    </item>
-    <item>
-      <title>Writeup: Timelapse (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-timelapse/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-timelapse/#Writeup: Timelapse (by Ethan Bauer)</guid>
-      <pubDate>Sat, 13 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Shares share, Access over winrm as legacyy.</description>
-    </item>
-    <item>
-      <title>Writeup: Snapped (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-snapped/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-snapped/#Writeup: Snapped (by Ethan Bauer)</guid>
-      <pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), CVE-2026-27944.</description>
-    </item>
-    <item>
-      <title>Writeup: Haze (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-haze/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-haze/#Writeup: Haze (by Ethan Bauer)</guid>
-      <pubDate>Sun, 07 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (8000), CVE-2024-36991.</description>
-    </item>
-    <item>
-      <title>Writeup: VulnCicada (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vulncicada/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vulncicada/#Writeup: VulnCicada (by Ethan Bauer)</guid>
-      <pubDate>Mon, 01 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), RPC (111).</description>
-    </item>
-    <item>
-      <title>Writeup: Search (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-search/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-search/#Writeup: Search (by Ethan Bauer)</guid>
-      <pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Using username anarchy to generate AD usernames.</description>
-    </item>
-    <item>
-      <title>Writeup: Monteverde (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-monteverde/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-monteverde/#Writeup: Monteverde (by Ethan Bauer)</guid>
-      <pubDate>Mon, 18 May 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray leads to user compromise, Access as SABatchJobs.</description>
-    </item>
-    <item>
-      <title>Writeup: Office (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-office/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-office/#Writeup: Office (by Ethan Bauer)</guid>
-      <pubDate>Tue, 12 May 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), CVE-2023-23752, Finding valid usernames.</description>
-    </item>
-    <item>
-      <title>Writeup: Reset (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reset/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reset/#Writeup: Reset (by Ethan Bauer)</guid>
-      <pubDate>Mon, 20 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), Setting new password for the admin user.</description>
-    </item>
-    <item>
-      <title>Writeup: Scrambled (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-scrambled/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-scrambled/#Writeup: Scrambled (by Ethan Bauer)</guid>
-      <pubDate>Thu, 16 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Compromising ksimpson.</description>
-    </item>
-    <item>
-      <title>Writeup: Resolute (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-resolute/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-resolute/#Writeup: Resolute (by Ethan Bauer)</guid>
-      <pubDate>Wed, 15 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Compromising melanie via password spray, Compromising ryan.</description>
-    </item>
-    <item>
-      <title>Writeup: Intelligence (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-intelligence/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-intelligence/#Writeup: Intelligence (by Ethan Bauer)</guid>
-      <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), User enumeration via PDF files.</description>
-    </item>
-    <item>
-      <title>Writeup: Cascade (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-cascade/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-cascade/#Writeup: Cascade (by Ethan Bauer)</guid>
-      <pubDate>Sun, 12 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), LDAP (389).</description>
-    </item>
-    <item>
-      <title>Writeup: Mantis (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mantis/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mantis/#Writeup: Mantis (by Ethan Bauer)</guid>
-      <pubDate>Fri, 10 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (139,445), HTTP (8080), HTTP (1337).</description>
-    </item>
-    <item>
-      <title>Writeup: Reel (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reel/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reel/#Writeup: Reel (by Ethan Bauer)</guid>
-      <pubDate>Thu, 09 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), SMB (139,445), Phishing leads to user compromise.</description>
     </item>
     <item>
       <title>Writeup: Chill Hack</title>
@@ -672,144 +21,682 @@
       <description>TryHackMe boot-to-root room covering FTP enumeration, web command injection, reverse shells, and Linux privilege escalation.</description>
     </item>
     <item>
-      <title>Writeup: Authority (by Ethan Bauer)</title>
+      <title>Writeup: Mement0 (AI/ML) - Writeup</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/aiml/mement0/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/aiml/mement0/#Writeup: Mement0 (AI/ML) - Writeup</guid>
+      <description> A seized scribe-construct keeps pressing a faint mark beneath every seal it</description>
+    </item>
+    <item>
+      <title>Writeup: Saltlock Drift (Easy Hardware) - Writeup</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/hardware/saltlock-drift/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/hardware/saltlock-drift/#Writeup: Saltlock Drift (Easy Hardware) - Writeup</guid>
+      <description> Stormbound outriders recovered a salt crusted gatecar outside the Sunken</description>
+    </item>
+    <item>
+      <title>Writeup: What the Shard Displayed (Medium Hardware) - Writeup</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/hardware/what-the-shard-displayed/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/hardware/what-the-shard-displayed/#Writeup: What the Shard Displayed (Medium Hardware) - Writeup</guid>
+      <description> The Signet shattered, the great houses fell to arguing with steel, and Alyss,</description>
+    </item>
+    <item>
+      <title>Writeup: Ash-Vault Interlock (Hard) - OT/ICS Writeup</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/ash-vault-interlock/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/ash-vault-interlock/#Writeup: Ash-Vault Interlock (Hard) - OT/ICS Writeup</guid>
+      <description>Stormbound engineers reached the lower Crownspire brineworks after alarms echoed through the Ash Vault tunnels. The old seal is still guarded by a forgotten HMI and interlock PLC. The PLC exposes a Modbus/TCP control surface alongside the H</description>
+    </item>
+    <item>
+      <title>Writeup: Crownspire Transfer (Medium) - OT/ICS Writeup</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/crownspire-transfer/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/crownspire-transfer/#Writeup: Crownspire Transfer (Medium) - OT/ICS Writeup</guid>
+      <description>Stormbound crews found a Frostline feeder RTU still guarding the Crownspire east transfer bus. The live HMI shows a loaded transfer pump and a transfer breaker held open by an interlock. Recover enough control to force the unsafe transfer a</description>
+    </item>
+    <item>
+      <title>Writeup: Line Tap (Easy) - OT/ICS Writeup</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/line-tap/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/cyber-apocalypse-2026/ics/line-tap/#Writeup: Line Tap (Easy) - OT/ICS Writeup</guid>
+      <description>Stormbound scouts found a forgotten RiverGate PLC beneath Crownspire brineworks, still feeding treated water toward the Ash Vault service tunnels. Vaultrune wardens cut its controller off from normal oversight after the Signet shattered, bu</description>
+    </item>
+    <item>
+      <title>Writeup: Absolute</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-absolute/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-absolute/#Writeup: Absolute</guid>
+      <description>sudo nxc smb 10.129.232.60 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Acute</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-acute/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-acute/#Writeup: Acute</guid>
+      <description>❯❯❯ nmap -p- --min-rate=2000 -sT -Pn 10.129.136.40 -vv</description>
+    </item>
+    <item>
+      <title>Writeup: Authority</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-authority/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-authority/#Writeup: Authority (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), SMB (445), Access to configuration manager and editor.</description>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-authority/#Writeup: Authority</guid>
+      <description>sudo nxc smb 10.129.229.56 --generate-hosts-file /etc/hosts</description>
     </item>
     <item>
-      <title>Writeup: Delegate (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-delegate/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-delegate/#Writeup: Delegate (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray, Targeted kerberoast.</description>
-    </item>
-    <item>
-      <title>Writeup: Flight (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-flight/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-flight/#Writeup: Flight (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), LFI in school subdomain, RFI in school subdomain.</description>
-    </item>
-    <item>
-      <title>Writeup: Fluffy (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fluffy/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fluffy/#Writeup: Fluffy (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Watering hole attack, Kerberoasting.</description>
-    </item>
-    <item>
-      <title>Writeup: Rebound (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rebound/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rebound/#Writeup: Rebound (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), AS-REP roasting, Kerberoasting via AS-REP roasting.</description>
-    </item>
-    <item>
-      <title>Writeup: Redelegate (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-redelegate/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-redelegate/#Writeup: Redelegate (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), HTTP (80), SMB (445).</description>
-    </item>
-    <item>
-      <title>Writeup: RetroTwo (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retrotwo/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retrotwo/#Writeup: RetroTwo (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB, Compromising FS01$ and FS02$, Compromising admws01$.</description>
-    </item>
-    <item>
-      <title>Writeup: Sauna (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sauna/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sauna/#Writeup: Sauna (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), AS-REP roasting.</description>
-    </item>
-    <item>
-      <title>Writeup: Sendai (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sendai/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sendai/#Writeup: Sendai (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray leads to user compromise, Kerberoasting.</description>
-    </item>
-    <item>
-      <title>Writeup: Sizzle (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sizzle/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sizzle/#Writeup: Sizzle (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Department Shares, Watering hole attack.</description>
-    </item>
-    <item>
-      <title>Writeup: Sweep (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sweep/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sweep/#Writeup: Sweep (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (81), SMB (445), Compromising intern.</description>
-    </item>
-    <item>
-      <title>Writeup: Vintage (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vintage/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vintage/#Writeup: Vintage (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Pre-created computer account, Dumping gMSA password of GMSA01$.</description>
-    </item>
-    <item>
-      <title>Writeup: Voleur (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-voleur/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-voleur/#Writeup: Voleur (by Ethan Bauer)</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), IT SMB share, Hunting credentials.</description>
-    </item>
-    <item>
-      <title>Writeup: Blue</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-blue/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-blue/#Writeup: Blue</guid>
-      <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe beginner Windows exploitation room focused on SMB enumeration, MS17-010 EternalBlue exploitation, Meterpreter migration, hash dumping, and flag discovery.</description>
-    </item>
-    <item>
-      <title>Writeup: Footprinting Lab</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/htb-footprinting/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-footprinting/#Writeup: Footprinting Lab</guid>
-      <pubDate>Sun, 05 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Academy footprinting lab focused on careful service enumeration, FTP access, SSH key discovery, and retrieving the proof flag.</description>
-    </item>
-    <item>
-      <title>Writeup: Lofi</title>
-      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-lofi/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-lofi/#Writeup: Lofi</guid>
-      <pubDate>Sun, 05 Apr 2026 00:00:00 GMT</pubDate>
-      <description>TryHackMe beginner web room demonstrating local file inclusion through a vulnerable page parameter to read the flag from the filesystem.</description>
-    </item>
-    <item>
-      <title>Writeup: Shibuya (by Ethan Bauer)</title>
-      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-shibuya/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-shibuya/#Writeup: Shibuya (by Ethan Bauer)</guid>
-      <pubDate>Tue, 31 Mar 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Hostname setup, Enuumeration, SMB (445).</description>
-    </item>
-    <item>
-      <title>Writeup: Bruno (by Ethan Bauer)</title>
+      <title>Writeup: Bruno</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-bruno/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-bruno/#Writeup: Bruno (by Ethan Bauer)</guid>
-      <pubDate>Fri, 27 Mar 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80,443), FTP (21).</description>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-bruno/#Writeup: Bruno</guid>
+      <description>sudo nxc smb 10.129.238.9 --generate-hosts-file /etc/hosts</description>
     </item>
     <item>
-      <title>Writeup: Escape (by Ethan Bauer)</title>
+      <title>Writeup: Cascade</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-cascade/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-cascade/#Writeup: Cascade</guid>
+      <description>sudo nxc smb 10.129.18.9 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Certificate</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-certificate/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-certificate/#Writeup: Certificate</guid>
+      <description>❯❯❯ sudo nxc smb 10.129.245.51 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Checkpoint</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-checkpoint/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-checkpoint/#Writeup: Checkpoint</guid>
+      <description>As is common in real life pentests, you will start the Checkpoint box with credentials for the following account alex.turner / Checkpoint2024!</description>
+    </item>
+    <item>
+      <title>Writeup: DarkCorp</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkcorp/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkcorp/#Writeup: DarkCorp</guid>
+      <description>nmap -p- --min-rate=2000 -sT -Pn 10.129.232.7</description>
+    </item>
+    <item>
+      <title>Writeup: DarkZero</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkzero/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkzero/#Writeup: DarkZero</guid>
+      <description>As is common in real life pentests, you will start the DarkZero box with credentials for the following account john.w / RFulUtONCOL!</description>
+    </item>
+    <item>
+      <title>Writeup: Delegate</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-delegate/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-delegate/#Writeup: Delegate</guid>
+      <description>sudo nxc smb 10.129.234.69 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Dump</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-dump/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-dump/#Writeup: Dump</guid>
+      <description>❯❯❯ nmap -p- --min-rate=2000 -sT -Pn 10.129.234.97 -vv</description>
+    </item>
+    <item>
+      <title>Writeup: Escape</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escape/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escape/#Writeup: Escape (by Ethan Bauer)</guid>
-      <pubDate>Fri, 20 Mar 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), MS-SQL (1433), Compromising sql_svc.</description>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escape/#Writeup: Escape</guid>
+      <description>nmap -p- --min-rate=2000 -sT 10.129.7.67 -Pn</description>
     </item>
     <item>
-      <title>Writeup: Retro (by Ethan Bauer)</title>
+      <title>Writeup: EscapeTwo</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escapetwo/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escapetwo/#Writeup: EscapeTwo</guid>
+      <description>rose:KxEPkKe6R8su</description>
+    </item>
+    <item>
+      <title>Writeup: Fireflow</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fireflow/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fireflow/#Writeup: Fireflow</guid>
+      <description>nmap -p- --min-rate=2000 -sT 10.129.48.171</description>
+    </item>
+    <item>
+      <title>Writeup: Flight</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-flight/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-flight/#Writeup: Flight</guid>
+      <description>sudo nxc smb 10.129.228.120 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Fluffy</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fluffy/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fluffy/#Writeup: Fluffy</guid>
+      <description>j.fleischman:J0elTHEM4n1990!</description>
+    </item>
+    <item>
+      <title>Writeup: Freelancer</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-freelancer/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-freelancer/#Writeup: Freelancer</guid>
+      <description>sudo nxc smb 10.129.66.33 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Fries</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fries/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fries/#Writeup: Fries</guid>
+      <description>Please allow up to 7 minutes for services to load. As is common in real life Windows penetration tests, you will start the Fries box with credentials for the following account : d.cooper@fries.htb / D4LE11maan!!</description>
+    </item>
+    <item>
+      <title>Writeup: Ghost</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-ghost/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-ghost/#Writeup: Ghost</guid>
+      <description>sudo nxc smb 10.129.231.105 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Haze</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-haze/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-haze/#Writeup: Haze</guid>
+      <description>sudo nxc smb 10.129.11.223 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Hercules</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-hercules/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-hercules/#Writeup: Hercules</guid>
+      <description> PLEASE NOTE: THE MACHINE WAS BOOTED SEVERAL TIMES OVER SO IP ADDRESSES MAY BE DIFFERENT</description>
+    </item>
+    <item>
+      <title>Writeup: Infiltrator</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-infiltrator/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-infiltrator/#Writeup: Infiltrator</guid>
+      <description>sudo nxc smb 10.129.232.99 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Intelligence</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-intelligence/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-intelligence/#Writeup: Intelligence</guid>
+      <description>sudo nxc smb 10.129.95.154 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: JobTwo</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-jobtwo/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-jobtwo/#Writeup: JobTwo</guid>
+      <description>❯❯❯ nmap -p- --min-rate=2000 -sT -Pn 10.129.238.35 -vv</description>
+    </item>
+    <item>
+      <title>Writeup: Logging</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-logging/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-logging/#Writeup: Logging</guid>
+      <description>As is common in real life pentests, you will start the Logging box with credentials for the following account wallace.everette / Welcome2026@</description>
+    </item>
+    <item>
+      <title>Writeup: LustrousTwo</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-lustroustwo/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-lustroustwo/#Writeup: LustrousTwo</guid>
+      <description>sudo nxc smb 10.129.242.166 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Mantis</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mantis/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mantis/#Writeup: Mantis</guid>
+      <description>sudo nxc smb 10.129.16.242 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Mirage</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mirage/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mirage/#Writeup: Mirage</guid>
+      <description>❯❯❯ sudo nxc smb 10.129.232.163 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Monteverde</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-monteverde/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-monteverde/#Writeup: Monteverde</guid>
+      <description>sudo nxc smb 10.129.35.54 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Object</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-object/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-object/#Writeup: Object</guid>
+      <description>nmap -p- --min-rate=2000 -sT -Pn 10.129.96.147 -vv</description>
+    </item>
+    <item>
+      <title>Writeup: Office</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-office/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-office/#Writeup: Office</guid>
+      <description>sudo nxc smb 10.129.230.226 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Overwatch</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-overwatch/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-overwatch/#Writeup: Overwatch</guid>
+      <description>sudo nxc smb 10.129.244.81 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Phantom</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-phantom/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-phantom/#Writeup: Phantom</guid>
+      <description>Should you need to crack a hash, use a short custom wordlist based on company name and simple mutation rules commonly seen in real life passwords (e.g. year and a special character).</description>
+    </item>
+    <item>
+      <title>Writeup: Pirate</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-pirate/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-pirate/#Writeup: Pirate</guid>
+      <description>As is common in real life pentests, you will start the Pirate box with credentials for the following account pentest / p3nt3st2025!&amp;</description>
+    </item>
+    <item>
+      <title>Writeup: Rebound</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rebound/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rebound/#Writeup: Rebound</guid>
+      <description>sudo nxc smb 10.129.14.17 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Redelegate</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-redelegate/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-redelegate/#Writeup: Redelegate</guid>
+      <description>sudo nxc smb 10.129.234.50 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Reel</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reel/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reel/#Writeup: Reel</guid>
+      <description>sudo nxc smb 10.129.16.113 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Reset</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reset/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reset/#Writeup: Reset</guid>
+      <description>nmap -p- --min-rate=2000 -sT 10.129.234.130</description>
+    </item>
+    <item>
+      <title>Writeup: Resolute</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-resolute/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-resolute/#Writeup: Resolute</guid>
+      <description>sudo nxc smb 10.129.96.155 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Retro</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retro/</link>
-      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retro/#Writeup: Retro (by Ethan Bauer)</guid>
-      <pubDate>Tue, 17 Mar 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Trainees share, Compromising trainee.</description>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retro/#Writeup: Retro</guid>
+      <description>nmap -p- --min-rate=3000 retro.vl</description>
+    </item>
+    <item>
+      <title>Writeup: RetroTwo</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retrotwo/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retrotwo/#Writeup: RetroTwo</guid>
+      <description>sudo nxc smb 10.129.12.5 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: RustyKey</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rustykey/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rustykey/#Writeup: RustyKey</guid>
+      <description>As is common in real life Windows pentests, you will start the RustyKey box with credentials for the following account: rr.parker / 8#t5HE8L!W3A</description>
+    </item>
+    <item>
+      <title>Writeup: Sauna</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sauna/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sauna/#Writeup: Sauna</guid>
+      <description>nmap -p- --min-rate=3000 -sT 10.129.95.180</description>
+    </item>
+    <item>
+      <title>Writeup: Scrambled</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-scrambled/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-scrambled/#Writeup: Scrambled</guid>
+      <description>sudo nxc smb 10.129.20.49 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Search</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-search/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-search/#Writeup: Search</guid>
+      <description>sudo nxc smb 10.129.229.57 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Sendai</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sendai/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sendai/#Writeup: Sendai</guid>
+      <description>sudo nxc smb 10.129.234.66 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Shibuya</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-shibuya/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-shibuya/#Writeup: Shibuya</guid>
+      <description>sudo nxc smb 10.129.234.42 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Sizzle</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sizzle/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sizzle/#Writeup: Sizzle</guid>
+      <description>sudo nxc smb 10.129.19.191 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Snapped</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-snapped/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-snapped/#Writeup: Snapped</guid>
+      <description>nmap -p- --min-rate=2000 -sT 10.129.13.146</description>
+    </item>
+    <item>
+      <title>Writeup: Store</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-store/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-store/#Writeup: Store</guid>
+      <description>nmap -p- --min-rate=2000 -sT 10.129.238.32</description>
+    </item>
+    <item>
+      <title>Writeup: Support</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-support/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-support/#Writeup: Support</guid>
+      <description>sudo nxc smb 10.129.230.181 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Sweep</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sweep/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sweep/#Writeup: Sweep</guid>
+      <description>sudo nxc smb 10.129.234.177 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Timelapse</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-timelapse/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-timelapse/#Writeup: Timelapse</guid>
+      <description>[Jun 13, 2026 - 17:56:48 (BST)] exegol-CTF timelapse # nxc smb 10.129.227.113 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: Vintage</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vintage/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vintage/#Writeup: Vintage</guid>
+      <description>P.Rosa:Rosaisbest123</description>
+    </item>
+    <item>
+      <title>Writeup: Voleur</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-voleur/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-voleur/#Writeup: Voleur</guid>
+      <description>ryan.naylor:HollowOct31Nyt</description>
+    </item>
+    <item>
+      <title>Writeup: VulnCicada</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vulncicada/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vulncicada/#Writeup: VulnCicada</guid>
+      <description>sudo nxc smb 10.129.234.48 --generate-hosts-file /etc/hosts</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Bank</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-bank/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-bank/#Writeup: CTF Room: Bank</guid>
+      <description>- [Link to machine](https://app.hackthebox.com/machines/Bank)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Bashed</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-bashed/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-bashed/#Writeup: CTF Room: Bashed</guid>
+      <description>- [Link to machine](https://app.hackthebox.com/machines/Bashed)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Beep</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-beep/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-beep/#Writeup: CTF Room: Beep</guid>
+      <description>- [Link to machine](https://app.hackthebox.com/machines/Beep)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Connected</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-connected/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-connected/#Writeup: CTF Room: Connected</guid>
+      <description>- [Link to machine](https://app.hackthebox.com/machines/Connected)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Footprinting Lab</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-footprinting/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-footprinting/#Writeup: CTF Room: Footprinting Lab</guid>
+      <description>- [Link to room](https://academy.hackthebox.com/app/module/112/section/1078)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Lame</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-lame/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-lame/#Writeup: CTF Room: Lame</guid>
+      <description>- [Link to machine](https://app.hackthebox.com/machines/Lame)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Mirai</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-mirai/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-mirai/#Writeup: CTF Room: Mirai</guid>
+      <description>- [Link to machine](https://app.hackthebox.com/machines/Mirai)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Reactor</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-reactor/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-reactor/#Writeup: CTF Room: Reactor</guid>
+      <description>- [Link to machine](https://app.hackthebox.com/machines/Reactor)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Titanic</title>
+      <link>https://paracausaltelemetry.com/writeups/htb/htb-titanic/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/htb-titanic/#Writeup: CTF Room: Titanic</guid>
+      <description>- [Link to machine](https://app.hackthebox.com/machines/Titanic)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: AI Threat Modelling Assessment</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-aithreatmodellingassessment/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-aithreatmodellingassessment/#Writeup: CTF Room: AI Threat Modelling Assessment</guid>
+      <description>- [Link to room](https://tryhackme.com/room/aithreatmodellingassessment)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Committed</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-committed/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-committed/#Writeup: CTF Room: Committed</guid>
+      <description>- [Link to room](https://tryhackme.com/room/committed)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Confidential</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-confidential/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-confidential/#Writeup: CTF Room: Confidential</guid>
+      <description>- [Link to room](https://tryhackme.com/room/confidential)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Disgruntled</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-disgruntled/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-disgruntled/#Writeup: CTF Room: Disgruntled</guid>
+      <description>- [Link to room](https://tryhackme.com/room/disgruntled)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Disk Analysis &amp; Autopsy</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-disk-analysis-autopsy/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-disk-analysis-autopsy/#Writeup: CTF Room: Disk Analysis &amp; Autopsy</guid>
+      <description>- [Link to room](https://tryhackme.com/room/autopsy2ze0)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Hide and Seek</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-hideandseek/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-hideandseek/#Writeup: CTF Room: Hide and Seek</guid>
+      <description>- [Link to room](https://tryhackme.com/room/hfb1hideandseek)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Infinity Shell</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-infinityshell/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-infinityshell/#Writeup: CTF Room: Infinity Shell</guid>
+      <description>- [Link to room](https://tryhackme.com/room/hfb1infinityshell)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Investigating Windows</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-investigatingwindows/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-investigatingwindows/#Writeup: CTF Room: Investigating Windows</guid>
+      <description>- [Link to room](https://tryhackme.com/room/investigatingwindows)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Invite Only</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-inviteonly/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-inviteonly/#Writeup: CTF Room: Invite Only</guid>
+      <description>- [Link to room](https://tryhackme.com/room/invite-only)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Juicy Details</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-juicydetails/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-juicydetails/#Writeup: CTF Room: Juicy Details</guid>
+      <description>- [Link to room](https://tryhackme.com/room/juicydetails)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Letter</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-letter/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-letter/#Writeup: CTF Room: Letter</guid>
+      <description>- [Link to room](https://tryhackme.com/room/letter)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Lockdown</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-lockdown/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-lockdown/#Writeup: CTF Room: Lockdown</guid>
+      <description>- [Link to room](https://tryhackme.com/room/lockdownai)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Memory Forensics</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-memoryforensics/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-memoryforensics/#Writeup: CTF Room: Memory Forensics</guid>
+      <description>- [Link to room](https://tryhackme.com/room/memoryforensics)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Missing Person</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-missingperson/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-missingperson/#Writeup: CTF Room: Missing Person</guid>
+      <description>- [Link to room](https://tryhackme.com/room/missingperson)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Monday Monitor</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-mondaymonitor/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-mondaymonitor/#Writeup: CTF Room: Monday Monitor</guid>
+      <description>- [Link to room](https://tryhackme.com/room/mondaymonitor)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Mr. Phisher</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-mrphisher/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-mrphisher/#Writeup: CTF Room: Mr. Phisher</guid>
+      <description>- [Link to room](https://tryhackme.com/room/mrphisher)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Payload</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-payload/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-payload/#Writeup: CTF Room: Payload</guid>
+      <description>- [Link to room](https://tryhackme.com/room/payload)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Phishing Emails 5</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-phishingemails5/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-phishingemails5/#Writeup: CTF Room: Phishing Emails 5</guid>
+      <description>- [Link to room](https://tryhackme.com/room/phishingemails5fgjlzxc)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: PS Eclipse</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-posheclipse/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-posheclipse/#Writeup: CTF Room: PS Eclipse</guid>
+      <description>- [Link to room](https://tryhackme.com/room/posheclipse)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Shadow Trace</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-shadowtrace/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-shadowtrace/#Writeup: CTF Room: Shadow Trace</guid>
+      <description>- [Link to room](https://tryhackme.com/room/shadowtrace)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Snapped Phish-ing Line</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-snappedphishingline/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-snappedphishingline/#Writeup: CTF Room: Snapped Phish-ing Line</guid>
+      <description>- [Link to room](https://tryhackme.com/room/snappedphishingline)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Sneaky Patch</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-sneakypatch/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-sneakypatch/#Writeup: CTF Room: Sneaky Patch</guid>
+      <description>- [Link to room](https://tryhackme.com/room/hfb1sneakypatch)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Stolen Mount</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-stolenmount/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-stolenmount/#Writeup: CTF Room: Stolen Mount</guid>
+      <description>- [Link to room](https://tryhackme.com/room/hfb1stolenmount)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Summit</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-summit/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-summit/#Writeup: CTF Room: Summit</guid>
+      <description>- [Link to room](https://tryhackme.com/room/summit)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: TShark Challenge I - Teamwork</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-tsharkchallenge1-teamwork/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-tsharkchallenge1-teamwork/#Writeup: CTF Room: TShark Challenge I - Teamwork</guid>
+      <description>- [Link to room](https://tryhackme.com/room/tsharkchallengesone)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: TShark Challenge II - Directory</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-tsharkchallenge2-directory/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-tsharkchallenge2-directory/#Writeup: CTF Room: TShark Challenge II - Directory</guid>
+      <description>- [Link to room](https://tryhackme.com/room/tsharkchallengestwo)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Warzone 1</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-warzone1/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-warzone1/#Writeup: CTF Room: Warzone 1</guid>
+      <description>- [Link to room](https://tryhackme.com/room/warzoneone)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Warzone 2</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/blue/thm-warzone2/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/blue/thm-warzone2/#Writeup: CTF Room: Warzone 2</guid>
+      <description>- [Link to room](https://tryhackme.com/room/warzonetwo)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Checkpoint</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-checkpoint/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-checkpoint/#Writeup: CTF Room: Checkpoint</guid>
+      <description>- [Link to room](https://tryhackme.com/room/checkpoint)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Compiled</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-compiled/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-compiled/#Writeup: CTF Room: Compiled</guid>
+      <description>- [Link to room](https://tryhackme.com/room/compiled)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: h4cked</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-h4cked/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-h4cked/#Writeup: CTF Room: h4cked</guid>
+      <description>- [Link to room](https://tryhackme.com/room/h4cked)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Reversing ELF</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-reversing-elf/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-reversing-elf/#Writeup: CTF Room: Reversing ELF</guid>
+      <description>- [Link to room](https://tryhackme.com/room/reverselfiles)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Sakura Room</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-sakura/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-sakura/#Writeup: CTF Room: Sakura Room</guid>
+      <description>- [Link to room](https://tryhackme.com/room/sakura)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Searchlight - IMINT</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/purple/thm-searchlight-imint/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/purple/thm-searchlight-imint/#Writeup: CTF Room: Searchlight - IMINT</guid>
+      <description>- [Link to room](https://tryhackme.com/room/searchlightosint)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Blue</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-blue/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-blue/#Writeup: CTF Room: Blue</guid>
+      <description>- [Link to room](https://tryhackme.com/room/blue)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Crack the Hash</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-crackthehash/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-crackthehash/#Writeup: CTF Room: Crack the Hash</guid>
+      <description>- [Link to room](https://tryhackme.com/room/crackthehash)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: DarkMatter</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1darkmatter/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1darkmatter/#Writeup: CTF Room: DarkMatter</guid>
+      <description>- [Link to room](https://tryhackme.com/room/hfb1darkmatter)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Evil-GPT</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1evilgpt/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1evilgpt/#Writeup: CTF Room: Evil-GPT</guid>
+      <description>- [Link to room](https://tryhackme.com/room/hfb1evilgpt)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Evil-GPT v2</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1evilgptv2/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-hfb1evilgptv2/#Writeup: CTF Room: Evil-GPT v2</guid>
+      <description>- [Link to room](https://tryhackme.com/room/hfb1evilgptv2)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: LLMborghini</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-llmborghini/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-llmborghini/#Writeup: CTF Room: LLMborghini</guid>
+      <description>- [Link to room](https://tryhackme.com/room/llmborghini)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: Lofi</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-lofi/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-lofi/#Writeup: CTF Room: Lofi</guid>
+      <description>- [Link to room](https://tryhackme.com/room/lofi)</description>
+    </item>
+    <item>
+      <title>Writeup: CTF Room: ToolsRus</title>
+      <link>https://paracausaltelemetry.com/writeups/thm/red/thm-toolsrus/</link>
+      <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/thm/red/thm-toolsrus/#Writeup: CTF Room: ToolsRus</guid>
+      <description>- [Link to room](https://tryhackme.com/room/toolsrus)</description>
     </item>
   </channel>
 </rss>
