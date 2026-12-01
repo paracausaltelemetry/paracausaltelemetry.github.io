@@ -22,10 +22,12 @@ You have a database credential from a config file, a spray or SQL injection, and
 
 ## MSSQL
 
-Connect with impacket; from Linux `sqsh -S TARGET -U user -P pass -h` or from Windows `sqlcmd -S TARGET -U user -P pass` also work (end each `sqlcmd`/`sqsh` batch with `GO`). A bare username is SQL auth; adding `-windows-auth` or a domain/host uses Windows auth, and a local account is `.\user` or `SERVER\user`:
+Connect with impacket — `mssqlclient.py` (`impacket-mssqlclient` on Kali) is the one that is always there on the attack box, so reach for it first. `sqsh` and `sqlcmd` are **not installed by default**: `sqsh` is `apt install sqsh` on Linux, and `sqlcmd` ships only with SSMS / SQL Server (or Microsoft's `mssql-tools` package — `/opt/mssql-tools/bin/sqlcmd` on Linux, `sqlcmd` on a Windows box that has the tools), so don't count on finding it on a plain target. All three take the same target; end each `sqlcmd` / `sqsh` batch with `GO`. A bare username is SQL auth; adding `-windows-auth` or a domain/host uses Windows auth, and a local account is `.\user` or `SERVER\user`:
 
 ```bash
-mssqlclient.py DOMAIN/user:pass@TARGET -windows-auth
+mssqlclient.py DOMAIN/user:pass@TARGET -windows-auth   # always present on Kali/Pwnbox
+sqsh -S TARGET -U user -P pass -h                       # Linux, if installed (apt install sqsh)
+sqlcmd -S TARGET -U user -P pass                        # Windows w/ SSMS or mssql-tools only
 ```
 
 Enumerate the data first — databases, tables, then dump what looks interesting:
