@@ -68,3 +68,5 @@ nmap -p 445 --open 10.10.10.0/24 -oG - | grep open
 ## Notes
 
 `-sC` runs the *default* script category, which is safe and mostly read-only, but still touches the service. Scanning is noisy and will show up in the target's logs: expected on an authorised test, but keep the scope and timing in your notes. A closed or filtered result is evidence too: record it.
+
+Services hide on non-standard ports — FTP on 2121 or 30021, SSH on 2222, a web app on 8081. The default top-1000 scan misses them, so the full `-p-` sweep is what finds them, and `-sV` names the service regardless of port. Then point the client at that port (`ftp TARGET 2121`, `hydra ... -s 2121`, `curl http://TARGET:8081`), not the protocol default.

