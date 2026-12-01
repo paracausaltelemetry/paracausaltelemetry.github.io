@@ -25,9 +25,9 @@ After the port scan and service enumeration, when you have an open service and w
 Try anonymous first; `nmap -sC` runs `ftp-anon`, which flags the login and lists the root. In the client, `ls`/`cd` browse, `get`/`mget` download and `put`/`mput` upload. No anonymous access? Brute a real login (see [Login brute-forcing](/cpts/#tool-brute-forcing)):
 
 ```bash
-ftp TARGET                                   # anonymous / <blank>
+ftp TARGET                                   # anonymous / <blank>  (ftp TARGET 2121 for a non-standard port)
 nmap -p21 -sC -sV TARGET                     # ftp-anon: anonymous login + file list
-medusa -u fiona -P rockyou.txt -h TARGET -M ftp   # or: hydra -L users.txt -P pass.txt ftp://TARGET
+medusa -u fiona -P rockyou.txt -h TARGET -M ftp   # or: hydra -l fiona -P rockyou.txt -f ftp://TARGET:2121
 # writable root + a web root served from it = upload a webshell
 ```
 

