@@ -3,6 +3,8 @@ tool: Manual SQL injection
 slug: sql-injection
 kind: technique
 stages: [pre-compromise]
+group: web
+order: 70
 targets: [windows, linux]
 category: Auth bypass, UNION, blind and file access
 platforms: [web]

@@ -2,6 +2,8 @@
 tool: enum4linux-ng
 slug: enum4linux-ng
 stages: [pre-compromise]
+group: service-enum
+order: 30
 targets: [windows, linux]
 category: All-in-one SMB and RPC enumeration
 platforms: [linux, network]

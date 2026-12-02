@@ -2,6 +2,8 @@
 tool: rpcclient
 slug: rpcclient
 stages: [pre-compromise]
+group: service-enum
+order: 35
 targets: [windows, linux]
 category: MSRPC enumeration over SMB
 platforms: [linux, network]

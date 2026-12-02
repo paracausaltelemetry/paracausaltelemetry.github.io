@@ -3,6 +3,8 @@ tool: NTLM relay and coercion
 slug: ntlm-relay
 kind: technique
 stages: [pre-compromise]
+group: foothold
+order: 30
 targets: [windows]
 category: Relaying captured authentication
 platforms: [linux, network]

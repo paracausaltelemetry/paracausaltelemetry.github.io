@@ -2,6 +2,8 @@
 tool: ldapsearch
 slug: ldapsearch
 stages: [pre-compromise]
+group: ad-enum
+order: 30
 targets: [windows]
 category: LDAP and AD enumeration
 platforms: [linux, network]

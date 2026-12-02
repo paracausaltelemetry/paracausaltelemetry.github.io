@@ -240,14 +240,20 @@ const initArsenal = () => {
   const countLabel = document.getElementById("cpts-count");
   const emptyNote = document.getElementById("cpts-empty");
   const portHint = document.getElementById("cpts-port-hint");
+  const osChips = [...document.querySelectorAll(".cpts-os-chip")];
   const stages = [...document.querySelectorAll(".cpts-stage")];
+  const groups = [...document.querySelectorAll(".cpts-group")];
   const tools = [...document.querySelectorAll(".cpts-tool")];
   if (!stages.length) return;
   const total = tools.length;
-  const toolsIn = (stage) => [...stage.querySelectorAll(".cpts-tool")];
+  const toolsIn = (scope) => [...scope.querySelectorAll(".cpts-tool")];
 
   let portService = {};
   try { portService = JSON.parse(input?.dataset.portService || "{}"); } catch { portService = {}; }
+
+  // The target-OS filter: "all", "windows" or "linux", driven by the chip row.
+  // A tile shows only if it applies to the chosen OS (its data-os lists it).
+  let osFilter = "all";
 
   // A query word matches a tile's search text. A word that is a known port also
   // matches on that port's service name, so the port and the service are
@@ -263,7 +269,12 @@ const initArsenal = () => {
     const words = query.split(/\s+/).filter(Boolean);
     for (const tool of tools) {
       const text = tool.dataset.search || "";
-      tool.hidden = !words.every((word) => wordMatches(word, text));
+      const osOk = osFilter === "all" || (tool.dataset.os || "").split(" ").includes(osFilter);
+      tool.hidden = !osOk || !words.every((word) => wordMatches(word, text));
+    }
+    // Hide a group with nothing left, then a stage with no visible group.
+    for (const group of groups) {
+      group.hidden = toolsIn(group).every((tool) => tool.hidden);
     }
     let shown = 0;
     for (const stage of stages) {
@@ -271,7 +282,8 @@ const initArsenal = () => {
       stage.hidden = visibleIn === 0;
       if (!stage.hidden) shown += visibleIn;
     }
-    if (countLabel) countLabel.textContent = query ? `${shown} of ${total} tools` : `${total} tools`;
+    const filtered = query || osFilter !== "all";
+    if (countLabel) countLabel.textContent = filtered ? `${shown} of ${total} tools` : `${total} tools`;
     if (emptyNote) emptyNote.hidden = shown > 0;
     if (portHint) {
       const resolved = words.filter((w) => portService[w]).map((w) => `${w} → ${portService[w]}`);
@@ -280,6 +292,13 @@ const initArsenal = () => {
     }
   };
 
+  for (const chip of osChips) {
+    chip.addEventListener("click", () => {
+      osFilter = chip.dataset.os || "all";
+      for (const other of osChips) other.setAttribute("aria-pressed", other === chip ? "true" : "false");
+      paint();
+    });
+  }
   input?.addEventListener("input", paint);
   paint();
 };

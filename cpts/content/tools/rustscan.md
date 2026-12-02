@@ -2,6 +2,8 @@
 tool: RustScan
 slug: rustscan
 stages: [pre-compromise]
+group: scanning
+order: 20
 targets: [windows, linux]
 category: Fast port scanning
 platforms: [linux, network]

@@ -2,6 +2,8 @@
 tool: gMSADumper
 slug: gmsadumper
 stages: [post-compromise]
+group: cred-dump
+order: 60
 targets: [windows]
 category: Reading gMSA managed passwords
 platforms: [linux]

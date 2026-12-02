@@ -3,6 +3,8 @@ tool: Web proxies (Burp & ZAP)
 slug: web-proxies
 kind: technique
 stages: [pre-compromise]
+group: web
+order: 20
 targets: [windows, linux]
 category: Intercept, repeat, fuzz and encode HTTP
 platforms: [web, linux]

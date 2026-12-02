@@ -3,6 +3,8 @@ tool: Pass the Ticket (Linux)
 slug: linux-ticket-abuse
 kind: technique
 stages: [post-compromise]
+group: kerberos-adcs
+order: 60
 targets: [linux, windows]
 category: Abusing Kerberos tickets from a domain-joined Linux host
 platforms: [linux]

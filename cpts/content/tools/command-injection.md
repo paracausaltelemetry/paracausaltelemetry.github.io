@@ -3,6 +3,8 @@ tool: Command injection
 slug: command-injection
 kind: technique
 stages: [pre-compromise]
+group: web
+order: 65
 targets: [windows, linux]
 category: OS command injection and filter bypass
 platforms: [web, linux, windows]

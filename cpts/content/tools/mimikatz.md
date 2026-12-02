@@ -2,6 +2,8 @@
 tool: mimikatz
 slug: mimikatz
 stages: [post-compromise]
+group: cred-dump
+order: 10
 targets: [windows]
 category: Windows credential dumping
 platforms: [windows]

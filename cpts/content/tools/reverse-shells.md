@@ -3,6 +3,8 @@ tool: Reverse shells
 slug: reverse-shells
 kind: technique
 stages: [misc]
+group: shells
+order: 10
 targets: [windows, linux]
 category: Getting a shell back
 platforms: [linux, windows]

@@ -3,6 +3,8 @@ tool: Shell upgrade (TTY)
 slug: shell-upgrade
 kind: technique
 stages: [misc]
+group: shells
+order: 20
 targets: [windows, linux]
 category: Stabilising a caught shell
 platforms: [linux, windows]

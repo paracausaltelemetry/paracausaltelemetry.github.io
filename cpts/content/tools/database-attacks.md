@@ -3,6 +3,8 @@ tool: Database attacks
 slug: database-attacks
 kind: technique
 stages: [pre-compromise]
+group: service-enum
+order: 65
 targets: [windows, linux]
 category: MSSQL and MySQL from a login
 platforms: [linux, network]

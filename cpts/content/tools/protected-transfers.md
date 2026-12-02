@@ -3,6 +3,8 @@ tool: Protected and evasive transfers
 slug: protected-transfers
 kind: technique
 stages: [misc]
+group: file-transfer
+order: 40
 targets: [windows, linux]
 category: Encrypting files and blending in
 platforms: [windows, linux]

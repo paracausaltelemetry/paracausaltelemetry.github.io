@@ -2,6 +2,8 @@
 tool: bloodhound-python
 slug: bloodhound-python
 stages: [pre-compromise]
+group: ad-enum
+order: 45
 targets: [windows]
 category: Collecting BloodHound data from Linux
 platforms: [linux, network]

@@ -3,6 +3,8 @@ tool: Attacking common services
 slug: attacking-services
 kind: technique
 stages: [pre-compromise]
+group: service-enum
+order: 75
 targets: [windows, linux]
 category: FTP, SMB, SQL, RDP, DNS and email attacks
 platforms: [network, linux, windows]

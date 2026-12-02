@@ -2,6 +2,8 @@
 tool: NetExec
 slug: netexec
 stages: [pre-compromise]
+group: ad-enum
+order: 20
 targets: [windows, linux]
 category: Network and AD enumeration
 platforms: [linux, network, windows]

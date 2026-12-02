@@ -2,6 +2,8 @@
 tool: pywhisker
 slug: pywhisker
 stages: [post-compromise]
+group: kerberos-adcs
+order: 25
 targets: [windows]
 category: Writing Shadow Credentials from Linux
 platforms: [linux]

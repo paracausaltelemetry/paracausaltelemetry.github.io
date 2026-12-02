@@ -2,6 +2,8 @@
 tool: PKINITtools
 slug: pkinittools
 stages: [post-compromise]
+group: kerberos-adcs
+order: 50
 targets: [windows]
 category: PKINIT TGTs from certificates on Linux
 platforms: [linux]

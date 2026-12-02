@@ -2,6 +2,8 @@
 tool: Username Anarchy
 slug: username-anarchy
 stages: [misc]
+group: cracking
+order: 40
 targets: [windows, linux]
 category: Generating username candidates from names
 platforms: [linux]

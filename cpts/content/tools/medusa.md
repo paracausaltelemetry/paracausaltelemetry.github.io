@@ -2,6 +2,8 @@
 tool: Medusa
 slug: medusa
 stages: [pre-compromise]
+group: cred-attacks
+order: 30
 targets: [windows, linux]
 category: Credential attacks
 platforms: [linux, network]

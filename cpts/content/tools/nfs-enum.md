@@ -3,6 +3,8 @@ tool: NFS enumeration
 slug: nfs-enum
 kind: technique
 stages: [pre-compromise]
+group: service-enum
+order: 40
 targets: [linux]
 category: Exports, mounts and no_root_squash
 platforms: [linux, network]

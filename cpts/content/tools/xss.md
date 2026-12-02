@@ -3,6 +3,8 @@ tool: Cross-Site Scripting (XSS)
 slug: xss
 kind: technique
 stages: [pre-compromise]
+group: web
+order: 80
 targets: [windows, linux]
 category: Running your JavaScript in a victim's browser
 platforms: [web]

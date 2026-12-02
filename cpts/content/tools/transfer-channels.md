@@ -3,6 +3,8 @@ tool: Transfer when the web is blocked
 slug: transfer-channels
 kind: technique
 stages: [misc]
+group: file-transfer
+order: 20
 targets: [windows, linux]
 category: Netcat, /dev/tcp, RDP and WinRM
 platforms: [windows, linux]

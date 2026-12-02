@@ -2,6 +2,8 @@
 tool: Hashcat / John the Ripper
 slug: hashcat
 stages: [misc]
+group: cracking
+order: 10
 targets: [windows, linux]
 category: Offline hash cracking
 platforms: [linux]

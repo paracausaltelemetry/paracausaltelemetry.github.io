@@ -2,6 +2,8 @@
 tool: LaZagne
 slug: lazagne
 stages: [post-compromise]
+group: cred-dump
+order: 40
 targets: [windows, linux]
 category: Recovering stored credentials on a host
 platforms: [windows, linux]

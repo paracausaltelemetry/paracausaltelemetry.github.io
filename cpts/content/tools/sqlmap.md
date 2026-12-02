@@ -2,6 +2,8 @@
 tool: sqlmap
 slug: sqlmap
 stages: [pre-compromise]
+group: web
+order: 75
 targets: [windows, linux]
 category: SQL injection
 platforms: [linux, web]

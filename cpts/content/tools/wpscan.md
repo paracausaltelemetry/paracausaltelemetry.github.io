@@ -2,6 +2,8 @@
 tool: WPScan
 slug: wpscan
 stages: [pre-compromise]
+group: web
+order: 50
 targets: [windows, linux]
 category: WordPress enumeration and attack
 platforms: [linux, web]

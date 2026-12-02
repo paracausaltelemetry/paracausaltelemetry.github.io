@@ -2,6 +2,8 @@
 tool: cURL
 slug: curl
 stages: [misc]
+group: file-transfer
+order: 60
 targets: [windows, linux]
 category: HTTP from the command line
 platforms: [windows, linux]

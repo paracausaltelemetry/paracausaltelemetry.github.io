@@ -3,6 +3,8 @@ tool: Bash scripting
 slug: bash-scripting
 kind: technique
 stages: [misc]
+group: payloads
+order: 30
 targets: [windows, linux]
 category: Automating the repetitive parts of an engagement
 platforms: [linux]

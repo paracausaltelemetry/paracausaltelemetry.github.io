@@ -3,6 +3,8 @@ tool: Manual protocol sessions
 slug: manual-protocols
 kind: technique
 stages: [pre-compromise]
+group: service-enum
+order: 60
 targets: [windows, linux]
 category: Driving text protocols by hand (telnet, nc, openssl)
 platforms: [linux, network]

@@ -2,6 +2,8 @@
 tool: PassTheCert
 slug: passthecert
 stages: [post-compromise]
+group: kerberos-adcs
+order: 45
 targets: [windows]
 category: Certificate auth over LDAPS when PKINIT is unavailable
 platforms: [linux]

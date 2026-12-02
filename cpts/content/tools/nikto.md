@@ -2,6 +2,8 @@
 tool: Nikto
 slug: nikto
 stages: [pre-compromise]
+group: web
+order: 45
 targets: [windows, linux]
 category: Web server vulnerability scan
 platforms: [linux, web]

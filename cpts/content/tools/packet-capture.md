@@ -3,6 +3,8 @@ tool: Packet capture (tcpdump & Wireshark)
 slug: packet-capture
 kind: technique
 stages: [pre-compromise]
+group: foothold
+order: 40
 targets: [windows, linux]
 category: Sniffing credentials off the wire
 platforms: [linux, windows]

@@ -3,6 +3,8 @@ tool: Attacking common applications
 slug: common-apps
 kind: technique
 stages: [pre-compromise]
+group: web
+order: 55
 targets: [windows, linux]
 category: WordPress, Tomcat, Jenkins, GitLab
 platforms: [web, linux]

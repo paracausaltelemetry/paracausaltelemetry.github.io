@@ -3,6 +3,8 @@ tool: secretsdump
 slug: secretsdump
 kind: tool
 stages: [post-compromise]
+group: cred-dump
+order: 20
 targets: [windows]
 category: Impacket credential dumping
 platforms: [linux]

@@ -2,6 +2,8 @@
 tool: socat
 slug: socat
 stages: [misc]
+group: shells
+order: 40
 targets: [windows, linux]
 category: Relays, port forwards and better shells
 platforms: [linux, windows]

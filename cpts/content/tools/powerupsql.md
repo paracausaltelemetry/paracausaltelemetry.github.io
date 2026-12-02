@@ -2,6 +2,8 @@
 tool: PowerUpSQL
 slug: powerupsql
 stages: [pre-compromise]
+group: service-enum
+order: 70
 targets: [windows]
 category: Discovering and attacking MSSQL in a domain
 platforms: [windows]

@@ -3,6 +3,8 @@ tool: SMB enumeration
 slug: smb-enum
 kind: technique
 stages: [pre-compromise]
+group: service-enum
+order: 20
 targets: [windows, linux]
 category: Shares, users and RPC on 139/445
 platforms: [linux, network]

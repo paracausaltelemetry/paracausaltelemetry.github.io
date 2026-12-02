@@ -2,6 +2,8 @@
 tool: proxychains
 slug: proxychains
 stages: [misc]
+group: tunnelling
+order: 40
 targets: [windows, linux]
 category: Routing tools through a SOCKS pivot
 platforms: [linux]

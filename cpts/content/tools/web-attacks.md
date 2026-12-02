@@ -3,6 +3,8 @@ tool: Web attacks
 slug: web-attacks
 kind: technique
 stages: [pre-compromise]
+group: web
+order: 60
 targets: [windows, linux]
 category: LFI, upload, command injection, SSTI
 platforms: [web, linux]

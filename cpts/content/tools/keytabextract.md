@@ -2,6 +2,8 @@
 tool: KeyTabExtract
 slug: keytabextract
 stages: [post-compromise]
+group: cred-dump
+order: 65
 targets: [linux, windows]
 category: Pulling hashes out of Kerberos keytab files
 platforms: [linux]

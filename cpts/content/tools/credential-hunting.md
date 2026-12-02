@@ -3,6 +3,8 @@ tool: Credential hunting
 slug: credential-hunting
 kind: technique
 stages: [post-compromise]
+group: cred-dump
+order: 50
 targets: [windows, linux]
 category: Finding passwords already on the box
 platforms: [windows, linux]

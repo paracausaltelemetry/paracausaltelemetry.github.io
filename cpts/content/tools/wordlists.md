@@ -3,6 +3,8 @@ tool: Wordlists and rules
 slug: wordlists
 kind: technique
 stages: [misc]
+group: cracking
+order: 20
 targets: [windows, linux]
 category: Crafting lists tuned to the target
 platforms: [linux]

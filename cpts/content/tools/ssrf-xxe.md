@@ -3,6 +3,8 @@ tool: SSRF and XXE
 slug: ssrf-xxe
 kind: technique
 stages: [pre-compromise]
+group: web
+order: 85
 targets: [windows, linux]
 category: Injection beyond the shell
 platforms: [web]

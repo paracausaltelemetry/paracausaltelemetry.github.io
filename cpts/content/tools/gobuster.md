@@ -2,6 +2,8 @@
 tool: Gobuster
 slug: gobuster
 stages: [pre-compromise]
+group: web
+order: 30
 targets: [windows, linux]
 category: Web content discovery
 platforms: [linux, web]

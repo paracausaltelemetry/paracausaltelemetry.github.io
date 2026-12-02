@@ -2,6 +2,8 @@
 tool: wget
 slug: wget
 stages: [misc]
+group: file-transfer
+order: 70
 targets: [linux]
 category: Downloading and mirroring over HTTP/FTP
 platforms: [linux]

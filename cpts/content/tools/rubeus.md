@@ -3,6 +3,8 @@ tool: Rubeus
 slug: rubeus
 kind: tool
 stages: [post-compromise]
+group: kerberos-adcs
+order: 10
 targets: [windows]
 category: Kerberos abuse toolkit (Windows)
 platforms: [windows]

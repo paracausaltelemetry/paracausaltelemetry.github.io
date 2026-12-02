@@ -29,8 +29,8 @@ const CONTENT = resolve(ROOT, "cpts", "content");
 const TOOLS = resolve(CONTENT, "tools");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "cpts20";
-const JS_V = "cpts9";
+const CSS_V = "cpts21";
+const JS_V = "cpts10";
 const errors = [];
 
 const esc = (value = "") => String(value)
@@ -45,6 +45,17 @@ const chain = JSON.parse(readFileSync(resolve(CONTENT, "stages.json"), "utf8"));
 const stages = chain.stages.slice().sort((a, b) => a.order - b.order);
 const stageIds = new Set(stages.map((s) => s.id));
 const stageById = new Map(stages.map((s) => [s.id, s]));
+// Each stage carries an ordered list of groups (the mid-level taxonomy within a
+// stage). A tile names one via `group:` and its position in the list is both
+// the render order of the group and part of the tile sort key.
+const groupIndex = new Map(); // `${stageId}:${groupId}` -> order within the stage
+const groupName = new Map();  // same key -> display name
+for (const stage of stages) {
+  (stage.groups || []).forEach((g, i) => {
+    groupIndex.set(`${stage.id}:${g.id}`, i);
+    groupName.set(`${stage.id}:${g.id}`, g.name);
+  });
+}
 
 /* ---------- frontmatter: a small, explicit subset (no YAML dependency) ----------
    key: value · key: [a, b] · references: lines of "- Label | https://url". */
@@ -109,12 +120,21 @@ const tools = readdirSync(TOOLS).filter((name) => name.endsWith(".md")).sort().m
   if (!toolTargets.length) errors.push(`${at}: at least one target OS is required (targets: [windows, linux])`);
   for (const t of toolTargets) if (!["windows", "linux"].includes(t)) errors.push(`${at}: unknown target "${t}" (expected windows or linux)`);
   for (const ref of data.references || []) if (!/^https:\/\//.test(ref.url || "")) errors.push(`${at}: reference "${ref.label}" needs an https URL`);
+  // `group:` places the tile within its (first) stage; it must be one of that
+  // stage's declared groups. `order:` sequences tiles inside a group.
+  const primaryStage = toolStages[0];
+  const group = (data.group || "").trim();
+  if (!group) errors.push(`${at}: a group is required (group: <id from the stage's groups>)`);
+  else if (primaryStage && !groupIndex.has(`${primaryStage}:${group}`)) errors.push(`${at}: group "${group}" is not a group of stage "${primaryStage}"`);
+  const order = Number.isFinite(Number(data.order)) ? Number(data.order) : 100;
   const tool = {
     slug: data.slug || slugFromFile,
     tool: data.tool || slugFromFile,
     category: data.category || "",
     summary: data.summary || "",
     stages: toolStages,
+    group,
+    order,
     kind: data.kind === "technique" ? "technique" : "tool",
     targets: toolTargets,
     platforms: data.platforms || [],
@@ -129,8 +149,12 @@ const tools = readdirSync(TOOLS).filter((name) => name.endsWith(".md")).sort().m
   tool.headings = rendered.headings;
   return tool;
 }).sort((a, b) => {
-  const order = (t) => Math.min(...t.stages.map((s) => stageById.get(s)?.order ?? 99));
-  return order(a) - order(b) || a.tool.localeCompare(b.tool);
+  const stageOrder = (t) => stageById.get(t.stages[0])?.order ?? 99;
+  const grpOrder = (t) => groupIndex.get(`${t.stages[0]}:${t.group}`) ?? 99;
+  return stageOrder(a) - stageOrder(b)
+    || grpOrder(a) - grpOrder(b)
+    || a.order - b.order
+    || a.tool.localeCompare(b.tool);
 });
 
 if (!tools.length) errors.push("cpts/content/tools: no tool notes found");
@@ -200,8 +224,9 @@ for (const t of TECHNIQUES) for (const slug of t.tools) {
 
 const toolCard = (tool) => {
   const stageNames = tool.stages.map((s) => stageById.get(s)?.short || s);
+  const groupLabel = groupName.get(`${tool.stages[0]}:${tool.group}`) || "";
   const techs = techByTool.get(tool.slug) || [];
-  const searchKey = [tool.tool, tool.category, tool.kind, ...tool.targets, ...tool.tags, ...tool.services, ...tool.ports, ...stageNames, ...tool.attack, ...techs]
+  const searchKey = [tool.tool, tool.category, tool.kind, ...tool.targets, ...tool.tags, ...tool.services, ...tool.ports, ...stageNames, groupLabel, ...tool.attack, ...techs]
     .join(" ").toLowerCase();
   const chips = [
     ...tool.services.filter((s) => s !== "all").map((s) => chip(s, "service")),
@@ -212,7 +237,7 @@ const toolCard = (tool) => {
   const kindBadge = tool.kind === "technique" ? `<span class="cpts-kind">Technique</span>` : "";
   const refs = tool.references.length ? `<footer class="cpts-tool-foot"><span class="cpts-sources-label">References</span>${tool.references.map((r) => `<a class="cpts-source-link" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join("")}</footer>` : "";
   const attack = tool.attack.length ? `<p class="cpts-attack">MITRE ATT&amp;CK: ${tool.attack.map((id) => `<a href="https://attack.mitre.org/techniques/${esc(id.replace(/\./g, "/"))}/" target="_blank" rel="noopener">${esc(id)}</a>`).join(" · ")}</p>` : "";
-  return `<article class="cpts-tool${tool.kind === "technique" ? " is-technique" : ""}" id="tool-${esc(tool.slug)}" data-stages="${esc(tool.stages.join(" "))}" data-ports="${esc(panelPortsFor(tool).join(" "))}" data-search="${esc(searchKey)}">
+  return `<article class="cpts-tool${tool.kind === "technique" ? " is-technique" : ""}" id="tool-${esc(tool.slug)}" data-stages="${esc(tool.stages.join(" "))}" data-os="${esc(tool.targets.join(" "))}" data-ports="${esc(panelPortsFor(tool).join(" "))}" data-search="${esc(searchKey)}">
           <details>
             <summary class="cpts-card">
               <span class="cpts-card-top">
@@ -234,19 +259,30 @@ const toolCard = (tool) => {
         </article>`;
 };
 
-// A tool is placed under its single stage; each renders exactly once and ids
-// stay unique.
+// A tool is placed under its single stage, then under one group within that
+// stage; each renders exactly once and ids stay unique. Groups render in the
+// order they are declared in stages.json; a group with no tiles is skipped.
+const groupBlock = (stage, group) => {
+  const list = tools.filter((t) => t.stages[0] === stage.id && t.group === group.id);
+  if (!list.length) return "";
+  const gid = `group-${esc(stage.id)}-${esc(group.id)}`;
+  return `<section class="cpts-group" id="${gid}" aria-labelledby="${gid}-title" data-group="${esc(group.id)}">
+          <h3 class="cpts-group-head" id="${gid}-title">${esc(group.name)} <span class="cpts-group-count">${list.length}</span></h3>
+          <div class="cpts-tools">
+            ${list.map(toolCard).join("\n            ")}
+          </div>
+        </section>`;
+};
 const stageSection = (stage) => {
-  const list = tools.filter((t) => t.stages[0] === stage.id);
+  const groups = stage.groups || [];
+  const blocks = groups.map((g) => groupBlock(stage, g)).filter(Boolean);
   return `<section class="cpts-stage" id="stage-${esc(stage.id)}" aria-labelledby="stage-${esc(stage.id)}-title" data-stage="${esc(stage.id)}">
         <header class="cpts-stage-head">
           <span class="cpts-stage-order">Stage ${stage.order}</span>
           <h2 id="stage-${esc(stage.id)}-title">${esc(stage.name)}</h2>
           <p class="cpts-stage-blurb">${esc(stage.blurb)}</p>
         </header>
-        <div class="cpts-tools">
-          ${list.length ? list.map(toolCard).join("\n          ") : `<p class="cpts-stage-empty">No tools documented for this stage yet.</p>`}
-        </div>
+        ${blocks.length ? blocks.join("\n        ") : `<p class="cpts-stage-empty">No tools documented for this stage yet.</p>`}
       </section>`;
 };
 
@@ -316,6 +352,12 @@ const page = () => {
           </div>
           <p class="cpts-search-hint" id="cpts-port-hint" hidden></p>
         </div>
+        <div class="cpts-os-filter" id="cpts-os-filter" role="group" aria-label="Filter by target operating system">
+          <span class="cpts-os-filter-label">Target OS</span>
+          <button type="button" class="cpts-os-chip" data-os="all" aria-pressed="true">All</button>
+          <button type="button" class="cpts-os-chip" data-os="windows" aria-pressed="false">Windows</button>
+          <button type="button" class="cpts-os-chip" data-os="linux" aria-pressed="false">Linux</button>
+        </div>
         <div class="cpts-targets" id="cpts-targets">
           <p class="cpts-targets-label">Fill your targets <span class="cpts-targets-hint">(swapped into every command, saved on this device)</span></p>
           <div class="cpts-targets-row">
@@ -351,6 +393,16 @@ const paletteEntries = () => {
       detail: stage.blurb, href: `/cpts/#stage-${stage.id}`,
       terms: ["cpts", stage.name.toLowerCase(), stage.short.toLowerCase()]
     });
+    for (const group of stage.groups || []) {
+      const count = tools.filter((t) => t.stages[0] === stage.id && t.group === group.id).length;
+      if (!count) continue;
+      entries.push({
+        label: `CPTS: ${group.name}`, type: "CPTS group",
+        detail: `${count} tool${count === 1 ? "" : "s"} — ${stage.name}`,
+        href: `/cpts/#group-${stage.id}-${group.id}`,
+        terms: ["cpts", group.name.toLowerCase(), stage.name.toLowerCase()]
+      });
+    }
   }
   for (const tool of tools) {
     entries.push({

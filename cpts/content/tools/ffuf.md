@@ -2,6 +2,8 @@
 tool: ffuf
 slug: ffuf
 stages: [pre-compromise]
+group: web
+order: 40
 targets: [windows, linux]
 category: Web fuzzing
 platforms: [linux, web]

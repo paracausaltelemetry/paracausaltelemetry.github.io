@@ -2,6 +2,8 @@
 tool: Nmap
 slug: nmap
 stages: [pre-compromise]
+group: scanning
+order: 10
 targets: [windows, linux]
 category: Network scanning
 platforms: [linux, network]

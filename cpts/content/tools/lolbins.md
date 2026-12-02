@@ -3,6 +3,8 @@ tool: Living off the land (LOLBAS / GTFOBins)
 slug: lolbins
 kind: technique
 stages: [misc]
+group: file-transfer
+order: 50
 targets: [windows, linux]
 category: Transfers with trusted built-in binaries
 platforms: [windows, linux]

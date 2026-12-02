@@ -3,6 +3,8 @@ tool: File transfer (web, SMB, FTP)
 slug: file-transfer
 kind: technique
 stages: [misc]
+group: file-transfer
+order: 10
 targets: [windows, linux]
 category: Getting files on and off a host
 platforms: [windows, linux]
