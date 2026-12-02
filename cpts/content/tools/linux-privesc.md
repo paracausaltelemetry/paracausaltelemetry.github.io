@@ -8,7 +8,7 @@ category: Local root on Linux
 platforms: [linux]
 services: []
 ports: []
-tags: [privilege-escalation, enumeration, sudo, suid, cron, capabilities, kernel, ssh-keys, writable-files, path, gtfobins, wildcard, restricted-shell, rbash, credential-hunting, strace, lxd, docker, groups, ld-preload, kubernetes, kubelet, docker-socket, container-escape, logrotate, race-condition, symlink, nfs, shared-object, runpath, python-hijacking, pythonpath, tmux, traffic-capture]
+tags: [privilege-escalation, enumeration, sudo, suid, cron, capabilities, kernel, ssh-keys, writable-files, path, gtfobins, wildcard, restricted-shell, rbash, credential-hunting, strace, lxd, docker, groups, ld-preload, kubernetes, kubelet, docker-socket, container-escape, logrotate, race-condition, symlink, nfs, shared-object, runpath, python-hijacking, pythonpath, tmux, traffic-capture, pkexec, polkit, netfilter, dirtypipe, lynis, hardening]
 attack: [T1548.001, T1068, T1053.003, T1574.007, T1552.001, T1083, T1548.003, T1611, T1610, T1613, T1574.006, T1040]
 summary: The checks that turn a user shell into root: sudo rights, SUID binaries, cron jobs, capabilities, writable files and PATH. Run the enumeration, then exploit the one good finding.
 references:
@@ -143,6 +143,7 @@ sudo tcpdump -ln -i eth0 -w /dev/null -W 1 -G 1 -z /tmp/.x -Z root   # fires /tm
 ```
 
 - **A relative path in the rule** — if the rule names `cat` not `/bin/cat`, combine it with **PATH abuse** (below): drop a malicious `cat` in a directory you control, then run the sudo command.
+- **A known sudo CVE** — on sudo < 1.8.28 any allowed command runs as root through the policy bypass `sudo -u#-1 <cmd>` (CVE-2019-14287: the user ID `-1` wraps to `0`). Independently, sudo ≤ 1.9.5p2 falls to Baron Samedit (CVE-2021-3156) and `pkexec` to PwnKit (CVE-2021-4034) — neither needs a sudo rule (see **Vulnerable service versions**).
 
 Check `env_keep` in the `sudo -l` header too: if `LD_PRELOAD` or `LD_LIBRARY_PATH` survives, you can load your own shared object into an allowed command — see **Shared library hijacking**. Likewise a `python3` sudo rule hands you **Python library hijacking**. Always give binaries their absolute path in sudoers and grant rights sparingly — the opposite is what you are hunting for.
 
@@ -311,7 +312,7 @@ uname -a; cat /etc/os-release           # kernel release + distro -> the search 
 searchsploit linux kernel <version>     # or Google "<kernel version> exploit"
 ```
 
-Dirty COW (CVE-2016-5195) and DirtyPipe (CVE-2022-0847) are the famous write-primitive examples; [linux-exploit-suggester](/cpts/#tool-linux-exploit-suggester) maps a kernel to candidate exploits. Compile on a matching kernel where you can (`gcc exploit.c -o x`), confirm the version really is in range, and exhaust the configuration wins above first.
+Dirty COW (CVE-2016-5195), DirtyPipe (CVE-2022-0847, write to any readable file — overwrite `/etc/passwd` or hijack a SUID binary) and the Netfilter / `nf_tables` use-after-frees (CVE-2021-22555, CVE-2022-25636, CVE-2023-32233) are the well-known examples; [linux-exploit-suggester](/cpts/#tool-linux-exploit-suggester) maps a kernel to candidate exploits. Compile on a matching kernel where you can (`gcc exploit.c -o x`), confirm the version really is in range, and exhaust the configuration wins above first — these are the ones most likely to panic the box.
 
 ## NFS no_root_squash
 
@@ -401,3 +402,5 @@ Once out, repair the environment so the rest of your tooling works: `export PATH
 ## Notes
 
 Always check [GTFOBins](https://gtfobins.github.io/) for a sudo or SUID binary you find: it lists the exact escape. Prefer a config win (sudo, cron, SUID, capability) over a kernel exploit, which can crash the box. Confirm you are root (`id`) and note the exact path for the report.
+
+For the report's remediation side, the fixes mirror the findings: patch the kernel, sudo and polkit; set absolute paths in every sudoers and cron entry; keep custom libraries, logs and credential files out of user-writable locations; drop unneeded SUID bits, packages and group memberships; and consider SELinux/AppArmor. [Lynis](https://github.com/CISOfy/lynis) (`lynis audit system`) baselines most of this automatically and gives each finding a control ID to cite.
