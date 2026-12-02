@@ -3,6 +3,8 @@ tool: SNMP enumeration
 slug: snmp-enum
 kind: technique
 stages: [pre-compromise]
+group: service-enum
+order: 50
 targets: [windows, linux]
 category: Community strings on 161/udp
 platforms: [linux, network]

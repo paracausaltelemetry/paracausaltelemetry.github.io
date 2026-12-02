@@ -2,6 +2,8 @@
 tool: msfvenom
 slug: msfvenom
 stages: [misc]
+group: payloads
+order: 10
 targets: [windows, linux]
 category: Payload generation
 platforms: [linux, windows, web]

@@ -3,6 +3,8 @@ tool: Login brute-forcing
 slug: brute-forcing
 kind: technique
 stages: [pre-compromise]
+group: cred-attacks
+order: 10
 targets: [windows, linux]
 category: Guessing credentials against a live login
 platforms: [network, web]

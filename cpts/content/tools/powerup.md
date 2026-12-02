@@ -2,6 +2,8 @@
 tool: PowerUp / SharpUp
 slug: powerup
 stages: [post-compromise]
+group: privesc
+order: 20
 targets: [windows]
 category: Windows privilege-escalation checks
 platforms: [windows]

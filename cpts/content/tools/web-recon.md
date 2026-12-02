@@ -3,6 +3,8 @@ tool: Web recon and fingerprinting
 slug: web-recon
 kind: technique
 stages: [pre-compromise]
+group: web
+order: 10
 targets: [windows, linux]
 category: Identify the stack before you attack it
 platforms: [web, linux]

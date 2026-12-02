@@ -2,6 +2,8 @@
 tool: feroxbuster
 slug: feroxbuster
 stages: [pre-compromise]
+group: web
+order: 35
 targets: [windows, linux]
 category: Recursive web content discovery
 platforms: [linux, web]

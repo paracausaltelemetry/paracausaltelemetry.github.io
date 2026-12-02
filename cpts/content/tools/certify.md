@@ -2,6 +2,8 @@
 tool: Certify
 slug: certify
 stages: [post-compromise]
+group: kerberos-adcs
+order: 30
 targets: [windows]
 category: AD CS enumeration and abuse (Windows)
 platforms: [windows]

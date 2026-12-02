@@ -2,6 +2,8 @@
 tool: Linikatz
 slug: linikatz
 stages: [post-compromise]
+group: cred-dump
+order: 75
 targets: [linux, windows]
 category: Mimikatz for domain-joined UNIX
 platforms: [linux]

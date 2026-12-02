@@ -2,6 +2,8 @@
 tool: Kerbrute
 slug: kerbrute
 stages: [pre-compromise]
+group: ad-enum
+order: 50
 targets: [windows]
 category: Kerberos user enumeration and spraying
 platforms: [linux, network]

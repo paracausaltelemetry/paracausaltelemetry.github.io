@@ -3,6 +3,8 @@ tool: File transfer with code
 slug: transfer-with-code
 kind: technique
 stages: [misc]
+group: file-transfer
+order: 30
 targets: [windows, linux]
 category: Download and upload with a language runtime
 platforms: [linux, windows]

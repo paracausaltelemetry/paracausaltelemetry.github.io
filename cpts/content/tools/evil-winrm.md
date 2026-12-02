@@ -2,6 +2,8 @@
 tool: Evil-WinRM
 slug: evil-winrm
 stages: [post-compromise]
+group: lateral
+order: 20
 targets: [windows]
 category: Remote access (WinRM)
 platforms: [linux, windows]

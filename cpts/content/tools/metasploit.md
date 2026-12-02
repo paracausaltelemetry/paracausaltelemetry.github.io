@@ -2,6 +2,8 @@
 tool: Metasploit Framework
 slug: metasploit
 stages: [misc]
+group: payloads
+order: 20
 targets: [windows, linux]
 category: Exploitation framework
 platforms: [linux, windows, network]

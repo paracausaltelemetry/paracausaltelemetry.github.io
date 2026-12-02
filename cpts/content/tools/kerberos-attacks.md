@@ -3,6 +3,8 @@ tool: Kerberos attacks
 slug: kerberos-attacks
 kind: technique
 stages: [pre-compromise]
+group: ad-enum
+order: 55
 targets: [windows]
 category: Roasting, delegation and ticket abuse
 platforms: [windows, network]

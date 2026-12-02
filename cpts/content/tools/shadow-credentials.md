@@ -3,6 +3,8 @@ tool: Shadow Credentials
 slug: shadow-credentials
 kind: technique
 stages: [post-compromise]
+group: kerberos-adcs
+order: 20
 targets: [windows]
 category: Account takeover via msDS-KeyCredentialLink
 platforms: [linux]

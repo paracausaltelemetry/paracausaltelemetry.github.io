@@ -2,6 +2,8 @@
 tool: BloodHound
 slug: bloodhound
 stages: [pre-compromise]
+group: ad-enum
+order: 40
 targets: [windows]
 category: Active Directory attack paths
 platforms: [windows, linux, network]

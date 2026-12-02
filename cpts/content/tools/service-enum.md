@@ -3,6 +3,8 @@ tool: Service enumeration
 slug: service-enum
 kind: technique
 stages: [pre-compromise]
+group: service-enum
+order: 10
 targets: [windows, linux]
 category: Port by port enumeration cheat sheet
 platforms: [linux, network]

@@ -2,6 +2,8 @@
 tool: Snaffler
 slug: snaffler
 stages: [post-compromise]
+group: cred-dump
+order: 55
 targets: [windows]
 category: Hunting secrets across domain shares
 platforms: [windows]

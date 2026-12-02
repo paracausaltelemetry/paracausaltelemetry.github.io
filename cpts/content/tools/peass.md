@@ -2,6 +2,8 @@
 tool: PEASS-ng (linPEAS / winPEAS)
 slug: peass
 stages: [post-compromise]
+group: host-enum
+order: 10
 targets: [windows, linux]
 category: Privilege escalation enumeration
 platforms: [linux, windows]

@@ -2,6 +2,8 @@
 tool: ligolo-ng
 slug: ligolo-ng
 stages: [misc]
+group: tunnelling
+order: 30
 targets: [windows, linux]
 category: Tunnelling and pivoting
 platforms: [linux, windows, network]

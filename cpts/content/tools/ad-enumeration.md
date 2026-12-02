@@ -3,6 +3,8 @@ tool: Active Directory enumeration
 slug: ad-enumeration
 kind: technique
 stages: [pre-compromise]
+group: ad-enum
+order: 10
 targets: [windows]
 category: Mapping the domain
 platforms: [windows, network]

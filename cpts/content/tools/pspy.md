@@ -2,6 +2,8 @@
 tool: pspy
 slug: pspy
 stages: [post-compromise]
+group: host-enum
+order: 30
 targets: [linux]
 category: Watching processes and cron without root
 platforms: [linux]

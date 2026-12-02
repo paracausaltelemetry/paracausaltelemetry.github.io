@@ -2,6 +2,8 @@
 tool: mimipenguin
 slug: mimipenguin
 stages: [post-compromise]
+group: cred-dump
+order: 70
 targets: [linux]
 category: Dumping cleartext credentials from Linux memory
 platforms: [linux]

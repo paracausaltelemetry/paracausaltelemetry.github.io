@@ -2,6 +2,8 @@
 tool: smtp-user-enum
 slug: smtp-user-enum
 stages: [pre-compromise]
+group: service-enum
+order: 55
 targets: [windows, linux]
 category: Validating usernames over SMTP
 platforms: [linux, network]

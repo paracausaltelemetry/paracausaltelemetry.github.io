@@ -2,6 +2,8 @@
 tool: PowerView
 slug: powerview
 stages: [post-compromise]
+group: host-enum
+order: 40
 targets: [windows]
 category: AD situational awareness from a Windows host
 platforms: [windows]

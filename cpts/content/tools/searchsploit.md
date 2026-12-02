@@ -2,6 +2,8 @@
 tool: SearchSploit
 slug: searchsploit
 stages: [pre-compromise]
+group: foothold
+order: 50
 targets: [windows, linux]
 category: Exploit lookup (Exploit-DB)
 platforms: [linux]

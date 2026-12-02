@@ -3,6 +3,8 @@ tool: Pivoting and tunnelling
 slug: pivoting
 kind: technique
 stages: [misc]
+group: tunnelling
+order: 10
 targets: [windows, linux]
 category: Reaching an internal network through a foothold
 platforms: [linux, windows, network]

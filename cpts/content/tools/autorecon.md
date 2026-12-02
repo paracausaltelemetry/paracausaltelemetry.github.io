@@ -2,6 +2,8 @@
 tool: AutoRecon
 slug: autorecon
 stages: [pre-compromise]
+group: scanning
+order: 30
 targets: [windows, linux]
 category: Automated recon orchestration
 platforms: [linux, network]

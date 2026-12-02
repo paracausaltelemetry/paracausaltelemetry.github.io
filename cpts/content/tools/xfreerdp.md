@@ -3,6 +3,8 @@ tool: xfreerdp
 slug: xfreerdp
 kind: tool
 stages: [post-compromise]
+group: lateral
+order: 30
 targets: [windows]
 category: RDP client (connect, Pass-the-Hash, mount)
 platforms: [linux, windows, network]

@@ -2,6 +2,8 @@
 tool: Chisel
 slug: chisel
 stages: [misc]
+group: tunnelling
+order: 20
 targets: [windows, linux]
 category: Tunnelling and pivoting
 platforms: [linux, windows, network]

@@ -3,6 +3,8 @@ tool: RDP access
 slug: rdp-access
 kind: technique
 stages: [post-compromise]
+group: lateral
+order: 40
 targets: [windows]
 category: Interactive access over 3389
 platforms: [linux, windows, network]

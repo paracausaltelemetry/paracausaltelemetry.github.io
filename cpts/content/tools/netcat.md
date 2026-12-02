@@ -2,6 +2,8 @@
 tool: netcat
 slug: netcat
 stages: [misc]
+group: shells
+order: 30
 targets: [windows, linux]
 category: The TCP/UDP swiss-army knife
 platforms: [linux, windows]

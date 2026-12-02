@@ -2,6 +2,8 @@
 tool: CUPP
 slug: cupp
 stages: [misc]
+group: cracking
+order: 30
 targets: [windows, linux]
 category: Profiling a person into a password list
 platforms: [linux]

@@ -2,6 +2,8 @@
 tool: Seatbelt
 slug: seatbelt
 stages: [post-compromise]
+group: host-enum
+order: 20
 targets: [windows]
 category: Windows host survey for post-exploitation
 platforms: [windows]

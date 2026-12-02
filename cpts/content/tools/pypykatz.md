@@ -2,6 +2,8 @@
 tool: pypykatz
 slug: pypykatz
 stages: [post-compromise]
+group: cred-dump
+order: 30
 targets: [windows]
 category: Parsing Windows secrets from dumps on Linux
 platforms: [linux]

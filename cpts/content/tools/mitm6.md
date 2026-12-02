@@ -2,6 +2,8 @@
 tool: mitm6
 slug: mitm6
 stages: [pre-compromise]
+group: foothold
+order: 20
 targets: [windows]
 category: IPv6 DNS takeover and relay
 platforms: [linux, network]

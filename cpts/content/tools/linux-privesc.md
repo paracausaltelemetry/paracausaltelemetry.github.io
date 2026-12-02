@@ -3,6 +3,8 @@ tool: Linux privilege escalation
 slug: linux-privesc
 kind: technique
 stages: [post-compromise]
+group: privesc
+order: 30
 targets: [linux]
 category: Local root on Linux
 platforms: [linux]

@@ -2,6 +2,8 @@
 tool: sshuttle
 slug: sshuttle
 stages: [misc]
+group: tunnelling
+order: 50
 targets: [linux]
 category: Tunnelling and pivoting
 platforms: [linux]

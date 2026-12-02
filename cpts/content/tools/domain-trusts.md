@@ -3,6 +3,8 @@ tool: Domain trust attacks
 slug: domain-trusts
 kind: technique
 stages: [post-compromise]
+group: lateral
+order: 50
 targets: [windows]
 category: Crossing domains and forests
 platforms: [windows, linux, network]

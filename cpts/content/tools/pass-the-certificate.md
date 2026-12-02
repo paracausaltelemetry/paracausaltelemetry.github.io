@@ -3,6 +3,8 @@ tool: Pass the Certificate
 slug: pass-the-certificate
 kind: technique
 stages: [post-compromise]
+group: kerberos-adcs
+order: 40
 targets: [windows]
 category: Turning an X.509 certificate into a Kerberos TGT
 platforms: [linux]

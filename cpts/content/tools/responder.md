@@ -2,6 +2,8 @@
 tool: Responder
 slug: responder
 stages: [pre-compromise]
+group: foothold
+order: 10
 targets: [windows]
 category: LLMNR/NBT-NS poisoning
 platforms: [linux, network]

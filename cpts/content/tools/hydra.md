@@ -2,6 +2,8 @@
 tool: Hydra
 slug: hydra
 stages: [pre-compromise]
+group: cred-attacks
+order: 20
 targets: [windows, linux]
 category: Credential attacks
 platforms: [linux, network]

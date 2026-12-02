@@ -2,6 +2,8 @@
 tool: Impacket
 slug: impacket
 stages: [post-compromise]
+group: lateral
+order: 10
 targets: [windows]
 category: Windows and AD protocol tooling
 platforms: [linux, windows, network]

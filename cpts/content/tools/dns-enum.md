@@ -3,6 +3,8 @@ tool: DNS enumeration
 slug: dns-enum
 kind: technique
 stages: [pre-compromise]
+group: service-enum
+order: 45
 targets: [windows, linux]
 category: Records, subdomains and zone transfers
 platforms: [linux, network]

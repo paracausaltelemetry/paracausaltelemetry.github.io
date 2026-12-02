@@ -2,6 +2,8 @@
 tool: Certipy
 slug: certipy
 stages: [pre-compromise]
+group: ad-enum
+order: 60
 targets: [windows]
 category: AD CS enumeration and abuse
 platforms: [linux]

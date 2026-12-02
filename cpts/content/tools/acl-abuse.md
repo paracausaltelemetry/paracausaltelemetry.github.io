@@ -3,6 +3,8 @@ tool: Active Directory ACL abuse
 slug: acl-abuse
 kind: technique
 stages: [post-compromise]
+group: ad-rights
+order: 10
 targets: [windows]
 category: Turning a BloodHound edge into access
 platforms: [windows, linux, network]
