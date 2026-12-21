@@ -5,6 +5,7 @@ import { renderMarkdown } from "../js/markdown.js?v=276fa973-th";
 import { carryEvidence, changedLines, parseTrack, solveLevel } from "./lib/breakpoint-levels.mjs";
 import { renderFooter, renderHeader } from "./lib/site-shell.mjs";
 import { SHARE_IMAGE } from "./lib/share-image.mjs";
+import { heatmapParts, launcherData, renderLauncher } from "./lib/launcher.mjs";
 
 /*
  * Breakpoint: a small code-editor game that teaches Python, Bash and
@@ -25,8 +26,8 @@ const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "bp4";
-const JS_V = "bp4";
-const DATA_V = "bp4";
+const JS_V = "bp5";
+const DATA_V = "bp5";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -40,7 +41,7 @@ const TRACKS = [
   // Mixed languages, so nothing is locked behind a language the player does not know.
   { id: "hunts", name: "Bug hunts", open: true, blurb: "Scripts that look right and are not. Find the bug or the security hole and fix it.", acts: { 1: "Wrong answers", 2: "Open doors", 3: "Cold cases" } },
   // Steps unlock in order inside a case; every case is open. Any of the three languages will do.
-  { id: "cases", name: "Investigations", unit: "Case", blurb: "Follow one incident from the first email to the final report, in any language.", acts: { 1: "The Thursday invoice" } }
+  { id: "cases", name: "Investigations", unit: "Case", blurb: "Work an incident step by step, from the first clue to the final report, in any language.", acts: { 1: "The Thursday invoice", 2: "The bookshop" } }
 ];
 const LANG = { python: { name: "Python", file: "main.py" }, bash: { name: "Bash", file: "main.sh" }, powershell: { name: "PowerShell", file: "main.ps1" } };
 const ACTS = { 1: "First shift", 2: "Core skills", 3: "Reading the logs", 4: "Building tools", 5: "Hunting", 6: "Malware lab", 7: "Hardening and response" };
@@ -141,7 +142,7 @@ const hero = ({ eyebrow, title, copy, actions = "" }) => `<section class="page-h
         </section>`;
 
 /* ---------- the game page ---------- */
-const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-index="${index}"><span class="bp-level-num">${String(index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
+const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-index="${index}"><span class="bp-level-num">${String(track.unit ? track.levels.slice(0, index + 1).filter((l) => l.act === level.act).length : index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
 const trackMap = (track) => {
   const byAct = new Map();
   track.levels.forEach((level, i) => { if (!byAct.has(level.act)) byAct.set(level.act, []); byAct.get(level.act).push([level, i]); });
@@ -149,7 +150,7 @@ const trackMap = (track) => {
             <h2 class="bp-visually-hidden" id="map-${track.id}-title">${esc(track.name)} levels</h2>
             ${[...byAct].map(([act, list]) => `<div class="bp-act">
               <h3 class="bp-act-title"><span>${track.unit || "Act"} ${act}</span> ${esc((track.acts || ACTS)[act] || "")}</h3>
-              <ol class="bp-levels" start="${list[0][1] + 1}">
+              <ol class="bp-levels" start="${track.unit ? 1 : list[0][1] + 1}">
                 ${list.map(([level, i]) => levelButton(track, level, i)).join("\n                ")}
               </ol>
             </div>`).join("\n            ")}
@@ -295,17 +296,13 @@ const paletteEntries = () => {
   return { schemaVersion: 1, entries };
 };
 
-/* ---------- homepage #breakpoint cards, between the markers in index.html ---------- */
-const trackCard = (t) => `<a class="actor-card" href="/breakpoint/#${t.id}">
-              <span class="actor-card-kicker">${t.levels.length} levels</span>
-              <strong>${esc(t.name)}</strong>
-              <p>${esc(t.blurb)}</p>
-            </a>`;
+/* ---------- homepage launcher, between the markers in index.html ---------- */
+const heatmap = heatmapParts(ROOT);
 const homepage = () => {
   const current = readFileSync(resolve(ROOT, "index.html"), "utf8").replace(/\r\n/g, "\n");
-  const marker = /(<!-- breakpoint:start -->)[\s\S]*?(\n *<!-- breakpoint:end -->)/;
-  if (!marker.test(current)) throw new Error("index.html: breakpoint markers not found");
-  return current.replace(marker, (_, start, end) => `${start}\n          <div class="actor-grid">\n            ${tracks.map(trackCard).join("\n            ")}\n          </div>${end}`);
+  const marker = /(<!-- launcher:start -->)[\s\S]*?(\n *<!-- launcher:end -->)/;
+  if (!marker.test(current)) throw new Error("index.html: launcher markers not found");
+  return current.replace(marker, (_, start, end) => `${start}\n          ${renderLauncher(tracks, heatmap)}${end}`);
 };
 
 /* ---------- write or check ---------- */
@@ -313,6 +310,7 @@ const outputs = [
   ["index.html", homepage()],
   ["breakpoint/index.html", gamePage()],
   ["breakpoint/manual/index.html", manualPage()],
+  ["breakpoint/launcher.json", `${JSON.stringify(launcherData(tracks, heatmap))}\n`],
   ["breakpoint/index.json", `${JSON.stringify(paletteEntries())}\n`],
   ...tracks.map((t) => [`breakpoint/levels/${t.id}.json`, `${JSON.stringify(levelData(t))}\n`])
 ];

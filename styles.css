@@ -622,52 +622,6 @@ body.light-mode .hero-dither {
   max-width: 52rem;
 }
 
-/* Corner link to the Operation Heatmap OSINT exercise (/activity/):
-   a quiet bordered chip pinned bottom-right of the hero card. */
-.hero-exercise {
-  position: absolute;
-  right: clamp(0.9rem, 2vw, 1.4rem);
-  bottom: clamp(0.9rem, 2vw, 1.4rem);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 2.75rem;
-  padding: 0.55rem 0.95rem;
-  border: 1px solid var(--line-strong);
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 500;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: border-color 180ms ease, background-color 180ms ease;
-}
-
-.hero-exercise svg {
-  width: 1.15rem;
-  height: 1.15rem;
-  flex: none;
-}
-
-.hero-exercise:hover,
-.hero-exercise:focus-visible {
-  border-color: var(--text);
-  background: var(--bg);
-}
-
-@media (max-width: 520px) {
-  .hero-exercise {
-    min-width: 2.75rem;
-    justify-content: center;
-    padding: 0.55rem;
-  }
-
-  .hero-exercise span {
-    display: none;
-  }
-}
-
 .hero-cta h1 {
   font-size: clamp(3rem, 7.5vw, 6rem);
   line-height: 1.02;
@@ -692,13 +646,151 @@ body.light-mode .hero-dither {
   transform: translateX(4px);
 }
 
-/* ── Observer launch ─────────────────────────────────────────
-   A search box, not an app: the catalogue is megabytes, so the homepage only
-   hands a query to /observer/. Plain <form> semantics, so it still works with
-   scripting off. */
-.observer-launch {
+/* ── Launcher ───────────────────────────────────────────────
+   One panel for the games, the exercise and Observer. Panels share a grid cell,
+   so the box keeps its height as the choice changes. Without scripting they
+   stack, and the list on the left jumps to them. */
+.launch {
+  display: grid;
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
   border: 1px solid var(--line-strong);
-  padding: clamp(1.15rem, 2.4vw, 1.75rem);
+  background: var(--surface);
+}
+
+.launch-list {
+  display: grid;
+  align-content: start;
+  padding: 0.5rem 0;
+  border-right: 1px solid var(--line-strong);
+}
+
+.launch-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border-left: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 500;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.launch-list a:hover {
+  color: var(--text);
+}
+
+.launch-list a[aria-selected="true"] {
+  border-left-color: var(--accent-blue);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  color: var(--text);
+}
+
+.launch-list a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.launch-count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.launch-panels {
+  display: grid;
+}
+
+.launch-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+@media (scripting: enabled) {
+  .launch-panel {
+    grid-area: 1 / 1;
+  }
+
+  .launch[data-ready] .launch-panel:not(.is-active),
+  .launch:not([data-ready]) .launch-panel:not(:first-child) {
+    visibility: hidden;
+  }
+}
+
+.launch-panel > * {
+  margin: 0;
+}
+
+.launch-kicker,
+.launch-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.launch-panel h3 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.launch-blurb {
+  max-width: 34rem;
+  margin: 0.8rem 0 1.75rem;
+}
+
+/* One cell per level, filled from the left. */
+.launch-bar {
+  --cell: calc(100% / var(--n));
+  height: 0.6rem;
+  margin-top: auto;
+  background: linear-gradient(var(--accent-blue) 0 0) 0 0 / calc(var(--done, 0) * 100%) 100% no-repeat var(--line-strong);
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 2px), transparent 0) 0 0 / var(--cell) 100% round;
+  mask: linear-gradient(90deg, #000 calc(100% - 2px), transparent 0) 0 0 / var(--cell) 100% round;
+}
+
+.launch-status {
+  margin-top: 0.7rem;
+}
+
+.launch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 760px) {
+  .launch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .launch-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .launch-list a {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 3.6rem;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .launch-list a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.observer-launch {
+  margin-top: auto;
 }
 
 .observer-launch-label {
@@ -3291,7 +3383,7 @@ body.mobile-lite .site-footer {
       max(var(--gutter), env(safe-area-inset-right))
       2.55rem
       max(var(--gutter), env(safe-area-inset-left));
-    scroll-margin-top: 1rem;
+    scroll-margin-top: calc(var(--header-offset, var(--header-height)) + 1rem);
   }
 
   body.mobile-lite .site-footer {
@@ -3715,6 +3807,7 @@ hence the extra
   .writeup-viewer-pagination,
   .writeup-code-copy,
   .latest-section,
+  .launch-section,
   .observer-section,
   .actors-section {
     display: none !important;

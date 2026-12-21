@@ -50,7 +50,7 @@ def check_protected_home_hero_and_sequence(browser: Browser) -> None:
     assert copy.locator(":scope > .hero-actions#hero-actions").count() == 1
     assert copy.locator("#hero-actions > a").all_text_contents() == [
         "Read writeups",
-        "Search Observer",
+        "Launch",
     ]
 
     card_box = card.bounding_box()
@@ -69,11 +69,11 @@ def check_protected_home_hero_and_sequence(browser: Browser) -> None:
     section_ids = page.locator("main#top > section.section").evaluate_all(
         "sections => sections.map(section => section.id)"
     )
-    assert section_ids == ["latest", "observer", "threat-actors", "talks", "field-guides", "cpts", "breakpoint"]
+    assert section_ids == ["launch", "latest", "threat-actors", "talks", "field-guides", "cpts"]
 
     # Observer is a plain form that hands a query to /observer/: nothing of the
     # catalogue is fetched here, so the homepage stays light.
-    launch = page.locator("#observer form.observer-launch")
+    launch = page.locator("#launch form.observer-launch")
     assert launch.get_attribute("action") == "/observer/"
     assert launch.get_attribute("method") == "get"
     assert launch.locator("input[name='q']").count() == 1
@@ -98,6 +98,53 @@ def check_protected_home_hero_and_sequence(browser: Browser) -> None:
     ).count() == 0
     assert page.locator(".tools-teaser-section, .presence-section").count() == 0
     assert_core_navigation(page, "Home")
+    assert_no_overflow(page)
+    context.close()
+
+
+def check_launcher(browser: Browser) -> None:
+    """One panel for Breakpoint, Heatmap and Observer, with saved progress."""
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    page.goto(f"{BASE_URL}/", wait_until="networkidle")
+    tabs = page.locator("#launcher [role=tab]")
+    assert tabs.locator("span:first-child").all_text_contents() == [
+        "Investigations", "Bug hunts", "Python", "Bash", "PowerShell", "Operation Heatmap", "Observer",
+    ]
+    active = page.locator("#launcher [role=tabpanel].is-active")
+    assert active.locator("h3").inner_text() == "Investigations"
+    height = page.locator("#launcher").bounding_box()["height"]
+    tabs.first.focus()
+    page.keyboard.press("ArrowUp")
+    assert active.locator("h3").inner_text() == "Observer"
+    assert page.locator("#launcher").bounding_box()["height"] == height
+    page.keyboard.press("Home")
+    assert active.locator("h3").inner_text() == "Investigations"
+
+    # The launcher and the exercise must agree on the number of tasks.
+    page.goto(f"{BASE_URL}/activity/", wait_until="networkidle")
+    total = page.locator("[data-tq-count]").first.inner_text().split("/")[1]
+    page.evaluate("""() => {
+        localStorage.setItem("breakpoint:v1", JSON.stringify({ track: "bash", solved: { "sh-01": {}, "sh-02": {} } }));
+        localStorage.setItem("pt_heatmap_q", JSON.stringify({ state: { name: "a", x: "b" }, done: { name: "a", x: "old" } }));
+        localStorage.setItem("pt_heatmap_q3", JSON.stringify({ state: { bonus: "a" }, done: { bonus: "a" } }));
+    }""")
+    page.goto(f"{BASE_URL}/", wait_until="networkidle")
+    assert active.locator("h3").inner_text() == "Bash"
+    assert active.locator("[data-go]").inner_text() == "Continue"
+    assert active.locator("[data-go]").get_attribute("href") == "/breakpoint/#sh-03"
+    assert page.locator('[data-launch="heatmap"] .launch-count').inner_text() == f"1/{total}"
+    page.locator('[data-launch="heatmap"]').click()
+    assert active.locator("[data-go]").get_attribute("href") == "/activity/#part-1"
+    context.close()
+
+    # On a phone the hero's Launch button lands clear of the sticky header.
+    context = browser.new_context(viewport={"width": 375, "height": 812}, reduced_motion="reduce")
+    page = context.new_page()
+    page.goto(f"{BASE_URL}/", wait_until="networkidle")
+    page.locator("#hero-actions > a", has_text="Launch").click()
+    page.wait_for_timeout(1200)
+    assert page.locator("#launch-title").bounding_box()["y"] >= page.locator(".site-header").bounding_box()["height"]
     assert_no_overflow(page)
     context.close()
 
@@ -272,9 +319,9 @@ def check_no_javascript_navigation(browser: Browser) -> None:
     assert_no_overflow(page)
 
     # The Observer form is plain HTML, so it still reaches the results page.
-    page.goto(f"{BASE_URL}/#observer", wait_until="networkidle")
+    page.goto(f"{BASE_URL}/#launch", wait_until="networkidle")
     page.locator("#observer-q").fill("4625")
-    page.locator("#observer form.observer-launch button[type=submit]").click()
+    page.locator("#launch form.observer-launch button[type=submit]").click()
     page.wait_for_url("**/observer/?q=4625")
     context.close()
 
@@ -283,6 +330,7 @@ def main() -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         check_protected_home_hero_and_sequence(browser)
+        check_launcher(browser)
         check_navigation_states(browser)
         check_writeup_article_reading(browser)
         check_writeup_article_theme_toggle(browser)

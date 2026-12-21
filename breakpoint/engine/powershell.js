@@ -1,11 +1,11 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp4";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp4";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp4";
-import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp4";
-import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp4";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp5";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp5";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp5";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp5";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp5";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }
@@ -449,7 +449,7 @@ export class Interp {
       case "match": case "notmatch": {
         const re = netRegex(toStr(b), flags);
         if (Array.isArray(a)) return a.filter((x) => re.test(toStr(x)) === (op === "match"));
-        const m = re.exec(toStr(a)); if (m && op === "match") this.setMatches(m, scope); return Boolean(m) === (op === "match");
+        const m = re.exec(toStr(a)); if (m) this.setMatches(m, scope); return Boolean(m) === (op === "match");
       }
       case "replace": { const [pat, rep = ""] = asList(b); const re = netRegex(toStr(pat), `g${flags}`); const sub = (x) => toStr(x).replace(re, (...m) => (rep instanceof ScriptBlock ? toStr(collapse(this.invoke(rep, [], { dollar: new RegexMatch(m.slice(0, -2).filter((g) => typeof g !== "object"), m.at(-1)) }))) : toStr(rep).replace(/\$(\d+|\{(\w+)\}|&|\$)/g, (all, g, name) => (g === "$" ? "$" : g === "&" ? m[0] : name ? m.at(-1)?.[name] ?? all : m[Number(g)] ?? all)))); return Array.isArray(a) ? a.map(sub) : sub(a); }
       case "split": { const [pat, max] = asList(b); const parts = (x) => { let list = toStr(x).split(netRegex(toStr(pat), flags)); if (max) { const n = toNum(max); if (list.length > n) { const re = netRegex(toStr(pat), `g${flags}`); const text = toStr(x); const cuts = [...text.matchAll(re)].slice(0, n - 1); let last = 0; list = cuts.map((c) => { const piece = text.slice(last, c.index); last = c.index + c[0].length; return piece; }); list.push(text.slice(last)); } } return list.filter((p) => p !== undefined); }; return asList(a).flatMap(parts); }

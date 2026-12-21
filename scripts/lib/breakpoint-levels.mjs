@@ -22,7 +22,7 @@
 //   ## debrief       markdown shown once the level is solved
 //   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
-import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp4";
+import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp5";
 
 // A mixed track has no language of its own: each of its levels says `lang: bash`.
 const LANGS = { python: "python", bash: "bash", powershell: "powershell", hunts: "", cases: "" };

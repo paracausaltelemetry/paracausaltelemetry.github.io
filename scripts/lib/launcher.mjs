@@ -1,0 +1,67 @@
+// The homepage launcher: Breakpoint's tracks, Operation Heatmap and Observer in
+// one panel. build-breakpoint.mjs writes the markup into index.html and the
+// level names js/launcher.js needs into breakpoint/launcher.json.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const ORDER = ["cases", "hunts", "python", "bash", "powershell"];
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// Heatmap's questions live in activity/quiz.js, so the totals are counted there.
+export const heatmapParts = (root) => {
+  const quiz = readFileSync(resolve(root, "activity/quiz.js"), "utf8");
+  const parts = [...quiz.matchAll(/\{ n: \d, key: "(\w+)", title: "([^"]+)".*/g)].map(([line, key, title]) => ({ key, title, total: line.split('"prompt":').length - 1 }));
+  if (parts.length !== 3 || parts.some((p) => !p.total)) throw new Error("activity/quiz.js: could not count the Heatmap questions");
+  return [...parts, { key: "pt_heatmap_matrix", title: "Assess", total: 1 }];
+};
+
+export const launcherData = (tracks, heatmap) => ({
+  tracks: Object.fromEntries(tracks.map((t) => [t.id, t.levels.map((l) => [l.id, l.title])])),
+  heatmap
+});
+
+const progress = (total, unit) => `<div class="launch-bar" style="--n:${total}" aria-hidden="true"></div>
+                <p class="launch-status">${total} ${unit}</p>`;
+
+export const renderLauncher = (tracks, heatmap) => {
+  const items = ORDER.map((id) => {
+    const t = tracks.find((track) => track.id === id);
+    const unit = t.unit ? "steps" : "levels";
+    return {
+      id, name: t.name, unit, count: `${t.levels.length} ${unit}`, kicker: "Breakpoint, the coding game", blurb: t.blurb,
+      body: `${progress(t.levels.length, unit)}
+                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#${id}">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>`
+    };
+  });
+  const total = heatmap.reduce((sum, part) => sum + part.total, 0);
+  items.push({
+    id: "heatmap", name: "Operation Heatmap", unit: "tasks", count: `${total} tasks`, kicker: "OSINT exercise",
+    blurb: "Find one person from what they post, then expose the crew behind them. Everyone in it is fictional.",
+    body: `${progress(total, "tasks")}
+                <div class="launch-actions"><a class="action primary" data-go href="/activity/">Start</a></div>`
+  }, {
+    id: "observer", name: "Observer", unit: "", count: "search", kicker: "Reference search",
+    blurb: "Look up ports, services, Windows events, ATT&CK techniques and artefacts.",
+    body: `<form class="observer-launch" action="/observer/" method="get" role="search">
+                  <label class="observer-launch-label" for="observer-q">Search Observer</label>
+                  <div class="observer-launch-row">
+                    <input class="observer-launch-input" id="observer-q" name="q" type="search" autocomplete="off" placeholder="Port 445, T1110, event 4625&hellip;" />
+                    <button class="action primary" type="submit">Search</button>
+                  </div>
+                </form>`
+  });
+
+  return `<div class="launch" id="launcher">
+            <div class="launch-list" aria-label="Choose what to launch">
+              ${items.map((i) => `<a id="launch-tab-${i.id}" href="#launch-${i.id}" data-launch="${i.id}" data-unit="${i.unit}"><span>${esc(i.name)}</span> <span class="launch-count">${i.count}</span></a>`).join("\n              ")}
+            </div>
+            <div class="launch-panels">
+              ${items.map((i) => `<div class="launch-panel" id="launch-${i.id}" aria-labelledby="launch-tab-${i.id}">
+                <p class="launch-kicker">${esc(i.kicker)}</p>
+                <h3>${esc(i.name)}</h3>
+                <p class="launch-blurb">${esc(i.blurb)}</p>
+                ${i.body}
+              </div>`).join("\n              ")}
+            </div>
+          </div>`;
+};

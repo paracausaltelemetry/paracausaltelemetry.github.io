@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { carryEvidence, parseTrack, solveLevel, versionsOf } from "../../scripts/lib/breakpoint-levels.mjs";
-import { RUNNERS, firstDifference, grade, normalise } from "../../breakpoint/engine/check.js?v=bp4";
+import { RUNNERS, firstDifference, grade, normalise } from "../../breakpoint/engine/check.js?v=bp5";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const only = new Set(process.argv.slice(2));

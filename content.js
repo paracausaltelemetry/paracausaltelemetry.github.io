@@ -22,8 +22,8 @@ export const portfolio = {
       href: "/writeups/"
     },
     secondaryAction: {
-      label: "Search Observer",
-      href: "/observer/"
+      label: "Launch",
+      href: "#launch"
     }
   }
 };

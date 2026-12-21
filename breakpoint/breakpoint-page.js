@@ -101,7 +101,7 @@ const refreshMap = (track) => {
     if (open) link.removeAttribute("aria-disabled"); else link.setAttribute("aria-disabled", "true");
     const label = link.querySelector(".bp-level-state");
     label.textContent = solved ? (solved.assisted ? "Solved with help" : "Solved") : open ? "" : "Locked";
-    link.setAttribute("aria-label", `Level ${index + 1}: ${link.querySelector(".bp-level-title").textContent}${solved ? ", solved" : open ? "" : ", locked"}`);
+    link.setAttribute("aria-label", `${track.unit ? `Case ${track.levels[index].act}, step ${stepOf(track, index)}` : `Level ${index + 1}`}: ${link.querySelector(".bp-level-title").textContent}${solved ? ", solved" : open ? "" : ", locked"}`);
   }
   refreshProgress();
 };
@@ -192,12 +192,13 @@ els.sideTabs.addEventListener("keydown", (event) => {
   els.sideTabs.querySelector(`[data-tab="${CSS.escape(tab.dataset.tab)}"]`)?.focus();
 });
 
+const stepOf = (track, index) => track.levels.slice(0, index + 1).filter((l) => l.act === track.levels[index].act).length;
 const renderBrief = () => {
   const { track, level, index } = current;
   const solved = state.solved[level.id];
   const shown = Math.min(state.hints[level.id] || 0, level.hints.length);
   const head = make("header", { class: "bp-brief-head" },
-    make("p", { class: "bp-brief-kicker", text: `${track.name}${track.open ? ` · ${level.langName}` : ""} · ${track.unit ? "Step" : "Level"} ${index + 1} of ${track.levels.length} · ${track.unit || "Act"} ${level.act}: ${track.acts[level.act] || ""}${level.difficulty === "boss" ? " · Boss" : ""}` }),
+    make("p", { class: "bp-brief-kicker", text: `${track.name}${track.open ? ` · ${level.langName}` : ""} · ${track.unit ? `Step ${stepOf(track, index)} of ${track.levels.filter((l) => l.act === level.act).length}` : `Level ${index + 1} of ${track.levels.length}`} · ${track.unit || "Act"} ${level.act}: ${track.acts[level.act] || ""}${level.difficulty === "boss" ? " · Boss" : ""}` }),
     make("h2", { class: "bp-brief-title", text: level.title }),
     level.concepts.length ? make("ul", { class: "bp-concepts", "aria-label": "Concepts" }, level.concepts.map((c) => make("li", { text: c }))) : null);
   const earlier = track.unit ? track.levels.slice(0, index).filter((l) => l.act === level.act && l.finding) : [];
@@ -351,7 +352,7 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp4", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp5", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };

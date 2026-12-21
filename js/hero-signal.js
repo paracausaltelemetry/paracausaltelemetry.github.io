@@ -65,7 +65,7 @@ export function initHeroSignal() {
     ).observe(card);
   }
 
-  const inUse = () => card.contains(document.activeElement) || Boolean(card.querySelector(".hero-actions:hover, .hero-exercise:hover"));
+  const inUse = () => card.contains(document.activeElement) || Boolean(card.querySelector(".hero-actions:hover"));
 
   const schedule = (delay) => {
     window.clearTimeout(timer);

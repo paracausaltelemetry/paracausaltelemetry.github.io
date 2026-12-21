@@ -79,7 +79,7 @@
     </script>
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
-    <link rel="stylesheet" href="./styles.css?v=276fa973-site12" />
+    <link rel="stylesheet" href="./styles.css?v=276fa973-site13" />
   </head>
   <body>
     <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
@@ -93,13 +93,95 @@
             <canvas class="hero-dither" id="hero-dither" aria-hidden="true"></canvas>
             <div class="hero-copy">
               <h1 id="hero-title">Paracausal Telemetry<span class="signal-stop">.</span></h1>
-              <div class="hero-actions" id="hero-actions"><a class="action primary" href="/writeups/">Read writeups</a><a class="action secondary" href="/observer/">Search Observer</a></div>
+              <div class="hero-actions" id="hero-actions"><a class="action primary" href="/writeups/">Read writeups</a><a class="action secondary" href="#launch">Launch</a></div>
             </div>
-            <a class="hero-exercise" href="/activity/" aria-label="Operation Heatmap: OSINT training exercise">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
-              <span>Operation Heatmap</span>
-            </a>
           </div>
+        </section>
+
+        <!-- The launcher: Breakpoint, Operation Heatmap and Observer. Everything between
+             the markers comes from scripts/lib/launcher.mjs (scripts/build-breakpoint.mjs);
+             js/launcher.js adds progress. Observer is a real <form>, so it works with
+             scripting off. -->
+        <section class="section launch-section" id="launch" data-reveal aria-labelledby="launch-title">
+          <div class="section-intro">
+            <h2 id="launch-title">Launch</h2>
+            <p class="section-note">Games, exercises and tools. Your progress stays in this browser.</p>
+          </div>
+          <!-- launcher:start -->
+          <div class="launch" id="launcher">
+            <div class="launch-list" aria-label="Choose what to launch">
+              <a id="launch-tab-cases" href="#launch-cases" data-launch="cases" data-unit="steps"><span>Investigations</span> <span class="launch-count">12 steps</span></a>
+              <a id="launch-tab-hunts" href="#launch-hunts" data-launch="hunts" data-unit="levels"><span>Bug hunts</span> <span class="launch-count">27 levels</span></a>
+              <a id="launch-tab-python" href="#launch-python" data-launch="python" data-unit="levels"><span>Python</span> <span class="launch-count">54 levels</span></a>
+              <a id="launch-tab-bash" href="#launch-bash" data-launch="bash" data-unit="levels"><span>Bash</span> <span class="launch-count">38 levels</span></a>
+              <a id="launch-tab-powershell" href="#launch-powershell" data-launch="powershell" data-unit="levels"><span>PowerShell</span> <span class="launch-count">38 levels</span></a>
+              <a id="launch-tab-heatmap" href="#launch-heatmap" data-launch="heatmap" data-unit="tasks"><span>Operation Heatmap</span> <span class="launch-count">36 tasks</span></a>
+              <a id="launch-tab-observer" href="#launch-observer" data-launch="observer" data-unit=""><span>Observer</span> <span class="launch-count">search</span></a>
+            </div>
+            <div class="launch-panels">
+              <div class="launch-panel" id="launch-cases" aria-labelledby="launch-tab-cases">
+                <p class="launch-kicker">Breakpoint, the coding game</p>
+                <h3>Investigations</h3>
+                <p class="launch-blurb">Work an incident step by step, from the first clue to the final report, in any language.</p>
+                <div class="launch-bar" style="--n:12" aria-hidden="true"></div>
+                <p class="launch-status">12 steps</p>
+                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#cases">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
+              </div>
+              <div class="launch-panel" id="launch-hunts" aria-labelledby="launch-tab-hunts">
+                <p class="launch-kicker">Breakpoint, the coding game</p>
+                <h3>Bug hunts</h3>
+                <p class="launch-blurb">Scripts that look right and are not. Find the bug or the security hole and fix it.</p>
+                <div class="launch-bar" style="--n:27" aria-hidden="true"></div>
+                <p class="launch-status">27 levels</p>
+                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#hunts">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
+              </div>
+              <div class="launch-panel" id="launch-python" aria-labelledby="launch-tab-python">
+                <p class="launch-kicker">Breakpoint, the coding game</p>
+                <h3>Python</h3>
+                <p class="launch-blurb">From first script to classes, log hunting and a malware lab.</p>
+                <div class="launch-bar" style="--n:54" aria-hidden="true"></div>
+                <p class="launch-status">54 levels</p>
+                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#python">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
+              </div>
+              <div class="launch-panel" id="launch-bash" aria-labelledby="launch-tab-bash">
+                <p class="launch-kicker">Breakpoint, the coding game</p>
+                <h3>Bash</h3>
+                <p class="launch-blurb">From first command to real tools, persistence hunts and safe scripts.</p>
+                <div class="launch-bar" style="--n:38" aria-hidden="true"></div>
+                <p class="launch-status">38 levels</p>
+                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#bash">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
+              </div>
+              <div class="launch-panel" id="launch-powershell" aria-labelledby="launch-tab-powershell">
+                <p class="launch-kicker">Breakpoint, the coding game</p>
+                <h3>PowerShell</h3>
+                <p class="launch-blurb">From the console to classes, event logs, malware and containment.</p>
+                <div class="launch-bar" style="--n:38" aria-hidden="true"></div>
+                <p class="launch-status">38 levels</p>
+                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#powershell">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
+              </div>
+              <div class="launch-panel" id="launch-heatmap" aria-labelledby="launch-tab-heatmap">
+                <p class="launch-kicker">OSINT exercise</p>
+                <h3>Operation Heatmap</h3>
+                <p class="launch-blurb">Find one person from what they post, then expose the crew behind them. Everyone in it is fictional.</p>
+                <div class="launch-bar" style="--n:36" aria-hidden="true"></div>
+                <p class="launch-status">36 tasks</p>
+                <div class="launch-actions"><a class="action primary" data-go href="/activity/">Start</a></div>
+              </div>
+              <div class="launch-panel" id="launch-observer" aria-labelledby="launch-tab-observer">
+                <p class="launch-kicker">Reference search</p>
+                <h3>Observer</h3>
+                <p class="launch-blurb">Look up ports, services, Windows events, ATT&amp;CK techniques and artefacts.</p>
+                <form class="observer-launch" action="/observer/" method="get" role="search">
+                  <label class="observer-launch-label" for="observer-q">Search Observer</label>
+                  <div class="observer-launch-row">
+                    <input class="observer-launch-input" id="observer-q" name="q" type="search" autocomplete="off" placeholder="Port 445, T1110, event 4625&hellip;" />
+                    <button class="action primary" type="submit">Search</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <!-- launcher:end -->
         </section>
 
         <section class="section latest-section" id="latest" data-reveal>
@@ -114,23 +196,6 @@
           <div class="section-actions">
             <a class="action secondary" href="/writeups/">View all writeups</a>
           </div>
-        </section>
-
-        <!-- Observer lives on its own page because its catalogue is ~3 MB. This
-             is a real <form> so it works with scripting off: the browser builds
-             /observer/?q=... and the Observer app reads that on load. -->
-        <section class="section observer-section" id="observer" data-reveal aria-labelledby="observer-title">
-          <div class="section-intro">
-            <h2 id="observer-title">Observer</h2>
-            <p class="section-note">Look up ports, services, Windows events, ATT&amp;CK techniques and artefacts.</p>
-          </div>
-          <form class="observer-launch" action="/observer/" method="get" role="search">
-            <label class="observer-launch-label" for="observer-q">Search Observer</label>
-            <div class="observer-launch-row">
-              <input class="observer-launch-input" id="observer-q" name="q" type="search" autocomplete="off" placeholder="Port 445, T1110, event 4625, lsass&hellip;" />
-              <button class="action primary" type="submit">Search</button>
-            </div>
-          </form>
         </section>
 
         <section class="section actors-section" id="threat-actors" data-reveal aria-labelledby="actors-title">
@@ -241,53 +306,11 @@
           </div>
         </section>
 
-        <!-- Breakpoint, the coding game. The track cards between the markers come from
-             breakpoint/content/levels/ (scripts/build-breakpoint.mjs); edit those, not this. -->
-        <section class="section breakpoint-section" id="breakpoint" data-reveal aria-labelledby="breakpoint-home-title">
-          <div class="section-intro">
-            <h2 id="breakpoint-home-title">Breakpoint</h2>
-            <p class="section-note">A code-editor game: security scripting challenges in Python, Bash and PowerShell.</p>
-          </div>
-          <!-- breakpoint:start -->
-          <div class="actor-grid">
-            <a class="actor-card" href="/breakpoint/#python">
-              <span class="actor-card-kicker">54 levels</span>
-              <strong>Python</strong>
-              <p>From first script to classes, log hunting and a malware lab.</p>
-            </a>
-            <a class="actor-card" href="/breakpoint/#bash">
-              <span class="actor-card-kicker">38 levels</span>
-              <strong>Bash</strong>
-              <p>From first command to real tools, persistence hunts and safe scripts.</p>
-            </a>
-            <a class="actor-card" href="/breakpoint/#powershell">
-              <span class="actor-card-kicker">38 levels</span>
-              <strong>PowerShell</strong>
-              <p>From the console to classes, event logs, malware and containment.</p>
-            </a>
-            <a class="actor-card" href="/breakpoint/#hunts">
-              <span class="actor-card-kicker">27 levels</span>
-              <strong>Bug hunts</strong>
-              <p>Scripts that look right and are not. Find the bug or the security hole and fix it.</p>
-            </a>
-            <a class="actor-card" href="/breakpoint/#cases">
-              <span class="actor-card-kicker">6 levels</span>
-              <strong>Investigations</strong>
-              <p>Follow one incident from the first email to the final report, in any language.</p>
-            </a>
-          </div>
-          <!-- breakpoint:end -->
-          <div class="section-actions">
-            <a class="action primary" href="/breakpoint/">Play Breakpoint</a>
-            <a class="action secondary" href="/breakpoint/manual/">Field manual</a>
-          </div>
-        </section>
-
       </main>
 
       <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
     </div>
 
-    <script type="module" src="./main.js?v=site16"></script>
+    <script type="module" src="./main.js?v=site17"></script>
   </body>
 </html>

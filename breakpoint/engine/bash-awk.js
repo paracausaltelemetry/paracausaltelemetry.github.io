@@ -1,7 +1,7 @@
 // A compact awk: patterns and actions, fields, associative arrays, printf,
 // the string functions and user functions. Enough for log triage one-liners
 // and short programs, which is what the levels use it for.
-import { posixSource } from "./bash-tools.js?v=bp4";
+import { posixSource } from "./bash-tools.js?v=bp5";
 
 class Num { constructor(s) { this.s = s; } } // a field that may compare as a number
 const looksNumeric = (s) => /^\s*[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?\s*$/.test(s);

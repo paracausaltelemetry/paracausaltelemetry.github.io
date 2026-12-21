@@ -215,15 +215,15 @@
 
 /* ── The card's own copy, cut out while the signal holds ─────────────────── */
 
-.hero-card[data-signal="in"] :is(.hero-copy, .hero-exercise) {
+.hero-card[data-signal="in"] .hero-copy {
   animation: hero-copy-cut-out 460ms steps(1, end) both;
 }
 
-.hero-card[data-signal="on"] :is(.hero-copy, .hero-exercise) {
+.hero-card[data-signal="on"] .hero-copy {
   visibility: hidden;
 }
 
-.hero-card[data-signal="out"] :is(.hero-copy, .hero-exercise) {
+.hero-card[data-signal="out"] .hero-copy {
   animation: hero-copy-cut-in 380ms steps(1, end) both;
 }
 
