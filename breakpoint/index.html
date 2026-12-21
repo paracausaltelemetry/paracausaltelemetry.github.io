@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breakpoint | Paracausal Telemetry</title>
+    <meta name="description" content="Breakpoint is a minimalist code-editor game: 64 security scripting challenges in Python, Bash and PowerShell, from parsing auth logs to fixing SQL injection and containing a Windows intrusion, checked in your browser." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://paracausaltelemetry.com/breakpoint/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="Breakpoint" />
+    <meta property="og:description" content="Breakpoint is a minimalist code-editor game: 64 security scripting challenges in Python, Bash and PowerShell, from parsing auth logs to fixing SQL injection and containing a Windows intrusion, checked in your browser." />
+    <meta property="og:url" content="https://paracausaltelemetry.com/breakpoint/" />
+    <meta property="og:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site9" />
+    <link rel="stylesheet" href="/breakpoint/breakpoint.css?v=bp2" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Breakpoint","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in the browser)","description":"Breakpoint is a minimalist code-editor game: 64 security scripting challenges in Python, Bash and PowerShell, from parsing auth logs to fixing SQL injection and containing a Windows intrusion, checked in your browser.","url":"https://paracausaltelemetry.com/breakpoint/","isAccessibleForFree":true}</script>
+  </head>
+  <body class="bp-body">
+    <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
+    <a class="skip-to-content" href="#bp-main">Skip to the content</a>
+    <div class="page-shell">
+      <header class="site-header" data-site-header><a class="brand" href="/" aria-label="Back to home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="19" class="brand-radar-ring"></circle><circle cx="24" cy="24" r="11.5" class="brand-radar-ring brand-radar-ring-inner"></circle><path d="M24 5V43M5 24H43" class="brand-radar-grid"></path><g class="brand-radar-sweep"><rect class="brand-radar-trail" x="28" y="18.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="30.5" y="15.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="33" y="13.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="35.5" y="10.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="35.5" y="13.2" width="1.8" height="1.8" opacity="0.31"></rect><rect class="brand-radar-trail" x="33" y="15.7" width="1.8" height="1.8" opacity="0.21"></rect><rect class="brand-radar-trail" x="30.5" y="18.2" width="1.8" height="1.8" opacity="0.24"></rect><rect class="brand-radar-trail" x="38" y="13.2" width="1.8" height="1.8" opacity="0.33"></rect><rect class="brand-radar-trail" x="35.5" y="15.7" width="1.8" height="1.8" opacity="0.36"></rect><rect class="brand-radar-trail" x="33" y="18.2" width="1.8" height="1.8" opacity="0.22"></rect><rect class="brand-radar-trail" x="38" y="15.7" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="35.5" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="30.5" y="20.7" width="1.8" height="1.8" opacity="0.14"></rect><rect class="brand-radar-trail" x="38" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><path class="brand-radar-beam" d="M24 24L36.2 9.4"></path></g><circle cx="24" cy="24" r="2.6" class="brand-radar-core"></circle><circle cx="39" cy="20.5" r="2.8" class="brand-radar-blip"></circle></svg></span><span class="brand-copy"><strong id="brand-name">Paracausal Telemetry</strong><small id="brand-role">Breakpoint</small></span></a><a class="site-menu-toggle" href="#site-menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg></a><div class="header-actions" id="site-menu" data-site-menu><nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/talks/">Talks</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+      <main id="bp-main" class="bp-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Breakpoint</span></nav>
+        <section class="page-hero bp-hero">
+          <div class="page-hero-card">
+            <canvas class="hero-dither" aria-hidden="true"></canvas>
+            <div class="page-hero-copy">
+              <p class="eyebrow">Coding game</p>
+              <h1>Breakpoint<span class="signal-stop">.</span></h1>
+              <p>64 security scripting challenges in Python, Bash and PowerShell. Read the brief, write the script, check it against hidden cases, and work up from your first <code>print()</code> to containing a live intrusion. Everything runs in your browser.</p>
+              <p class="bp-hero-actions"><a class="action primary" href="#bp-game">Start playing</a> <a class="action secondary" href="/breakpoint/manual/">Field manual</a></p>
+            </div>
+          </div>
+        </section>
+        <section class="bp-game" id="bp-game" aria-label="Breakpoint game">
+          <div class="bp-tracks" role="group" aria-label="Choose a language">
+            <button type="button" class="bp-track" data-track="python" aria-pressed="true"><span class="bp-track-name">Python</span><span class="bp-track-progress" data-progress="python">24 levels</span></button>
+            <button type="button" class="bp-track" data-track="bash" aria-pressed="false"><span class="bp-track-name">Bash</span><span class="bp-track-progress" data-progress="bash">20 levels</span></button>
+            <button type="button" class="bp-track" data-track="powershell" aria-pressed="false"><span class="bp-track-name">PowerShell</span><span class="bp-track-progress" data-progress="powershell">20 levels</span></button>
+          </div>
+          <div class="bp-board">
+            <nav class="bp-maps" aria-label="Levels">
+              <section class="bp-map" id="map-python" data-track="python" aria-labelledby="map-python-title">
+            <h2 class="bp-visually-hidden" id="map-python-title">Python levels</h2>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 1</span> First shift</h3>
+              <ol class="bp-levels" start="1">
+                <li><a class="bp-level" href="#py-01" data-level="py-01" data-index="0"><span class="bp-level-num">01</span><span class="bp-level-title">Night shift</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-02" data-level="py-02" data-index="1"><span class="bp-level-num">02</span><span class="bp-level-title">Failure rate</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-03" data-level="py-03" data-index="2"><span class="bp-level-num">03</span><span class="bp-level-title">Risky ports</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-04" data-level="py-04" data-index="3"><span class="bp-level-num">04</span><span class="bp-level-title">Tally</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-05" data-level="py-05" data-index="4"><span class="bp-level-num">05</span><span class="bp-level-title">Port classes</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-06" data-level="py-06" data-index="5"><span class="bp-level-num">06</span><span class="bp-level-title">Read the line</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 2</span> Reading the logs</h3>
+              <ol class="bp-levels" start="7">
+                <li><a class="bp-level" href="#py-07" data-level="py-07" data-index="6"><span class="bp-level-num">07</span><span class="bp-level-title">Count the failures</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-08" data-level="py-08" data-index="7"><span class="bp-level-num">08</span><span class="bp-level-title">Who knocked?</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-09" data-level="py-09" data-index="8"><span class="bp-level-num">09</span><span class="bp-level-title">Brute force</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-10" data-level="py-10" data-index="9"><span class="bp-level-num">10</span><span class="bp-level-title">Stale admins</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-11" data-level="py-11" data-index="10"><span class="bp-level-num">11</span><span class="bp-level-title">Console logins</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-12" data-level="py-12" data-index="11"><span class="bp-level-num">12</span><span class="bp-level-title">Burst</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 3</span> Hunting</h3>
+              <ol class="bp-levels" start="13">
+                <li><a class="bp-level" href="#py-13" data-level="py-13" data-index="12"><span class="bp-level-num">13</span><span class="bp-level-title">Unwrap the payload</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-14" data-level="py-14" data-index="13"><span class="bp-level-num">14</span><span class="bp-level-title">Single-byte XOR</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-15" data-level="py-15" data-index="14"><span class="bp-level-num">15</span><span class="bp-level-title">IOC sweep</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-16" data-level="py-16" data-index="15"><span class="bp-level-num">16</span><span class="bp-level-title">Password policy</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 4</span> Hardening and response</h3>
+              <ol class="bp-levels" start="17">
+                <li><a class="bp-level" href="#py-17" data-level="py-17" data-index="16"><span class="bp-level-num">17</span><span class="bp-level-title">Query injection</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-18" data-level="py-18" data-index="17"><span class="bp-level-num">18</span><span class="bp-level-title">Path traversal</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-19" data-level="py-19" data-index="18"><span class="bp-level-num">19</span><span class="bp-level-title">Shell game</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-20" data-level="py-20" data-index="19"><span class="bp-level-num">20</span><span class="bp-level-title">Dependency audit</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-21" data-level="py-21" data-index="20"><span class="bp-level-num">21</span><span class="bp-level-title">Secret scanner</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-22" data-level="py-22" data-index="21"><span class="bp-level-num">22</span><span class="bp-level-title">Signed webhooks</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-23" data-level="py-23" data-index="22"><span class="bp-level-num">23</span><span class="bp-level-title">Token triage</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#py-24" data-level="py-24" data-index="23"><span class="bp-level-num">24</span><span class="bp-level-title">The long night</span><span class="bp-level-boss">Boss</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+          </section>
+              <section class="bp-map" id="map-bash" data-track="bash" aria-labelledby="map-bash-title" hidden>
+            <h2 class="bp-visually-hidden" id="map-bash-title">Bash levels</h2>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 1</span> First shift</h3>
+              <ol class="bp-levels" start="1">
+                <li><a class="bp-level" href="#sh-01" data-level="sh-01" data-index="0"><span class="bp-level-num">01</span><span class="bp-level-title">First words</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-02" data-level="sh-02" data-index="1"><span class="bp-level-num">02</span><span class="bp-level-title">Arguments</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-03" data-level="sh-03" data-index="2"><span class="bp-level-num">03</span><span class="bp-level-title">Count with grep</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-04" data-level="sh-04" data-index="3"><span class="bp-level-num">04</span><span class="bp-level-title">Root attempts</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-05" data-level="sh-05" data-index="4"><span class="bp-level-num">05</span><span class="bp-level-title">Top talkers</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-06" data-level="sh-06" data-index="5"><span class="bp-level-num">06</span><span class="bp-level-title">Webshell hunt</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 2</span> Reading the logs</h3>
+              <ol class="bp-levels" start="7">
+                <li><a class="bp-level" href="#sh-07" data-level="sh-07" data-index="6"><span class="bp-level-num">07</span><span class="bp-level-title">Bytes per IP</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-08" data-level="sh-08" data-index="7"><span class="bp-level-num">08</span><span class="bp-level-title">Redact</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-09" data-level="sh-09" data-index="8"><span class="bp-level-num">09</span><span class="bp-level-title">Root twins</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-10" data-level="sh-10" data-index="9"><span class="bp-level-num">10</span><span class="bp-level-title">Loose permissions</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-11" data-level="sh-11" data-index="10"><span class="bp-level-num">11</span><span class="bp-level-title">Cron review</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-12" data-level="sh-12" data-index="11"><span class="bp-level-num">12</span><span class="bp-level-title">Private or public?</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 3</span> Hunting</h3>
+              <ol class="bp-levels" start="13">
+                <li><a class="bp-level" href="#sh-13" data-level="sh-13" data-index="12"><span class="bp-level-num">13</span><span class="bp-level-title">Tamper check</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-14" data-level="sh-14" data-index="13"><span class="bp-level-num">14</span><span class="bp-level-title">Decode the dropper</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-15" data-level="sh-15" data-index="14"><span class="bp-level-num">15</span><span class="bp-level-title">SSH audit</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-19" data-level="sh-19" data-index="18"><span class="bp-level-num">19</span><span class="bp-level-title">New listeners</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 4</span> Hardening and response</h3>
+              <ol class="bp-levels" start="16">
+                <li><a class="bp-level" href="#sh-16" data-level="sh-16" data-index="15"><span class="bp-level-num">16</span><span class="bp-level-title">Quote everything</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-17" data-level="sh-17" data-index="16"><span class="bp-level-num">17</span><span class="bp-level-title">Eval is evil</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-18" data-level="sh-18" data-index="17"><span class="bp-level-num">18</span><span class="bp-level-title">Safe temp files</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#sh-20" data-level="sh-20" data-index="19"><span class="bp-level-num">20</span><span class="bp-level-title">Persistence hunt</span><span class="bp-level-boss">Boss</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+          </section>
+              <section class="bp-map" id="map-powershell" data-track="powershell" aria-labelledby="map-powershell-title" hidden>
+            <h2 class="bp-visually-hidden" id="map-powershell-title">PowerShell levels</h2>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 1</span> First shift</h3>
+              <ol class="bp-levels" start="1">
+                <li><a class="bp-level" href="#ps-01" data-level="ps-01" data-index="0"><span class="bp-level-num">01</span><span class="bp-level-title">Console check</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-02" data-level="ps-02" data-index="1"><span class="bp-level-num">02</span><span class="bp-level-title">Risky ports</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-03" data-level="ps-03" data-index="2"><span class="bp-level-num">03</span><span class="bp-level-title">Stopped services</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-04" data-level="ps-04" data-index="3"><span class="bp-level-num">04</span><span class="bp-level-title">Odd processes</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-05" data-level="ps-05" data-index="4"><span class="bp-level-num">05</span><span class="bp-level-title">Event tally</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-06" data-level="ps-06" data-index="5"><span class="bp-level-num">06</span><span class="bp-level-title">Password rules</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 2</span> Reading the logs</h3>
+              <ol class="bp-levels" start="7">
+                <li><a class="bp-level" href="#ps-07" data-level="ps-07" data-index="6"><span class="bp-level-num">07</span><span class="bp-level-title">Firewall drops</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-08" data-level="ps-08" data-index="7"><span class="bp-level-num">08</span><span class="bp-level-title">Stale admins</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-09" data-level="ps-09" data-index="8"><span class="bp-level-num">09</span><span class="bp-level-title">Failed logons</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-10" data-level="ps-10" data-index="9"><span class="bp-level-num">10</span><span class="bp-level-title">Defang</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-11" data-level="ps-11" data-index="10"><span class="bp-level-num">11</span><span class="bp-level-title">Alert queue</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-12" data-level="ps-12" data-index="11"><span class="bp-level-num">12</span><span class="bp-level-title">IOC hunt</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 3</span> Hunting</h3>
+              <ol class="bp-levels" start="13">
+                <li><a class="bp-level" href="#ps-13" data-level="ps-13" data-index="12"><span class="bp-level-num">13</span><span class="bp-level-title">Encoded commands</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-14" data-level="ps-14" data-index="13"><span class="bp-level-num">14</span><span class="bp-level-title">Run keys</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-15" data-level="ps-15" data-index="14"><span class="bp-level-num">15</span><span class="bp-level-title">Scheduled tasks</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-16" data-level="ps-16" data-index="15"><span class="bp-level-num">16</span><span class="bp-level-title">File integrity</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+            <div class="bp-act">
+              <h3 class="bp-act-title"><span>Act 4</span> Hardening and response</h3>
+              <ol class="bp-levels" start="17">
+                <li><a class="bp-level" href="#ps-17" data-level="ps-17" data-index="16"><span class="bp-level-num">17</span><span class="bp-level-title">Invoke-Expression</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-18" data-level="ps-18" data-index="17"><span class="bp-level-num">18</span><span class="bp-level-title">Credential hunt</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-19" data-level="ps-19" data-index="18"><span class="bp-level-num">19</span><span class="bp-level-title">Admin creep</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+                <li><a class="bp-level" href="#ps-20" data-level="ps-20" data-index="19"><span class="bp-level-num">20</span><span class="bp-level-title">Lateral movement</span><span class="bp-level-boss">Boss</span><span class="bp-level-state" aria-hidden="true"></span></a></li>
+              </ol>
+            </div>
+          </section>
+              <p class="bp-map-note">Levels unlock in order. <button type="button" class="bp-link-button" id="bp-unlock">Unlock every level</button></p>
+            </nav>
+            <div class="bp-workspace" id="bp-workspace" hidden>
+              <section class="bp-panel bp-side" aria-label="Level information">
+                <div class="bp-tabs" role="tablist" aria-label="Level information" id="bp-side-tabs"></div>
+                <div class="bp-side-body" id="bp-side-body"></div>
+              </section>
+              <section class="bp-panel bp-edit" aria-label="Editor and output">
+                <div class="bp-edit-bar">
+                  <span class="bp-file" id="bp-file">main.py</span>
+                  <span class="bp-edit-actions">
+                    <button type="button" class="bp-button" id="bp-reset">Reset</button>
+                    <button type="button" class="bp-button" id="bp-hint">Hint</button>
+                    <button type="button" class="bp-button bp-run" id="bp-run" title="Run (Ctrl+Enter)">Run</button>
+                    <button type="button" class="bp-button bp-check" id="bp-check" title="Check (Ctrl+Shift+Enter)">Check</button>
+                  </span>
+                </div>
+                <div class="bp-editor" id="bp-editor">
+                  <div class="bp-gutter" id="bp-gutter" aria-hidden="true"></div>
+                  <div class="bp-code-wrap">
+                    <pre class="bp-highlight" aria-hidden="true"><code id="bp-highlight"></code></pre>
+                    <textarea class="bp-input" id="bp-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor" aria-describedby="bp-editor-help"></textarea>
+                  </div>
+                </div>
+                <p class="bp-editor-help" id="bp-editor-help">Tab indents. Press Esc, then Tab, to leave the editor. Ctrl+Enter runs, Ctrl+Shift+Enter checks.</p>
+                <div class="bp-console-head"><span id="bp-console-title">Output</span><span class="bp-status" id="bp-status" role="status" aria-live="polite"></span></div>
+                <div class="bp-console" id="bp-console" tabindex="0" aria-label="Output"><p class="bp-console-empty">Press Run to see what your script prints.</p></div>
+              </section>
+            </div>
+          </div>
+          <noscript><p class="bp-noscript">Breakpoint runs your code in the browser, so it needs JavaScript. The <a href="/breakpoint/manual/">field manual</a> works without it.</p></noscript>
+        </section>
+      </main>
+      <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
+    </div>
+    <script type="module" src="/breakpoint/breakpoint-page.js?v=bp1" data-data-version="bp1"></script>
+  </body>
+</html>

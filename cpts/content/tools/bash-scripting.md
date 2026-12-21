@@ -15,7 +15,7 @@ attack: [T1059.004]
 summary: The glue that turns a manual check into a loop. Sweep a subnet, hammer a wordlist, carve tool output, or stand in for a scanner that is not installed — a few lines of bash do by hand what a dedicated tool would, and shape the output of the ones you have.
 references:
   - GNU Bash manual | https://www.gnu.org/software/bash/manual/bash.html
-  - HackTricks: Bash | https://book.hacktricks.wiki/en/linux-hardening/useful-linux-commands/index.html
+  - HackTricks: useful Linux commands | https://hacktricks.wiki/en/linux-hardening/linux-basics/useful-linux-commands.html
 ---
 
 ## When to reach for it

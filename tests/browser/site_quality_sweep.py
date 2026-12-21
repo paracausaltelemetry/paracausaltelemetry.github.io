@@ -18,6 +18,10 @@ ROUTES = (
     # missing gutter or an oversized tap target actually costs a reader.
     "/writeups/thm/blue/thm-juicydetails/",
     "/observer/",
+    # Breakpoint: level map, editor, console, and the long field manual.
+    "/breakpoint/",
+    "/breakpoint/#sh-01",
+    "/breakpoint/manual/",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

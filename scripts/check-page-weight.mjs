@@ -27,6 +27,11 @@ const ROUTES = {
   "/observer/": 1500,
   "/field-guides/google-secops/": 500,
   "/field-guides/aws/": 500,
+  // Breakpoint: the game page and its first track's levels. The sandbox
+  // engine (breakpoint/engine/) loads in a worker on the first Run, so it is
+  // not first paint and is not counted here.
+  "/breakpoint/": 700,
+  "/breakpoint/manual/": 700,
   // Talk slide viewer. Every slide image is counted although all but the
   // first are lazy, so this is the whole deck rather than first paint.
   "/talks/fake-people-real-consequences/": 3000
@@ -38,6 +43,7 @@ const ROUTES = {
 const FETCH_PAYLOADS = {
   "/observer/": ["observer/data/catalog.json"],
   "/writeups/": ["writeups/index.json"],
+  "/breakpoint/": ["breakpoint/levels/python.json"],
   "/": ["writeups/index.json", "threat-actors/index.json"]
 };
 

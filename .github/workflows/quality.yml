@@ -39,6 +39,10 @@ jobs:
         run: node scripts/build-field-guides.mjs --check
       - name: CPTS pages are current
         run: node scripts/build-cpts.mjs --check
+      - name: Breakpoint pages and levels are current
+        run: node scripts/build-breakpoint.mjs --check
+      - name: Breakpoint levels (every solution passes, every starter fails)
+        run: node tests/breakpoint/run.mjs
       - name: Profile cards match data/profiles.json
         run: node scripts/update-profiles.mjs --check
       - name: Observer schema, relationships, and ranking fixtures

@@ -587,6 +587,8 @@ const STATIC_PAGES = [
   "/",
   "/observer/",
   "/cpts/",
+  "/breakpoint/",
+  "/breakpoint/manual/",
   "/links/",
   "/talks/",
   "/talks/fake-people-real-consequences/",
@@ -598,6 +600,8 @@ const STATIC_LASTMOD_OVERRIDES = {
   "/talks/": "2026-11-08",
   "/talks/fake-people-real-consequences/": "2026-10-17",
   "/cpts/": "2026-11-23",
+  "/breakpoint/": "2026-12-20",
+  "/breakpoint/manual/": "2026-12-20",
 };
 
 const isoDate = (value) => {

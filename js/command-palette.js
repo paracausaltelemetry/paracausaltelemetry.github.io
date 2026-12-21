@@ -4,6 +4,7 @@ const commandItems = [
   { label: "Links", detail: "OSINT toolkit, red-team references and utilities: paste an IP, domain, hash or coordinates to look it up", href: "/links/", terms: ["links", "osint", "tools", "lookup", "red team", "pentest", "cheat sheet"] },
   { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" },
   { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
+  { label: "Breakpoint", detail: "A coding game: security scripting challenges in Python, Bash and PowerShell, with a field manual", href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "learn", "python", "bash", "powershell"] },
   { label: "Talks", detail: "Talks with an in-browser slide viewer and PDF download", href: "/talks/", terms: ["talks", "slides", "presentation"] },
   { label: "Observer", detail: "Multi-domain operational lookup for endpoint, identity, network, cloud and DFIR", href: "/observer/" },
   { label: "Windows Event 4672", detail: "Privileged logon: special privileges assigned to new logon", href: "/observer/?id=evt-4672" },
@@ -19,7 +20,7 @@ const loadDynamicItems = () => {
   if (!dynamicItemsPromise) {
     // writeups and talk slides carry "words": the distinctive words of their
     // text, so a search for a tool or technique finds the page that uses it
-    const indexes = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json"];
+    const indexes = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/breakpoint/index.json"];
     dynamicItemsPromise = Promise.all(indexes.map((url) => fetch(url, { cache: "default" })
       .then((response) => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
       .catch(() => ({ entries: [] }))))

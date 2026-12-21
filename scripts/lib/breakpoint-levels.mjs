@@ -1,0 +1,113 @@
+// Reads Breakpoint's level files (breakpoint/content/levels/<track>.md) into
+// level objects, and works out each case's expected output by running the
+// reference solution through the same engine the page uses.
+//
+// A track file is a run of levels, each opened by "@@@ level <id>":
+//
+//   @@@ level py-07
+//   title: Count the failures
+//   act: 2
+//   concepts: open(), for loops, in
+//   read: python-files            (manual anchors, comma separated)
+//
+//   ## brief         markdown shown beside the editor
+//   ## files         ```file auth.log``` fences (case=<name>, mode=, owner=, hidden; quote a path with spaces)
+//   ## starter       ```python starter```
+//   ## solution      ```python solution```  (+ optional ```python tail case=<name>```)
+//   ## hints         a bullet list, revealed one at a time
+//   ## debrief       markdown shown once the level is solved
+//   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
+import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
+import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp1";
+
+const LANGS = { python: "python", bash: "bash", powershell: "powershell" };
+const FENCE = /^(`{3,}|~{3,})([^\n]*)\n(?:([\s\S]*?)\n)?\1[ \t]*$/gm;
+
+const attrs = (info) => {
+  // Words split on spaces; a "quoted path" keeps its spaces.
+  const words = [...info.trim().matchAll(/(\w+=)?"([^"]*)"|\S+/g)].map((m) => (m[2] !== undefined ? (m[1] || "") + m[2] : m[0])); const out = { kind: words.shift() || "", name: "", opts: {} };
+  for (const w of words) { const m = /^(\w+)=(.*)$/.exec(w); if (m) out.opts[m[1]] = m[2]; else if (!out.name) out.name = w; else out.opts[w] = true; }
+  return out;
+};
+const fences = (text) => [...text.matchAll(FENCE)].map((m) => ({ ...attrs(m[2]), body: m[3] ?? "" }));
+const inline = (md) => renderMarkdown(md).trim().replace(/^<p>([\s\S]*)<\/p>$/, "$1");
+
+export function parseTrack(text, track) {
+  const lang = LANGS[track];
+  if (!lang) throw new Error(`Unknown track ${track}`);
+  return text.replace(/\r\n/g, "\n").split(/^@@@ level /m).slice(1).map((chunk) => parseLevel(chunk, track, lang));
+}
+
+function parseLevel(chunk, track, lang) {
+  const nl = chunk.indexOf("\n"); const id = chunk.slice(0, nl).trim();
+  const body = chunk.slice(nl + 1);
+  const firstSection = body.search(/^## /m);
+  const meta = {};
+  for (const line of body.slice(0, firstSection < 0 ? body.length : firstSection).split("\n")) {
+    const m = /^(\w[\w-]*):\s*(.*)$/.exec(line.trim()); if (m) meta[m[1]] = m[2].trim();
+  }
+  const sections = {};
+  const parts = body.slice(firstSection).split(/^## (\w+)[ \t]*$/m);
+  for (let i = 1; i < parts.length; i += 2) sections[parts[i].toLowerCase()] = parts[i + 1].trim();
+  const fail = (msg) => { throw new Error(`${id}: ${msg}`); };
+  for (const need of ["brief", "starter", "solution", "hints", "check"]) if (!sections[need]) fail(`missing ## ${need}`);
+
+  const all = Object.values(sections).flatMap(fences);
+  const code = (kind) => all.find((f) => f.kind === lang && f.name === kind)?.body ?? fail(`missing ${lang} ${kind} fence`);
+  const fileOf = (f) => ({ text: f.opts.nonl ? f.body : `${f.body}\n`, ...(f.opts.mode ? { mode: parseInt(f.opts.mode, 8) } : {}), ...(f.opts.owner ? { owner: f.opts.owner } : {}), ...(f.opts.group ? { group: f.opts.group } : {}), ...(f.opts.mtime ? { mtime: f.opts.mtime } : {}) });
+  const files = {}; const caseFiles = {}; const hiddenFiles = new Set(); const removed = {};
+  for (const f of fences(sections.files || "")) {
+    if (f.kind === "dir") { (f.opts.case ? (caseFiles[f.opts.case] ??= {}) : files)[f.name] = { dir: true, ...(f.opts.mode ? { mode: parseInt(f.opts.mode, 8) } : {}), ...(f.opts.owner ? { owner: f.opts.owner } : {}) }; continue; }
+    if (f.kind === "remove") { (removed[f.opts.case] ??= []).push(f.name); continue; }
+    if (f.kind !== "file") continue;
+    if (!f.name) fail("a file fence needs a path");
+    if (f.opts.case) (caseFiles[f.opts.case] ??= {})[f.name] = fileOf(f);
+    else { files[f.name] = fileOf(f); if (f.opts.hidden || f.name.startsWith("/host/")) hiddenFiles.add(f.name); }
+  }
+  const tails = Object.fromEntries(all.filter((f) => f.kind === lang && f.name === "tail").map((f) => [f.opts.case || "*", f.body]));
+  const argsOf = Object.fromEntries(all.filter((f) => f.kind === "args").map((f) => [f.opts.case || "*", f.body.split("\n").filter((l) => l !== "")]));
+  const stdinOf = Object.fromEntries(all.filter((f) => f.kind === "stdin").map((f) => [f.opts.case || "*", `${f.body}\n`]));
+
+  const cases = []; const require = []; const forbid = []; const compare = []; const exits = {};
+  for (const raw of sections.check.split("\n")) {
+    const line = raw.replace(/^[-*]\s*/, "").trim(); if (!line) continue;
+    let m;
+    if ((m = /^case (\S+):\s*(.*)$/.exec(line))) cases.push({ name: m[1], label: m[2] });
+    else if ((m = /^(require|forbid) \/(.+)\/(\w*):\s*(.*)$/.exec(line))) (m[1] === "require" ? require : forbid).push({ pattern: m[2], flags: m[3], message: m[4] });
+    else if ((m = /^compare (\S+)$/.exec(line))) compare.push(m[1]);
+    else if ((m = /^exit (\S+) (\d+)$/.exec(line))) exits[m[1]] = Number(m[2]);
+    else fail(`cannot read check line "${line}"`);
+  }
+  if (!cases.length) fail("needs at least one case");
+  const level = {
+    id, track, lang, title: meta.title || fail("missing title"), act: Number(meta.act || 1), concepts: (meta.concepts || "").split(",").map((s) => s.trim()).filter(Boolean),
+    read: (meta.read || "").split(",").map((s) => s.trim()).filter(Boolean), difficulty: meta.difficulty || "",
+    brief: renderMarkdown(sections.brief), debrief: sections.debrief ? renderMarkdown(sections.debrief) : "",
+    hints: sections.hints.split(/^[-*] /m).map((h) => h.trim()).filter(Boolean).map(inline),
+    starter: code("starter"), solution: code("solution"), tail: tails["*"] ?? "",
+    files, visibleFiles: Object.keys(files).filter((p) => !hiddenFiles.has(p)), require, forbid,
+    cases: cases.map((c, i) => ({
+      name: c.name, label: c.label, hidden: i > 0, files: caseFiles[c.name] || {}, remove: removed[c.name] || [],
+      args: argsOf[c.name] ?? argsOf["*"] ?? [], stdin: stdinOf[c.name] ?? stdinOf["*"] ?? "", ...(tails[c.name] !== undefined ? { tail: tails[c.name] } : {}), compare
+    }))
+  };
+  for (const name of Object.keys(caseFiles)) if (!cases.some((c) => c.name === name)) fail(`files for unknown case ${name}`);
+  return level;
+}
+
+// Fill in each case's expected output from the reference solution, and refuse
+// a level whose solution errors, prints nothing, or breaks its own rules.
+export function solveLevel(level) {
+  for (const c of level.cases) {
+    const r = runCase(level, level.solution, c);
+    if (r.error) throw new Error(`${level.id} case ${c.name}: the solution failed: ${r.stderr.trim()}`);
+    c.expect = normalise(r.stdout);
+    c.exit = r.exit;
+    c.expectFiles = Object.fromEntries((c.compare || []).map((path) => [path, normalise(r.vfs.read(path) ?? "")]));
+    delete c.compare;
+    if (!c.expect && !Object.keys(c.expectFiles).length) throw new Error(`${level.id} case ${c.name}: the solution printed nothing`);
+  }
+  const check = grade(level, level.solution);
+  if (!check.pass) throw new Error(`${level.id}: the solution does not pass its own check: ${JSON.stringify(check.problems.concat(check.cases.filter((c) => !c.pass).map((c) => c.name)))}`);
+  return level;
+}

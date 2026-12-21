@@ -14,7 +14,7 @@ attack: [T1105]
 summary: The no-fuss downloader. Pull a tool onto a foothold, stream a script straight into an interpreter, resume a broken transfer, or mirror a whole site for offline review. Built for non-interactive shells, where it just works without flags.
 references:
   - GNU Wget manual | https://www.gnu.org/software/wget/manual/wget.html
-  - HackTricks: exfiltration | https://book.hacktricks.wiki/en/generic-methodologies-and-resources/exfiltration.html
+  - HackTricks: exfiltration | https://hacktricks.wiki/en/generic-hacking/exfiltration.html
 ---
 
 ## When to reach for it

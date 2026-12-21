@@ -14,7 +14,7 @@ tags: [ftp, smb, mssql, rdp, dns, smtp, brute-force, zone-transfer, xp_cmdshell,
 attack: [T1110, T1210, T1021, T1046]
 summary: Past enumeration: turning an open service into access. Anonymous and brute-forced logins, SQL command execution, RDP session hijack, DNS zone transfers, and SMTP user enumeration and relay. The attack side of the services you found on the port scan.
 references:
-  - HackTricks: pentesting ports | https://book.hacktricks.wiki/en/network-services-pentesting/index.html
+  - HackTricks: pentesting methodology | https://hacktricks.wiki/en/generic-methodologies-and-resources/pentesting-methodology.html
   - The Hacker Recipes | https://www.thehacker.recipes/
 ---
 

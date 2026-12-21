@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breakpoint field manual | Paracausal Telemetry</title>
+    <meta name="description" content="The Breakpoint field manual: Python, Bash and PowerShell references for security scripting, Linux and Windows background, and a guide to common vulnerabilities and the secure library alternatives." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://paracausaltelemetry.com/breakpoint/manual/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="Breakpoint field manual" />
+    <meta property="og:description" content="The Breakpoint field manual: Python, Bash and PowerShell references for security scripting, Linux and Windows background, and a guide to common vulnerabilities and the secure library alternatives." />
+    <meta property="og:url" content="https://paracausaltelemetry.com/breakpoint/manual/" />
+    <meta property="og:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site9" />
+    <link rel="stylesheet" href="/breakpoint/breakpoint.css?v=bp2" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Breakpoint field manual","description":"The Breakpoint field manual: Python, Bash and PowerShell references for security scripting, Linux and Windows background, and a guide to common vulnerabilities and the secure library alternatives.","url":"https://paracausaltelemetry.com/breakpoint/manual/","isPartOf":{"@type":"WebApplication","name":"Breakpoint","url":"https://paracausaltelemetry.com/breakpoint/"}}</script>
+  </head>
+  <body class="bp-body">
+    <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
+    <a class="skip-to-content" href="#bp-manual">Skip to the content</a>
+    <div class="page-shell">
+      <header class="site-header" data-site-header><a class="brand" href="/" aria-label="Back to home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="19" class="brand-radar-ring"></circle><circle cx="24" cy="24" r="11.5" class="brand-radar-ring brand-radar-ring-inner"></circle><path d="M24 5V43M5 24H43" class="brand-radar-grid"></path><g class="brand-radar-sweep"><rect class="brand-radar-trail" x="28" y="18.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="30.5" y="15.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="33" y="13.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="35.5" y="10.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="35.5" y="13.2" width="1.8" height="1.8" opacity="0.31"></rect><rect class="brand-radar-trail" x="33" y="15.7" width="1.8" height="1.8" opacity="0.21"></rect><rect class="brand-radar-trail" x="30.5" y="18.2" width="1.8" height="1.8" opacity="0.24"></rect><rect class="brand-radar-trail" x="38" y="13.2" width="1.8" height="1.8" opacity="0.33"></rect><rect class="brand-radar-trail" x="35.5" y="15.7" width="1.8" height="1.8" opacity="0.36"></rect><rect class="brand-radar-trail" x="33" y="18.2" width="1.8" height="1.8" opacity="0.22"></rect><rect class="brand-radar-trail" x="38" y="15.7" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="35.5" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="30.5" y="20.7" width="1.8" height="1.8" opacity="0.14"></rect><rect class="brand-radar-trail" x="38" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><path class="brand-radar-beam" d="M24 24L36.2 9.4"></path></g><circle cx="24" cy="24" r="2.6" class="brand-radar-core"></circle><circle cx="39" cy="20.5" r="2.8" class="brand-radar-blip"></circle></svg></span><span class="brand-copy"><strong id="brand-name">Paracausal Telemetry</strong><small id="brand-role">Breakpoint</small></span></a><a class="site-menu-toggle" href="#site-menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg></a><div class="header-actions" id="site-menu" data-site-menu><nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/talks/">Talks</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+      <main id="bp-manual" class="bp-main bp-manual-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/breakpoint/">Breakpoint</a><span>/</span><span aria-current="page">Field manual</span></nav>
+        <section class="page-hero bp-hero">
+          <div class="page-hero-card">
+            <canvas class="hero-dither" aria-hidden="true"></canvas>
+            <div class="page-hero-copy">
+              <p class="eyebrow">Breakpoint</p>
+              <h1>Field manual<span class="signal-stop">.</span></h1>
+              <p>Language references for Python, Bash and PowerShell, the Linux and Windows background the levels lean on, and a guide to common vulnerabilities with the secure alternatives to reach for instead.</p>
+              <p class="bp-hero-actions"><a class="action primary" href="/breakpoint/">Play Breakpoint</a></p>
+            </div>
+          </div>
+        </section>
+        <div class="bp-manual-layout">
+          <nav class="bp-manual-toc" aria-label="Manual contents">
+            <p class="bp-manual-toc-title">Contents</p>
+            <ol>
+              <li><a href="#part-using-breakpoint">Using Breakpoint</a>
+                <ol><li><a href="#how-it-works">How the game works</a></li><li><a href="#what-runs-here">What runs here</a></li></ol>
+              </li>
+              <li><a href="#part-python">Python</a>
+                <ol><li><a href="#python-basics">Basics</a></li><li><a href="#python-strings">Strings</a></li><li><a href="#python-collections">Lists, dicts and sets</a></li><li><a href="#python-functions">Functions</a></li><li><a href="#python-files">Files</a></li><li><a href="#python-regex">Regular expressions</a></li><li><a href="#python-ipaddress">IP addresses</a></li><li><a href="#python-csv">CSV</a></li><li><a href="#python-datetime">Dates and times</a></li><li><a href="#python-json">JSON</a></li><li><a href="#python-encoding">Bytes and encodings</a></li><li><a href="#python-hashing">Hashing and HMAC</a></li><li><a href="#python-sqlite">sqlite3</a></li><li><a href="#python-paths">Paths</a></li><li><a href="#python-subprocess">Running programs</a></li><li><a href="#python-parsing">Parsing structured text</a></li></ol>
+              </li>
+              <li><a href="#part-bash">Bash</a>
+                <ol><li><a href="#bash-basics">Basics</a></li><li><a href="#bash-tests">Tests and conditions</a></li><li><a href="#bash-grep">grep</a></li><li><a href="#bash-awk">awk</a></li><li><a href="#bash-pipes">Pipelines</a></li><li><a href="#bash-loops">Loops</a></li><li><a href="#bash-sed">sed</a></li><li><a href="#bash-find">find</a></li><li><a href="#bash-functions">Functions</a></li><li><a href="#bash-hashing">Hashes</a></li><li><a href="#bash-encoding">Encodings</a></li><li><a href="#bash-quoting">Quoting</a></li><li><a href="#bash-tempfiles">Temporary files</a></li></ol>
+              </li>
+              <li><a href="#part-powershell">PowerShell</a>
+                <ol><li><a href="#ps-basics">Basics</a></li><li><a href="#ps-pipeline">The pipeline</a></li><li><a href="#ps-collections">Hashtables and collections</a></li><li><a href="#ps-functions">Functions</a></li><li><a href="#ps-strings">Strings</a></li><li><a href="#ps-csv">CSV</a></li><li><a href="#ps-dates">Dates</a></li><li><a href="#ps-events">Event logs</a></li><li><a href="#ps-regex">Regular expressions</a></li><li><a href="#ps-json">JSON</a></li><li><a href="#ps-select-string">Select-String</a></li><li><a href="#ps-encoding">Encodings</a></li><li><a href="#ps-registry">The registry</a></li><li><a href="#ps-objects">Objects</a></li><li><a href="#ps-hashing">Hashing</a></li></ol>
+              </li>
+              <li><a href="#part-linux">Linux</a>
+                <ol><li><a href="#linux-accounts">Accounts</a></li><li><a href="#linux-permissions">Permissions</a></li><li><a href="#linux-persistence">Persistence</a></li><li><a href="#linux-ssh">SSH hardening</a></li></ol>
+              </li>
+              <li><a href="#part-windows">Windows</a>
+                <ol><li><a href="#windows-services">Services</a></li><li><a href="#windows-processes">Processes</a></li><li><a href="#windows-firewall">Windows Firewall</a></li><li><a href="#windows-events">Event IDs</a></li><li><a href="#windows-persistence">Persistence</a></li><li><a href="#windows-accounts">Accounts and groups</a></li><li><a href="#windows-credentials">Credentials in files</a></li></ol>
+              </li>
+              <li><a href="#part-networking">Networking</a>
+                <ol><li><a href="#networking-ranges">Address ranges</a></li></ol>
+              </li>
+              <li><a href="#part-vulnerabilities-and-secure-alternatives">Vulnerabilities and secure alternatives</a>
+                <ol><li><a href="#library-reference">Library reference</a></li><li><a href="#vuln-sql-injection">SQL injection</a></li><li><a href="#vuln-path-traversal">Path traversal</a></li><li><a href="#vuln-command-injection">Command injection</a></li><li><a href="#vuln-dependencies">Vulnerable dependencies</a></li><li><a href="#vuln-secrets">Hard-coded secrets</a></li><li><a href="#vuln-timing">Timing attacks</a></li><li><a href="#vuln-jwt">JSON Web Tokens</a></li><li><a href="#vuln-shell-quoting">Shell quoting</a></li><li><a href="#vuln-tempfiles">Insecure temporary files</a></li></ol>
+              </li>
+            </ol>
+          </nav>
+          <article class="bp-manual-body markdown-body">
+            <section class="bp-manual-part" id="part-using-breakpoint" aria-labelledby="part-using-breakpoint-title">
+            <h2 id="part-using-breakpoint-title">Using Breakpoint</h2>
+            <section class="bp-manual-section" id="how-it-works">
+              <h3><a class="bp-anchor" href="#how-it-works">How the game works</a></h3>
+              <p>Each level is a short task: read the brief, write a script in the editor, then press <strong>Run</strong> to try it against the example files or <strong>Check</strong> to grade it.</p><ul><li><strong>Run</strong> (Ctrl+Enter) runs your script once against the visible example and shows what it printed.</li><li><strong>Check</strong> (Ctrl+Shift+Enter) runs it against the example <strong>and</strong> against hidden cases with different data. You pass when every case prints exactly what the reference solution prints. Hidden cases show only pass or fail, so a script that hard-codes the example&#39;s answer will not get through.</li><li>Some levels also check <em>how</em> you solved them: a SQL injection fix must use placeholders, an injection fix must remove <code>eval</code>. The checker tells you which rule failed.</li><li><strong>Hints</strong> open one at a time. After the last hint you can reveal the solution; the level then counts as <em>assisted</em>.</li><li>Solving a level unlocks the next one in that track. Progress is saved in this browser only.</li></ul><p>The checker ignores spaces at the end of lines and blank lines at the very start or end of the output. Everything else, including capital letters and punctuation, has to match.</p>
+            </section>
+            <section class="bp-manual-section" id="what-runs-here">
+              <h3><a class="bp-anchor" href="#what-runs-here">What runs here</a></h3>
+              <p>Nothing you write leaves your browser. Breakpoint runs your code in its own interpreters, written for the game, inside a sandboxed worker with a time limit. They cover what the levels need, which is a large part of each language, but not all of it.</p><h4>Python</h4><p>Python 3 syntax, including f-strings, comprehensions, generators, classes, exceptions and <code>with</code> (but not <code>match</code> statements: use <code>if</code>/<code>elif</code>). These modules are available: <code>re</code>, <code>json</code>, <code>csv</code>, <code>datetime</code>, <code>collections</code>, <code>ipaddress</code>, <code>hashlib</code>, <code>hmac</code>, <code>secrets</code>, <code>random</code>, <code>base64</code>, <code>binascii</code>, <code>sqlite3</code> (in memory), <code>os</code>, <code>os.path</code>, <code>posixpath</code>, <code>sys</code>, <code>io</code>, <code>urllib.parse</code>, <code>html</code>, <code>math</code>, <code>string</code>, <code>itertools</code>, <code>functools</code>, <code>operator</code>, <code>dataclasses</code>, <code>typing</code>, <code>enum</code>, <code>shlex</code>, <code>ast</code>, <code>fnmatch</code>, <code>textwrap</code> and <code>time</code>. There is no network and no <code>subprocess</code>.</p><h4>Bash</h4><p>Bash syntax, including functions, arrays, <code>[[ ]]</code>, arithmetic, here-documents, process substitution and <code>trap</code>. The usual text tools work: <code>grep</code>, <code>sed</code>, <code>awk</code>, <code>sort</code>, <code>uniq</code>, <code>cut</code>, <code>tr</code>, <code>wc</code>, <code>head</code>, <code>tail</code>, <code>find</code>, <code>xargs</code>, <code>comm</code>, <code>diff</code>, <code>sha256sum</code>, <code>md5sum</code>, <code>base64</code>, <code>printf</code>, <code>date</code>, <code>mktemp</code> and more. Commands that would touch a real system (<code>ss</code>, <code>systemctl</code>, <code>crontab</code>) are replaced by canned output where a level needs them.</p><h4>PowerShell</h4><p>PowerShell syntax as in Windows PowerShell 5.1 and PowerShell 7: the pipeline, script blocks, hashtables, <code>[pscustomobject]</code>, <code>switch</code>, <code>try</code>/<code>catch</code>, classes from .NET such as <code>[regex]</code>, <code>[datetime]</code>, <code>[convert]</code> and <code>[Text.Encoding]</code>. The file cmdlets work on the level&#39;s files. Cmdlets that read a Windows machine (<code>Get-Service</code>, <code>Get-Process</code>, <code>Get-WinEvent</code>, <code>Get-LocalUser</code>, <code>Get-ScheduledTask</code>, <code>Get-ItemProperty</code> on the registry and others) return the level&#39;s simulated machine, and the remediation cmdlets (<code>Stop-Service</code>, <code>Disable-LocalUser</code>, <code>Remove-ItemProperty</code>...) change it, so the checker can see what you did.</p><p>The clock is fixed at <strong>14 March 2025, 09:30 UTC</strong> in every language, so date arithmetic gives the same answer every time.</p>
+            </section>
+          </section>
+          <section class="bp-manual-part" id="part-python" aria-labelledby="part-python-title">
+            <h2 id="part-python-title">Python</h2>
+            <section class="bp-manual-section" id="python-basics">
+              <h3><a class="bp-anchor" href="#python-basics">Basics</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">name = &quot;web01&quot;            # a string
+alerts = 3                # an int
+rate = 37.5               # a float
+print(&quot;Host:&quot;, name)      # print() separates arguments with a space
+print(f&quot;Alerts: {alerts}&quot;)  # an f-string fills in {expressions}</code></pre><p><code>input()</code> reads one line of what was typed (in the game, the level&#39;s input) and always returns a string; convert with <code>int()</code> or <code>float()</code>.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">failed = int(input())
+total = int(input())
+if total == 0:
+    print(&quot;n/a&quot;)
+elif failed &gt; total:
+    print(&quot;bad data&quot;)
+else:
+    print(f&quot;{failed / total * 100:.1f}%&quot;)</code></pre><p>Indentation is the block structure: four spaces per level, never mixed with tabs.</p>
+            </section>
+            <section class="bp-manual-section" id="python-strings">
+              <h3><a class="bp-anchor" href="#python-strings">Strings</a></h3>
+              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Python Strings"><table><thead><tr><th scope="col">Task</th><th scope="col">Code</th></tr></thead><tbody><tr><td>Contains</td><td><code>&quot;Failed&quot; in line</code></td></tr><tr><td>Starts or ends with</td><td><code>line.startswith(&quot;Mar&quot;)</code>, <code>name.endswith(&quot;.php&quot;)</code></td></tr><tr><td>Split on whitespace</td><td><code>line.split()</code></td></tr><tr><td>Split once on a marker</td><td><code>line.split(&quot; from &quot;, 1)</code></td></tr><tr><td>Strip spaces</td><td><code>text.strip()</code>, <code>.lstrip()</code>, <code>.rstrip()</code></td></tr><tr><td>Change case</td><td><code>.lower()</code>, <code>.upper()</code></td></tr><tr><td>Replace</td><td><code>text.replace(&quot;http&quot;, &quot;hxxp&quot;)</code></td></tr><tr><td>Join</td><td><code>&quot;, &quot;.join(items)</code></td></tr><tr><td>Slice</td><td><code>text[:5]</code>, <code>text[-3:]</code>, <code>text[len(prefix):]</code></td></tr></tbody></table></div><p>Format specs go after a colon in an f-string: <code>{rate:.1f}</code> (one decimal), <code>{n:5d}</code> (width 5), <code>{key:02x}</code> (two hex digits), <code>{name:&lt;10}</code> (left-aligned in 10), <code>{value!r}</code> (the <code>repr</code>, with quotes).</p>
+            </section>
+            <section class="bp-manual-section" id="python-collections">
+              <h3><a class="bp-anchor" href="#python-collections">Lists, dicts and sets</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">ports = [22, 23, 80]           # list: ordered, can repeat
+ports.append(443)
+risky = {23: &quot;Telnet&quot;}         # dict: key -&gt; value
+risky.get(80, &quot;unknown&quot;)       # a default instead of KeyError
+seen = set()                   # set: no repeats, fast &quot;in&quot;
+seen.add(&quot;203.0.113.9&quot;)</code></pre><p>Counting is common enough to have its own class:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">from collections import Counter, defaultdict
+hits = Counter()
+hits[&quot;203.0.113.9&quot;] += 1        # missing keys start at 0
+hits.most_common(3)              # [(key, count), ...] highest first
+by_ip = defaultdict(list)        # missing keys start as []
+by_ip[&quot;203.0.113.9&quot;].append(when)</code></pre><p>Sorting takes a <code>key</code> function; return a tuple to sort by several things, and negate a number to reverse just that part:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">sorted(counts.items(), key=lambda item: (-item[1], item[0]))</code></pre>
+            </section>
+            <section class="bp-manual-section" id="python-functions">
+              <h3><a class="bp-anchor" href="#python-functions">Functions</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">def classify_port(port):
+    &quot;&quot;&quot;Return the IANA range a port belongs to.&quot;&quot;&quot;
+    if 0 &lt;= port &lt;= 1023:
+        return &quot;well-known&quot;
+    return &quot;other&quot;</code></pre><p><code>return</code> hands a value back; a function that ends without one returns <code>None</code>. Return a tuple for several values (<code>return user, ip</code>) and unpack it (<code>user, ip = parse(line)</code>). Raise an exception for input you refuse: <code>raise ValueError(&quot;outside the reports folder&quot;)</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="python-files">
+              <h3><a class="bp-anchor" href="#python-files">Files</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">with open(&quot;auth.log&quot;) as log:       # closed automatically
+    for line in log:                # one line at a time, &quot;\n&quot; included
+        line = line.rstrip(&quot;\n&quot;)
+
+with open(&quot;sample.bin&quot;, &quot;rb&quot;) as f: # binary: bytes, not text
+    data = f.read()
+
+import os
+for name in sorted(os.listdir(&quot;samples&quot;)):
+    path = os.path.join(&quot;samples&quot;, name)
+for folder, subfolders, files in os.walk(&quot;repo&quot;):
+    ...</code></pre><p><code>sys.stdin</code> is a file too: <code>for line in sys.stdin:</code> reads piped input line by line.</p>
+            </section>
+            <section class="bp-manual-section" id="python-regex">
+              <h3><a class="bp-anchor" href="#python-regex">Regular expressions</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import re
+PATTERN = re.compile(r&quot;Failed password for (?:invalid user )?(\S+) from (\S+) port&quot;)
+m = PATTERN.search(line)
+if m:
+    user, ip = m.group(1), m.group(2)
+re.findall(r&quot;\b\d{1,3}(?:\.\d{1,3}){3}\b&quot;, text)   # every IPv4-looking token
+re.sub(r&quot;[\w.+-]+@[\w-]+\.[\w.]+&quot;, &quot;[email]&quot;, text)</code></pre><p>Always write patterns as raw strings (<code>r&quot;...&quot;</code>) so backslashes reach the regex engine. <code>search</code> finds a match anywhere; <code>match</code> only at the start; <code>fullmatch</code> only if the whole string matches, which is what validation needs.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Python Regular expressions"><table><thead><tr><th scope="col">Token</th><th scope="col">Means</th></tr></thead><tbody><tr><td><code>\d</code> <code>\w</code> <code>\s</code></td><td>digit, word character, whitespace (<code>\D</code> <code>\W</code> <code>\S</code> are the opposites)</td></tr><tr><td><code>.</code></td><td>any character except newline (escape it as <code>\.</code> for a literal dot)</td></tr><tr><td><code>*</code> <code>+</code> <code>?</code> <code>{2,5}</code></td><td>repeats</td></tr><tr><td><code>( )</code> <code>(?: )</code> <code>(?P&lt;name&gt; )</code></td><td>capture, group without capturing, named capture</td></tr><tr><td><code>^</code> <code>$</code> <code>\b</code></td><td>start, end, word boundary</td></tr><tr><td><code>(?i)</code></td><td>ignore case</td></tr></tbody></table></div>
+            </section>
+            <section class="bp-manual-section" id="python-ipaddress">
+              <h3><a class="bp-anchor" href="#python-ipaddress">IP addresses</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import ipaddress
+ip = ipaddress.ip_address(&quot;203.0.113.9&quot;)
+ip.is_private, ip.is_loopback, ip.is_global
+ip in ipaddress.ip_network(&quot;203.0.113.0/24&quot;)
+sorted(ips, key=ipaddress.ip_address)       # numeric order, not text order</code></pre><p><code>ip_address()</code> raises <code>ValueError</code> for anything that is not an address, which makes it a strict validator.</p>
+            </section>
+            <section class="bp-manual-section" id="python-csv">
+              <h3><a class="bp-anchor" href="#python-csv">CSV</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import csv
+with open(&quot;users.csv&quot;, newline=&quot;&quot;) as f:
+    for row in csv.DictReader(f):     # each row is a dict keyed by the header
+        print(row[&quot;username&quot;], row[&quot;role&quot;])</code></pre><p>Every value is a string: <code>&quot;no&quot;</code>, <code>&quot;False&quot;</code> and <code>&quot;0&quot;</code> are all truthy. Compare them explicitly.</p>
+            </section>
+            <section class="bp-manual-section" id="python-datetime">
+              <h3><a class="bp-anchor" href="#python-datetime">Dates and times</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">from datetime import date, datetime, timedelta, timezone
+date.fromisoformat(&quot;2024-09-21&quot;)
+datetime.strptime(&quot;Mar 14 02:13:05&quot;, &quot;%b %d %H:%M:%S&quot;)   # parse with a format
+when.strftime(&quot;%H:%M:%S&quot;)                                # format
+(date(2025, 3, 14) - last).days                         # a timedelta&#39;s whole days
+window = timedelta(seconds=60)
+datetime.fromtimestamp(1741944600, tz=timezone.utc)</code></pre><p>Syslog timestamps have no year, so <code>strptime</code> gives 1900; that is fine for comparing times within one log.</p>
+            </section>
+            <section class="bp-manual-section" id="python-json">
+              <h3><a class="bp-anchor" href="#python-json">JSON</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import json
+with open(&quot;events.json&quot;) as f:
+    events = json.load(f)              # lists and dicts
+json.loads(text)                       # from a string
+json.dumps(obj, indent=2, sort_keys=True)
+event.get(&quot;additionalEventData&quot;, {}).get(&quot;MFAUsed&quot;)   # missing keys without KeyError</code></pre>
+            </section>
+            <section class="bp-manual-section" id="python-encoding">
+              <h3><a class="bp-anchor" href="#python-encoding">Bytes and encodings</a></h3>
+              <p>Text (<code>str</code>) and bytes (<code>bytes</code>) are different types. Convert with <code>.encode()</code> and <code>.decode()</code>, naming the encoding.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import base64
+base64.b64decode(&quot;aGVsbG8=&quot;)                       # b&#39;hello&#39;
+base64.b64decode(blob).decode(&quot;utf-16-le&quot;)         # PowerShell -EncodedCommand
+base64.urlsafe_b64decode(part + &quot;=&quot; * (-len(part) % 4))   # base64url without padding (JWTs)
+bytes.fromhex(&quot;3c363b&quot;)                             # hex to bytes
+data.hex()                                          # bytes to hex
+bytes(b ^ 0x5A for b in data)                       # XOR every byte</code></pre>
+            </section>
+            <section class="bp-manual-section" id="python-hashing">
+              <h3><a class="bp-anchor" href="#python-hashing">Hashing and HMAC</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import hashlib, hmac, secrets
+hashlib.sha256(data).hexdigest()                    # file fingerprints, IOCs
+hmac.new(key, message, hashlib.sha256).hexdigest()  # a keyed signature
+hmac.compare_digest(a, b)                           # constant-time comparison
+secrets.token_urlsafe(32)                           # an unguessable token</code></pre><p>A plain hash is not a password store: use a slow, salted function (<code>hashlib.scrypt</code>, or the <code>argon2-cffi</code> or <code>bcrypt</code> packages). MD5 and SHA-1 are fine for matching known files but broken for anything where an attacker chooses the input.</p>
+            </section>
+            <section class="bp-manual-section" id="python-sqlite">
+              <h3><a class="bp-anchor" href="#python-sqlite">sqlite3</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import sqlite3
+conn = sqlite3.connect(&quot;:memory:&quot;)
+conn.execute(&quot;CREATE TABLE users (name TEXT, role TEXT)&quot;)
+conn.execute(&quot;SELECT role FROM users WHERE name = ?&quot;, (name,)).fetchall()
+conn.executemany(&quot;INSERT INTO users VALUES (?, ?)&quot;, rows)</code></pre><p>Values always go in as parameters (<code>?</code> here; other drivers use <code>%s</code> or <code>:name</code>). Never build SQL text from input. See <a href="#vuln-sql-injection">SQL injection</a>.</p>
+            </section>
+            <section class="bp-manual-section" id="python-paths">
+              <h3><a class="bp-anchor" href="#python-paths">Paths</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import posixpath
+full = posixpath.normpath(posixpath.join(BASE, requested))   # resolves &quot;..&quot;, &quot;.&quot; and &quot;//&quot;
+full == BASE or full.startswith(BASE + &quot;/&quot;)                  # still inside BASE?</code></pre><p>On a real server also resolve symlinks (<code>os.path.realpath</code>) before the check, and prefer <code>pathlib.Path.is_relative_to()</code> on Python 3.9+. See <a href="#vuln-path-traversal">path traversal</a>.</p>
+            </section>
+            <section class="bp-manual-section" id="python-subprocess">
+              <h3><a class="bp-anchor" href="#python-subprocess">Running programs</a></h3>
+              <p>Not available inside the game, but the levels prepare its arguments, so here is the safe shape:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import subprocess
+subprocess.run([&quot;ping&quot;, &quot;-c&quot;, &quot;1&quot;, host], check=True, capture_output=True, text=True, timeout=5)</code></pre><p>A <strong>list</strong> of arguments goes straight to the program with no shell in between, so <code>;</code>, <code>|</code> and <code>$( )</code> in <code>host</code> are just characters. <code>shell=True</code>, <code>os.system()</code> and <code>os.popen()</code> hand a string to <code>/bin/sh</code>, which runs anything in it. If a value could start with <code>-</code>, validate it or put <code>--</code> before it. See <a href="#vuln-command-injection">command injection</a>.</p>
+            </section>
+            <section class="bp-manual-section" id="python-parsing">
+              <h3><a class="bp-anchor" href="#python-parsing">Parsing structured text</a></h3>
+              <p>Real input is messy. A pattern that works:</p><ol><li>Skip what you do not care about first (<code>if not line or line.startswith(&quot;#&quot;): continue</code>).</li><li>Split on the strongest separator you can (<code>&quot;==&quot;</code>, <code>&quot;,&quot;</code>, a fixed marker).</li><li>Convert types at the edge: numbers with <code>int()</code>, versions with <code>tuple(int(p) for p in v.split(&quot;.&quot;))</code>, dates with <code>fromisoformat</code>.</li><li>Compare things as their real type: version <code>2.4.0</code> is older than <code>2.31.0</code>, though as text it sorts after it.</li></ol><p>For real dependency work, use the <code>packaging</code> library (<code>packaging.version.Version</code>), which also understands pre-releases such as <code>2.0.0rc1</code>.</p>
+            </section>
+          </section>
+          <section class="bp-manual-part" id="part-bash" aria-labelledby="part-bash-title">
+            <h2 id="part-bash-title">Bash</h2>
+            <section class="bp-manual-section" id="bash-basics">
+              <h3><a class="bp-anchor" href="#bash-basics">Basics</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">#!/bin/bash
+HOST=web01                     # no spaces around =
+echo &quot;Host: $HOST&quot;             # double quotes expand variables
+echo &#39;Literal: $HOST&#39;          # single quotes do not
+count=$(grep -c Failed auth.log)   # capture a command&#39;s output
+echo &quot;$1 $2 ($# arguments)&quot;    # script arguments
+exit 1                         # exit status: 0 success, anything else failure</code></pre><p><code>$?</code> holds the last command&#39;s exit status. <code>cmd1 &amp;&amp; cmd2</code> runs <code>cmd2</code> only if <code>cmd1</code> succeeded; <code>cmd1 || cmd2</code> only if it failed. Starting scripts with <code>set -euo pipefail</code> stops them at the first failing command, unset variable or failed pipeline stage.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-tests">
+              <h3><a class="bp-anchor" href="#bash-tests">Tests and conditions</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">if [ &quot;$#&quot; -ne 2 ]; then echo &quot;usage: $0 USER DAYS&quot;; exit 1; fi
+[ -f &quot;$path&quot; ]       # a regular file exists      [ -d &quot;$dir&quot; ]  a directory
+[ -z &quot;$var&quot; ]        # empty                      [ -n &quot;$var&quot; ]  not empty
+[ &quot;$a&quot; = &quot;$b&quot; ]      # strings equal              [ &quot;$n&quot; -gt 5 ] numbers: -eq -ne -lt -le -gt -ge
+[[ $name == *.php ]]          # pattern match (bash only)
+[[ $line =~ from\ ([0-9.]+) ]] &amp;&amp; echo &quot;${BASH_REMATCH[1]}&quot;   # regex, captures in BASH_REMATCH</code></pre><p>Inside <code>[ ]</code> always quote variables; <code>[[ ]]</code> is safer but bash-only.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-grep">
+              <h3><a class="bp-anchor" href="#bash-grep">grep</a></h3>
+              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash grep"><table><thead><tr><th scope="col">Option</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>-c</code></td><td>count matching lines</td></tr><tr><td><code>-i</code></td><td>ignore case</td></tr><tr><td><code>-v</code></td><td>lines that do <strong>not</strong> match</td></tr><tr><td><code>-o</code></td><td>print only the matching part, one per line</td></tr><tr><td><code>-E</code></td><td>extended regex (<code>+</code>, <code>?</code>, <code>{n}</code>, `</td></tr><tr><td><code>-F</code></td><td>fixed string, no regex at all</td></tr><tr><td><code>-n</code></td><td>prefix line numbers</td></tr><tr><td><code>-r</code></td><td>search folders recursively</td></tr><tr><td><code>-q</code></td><td>print nothing; just set the exit status</td></tr><tr><td><code>-w</code></td><td>match whole words only</td></tr></tbody></table></div>
+            </section>
+            <section class="bp-manual-section" id="bash-awk">
+              <h3><a class="bp-anchor" href="#bash-awk">awk</a></h3>
+              <p>awk reads a line at a time and splits it into fields <code>$1</code>, <code>$2</code>... (<code>$0</code> is the whole line, <code>NF</code> the number of fields).</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">awk &#39;{print $1, $11}&#39; auth.log                     # selected fields
+awk -F: &#39;$3 == 0 {print $1}&#39; /etc/passwd           # a different separator; condition { action }
+awk &#39;{bytes[$1] += $10} END {for (ip in bytes) print ip, bytes[ip]}&#39; access.log
+awk &#39;NR &gt; 1&#39; file.csv                              # skip the header line</code></pre><p><code>for (key in array)</code> visits keys in no fixed order: pipe the output through <code>sort</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-pipes">
+              <h3><a class="bp-anchor" href="#bash-pipes">Pipelines</a></h3>
+              <p>Each command does one job, and <code>|</code> feeds one&#39;s output to the next:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">grep &quot;Failed password&quot; auth.log | grep -oE &quot;from [0-9.]+&quot; | awk &#39;{print $2}&#39; \
+  | sort | uniq -c | sort -k1,1nr -k2,2 | head -5</code></pre><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash Pipelines"><table><thead><tr><th scope="col">Tool</th><th scope="col">Common use</th></tr></thead><tbody><tr><td><code>sort</code></td><td><code>-n</code> numeric, <code>-r</code> reverse, <code>-u</code> unique, <code>-k2,2</code> by field 2, <code>-t:</code> field separator</td></tr><tr><td><code>uniq</code></td><td><code>-c</code> count runs of equal lines (sort first)</td></tr><tr><td><code>cut</code></td><td><code>-d: -f1,7</code> fields by separator</td></tr><tr><td><code>tr</code></td><td><code>tr &#39;a-z&#39; &#39;A-Z&#39;</code>, <code>tr -d &#39;\r&#39;</code></td></tr><tr><td><code>head</code> / <code>tail</code></td><td><code>-n 5</code>; <code>tail -n +2</code> from line 2 on</td></tr><tr><td><code>wc</code></td><td><code>-l</code> lines</td></tr><tr><td><code>comm</code></td><td><code>-13</code> only in file 2, <code>-23</code> only in file 1 (both sorted)</td></tr><tr><td><code>diff</code></td><td>line differences</td></tr><tr><td><code>xargs</code></td><td>turn lines into arguments (<code>-0</code> with <code>find -print0</code>)</td></tr></tbody></table></div><p><code>&lt;(command)</code> (process substitution) lets a command&#39;s output stand in for a file: <code>comm -13 &lt;(sort a) &lt;(sort b)</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-loops">
+              <h3><a class="bp-anchor" href="#bash-loops">Loops</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">for f in uploads/*; do        # a glob: one word per file, spaces kept
+  [ -e &quot;$f&quot; ] || continue     # no matches leaves the literal pattern
+  echo &quot;$f&quot;
+done
+
+while IFS= read -r line; do   # read a file line by line, exactly
+  echo &quot;$line&quot;
+done &lt; auth.log
+
+while IFS=: read -r name _ uid _; do ...; done &lt; /etc/passwd   # split fields as you read
+
+case &quot;$f&quot; in
+  *.php|*.phtml) echo php ;;
+  *) echo other ;;
+esac</code></pre><p><code>IFS=</code> keeps leading spaces and <code>-r</code> keeps backslashes. Never loop over <code>$(ls)</code> or <code>$(cat file)</code>: both split on spaces.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-sed">
+              <h3><a class="bp-anchor" href="#bash-sed">sed</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">sed &#39;s/old/new/&#39; file          # first match on each line
+sed &#39;s/old/new/g&#39; file         # every match
+sed -E &#39;s/([0-9]+)\.([0-9]+)/\2.\1/&#39; file   # -E: modern regex; \1 reuses a capture
+sed -n &#39;5,10p&#39; file            # print lines 5 to 10 only
+sed &#39;/^#/d&#39; file               # delete comment lines
+sed &#39;s|/usr/bin|/opt/bin|g&#39;    # any character can be the separator</code></pre>
+            </section>
+            <section class="bp-manual-section" id="bash-find">
+              <h3><a class="bp-anchor" href="#bash-find">find</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">find srv -type f -name &#39;*.php&#39;          # files by name (quote the pattern)
+find / -type f -perm -4000 2&gt;/dev/null  # setuid programs
+find srv -type f -perm -0002            # world-writable files
+find /tmp -mtime -1                     # changed in the last day
+find . -type f -newer marker.txt        # changed after another file
+find . -type f -print0 | xargs -0 sha256sum   # safe with any file name</code></pre><p><code>-perm -MODE</code> means &quot;all these bits are set&quot;; <code>-perm /MODE</code> means &quot;any of these bits&quot;.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-functions">
+              <h3><a class="bp-anchor" href="#bash-functions">Functions</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">is_private() {
+  local a b c d                         # local keeps variables inside the function
+  IFS=. read -r a b c d &lt;&lt;&lt; &quot;$1&quot;        # split an address on dots
+  [ &quot;$a&quot; -eq 10 ] &amp;&amp; return 0
+  return 1
+}
+if is_private &quot;$ip&quot;; then echo private; fi</code></pre><p>Functions return an exit status (0 is true), not a value. To return data, <code>echo</code> it and capture it with <code>$( )</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-hashing">
+              <h3><a class="bp-anchor" href="#bash-hashing">Hashes</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">sha256sum file                      # &quot;hash  path&quot;
+sha256sum file | awk &#39;{print $1}&#39;   # just the hash
+sha256sum site/* &gt; manifest.sha256  # record a baseline
+sha256sum -c manifest.sha256        # check it: OK / FAILED per file</code></pre>
+            </section>
+            <section class="bp-manual-section" id="bash-encoding">
+              <h3><a class="bp-anchor" href="#bash-encoding">Encodings</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">echo &#39;aGVsbG8K&#39; | base64 -d      # decode
+printf &#39;hello&#39; | base64          # encode (printf adds no newline, echo does)
+xxd -p file / od -An -tx1 file   # bytes as hex</code></pre><p>Decode suspicious payloads to text and read them. Never pipe them into <code>sh</code> to see what they do.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-quoting">
+              <h3><a class="bp-anchor" href="#bash-quoting">Quoting</a></h3>
+              <p>The shell splits unquoted expansions on spaces and expands <code>*</code>, <code>?</code> and <code>[</code> in them. Quote every expansion unless you want that:</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash Quoting"><table><thead><tr><th scope="col">Write</th><th scope="col">Not</th></tr></thead><tbody><tr><td><code>&quot;$f&quot;</code></td><td><code>$f</code></td></tr><tr><td><code>&quot;$@&quot;</code> (all arguments, each kept whole)</td><td><code>$*</code> or <code>$@</code></td></tr><tr><td><code>for f in dir/*</code></td><td><code>for f in $(ls dir)</code></td></tr><tr><td><code>cp -- &quot;$f&quot; &quot;$dest&quot;</code></td><td><code>cp $f $dest</code> (a file named <code>-rf</code> is an option)</td></tr><tr><td><code>printf &#39;%s\n&#39; &quot;$var&quot;</code></td><td><code>echo $var</code> (<code>-n</code> or <code>-e</code> in the value changes echo)</td></tr></tbody></table></div><p>ShellCheck finds nearly every quoting bug; run it on anything you ship.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-tempfiles">
+              <h3><a class="bp-anchor" href="#bash-tempfiles">Temporary files</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">tmp=$(mktemp)                    # a new file with a random name, mode 600
+dir=$(mktemp -d)                 # a private folder
+trap &#39;rm -rf &quot;$tmp&quot; &quot;$dir&quot;&#39; EXIT # cleaned up however the script ends</code></pre><p>See <a href="#vuln-tempfiles">insecure temporary files</a>.</p>
+            </section>
+          </section>
+          <section class="bp-manual-part" id="part-powershell" aria-labelledby="part-powershell-title">
+            <h2 id="part-powershell-title">PowerShell</h2>
+            <section class="bp-manual-section" id="ps-basics">
+              <h3><a class="bp-anchor" href="#ps-basics">Basics</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$computer = &quot;WS-042&quot;
+&quot;Host: $computer&quot;                 # a bare value is written to the output
+Write-Output &quot;Alerts: $($alerts.Count)&quot;   # $( ) for anything more than a variable
+&#39;Literal: $computer&#39;              # single quotes do not expand
+$ports = @(22, 23, 80)            # an array
+$ports += 443                     # append
+if ($n -gt 5) { &quot;many&quot; } elseif ($n -eq 0) { &quot;none&quot; } else { &quot;some&quot; }</code></pre><p>Comparison operators are words: <code>-eq -ne -gt -ge -lt -le -like -notlike -match -notmatch -in -contains</code>. They <strong>ignore case</strong> by default; prefix <code>c</code> for case-sensitive (<code>-ceq</code>, <code>-cmatch</code>, <code>-clike</code>).</p><p><code>Write-Output</code> sends objects down the pipeline; <code>Write-Host</code> only paints the screen and cannot be captured.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-pipeline">
+              <h3><a class="bp-anchor" href="#ps-pipeline">The pipeline</a></h3>
+              <p>PowerShell pipes <strong>objects</strong>, not text. Each object keeps its properties all the way down.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">Get-Service |
+    Where-Object { $_.Status -eq &quot;Stopped&quot; } |   # $_ is the current object
+    Sort-Object Name |
+    Select-Object Name, DisplayName -First 5
+Get-Process | Where-Object Path -like &quot;C:\Users\*&quot;   # short form for one comparison
+Get-Service | ForEach-Object { &quot;$($_.Name) is $($_.Status)&quot; }
+Get-Service | Get-Member                              # what properties are there?</code></pre><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: PowerShell The pipeline"><table><thead><tr><th scope="col">Cmdlet</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>Where-Object</code></td><td>keep matching objects</td></tr><tr><td><code>ForEach-Object</code></td><td>run a script block per object</td></tr><tr><td><code>Select-Object</code></td><td>pick properties, <code>-First</code>, <code>-Last</code>, <code>-Unique</code>, <code>-ExpandProperty</code></td></tr><tr><td><code>Sort-Object</code></td><td>sort; <code>-Descending</code>, several keys, <code>-Unique</code></td></tr><tr><td><code>Group-Object</code></td><td>group equal values: <code>Name</code>, <code>Count</code>, <code>Group</code></td></tr><tr><td><code>Measure-Object</code></td><td>count, sum, average</td></tr></tbody></table></div>
+            </section>
+            <section class="bp-manual-section" id="ps-collections">
+              <h3><a class="bp-anchor" href="#ps-collections">Hashtables and collections</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$counts = @{}                    # a hashtable: key -&gt; value
+$counts[&quot;4625&quot;]++                # missing keys start as $null, which ++ treats as 0
+$counts.ContainsKey(&quot;4625&quot;)
+$counts.GetEnumerator() | Sort-Object Value -Descending   # Name/Value pairs
+$ordered = [ordered]@{ a = 1; b = 2 }                    # keeps insertion order
+$list = [System.Collections.Generic.List[string]]::new() # fast appends
+$list.Add(&quot;x&quot;)</code></pre><p>Sort by several keys with hashtables: <code>Sort-Object @{ Expression = &quot;Count&quot;; Descending = $true }, Name</code>.</p><p><code>@( ... )</code> always gives an array, so <code>.Count</code> is right even for zero or one result.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-functions">
+              <h3><a class="bp-anchor" href="#ps-functions">Functions</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">function Test-PasswordPolicy {
+    param(
+        [Parameter(Mandatory)] [string]$Password,
+        [string[]]$Banned = @()
+    )
+    $problems = @()
+    if ($Password.Length -lt 12) { $problems += &quot;too short&quot; }
+    return $problems
+}
+Test-PasswordPolicy -Password &quot;abc&quot; -Banned &quot;letmein&quot;</code></pre><p>Name functions <code>Verb-Noun</code> with an approved verb (<code>Get-Verb</code> lists them). Everything a function outputs is returned, not just what follows <code>return</code>, so send stray output to <code>$null</code> (<code>$list.Add(1) | Out-Null</code>). Scripts take parameters the same way, with a <code>param()</code> block at the top.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-strings">
+              <h3><a class="bp-anchor" href="#ps-strings">Strings</a></h3>
+              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: PowerShell Strings"><table><thead><tr><th scope="col">Task</th><th scope="col">Code</th></tr></thead><tbody><tr><td>Split</td><td><code>$line -split &quot; &quot;</code> (regex), <code>$line.Split(&quot;,&quot;)</code> (literal)</td></tr><tr><td>Join</td><td><code>$items -join &quot;, &quot;</code></td></tr><tr><td>Replace</td><td><code>$s -replace &quot;^http&quot;, &quot;hxxp&quot;</code> (regex), <code>$s.Replace(&quot;.&quot;, &quot;[.]&quot;)</code> (literal)</td></tr><tr><td>Trim</td><td><code>$s.Trim()</code>, <code>$s.TrimEnd(&quot;.&quot;, &quot;,&quot;)</code></td></tr><tr><td>Case</td><td><code>$s.ToLower()</code>, <code>$s.ToUpper()</code></td></tr><tr><td>Find</td><td><code>$s.IndexOf(&quot;x&quot;)</code>, <code>$s.Contains(&quot;x&quot;)</code> (case-sensitive), <code>$s -like &quot;*x*&quot;</code></td></tr><tr><td>Format</td><td><code>&quot;{0}:{1}&quot; -f $name, $line</code>, <code>&quot;{0:N1}&quot; -f 37.5</code>, <code>&quot;{0,-10}&quot; -f $s</code></td></tr></tbody></table></div><p>In a double-quoted string <code>$name:</code> is read as a drive-qualified variable; write <code>${name}:</code>. Backtick is the escape character: `<code> &quot;</code>t&quot; `<code> is a tab, </code><code> &quot;</code>n&quot; `` a newline.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-csv">
+              <h3><a class="bp-anchor" href="#ps-csv">CSV</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$users = Import-Csv users.csv            # one object per row; properties from the header
+$users | Where-Object Role -eq &quot;admin&quot;
+$users | Export-Csv report.csv -NoTypeInformation
+&quot;a,b`n1,2&quot; | ConvertFrom-Csv</code></pre><p>Every value is a string. <code>&quot;False&quot;</code> is truthy because it is not empty; compare with <code>-eq &quot;False&quot;</code> or convert with <code>[bool]::Parse()</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-dates">
+              <h3><a class="bp-anchor" href="#ps-dates">Dates</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$now = Get-Date
+[datetime]&quot;2024-09-21&quot;                            # parse ISO text
+[datetime]::ParseExact(&quot;14/03/2025&quot;, &quot;dd/MM/yyyy&quot;, $null)
+($now - [datetime]&quot;2024-09-21&quot;).Days               # a TimeSpan&#39;s whole days
+$now.AddDays(-90)
+$now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)
+Get-Date -Format &quot;HH:mm&quot;</code></pre>
+            </section>
+            <section class="bp-manual-section" id="ps-events">
+              <h3><a class="bp-anchor" href="#ps-events">Event logs</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">Get-WinEvent -FilterHashtable @{ LogName = &quot;Security&quot;; Id = 4625; StartTime = (Get-Date).AddDays(-1) }
+Get-WinEvent -FilterHashtable @{ LogName = &quot;System&quot;; Id = 7045 } -MaxEvents 20
+$e.TimeCreated; $e.Id; $e.Message
+$e.Properties[5].Value                  # a field by position (language-independent)
+([xml]$e.ToXml()).Event.EventData.Data  # every field with its name</code></pre><p><code>-FilterHashtable</code> filters inside the event log service, which is far faster than <code>Get-WinEvent | Where-Object</code>. Results come <strong>newest first</strong>: sort by <code>TimeCreated</code> for a timeline. When nothing matches, <code>Get-WinEvent</code> writes an error; add <code>-ErrorAction SilentlyContinue</code> when &quot;nothing&quot; is a normal answer. See <a href="#windows-events">Windows event IDs</a>.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-regex">
+              <h3><a class="bp-anchor" href="#ps-regex">Regular expressions</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">if ($line -match &quot;from (\S+) port&quot;) { $Matches[1] }      # $Matches holds the captures
+[regex]::Matches($text, &quot;https?://[^\s&quot;&quot;&#39;&lt;&gt;]+&quot;) | ForEach-Object { $_.Value }
+$m = [regex]::Match($text, &quot;(?&lt;user&gt;\w+)@&quot;); $m.Groups[&quot;user&quot;].Value
+$text -replace &quot;(\d+)\.(\d+)&quot;, &#39;$2.$1&#39;                   # single quotes keep $1 for the regex
+[regex]::Escape(&quot;evil-cdn.example&quot;)                      # make text safe to use as a pattern</code></pre><p><code>-match</code> ignores case; <code>-cmatch</code> does not. In a regex, a backslash in a path must be doubled: <code>&#39;\\Users\\Public\\&#39;</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-json">
+              <h3><a class="bp-anchor" href="#ps-json">JSON</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$alerts = Get-Content alerts.json -Raw | ConvertFrom-Json    # -Raw: one string, not lines
+$alerts | Where-Object severity -eq &quot;High&quot;
+$obj | ConvertTo-Json -Depth 5                               # the default depth is only 2</code></pre>
+            </section>
+            <section class="bp-manual-section" id="ps-select-string">
+              <h3><a class="bp-anchor" href="#ps-select-string">Select-String</a></h3>
+              <p>PowerShell&#39;s grep. It returns <code>MatchInfo</code> objects with <code>Filename</code>, <code>Path</code>, <code>LineNumber</code>, <code>Line</code>, <code>Pattern</code> and <code>Matches</code>.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">Select-String -Path logs\*.log -Pattern &quot;203.0.113.50&quot; -SimpleMatch   # literal text
+Select-String -Path *.ps1 -Pattern $patterns                          # several patterns
+Get-ChildItem -Recurse -Include *.config | Select-String &quot;password&quot;
+Select-String -Path app.log -Pattern &quot;error&quot; -CaseSensitive -Context 2</code></pre><p><code>-Pattern</code> is a regular expression unless you add <code>-SimpleMatch</code>; <code>.</code> in an IP or domain matches any character.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-encoding">
+              <h3><a class="bp-anchor" href="#ps-encoding">Encodings</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$bytes = [Convert]::FromBase64String($b64)
+[Text.Encoding]::Unicode.GetString($bytes)     # UTF-16LE: what -EncodedCommand uses
+[Text.Encoding]::UTF8.GetString($bytes)
+[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes(&quot;whoami&quot;))   # encode for -EncodedCommand
+[BitConverter]::ToString($bytes)               # bytes as hex: 48-65-6C</code></pre>
+            </section>
+            <section class="bp-manual-section" id="ps-registry">
+              <h3><a class="bp-anchor" href="#ps-registry">The registry</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$run = &quot;HKCU:\Software\Microsoft\Windows\CurrentVersion\Run&quot;
+Get-ItemProperty -Path $run                         # one object, a property per value
+(Get-ItemProperty $run).PSObject.Properties | Where-Object Name -notlike &quot;PS*&quot;
+Get-ItemPropertyValue -Path $run -Name OneDrive
+Set-ItemProperty -Path $run -Name Tool -Value &quot;C:\Tools\tool.exe&quot;
+Remove-ItemProperty -Path $run -Name Updater</code></pre><p><code>Get-ItemProperty</code> adds <code>PSPath</code>, <code>PSParentPath</code>, <code>PSChildName</code>, <code>PSDrive</code> and <code>PSProvider</code> to the values; skip names starting <code>PS</code> when you list them. Before deleting anything in a real incident, export it: <code>reg export &quot;HKCU\...\Run&quot; run-backup.reg</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-objects">
+              <h3><a class="bp-anchor" href="#ps-objects">Objects</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">[pscustomobject]@{ Name = &quot;ana&quot;; Port = 22 }       # make your own object
+$task.Actions | ForEach-Object { $_.Execute }      # nested objects and lists
+$obj.PSObject.Properties                           # every property, by name and value
+$users | Select-Object Name, @{ Name = &quot;Days&quot;; Expression = { ((Get-Date) - $_.LastLogon).Days } }</code></pre><p>A calculated property (<code>@{ Name = ...; Expression = { ... } }</code>) adds a column on the fly.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-hashing">
+              <h3><a class="bp-anchor" href="#ps-hashing">Hashing</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">Get-FileHash .\sample.exe -Algorithm SHA256        # Hash (upper-case hex), Path, Algorithm
+Get-ChildItem site -File | Get-FileHash | Export-Csv baseline.csv -NoTypeInformation</code></pre><p><code>-eq</code> ignores case, so upper and lower-case hex compare equal.</p>
+            </section>
+          </section>
+          <section class="bp-manual-part" id="part-linux" aria-labelledby="part-linux-title">
+            <h2 id="part-linux-title">Linux</h2>
+            <section class="bp-manual-section" id="linux-accounts">
+              <h3><a class="bp-anchor" href="#linux-accounts">Accounts</a></h3>
+              <p><code>/etc/passwd</code> has one line per account, seven fields separated by <code>:</code>:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">deploy:x:1001:1001:Deploy user:/home/deploy:/bin/bash
+name  :pw:UID :GID :comment    :home        :shell</code></pre><ul><li><strong>UID 0</strong> is root, whatever the name. A second UID 0 account is a backdoor.</li><li>Service accounts should have <code>/usr/sbin/nologin</code> or <code>/bin/false</code> as their shell.</li><li>Password hashes live in <code>/etc/shadow</code>, readable only by root. The <code>x</code> in <code>passwd</code> points there.</li><li><code>sudo -l</code> lists what a user may run as root; <code>/etc/sudoers</code> and <code>/etc/sudoers.d/</code> grant it.</li></ul>
+            </section>
+            <section class="bp-manual-section" id="linux-permissions">
+              <h3><a class="bp-anchor" href="#linux-permissions">Permissions</a></h3>
+              <p><code>ls -l</code> shows <code>-rwsr-xr-x</code>: type, then read/write/execute for owner, group and others.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Linux Permissions"><table><thead><tr><th scope="col">Mode</th><th scope="col">Means</th><th scope="col">Risk</th></tr></thead><tbody><tr><td><code>644</code></td><td>owner writes, everyone reads</td><td>normal for files</td></tr><tr><td><code>600</code></td><td>owner only</td><td>keys, secrets</td></tr><tr><td><code>666</code> / <code>777</code></td><td>everyone writes</td><td>anyone can change it</td></tr><tr><td><code>4755</code></td><td>setuid: runs as the file&#39;s owner</td><td>a bug in it runs as root</td></tr><tr><td><code>2755</code></td><td>setgid: runs as the file&#39;s group</td><td></td></tr><tr><td><code>1777</code></td><td>sticky folder: only owners delete their files</td><td>normal for <code>/tmp</code></td></tr></tbody></table></div>
+            </section>
+            <section class="bp-manual-section" id="linux-persistence">
+              <h3><a class="bp-anchor" href="#linux-persistence">Persistence</a></h3>
+              <p>Where attackers make sure they come back, and where to look:</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Linux Persistence"><table><thead><tr><th scope="col">Technique</th><th scope="col">Where</th><th scope="col">ATT&amp;CK</th></tr></thead><tbody><tr><td>Cron jobs</td><td><code>/etc/crontab</code>, <code>/etc/cron.*/</code>, <code>/var/spool/cron/crontabs/</code></td><td>T1053.003</td></tr><tr><td>systemd services and timers</td><td><code>/etc/systemd/system/</code>, <code>~/.config/systemd/user/</code></td><td>T1543.002</td></tr><tr><td>SSH keys</td><td><code>~/.ssh/authorized_keys</code>, <code>/root/.ssh/authorized_keys</code></td><td>T1098.004</td></tr><tr><td>Extra accounts</td><td><code>/etc/passwd</code> (UID 0), <code>/etc/sudoers.d/</code></td><td>T1136.001</td></tr><tr><td>Shell start-up</td><td><code>~/.bashrc</code>, <code>~/.profile</code>, <code>/etc/profile.d/</code></td><td>T1546.004</td></tr><tr><td>Preloading</td><td><code>/etc/ld.so.preload</code></td><td>T1574.006</td></tr></tbody></table></div><p>Signs of malice: commands running from <code>/tmp</code>, <code>/var/tmp</code> or <code>/dev/shm</code>; <code>curl</code> or <code>wget</code> piped into a shell; base64 that decodes to more commands; running binaries whose file was deleted (<code>ls -l /proc/*/exe | grep deleted</code>).</p>
+            </section>
+            <section class="bp-manual-section" id="linux-ssh">
+              <h3><a class="bp-anchor" href="#linux-ssh">SSH hardening</a></h3>
+              <p>Key <code>sshd_config</code> settings:</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Linux SSH hardening"><table><thead><tr><th scope="col">Setting</th><th scope="col">Safe value</th><th scope="col">Why</th></tr></thead><tbody><tr><td><code>PermitRootLogin</code></td><td><code>no</code></td><td>log in as a user, then <code>sudo</code></td></tr><tr><td><code>PasswordAuthentication</code></td><td><code>no</code></td><td>keys only: no password guessing</td></tr><tr><td><code>PermitEmptyPasswords</code></td><td><code>no</code></td><td></td></tr><tr><td><code>MaxAuthTries</code></td><td><code>3</code> or <code>4</code></td><td>slows guessing</td></tr><tr><td><code>X11Forwarding</code></td><td><code>no</code></td><td>less attack surface</td></tr><tr><td><code>AllowUsers</code> / <code>AllowGroups</code></td><td>named accounts</td><td>allow-list who may log in</td></tr></tbody></table></div><p>Keywords are case-insensitive and <strong>the first value wins</strong>, including values from <code>Include</code>d files. <code>sshd -T</code> prints the configuration actually in effect.</p>
+            </section>
+          </section>
+          <section class="bp-manual-part" id="part-windows" aria-labelledby="part-windows-title">
+            <h2 id="part-windows-title">Windows</h2>
+            <section class="bp-manual-section" id="windows-services">
+              <h3><a class="bp-anchor" href="#windows-services">Services</a></h3>
+              <p><code>Get-Service</code> shows <code>Status</code> (Running, Stopped) and <code>StartType</code> (Automatic, Manual, Disabled). Security-relevant ones:</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Windows Services"><table><thead><tr><th scope="col">Service</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>WinDefend</code></td><td>Microsoft Defender Antivirus</td></tr><tr><td><code>mpssvc</code></td><td>Windows Defender Firewall</td></tr><tr><td><code>EventLog</code></td><td>Windows Event Log: stopping it blinds you</td></tr><tr><td><code>Sense</code></td><td>Defender for Endpoint sensor</td></tr><tr><td><code>RemoteRegistry</code></td><td>remote registry access; usually disabled</td></tr></tbody></table></div><p>A new service (event 7045) whose binary sits in a user-writable folder is a classic persistence and privilege-escalation trick. Contain with <code>Stop-Service</code> and <code>Set-Service -StartupType Disabled</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="windows-processes">
+              <h3><a class="bp-anchor" href="#windows-processes">Processes</a></h3>
+              <p>Legitimate Windows binaries live in <code>C:\Windows\System32</code> and <code>C:\Program Files</code>. Be suspicious of:</p><ul><li>executables in <code>C:\Users\Public\</code>, <code>%TEMP%</code> (<code>\AppData\Local\Temp\</code>), <code>C:\ProgramData\</code> or the root of a drive</li><li>near-miss names: <code>svch0st.exe</code>, <code>lsasss.exe</code>, <code>explore.exe</code></li><li><code>svchost.exe</code> without <code>-k</code>, or running from anywhere but <code>System32</code></li><li>PowerShell with <code>-enc</code>, <code>-w hidden</code>, <code>-nop</code> or a download cradle (<code>IEX (New-Object Net.WebClient).DownloadString(...)</code>)</li></ul><p><code>Get-CimInstance Win32_Process</code> includes the full <code>CommandLine</code> and <code>ParentProcessId</code>, which <code>Get-Process</code> lacks in Windows PowerShell 5.1.</p>
+            </section>
+            <section class="bp-manual-section" id="windows-firewall">
+              <h3><a class="bp-anchor" href="#windows-firewall">Windows Firewall</a></h3>
+              <p>The firewall log (<code>%windir%\System32\LogFiles\Firewall\pfirewall.log</code>, when logging is on) records <code>ALLOW</code> and <code>DROP</code> per connection, with a <code>#Fields:</code> header naming the columns. Ports worth knowing: 135 (RPC), 137 to 139 (NetBIOS), 445 (SMB), 3389 (RDP), 5985/5986 (WinRM), 22 (SSH).</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">Get-NetFirewallRule -Enabled True -Direction Inbound -Action Allow
+New-NetFirewallRule -DisplayName &quot;Block 203.0.113.77&quot; -Direction Inbound -RemoteAddress 203.0.113.77 -Action Block</code></pre>
+            </section>
+            <section class="bp-manual-section" id="windows-events">
+              <h3><a class="bp-anchor" href="#windows-events">Event IDs</a></h3>
+              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Windows Event IDs"><table><thead><tr><th scope="col">Log</th><th scope="col">ID</th><th scope="col">Event</th></tr></thead><tbody><tr><td>Security</td><td>4624</td><td>successful logon (see logon type)</td></tr><tr><td>Security</td><td>4625</td><td>failed logon</td></tr><tr><td>Security</td><td>4634 / 4647</td><td>logoff</td></tr><tr><td>Security</td><td>4648</td><td>logon with explicit credentials (runas)</td></tr><tr><td>Security</td><td>4672</td><td>special privileges assigned (an admin logon)</td></tr><tr><td>Security</td><td>4688</td><td>process created (with command line, if enabled)</td></tr><tr><td>Security</td><td>4720</td><td>user account created</td></tr><tr><td>Security</td><td>4722 / 4725</td><td>account enabled / disabled</td></tr><tr><td>Security</td><td>4728 / 4732 / 4756</td><td>member added to a global / local / universal group</td></tr><tr><td>Security</td><td>4740</td><td>account locked out</td></tr><tr><td>Security</td><td>1102</td><td>the audit log was cleared</td></tr><tr><td>System</td><td>7045</td><td>a service was installed</td></tr><tr><td>System</td><td>7036</td><td>a service changed state</td></tr><tr><td>PowerShell/Operational</td><td>4104</td><td>script block logged</td></tr></tbody></table></div><p>Logon types: 2 interactive (at the keyboard), 3 network (file shares), 4 batch, 5 service, 7 unlock, 10 remote interactive (RDP), 11 cached credentials.</p><p>In 4624, 4625, 4720 and 4732 messages the first <code>Account Name</code> belongs to the <em>Subject</em> (who reported or did it); the account the event is about comes later.</p>
+            </section>
+            <section class="bp-manual-section" id="windows-persistence">
+              <h3><a class="bp-anchor" href="#windows-persistence">Persistence</a></h3>
+              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Windows Persistence"><table><thead><tr><th scope="col">Technique</th><th scope="col">Where</th><th scope="col">ATT&amp;CK</th></tr></thead><tbody><tr><td>Run keys</td><td><code>HKCU\</code> and <code>HKLM\Software\Microsoft\Windows\CurrentVersion\Run</code> (and <code>RunOnce</code>)</td><td>T1547.001</td></tr><tr><td>Startup folder</td><td><code>shell:startup</code>, <code>shell:common startup</code></td><td>T1547.001</td></tr><tr><td>Scheduled tasks</td><td><code>Get-ScheduledTask</code>, <code>C:\Windows\System32\Tasks\</code></td><td>T1053.005</td></tr><tr><td>Services</td><td><code>Get-Service</code>, event 7045</td><td>T1543.003</td></tr><tr><td>WMI subscriptions</td><td><code>Get-CimInstance -Namespace root\subscription -ClassName __EventConsumer</code></td><td>T1546.003</td></tr><tr><td>Accounts</td><td>new local users, group changes (4720, 4732)</td><td>T1136.001, T1098</td></tr></tbody></table></div><p>Sysinternals <strong>Autoruns</strong> lists all of these and more in one place. Disable or export before deleting, so evidence survives.</p>
+            </section>
+            <section class="bp-manual-section" id="windows-accounts">
+              <h3><a class="bp-anchor" href="#windows-accounts">Accounts and groups</a></h3>
+              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">Get-LocalUser | Select-Object Name, Enabled, LastLogon
+Get-LocalGroupMember -Group Administrators
+Disable-LocalUser -Name svc_update
+Remove-LocalGroupMember -Group Administrators -Member &quot;KESTREL\helpdesk2&quot;</code></pre><p>Keep local Administrators small and fixed; manage it centrally (Group Policy Restricted Groups or Intune) and rotate the built-in admin password with LAPS. Compare member names in full, <code>DOMAIN\name</code>: matching only the part after <code>\</code> lets a look-alike domain through.</p>
+            </section>
+            <section class="bp-manual-section" id="windows-credentials">
+              <h3><a class="bp-anchor" href="#windows-credentials">Credentials in files</a></h3>
+              <p>Where plaintext credentials hide on Windows estates:</p><ul><li>scripts: <code>$password = &quot;...&quot;</code>, <code>ConvertTo-SecureString &quot;...&quot; -AsPlainText</code>, <code>net use ... /user:NAME PASSWORD</code></li><li>Group Policy Preferences XML in SYSVOL with a <code>cpassword</code> attribute: encrypted with an AES key Microsoft published, so effectively plaintext (fixed going forward by MS14-025, but old files remain)</li><li><code>unattend.xml</code> and <code>sysprep.xml</code> from imaging</li><li><code>web.config</code> connection strings, PowerShell history (<code>ConsoleHost_history.txt</code>)</li></ul><p>Use a secret store instead: <code>Microsoft.PowerShell.SecretManagement</code>, Windows Credential Manager, or <code>Get-Credential</code> at run time. <code>Export-Clixml</code> of a credential is protected with DPAPI for the same user on the same machine only.</p>
+            </section>
+          </section>
+          <section class="bp-manual-part" id="part-networking" aria-labelledby="part-networking-title">
+            <h2 id="part-networking-title">Networking</h2>
+            <section class="bp-manual-section" id="networking-ranges">
+              <h3><a class="bp-anchor" href="#networking-ranges">Address ranges</a></h3>
+              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Networking Address ranges"><table><thead><tr><th scope="col">Range</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code></td><td>private networks (RFC 1918)</td></tr><tr><td><code>127.0.0.0/8</code></td><td>loopback</td></tr><tr><td><code>169.254.0.0/16</code></td><td>link-local (no DHCP answer)</td></tr><tr><td><code>100.64.0.0/10</code></td><td>carrier-grade NAT</td></tr><tr><td><code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code></td><td>documentation only (RFC 5737): never routed, safe for examples</td></tr></tbody></table></div><p><code>172.16.0.0/12</code> runs from <code>172.16.0.0</code> to <code>172.31.255.255</code>; <code>172.15.x.x</code> and <code>172.32.x.x</code> are public.</p>
+            </section>
+          </section>
+          <section class="bp-manual-part" id="part-vulnerabilities-and-secure-alternatives" aria-labelledby="part-vulnerabilities-and-secure-alternatives-title">
+            <h2 id="part-vulnerabilities-and-secure-alternatives-title">Vulnerabilities and secure alternatives</h2>
+            <section class="bp-manual-section" id="library-reference">
+              <h3><a class="bp-anchor" href="#library-reference">Library reference</a></h3>
+              <p>Common calls that are dangerous with untrusted input, and what to use instead.</p><h4>Python</h4><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Vulnerabilities and secure alternatives Library reference 1"><table><thead><tr><th scope="col">Risky</th><th scope="col">Why</th><th scope="col">Use instead</th></tr></thead><tbody><tr><td><code>eval(text)</code>, <code>exec(text)</code></td><td>runs any code</td><td><code>ast.literal_eval</code> for literals, <code>json.loads</code> for data</td></tr><tr><td><code>pickle.loads</code>, <code>shelve</code>, <code>marshal</code></td><td>loading runs code</td><td><code>json</code>; sign data with <code>hmac</code> if it must round-trip</td></tr><tr><td><code>yaml.load(text)</code> (PyYAML &lt; 5.1), <code>yaml.full_load</code>, <code>yaml.unsafe_load</code></td><td>builds arbitrary objects (CVE-2017-18342, CVE-2020-14343)</td><td><code>yaml.safe_load</code></td></tr><tr><td><code>subprocess.run(cmd, shell=True)</code>, <code>os.system</code>, <code>os.popen</code></td><td>the shell runs injected commands</td><td><code>subprocess.run([...])</code> with a list</td></tr><tr><td>SQL built with f-strings, <code>%</code> or <code>+</code></td><td>SQL injection</td><td><code>cursor.execute(sql, params)</code></td></tr><tr><td><code>xml.etree</code>, <code>xml.dom.minidom</code>, <code>lxml</code> defaults on untrusted XML</td><td>entity expansion, external entities</td><td><code>defusedxml</code></td></tr><tr><td><code>tarfile.extractall()</code> without a filter</td><td><code>../</code> member names write outside the folder</td><td><code>extractall(filter=&quot;data&quot;)</code> (Python 3.12+; the default from 3.14)</td></tr><tr><td><code>random</code> for tokens or passwords</td><td>predictable</td><td><code>secrets.token_urlsafe()</code>, <code>secrets.choice()</code></td></tr><tr><td><code>hashlib.md5</code> / <code>sha1</code> / <code>sha256</code> for passwords</td><td>fast to brute-force</td><td><code>argon2-cffi</code>, <code>bcrypt</code> or <code>hashlib.scrypt</code></td></tr><tr><td><code>==</code> on signatures or tokens</td><td>timing leak</td><td><code>hmac.compare_digest</code></td></tr><tr><td><code>requests.get(url, verify=False)</code></td><td>no TLS check: anyone in the middle wins</td><td>keep <code>verify=True</code>; pass a CA bundle if needed</td></tr><tr><td><code>tempfile.mktemp()</code></td><td>name can be taken before you open it</td><td><code>tempfile.mkstemp()</code>, <code>NamedTemporaryFile()</code></td></tr><tr><td><code>jwt.decode(token, key)</code> without <code>algorithms=</code> (old PyJWT)</td><td>algorithm confusion</td><td><code>jwt.decode(token, key, algorithms=[&quot;HS256&quot;])</code> (PyJWT 2.x requires it)</td></tr><tr><td><code>jinja2.Template(...)</code> with <code>autoescape=False</code> for HTML</td><td>cross-site scripting</td><td><code>Environment(autoescape=select_autoescape())</code></td></tr><tr><td><code>os.path.join(base, user_path)</code> without a check</td><td>path traversal</td><td>normalise, then check it stays under <code>base</code></td></tr></tbody></table></div><h4>Bash</h4><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Vulnerabilities and secure alternatives Library reference 2"><table><thead><tr><th scope="col">Risky</th><th scope="col">Why</th><th scope="col">Use instead</th></tr></thead><tbody><tr><td><code>eval &quot;$input&quot;</code>, <code>bash -c &quot;$input&quot;</code></td><td>runs input as code</td><td>validate, then pass as arguments</td></tr><tr><td>unquoted <code>$var</code>, <code>$(ls)</code> loops</td><td>splitting and globbing</td><td><code>&quot;$var&quot;</code>, <code>for f in dir/*</code></td></tr><tr><td><code>curl ... | sh</code></td><td>runs whatever the server sends today</td><td>download, check a hash or signature, then run</td></tr><tr><td>fixed names in <code>/tmp</code></td><td>symlink and race attacks</td><td><code>mktemp</code>, <code>trap ... EXIT</code></td></tr><tr><td><code>chmod 777</code></td><td>anyone can change it</td><td>the narrowest mode that works (<code>750</code>, <code>640</code>)</td></tr><tr><td>secrets in arguments (<code>mysql -pSecret</code>)</td><td>visible in <code>ps</code> and shell history</td><td>environment variables, config files with <code>600</code>, or stdin</td></tr><tr><td>no <code>set -euo pipefail</code></td><td>errors are ignored and the script carries on</td><td>set it, and handle expected failures explicitly</td></tr></tbody></table></div><h4>PowerShell</h4><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Vulnerabilities and secure alternatives Library reference 3"><table><thead><tr><th scope="col">Risky</th><th scope="col">Why</th><th scope="col">Use instead</th></tr></thead><tbody><tr><td><code>Invoke-Expression</code> / <code>iex</code></td><td>runs strings as code</td><td>call commands directly; splat parameters with <code>@params</code></td></tr><tr><td><code>ConvertTo-SecureString &quot;...&quot; -AsPlainText</code></td><td>the secret is in the script</td><td><code>Get-Credential</code>, <code>SecretManagement</code> vaults</td></tr><tr><td><code>-ExecutionPolicy Bypass</code> as a &quot;fix&quot;</td><td>execution policy is a safety catch, not a security boundary</td><td>sign scripts; use AppLocker or WDAC for enforcement</td></tr><tr><td><code>Start-Process</code> / <code>cmd /c</code> with built strings</td><td>command injection</td><td>pass <code>-ArgumentList</code> as an array; validate input</td></tr><tr><td><code>-match</code>, <code>-eq</code>, <code>-like</code> in security checks</td><td>case-insensitive by default</td><td><code>-cmatch</code>, <code>-ceq</code>, <code>-clike</code> when case matters</td></tr><tr><td><code>Invoke-WebRequest ... | iex</code></td><td>a download cradle</td><td>download, verify <code>Get-FileHash</code> or the signature, then run</td></tr><tr><td><code>Set-StrictMode</code> off</td><td>typos become silent <code>$null</code></td><td><code>Set-StrictMode -Version Latest</code></td></tr></tbody></table></div><p>Defensive features worth turning on: script block logging (event 4104), module logging, transcription, Constrained Language Mode under WDAC, and Just Enough Administration (JEA) for delegated tasks. AMSI lets antivirus inspect scripts, including decoded <code>-EncodedCommand</code> content, before they run.</p>
+            </section>
+            <section class="bp-manual-section" id="vuln-sql-injection">
+              <h3><a class="bp-anchor" href="#vuln-sql-injection">SQL injection</a></h3>
+              <p><strong>CWE-89.</strong> User input pasted into SQL text changes the query&#39;s structure: <code>&#39; OR &#39;1&#39;=&#39;1</code> turns &quot;this user&quot; into &quot;every user&quot;, and <code>UNION SELECT</code> reads other tables.</p><p><strong>Fix:</strong> parameterised queries. The SQL text is fixed and values travel separately, so quotes in the input are just characters.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">conn.execute(&quot;SELECT name, role FROM users WHERE name = ?&quot;, (name,))</code></pre><p>Escaping quotes by hand, blocklisting words such as <code>OR</code> and stored procedures that build dynamic SQL all fail eventually. ORMs (SQLAlchemy, Django) parameterise for you unless you use their raw-SQL escape hatches. Identifiers (table or column names) cannot be parameters: choose them from an allow-list.</p>
+            </section>
+            <section class="bp-manual-section" id="vuln-path-traversal">
+              <h3><a class="bp-anchor" href="#vuln-path-traversal">Path traversal</a></h3>
+              <p><strong>CWE-22.</strong> A file name from a request, joined onto a folder, can climb out of it with <code>../</code> or replace it with an absolute path.</p><p><strong>Fix:</strong> resolve the path fully (normalise <code>..</code>, follow symlinks), then check it is still inside the allowed folder, using a separator-aware test:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">full = os.path.realpath(os.path.join(BASE, requested))
+if os.path.commonpath([full, BASE]) != BASE:
+    raise ValueError(&quot;outside the folder&quot;)</code></pre><p>Better still, never accept paths: accept an ID and look the file up on the server. The same bug in archive extraction is called <strong>Zip Slip</strong>: check every member name before writing it.</p>
+            </section>
+            <section class="bp-manual-section" id="vuln-command-injection">
+              <h3><a class="bp-anchor" href="#vuln-command-injection">Command injection</a></h3>
+              <p><strong>CWE-78</strong> (OS command injection) and <strong>CWE-88</strong> (argument injection). Building a command line as a string and handing it to a shell (<code>shell=True</code>, <code>os.system</code>, <code>eval</code>, <code>bash -c</code>, <code>Invoke-Expression</code>) lets <code>;</code>, <code>|</code>, <code>&amp;&amp;</code>, `<code> </code> `<code> and </code>$( )<code> start new commands. Even without a shell, a value that starts with </code>-<code> can become an option (</code>-oProxyCommand=...`).</p><p><strong>Fix:</strong></p><ol><li>Do not use a shell: pass a list of arguments (<code>subprocess.run([...])</code>, direct cmdlet calls in PowerShell).</li><li>Validate the value against an allow-list (an IP with <code>ipaddress</code>, a hostname with a strict regex, a name with <code>^[A-Za-z0-9_-]{1,32}$</code>).</li><li>End options with <code>--</code> where the tool supports it.</li></ol>
+            </section>
+            <section class="bp-manual-section" id="vuln-dependencies">
+              <h3><a class="bp-anchor" href="#vuln-dependencies">Vulnerable dependencies</a></h3>
+              <p>Most code in an application is someone else&#39;s. Known-vulnerable versions are published in advisory databases; <strong>OSV</strong> (osv.dev) aggregates GitHub, PyPI, npm, Go and distribution advisories in one format.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Vulnerabilities and secure alternatives Vulnerable dependencies 1"><table><thead><tr><th scope="col">Ecosystem</th><th scope="col">Audit tool</th></tr></thead><tbody><tr><td>Python</td><td><code>pip-audit</code>, <code>osv-scanner</code></td></tr><tr><td>JavaScript</td><td><code>npm audit</code>, <code>osv-scanner</code></td></tr><tr><td>Containers</td><td><code>trivy</code>, <code>grype</code></td></tr><tr><td>Anything</td><td>Dependabot or Renovate pull requests</td></tr></tbody></table></div><p>Advisories used in the dependency-audit level, all checked against OSV:</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Vulnerabilities and secure alternatives Vulnerable dependencies 2"><table><thead><tr><th scope="col">Package</th><th scope="col">Advisory</th><th scope="col">Fixed in</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>PyYAML</td><td>CVE-2017-18342</td><td>5.1</td><td><code>yaml.load()</code> could run code from untrusted input</td></tr><tr><td>PyYAML</td><td>CVE-2020-14343</td><td>5.4</td><td>code execution through <code>full_load</code> / <code>FullLoader</code></td></tr><tr><td>requests</td><td>CVE-2023-32681</td><td>2.31.0</td><td><code>Proxy-Authorization</code> header leaked on redirects</td></tr><tr><td>Jinja2</td><td>CVE-2024-22195</td><td>3.1.3</td><td>cross-site scripting through the <code>xmlattr</code> filter</td></tr><tr><td>urllib3</td><td>CVE-2023-43804</td><td>2.0.6 (and 1.26.17)</td><td><code>Cookie</code> header kept on cross-origin redirects</td></tr><tr><td>Pillow</td><td>CVE-2023-50447</td><td>10.2.0</td><td>code execution through <code>PIL.ImageMath.eval</code></td></tr><tr><td>cryptography</td><td>CVE-2023-0286</td><td>39.0.1</td><td>type confusion in X.400 address handling in the bundled OpenSSL</td></tr><tr><td>PyJWT</td><td>CVE-2022-29217</td><td>2.4.0</td><td>key confusion through non-blocklisted public key formats</td></tr><tr><td>setuptools</td><td>CVE-2024-6345</td><td>70.0.0</td><td>code execution through <code>package_index</code> download functions</td></tr></tbody></table></div><p>Pin exact versions (<code>==</code>, or a lock file with hashes: <code>pip install --require-hashes</code>), update on a schedule, and match package names exactly: <code>pillow-heif</code> is not <code>pillow</code>, and typo-squatted names (<code>reqeusts</code>) are a known attack.</p>
+            </section>
+            <section class="bp-manual-section" id="vuln-secrets">
+              <h3><a class="bp-anchor" href="#vuln-secrets">Hard-coded secrets</a></h3>
+              <p><strong>CWE-798.</strong> Keys, passwords and tokens committed to source control are found by automated scanners within minutes of a push to a public repository, and stay in git history after the file is &quot;fixed&quot;.</p><p><strong>Fix:</strong></p><ul><li>Keep secrets out of code: environment variables, a secret manager (Vault, AWS Secrets Manager, Azure Key Vault), or <code>SecretManagement</code> in PowerShell.</li><li>Scan before commit and in CI: <code>gitleaks</code>, <code>trufflehog</code>, GitHub secret scanning with push protection.</li><li>When a secret leaks, <strong>rotate it</strong>. Deleting the commit is not enough.</li></ul><p>Recognisable shapes: AWS access key IDs start <code>AKIA</code> plus 16 upper-case letters or digits; private keys start <code>-----BEGIN ... PRIVATE KEY-----</code>; GitHub tokens start <code>ghp_</code> or <code>github_pat_</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="vuln-timing">
+              <h3><a class="bp-anchor" href="#vuln-timing">Timing attacks</a></h3>
+              <p><strong>CWE-208.</strong> Comparing a secret with <code>==</code> stops at the first different character, so a wrong guess that starts correctly takes slightly longer. Over many requests an attacker can recover the secret one character at a time.</p><p><strong>Fix:</strong> constant-time comparison for anything secret: <code>hmac.compare_digest(a, b)</code> or <code>secrets.compare_digest</code> in Python, <code>CryptographicOperations.FixedTimeEquals</code> in .NET. For webhook signatures, also verify the <strong>raw</strong> request body: re-serialising JSON changes the bytes that were signed.</p>
+            </section>
+            <section class="bp-manual-section" id="vuln-jwt">
+              <h3><a class="bp-anchor" href="#vuln-jwt">JSON Web Tokens</a></h3>
+              <p>A JWT is <code>header.payload.signature</code>, each part base64url-encoded without padding. Anyone can read the payload; the signature only proves it was not changed.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Vulnerabilities and secure alternatives JSON Web Tokens"><table><thead><tr><th scope="col">Attack</th><th scope="col">How</th><th scope="col">Defence</th></tr></thead><tbody><tr><td><code>alg: none</code></td><td>strip the signature and claim no algorithm</td><td>pin the accepted algorithm on the server</td></tr><tr><td>Algorithm confusion</td><td>sign with HS256 using the server&#39;s RSA <strong>public</strong> key as the secret</td><td>pin the algorithm; keep key types separate (CVE-2022-29217 in PyJWT)</td></tr><tr><td>Weak HMAC secret</td><td>brute-force it offline from one token</td><td>256 bits of random secret (<code>secrets.token_bytes(32)</code>)</td></tr><tr><td>Missing expiry check</td><td>reuse an old token forever</td><td>check <code>exp</code>, <code>nbf</code>, <code>aud</code> and <code>iss</code></td></tr><tr><td>Sensitive data in the payload</td><td>it is only encoded, not encrypted</td><td>keep secrets out, or use JWE</td></tr></tbody></table></div><p>With PyJWT: <code>jwt.decode(token, key, algorithms=[&quot;HS256&quot;], audience=&quot;...&quot;)</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="vuln-shell-quoting">
+              <h3><a class="bp-anchor" href="#vuln-shell-quoting">Shell quoting</a></h3>
+              <p>Unquoted variables in shell scripts are code. A file name with a space becomes two arguments, <code>*</code> becomes every file in the folder, and a leading <code>-</code> becomes an option. In a clean-up script (<code>rm -rf $dir/$name</code>) an empty or space-filled variable can delete far more than intended.</p><p><strong>Fix:</strong> quote every expansion (<code>&quot;$var&quot;</code>, <code>&quot;$@&quot;</code>), loop over globs instead of <code>ls</code>, put <code>--</code> before file arguments, and run ShellCheck (SC2086 unquoted expansion, SC2045 iterating over <code>ls</code>).</p>
+            </section>
+            <section class="bp-manual-section" id="vuln-tempfiles">
+              <h3><a class="bp-anchor" href="#vuln-tempfiles">Insecure temporary files</a></h3>
+              <p><strong>CWE-377.</strong> A predictable name in a shared folder (<code>/tmp/report.txt</code>) lets another local user create it first, or create a symlink with that name pointing at a file you can write but they cannot. A script running as root then overwrites <code>/etc/shadow</code> or reads their file.</p><p><strong>Fix:</strong> let the system pick an unpredictable name and create the file atomically with private permissions: <code>mktemp</code> in shell, <code>tempfile.mkstemp()</code> or <code>NamedTemporaryFile()</code> in Python, <code>[IO.Path]::GetTempFileName()</code> or <code>New-TemporaryFile</code> in PowerShell. Clean up with <code>trap ... EXIT</code> or <code>try</code>/<code>finally</code>.</p>
+            </section>
+          </section>
+          </article>
+        </div>
+      </main>
+      <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
+    </div>
+    <script type="module" src="/breakpoint/manual-page.js?v=bp1"></script>
+  </body>
+</html>

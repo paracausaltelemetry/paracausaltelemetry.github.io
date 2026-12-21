@@ -1,0 +1,328 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { renderMarkdown } from "../js/markdown.js?v=276fa973-th";
+import { parseTrack, solveLevel } from "./lib/breakpoint-levels.mjs";
+import { renderFooter, renderHeader } from "./lib/site-shell.mjs";
+import { SHARE_IMAGE } from "./lib/share-image.mjs";
+
+/*
+ * Breakpoint: a small code-editor game that teaches Python, Bash and
+ * PowerShell through security tasks, plus its field manual. Sources:
+ *   breakpoint/content/levels/<track>.md   the levels (format in scripts/lib/breakpoint-levels.mjs)
+ *   breakpoint/content/manual.md           the manual ("# Part", "## Title {#anchor}")
+ * Writes the game page breakpoint/index.html, the manual page
+ * breakpoint/manual/index.html, one breakpoint/levels/<track>.json per track
+ * (every level with its expected outputs, worked out here by running each
+ * reference solution through the same engine the page uses), the Ctrl+K
+ * entries breakpoint/index.json and the homepage cards between the
+ * breakpoint: markers in index.html. Run `node scripts/build-breakpoint.mjs`;
+ * CI runs it with --check and fails if the committed output is stale.
+ */
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const CONTENT = resolve(ROOT, "breakpoint", "content");
+const CHECK = process.argv.includes("--check");
+const SITE = "https://paracausaltelemetry.com";
+const CSS_V = "bp2";
+const JS_V = "bp1";
+const DATA_V = "bp1";
+
+const esc = (value = "") => String(value)
+  .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+
+/* ---------- tracks and acts ---------- */
+const TRACKS = [
+  { id: "python", name: "Python", file: "main.py", blurb: "Parse logs, decode payloads, hunt IOCs, then fix SQL injection, path traversal and JWT handling in real code." },
+  { id: "bash", name: "Bash", file: "main.sh", blurb: "Pipelines over auth logs, webshell and persistence hunts, and the quoting, eval and temp-file bugs that sink shell scripts." },
+  { id: "powershell", name: "PowerShell", file: "main.ps1", blurb: "Services, processes, event logs and the registry, from first triage to containing a live Windows intrusion." }
+];
+const ACTS = { 1: "First shift", 2: "Reading the logs", 3: "Hunting", 4: "Hardening and response" };
+
+/* ---------- the manual ---------- */
+const manualSource = readFileSync(resolve(CONTENT, "manual.md"), "utf8").replace(/\r\n/g, "\n");
+const manual = (() => {
+  const parts = []; let part = null; let section = null;
+  const close = () => { if (section) { section.body = section.lines.join("\n").trim(); delete section.lines; } section = null; };
+  for (const line of manualSource.split("\n")) {
+    const p = /^# (.+)$/.exec(line);
+    const s = /^## (.+?)\s*\{#([a-z0-9-]+)\}\s*$/.exec(line);
+    if (p) { close(); part = { title: p[1].trim(), sections: [] }; parts.push(part); continue; }
+    if (s) { close(); if (!part) throw new Error(`manual: section ${s[2]} before any part`); section = { id: s[2], title: s[1], lines: [] }; part.sections.push(section); continue; }
+    if (section) section.lines.push(line);
+  }
+  close();
+  const title = parts.shift(); // the first "# " line is the document title; its notes are for authors
+  return { title: title.title, parts };
+})();
+const sectionById = new Map(manual.parts.flatMap((p) => p.sections.map((s) => [s.id, { ...s, part: p.title }])));
+{
+  const seen = new Set();
+  for (const id of sectionById.keys()) { if (seen.has(id)) throw new Error(`manual: duplicate anchor ${id}`); seen.add(id); }
+  for (const s of sectionById.values()) for (const [, anchor] of s.body.matchAll(/\]\(#([a-z0-9-]+)\)/g)) if (!sectionById.has(anchor)) throw new Error(`manual: ${s.id} links to missing #${anchor}`);
+}
+
+/* ---------- the levels ---------- */
+const tracks = TRACKS.map((track) => {
+  const levels = parseTrack(readFileSync(resolve(CONTENT, "levels", `${track.id}.md`), "utf8"), track.id);
+  for (const level of levels) {
+    solveLevel(level);
+    for (const anchor of level.read) if (!sectionById.has(anchor)) throw new Error(`${level.id}: read: #${anchor} is not a manual section`);
+  }
+  return { ...track, levels };
+});
+const ids = new Set();
+for (const t of tracks) for (const l of t.levels) { if (ids.has(l.id)) throw new Error(`duplicate level id ${l.id}`); ids.add(l.id); }
+const totalLevels = tracks.reduce((n, t) => n + t.levels.length, 0);
+
+const levelData = (track) => ({
+  schemaVersion: 1,
+  track: track.id, name: track.name, file: track.file,
+  acts: ACTS,
+  levels: track.levels.map((l) => ({
+    id: l.id, title: l.title, act: l.act, difficulty: l.difficulty, concepts: l.concepts,
+    read: l.read.map((id) => ({ id, title: sectionById.get(id).title })),
+    brief: l.brief, debrief: l.debrief, hints: l.hints,
+    starter: l.starter, solution: l.solution, lang: l.lang,
+    files: l.files, visibleFiles: l.visibleFiles, tail: l.tail, require: l.require, forbid: l.forbid,
+    cases: l.cases
+  }))
+});
+
+/* ---------- shared page parts ---------- */
+const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();`;
+
+const head = ({ title, description, url, jsonLd }) => `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${esc(title)} | Paracausal Telemetry</title>
+    <meta name="description" content="${esc(description)}" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="${url}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:image" content="${SHARE_IMAGE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${SHARE_IMAGE}" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site9" />
+    <link rel="stylesheet" href="/breakpoint/breakpoint.css?v=${CSS_V}" />
+    <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
+  </head>`;
+
+const hero = ({ eyebrow, title, copy, actions = "" }) => `<section class="page-hero bp-hero">
+          <div class="page-hero-card">
+            <canvas class="hero-dither" aria-hidden="true"></canvas>
+            <div class="page-hero-copy">
+              <p class="eyebrow">${eyebrow}</p>
+              <h1>${title}<span class="signal-stop">.</span></h1>
+              <p>${copy}</p>
+              ${actions}
+            </div>
+          </div>
+        </section>`;
+
+/* ---------- the game page ---------- */
+const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-index="${index}"><span class="bp-level-num">${String(index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
+const trackMap = (track) => {
+  const byAct = new Map();
+  track.levels.forEach((level, i) => { if (!byAct.has(level.act)) byAct.set(level.act, []); byAct.get(level.act).push([level, i]); });
+  return `<section class="bp-map" id="map-${track.id}" data-track="${track.id}" aria-labelledby="map-${track.id}-title"${track.id === "python" ? "" : " hidden"}>
+            <h2 class="bp-visually-hidden" id="map-${track.id}-title">${esc(track.name)} levels</h2>
+            ${[...byAct].map(([act, list]) => `<div class="bp-act">
+              <h3 class="bp-act-title"><span>Act ${act}</span> ${esc(ACTS[act] || "")}</h3>
+              <ol class="bp-levels" start="${list[0][1] + 1}">
+                ${list.map(([level, i]) => levelButton(track, level, i)).join("\n                ")}
+              </ol>
+            </div>`).join("\n            ")}
+          </section>`;
+};
+
+const gamePage = () => {
+  const url = `${SITE}/breakpoint/`;
+  const description = `Breakpoint is a minimalist code-editor game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell, from parsing auth logs to fixing SQL injection and containing a Windows intrusion, checked in your browser.`;
+  const jsonLd = { "@context": "https://schema.org", "@type": "WebApplication", name: "Breakpoint", applicationCategory: "EducationalApplication", operatingSystem: "Any (runs in the browser)", description, url, isAccessibleForFree: true };
+  return `${head({ title: "Breakpoint", description, url, jsonLd })}
+  <body class="bp-body">
+    <script>${themeScript}</script>
+    <a class="skip-to-content" href="#bp-main">Skip to the content</a>
+    <div class="page-shell">
+      ${renderHeader({ label: "Breakpoint", current: "" })}
+      <main id="bp-main" class="bp-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Breakpoint</span></nav>
+        ${hero({
+          eyebrow: "Coding game",
+          title: "Breakpoint",
+          copy: `${totalLevels} security scripting challenges in Python, Bash and PowerShell. Read the brief, write the script, check it against hidden cases, and work up from your first <code>print()</code> to containing a live intrusion. Everything runs in your browser.`,
+          actions: `<p class="bp-hero-actions"><a class="action primary" href="#bp-game">Start playing</a> <a class="action secondary" href="/breakpoint/manual/">Field manual</a></p>`
+        })}
+        <section class="bp-game" id="bp-game" aria-label="Breakpoint game">
+          <div class="bp-tracks" role="group" aria-label="Choose a language">
+            ${tracks.map((t, i) => `<button type="button" class="bp-track" data-track="${t.id}" aria-pressed="${i === 0}"><span class="bp-track-name">${esc(t.name)}</span><span class="bp-track-progress" data-progress="${t.id}">${t.levels.length} levels</span></button>`).join("\n            ")}
+          </div>
+          <div class="bp-board">
+            <nav class="bp-maps" aria-label="Levels">
+              ${tracks.map(trackMap).join("\n              ")}
+              <p class="bp-map-note">Levels unlock in order. <button type="button" class="bp-link-button" id="bp-unlock">Unlock every level</button></p>
+            </nav>
+            <div class="bp-workspace" id="bp-workspace" hidden>
+              <section class="bp-panel bp-side" aria-label="Level information">
+                <div class="bp-tabs" role="tablist" aria-label="Level information" id="bp-side-tabs"></div>
+                <div class="bp-side-body" id="bp-side-body"></div>
+              </section>
+              <section class="bp-panel bp-edit" aria-label="Editor and output">
+                <div class="bp-edit-bar">
+                  <span class="bp-file" id="bp-file">main.py</span>
+                  <span class="bp-edit-actions">
+                    <button type="button" class="bp-button" id="bp-reset">Reset</button>
+                    <button type="button" class="bp-button" id="bp-hint">Hint</button>
+                    <button type="button" class="bp-button bp-run" id="bp-run" title="Run (Ctrl+Enter)">Run</button>
+                    <button type="button" class="bp-button bp-check" id="bp-check" title="Check (Ctrl+Shift+Enter)">Check</button>
+                  </span>
+                </div>
+                <div class="bp-editor" id="bp-editor">
+                  <div class="bp-gutter" id="bp-gutter" aria-hidden="true"></div>
+                  <div class="bp-code-wrap">
+                    <pre class="bp-highlight" aria-hidden="true"><code id="bp-highlight"></code></pre>
+                    <textarea class="bp-input" id="bp-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor" aria-describedby="bp-editor-help"></textarea>
+                  </div>
+                </div>
+                <p class="bp-editor-help" id="bp-editor-help">Tab indents. Press Esc, then Tab, to leave the editor. Ctrl+Enter runs, Ctrl+Shift+Enter checks.</p>
+                <div class="bp-console-head"><span id="bp-console-title">Output</span><span class="bp-status" id="bp-status" role="status" aria-live="polite"></span></div>
+                <div class="bp-console" id="bp-console" tabindex="0" aria-label="Output"><p class="bp-console-empty">Press Run to see what your script prints.</p></div>
+              </section>
+            </div>
+          </div>
+          <noscript><p class="bp-noscript">Breakpoint runs your code in the browser, so it needs JavaScript. The <a href="/breakpoint/manual/">field manual</a> works without it.</p></noscript>
+        </section>
+      </main>
+      ${renderFooter()}
+    </div>
+    <script type="module" src="/breakpoint/breakpoint-page.js?v=${JS_V}" data-data-version="${DATA_V}"></script>
+  </body>
+</html>
+`;
+};
+
+/* ---------- the manual page ---------- */
+// Sections are not landmarks (several share a title, such as "Basics"); each
+// table's scroll region is named after its section so the names stay unique.
+const manualSection = (s) => {
+  let tables = 0;
+  const count = (s.body.match(/^\|.*\|\s*$\n^\|[\s:|-]+\|\s*$/gm) || []).length;
+  const html = renderMarkdown(s.body, { headingOffset: 1 }).replace(/aria-label="Table"/g, () => {
+    tables += 1;
+    return `aria-label="Table: ${esc(`${s.part} ${s.title}`)}${count > 1 ? ` ${tables}` : ""}"`;
+  });
+  return `<section class="bp-manual-section" id="${esc(s.id)}">
+              <h3><a class="bp-anchor" href="#${esc(s.id)}">${esc(s.title)}</a></h3>
+              ${html}
+            </section>`;
+};
+const manualPage = () => {
+  const url = `${SITE}/breakpoint/manual/`;
+  const description = "The Breakpoint field manual: Python, Bash and PowerShell references for security scripting, Linux and Windows background, and a guide to common vulnerabilities and the secure library alternatives.";
+  const jsonLd = { "@context": "https://schema.org", "@type": "TechArticle", headline: "Breakpoint field manual", description, url, isPartOf: { "@type": "WebApplication", name: "Breakpoint", url: `${SITE}/breakpoint/` } };
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `${head({ title: "Breakpoint field manual", description, url, jsonLd })}
+  <body class="bp-body">
+    <script>${themeScript}</script>
+    <a class="skip-to-content" href="#bp-manual">Skip to the content</a>
+    <div class="page-shell">
+      ${renderHeader({ label: "Breakpoint", current: "" })}
+      <main id="bp-manual" class="bp-main bp-manual-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/breakpoint/">Breakpoint</a><span>/</span><span aria-current="page">Field manual</span></nav>
+        ${hero({
+          eyebrow: "Breakpoint",
+          title: "Field manual",
+          copy: "Language references for Python, Bash and PowerShell, the Linux and Windows background the levels lean on, and a guide to common vulnerabilities with the secure alternatives to reach for instead.",
+          actions: `<p class="bp-hero-actions"><a class="action primary" href="/breakpoint/">Play Breakpoint</a></p>`
+        })}
+        <div class="bp-manual-layout">
+          <nav class="bp-manual-toc" aria-label="Manual contents">
+            <p class="bp-manual-toc-title">Contents</p>
+            <ol>
+              ${manual.parts.map((p) => `<li><a href="#part-${slug(p.title)}">${esc(p.title)}</a>
+                <ol>${p.sections.map((s) => `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join("")}</ol>
+              </li>`).join("\n              ")}
+            </ol>
+          </nav>
+          <article class="bp-manual-body markdown-body">
+            ${manual.parts.map((p) => `<section class="bp-manual-part" id="part-${slug(p.title)}" aria-labelledby="part-${slug(p.title)}-title">
+            <h2 id="part-${slug(p.title)}-title">${esc(p.title)}</h2>
+            ${p.sections.map((section) => manualSection({ ...section, part: p.title })).join("\n            ")}
+          </section>`).join("\n          ")}
+          </article>
+        </div>
+      </main>
+      ${renderFooter()}
+    </div>
+    <script type="module" src="/breakpoint/manual-page.js?v=${JS_V}"></script>
+  </body>
+</html>
+`;
+};
+
+/* ---------- Ctrl+K palette entries ---------- */
+const paletteEntries = () => {
+  const entries = [
+    { label: "Breakpoint", type: "Game", detail: `A coding game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell`, href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "challenges", "python", "bash", "powershell", "learn", "scripting", "ctf"] },
+    { label: "Breakpoint field manual", type: "Game", detail: "Language references, Linux and Windows background, vulnerabilities and secure alternatives", href: "/breakpoint/manual/", terms: ["breakpoint", "manual", "readme", "reference", "docs", "libraries", "secure alternatives"] }
+  ];
+  for (const t of tracks) entries.push({ label: `Breakpoint: ${t.name}`, type: "Game track", detail: `${t.levels.length} levels. ${t.blurb}`, href: `/breakpoint/#${t.id}`, terms: ["breakpoint", t.id, t.name.toLowerCase()] });
+  for (const part of manual.parts) for (const s of part.sections) {
+    entries.push({ label: `Manual: ${s.title}`, type: `Breakpoint · ${part.title}`, detail: s.body.split("\n").find((l) => l.trim() && !l.startsWith("```") && !l.startsWith("|") && !l.startsWith("#"))?.replace(/[*`[\]]/g, "").replace(/\(#[a-z0-9-]+\)/g, "").slice(0, 160) || part.title, href: `/breakpoint/manual/#${s.id}`, terms: ["breakpoint", "manual", part.title.toLowerCase(), s.title.toLowerCase()] });
+  }
+  return { schemaVersion: 1, entries };
+};
+
+/* ---------- homepage #breakpoint cards, between the markers in index.html ---------- */
+const trackCard = (t) => `<a class="actor-card" href="/breakpoint/#${t.id}">
+              <span class="actor-card-kicker">${t.levels.length} levels</span>
+              <strong>${esc(t.name)}</strong>
+              <p>${esc(t.blurb)}</p>
+            </a>`;
+const homepage = () => {
+  const current = readFileSync(resolve(ROOT, "index.html"), "utf8").replace(/\r\n/g, "\n");
+  const marker = /(<!-- breakpoint:start -->)[\s\S]*?(\n *<!-- breakpoint:end -->)/;
+  if (!marker.test(current)) throw new Error("index.html: breakpoint markers not found");
+  return current.replace(marker, (_, start, end) => `${start}\n          <div class="actor-grid">\n            ${tracks.map(trackCard).join("\n            ")}\n          </div>${end}`);
+};
+
+/* ---------- write or check ---------- */
+const outputs = [
+  ["index.html", homepage()],
+  ["breakpoint/index.html", gamePage()],
+  ["breakpoint/manual/index.html", manualPage()],
+  ["breakpoint/index.json", `${JSON.stringify(paletteEntries())}\n`],
+  ...tracks.map((t) => [`breakpoint/levels/${t.id}.json`, `${JSON.stringify(levelData(t))}\n`])
+];
+
+let stale = 0;
+for (const [rel, content] of outputs) {
+  const path = resolve(ROOT, rel);
+  const current = existsSync(path) ? readFileSync(path, "utf8").replace(/\r\n/g, "\n") : null;
+  if (current === content) continue;
+  stale += 1;
+  if (CHECK) { console.error(`  stale: ${rel}`); continue; }
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+}
+
+if (CHECK && stale) {
+  console.error(`Breakpoint: ${stale} file(s) are stale. Run: node scripts/build-breakpoint.mjs`);
+  process.exit(1);
+}
+console.log(`Breakpoint build: ${totalLevels} levels across ${tracks.length} tracks, ${sectionById.size} manual sections ${CHECK ? "checked" : "written"}.`);
