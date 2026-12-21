@@ -4,6 +4,7 @@
 
 export class PyFloat { constructor(v) { this.v = v; } }
 export class PyBytes { constructor(b) { this.b = b; } }
+export class PyByteArray extends PyBytes {}
 export class PyTuple { constructor(a, fields = null, name = "tuple") { this.a = a; this.fields = fields; this.name = name; } }
 export class PyDict { constructor(kind = "dict") { this.m = new Map(); this.kind = kind; this.factory = null; } }
 export class PySet { constructor(frozen = false) { this.m = new Map(); this.frozen = frozen; } }
@@ -37,9 +38,10 @@ for (const [name, base] of Object.entries({
   EOFError: "Exception", ImportError: "Exception", ModuleNotFoundError: "ImportError", LookupError: "Exception", IndexError: "LookupError", KeyError: "LookupError",
   NameError: "Exception", UnboundLocalError: "NameError", OSError: "Exception", FileNotFoundError: "OSError", PermissionError: "OSError", FileExistsError: "OSError",
   IsADirectoryError: "OSError", NotADirectoryError: "OSError", TimeoutError: "OSError", ConnectionError: "OSError", RuntimeError: "Exception", NotImplementedError: "RuntimeError", RecursionError: "RuntimeError",
-  StopIteration: "Exception", TypeError: "Exception", ValueError: "Exception", UnicodeError: "ValueError", UnicodeDecodeError: "UnicodeError", UnicodeEncodeError: "UnicodeError"
+  MemoryError: "Exception", StopIteration: "Exception", TypeError: "Exception", ValueError: "Exception", UnicodeError: "ValueError", UnicodeDecodeError: "UnicodeError", UnicodeEncodeError: "UnicodeError"
 })) defineExc(name, base);
 EXC.IOError = EXC.OSError;
+export const FROZEN = new PyClass("FrozenInstanceError", [EXC.AttributeError]);
 
 export class PyError extends Error {
   constructor(value) { super("python exception"); this.value = value; this.line = 0; }
@@ -68,7 +70,7 @@ export const typeName = (v) => {
   if (typeof v === "string") return "str";
   if (Array.isArray(v)) return "list";
   if (v instanceof PyFloat) return "float";
-  if (v instanceof PyBytes) return "bytes";
+  if (v instanceof PyBytes) return v instanceof PyByteArray ? "bytearray" : "bytes";
   if (v instanceof PyTuple) return v.name;
   if (v instanceof PyDict) return v.kind;
   if (v instanceof PySet) return v.frozen ? "frozenset" : "set";
@@ -89,9 +91,9 @@ export const key = (v) => {
   if (isInt(v)) return `n${int(v)}`;
   if (v instanceof PyFloat) return `n${v.v}`;
   if (v instanceof PyTuple) return `t(${v.a.map((x) => { const k = key(x); return `${k.length}:${k}`; }).join(",")})`;
-  if (v instanceof PyBytes) return `b${Array.from(v.b).join(",")}`;
+  if (v instanceof PyBytes && !(v instanceof PyByteArray)) return `b${Array.from(v.b).join(",")}`;
   if (v instanceof PySet && v.frozen) return `z${[...v.m.keys()].sort().join("|")}`;
-  if (Array.isArray(v) || v instanceof PyDict || v instanceof PySet) return raise("TypeError", `unhashable type: '${typeName(v)}'`);
+  if (Array.isArray(v) || v instanceof PyDict || v instanceof PySet || v instanceof PyByteArray) return raise("TypeError", `unhashable type: '${typeName(v)}'`);
   if (v instanceof PyInst) { const own = v.cls.find("__hash__") && callMethod(v, "__hash__"); return own ? `h${v.cls.name}${key(own.value)}` : `i${v.id}`; }
   if (v instanceof PyObj && v.key) return `o${v.type}${v.key()}`;
   if (!v.hashId) Object.defineProperty(v, "hashId", { value: nextId++ });
@@ -130,7 +132,7 @@ export const repr = (v) => {
   if (isInt(v)) return String(v);
   if (typeof v === "string") return strRepr(v);
   if (v instanceof PyFloat) return floatRepr(v.v);
-  if (v instanceof PyBytes) return bytesRepr(v.b);
+  if (v instanceof PyBytes) return v instanceof PyByteArray ? `bytearray(${bytesRepr(v.b)})` : bytesRepr(v.b);
   depth += 1;
   try {
     if (depth > 60) return "[...]";
@@ -301,7 +303,7 @@ export const binary = (op, a, b) => {
     if (typeof a === "string" && typeof b === "string") return a + b;
     if (Array.isArray(a) && Array.isArray(b)) return [...a, ...b];
     if (a instanceof PyTuple && b instanceof PyTuple) return new PyTuple([...a.a, ...b.a]);
-    if (a instanceof PyBytes && b instanceof PyBytes) { const out = new Uint8Array(a.b.length + b.b.length); out.set(a.b); out.set(b.b, a.b.length); return new PyBytes(out); }
+    if (a instanceof PyBytes && b instanceof PyBytes) { const out = new Uint8Array(a.b.length + b.b.length); out.set(a.b); out.set(b.b, a.b.length); return a instanceof PyByteArray ? new PyByteArray(out) : new PyBytes(out); }
   }
   if (op === "*") { if (isSeq(a) && isInt(b)) return repeat(a, b); if (isInt(a) && isSeq(b)) return repeat(b, a); }
   if (a instanceof PySet && b instanceof PySet) {

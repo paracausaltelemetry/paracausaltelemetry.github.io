@@ -1,9 +1,9 @@
 // A small Bash: expansion, control flow and builtins. The external commands
 // (grep, sed, awk, sort...) are in bash-tools.js. Nothing here touches a real
 // system; files live in the virtual file system.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp1";
-import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp1";
-import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp1";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp2";
+import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp2";
+import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp2";
 
 class Flow extends Error { constructor(kind, value) { super(kind); this.kind = kind; this.value = value; } }
 class BashError extends Error { constructor(message, code = 1) { super(message); this.code = code; } }
@@ -45,18 +45,20 @@ export class Shell {
     const sub = Object.create(Shell.prototype); Object.assign(sub, this, { opts: { ...this.opts }, args: [...this.args], funcs: new Map(this.funcs), locals: [], traps: {}, cwd: this.vfs.cwd });
     sub.vars = new Map([...this.vars].map(([k, x]) => [k, { ...x, v: x.v instanceof Map ? new Map(x.v) : x.v }])); return sub;
   }
+  ref(name) { for (let n = 0; n < 8; n += 1) { const to = this.vars.get(name)?.ref; if (!to || to === name) return name; name = to; } return name; }
   error(io, message, code = 1) { io.err.write(`${this.name}: line ${this.line}: ${message}\n`); this.status = code; return code; }
 
   /* variables: v is a string, or a Map for arrays */
   get(name, index) {
     if (/^\d+$/.test(name)) return name === "0" ? this.name : this.args[Number(name) - 1];
     switch (name) { case "?": return String(this.status); case "#": return String(this.args.length); case "$": return "4242"; case "!": return ""; case "-": return "hB"; case "@": case "*": return this.args.join(" "); case "RANDOM": return String(Math.floor(Math.random() * 32768)); case "LINENO": return String(this.line); case "SECONDS": return "0"; case "EPOCHSECONDS": return String(Math.floor(Date.now() / 1000)); default: }
-    const x = this.vars.get(name); if (!x) return undefined;
+    const x = this.vars.get(this.ref(name)); if (!x) return undefined;
     if (x.v instanceof Map) return x.v.get(index ?? "0"); return index === undefined || index === "0" ? x.v : undefined;
   }
-  values(name) { if (name === "@" || name === "*") return [...this.args]; const x = this.vars.get(name); if (!x || x.v === undefined) return []; return x.v instanceof Map ? this.entries(x).map(([, v]) => v) : [x.v]; }
+  values(name) { if (name === "@" || name === "*") return [...this.args]; const x = this.vars.get(this.ref(name)); if (!x || x.v === undefined) return []; return x.v instanceof Map ? this.entries(x).map(([, v]) => v) : [x.v]; }
   entries(x) { return x.assoc ? [...x.v] : [...x.v].sort((a, b) => a[0] - b[0]); }
   set(name, value, index, append = false) {
+    name = this.ref(name);
     const x = this.vars.get(name) || { v: undefined }; if (x.readonly) throw new BashError(`${name}: readonly variable`);
     let next = value; if (x.integer) next = String(this.arith(value));
     if (index !== undefined || x.v instanceof Map) {
@@ -65,8 +67,9 @@ export class Shell {
     } else x.v = append ? (x.integer ? String(Number(x.v || 0) + Number(next)) : (x.v ?? "") + next) : next;
     this.vars.set(name, x);
   }
-  indexOf(name, parts, io) { const text = this.string(parts, io); return this.vars.get(name)?.assoc ? text : (() => { let n = this.arith(text); if (n < 0) { const keys = [...(this.vars.get(name)?.v?.keys?.() || [])].map(Number); n += Math.max(-1, ...keys) + 1; } return String(n); })(); }
+  indexOf(name, parts, io) { name = this.ref(name); const text = this.string(parts, io); return this.vars.get(name)?.assoc ? text : (() => { let n = this.arith(text); if (n < 0) { const keys = [...(this.vars.get(name)?.v?.keys?.() || [])].map(Number); n += Math.max(-1, ...keys) + 1; } return String(n); })(); }
   assign(a, io) {
+    if (this.vars.get(a.name)?.ref) a = { ...a, name: this.ref(a.name) };
     if (a.items) {
       const x = this.vars.get(a.name) || {}; if (x.readonly) throw new BashError(`${a.name}: readonly variable`); const map = a.append && x.v instanceof Map ? x.v : new Map(a.append && x.v !== undefined ? [["0", x.v]] : []); let next = x.assoc ? 0 : Math.max(-1, ...[...map.keys()].map(Number)) + 1;
       for (const item of a.items) { if (item.key) { const k = x.assoc ? this.string(item.key, io) : String(this.arith(this.string(item.key, io))); map.set(k, this.string(item.word, io)); next = Number(k) + 1; } else for (const f of this.fields(item.word, io)) { map.set(String(next), f); next += 1; } }
@@ -80,10 +83,10 @@ export class Shell {
   param(p, io) { // value of ${...}: a string, undefined, or { list }
     if (p.length) return p.index && ["@", "*"].includes(plain(p.index)) ? String(this.values(p.name).length) : "@*".includes(p.name) ? String(this.args.length) : String([...(this.lookup(p, io) ?? "")].length);
     const all = p.index ? ["@", "*"].includes(plain(p.index)) && plain(p.index) : "@*".includes(p.name) && p.name;
-    if (p.indirect) { if (all) { const x = this.vars.get(p.name); return { list: x?.v instanceof Map ? this.entries(x).map(([k]) => k) : [], star: all === "*" }; } const target = this.get(p.name); return target === undefined ? undefined : this.get(target); }
+    if (p.indirect) { if (all) { const x = this.vars.get(this.ref(p.name)); return { list: x?.v instanceof Map ? this.entries(x).map(([k]) => k) : [], star: all === "*" }; } const target = this.get(p.name); return target === undefined ? undefined : this.get(target); }
     if (all) {
       let list = this.values(p.name);
-      if (p.op === ":") { const from = this.arith(this.string(p.arg, io)); const count = p.arg2 ? this.arith(this.string(p.arg2, io)) : undefined; const base = "@*".includes(p.name) ? [this.name, ...list] : list; const start = from < 0 ? base.length + from : from; list = base.slice(start, count === undefined ? undefined : start + count); } else if (p.op && /^:?[-+=?]/.test(p.op)) { if (p.op.at(-1) === "-" ? !list.length : list.length) return p.op.at(-1) === "=" ? { list } : this.string(p.arg, io); } else if (p.op) list = list.map((v) => this.transform(v, p, io));
+      if (p.op === ":") { const from = this.arith(this.string(p.arg, io)); const count = p.arg2 ? this.arith(this.string(p.arg2, io)) : undefined; const base = "@*".includes(p.name) ? [this.name, ...list] : list; const start = from < 0 ? base.length + from : from; list = base.slice(start, count === undefined ? undefined : start + count); } else if (p.op && /^:?[-+=?]/.test(p.op)) { if (p.op.at(-1) === "-" ? !list.length : list.length) { if (p.op.at(-1) === "=") return { list }; const only = p.arg.length === 1 && p.arg[0].q && p.arg[0].t !== "lit" ? this.partValue(p.arg[0], io) : null; return only?.list ? { ...only, quoted: true } : this.string(p.arg, io); } } else if (p.op) list = list.map((v) => this.transform(v, p, io));
       return { list, star: all === "*" };
     }
     const value = this.lookup(p, io, /^:?[-+=?]/.test(p.op || "")); if (!p.op) return value;
@@ -106,7 +109,7 @@ export class Shell {
     switch (p.op) {
       case "#": case "##": { const re = new RegExp(`^(?:${globSource(pat(), false, p.op === "#")})`); if (p.op === "##") return value.replace(re, ""); for (let i = 0; i <= value.length; i += 1) if (globTest(pat(), value.slice(0, i))) return value.slice(i); return value; }
       case "%": case "%%": { const want = pat(); if (p.op === "%") { for (let i = value.length; i >= 0; i -= 1) if (globTest(want, value.slice(i))) return value.slice(0, i); } else for (let i = 0; i <= value.length; i += 1) if (globTest(want, value.slice(i))) return value.slice(0, i); return value; }
-      case "/": case "//": case "/#": case "/%": { const body = globSource(pat()); if (!body) return value; const re = new RegExp(p.op === "/#" ? `^(?:${body})` : p.op === "/%" ? `(?:${body})$` : body, p.op === "//" ? "g" : ""); const by = p.arg2 ? this.string(p.arg2, io) : ""; return value.replace(re, () => by); }
+      case "/": case "//": case "/#": case "/%": { const body = globSource(pat()); if (!body) { const add = p.arg2 ? this.string(p.arg2, io) : ""; return p.op === "/#" ? add + value : p.op === "/%" ? value + add : value; } const re = new RegExp(p.op === "/#" ? `^(?:${body})` : p.op === "/%" ? `(?:${body})$` : body, p.op === "//" ? "g" : ""); const by = p.arg2 ? this.string(p.arg2, io) : ""; return value.replace(re, () => by); }
       case "^^": return value.toUpperCase(); case "^": return value.slice(0, 1).toUpperCase() + value.slice(1); case ",,": return value.toLowerCase(); case ",": return value.slice(0, 1).toLowerCase() + value.slice(1);
       case "@Q": return shellQuote(value, true); case "@U": return value.toUpperCase(); case "@L": return value.toLowerCase();
       case ":": { const from = this.arith(this.string(p.arg, io)); const start = from < 0 ? Math.max(0, value.length + from) : from; if (!p.arg2) return value.slice(start); const n = this.arith(this.string(p.arg2, io)); return n < 0 ? value.slice(start, value.length + n) : value.slice(start, start + n); }
@@ -147,7 +150,7 @@ export class Shell {
     const out = []; let cur = null; const ifs = this.get("IFS") ?? " \t\n"; const add = (text, quoted) => { cur ??= { text: "", glob: "" }; cur.text += text; cur.glob += quoted ? protect(text) : text; }; const end = () => { if (cur) out.push(cur); cur = null; };
     parts.forEach((p, i) => {
       let v = this.partValue(p, io); if (!i && p.t === "lit" && !p.q && /^~(?=\/|$)/.test(v)) v = v.replace("~", this.get("HOME"));
-      if (v?.list) { if (p.q && v.star) { add(v.list.join(ifs.slice(0, 1)), true); return; } v.list.forEach((item, k) => { if (k) end(); if (p.q) add(item, true); else this.splitText(item, ifs, add, end); }); return; }
+      if (v?.list) { const q = p.q || v.quoted; if (q && v.star) { add(v.list.join(ifs.slice(0, 1)), true); return; } v.list.forEach((item, k) => { if (k) end(); if (q) add(item, true); else this.splitText(item, ifs, add, end); }); return; }
       if (p.t === "lit" || p.q) { if (v !== undefined || p.q) add(v ?? "", p.q); return; }
       if (p.t === "proc") { add(v, true); return; } if (v !== undefined) this.splitText(v, ifs, add, end);
     });
@@ -221,15 +224,16 @@ export class Shell {
     this.status = status; return status;
   }
   pipeline(pipe, io) {
-    if (pipe.negate) this.quiet += 1; let status;
+    if (pipe.negate) this.quiet += 1; let status; const each = [];
     try {
       if (pipe.cmds.length === 1) status = this.command(pipe.cmds[0], io);
       else {
         let input = io.in; let fail = 0;
-        pipe.cmds.forEach((cmd, i) => { const last = i === pipe.cmds.length - 1; const out = last ? io.out : sink(); const shell = this.fork(); shell.quiet = this.quiet + 1; status = shell.runList([{ first: { cmds: [cmd] }, rest: [], line: cmd.line }], { ...io, in: input, out }, true); if (status) fail = status; if (!last) input = new InStream(out.text); });
+        pipe.cmds.forEach((cmd, i) => { const last = i === pipe.cmds.length - 1; const out = last ? io.out : sink(); const shell = this.fork(); shell.quiet = this.quiet + 1; status = shell.runList([{ first: { cmds: [cmd] }, rest: [], line: cmd.line }], { ...io, in: input, out }, true); each.push(status); if (status) fail = status; if (!last) input = new InStream(out.text); });
         if (this.opts.pipefail) status = fail;
       }
     } finally { if (pipe.negate) this.quiet -= 1; }
+    this.vars.set("PIPESTATUS", { v: new Map((each.length ? each : [status]).map((s, i) => [String(i), String(s)])) });
     if (pipe.negate) status = status ? 0 : 1; this.status = status;
     if (status && this.opts.e && !this.quiet && !pipe.negate && !["if", "while", "for", "forc", "case", "group"].includes(pipe.cmds[0].t)) throw new Flow("exit", status); return status;
   }
@@ -304,9 +308,10 @@ const codeArg = (sh, args) => (args[0] === undefined ? sh.status : Number(args[0
 const declare = (sh, args, io, forced = {}) => {
   const flags = { ...forced }; let print = false;
   for (const a of args) {
-    if (typeof a === "string" && /^[-+][a-zA-Z]+$/.test(a)) { for (const f of a.slice(1)) { if (f === "A") flags.assoc = true; if (f === "a") flags.array = true; if (f === "i") flags.integer = true; if (f === "r") flags.readonly = true; if (f === "x") flags.exported = a[0] === "-"; if (f === "l") flags.lower = true; if (f === "p") print = true; } continue; }
+    if (typeof a === "string" && /^[-+][a-zA-Z]+$/.test(a)) { for (const f of a.slice(1)) { if (f === "A") flags.assoc = true; if (f === "a") flags.array = true; if (f === "i") flags.integer = true; if (f === "r") flags.readonly = true; if (f === "x") flags.exported = a[0] === "-"; if (f === "n") flags.nameref = true; if (f === "l") flags.lower = true; if (f === "p") print = true; } continue; }
     const name = typeof a === "string" ? a.split("=")[0] : a.assign.name; if (forced.local && sh.locals.length && !sh.locals.at(-1).has(name)) { const old = sh.vars.get(name); sh.locals.at(-1).set(name, old || null); sh.vars.delete(name); }
     if (print) { const x = sh.vars.get(name); if (!x) return sh.error(io, `declare: ${name}: not found`); io.out.write(x.v instanceof Map ? `declare -${x.assoc ? "A" : "a"} ${name}=(${sh.entries(x).map(([k, v]) => `[${k}]=${JSON.stringify(v)}`).join(" ")})\n` : `declare -- ${name}=${JSON.stringify(x.v)}\n`); continue; }
+    if (flags.nameref) { sh.vars.set(name, { v: undefined, ref: typeof a === "string" ? a.slice(name.length + 1) : sh.string(a.assign.word, io) }); continue; }
     const x = sh.vars.get(name) || { v: undefined }; if (flags.assoc) { x.assoc = true; if (!(x.v instanceof Map)) x.v = new Map(); } if (flags.array && !(x.v instanceof Map)) x.v = new Map(); if (flags.integer) x.integer = true; if (flags.exported !== undefined) x.exported = flags.exported; sh.vars.set(name, x);
     if (typeof a !== "string") sh.assign(a.assign, io); else if (a.includes("=")) sh.set(name, a.slice(name.length + 1)); if (flags.readonly) sh.vars.get(name).readonly = true;
   }
@@ -320,7 +325,7 @@ const BUILTINS = {
   cd: (sh, [to = sh.get("HOME")], io) => { if (!sh.vfs.isDir(to)) return sh.error(io, `cd: ${to}: ${sh.vfs.exists(to) ? "Not a directory" : "No such file or directory"}`); sh.vfs.cwd = sh.vfs.abs(to); sh.set("PWD", sh.vfs.cwd); return 0; },
   pwd: (sh, _, io) => { io.out.write(`${sh.vfs.cwd}\n`); },
   export: (sh, args, io) => declare(sh, args, io, { exported: true }), readonly: (sh, args, io) => declare(sh, args, io, { readonly: true }), local: (sh, args, io) => (sh.locals.length ? declare(sh, args, io, { local: true }) : sh.error(io, "local: can only be used in a function")), declare: (sh, args, io) => declare(sh, args, io, sh.locals.length ? { local: true } : {}),
-  unset: (sh, args) => { for (const a of args) { if (a === "-v" || a === "-f") continue; const m = /^(\w+)\[(.*)\]$/.exec(a); if (m) sh.vars.get(m[1])?.v.delete?.(m[2]); else { sh.vars.delete(a); sh.funcs.delete(a); } } },
+  unset: (sh, args) => { for (const a of args) { if (a === "-v" || a === "-f") continue; const m = /^(\w+)\[(.*)\]$/.exec(a); if (m) { const name = sh.ref(m[1]); const x = sh.vars.get(name); if (x?.v instanceof Map) x.v.delete(x.assoc ? m[2].replace(/^(["'])(.*)\1$/, "$2") : sh.indexOf(name, [{ t: "lit", v: m[2] }], {})); } else { sh.vars.delete(a); sh.funcs.delete(a); } } },
   set: (sh, args) => { for (let i = 0; i < args.length; i += 1) { const a = args[i]; if (a === "--") { sh.args = args.slice(i + 1); break; } if (a === "-o" || a === "+o") { const n = args[(i += 1)]; const on = a === "-o"; if (n === "pipefail") sh.opts.pipefail = on; if (n === "errexit") sh.opts.e = on; if (n === "nounset") sh.opts.u = on; } else if (/^[-+][a-zA-Z]+$/.test(a)) { for (const f of a.slice(1)) { if (f === "o") { const n = args[(i += 1)]; if (n === "pipefail") sh.opts.pipefail = a[0] === "-"; if (n === "errexit") sh.opts.e = a[0] === "-"; if (n === "nounset") sh.opts.u = a[0] === "-"; } else sh.opts[f] = a[0] === "-"; } } else { sh.args = args.slice(i); break; } } },
   shopt: (sh, args) => { const on = args.includes("-s"); for (const a of args) if (a[0] !== "-") { if (on) sh.shopt.add(a); else sh.shopt.delete(a); } },
   shift: (sh, [n = 1]) => { if (Number(n) > sh.args.length) return 1; sh.args = sh.args.slice(Number(n)); return 0; },
@@ -342,7 +347,21 @@ const BUILTINS = {
     return line === null || !ended ? 1 : 0;
   },
   mapfile: (sh, args, io) => { const strip = args.includes("-t"); const name = args.filter((a) => !a.startsWith("-")).at(-1) || "MAPFILE"; const lines = io.in.rest().match(/[^\n]*\n|[^\n]+$/g) || []; sh.vars.set(name, { v: new Map(lines.map((l, i) => [String(i), strip ? l.replace(/\n$/, "") : l])) }); },
-  getopts: (sh, [spec, name, ...rest]) => { const args = rest.length ? rest : sh.args; const ind = Number(sh.get("OPTIND") ?? 1); const a = args[ind - 1]; if (!a || !/^-[^-]/.test(a)) { sh.set(name, "?"); return 1; } const at = spec.indexOf(a[1]); if (at < 0) { sh.set(name, "?"); sh.set("OPTARG", a[1]); sh.set("OPTIND", String(ind + 1)); return 0; } const takes = spec[at + 1] === ":"; sh.set(name, a[1]); if (takes) { const own = a.slice(2); sh.set("OPTARG", own || (args[ind] ?? "")); sh.set("OPTIND", String(ind + (own ? 1 : 2))); } else sh.set("OPTIND", String(ind + 1)); return 0; }
+  getopts: (sh, [spec, name, ...rest], io) => {
+    const args = rest.length ? rest : sh.args; const quiet = spec[0] === ":"; let ind = Number(sh.get("OPTIND") ?? 1); if (sh.optAt?.ind !== ind) sh.optAt = { ind, pos: 1 };
+    const a = args[ind - 1]; if (!a || !/^-./.test(a) || a === "--") { sh.set("OPTIND", String(a === "--" ? ind + 1 : ind)); sh.set(name, "?"); return 1; }
+    const letter = a[sh.optAt.pos]; const at = letter === ":" ? -1 : spec.indexOf(letter, quiet ? 1 : 0); const more = sh.optAt.pos + 1 < a.length;
+    const next = (n) => { ind += n; sh.optAt = { ind, pos: 1 }; sh.set("OPTIND", String(ind)); };
+    if (at >= 0 && spec[at + 1] === ":") {
+      const own = a.slice(sh.optAt.pos + 1);
+      if (own) { sh.set("OPTARG", own); next(1); } else if (args[ind] !== undefined) { sh.set("OPTARG", args[ind]); next(2); }
+      else { next(1); if (quiet) { sh.set(name, ":"); sh.set("OPTARG", letter); } else { sh.set(name, "?"); sh.vars.delete("OPTARG"); sh.error(io, `option requires an argument -- ${letter}`); } return 0; }
+      sh.set(name, letter); return 0;
+    }
+    if (more) sh.optAt.pos += 1; else next(1);
+    if (at < 0) { sh.set(name, "?"); if (quiet) sh.set("OPTARG", letter); else { sh.vars.delete("OPTARG"); sh.error(io, `illegal option -- ${letter}`); } return 0; }
+    sh.set(name, letter); sh.vars.delete("OPTARG"); return 0;
+  }
 };
 BUILTINS["."] = BUILTINS.source; BUILTINS.typeset = BUILTINS.declare; BUILTINS.readarray = BUILTINS.mapfile; BUILTINS.sh = BUILTINS.bash; BUILTINS.exec = (sh, args, io) => { if (args.length) throw new Flow("exit", sh.exec(args[0], args.slice(1), io)); };
 BUILTINS.sudo = (sh, args, io) => sh.exec(args[0], args.slice(1), io); BUILTINS.nohup = BUILTINS.sudo; BUILTINS.time = BUILTINS.sudo; BUILTINS.timeout = (sh, args, io) => sh.exec(args[1], args.slice(2), io); BUILTINS.builtin = BUILTINS.sudo;

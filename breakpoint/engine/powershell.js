@@ -1,10 +1,11 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp1";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp1";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp1";
-import { PSChar, PSDate, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp1";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp2";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp2";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp2";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp2";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp2";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }
@@ -36,7 +37,7 @@ export const toStr = (v) => {
   if (v === null || v === undefined) return "";
   if (typeof v === "string") return v; if (typeof v === "boolean") return v ? "True" : "False"; if (typeof v === "number" || typeof v === "bigint") return fmtNum(v);
   if (Array.isArray(v)) return v.map(toStr).join(" ");
-  if (v instanceof PSObj) { if (v.toStr) return v.toStr(); if (v.type !== "System.Management.Automation.PSCustomObject" && v.props.has("name") && v.type.includes("IO.")) return toStr(getProp(v, "FullName") ?? getProp(v, "Name")); return `@{${[...v.props.values()].map((p) => `${p.name}=${toStr(p.value)}`).join("; ")}}`; }
+  if (v instanceof PSObj) { if (v.cls) return classText(v); if (v.toStr) return v.toStr(); if (v.type !== "System.Management.Automation.PSCustomObject" && v.props.has("name") && v.type.includes("IO.")) return toStr(getProp(v, "FullName") ?? getProp(v, "Name")); return `@{${[...v.props.values()].map((p) => `${p.name}=${toStr(p.value)}`).join("; ")}}`; }
   if (v instanceof PSHash) return v.ordered ? "System.Collections.Specialized.OrderedDictionary" : "System.Collections.Hashtable";
   if (v instanceof ScriptBlock) return v.text;
   if (v instanceof RegexMatch) return v.m[0];
@@ -45,11 +46,12 @@ export const toStr = (v) => {
 };
 export const toNum = (v, strict = true) => {
   if (typeof v === "number") return v; if (typeof v === "bigint") return Number(v); if (typeof v === "boolean") return Number(v); if (v === null || v === undefined) return 0;
-  if (typeof v === "string") { const t = v.trim(); if (t === "") return 0; const n = /^0x[0-9a-f]+$/i.test(t) ? Number(t) : /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN; if (Number.isNaN(n) && strict) throw new PSError(`Cannot convert value "${v}" to type "System.Int32". Error: "The input string '${v}' was not in a correct format."`, "InvalidArgument"); return n; }
+  if (typeof v === "string") { const t = v.trim(); if (t === "") return 0; const n = /^0x[0-9a-f]+$/i.test(t) ? Number(t) : /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN; if (Number.isNaN(n) && strict) throw new PSError(`Cannot convert value "${v}" to type "System.Int32". Error: "The input string '${v}' was not in a correct format."`, "PSInvalidCastException"); return n; }
   if (Array.isArray(v) && v.length === 1) return toNum(v[0], strict);
   if (v instanceof PSDate || v instanceof PSSpan) return v.ms;
   if (v instanceof PSChar) return v.c.codePointAt(0);
-  if (strict) throw new PSError(`Cannot convert the "${toStr(v)}" value of type "${typeOf(v)}" to type "System.Int32".`, "InvalidArgument");
+  if (v instanceof PSEnum) return v.value;
+  if (strict) throw new PSError(`Cannot convert the "${toStr(v)}" value of type "${typeOf(v)}" to type "System.Int32".`, "PSInvalidCastException");
   return NaN;
 };
 export const truthy = (v) => {
@@ -83,6 +85,7 @@ export const equal = (a, b, cs = false) => {
 export const order = (a, b, cs = false) => {
   if (a === null || a === undefined) return b === null || b === undefined ? 0 : -1;
   if (isNumber(a)) { const n = toNum(b, false); if (Number.isNaN(n)) { const x = fmtNum(a); const y = toStr(b); return x < y ? -1 : x > y ? 1 : 0; } return Number(a) - n; }
+  if (a instanceof PSEnum) return a.value - (b instanceof PSEnum ? b.value : typeof b === "number" ? b : castTo(b, a.enumName).value);
   if (a instanceof PSDate) return a.ms - (b instanceof PSDate ? b.ms : castTo(b, "datetime").ms);
   if (a instanceof PSSpan) return a.ms - (b instanceof PSSpan ? b.ms : toNum(b));
   if (a instanceof PSVersion) return a.compare(b instanceof PSVersion ? b : PSVersion.parse(toStr(b)));
@@ -132,7 +135,7 @@ let R = null; // the running interpreter
 
 export class Interp {
   constructor({ vfs, output, budget, args = [], env = {} }) {
-    this.vfs = vfs; this.output = output; this.budget = budget; this.global = new Scope(); this.depth = 0; this.line = 1;
+    this.vfs = vfs; this.output = output; this.budget = budget; this.global = new Scope(); this.depth = 0; this.line = 1; this.types = new Map();
     this.env = new Map(Object.entries({ USERNAME: "analyst", COMPUTERNAME: "SANDBOX-01", USERPROFILE: "C:\\Users\\analyst", PATH: "/usr/bin", TEMP: "/tmp", ...env }).map(([k, v]) => [k.toLowerCase(), { name: k, value: v }]));
     const set = (k, v) => this.global.vars.set(k.toLowerCase(), { value: v, constant: ["true", "false", "null"].includes(k) });
     set("true", true); set("false", false); set("null", null); set("args", args); set("ErrorActionPreference", "Continue"); set("HOME", "/home/analyst"); set("PSVersionTable", makeHash([["PSVersion", PSVersion.parse("7.4.0")], ["PSEdition", "Core"]])); set("OFS", " "); set("Error", []); set("LASTEXITCODE", 0); set("IsWindows", false); set("IsLinux", true); set("PID", 4242); set("PWD", vfs.cwd);
@@ -152,7 +155,7 @@ export class Interp {
     const lower = name.toLowerCase();
     if (scopeName === "env") { this.env.set(lower, { name, value: value === null ? undefined : toStr(value) }); if (value === null) this.env.delete(lower); return; }
     const where = scopeName === "global" ? this.global : scopeName === "script" ? this.script : scope;
-    const cur = where.vars.get(lower); if (cur?.constant) throw new PSError(`Cannot overwrite variable ${name} because it is read-only or constant.`, "WriteError");
+    if (lower === "null") return; const cur = where.vars.get(lower); if (cur?.constant) throw new PSError(`Cannot overwrite variable ${name} because it is read-only or constant.`, "WriteError");
     if (cur?.type) value = castTo(value, cur.type);
     where.vars.set(lower, { ...cur, value });
   }
@@ -163,7 +166,7 @@ export class Interp {
     this.budget.tick(); if (s.line) this.line = s.line;
     switch (s.t) {
       case "pipeline": if (s.elements.length === 1 && (s.elements[0].t === "postinc" || s.elements[0].t === "preinc") && !s.elements[0].redirs) { this.expr(s.elements[0], scope); return; } // falls through
-      case "command": { const out = this.pipeline(s.t === "command" ? { t: "pipeline", elements: [s] } : s, scope, null, s.redirs); for (const v of out) emit(v); return; }
+      case "command": { const out = this.pipeline(s.t === "command" ? { t: "pipeline", elements: [s] } : s, scope, null, s.redirs, emit); for (const v of out) emit(v); return; }
       case "assign": this.assign(s, scope); return;
       case "if": { for (const c of s.clauses) if (truthy(this.value(c.test, scope))) { this.run(c.body, scope, emit); return; } if (s.orelse) this.run(s.orelse, scope, emit); return; }
       case "foreach": { const items = asList(enumerable(this.value(s.items, scope))); for (const item of items) { this.budget.tick(); this.setVar(s.name, item, scope); if (!this.loopBody(s.body, scope, emit)) break; } return; }
@@ -173,8 +176,13 @@ export class Interp {
       case "switch": this.switchStatement(s, scope, emit); return;
       case "function": (scope.funcs.set(s.name.toLowerCase(), { name: s.name, body: s.body, scope })); return;
       case "try": this.tryStatement(s, scope, emit); return;
-      case "throw": { const v = s.value ? this.value(s.value, scope) : null; if (v instanceof PSError) throw v; if (v && v.isErrorRecord) throw v.error; throw new PSError(v === null ? "ScriptHalted" : toStr(v), "RuntimeException", { thrown: v }); }
-      case "return": { if (s.value) for (const v of this.pipeline(s.value, scope)) emit(v); throw new Flow("return"); }
+      case "throw": { const v = s.value ? this.value(s.value, scope) : null; if (!s.value) { const now = this.getVar("_", scope); if (now?.isErrorRecord) throw now.error; } if (v instanceof PSError) throw v; if (v && v.isErrorRecord) throw v.error; if (v && v.isException) throw new PSError(toStr(getProp(v, "Message")), v.type.split(".").pop(), { thrown: v }); throw new PSError(v === null ? "ScriptHalted" : toStr(v), "RuntimeException", { thrown: v }); }
+      case "class": case "enum": return; // known before the script starts
+      case "return": {
+        if (!s.value) throw new Flow("return");
+        const out = this.pipeline(s.value, scope, null, undefined, emit); const single = s.value.elements.length === 1 && s.value.elements[0].t !== "command"; const whole = this.lastValue;
+        for (const v of out) emit(v); throw new Flow("return", () => (single ? whole : collapse(out)));
+      }
       case "exit": throw new Flow("exit", s.value ? toNum(this.value(s.value, scope)) : 0);
       case "break": throw new Flow("break"); case "continue": throw new Flow("continue");
       case "param": { // script arguments arrive as text: "-Name value" binds by name, the rest by position
@@ -233,7 +241,8 @@ export class Interp {
     switch (target.t) {
       case "var": this.setVar(target.name, value, scope, target.scope); return;
       case "cast": { if (target.v.t !== "var") throw new PSError("The assignment expression is not valid."); const v = castTo(value, target.type); this.setVar(target.v.name, v, scope, target.v.scope); const entry = (target.v.scope === "global" ? this.global : scope).vars.get(target.v.name.toLowerCase()); if (entry) entry.type = target.type; return; }
-      case "member": { const obj = this.value(target.obj, scope); const name = typeof target.name === "string" ? target.name : toStr(this.value(target.name, scope)); if (obj instanceof PSHash) hashSet(obj, name, value); else if (obj instanceof PSObj) { if (!obj.props.has(name.toLowerCase()) && obj.type === "System.Management.Automation.PSCustomObject") throw new PSError(`The property '${name}' cannot be found on this object. Verify that the property exists and can be set.`, "PropertyNotFound"); setProp(obj, name, value); } else if (obj && obj.setMember) obj.setMember(name, value); else throw new PSError(`The property '${name}' cannot be found on this object. Verify that the property exists and can be set.`, "PropertyNotFound"); return; }
+      case "member": { const obj = this.value(target.obj, scope); const name = typeof target.name === "string" ? target.name : toStr(this.value(target.name, scope)); if (obj?.typeLiteral) { const type = this.types.get(obj.typeLiteral.toLowerCase()); if (!type?.setStatic) throw new PSError(`The property '${name}' cannot be found on type [${obj.typeLiteral}].`, "PropertyNotFound"); type.setStatic(name, value); return; }
+        if (obj instanceof PSHash) hashSet(obj, name, value); else if (obj?.cls) setClassProp(obj, name, value); else if (obj instanceof PSObj) { if (!obj.props.has(name.toLowerCase()) && obj.type === "System.Management.Automation.PSCustomObject") throw new PSError(`The property '${name}' cannot be found on this object. Verify that the property exists and can be set.`, "PropertyNotFound"); setProp(obj, name, value); } else if (obj && obj.setMember) obj.setMember(name, value); else throw new PSError(`The property '${name}' cannot be found on this object. Verify that the property exists and can be set.`, "PropertyNotFound"); return; }
       case "index": { const obj = this.value(target.obj, scope); const index = this.value(target.index, scope); if (obj instanceof PSHash) hashSet(obj, index, value); else if (Array.isArray(obj)) { let i = toNum(index); if (i < 0) i += obj.length; if (i < 0 || i >= obj.length) throw new PSError("Index was outside the bounds of the array.", "IndexOutOfRange"); obj[i] = value; } else throw new PSError(`Unable to index into an object of type ${typeOf(obj)}.`); return; }
       case "arraylit": { const values = asList(value); target.items.forEach((t, i) => this.store(t, i === target.items.length - 1 ? collapse(values.slice(i)) : values[i] ?? null, scope)); return; }
       default: throw new PSError("The assignment expression is not valid. The input to an assignment operator must be an object that is able to accept assignments, such as a variable or a property.");
@@ -244,11 +253,17 @@ export class Interp {
   /* ---------- pipelines ---------- */
   collect(node, scope) { const out = []; if (node.t === "pipeline" || node.t === "assign" || node.t === "command") this.stmt(node, scope, (v) => out.push(v)); else this.stmt({ t: "pipeline", elements: [node] }, scope, (v) => out.push(v)); return out; }
   value(node, scope) { if (node.t === "pipeline") { if (node.elements.length === 1 && node.elements[0].t !== "command") return this.expr(node.elements[0], scope); return collapse(this.pipeline(node, scope)); } return this.expr(node, scope); }
-  pipeline(node, scope, input = null, redirs) {
+  pipeline(node, scope, input = null, redirs, onPartial = null) {
     let stream = input; this.lastValue = undefined;
     node.elements.forEach((el, i) => {
-      if (el.t === "command") stream = this.command(el, scope, stream, i > 0);
-      else { if (i > 0) throw new PSError("Expressions are only allowed as the first element of a pipeline.", "ExpressionsMustBeFirstInPipeline"); const v = enumerable(this.expr(el, scope)); this.lastValue = v; stream = v === null || v === undefined ? (node.elements.length > 1 ? [null] : []) : Array.isArray(v) ? (el.t === "arraylit" && el.unary ? [v[0]] : v) : [v]; if (Array.isArray(v) && el.t === "arraylit" && el.unary) stream = [v[0]]; }
+      if (el.t === "command") {
+        try { stream = this.command(el, scope, stream, i > 0); } catch (e) { // what was written before the error still flows on
+          let left = e.partial; e.partial = null; if (!onPartial || !left?.length) throw e;
+          for (const next of node.elements.slice(i + 1)) left = this.command(next, scope, left, true);
+          left.forEach(onPartial); throw e;
+        }
+      }
+      else { if (i > 0) throw new PSError("Expressions are only allowed as the first element of a pipeline.", "ExpressionsMustBeFirstInPipeline"); const whole = this.expr(el, scope); const v = enumerable(whole); this.lastValue = whole; stream = v === null || v === undefined ? (node.elements.length > 1 ? [null] : []) : Array.isArray(v) ? (el.t === "arraylit" && el.unary ? [v[0]] : v) : [v]; if (Array.isArray(v) && el.t === "arraylit" && el.unary) stream = [v[0]]; }
     });
     const all = redirs || node.elements.at(-1).redirs;
     if (all?.length) stream = this.redirect(all, stream, scope);
@@ -269,64 +284,104 @@ export class Interp {
     let nameValue = node.name.t === "str" ? node.name.v : this.expr(node.name, scope);
     if (nameValue && typeof nameValue === "object" && nameValue.t === "xstr") nameValue = this.expr(nameValue, scope);
     const args = []; // { name, value } | value
-    for (const a of node.args) {
+    try { for (const a of node.args) {
       if (a.t === "param") { args.push({ param: a.name, value: a.value ? this.expr(a.value, scope) : undefined }); continue; }
       if (a.t === "splat") { const v = this.getVar(a.name, scope); if (v instanceof PSHash) for (const { key, value } of v.m.values()) args.push({ param: toStr(key), value }); else args.push(...asList(v)); continue; }
       args.push(this.expr(a, scope));
-    }
-    if (nameValue instanceof ScriptBlock) return this.invoke(nameValue, args.filter((a) => !a?.param), { input: piped ? input : null, named: args.filter((a) => a?.param), dot: node.dot });
+    } } catch (e) { e.partial = null; throw e; }
+    if (nameValue instanceof ScriptBlock) return this.invoke(nameValue, [], { input: piped ? input : null, raw: args, dot: node.dot });
     const name = toStr(nameValue); const lower = name.toLowerCase();
     const fn = this.findFunction(lower, scope);
     if (fn) return this.callFunction(fn, args, piped ? input : null);
     const cmdlet = resolveCmdlet(lower) || mockCmdletFor(this.vfs, name);
     if (cmdlet) return this.callCmdlet(cmdlet, args, piped ? input : null, scope, node);
-    if (/\.ps1$/i.test(name) && this.vfs.isFile(name)) return this.invoke(new ScriptBlock({ t: "sb", end: new PsParser(this.vfs.read(name)).parse() }, this.global), args.filter((a) => !a?.param), { named: args.filter((a) => a?.param) });
+    if (/\.ps1$/i.test(name) && this.vfs.isFile(name)) return this.invoke(new ScriptBlock({ t: "sb", end: new PsParser(this.vfs.read(name)).parse() }, this.global), [], { raw: args });
     const canned = this.vfs.read(`/host/bin/${name}`); if (canned !== null) return canned.replace(/\n$/, "").split("\n");
     throw new PSError(`The term '${name}' is not recognized as a name of a cmdlet, function, script file, or executable program.\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.`, "CommandNotFoundException", { command: name });
   }
   findFunction(lower, scope) { for (let s = scope; s; s = s.parent) if (s.funcs.has(lower)) return s.funcs.get(lower); return null; }
-  callFunction(fn, args, input) { return this.invoke(new ScriptBlock(fn.body, fn.scope, fn.name), args.filter((a) => !a?.param), { named: args.filter((a) => a?.param), input, name: fn.name }); }
+  callFunction(fn, args, input) { return this.invoke(new ScriptBlock(fn.body, fn.scope, fn.name), [], { raw: args, input, name: fn.name }); }
   callCmdlet(cmdlet, args, input, scope, node) {
     const p = bindCmdlet(cmdlet, args); const ea = toStr(p.ErrorAction ?? this.getVar("ErrorActionPreference", scope)).toLowerCase();
     const ctx = { interp: this, scope, vfs: this.vfs, node, emitError: (message, kind = "ItemNotFoundException", target) => { const err = new PSError(message, kind, { command: cmdlet.name, target }); if (ea === "stop") throw err; const errs = this.getVar("Error", this.global); if (Array.isArray(errs)) errs.unshift(errorRecord(err)); if (ea !== "silentlycontinue" && ea !== "ignore") this.output.write(`${cmdlet.name}: ${message}\n`, "err"); } };
     if (p.ErrorVariable) this.setVar(toStr(p.ErrorVariable).replace(/^\+/, ""), [], scope);
     return asList(cmdlet.fn(p, input, ctx));
   }
-  bindParams(params, scope, positional, named, input) {
-    const rest = [...positional]; const used = new Set();
+  validate(param, value, scope) {
+    this.validateValue(param.checks, value, scope, (why) => { throw new PSError(`Cannot validate argument on parameter '${param.name}'. ${why}`, "ParameterBindingValidationException"); });
+  }
+  validateValue(checks, value, scope, fail) {
+    for (const { kind, args, script, src } of checks) {
+      const want = args.length ? asList(this.expr(args[0], scope)) : [];
+      if (kind === "validatenotnullorempty" && (value === null || value === "" || (Array.isArray(value) && !value.length))) fail("The argument is null or empty. Provide an argument that is not null or empty, and then try the command again.");
+      for (const v of asList(value)) {
+        const text = toStr(v);
+        if (kind === "validateset" && !want.some((w) => toStr(w).toLowerCase() === text.toLowerCase())) fail(`The argument "${text}" does not belong to the set "${want.map(toStr).join(",")}" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.`);
+        if (kind === "validaterange" && toNum(v) > toNum(want[1])) fail(`The ${text} argument is greater than the maximum allowed range of ${toStr(want[1])}. Supply an argument that is less than or equal to ${toStr(want[1])} and then try the command again.`);
+        if (kind === "validaterange" && toNum(v) < toNum(want[0])) fail(`The ${text} argument is less than the minimum allowed range of ${toStr(want[0])}. Supply an argument that is greater than or equal to ${toStr(want[0])} and then try the command again.`);
+        if (kind === "validatepattern" && !netRegex(toStr(want[0]), "i").test(text)) fail(`The argument "${text}" does not match the "${toStr(want[0])}" pattern. Supply an argument that matches "${toStr(want[0])}" and try the command again.`);
+        if (kind === "validatelength" && (text.length < toNum(want[0]) || text.length > toNum(want[1]))) fail(`The character length of the ${text.length} argument is too ${text.length < toNum(want[0]) ? "short" : "long"}.`);
+        if (kind === "validatescript" && !truthy(collapse(this.invoke(this.expr(script, scope), [], { dollar: v })))) fail(`The "${src.trim().replace(/^\{|\}$/g, "")}" validation script for the argument with value "${text}" did not return a result of True.`);
+      }
+    }
+  }
+  bindParams(params, scope, positional, named, input, perItem = false) {
+    const rest = [...positional]; const used = new Set(); const bound = [];
     for (const param of params || []) {
-      const key = Object.keys(named).find((k) => param.name.toLowerCase().startsWith(k.toLowerCase()) && !used.has(k));
-      let value;
-      if (key !== undefined) { used.add(key); value = named[key]; if (value === undefined) value = /switch/i.test(param.type || "") ? true : rest.shift(); }
+      const keys = Object.keys(named).filter((k) => !used.has(k)); const key = keys.find((k) => param.name.toLowerCase() === k.toLowerCase()) ?? keys.find((k) => param.name.toLowerCase().startsWith(k.toLowerCase()));
+      let value; const given = key !== undefined || rest.length > 0;
+      if (key !== undefined) { used.add(key); value = named[key]; }
       else if (/switch/i.test(param.type || "")) value = false;
       else if (rest.length) value = rest.shift();
-      else if (param.pipeline && input) value = collapse(input);
+      else if (param.pipeline && input) { if (perItem) { scope.vars.set(param.name.toLowerCase(), { value: null, type: param.type }); continue; } value = input.length ? input.at(-1) : null; }
       else if (param.dflt) value = this.expr(param.dflt, scope);
       else if (param.mandatory && !(param.pipeline && input)) throw new PSError(`Cannot process command because of one or more missing mandatory parameters: ${param.name}.`, "ParameterBindingException");
       else value = param.type && /^(int|long|double)/i.test(param.type) ? 0 : param.type && /^string$/i.test(param.type) ? "" : null;
       if (param.type && !/switch/i.test(param.type)) value = castTo(value, param.type);
+      if (given) bound.push([param.name, value]);
+      if (given && param.checks?.length) this.validate(param, value, scope);
       scope.vars.set(param.name.toLowerCase(), { value, type: param.type });
     }
     const unknown = Object.keys(named).find((k) => !used.has(k)); if (unknown && params?.length) throw new PSError(`A parameter cannot be found that matches parameter name '${unknown}'.`, "ParameterBindingException");
     scope.vars.set("args", { value: rest });
-    scope.vars.set("psboundparameters", { value: makeHash(Object.entries(named)) });
+    scope.vars.set("psboundparameters", { value: makeHash(bound) });
   }
-  invoke(sb, positional = [], opts = {}) {
-    const { input = null, named = [], dollar, dot = false } = opts; const node = sb.node;
+  bindPipeline(params, scope, item) { // ValueFromPipeline takes the item, ByPropertyName a property of it
+    for (const p of params) {
+      if (!p.pipeline) continue; let value = item;
+      if (p.pipeline === "property") { value = getMember(item, p.name); if (value === null) continue; }
+      if (p.type) value = castTo(value, p.type); if (p.checks?.length) this.validate(p, value, scope); scope.vars.set(p.name.toLowerCase(), { value, type: p.type });
+    }
+  }
+  sortArgs(params, raw) { // "-Name value" binds in the order it was written
+    const positional = []; const named = {};
+    for (let i = 0; i < raw.length; i += 1) {
+      const a = raw[i]; if (!a || typeof a !== "object" || !("param" in a)) { positional.push(a); continue; }
+      const want = a.param.toLowerCase(); const spec = (params || []).find((p) => p.name.toLowerCase() === want) || (params || []).find((p) => p.name.toLowerCase().startsWith(want));
+      const isSwitch = /switch/i.test(spec?.type || ""); const name = spec?.name ?? a.param;
+      if (!spec && ["erroraction", "ea", "verbose", "errorvariable"].includes(want)) { if (want !== "verbose") i += 1; continue; }
+      if (a.value !== undefined) named[name] = a.value; else if (isSwitch) named[name] = true;
+      else { const next = raw[i + 1]; if (spec && (i + 1 >= raw.length || (next && typeof next === "object" && "param" in next))) throw new PSError(`Missing an argument for parameter '${name}'. Specify a parameter of type '${spec.type || "System.Object"}' and try again.`, "ParameterBindingException"); named[name] = next; i += 1; }
+    }
+    return { positional, named };
+  }
+  invoke(sb, given = [], opts = {}) {
+    const { input = null, raw = null, dollar, dot = false } = opts; const node = sb.node;
+    const { positional, named } = raw ? this.sortArgs(node.params, raw) : { positional: given, named: {} };
     this.depth += 1; if (this.depth > 300) throw new LimitError("Stopped: the script recursed too deeply.");
-    const scope = dot ? sb.scope : new Scope(sb.scope); const namedMap = {}; for (const n of named) namedMap[n.param] = n.value;
+    const scope = dot ? sb.scope : new Scope(sb.scope);
     if (dollar !== undefined) scope.vars.set("_", { value: dollar });
     const out = []; const emit = (v) => out.push(v);
     try {
-      if (!dot || node.params) this.bindParams(node.params, scope, positional, namedMap, input);
+      if (!dot || node.params) this.bindParams(node.params, scope, positional, named, input, Boolean(node.process || node.filter));
       const items = input === null ? null : input;
       if (items) scope.vars.set("input", { value: items });
       const runPart = (part) => { try { this.run(part, scope, emit); } catch (e) { if (e instanceof Flow && e.kind === "return") return; throw e; } };
       if (node.begin) runPart(node.begin);
-      const pp = node.params?.find((p) => p.pipeline);
-      if (node.process || node.filter) { for (const item of items ?? [null]) { this.budget.tick(); scope.vars.set("_", { value: item }); if (pp && items) scope.vars.set(pp.name.toLowerCase(), { value: pp.type ? castTo(item, pp.type) : item, type: pp.type }); runPart(node.process || node.end); } if (node.end && node.process) runPart(node.end); }
+      const pp = node.params?.some((p) => p.pipeline);
+      if (node.process || node.filter) { for (const item of items ?? [null]) { this.budget.tick(); scope.vars.set("_", { value: item }); if (pp && items) this.bindPipeline(node.params, scope, item); runPart(node.process || node.end); } if (node.end && node.process) runPart(node.end); }
       else if (node.end) runPart(node.end);
-    } finally { this.depth -= 1; }
+    } catch (e) { e.partial = out; throw e; } finally { this.depth -= 1; }
     return out;
   }
 
@@ -428,6 +483,11 @@ export class Interp {
     const name = typeof e.name === "string" ? e.name : toStr(this.expr(e.name, scope)); const args = e.args.map((a) => this.expr(a, scope));
     const target = this.expr(e.obj, scope);
     if (target?.typeLiteral) return staticMember(target.typeLiteral, name, args);
+    if (target?.cls && e.obj.t === "paren") { // ([Parent]$this).Method() runs the parent's version
+      const inner = e.obj.v.t === "pipeline" && e.obj.v.elements.length === 1 ? e.obj.v.elements[0] : e.obj.v;
+      const as = inner.t === "cast" ? this.types.get(inner.type.toLowerCase()) : null; const v = as?.isInstance(target) ? as.call(target, name, args) : undefined;
+      if (v !== undefined) return v;
+    }
     return callMethod(target, name, args, this);
   }
 }
@@ -435,14 +495,19 @@ export class Interp {
 export const numeric = (n) => (Number.isFinite(n) && Math.abs(n) > Number.MAX_SAFE_INTEGER && Number.isInteger(n) ? n : n);
 const makeHash = (pairs) => { const h = new PSHash(); for (const [k, v] of pairs) hashSet(h, k, v); return h; };
 export { makeHash };
-const errorMatches = (e, type) => { const t = type.toLowerCase().replace(/^system\./, "").replace(/^management\.automation\./, ""); const kind = e.kind.toLowerCase(); return t === "exception" || t === "runtimeexception" || kind.includes(t.split(".").pop()) || (t.includes("itemnotfound") && kind.includes("itemnotfound")) || (t.includes("filenotfound") && kind.includes("itemnotfound")) || (t.includes("dividebyzero") && /divide/i.test(e.message)) || (t.includes("argument") && kind.includes("argument")) || (t.includes("format") && kind.includes("format")) || (t.includes("invalidoperation") && kind.includes("invalidoperation")); };
+const errorMatches = (e, type) => { const t = type.toLowerCase().replace(/^system\./, "").replace(/^management\.automation\./, ""); const kind = e.kind.toLowerCase(); 
+  if (e.thrown?.cls) return t === "exception" || e.thrown.cls.chain().flatMap((c) => [c.name, c.baseName || ""]).some((x) => x.toLowerCase().replace(/^system\./, "") === t);
+  if (e.thrown?.isException) return t === "exception" || t.split(".").pop() === kind || (t === "argumentexception" && kind.startsWith("argument"));
+  return t === "exception" || t === "runtimeexception" || kind.includes(t.split(".").pop()) || (t.includes("itemnotfound") && kind.includes("itemnotfound")) || (t.includes("filenotfound") && kind.includes("itemnotfound")) || (t.includes("dividebyzero") && /divide/i.test(e.message)) || (t.includes("argument") && kind.includes("argument")) || (t.includes("format") && kind.includes("format")) || (t.includes("invalidoperation") && kind.includes("invalidoperation")); };
 export const errorRecord = (e) => {
-  const exc = makeObj([["Message", e.message], ["GetType", null]], `System.${e.kind}`); exc.toStr = () => e.message;
+  const thrown = e.thrown?.isException ? e.thrown : null; const exc = thrown || makeObj([["Message", e.message], ["GetType", null]], `System.${e.kind}`); if (!thrown) exc.toStr = () => e.message;
   const rec = makeObj([["Exception", exc], ["CategoryInfo", makeObj([["Category", e.kind]])], ["FullyQualifiedErrorId", e.kind], ["TargetObject", e.target ?? e.thrown ?? null], ["InvocationInfo", makeObj([["ScriptLineNumber", R?.line ?? 0]])]], "System.Management.Automation.ErrorRecord");
   rec.toStr = () => e.message; rec.isErrorRecord = true; rec.error = e; return rec;
 };
 const isType = (v, t) => {
   const n = t.toLowerCase().replace(/^system\./, "");
+  const own = R?.types.get(n); if (own) return own.isInstance(v);
+  if (v?.isException && isExceptionName(n)) return n === "exception" || (!v.cls && v.type.toLowerCase().endsWith(n));
   switch (n) { case "string": return typeof v === "string"; case "int": case "int32": case "long": case "int64": return Number.isInteger(v); case "double": case "decimal": return typeof v === "number"; case "bool": case "boolean": return typeof v === "boolean"; case "array": case "object[]": return Array.isArray(v); case "hashtable": case "collections.hashtable": return v instanceof PSHash; case "pscustomobject": case "psobject": return v instanceof PSObj; case "datetime": return v instanceof PSDate; case "timespan": return v instanceof PSSpan; case "scriptblock": return v instanceof ScriptBlock; case "version": return v instanceof PSVersion; case "uri": return v instanceof PSUri; case "valuetype": return typeof v === "number" || typeof v === "boolean"; case "object": return v !== null; default: return typeOf(v).toLowerCase().endsWith(n); }
 };
 
@@ -475,11 +540,17 @@ const trimChars = (s, chars, left, right) => { let a = 0; let b = s.length; if (
 export function callMethod(obj, name, args, interp) {
   const lower = name.toLowerCase();
   if (obj === null || obj === undefined) throw new PSError(`You cannot call a method on a null-valued expression.`, "InvokeMethodOnNull");
+  if (obj.cls) { const v = obj.cls.call(obj, name, args); if (v !== undefined) return v; }
   if (typeof obj === "string" && STRING_METHODS[lower]) return STRING_METHODS[lower](obj, args);
   if (lower === "tostring") { if (typeof obj === "number" && args.length) return formatValue(obj, toStr(args[0])); if (obj instanceof PSDate && args.length) return obj.format(toStr(args[0])); if (Array.isArray(obj)) return "System.Object[]"; return toStr(obj); }
   if (lower === "gettype") return makeObj([["Name", typeOf(obj).split(".").pop()], ["FullName", typeOf(obj)]]);
   if (lower === "equals") return equal(obj, args[0]);
   if (obj instanceof ScriptBlock && lower === "invoke") return collapse(interp.invoke(obj, args));
+  if (obj instanceof ScriptBlock && lower === "getnewclosure") { // a copy of the variables it can see now
+    const own = new Scope(interp.global); const chain = []; for (let s = obj.scope; s; s = s.parent) chain.unshift(s);
+    for (const s of chain) { for (const [k, v] of s.vars) own.vars.set(k, { ...v }); for (const [k, v] of s.funcs) own.funcs.set(k, v); }
+    return new ScriptBlock(obj.node, own, obj.text);
+  }
   if (obj instanceof ScriptBlock && lower === "invokereturnasis") return collapse(interp.invoke(obj, args));
   if (Array.isArray(obj)) {
     switch (lower) {
@@ -540,6 +611,7 @@ export function runPowerShell({ code, files = {}, args = [], env = {}, stdin = "
   let exit = 0; let error = null;
   const runText = (text) => {
     const body = new PsParser(text).parse();
+    defineTypes(body, interp);
     for (const s of body) { try { interp.stmt(s, interp.global, (v) => out.push(v)); } finally { out.flush(); } }
   };
   const report = (message, line) => { error = { line, message }; try { out.flush(); output.write(`${message}\n`, "err"); } catch { /* output is full */ } };

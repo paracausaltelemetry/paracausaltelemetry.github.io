@@ -397,9 +397,393 @@ Case-insensitive defaults (`-eq`, `-match`, `-like`, `-contains`) are friendly f
 - case main: Checks every password
 - require /cnotmatch|cmatch/: Use a case-sensitive operator (-cmatch or -cnotmatch) for the letter checks.
 
+@@@ level ps-21
+title: Watch rota
+act: 2
+concepts: for, foreach, %, format strings
+read: ps-basics, ps-strings
+
+## brief
+
+Three analysts share the night. Write `Get-Rota -Names <string[]> -Hours <int>`. It returns one line per hour, taking the names in turn and starting again when they run out:
+
+```text
+00:00 ana
+01:00 ben
+02:00 cat
+03:00 ana
+```
+
+The hour is always two digits. Add ` (handover)` to every fourth line: the 4th, 8th and so on.
+
+## starter
+
+```powershell starter
+function Get-Rota {
+    param([string[]]$Names, [int]$Hours)
+    foreach ($name in $Names) {
+        "00:00 $name"
+    }
+}
+```
+
+## solution
+
+```powershell solution
+function Get-Rota {
+    param([string[]]$Names, [int]$Hours)
+    for ($hour = 0; $hour -lt $Hours; $hour++) {
+        $line = "{0:D2}:00 {1}" -f $hour, $Names[$hour % $Names.Count]
+        if (($hour + 1) % 4 -eq 0) { $line += " (handover)" }
+        $line
+    }
+}
+```
+
+```powershell tail
+Get-Rota -Names "ana", "ben", "cat" -Hours 9
+"---"
+Get-Rota -Names "solo" -Hours 2
+"---"
+@(Get-Rota -Names "ana" -Hours 0).Count
+```
+
+## hints
+
+- `for ($hour = 0; $hour -lt $Hours; $hour++)` counts from 0.
+- `$hour % $Names.Count` goes 0, 1, 2, 0, 1, 2. Use it as the position in the list.
+- `"{0:D2}" -f 7` gives `07`.
+- A value on a line of its own is returned. There is no need for `return`.
+
+## debrief
+
+The remainder operator is how you go round and round a list: rotas, load balancing and repeating keys all use it. You will meet the last of those in the malware lab.
+
+## check
+
+- case main: Three names, one name and no hours
+
+@@@ level ps-22
+title: Sort by kind
+act: 2
+concepts: switch, -Wildcard, -Regex, default
+read: ps-switch
+
+## brief
+
+Write `Get-FileKind`, which takes a file name and returns:
+
+- `suspicious` for a document name followed by a script or program ending: `.pdf`, `.docx` or `.xlsx`, then `.exe`, `.ps1`, `.js` or `.vbs`
+- `script` for `.ps1`, `.js` or `.vbs`
+- `program` for `.exe` or `.dll`
+- `document` for `.pdf`, `.docx` or `.xlsx`
+- `other` for the rest
+
+Use `switch`, and return exactly **one** word.
+
+## starter
+
+```powershell starter
+function Get-FileKind {
+    param([string]$Name)
+    switch -Wildcard ($Name) {
+        "*.ps1" { "script" }
+        "*.pdf*" { "document" }
+    }
+}
+```
+
+## solution
+
+```powershell solution
+function Get-FileKind {
+    param([string]$Name)
+    switch -Regex ($Name) {
+        '\.(pdf|docx|xlsx)\.(exe|ps1|js|vbs)$' { "suspicious"; break }
+        '\.(ps1|js|vbs)$' { "script"; break }
+        '\.(exe|dll)$' { "program"; break }
+        '\.(pdf|docx|xlsx)$' { "document"; break }
+        default { "other" }
+    }
+}
+```
+
+```powershell tail
+foreach ($name in "report.pdf", "Report.PDF.exe", "setup.exe", "deploy.ps1", "rota.xlsx.js", "notes.txt", "pdf", "a.pdf.txt") {
+    "$name -> $(@(Get-FileKind $name) -join '+')"
+}
+```
+
+## hints
+
+- `switch` tests **every** branch unless you write `break`. Two matches give two results.
+- `switch -Regex` lets one pattern cover several endings: `'\.(exe|dll)$'`.
+- Put the most specific test first.
+- `default` runs only when nothing else matched.
+
+## debrief
+
+Falling through to the next match surprises people who know `switch` from other languages. Leave out `break` only when you want every match, such as adding labels to an alert.
+
+## check
+
+- case main: Eight file names
+- require /switch/: Use a switch statement.
+
+@@@ level ps-23
+title: Expect trouble
+act: 2
+concepts: try, catch, finally, throw
+read: ps-errors
+
+## brief
+
+Write `Read-Port -Text <string>`:
+
+- return the number if the text is a whole number from 1 to 65535
+- otherwise **throw** the message `bad port: '<text>'`
+
+Then write `Get-PortReport -Items <string[]>`. For each item, print `ok <port>` or the error message, and after **every** item print `checked`, whatever happened. One bad item must not stop the rest.
+
+## starter
+
+```powershell starter
+function Read-Port {
+    param([string]$Text)
+    return [int]$Text
+}
+
+function Get-PortReport {
+    param([string[]]$Items)
+    foreach ($item in $Items) {
+        "ok $(Read-Port -Text $item)"
+        "checked"
+    }
+}
+```
+
+## solution
+
+```powershell solution
+function Read-Port {
+    param([string]$Text)
+    $port = 0
+    if (-not [int]::TryParse($Text, [ref]$port) -or $port -lt 1 -or $port -gt 65535) {
+        throw "bad port: '$Text'"
+    }
+    return $port
+}
+
+function Get-PortReport {
+    param([string[]]$Items)
+    foreach ($item in $Items) {
+        try {
+            "ok $(Read-Port -Text $item)"
+        }
+        catch {
+            $_.Exception.Message
+        }
+        finally {
+            "checked"
+        }
+    }
+}
+```
+
+```powershell tail
+Get-PortReport -Items "443", "http", "0", "", "65535", "65536"
+try { Read-Port -Text "nope" } catch { "caught: $_" }
+(Read-Port -Text "22") + 1
+```
+
+## hints
+
+- `[int]""` is `0`, not an error, so the range check has to catch it.
+- `[int]"http"` throws, but with the wrong message. Either catch it, or test with `[int]::TryParse($Text, [ref]$port)`.
+- Inside `catch`, `$_` is the error and `$_.Exception.Message` its text.
+- `finally` always runs, on success and on failure.
+
+## debrief
+
+Many cmdlets report problems without stopping, and `catch` never sees those. Add `-ErrorAction Stop` to turn such an error into one that you can catch.
+
+## check
+
+- case main: Good, bad and borderline ports
+- require /\bfinally\b/: Use finally for the line that must always print.
+
+@@@ level ps-24
+title: All the way down
+act: 2
+concepts: recursion, hashtables, -is
+read: ps-recursion, ps-collections
+
+## brief
+
+Settings often come as hashtables inside hashtables. Write `Get-FlatSetting -Settings <hashtable>`. It returns one line per value, with the path joined by dots, in alphabetical order at each level:
+
+```text
+log.level = info
+server.port = 443
+```
+
+- the depth can be anything, so the function should call itself
+- a list prints as its items joined with commas
+- an empty hashtable prints `<path> = (empty)`
+
+## starter
+
+```powershell starter
+function Get-FlatSetting {
+    param([hashtable]$Settings, [string]$Prefix = "")
+    foreach ($key in $Settings.Keys) {
+        "$key = $($Settings[$key])"
+    }
+}
+```
+
+## solution
+
+```powershell solution
+function Get-FlatSetting {
+    param([hashtable]$Settings, [string]$Prefix = "")
+    foreach ($key in ($Settings.Keys | Sort-Object)) {
+        $value = $Settings[$key]
+        $path = "$Prefix$key"
+        if ($value -is [hashtable]) {
+            if ($value.Count -eq 0) { "$path = (empty)" }
+            else { Get-FlatSetting -Settings $value -Prefix "$path." }
+        }
+        else {
+            "$path = $($value -join ',')"
+        }
+    }
+}
+```
+
+```powershell tail
+Get-FlatSetting -Settings @{
+    server = @{ port = 443; name = "web01"; tls = @{ min = "1.2"; ciphers = @("a", "b") } }
+    log    = @{ level = "info" }
+    debug  = $false
+    extra  = @{}
+}
+"---"
+Get-FlatSetting -Settings @{ a = @{ b = @{ c = @{ d = 1 } } } }
+```
+
+## hints
+
+- `$value -is [hashtable]` tells you when to go deeper.
+- Pass the path so far as `-Prefix`, with a dot on the end.
+- Hashtables keep no order. Sort the keys.
+- `$value -join ','` works on one value as well as on a list.
+
+## debrief
+
+Each call handles one level and hands the rest to itself. The base case is a plain value. Flat paths like these make two nested settings files easy to compare.
+
+## check
+
+- case main: Four levels, a list and an empty branch
+
+@@@ level ps-25
+title: Queue and stack
+act: 2
+concepts: Queue, Stack, Push, Enqueue
+read: ps-structures
+
+## brief
+
+Two helpers, each built on the right structure.
+
+`Test-Bracket -Text <string>` returns `$true` if every `(`, `[` and `{` is closed by the right partner in the right order. Ignore other characters.
+
+`Get-HopCount -Links <hashtable> -From <string> -To <string>` returns the **fewest** hops between two machines, or `-1` if there is no way through. `$Links["a"]` lists the machines that `a` can reach. Links can form loops.
+
+## starter
+
+```powershell starter
+function Test-Bracket {
+    param([string]$Text)
+    $stack = [System.Collections.Generic.Stack[string]]::new()
+    return $true
+}
+
+function Get-HopCount {
+    param([hashtable]$Links, [string]$From, [string]$To)
+    $queue = [System.Collections.Generic.Queue[string]]::new()
+    return -1
+}
+```
+
+## solution
+
+```powershell solution
+function Test-Bracket {
+    param([string]$Text)
+    $pairs = @{ ")" = "("; "]" = "["; "}" = "{" }
+    $stack = [System.Collections.Generic.Stack[string]]::new()
+    foreach ($char in $Text.ToCharArray()) {
+        $c = [string]$char
+        if ($pairs.Values -contains $c) { $stack.Push($c) }
+        elseif ($pairs.ContainsKey($c)) {
+            if ($stack.Count -eq 0 -or $stack.Pop() -ne $pairs[$c]) { return $false }
+        }
+    }
+    return $stack.Count -eq 0
+}
+
+function Get-HopCount {
+    param([hashtable]$Links, [string]$From, [string]$To)
+    $hops = @{ $From = 0 }
+    $queue = [System.Collections.Generic.Queue[string]]::new()
+    $queue.Enqueue($From)
+    while ($queue.Count -gt 0) {
+        $here = $queue.Dequeue()
+        if ($here -eq $To) { return $hops[$here] }
+        foreach ($next in $Links[$here]) {
+            if (-not $hops.ContainsKey($next)) {
+                $hops[$next] = $hops[$here] + 1
+                $queue.Enqueue($next)
+            }
+        }
+    }
+    return -1
+}
+```
+
+```powershell tail
+foreach ($text in "(a -eq 1)", "@{ a = @(1, 2) }", "(]", "(()", "())", "") { "'$text' $(Test-Bracket $text)" }
+$links = @{
+    laptop = @("print01", "files01")
+    print01 = @("laptop", "files01")
+    files01 = @("app01")
+    app01 = @("dc01", "laptop")
+}
+Get-HopCount -Links $links -From "laptop" -To "dc01"
+Get-HopCount -Links $links -From "laptop" -To "laptop"
+Get-HopCount -Links $links -From "dc01" -To "laptop"
+```
+
+## hints
+
+- A stack gives back the newest item (`Push`, `Pop`). A queue gives back the oldest (`Enqueue`, `Dequeue`).
+- Popping an empty stack is an error, so check `$stack.Count` first.
+- Turn each character into text with `[string]$char` before you look it up.
+- For the hops, keep a hashtable of machine to distance. It also tells you where you have been.
+
+## debrief
+
+A stack goes deep and a queue spreads out evenly. That is why the queue finds the shortest route: every machine one hop away is handled before any that is two hops away.
+
+## check
+
+- case main: Brackets and routes
+
 @@@ level ps-07
 title: Firewall drops
-act: 2
+act: 3
 concepts: Get-Content, -split, Group-Object, calculated sort
 read: ps-strings, ps-collections, windows-firewall
 
@@ -487,7 +871,7 @@ Inbound drops on 445 (SMB) and 3389 (RDP) from the internet are background noise
 
 @@@ level ps-08
 title: Stale admins
-act: 2
+act: 3
 concepts: Import-Csv, [datetime], date arithmetic, -join
 read: ps-csv, ps-dates
 
@@ -581,7 +965,7 @@ The `"False"` trap (any non-empty string is truthy) catches out experienced Powe
 
 @@@ level ps-09
 title: Failed logons
-act: 2
+act: 3
 concepts: Get-WinEvent, -FilterHashtable, regex, Group-Object
 read: ps-events, windows-events
 
@@ -664,7 +1048,7 @@ Parsing `Message` works everywhere but is fragile: the text is localised, so a G
 
 @@@ level ps-10
 title: Defang
-act: 2
+act: 3
 concepts: [regex]::Matches, [uri], -replace, Select-Object -Unique
 read: ps-regex, ps-strings
 
@@ -740,7 +1124,7 @@ Defanging (`hxxp`, `[.]`) is standard practice in tickets, chat and reports: mai
 
 @@@ level ps-11
 title: Alert queue
-act: 2
+act: 3
 concepts: ConvertFrom-Json, Where-Object, Group-Object, ordered output
 read: ps-json
 
@@ -820,7 +1204,7 @@ Sorting a queue by severity, then age, is the heart of SOC triage. The resolved 
 
 @@@ level ps-12
 title: IOC hunt
-act: 2
+act: 3
 concepts: Select-String, -SimpleMatch, MatchInfo, -f
 read: ps-select-string
 
@@ -903,9 +1287,754 @@ Look at the hidden case: `203.0.113.500` contains `203.0.113.50` as text. Substr
 - case more: Another log
 - require /SimpleMatch/: Match the indicators literally with -SimpleMatch.
 
+@@@ level ps-26
+title: Your first class
+act: 4
+concepts: class, properties, constructor, $this
+read: ps-classes
+
+## brief
+
+Write a class `Machine`:
+
+- properties `[string]$Name`, `[int[]]$Ports` (starts empty) and `[int]$Risk` (starts at 0)
+- a constructor that takes the name
+- `OpenPort([int]$port)`, which returns nothing, adds a port once, and raises `Risk` by 40 for ports 23 and 3389 or by 10 for others
+- `Summary()`, which returns text like `web01: 2 ports, risk 50`
+
+## starter
+
+```powershell starter
+class Machine {
+    [string]$Name
+
+    [string] Summary() {
+        return $this.Name
+    }
+}
+```
+
+## solution
+
+```powershell solution
+class Machine {
+    [string]$Name
+    [int[]]$Ports = @()
+    [int]$Risk = 0
+
+    Machine([string]$name) {
+        $this.Name = $name
+    }
+
+    [void] OpenPort([int]$port) {
+        if ($this.Ports -contains $port) { return }
+        $this.Ports += $port
+        if ($port -in 23, 3389) { $this.Risk += 40 } else { $this.Risk += 10 }
+    }
+
+    [string] Summary() {
+        return "$($this.Name): $($this.Ports.Count) ports, risk $($this.Risk)"
+    }
+}
+```
+
+```powershell tail
+$web = [Machine]::new("web01")
+$old = [Machine]::new("old01")
+$web.OpenPort(80)
+$web.OpenPort(23)
+$web.OpenPort(80)
+$web.Summary()
+$web.Ports -join ","
+$old.Summary()
+$old.OpenPort(3389)
+@($web, $old) | Sort-Object Name | ForEach-Object { $_.Summary() }
+```
+
+## hints
+
+- The constructor has the same name as the class, and no return type.
+- Inside a class, properties always need `$this.`: `$this.Name`.
+- Mark a method that returns nothing with `[void]`.
+- In a method, only `return` sends a value back. Loose values are thrown away, unlike in a function.
+
+## debrief
+
+Use `[pscustomobject]` for plain data. Reach for a class when the data has rules, or actions that belong with it. The declared types help too: `$web.Risk = "high"` fails at once.
+
+## check
+
+- case main: Two machines that stay separate
+- require /class\s+Machine/i: Write a class called Machine.
+
+@@@ level ps-27
+title: Shared counter
+act: 4
+concepts: static, overloads, ToString()
+read: ps-classes
+
+## brief
+
+Write a class `Ticket` with `[int]$Number`, `[string]$Title` and `[string]$Owner`:
+
+- two constructors: `Ticket(title)`, where the owner is `nobody`, and `Ticket(title, owner)`
+- numbers are given out automatically: 1, 2, 3. Keep the last one in a **static** property `Last`.
+- a **static** method `Parse(line)`, which builds a ticket from `title|owner`, or from just `title`
+- `ToString()`, so that `"$ticket"` gives `#1 Odd login (ana)`
+
+## starter
+
+```powershell starter
+class Ticket {
+    [int]$Number
+    [string]$Title
+    [string]$Owner = "nobody"
+
+    Ticket([string]$title) {
+        $this.Title = $title
+    }
+}
+```
+
+## solution
+
+```powershell solution
+class Ticket {
+    static [int]$Last = 0
+    [int]$Number
+    [string]$Title
+    [string]$Owner
+
+    Ticket([string]$title) {
+        $this.Setup($title, "nobody")
+    }
+
+    Ticket([string]$title, [string]$owner) {
+        $this.Setup($title, $owner)
+    }
+
+    hidden [void] Setup([string]$title, [string]$owner) {
+        [Ticket]::Last++
+        $this.Number = [Ticket]::Last
+        $this.Title = $title
+        $this.Owner = $owner
+    }
+
+    static [Ticket] Parse([string]$line) {
+        $parts = $line -split "\|"
+        if ($parts.Count -gt 1) { return [Ticket]::new($parts[0], $parts[1]) }
+        return [Ticket]::new($parts[0])
+    }
+
+    [string] ToString() {
+        return "#$($this.Number) $($this.Title) ($($this.Owner))"
+    }
+}
+```
+
+```powershell tail
+$a = [Ticket]::new("Odd login", "ana")
+$b = [Ticket]::new("Slow disk")
+$c = [Ticket]::Parse("Phishing report|ben")
+$d = [Ticket]::Parse("Lost badge")
+"$a"; "$b"; "$c"; "$d"
+"last number: $([Ticket]::Last)"
+$a.Owner = "cat"
+$a.ToString()
+```
+
+## hints
+
+- A static member belongs to the class, not to one object: `[Ticket]::Last`.
+- Two constructors with different parameters can sit side by side.
+- PowerShell constructors cannot call each other. Put shared work in a `hidden` method.
+- `-split "\|"` needs the backslash, because `|` is special in a pattern.
+
+## debrief
+
+A `Parse` method that builds an object from text is a pattern you will see all over .NET, in `[int]::Parse` and `[datetime]::Parse` for example. Give your own objects a `ToString()` and they become readable in every log line.
+
+## check
+
+- case main: Four tickets made in three ways
+
+@@@ level ps-28
+title: Family of checks
+act: 4
+concepts: inheritance, : base(), overriding
+read: ps-classes
+
+## brief
+
+`Check` is the parent class and is finished. Write two children, each with a `Test` that returns `$true` when the machine **fails** the check:
+
+- `PortCheck(port)`: named `port <n> open`. Fails if the machine's `Ports` contain that port.
+- `AgeCheck(days)`: named `no patch in <n> days`. Fails if `DaysSincePatch` is **more than** `days`.
+
+Then write `Invoke-Check -Checks <list> -Machines <list>`, which returns `<machine>: <check name>` for every failure. It should not know which kind of check it has.
+
+## starter
+
+```powershell starter
+class Check {
+    [string]$Name
+
+    Check([string]$name) {
+        $this.Name = $name
+    }
+
+    [bool] Test([object]$machine) {
+        throw "$($this.GetType().Name) needs its own Test"
+    }
+}
+
+function Invoke-Check {
+    param([object[]]$Checks, [object[]]$Machines)
+}
+```
+
+## solution
+
+```powershell solution
+class Check {
+    [string]$Name
+
+    Check([string]$name) {
+        $this.Name = $name
+    }
+
+    [bool] Test([object]$machine) {
+        throw "$($this.GetType().Name) needs its own Test"
+    }
+}
+
+class PortCheck : Check {
+    [int]$Port
+
+    PortCheck([int]$port) : base("port $port open") {
+        $this.Port = $port
+    }
+
+    [bool] Test([object]$machine) {
+        return $machine.Ports -contains $this.Port
+    }
+}
+
+class AgeCheck : Check {
+    [int]$Days
+
+    AgeCheck([int]$days) : base("no patch in $days days") {
+        $this.Days = $days
+    }
+
+    [bool] Test([object]$machine) {
+        return $machine.DaysSincePatch -gt $this.Days
+    }
+}
+
+function Invoke-Check {
+    param([object[]]$Checks, [object[]]$Machines)
+    foreach ($machine in $Machines) {
+        foreach ($check in $Checks) {
+            if ($check.Test($machine)) { "$($machine.Name): $($check.Name)" }
+        }
+    }
+}
+```
+
+```powershell tail
+$machines = @(
+    [pscustomobject]@{ Name = "web01"; Ports = @(80, 443); DaysSincePatch = 30 }
+    [pscustomobject]@{ Name = "old01"; Ports = @(23, 80); DaysSincePatch = 400 }
+    [pscustomobject]@{ Name = "lab01"; Ports = @(); DaysSincePatch = 31 }
+)
+$checks = @([PortCheck]::new(23), [AgeCheck]::new(30))
+Invoke-Check -Checks $checks -Machines $machines
+$checks[0] -is [Check]
+$checks[1].Name
+try { [Check]::new("bare").Test($machines[0]) } catch { "error: $($_.Exception.Message)" }
+```
+
+## hints
+
+- `class PortCheck : Check` makes a child of `Check`.
+- `PortCheck([int]$port) : base("port $port open")` passes the name up to the parent's constructor.
+- A method with the same name and parameters replaces the parent's version.
+- `Invoke-Check` only needs `.Name` and `.Test()`, which every check has.
+
+## debrief
+
+New kinds of check can be added without touching `Invoke-Check`. That is the real point of inheritance: the code in the middle stays still while the edges grow.
+
+## check
+
+- case main: Two kinds of check on three machines
+- require /:\s*Check\b/i: PortCheck and AgeCheck should inherit from Check.
+
+@@@ level ps-29
+title: No bad values
+act: 4
+concepts: enum, ValidateRange, ValidateSet
+read: ps-validation, ps-classes
+
+## brief
+
+Let PowerShell refuse bad input for you.
+
+1. An `enum` called `Severity` with `Low = 1`, `Medium = 5`, `High = 9`.
+2. A function `New-Finding` with:
+   - `-Title`: required, and not empty
+   - `-Severity`: of type `[Severity]`, default `Medium`
+   - `-Port`: a whole number from 1 to 65535, default 443
+   - `-Status`: only `open`, `fixed` or `accepted`, default `open`
+
+It returns a `[pscustomobject]` with `Title`, `Severity`, `Port`, `Status` and `Score` (the severity as a number). Use validation attributes, not `if` statements.
+
+## starter
+
+```powershell starter
+enum Severity {
+    Low
+    High
+}
+
+function New-Finding {
+    param(
+        [string]$Title,
+        [string]$Severity
+    )
+    [pscustomobject]@{ Title = $Title }
+}
+```
+
+## solution
+
+```powershell solution
+enum Severity {
+    Low = 1
+    Medium = 5
+    High = 9
+}
+
+function New-Finding {
+    param(
+        [Parameter(Mandatory)]
+        [ValidateNotNullOrEmpty()]
+        [string]$Title,
+
+        [Severity]$Severity = [Severity]::Medium,
+
+        [ValidateRange(1, 65535)]
+        [int]$Port = 443,
+
+        [ValidateSet("open", "fixed", "accepted")]
+        [string]$Status = "open"
+    )
+    [pscustomobject]@{
+        Title    = $Title
+        Severity = $Severity
+        Port     = $Port
+        Status   = $Status
+        Score    = [int]$Severity
+    }
+}
+```
+
+```powershell tail
+function Show($f) { "$($f.Title) | $($f.Severity) | $($f.Port) | $($f.Status) | $($f.Score)" }
+Show (New-Finding -Title "Telnet open" -Severity High -Port 23)
+Show (New-Finding "Weak cipher")
+Show (New-Finding -Title "Old kernel" -Severity 1 -Status fixed)
+$tries = [ordered]@{
+    "empty title"  = { New-Finding -Title "" }
+    "bad severity" = { New-Finding -Title x -Severity Huge }
+    "port 0"       = { New-Finding -Title x -Port 0 }
+    "port 70000"   = { New-Finding -Title x -Port 70000 }
+    "bad status"   = { New-Finding -Title x -Status maybe }
+}
+foreach ($name in $tries.Keys) {
+    try { $null = & $tries[$name]; "$name was accepted" } catch { "$name was refused" }
+}
+(New-Finding -Title a -Severity High).Severity -gt [Severity]::Low
+[enum]::GetNames([Severity]) -join ","
+```
+
+## hints
+
+- Give each enum member a value: `Low = 1`.
+- `[ValidateRange(1, 65535)]` goes on the line above the parameter it guards.
+- `[ValidateSet("open", "fixed", "accepted")]` also gives tab completion in a real shell.
+- `[Parameter(Mandatory)]` makes a parameter required.
+- `[int]$Severity` turns an enum member into its number.
+
+## debrief
+
+Attributes state the rules where everyone can see them, and the shell enforces them before your code runs. The user gets a clear message, and you never write the same `if` again.
+
+## check
+
+- case main: Three good findings and five bad ones
+- require /ValidateSet[\s\S]*|ValidateRange[\s\S]*/: Use validation attributes.
+
+@@@ level ps-30
+title: In the pipe
+act: 4
+concepts: begin, process, end, ValueFromPipeline
+read: ps-pipeline, ps-functions
+
+## brief
+
+Write `Measure-Login`, a function that takes its input from the pipeline as real cmdlets do.
+
+- `-Event` receives objects with `User` and `Result`, from the pipeline
+- `-Threshold`, default 3
+- for each `fail`, count it against the user. The moment a user reaches the threshold, **output** `<user> reached <n>`, once per user.
+- after the last event, output `<n> events, <m> users over`
+
+It must work as a stream: the first warning has to come out before later events are read.
+
+## starter
+
+```powershell starter
+function Measure-Login {
+    param(
+        [Parameter(ValueFromPipeline)]
+        [object]$Event,
+        [int]$Threshold = 3
+    )
+    "$($Event.User) $($Event.Result)"
+}
+```
+
+## solution
+
+```powershell solution
+function Measure-Login {
+    param(
+        [Parameter(ValueFromPipeline)]
+        [object]$Event,
+        [int]$Threshold = 3
+    )
+    begin {
+        $fails = @{}
+        $total = 0
+        $over = 0
+    }
+    process {
+        $total++
+        if ($Event.Result -eq "fail") {
+            $fails[$Event.User]++
+            if ($fails[$Event.User] -eq $Threshold) {
+                $over++
+                "$($Event.User) reached $Threshold"
+            }
+        }
+    }
+    end {
+        "$total events, $over users over"
+    }
+}
+```
+
+```powershell tail
+$events = "ana fail", "root fail", "ana ok", "root fail", "ana fail", "root fail", "root fail", "ana fail" | ForEach-Object {
+    $user, $result = $_ -split " "
+    [pscustomobject]@{ User = $user; Result = $result }
+}
+$events | Measure-Login
+"---"
+$events | Measure-Login -Threshold 2
+"---"
+$events | Where-Object User -eq "nobody" | Measure-Login
+```
+
+## hints
+
+- `begin` runs once before any input, `process` once for each item, and `end` once after the last.
+- With no blocks at all, the whole function body is the `end` block. It would see only the last item.
+- `$fails[$user]++` works even when the key is new.
+- Testing `-eq $Threshold` rather than `-ge` gives one warning per user.
+
+## debrief
+
+Functions built this way chain with `Where-Object`, `Sort-Object` and everything else. They also handle logs of any size, since only one event is held at a time.
+
+## check
+
+- case main: Two thresholds and an empty pipe
+- require /process\s*\{/i: Use a process block.
+
+@@@ level ps-31
+title: Name your errors
+act: 4
+concepts: exception classes, typed catch, order
+read: ps-errors, ps-classes
+
+## brief
+
+A caller should be able to tell a missing case from a locked one. Write:
+
+- `CaseNotFound`, a class that inherits from `System.Exception`, with an `[int]$Number` property. Its message is `case <n> not found`.
+- `CaseLocked`, the same but with a `[string]$Owner`, and the message `locked by <owner>`.
+- `Open-Case -Cases <hashtable> -Number <int>`. `$Cases[7]` is the owner's name, or an empty string if nobody has it open. Throw the right exception, or return `case <n> opened`.
+- `Get-CaseStatus`, with the same parameters. It calls `Open-Case` and returns `opened`, `missing 9` (the number, from the exception) or `ask ana` (the owner, from the exception). Any other error must go through.
+
+## starter
+
+```powershell starter
+class CaseNotFound : System.Exception {
+    [int]$Number
+}
+
+function Open-Case {
+    param([hashtable]$Cases, [int]$Number)
+    "case $Number opened"
+}
+
+function Get-CaseStatus {
+    param([hashtable]$Cases, [int]$Number)
+    $null = Open-Case -Cases $Cases -Number $Number
+    "opened"
+}
+```
+
+## solution
+
+```powershell solution
+class CaseNotFound : System.Exception {
+    [int]$Number
+
+    CaseNotFound([int]$number) : base("case $number not found") {
+        $this.Number = $number
+    }
+}
+
+class CaseLocked : System.Exception {
+    [string]$Owner
+
+    CaseLocked([string]$owner) : base("locked by $owner") {
+        $this.Owner = $owner
+    }
+}
+
+function Open-Case {
+    param([hashtable]$Cases, [int]$Number)
+    if ($null -eq $Cases) { throw "no case list" }
+    if (-not $Cases.ContainsKey($Number)) { throw [CaseNotFound]::new($Number) }
+    if ($Cases[$Number]) { throw [CaseLocked]::new($Cases[$Number]) }
+    "case $Number opened"
+}
+
+function Get-CaseStatus {
+    param([hashtable]$Cases, [int]$Number)
+    try {
+        $null = Open-Case -Cases $Cases -Number $Number
+        "opened"
+    }
+    catch [CaseNotFound] {
+        "missing $($_.Exception.Number)"
+    }
+    catch [CaseLocked] {
+        "ask $($_.Exception.Owner)"
+    }
+}
+```
+
+```powershell tail
+$cases = @{ 7 = "ana"; 8 = "" }
+Open-Case -Cases $cases -Number 8
+foreach ($n in 7, 8, 9) { "$n $(Get-CaseStatus -Cases $cases -Number $n)" }
+try { Open-Case -Cases $cases -Number 7 } catch { $_.Exception.Message; $_.Exception.GetType().Name }
+try { Open-Case -Cases $cases -Number 40 } catch [CaseNotFound] { $_.Exception.Message }
+function Open-Case { param($Cases, $Number) throw "disk error" }
+try { Get-CaseStatus -Cases $cases -Number 7 } catch { "went through: $($_.Exception.Message)" }
+```
+
+## hints
+
+- `: base("case $number not found")` sets the message.
+- `throw [CaseNotFound]::new($Number)` throws your own type.
+- One `try` can have several `catch` blocks, each with a type in square brackets.
+- Leave out a plain `catch`, so that unknown errors carry on up to the caller.
+
+## debrief
+
+Checking the **type** of an error beats searching its message, which can change with the next version or the user's language. Catch what you can handle, and let the rest through.
+
+## check
+
+- case main: Open, locked, missing and an unexpected error
+
+@@@ level ps-32
+title: Code as a value
+act: 4
+concepts: script blocks, &, higher-order functions
+read: ps-functions
+
+## brief
+
+A script block is code you can store and pass around. Write three functions:
+
+- `Invoke-Retry -Action <scriptblock> -Times <int>`: run the action and return its result. If it throws, output `attempt <n> failed: <message>` and try again. After the last failure, let the error through.
+- `Select-Where -Items <object[]> -Test <scriptblock>`: return the items for which the test, called with the item as its argument, is true.
+- `New-Counter`: return a **script block** which gives 1, 2, 3 each time it is called. Two counters must not affect each other.
+
+Do not use `Where-Object`.
+
+## starter
+
+```powershell starter
+function Invoke-Retry {
+    param([scriptblock]$Action, [int]$Times)
+    & $Action
+}
+
+function Select-Where {
+    param([object[]]$Items, [scriptblock]$Test)
+    $Items
+}
+
+function New-Counter {
+    return { 1 }
+}
+```
+
+## solution
+
+```powershell solution
+function Invoke-Retry {
+    param([scriptblock]$Action, [int]$Times)
+    for ($attempt = 1; $attempt -le $Times; $attempt++) {
+        try {
+            return & $Action
+        }
+        catch {
+            "attempt $attempt failed: $($_.Exception.Message)"
+            if ($attempt -eq $Times) { throw }
+        }
+    }
+}
+
+function Select-Where {
+    param([object[]]$Items, [scriptblock]$Test)
+    foreach ($item in $Items) {
+        if (& $Test $item) { $item }
+    }
+}
+
+function New-Counter {
+    $state = @{ Count = 0 }
+    return { $state.Count++; $state.Count }.GetNewClosure()
+}
+```
+
+```powershell tail
+$script:calls = 0
+Invoke-Retry -Times 3 -Action { $script:calls++; if ($script:calls -lt 3) { throw "timed out" }; "connected" }
+try { Invoke-Retry -Times 2 -Action { throw "refused" } | ForEach-Object { $_ } } catch { "gave up: $($_.Exception.Message)" }
+(Select-Where -Items 1, 22, 443, 8080 -Test { param($p) $p -gt 100 }) -join ","
+@(Select-Where -Items "a" -Test { param($x) $false }).Count
+$a = New-Counter
+$b = New-Counter
+$null = & $a
+$null = & $a
+"$(& $a) $(& $b)"
+```
+
+## hints
+
+- `&` runs a script block. Arguments go after it: `& $Test $item`.
+- `return` inside `try` leaves the loop as soon as the action works.
+- `throw` with nothing after it, inside `catch`, throws the same error again.
+- `.GetNewClosure()` makes a script block remember the variables around it.
+- A closure keeps its own copy of a number, but a hashtable is shared with it, so a change to `$state.Count` lasts.
+
+## debrief
+
+`Where-Object`, `ForEach-Object` and `Sort-Object` are built this way: a general tool plus a small piece of your code. Once you can pass behaviour around, you repeat yourself far less.
+
+## check
+
+- case main: Retries, a filter and two counters
+- forbid /Where-Object|\|\s*\?/i: Write the filter yourself, without Where-Object.
+
+@@@ level ps-33
+title: Break it on purpose
+act: 4
+concepts: testing, edge cases, throw
+read: ps-testing
+
+## brief
+
+This time you write the **tests**. A correct `Test-InternalIp` returns `$true` for addresses in `10.0.0.0/8`, `192.168.0.0/16` and `172.16.0.0` to `172.31.255.255`, and `$false` for all others.
+
+Write `Assert-InternalIp -Check <scriptblock>`. It receives one version of the function, calls it as `& $Check "10.0.0.1"`, and **throws** if any answer is wrong.
+
+The checker passes in one correct version and four broken ones. Let the good one through and catch every broken one.
+
+## starter
+
+```powershell starter
+function Assert-InternalIp {
+    param([scriptblock]$Check)
+    if (-not (& $Check "10.0.0.1")) { throw "10.0.0.1 is internal" }
+}
+```
+
+## solution
+
+```powershell solution
+function Assert-InternalIp {
+    param([scriptblock]$Check)
+    $expected = [ordered]@{
+        "10.0.0.1"       = $true
+        "192.168.1.1"    = $true
+        "172.16.0.1"     = $true
+        "172.31.255.254" = $true
+        "172.15.0.1"     = $false
+        "172.32.0.1"     = $false
+        "100.64.0.1"     = $false
+        "192.0.2.1"      = $false
+        "198.51.110.4"   = $false
+    }
+    foreach ($ip in $expected.Keys) {
+        $actual = [bool](& $Check $ip)
+        if ($actual -ne $expected[$ip]) { throw "$ip should be $($expected[$ip])" }
+    }
+}
+```
+
+```powershell tail
+$versions = [ordered]@{
+    "the correct version"          = { param($ip) $ip -match '^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)' }
+    "broken: all of 172"           = { param($ip) $ip -match '^(10\.|192\.168\.|172\.)' }
+    "broken: dot not escaped"      = { param($ip) $ip -match '^(10.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)' }
+    "broken: matches anywhere"     = { param($ip) $ip -match '(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)' }
+    "broken: stops at 172.29"      = { param($ip) $ip -match '^(10\.|192\.168\.|172\.(1[6-9]|2\d)\.)' }
+}
+foreach ($name in $versions.Keys) {
+    try { Assert-InternalIp -Check $versions[$name]; "$name -> passed" } catch { "$name -> caught" }
+}
+```
+
+## hints
+
+- Keep a table of address to expected answer, and loop over it.
+- Test both sides of every edge: `172.15`, `172.16`, `172.31` and `172.32`.
+- `^10.` also matches `100.64.0.1`, because an unescaped dot stands for any character.
+- An address can hold `10.` in the middle. Look closely at `198.51.110.4`.
+
+## debrief
+
+Table-driven tests are easy to read and easy to extend. For real projects, use **Pester**: `Describe`, `It` and `Should -Be` give you the same idea with proper reports.
+
+## check
+
+- case main: One good version, four broken ones
+
 @@@ level ps-13
 title: Encoded commands
-act: 3
+act: 5
 concepts: Get-CimInstance, -match, $Matches, [Convert], [Text.Encoding]
 read: ps-encoding, windows-processes
 
@@ -975,7 +2104,7 @@ Script block logging (event 4104) records the decoded script automatically, whic
 
 @@@ level ps-14
 title: Run keys
-act: 3
+act: 5
 concepts: Get-ItemProperty, PSObject.Properties, Remove-ItemProperty
 read: ps-registry, windows-persistence
 
@@ -1081,7 +2210,7 @@ Run keys are ATT&CK T1547.001. In a real response you would **export** a value (
 
 @@@ level ps-15
 title: Scheduled tasks
-act: 3
+act: 5
 concepts: Get-ScheduledTask, nested objects, Disable-ScheduledTask
 read: ps-objects, windows-persistence
 
@@ -1166,7 +2295,7 @@ Disabling rather than deleting keeps the evidence (the task XML, author and time
 
 @@@ level ps-16
 title: File integrity
-act: 3
+act: 5
 concepts: Get-FileHash, Import-Csv, hashtables, Compare
 read: ps-hashing, ps-collections
 
@@ -1266,9 +2395,543 @@ if ($changes) { "$changes change(s)" } else { "No changes" }
 - case main: The live site
 - case clean: Nothing changed
 
+@@@ level ps-34
+title: Put it back together
+act: 6
+concepts: -f, -join, [char], regex replace
+read: malware-safety, ps-strings, ps-regex
+
+## brief
+
+Welcome to the malware lab. Every sample here is **made up and harmless**. The methods are the real ones.
+
+Script malware breaks its words into pieces. `sample.txt` holds one expression per line, in three styles:
+
+- `'up'+'date'`: pieces joined with plus signs
+- `[char]72+[char]105`: characters by number
+- `('{1}{0}' -f 'example','.')`: pieces in the wrong order, put right by the numbers
+
+Write out the text each line would make, **without running it**. Lines in any other style print `?`.
+
+## files
+
+```file sample.txt
+'up'+'date'
+[char]72+[char]105
+('{1}{0}' -f 'example','.')
+Get-Date
+'one'
+('{2}{0}{1}' -f 'te','.txt','no')
+```
+
+```file sample.txt case=more
+'a+b'+'c'
+[char]46
+('{0}-{0}{1}' -f 'x','y')
+''+'z'
+```
+
+## starter
+
+```powershell starter
+foreach ($line in Get-Content sample.txt) {
+    $line
+}
+```
+
+## solution
+
+```powershell solution
+foreach ($line in Get-Content sample.txt) {
+    if ($line -match "^('[^']*')(\+'[^']*')*$") {
+        -join ([regex]::Matches($line, "'([^']*)'") | ForEach-Object { $_.Groups[1].Value })
+    }
+    elseif ($line -match '^\[char\]\d+(\+\[char\]\d+)*$') {
+        -join ([regex]::Matches($line, '\d+') | ForEach-Object { [char][int]$_.Value })
+    }
+    elseif ($line -match "^\('([^']*)' -f (.+)\)$") {
+        $template = $Matches[1]
+        $pieces = [regex]::Matches($Matches[2], "'([^']*)'") | ForEach-Object { $_.Groups[1].Value }
+        $template -f @($pieces)
+    }
+    else {
+        "?"
+    }
+}
+```
+
+## hints
+
+- Work out the style first with `-match`, then handle each one.
+- `[regex]::Matches($line, "'([^']*)'")` finds every quoted piece. `.Groups[1].Value` is the part inside the quotes.
+- `[char][int]"72"` is `H`. Without `[int]`, PowerShell sees two characters.
+- The `-f` operator is safe to use on the pieces yourself: `$template -f @($pieces)`.
+- `-join` in front of a list glues it together.
+
+## debrief
+
+You worked out what the text says without letting it run. In real cases, a computer's script block log (event 4104) often holds the finished text already, because PowerShell records what it is about to run.
+
+## check
+
+- case main: Three styles
+- case more: A plus sign in quotes, and a repeated piece
+- forbid /Invoke-Expression|\biex\b|\[scriptblock\]::Create/i: Never run a sample. Work it out as text.
+
+@@@ level ps-35
+title: Break the key
+act: 6
+concepts: -bxor, bytes, brute force
+read: ps-bytes, malware-static
+
+## brief
+
+`config.txt` holds Base64. Under it, every byte was XORed with the same one-byte key. The text starts with `server=`.
+
+Write a class `XorConfig`:
+
+- the constructor takes the Base64 text, and finds the key by trying 0 to 255
+- `[int]$Key` holds the key
+- `[string]$Text` holds the decoded text
+- `Get([string]$name)` returns one setting from text like `server=a;port=1`, or `$null` if it is not there
+
+If no key works, the constructor throws `no key found`.
+
+The checker prints the key, the settings and a defanged server.
+
+## files
+
+```file config.txt
+OC45PS45djkuJyoyZS4zKiY7Jy5wOyQ5P3Zzf394cDgnLi47dnh7ew==
+```
+
+```file config.txt case=second
+sKaxtaax/vHz8O3z7fLy8O32+LOssbf+9vA=
+```
+
+```file config.txt case=nokey
+bm90IGEgY29uZmln
+```
+
+## starter
+
+```powershell starter
+class XorConfig {
+    [int]$Key
+    [string]$Text
+
+    XorConfig([string]$base64) {
+        $bytes = [Convert]::FromBase64String($base64)
+        $this.Text = [System.Text.Encoding]::ASCII.GetString($bytes)
+    }
+
+    [string] Get([string]$name) {
+        return $null
+    }
+}
+```
+
+## solution
+
+```powershell solution
+class XorConfig {
+    [int]$Key
+    [string]$Text
+
+    XorConfig([string]$base64) {
+        $bytes = [Convert]::FromBase64String($base64)
+        for ($try = 0; $try -le 255; $try++) {
+            $plain = -join ($bytes | ForEach-Object { [char]($_ -bxor $try) })
+            if ($plain.StartsWith("server=")) {
+                $this.Key = $try
+                $this.Text = $plain
+                return
+            }
+        }
+        throw "no key found"
+    }
+
+    [string] Get([string]$name) {
+        foreach ($pair in $this.Text -split ";") {
+            $parts = $pair -split "=", 2
+            if ($parts[0] -eq $name) { return $parts[1] }
+        }
+        return $null
+    }
+}
+```
+
+```powershell tail
+try {
+    $config = [XorConfig]::new((Get-Content config.txt -Raw).Trim())
+    "key 0x{0:x2}" -f $config.Key
+    "server $($config.Get('server').Replace('.', '[.]'))"
+    "port $($config.Get('port'))"
+    "sleep '$($config.Get('sleep'))'"
+}
+catch {
+    "error: $($_.Exception.Message)"
+}
+```
+
+## hints
+
+- XOR undoes itself: `$byte -bxor $key` gives the original back.
+- `[char]($_ -bxor $try)` turns one byte into a character, and `-join` puts them together.
+- `return` inside a constructor leaves it early.
+- `$pair -split "=", 2` splits at the first `=` only.
+
+## debrief
+
+Known text is what breaks it. You guessed that a config starts with `server=`, and 256 tries did the rest. A key that is as long as the message, random and never used again would be a different story.
+
+## check
+
+- case main: The first sample
+- case second: Another key, with a setting missing
+- case nokey: Not a config at all
+
+@@@ level ps-36
+title: Suspicious lines
+act: 6
+concepts: classes, scoring, regex rules
+read: malware-rules, ps-classes, windows-events
+
+## brief
+
+Script block logging has saved the text of three scripts. Score them without running them.
+
+`rules.csv` has the columns `Name`, `Points` and `Pattern`, where the pattern is a regular expression that ignores case. For each `.txt` file in `logs/`, in name order, add the points of every rule that matches. A rule counts **once per file**.
+
+```text
+report.txt 0 clean
+update.txt 90 malicious: hidden-window, encoded-text, web-address
+```
+
+The verdict is `malicious` from 70, `suspicious` from 30 and otherwise `clean`. When any rule matched, list the names in the order of the rules file. Ignore comment lines, which start with `#`.
+
+## files
+
+```file rules.csv
+Name,Points,Pattern
+hidden-window,30,-w(indowstyle)?\s+hidden
+encoded-text,40,[A-Za-z0-9+/]{40}
+web-address,20,https?://
+run-key,30,CurrentVersion\\Run\b
+```
+
+```file logs/report.txt
+# weekly report, see http://wiki.example/reports
+Get-Service | Where-Object Status -eq Stopped
+```
+
+```file logs/update.txt
+$w = '-WindowStyle Hidden'
+$data = 'dGhpcyB0ZXh0IGlzIG9ubHkgaGVyZSB0byBiZSBsb25nIGVub3VnaA=='
+$from = 'http://cdn.example/a'
+$again = 'http://cdn.example/b'
+```
+
+```file logs/tidy.txt case=more
+$path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+Get-ItemProperty $path
+```
+
+```file logs/update.txt case=more
+$from = 'https://wiki.example/setup'
+```
+
+## starter
+
+```powershell starter
+$rules = Import-Csv rules.csv
+
+foreach ($file in Get-ChildItem logs -Filter *.txt | Sort-Object Name) {
+    $text = Get-Content $file.FullName -Raw
+    "$($file.Name) 0 clean"
+}
+```
+
+## solution
+
+```powershell solution
+$rules = Import-Csv rules.csv
+
+foreach ($file in Get-ChildItem logs -Filter *.txt | Sort-Object Name) {
+    $text = (Get-Content $file.FullName | Where-Object { $_ -notmatch '^\s*#' }) -join "`n"
+    $hits = @($rules | Where-Object { $text -match $_.Pattern })
+    $score = 0
+    foreach ($rule in $hits) { $score += [int]$rule.Points }
+
+    $verdict = if ($score -ge 70) { "malicious" } elseif ($score -ge 30) { "suspicious" } else { "clean" }
+    $line = "$($file.Name) $score $verdict"
+    if ($hits.Count) { $line += ": " + ($hits.Name -join ", ") }
+    $line
+}
+```
+
+## hints
+
+- CSV values are text, and `"30" + "40"` is `"3040"`. Use `[int]$rule.Points`.
+- Remove the comment lines before you test the rules.
+- `$rules | Where-Object { $text -match $_.Pattern }` gives the rules that match.
+- `@( )` around a result makes sure that `.Count` works when there is one match or none.
+- `$hits.Name` collects the names of all the matching rules.
+
+## debrief
+
+Keeping rules in a file means that an analyst can add one without touching the code. Each clue alone is weak: plenty of honest scripts hide a window. It is the total that counts.
+
+## check
+
+- case main: One clean, one not
+- case more: Another file, and a changed one
+
+@@@ level ps-37
+title: Who started that?
+act: 6
+concepts: process trees, hashtables, recursion
+read: windows-processes, ps-recursion
+
+## brief
+
+Opening a document should not start a shell. `processes.csv` has `Id`, `ParentId`, `Name` and `User`.
+
+Find every process named `powershell.exe`, `cmd.exe` or `wscript.exe` that has `winword.exe`, `excel.exe` or `outlook.exe` **anywhere** above it. Print its full chain, from the top down, in order of `Id`:
+
+```text
+4120 ana: explorer.exe > winword.exe > cmd.exe > powershell.exe
+```
+
+Finish with `<n> suspicious`. A parent may have already ended, in which case the chain starts below it. Bad data could contain a loop: stop at a process you have already seen.
+
+## files
+
+```file processes.csv
+Id,ParentId,Name,User
+400,4,explorer.exe,ana
+2210,400,winword.exe,ana
+3300,2210,cmd.exe,ana
+4120,3300,powershell.exe,ana
+4200,400,powershell.exe,ana
+4300,2210,splwow64.exe,ana
+```
+
+```file processes.csv case=odd
+Id,ParentId,Name,User
+10,11,cmd.exe,ben
+11,10,Excel.exe,ben
+50,999,OUTLOOK.EXE,cat
+61,50,wscript.exe,cat
+60,61,helper.exe,cat
+70,60,PowerShell.exe,cat
+```
+
+```file processes.csv case=calm
+Id,ParentId,Name,User
+400,4,explorer.exe,ana
+401,400,powershell.exe,ana
+```
+
+## starter
+
+```powershell starter
+$byId = @{}
+foreach ($process in Import-Csv processes.csv) {
+    $byId[$process.Id] = $process
+}
+
+$byId.Values | Sort-Object { [int]$_.Id } | ForEach-Object { "$($_.Id) $($_.User): $($_.Name)" }
+```
+
+## solution
+
+```powershell solution
+$shells = "powershell.exe", "cmd.exe", "wscript.exe"
+$office = "winword.exe", "excel.exe", "outlook.exe"
+
+$byId = @{}
+foreach ($process in Import-Csv processes.csv) {
+    $byId[$process.Id] = $process
+}
+
+function Get-Chain {
+    param([string]$Id, [string[]]$Seen = @())
+    if (-not $byId.ContainsKey($Id) -or $Seen -contains $Id) { return }
+    Get-Chain -Id $byId[$Id].ParentId -Seen ($Seen + $Id)
+    $byId[$Id].Name
+}
+
+$count = 0
+foreach ($process in $byId.Values | Sort-Object { [int]$_.Id }) {
+    if ($shells -notcontains $process.Name) { continue }
+    $chain = @(Get-Chain -Id $process.Id)
+    if ($chain | Where-Object { $office -contains $_ }) {
+        $count++
+        "$($process.Id) $($process.User): $($chain -join ' > ')"
+    }
+}
+"$count suspicious"
+```
+
+## hints
+
+- A hashtable of `Id` to process makes finding a parent instant.
+- To build the chain from the top down, output the parent's chain **first**, then your own name.
+- `-contains` ignores case, so `EXCEL.EXE` still matches.
+- Pass along the list of Ids already visited, and stop if one comes up again.
+- `Sort-Object { [int]$_.Id }` sorts by number. As text, `10` comes before `9`.
+
+## debrief
+
+"Office starts a shell" is one of the most useful detections there is, because it so rarely happens for good reasons. Checking only the direct parent is not enough: attackers put another process in between.
+
+## check
+
+- case main: One bad chain and one normal shell
+- case odd: A loop, a missing parent and capitals
+- case calm: Nothing wrong
+
+@@@ level ps-38
+title: Full report
+act: 6
+difficulty: boss
+concepts: everything from the lab
+read: malware-static, malware-iocs, ps-classes
+
+## brief
+
+One suspicious script, one report. `sample.txt` is a harmless imitation: read it, never run it.
+
+Build a class `Report` that collects findings, then print its lines. Work through these steps:
+
+1. `size: <n> lines`: the lines in the file that are not blank and not comments (`#`).
+2. For each line like `$a = 'x' + 'y' + $b`, join the pieces, using the variables set earlier. Print `text <name>: <value>` for each one, in order, with every `.` as `[.]`.
+3. One line sets `$blob` to Base64. Do not print it as text. Decode it, XOR each byte with the number on the `$key = <n>` line, and print each `name=value` setting as `config <name>: <value>`, with dots defanged.
+4. Collect every `.example` name from the texts and the config. Print `domain: <name>`, sorted, once each, defanged.
+5. `verdict: malicious` if a config was decoded **and** at least two different domains were found. Otherwise `verdict: suspicious`.
+
+## files
+
+```file sample.txt
+# imitation sample, nothing here runs
+$h = 'http' + '://'
+$n = 'cdn' + '.exam' + 'ple'
+$u = $h + $n + '/a.txt'
+
+$key = 33
+$blob = 'UkRTV0RTHEVTTlEPRFlATFFNRBpSTUREURwQExE='
+Start-Demo $u
+```
+
+```file sample.txt case=single
+$key = 94
+$blob = 'LTssKDssYzg3MjstcDsmPzMuMjtlLTI7Oy5jZ25u'
+$site = 'files' + '.example'
+```
+
+```file sample.txt case=noblob
+# no config here
+$one = 'a.example'
+$two = 'b' + '.example'
+$three = $two + ' and ' + $one
+```
+
+## starter
+
+```powershell starter
+class Report {
+    [System.Collections.Generic.List[string]]$Lines = [System.Collections.Generic.List[string]]::new()
+
+    [void] Add([string]$label, [string]$value) {
+        $this.Lines.Add("${label}: $value")
+    }
+}
+
+$report = [Report]::new()
+$report.Add("size", "0 lines")
+$report.Lines
+```
+
+## solution
+
+```powershell solution
+class Report {
+    [System.Collections.Generic.List[string]]$Lines = [System.Collections.Generic.List[string]]::new()
+    [hashtable]$Domains = @{}
+
+    [void] Add([string]$label, [string]$value) {
+        $this.Lines.Add("${label}: $($value.Replace('.', '[.]'))")
+        foreach ($match in [regex]::Matches($value, '[\w.-]+\.example\b')) {
+            $this.Domains[$match.Value.ToLower()] = $true
+        }
+    }
+
+    [void] Finish([bool]$decoded) {
+        $names = @($this.Domains.Keys | Sort-Object)
+        foreach ($name in $names) { $this.Lines.Add("domain: $($name.Replace('.', '[.]'))") }
+        $verdict = if ($decoded -and $names.Count -ge 2) { "malicious" } else { "suspicious" }
+        $this.Lines.Add("verdict: $verdict")
+    }
+}
+
+$source = @(Get-Content sample.txt | Where-Object { $_.Trim() -and $_ -notmatch '^\s*#' })
+$report = [Report]::new()
+$report.Add("size", "$($source.Count) lines")
+
+$values = @{}
+$blob = $null
+$key = 0
+foreach ($line in $source) {
+    if ($line -match '^\$key = (\d+)$') { $key = [int]$Matches[1] }
+    elseif ($line -match "^\`$blob = '([^']*)'$") { $blob = $Matches[1] }
+    elseif ($line -match '^\$(\w+) = (.+)$') {
+        $name = $Matches[1]
+        $text = ""
+        foreach ($piece in [regex]::Matches($Matches[2], "'([^']*)'|\`$(\w+)")) {
+            if ($piece.Value.StartsWith("'")) { $text += $piece.Groups[1].Value }
+            else { $text += $values[$piece.Groups[2].Value] }
+        }
+        $values[$name] = $text
+        $report.Add("text $name", $text)
+    }
+}
+
+if ($blob) {
+    $bytes = [Convert]::FromBase64String($blob)
+    $plain = -join ($bytes | ForEach-Object { [char]($_ -bxor $key) })
+    foreach ($setting in $plain -split ";") {
+        $name, $value = $setting -split "=", 2
+        $report.Add("config $name", $value)
+    }
+}
+
+$report.Finish([bool]$blob)
+$report.Lines
+```
+
+## hints
+
+- You have done each part before: joining in **Put it back together**, XOR in **Break the key** and classes in **Your first class**.
+- Read the file once. For each line, test for `$key`, then `$blob`, then any other variable.
+- In a pattern in single quotes, `'^\$key = (\d+)$'` needs a backslash before the first dollar sign.
+- Keep finished values in a hashtable, so `$h` can be found when a later line uses it.
+- Let `Add` do the defanging, and collect domains there too, before the dots are changed.
+
+## debrief
+
+You took a script apart, decoded its settings and produced indicators that another team can use, without running a line of it. Do the same on real samples only in an isolated machine that is made for the job.
+
+## check
+
+- case main: Text, config and two domains
+- case single: One domain in two places
+- case noblob: No config at all
+- forbid /Invoke-Expression|\biex\b|\[scriptblock\]::Create/i: Never run a sample. Work it out as text.
+
 @@@ level ps-17
 title: Invoke-Expression
-act: 4
+act: 7
 concepts: param(), Invoke-Expression, -LiteralPath, validation
 read: ps-functions, vuln-command-injection
 
@@ -1352,7 +3015,7 @@ Get-ChildItem -LiteralPath $Folder -Name
 
 @@@ level ps-18
 title: Credential hunt
-act: 4
+act: 7
 concepts: Get-ChildItem -Recurse, foreach, regex rules
 read: ps-regex, vuln-secrets, windows-credentials
 
@@ -1464,7 +3127,7 @@ Group Policy Preferences `cpassword` values are encrypted with an AES key Micros
 
 @@@ level ps-19
 title: Admin creep
-act: 4
+act: 7
 concepts: Get-LocalGroupMember, allow-lists, Remove-LocalGroupMember
 read: ps-objects, windows-accounts
 
@@ -1543,7 +3206,7 @@ Local admin rights are what let an attacker dump credentials and move sideways, 
 
 @@@ level ps-20
 title: Lateral movement
-act: 4
+act: 7
 difficulty: boss
 concepts: everything so far
 read: ps-events, windows-events, windows-accounts, windows-services

@@ -1,13 +1,13 @@
 // A small Python 3 interpreter: tree-walking, no eval, enough of the language
 // and standard library for the Breakpoint levels. Statements run as JS
 // generators so `yield` works; expressions are plain recursive functions.
-import { Budget, LimitError, Output, VFS, fromUtf8, utf8 } from "./common.js?v=bp1";
-import { PySyntax, parse } from "./python-parser.js?v=bp1";
+import { Budget, LimitError, Output, VFS, fromUtf8, utf8 } from "./common.js?v=bp2";
+import { PySyntax, parse } from "./python-parser.js?v=bp2";
 import {
-  EXC, PyBound, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PySlice, PyTuple,
+  EXC, FROZEN, PyBound, PyByteArray, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PySlice, PyTuple,
   binary, callMethod, compare, dictGet, dictHas, dictSet, eq, format, host, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, sortValues, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp1";
-import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp1";
+} from "./python-types.js?v=bp2";
+import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp2";
 
 const BREAK = Symbol("break"); const CONTINUE = Symbol("continue");
 class Returned { constructor(value) { this.value = value; } }
@@ -35,6 +35,7 @@ export function iterate(v) {
     const own = callMethod(v, "__iter__");
     if (own) return own.value === v ? new PyIter(instanceWalk(v)) : iterate(own.value);
   }
+  if (v instanceof PyClass && v.members) return new PyIter(v.members[Symbol.iterator](), "generator");
   if (v instanceof PyObj && v.iter) return new PyIter(v.iter(), v.type);
   return raise("TypeError", `'${typeName(v)}' object is not iterable`);
 }
@@ -86,7 +87,7 @@ export function getItem(obj, index) {
   if (index instanceof PySlice) {
     if (typeof obj === "string" || Array.isArray(obj)) return sliceOf(obj, index);
     if (obj instanceof PyTuple) return new PyTuple(sliceOf(obj.a, index));
-    if (obj instanceof PyBytes) return new PyBytes(sliceOf(obj.b, index));
+    if (obj instanceof PyBytes) return new (obj instanceof PyByteArray ? PyByteArray : PyBytes)(sliceOf(obj.b, index));
   }
   if (obj instanceof PyDict) {
     const entry = obj.m.get(key(index)); if (entry) return entry[1];
@@ -103,6 +104,7 @@ export function getItem(obj, index) {
     return items[at];
   }
   if (obj instanceof PyInst) { const own = callMethod(obj, "__getitem__", index); if (own) return own.value; }
+  if (obj instanceof PyClass && obj.members) return obj.members.find((m) => m.d.get("name") === index) ?? raise("KeyError", index);
   if (obj instanceof PyObj && obj.item) return obj.item(index);
   return raise("TypeError", `'${typeName(obj)}' object is not subscriptable`);
 }
@@ -114,10 +116,17 @@ export function setItem(obj, index, value) {
     if (at < 0 || at >= obj.length) raise("IndexError", "list assignment index out of range");
     obj[at] = value; return;
   }
+  if (obj instanceof PyByteArray) {
+    if (index instanceof PySlice) { const [start, stop] = clampSlice(obj.b.length, index); obj.b = Uint8Array.from([...obj.b.slice(0, start), ...toList(value), ...obj.b.slice(Math.max(start, stop))]); return; }
+    let at = toIndex(index); if (at < 0) at += obj.b.length;
+    if (at < 0 || at >= obj.b.length) raise("IndexError", "bytearray index out of range");
+    obj.b[at] = byteValue(value); return;
+  }
   if (obj instanceof PyInst) { const own = callMethod(obj, "__setitem__", index, value); if (own) return; }
   if (obj instanceof PyObj && obj.setItem) { obj.setItem(index, value); return; }
   raise("TypeError", `'${typeName(obj)}' object does not support item assignment`);
 }
+const byteValue = (v) => { const n = toIndex(v); return n < 0 || n > 255 ? raise("ValueError", "byte must be in range(0, 256)") : n; };
 function delItem(obj, index) {
   if (obj instanceof PyDict) { if (!obj.m.delete(key(index))) raise("KeyError", index); return; }
   if (Array.isArray(obj)) {
@@ -126,6 +135,8 @@ function delItem(obj, index) {
     if (at < 0 || at >= obj.length) raise("IndexError", "list assignment index out of range");
     obj.splice(at, 1); return;
   }
+  if (obj instanceof PyByteArray) { const items = [...obj.b]; delItem(items, index); obj.b = Uint8Array.from(items); return; }
+  if (obj instanceof PyInst) { const own = callMethod(obj, "__delitem__", index); if (own) return; }
   raise("TypeError", `'${typeName(obj)}' object doesn't support item deletion`);
 }
 export function contains(box, item) {
@@ -144,7 +155,7 @@ const tableFor = (v) => {
   if (v instanceof PyDict) return DICT;
   if (v instanceof PySet) return SET;
   if (v instanceof PyTuple) return TUPLE;
-  if (v instanceof PyBytes) return BYTES;
+  if (v instanceof PyBytes) return v instanceof PyByteArray ? BYTEARRAY : BYTES;
   if (isInt(v)) return INT;
   if (v instanceof PyFloat) return FLOAT;
   return null;
@@ -162,6 +173,7 @@ export function getAttr(obj, name, fallback) {
     if (found !== undefined) return found;
     if (name === "__class__") return obj.cls;
     if (name === "__dict__") return makeDict(obj.d);
+    if (name === "__doc__") return null;
     if (obj.cls.find("__getattr__") && !name.startsWith("__")) return callMethod(obj, "__getattr__", name).value;
     return missing(`'${obj.cls.name}' object has no attribute '${name}'`);
   }
@@ -170,7 +182,11 @@ export function getAttr(obj, name, fallback) {
     if (found instanceof PyObj && found.type === "staticmethod") return found.fn;
     if (found instanceof PyObj && found.type === "classmethod") return new PyBound(obj, found.fn);
     if (found !== undefined) return found;
-    if (name === "__name__") return obj.name;
+    if (name === "__name__" || name === "__qualname__") return obj.name;
+    if (name === "__doc__") return null;
+    if (name === "__mro__") return new PyTuple([...obj.mro, BUILTINS.object]);
+    if (name === "__bases__") return new PyTuple(obj.bases.length ? obj.bases : [BUILTINS.object]);
+    if (name === "__members__" && obj.members) return makeDict(obj.members.map((m) => [m.d.get("name"), m]));
     if (name === "__init__") return new PyNative("__init__", (args) => { args[0].d.set("args", new PyTuple(args.slice(1))); return null; });
     return missing(`type object '${obj.name}' has no attribute '${name}'`);
   }
@@ -210,7 +226,23 @@ export function call(fn, args = [], kw = {}) {
 }
 host.call = call;
 
+// An enum's plain class attributes become its members.
+function finishEnum(cls) {
+  cls.members = [];
+  for (const [name, raw] of [...cls.d]) {
+    if (name.startsWith("_") || raw instanceof PyFunc || raw instanceof Marker) continue;
+    const value = raw instanceof PyObj && raw.type === "auto" ? Number(cls.members.at(-1)?.d.get("value") ?? 0) + 1 : raw;
+    const twin = cls.members.find((m) => eq(m.d.get("value"), value)); if (twin) { cls.d.set(name, twin); continue; }
+    const member = new PyInst(cls); member.d.set("name", name).set("value", value); cls.members.push(member); cls.d.set(name, member);
+  }
+}
+const isAbstract = (v) => Boolean(v?.abstract || v?.getter?.abstract || v?.fn?.abstract);
 function instantiate(cls, args, kw) {
+  if (cls.members) return cls.members.find((m) => eq(m.d.get("value"), args[0])) ?? raise("ValueError", `${repr(args[0])} is not a valid ${cls.name}`);
+  if (cls.mro.some((c) => c.abstractBase)) {
+    const gaps = [...new Set(cls.mro.flatMap((c) => [...c.d.keys()]))].filter((n) => isAbstract(cls.find(n))).sort();
+    if (gaps.length) raise("TypeError", `Can't instantiate abstract class ${cls.name} without an implementation for abstract method${gaps.length > 1 ? "s" : ""} ${gaps.map((n) => `'${n}'`).join(", ")}`);
+  }
   const inst = new PyInst(cls);
   if (cls.isSub(EXC.BaseException)) inst.d.set("args", new PyTuple(args));
   const init = cls.find("__init__");
@@ -299,7 +331,7 @@ function setAttr(obj, name, value) {
   if (obj instanceof PyInst) {
     const found = obj.cls.find(name);
     if (found instanceof PyObj && found.type === "property") { if (!found.setter) raise("AttributeError", `property '${name}' of '${obj.cls.name}' object has no setter`); call(found.setter, [obj, value]); return; }
-    if (obj.cls.frozen) raise("AttributeError", `cannot assign to field '${name}'`);
+    if (obj.cls.frozen) raise(FROZEN, `cannot assign to field '${name}'`);
     obj.d.set(name, value);
   } else if (obj instanceof PyClass || obj instanceof PyModule) obj.d.set(name, value);
   else if (obj instanceof PyObj && obj.set) obj.set(name, value);
@@ -424,6 +456,43 @@ function superOf(scope) {
   return s ? new SuperProxy(s.self, s.fn.owner) : raise("RuntimeError", "super(): no arguments");
 }
 
+/* ---------- match patterns ---------- */
+const SELF_MATCH = new Set(["int", "str", "float", "bool", "bytes", "bytearray", "list", "tuple", "dict", "set", "frozenset"]);
+function matches(p, v, scope, found) {
+  switch (p.type) {
+    case "PatWild": return true;
+    case "PatName": found.set(p.name, v); return true;
+    case "PatValue": { const want = evaluate(p.value, scope); return p.value.type === "Const" ? same(v, want) : eq(v, want); }
+    case "PatOr": return p.options.some((o) => { const own = new Map(); if (!matches(o, v, scope, own)) return false; own.forEach((x, k) => found.set(k, x)); return true; });
+    case "PatAs": if (!matches(p.pattern, v, scope, found)) return false; found.set(p.name, v); return true;
+    case "PatSeq": {
+      const items = Array.isArray(v) ? v : v instanceof PyTuple ? v.a : null; if (!items) return false;
+      const star = p.items.findIndex((i) => i.type === "PatStar");
+      if (star < 0) return items.length === p.items.length && p.items.every((i, at) => matches(i, items[at], scope, found));
+      const tail = p.items.length - star - 1; if (items.length < star + tail) return false;
+      if (p.items[star].name) found.set(p.items[star].name, items.slice(star, items.length - tail));
+      return p.items.slice(0, star).every((i, at) => matches(i, items[at], scope, found)) && p.items.slice(star + 1).every((i, at) => matches(i, items[items.length - tail + at], scope, found));
+    }
+    case "PatMap": {
+      if (!(v instanceof PyDict)) return false; const keys = p.entries.map((e) => evaluate(e.key, scope));
+      if (!p.entries.every((e, i) => dictHas(v, keys[i]) && matches(e.pattern, dictGet(v, keys[i]), scope, found))) return false;
+      if (p.rest) found.set(p.rest, makeDict([...v.m.values()].filter(([k]) => !keys.some((x) => eq(x, k))))); return true;
+    }
+    default: { // PatClass
+      const cls = evaluate(p.cls, scope); if (!typeMatches(v, cls)) return false;
+      if (p.args.length === 1 && cls instanceof PyNative && SELF_MATCH.has(cls.name)) { if (!matches(p.args[0], v, scope, found)) return false; }
+      else if (p.args.length) {
+        const names = cls instanceof PyClass ? cls.find("__match_args__")?.a : null;
+        if (!names || names.length < p.args.length) raise("TypeError", `${cls.name}() accepts ${names ? names.length : 0} positional sub-patterns (${p.args.length} given)`);
+        if (!p.args.every((a, i) => matches(a, getAttr(v, names[i]), scope, found))) return false;
+      }
+      return p.kwargs.every(([name, a]) => { const x = getAttr(v, name, MISSING); return x !== MISSING && matches(a, x, scope, found); });
+    }
+  }
+}
+const MISSING = Symbol("missing");
+const INPLACE = { "+": "iadd", "-": "isub", "*": "imul", "|": "ior", "&": "iand", "^": "ixor" };
+
 /* ---------- statements ---------- */
 function* execBlock(body, scope) {
   for (const node of body) { const signal = yield* exec(node, scope); if (signal !== undefined) return signal; }
@@ -469,13 +538,25 @@ function* run(node, scope) {
         else { const index = target.type === "Slice" ? sliceNode(target, scope) : evaluate(target.index, scope); read = getItem(obj, index); write = (v) => setItem(obj, index, v); }
       }
       const value = evaluate(node.value, scope);
-      if (Array.isArray(read) && node.op === "+") { read.push(...toList(value)); write(read); }
+      const inPlace = read instanceof PyInst && read.cls.find(`__${INPLACE[node.op]}__`);
+      if (inPlace) write(call(new PyBound(read, inPlace), [value]));
+      else if (read instanceof PyByteArray && node.op === "+") { read.b = Uint8Array.from([...read.b, ...toList(value)]); write(read); }
+      else if (Array.isArray(read) && node.op === "+") { read.push(...toList(value)); write(read); }
       else if (read instanceof PySet && !read.frozen && value instanceof PySet && "|&-^".includes(node.op)) { const next = binary(node.op, read, value); read.m = next.m; write(read); }
       else if (read instanceof PyDict && node.op === "|") { for (const [k, v] of value.m.values()) dictSet(read, k, v); write(read); }
       else write(binary(node.op, read, value));
       return undefined;
     }
     case "If": return yield* execBlock(truthy(evaluate(node.test, scope)) ? node.body : node.orelse, scope);
+    case "Match": {
+      const subject = evaluate(node.subject, scope);
+      for (const c of node.cases) {
+        const found = new Map(); if (!matches(c.pattern, subject, scope, found)) continue;
+        found.forEach((v, k) => bindName(k, v, scope));
+        if (!c.guard || truthy(evaluate(c.guard, scope))) return yield* execBlock(c.body, scope);
+      }
+      return undefined;
+    }
     case "While": {
       while (truthy(evaluate(node.test, scope))) { const signal = yield* loopBody(node, scope); if (signal === BREAK) return undefined; if (signal) return signal; }
       return yield* execBlock(node.orelse, scope);
@@ -498,9 +579,13 @@ function* run(node, scope) {
       bindName(node.name, fn, scope); return undefined;
     }
     case "Class": {
-      const bases = node.bases.map((b) => evaluate(b, scope)).filter((b) => b instanceof PyClass);
+      const given = node.bases.map((b) => evaluate(b, scope)); const builtin = given.find((b) => b instanceof PyNative && SELF_MATCH.has(b.name));
+      if (builtin) raise("TypeError", `this game's Python cannot subclass ${builtin.name}; keep one in an attribute instead`);
+      const bases = given.filter((b) => b instanceof PyClass);
       const inner = new Scope(scope, "class"); const cls = new PyClass(node.name, bases, inner.vars);
       inner.owner = cls; yield* execBlock(node.body, inner); cls.fields = inner.fields || [];
+      if (node.body[0]?.type === "Expr" && node.body[0].value.type === "Str") cls.d.set("__doc__", node.body[0].value.value);
+      if (cls.mro.some((c) => c.enumBase)) finishEnum(cls);
       let value = cls; for (const d of [...node.decorators].reverse()) value = call(evaluate(d, scope), [value]);
       bindName(node.name, value, scope); return undefined;
     }
@@ -758,7 +843,7 @@ const DICT = {
   keys: (d) => new DictView(d, "keys"), values: (d) => new DictView(d, "values"), items: (d) => new DictView(d, "items"),
   get: (d, [k, dflt = null]) => (dictHas(d, k) ? dictGet(d, k) : dflt),
   pop: (d, [k, dflt]) => { const h = key(k); if (d.m.has(h)) { const v = d.m.get(h)[1]; d.m.delete(h); return v; } return dflt === undefined ? raise("KeyError", k) : dflt; },
-  popitem: (d) => { const last = [...d.m.entries()].at(-1); if (!last) raise("KeyError", "popitem(): dictionary is empty"); d.m.delete(last[0]); return new PyTuple(last[1]); },
+  popitem: (d, [from], kw = {}) => { const last = [...d.m.entries()].at(truthy(kw.last ?? from ?? true) ? -1 : 0); if (!last) raise("KeyError", "popitem(): dictionary is empty"); d.m.delete(last[0]); return new PyTuple(last[1]); },
   setdefault: (d, [k, v = null]) => { if (!dictHas(d, k)) dictSet(d, k, v); return dictGet(d, k); },
   update: (d, [other], kw) => {
     if (d.kind === "Counter" && !none(other)) { countInto(d, other); return; }
@@ -771,7 +856,7 @@ const DICT = {
   most_common: (d, [n]) => { if (d.kind !== "Counter") raise("AttributeError", "'dict' object has no attribute 'most_common'"); const list = [...d.m.values()].sort((a, b) => toNum(b[1]) - toNum(a[1])).map((e) => new PyTuple([...e])); return none(n) ? list : list.slice(0, n); },
   elements: (d) => [...d.m.values()].flatMap(([k, v]) => Array(Number(v)).fill(k)), total: (d) => [...d.m.values()].reduce((s, [, v]) => s + Number(v), 0),
   subtract: (d, [other]) => { const c = new PyDict("Counter"); countInto(c, other); for (const [k, v] of c.m.values()) dictSet(d, k, Number(dictGet(d, k) ?? 0) - v); },
-  move_to_end: (d, [k]) => { const h = key(k); const e = d.m.get(h); if (!e) raise("KeyError", k); d.m.delete(h); d.m.set(h, e); }
+  move_to_end: (d, [k, to], kw = {}) => { const h = key(k); const e = d.m.get(h); if (!e) raise("KeyError", k); d.m.delete(h); if (truthy(kw.last ?? to ?? true)) { d.m.set(h, e); return; } const rest = [...d.m]; d.m.clear(); d.m.set(h, e); for (const [a, b] of rest) d.m.set(a, b); }
 };
 const asSet = (v) => (v instanceof PySet ? v : makeSet(toList(v)));
 const SET = {
@@ -795,15 +880,23 @@ const BYTES = {
     catch { const at = bad >= 0 ? bad : [...b.b].findIndex((x) => x > 127); return raise("UnicodeDecodeError", `'${name}' codec can't decode byte 0x${b.b[at].toString(16)} in position ${at}: invalid start byte`); }
   },
   hex: (b) => Array.from(b.b, (x) => x.toString(16).padStart(2, "0")).join(""),
-  startswith: (b, [p]) => latin(b.b).startsWith(latin(p.b)), endswith: (b, [p]) => latin(b.b).endsWith(latin(p.b)), find: (b, [p]) => latin(b.b).indexOf(p instanceof PyBytes ? latin(p.b) : String.fromCharCode(p)),
+  startswith: (b, [p]) => latin(b.b).startsWith(latin(p.b)), endswith: (b, [p]) => latin(b.b).endsWith(latin(p.b)), find: (b, [p, from = 0]) => latin(b.b).indexOf(p instanceof PyBytes ? latin(p.b) : String.fromCharCode(p), Number(from ?? 0)),
   count: (b, [p]) => latin(b.b).split(latin(p.b)).length - 1, replace: (b, [x, y]) => fromLatin(latin(b.b).split(latin(x.b)).join(latin(y.b))), split: (b, [sep]) => (none(sep) ? splitStr(latin(b.b)) : latin(b.b).split(latin(sep.b))).map(fromLatin),
   strip: (b, [c]) => fromLatin(bstrip(latin(b.b), c, true, true)), lstrip: (b, [c]) => fromLatin(bstrip(latin(b.b), c, true, false)), rstrip: (b, [c]) => fromLatin(bstrip(latin(b.b), c, false, true)),
+  ljust: (b, [n, f]) => fromLatin(latin(b.b).padEnd(n, f ? latin(f.b) : " ")), rjust: (b, [n, f]) => fromLatin(latin(b.b).padStart(n, f ? latin(f.b) : " ")),
+  translate: (b, [table]) => fromLatin(latin(b.b.map((x) => table.b[x]))),
   rfind: (b, [p]) => latin(b.b).lastIndexOf(latin(p.b)), index: (b, [p]) => { const i = latin(b.b).indexOf(latin(p.b)); if (i < 0) raise("ValueError", "subsection not found"); return i; },
   partition: (b, [p]) => { const t = latin(b.b); const sep = latin(p.b); const i = t.indexOf(sep); return new PyTuple(i < 0 ? [fromLatin(t), fromLatin(""), fromLatin("")] : [fromLatin(t.slice(0, i)), fromLatin(sep), fromLatin(t.slice(i + sep.length))]); },
   splitlines: (b) => latin(b.b).split(/\r\n|\r|\n/).filter((x, i, a) => i < a.length - 1 || x !== "").map(fromLatin),
   removeprefix: (b, [p]) => { const t = latin(b.b); const x = latin(p.b); return fromLatin(t.startsWith(x) ? t.slice(x.length) : t); }, removesuffix: (b, [p]) => { const t = latin(b.b); const x = latin(p.b); return fromLatin(x && t.endsWith(x) ? t.slice(0, -x.length) : t); },
   isdigit: (b) => b.b.length > 0 && b.b.every((x) => x >= 48 && x <= 57), isalnum: (b) => b.b.length > 0 && b.b.every((x) => /[A-Za-z0-9]/.test(String.fromCharCode(x))), isascii: (b) => b.b.every((x) => x < 128),
   upper: (b) => fromLatin(latin(b.b).toUpperCase()), lower: (b) => fromLatin(latin(b.b).toLowerCase()), join: (b, [items]) => fromLatin(toList(items).map((x) => latin(x.b)).join(latin(b.b)))
+};
+const BYTEARRAY = {
+  ...BYTES,
+  append: (b, [v]) => { b.b = Uint8Array.from([...b.b, byteValue(v)]); }, extend: (b, [v]) => { b.b = Uint8Array.from([...b.b, ...toList(v).map(byteValue)]); },
+  pop: (b, [i = -1]) => { const at = i < 0 ? i + b.b.length : i; if (at < 0 || at >= b.b.length) raise("IndexError", "pop index out of range"); const v = b.b[at]; b.b = Uint8Array.from([...b.b].filter((_, k) => k !== at)); return v; },
+  reverse: (b) => { b.b = b.b.slice().reverse(); }, clear: (b) => { b.b = new Uint8Array(); }, copy: (b) => new PyByteArray(b.b.slice())
 };
 const INT = {
   bit_length: (n) => BigInt(n).toString(2).replace("-", "").replace(/^0$/, "").length, bit_count: (n) => BigInt(n).toString(2).replace(/[^1]/g, "").length,
@@ -826,6 +919,7 @@ const parseIntPy = (v, base) => {
   if (v instanceof PyFloat) { if (!Number.isFinite(v.v)) raise(Number.isNaN(v.v) ? "ValueError" : "OverflowError", `cannot convert float ${Number.isNaN(v.v) ? "NaN" : "infinity"} to integer`); return norm(BigInt(Math.trunc(v.v))); }
   if (isInt(v)) return typeof v === "boolean" ? Number(v) : v;
   if (v instanceof PyObj && v.int) return v.int();
+  if (v instanceof PyInst) { const own = callMethod(v, "__int__"); if (own) return own.value; }
   return raise("TypeError", `int() argument must be a string, a bytes-like object or a real number, not '${typeName(v)}'`);
 };
 const parseFloatPy = (v = 0) => {
@@ -836,6 +930,7 @@ export const len = (v) => {
   if (typeof v === "string") return /[\ud800-\udbff]/.test(v) ? [...v].length : v.length;
   if (Array.isArray(v)) return v.length; if (v instanceof PyTuple) return v.a.length; if (v instanceof PyDict || v instanceof PySet) return v.m.size; if (v instanceof PyBytes) return v.b.length;
   if (v instanceof PyInst) { const own = callMethod(v, "__len__"); if (own) return own.value; }
+  if (v instanceof PyClass && v.members) return v.members.length;
   if (v instanceof PyObj && v.length) return v.length();
   return raise("TypeError", `object of type '${typeName(v)}' has no len()`);
 };
@@ -897,7 +992,7 @@ export const BUILTINS = {
   next: native("next", (it, dflt) => { if (it instanceof PyInst) return callMethod(it, "__next__").value; if (!(it instanceof PyIter)) raise("TypeError", `'${typeName(it)}' object is not an iterator`); const s = advance(it); return s.done ? (dflt === undefined ? raise("StopIteration") : dflt) : s.value; }),
   chr: native("chr", (n) => String.fromCodePoint(toIndex(n))), ord: native("ord", (c) => (typeof c === "string" && [...c].length === 1 ? c.codePointAt(0) : c instanceof PyBytes && c.b.length === 1 ? c.b[0] : raise("TypeError", `ord() expected a character, but string of length ${len(c)} found`))),
   hex: native("hex", (n) => format(n, "#x")), bin: native("bin", (n) => format(n, "#b")), oct: native("oct", (n) => format(n, "#o")), format: native("format", (v, s = "") => format(v, s)),
-  isinstance: native("isinstance", typeMatches), issubclass: native("issubclass", (a, b) => a instanceof PyClass && b instanceof PyClass && a.isSub(b)),
+  isinstance: native("isinstance", typeMatches), issubclass: native("issubclass", (a, b) => (b instanceof PyTuple ? b.a.some((x) => a instanceof PyClass && x instanceof PyClass && a.isSub(x)) : a === b || b === BUILTINS.object || (a instanceof PyClass && b instanceof PyClass && a.isSub(b)))),
   callable: native("callable", (v) => v instanceof PyFunc || v instanceof PyNative || v instanceof PyBound || v instanceof PyClass || Boolean(v instanceof PyInst && v.cls.find("__call__"))),
   getattr: native("getattr", (o, n, d) => getAttr(o, n, d)), hasattr: native("hasattr", (o, n) => { try { getAttr(o, n); return true; } catch (e) { if (e instanceof PyError) return false; throw e; } }), setattr: native("setattr", (o, n, v) => { setAttr(o, n, v); }),
   open: native("open", (path, mode = "r") => new PyFile(str(path), mode), ["file", "mode", "buffering", "encoding", "errors", "newline"]),
@@ -908,13 +1003,15 @@ export const BUILTINS = {
   str: typeObj("str", ([v, enc], kw) => (v === undefined ? "" : v instanceof PyBytes && (enc || kw.encoding) ? BYTES.decode(v, [enc], kw) : str(v))), int: typeObj("int", ([v = 0, base], kw) => parseIntPy(v, kw.base ?? base)), float: typeObj("float", ([v]) => parseFloatPy(v)), bool: typeObj("bool", ([v]) => truthy(v)),
   list: typeObj("list", ([v]) => (v === undefined ? [] : toList(v))), tuple: typeObj("tuple", ([v]) => new PyTuple(v === undefined ? [] : toList(v))), set: typeObj("set", ([v]) => makeSet(v === undefined ? [] : toList(v))), frozenset: typeObj("frozenset", ([v]) => makeSet(v === undefined ? [] : toList(v), true)),
   dict: typeObj("dict", ([v], kw) => { const d = new PyDict(); DICT.update(d, [v], kw); return d; }),
-  bytes: typeObj("bytes", ([v = 0, enc], kw) => (typeof v === "string" ? STR.encode(v, [enc], kw) : isInt(v) ? new PyBytes(new Uint8Array(Number(v))) : v instanceof PyBytes ? v : new PyBytes(Uint8Array.from(toList(v), Number)))),
+  bytes: typeObj("bytes", ([v = 0, enc], kw) => (typeof v === "string" ? STR.encode(v, [enc], kw) : isInt(v) ? new PyBytes(new Uint8Array(Number(v))) : v instanceof PyBytes ? (v instanceof PyByteArray ? new PyBytes(v.b.slice()) : v) : new PyBytes(Uint8Array.from(toList(v), byteValue)))),
+  bytearray: typeObj("bytearray", (args, kw) => new PyByteArray(BUILTINS.bytes.fn(args, kw).b.slice())),
   object: typeObj("object", () => new PyInst(new PyClass("object"))),
   type: typeObj("type", ([v]) => (v instanceof PyInst ? v.cls : Object.hasOwn(BUILTINS, typeName(v)) ? BUILTINS[typeName(v)] : typeObj(typeName(v), () => null))),
   Ellipsis: null, NotImplemented: null, __debug__: true
 };
 BUILTINS.int.statics = { from_bytes: native("from_bytes", (b, order = "big") => norm((order === "little" ? [...toList(b)].reverse() : toList(b)).reduce((n, x) => (n << 8n) | BigInt(x), 0n)), ["bytes", "byteorder"]) };
 BUILTINS.dict.statics = { fromkeys: native("fromkeys", (keys, v = null) => DICT.fromkeys(null, [keys, v])) };
+BUILTINS.bytearray.statics = { fromhex: native("fromhex", (h) => new PyByteArray(call(BUILTINS.bytes.statics.fromhex, [h]).b)) };
 BUILTINS.bytes.statics = { fromhex: native("fromhex", (h) => { const t = h.replace(/\s/g, ""); if (t.length % 2 || /[^0-9a-fA-F]/.test(t)) raise("ValueError", "non-hexadecimal number found in fromhex() arg"); return new PyBytes(Uint8Array.from(t.match(/../g) || [], (x) => parseInt(x, 16))); }) };
 BUILTINS.str.statics = { maketrans: native("maketrans", (a, b, c = "") => (a instanceof PyDict ? makeDict([...a.m.values()].map(([k, v]) => [typeof k === "string" ? k.codePointAt(0) : k, v])) : makeDict([...[...a].map((ch, i) => [ch.codePointAt(0), [...b][i]]), ...[...c].map((ch) => [ch.codePointAt(0), null])]))) };
 for (const name of ["globals", "locals"]) { BUILTINS[name] = new PyNative(name, () => makeDict(I.globals.vars)); BUILTINS[name].scoped = (scope) => makeDict(name === "globals" ? I.globals.vars : scope.vars); }

@@ -25,8 +25,8 @@ const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "bp2";
-const JS_V = "bp1";
-const DATA_V = "bp1";
+const JS_V = "bp2";
+const DATA_V = "bp2";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -34,11 +34,11 @@ const esc = (value = "") => String(value)
 
 /* ---------- tracks and acts ---------- */
 const TRACKS = [
-  { id: "python", name: "Python", file: "main.py", blurb: "Parse logs, decode payloads, hunt IOCs and fix SQL injection." },
-  { id: "bash", name: "Bash", file: "main.sh", blurb: "Search logs, hunt webshells and persistence, and fix unsafe scripts." },
-  { id: "powershell", name: "PowerShell", file: "main.ps1", blurb: "Triage services, event logs and the registry, and contain an intrusion." }
+  { id: "python", name: "Python", file: "main.py", blurb: "From first script to classes, log hunting and a malware lab." },
+  { id: "bash", name: "Bash", file: "main.sh", blurb: "From first command to real tools, persistence hunts and safe scripts." },
+  { id: "powershell", name: "PowerShell", file: "main.ps1", blurb: "From the console to classes, event logs, malware and containment." }
 ];
-const ACTS = { 1: "First shift", 2: "Reading the logs", 3: "Hunting", 4: "Hardening and response" };
+const ACTS = { 1: "First shift", 2: "Core skills", 3: "Reading the logs", 4: "Building tools", 5: "Hunting", 6: "Malware lab", 7: "Hardening and response" };
 
 /* ---------- the manual ---------- */
 const manualSource = readFileSync(resolve(CONTENT, "manual.md"), "utf8").replace(/\r\n/g, "\n");

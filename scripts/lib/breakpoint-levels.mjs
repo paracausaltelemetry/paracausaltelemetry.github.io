@@ -18,7 +18,7 @@
 //   ## debrief       markdown shown once the level is solved
 //   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
-import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp1";
+import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp2";
 
 const LANGS = { python: "python", bash: "bash", powershell: "powershell" };
 const FENCE = /^(`{3,}|~{3,})([^\n]*)\n(?:([\s\S]*?)\n)?\1[ \t]*$/gm;

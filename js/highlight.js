@@ -70,7 +70,7 @@ const grammars = {
     {
       type: "keyword",
       pattern:
-        /^\b(?:if|else|elseif|switch|foreach|for|while|do|until|break|continue|return|try|catch|finally|throw|function|filter|param|begin|process|end|in|true|false|null)\b/i,
+        /^\b(?:if|else|elseif|switch|foreach|for|while|do|until|break|continue|return|try|catch|finally|throw|function|filter|param|begin|process|end|in|class|enum|static|hidden|true|false|null)\b/i,
     },
     // common cmdlet verbs (Verb-Noun pattern)
     {

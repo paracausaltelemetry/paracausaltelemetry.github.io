@@ -1,14 +1,18 @@
 // The slice of the Python standard library the levels use. Each entry builds a
 // PyModule on first import.
-import { DAYS, HASHES, LimitError, MONTHS, escapeRegex, fromBase64, hmac, pad, pbkdf2, toBase64, utf8 } from "./common.js?v=bp1";
+import { DAYS, HASHES, LimitError, MONTHS, escapeRegex, fromBase64, hmac, pad, pbkdf2, toBase64, utf8 } from "./common.js?v=bp2";
 import {
-  EXC, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PyTuple,
-  binary, callMethod, dictGet, dictSet, eq, floatRepr, isInt, isNum, key, makeDict, makeExc, makeSet, norm, raise, repr, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp1";
-import { PyStream, advance, call, counter, getAttr, getItem, iterate, native, needStr, throwOs, toIndex, toList } from "./python.js?v=bp1";
-import { connect } from "./python-sqlite.js?v=bp1";
+  EXC, FROZEN, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PyTuple,
+  binary, callMethod, dictGet, dictSet, eq, floatRepr, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, str, toNum, truthy, typeName
+} from "./python-types.js?v=bp2";
+import { PyStream, advance, call, counter, getAttr, getItem, iterate, native, throwOs, toIndex, toList } from "./python.js?v=bp2";
+import { contextlibModule, crc32, structModule, zlibModule } from "./python-binary.js?v=bp2";
+import { connect } from "./python-sqlite.js?v=bp2";
 
 const none = (v) => v === undefined || v === null;
+const needStr = (v, where) => (typeof v === "string" ? v : raise("TypeError", `${where}: expected str, got ${typeName(v)}`));
+const latin = (b) => Array.from(b, (x) => String.fromCharCode(x)).join("");
+const unlatin = (v) => (typeof v === "string" ? new PyBytes(Uint8Array.from(v, (c) => c.charCodeAt(0))) : Array.isArray(v) ? v.map(unlatin) : v instanceof PyTuple ? new PyTuple(v.a.map(unlatin)) : v);
 const typed = (name, fn, extra = {}) => Object.assign(new PyNative(name, fn), { isType: true }, extra);
 const asBytes = (v) => (v instanceof PyBytes ? v.b : typeof v === "string" ? raise("TypeError", "Strings must be encoded before hashing") : raise("TypeError", `a bytes-like object is required, not '${typeName(v)}'`));
 const gen = (kind, fn) => new PyIter(fn(), kind);
@@ -40,8 +44,9 @@ export const translate = (source, flags) => {
   return { out, js: `d${flags & 2 ? "i" : ""}${flags & 8 ? "m" : ""}${flags & 16 ? "s" : ""}`, flags };
 };
 class Match extends PyObj {
-  constructor(m, text) { super(); this.type = "re.Match"; this.m = m; this.text = text; }
-  one(g = 0) {
+  constructor(m, text, bytes = false) { super(); this.type = "re.Match"; this.m = m; this.text = text; this.bytes = bytes; }
+  one(g = 0) { const v = this.raw(g); return this.bytes ? unlatin(v) : v; }
+  raw(g = 0) {
     if (typeof g === "string") { if (!this.m.groups || !Object.hasOwn(this.m.groups, g)) raise("IndexError", "no such group"); return this.m.groups[g] ?? null; }
     return g < 0 || g >= this.m.length ? raise("IndexError", "no such group") : this.m[g] ?? null;
   }
@@ -51,7 +56,7 @@ class Match extends PyObj {
   get(name) {
     switch (name) {
       case "group": return native(name, (...g) => (g.length > 1 ? new PyTuple(g.map((x) => this.one(x))) : this.one(g[0])));
-      case "groups": return native(name, (dflt = null) => new PyTuple(Array.from(this.m).slice(1).map((g) => g ?? dflt)), ["default"]);
+      case "groups": return native(name, (dflt = null) => new PyTuple(Array.from(this.m).slice(1).map((g) => (g === undefined ? dflt : this.bytes ? unlatin(g) : g))), ["default"]);
       case "groupdict": return native(name, (dflt = null) => makeDict(Object.entries(this.m.groups || {}).map(([k, v]) => [k, v ?? dflt])));
       case "start": return native(name, (g) => this.span(g)[0]);
       case "end": return native(name, (g) => this.span(g)[1]);
@@ -63,19 +68,19 @@ class Match extends PyObj {
   }
 }
 class Pattern extends PyObj {
-  constructor(source, flags) {
-    super(); this.type = "re.Pattern"; this.source = source;
+  constructor(source, flags, bytes = false) {
+    super(); this.type = "re.Pattern"; this.source = source; this.bytes = bytes;
     const t = translate(source, flags); this.out = t.out; this.js = t.js; this.flags = t.flags;
     this.global = new RegExp(t.out, `${t.js}g`); this.sticky = new RegExp(t.out, `${t.js}y`); this.full = new RegExp(`(?:${t.out})(?![\\s\\S])`, `${t.js}y`);
   }
   key() { return `${this.flags}/${this.source}`; }
-  run(re, text, pos = 0) { re.lastIndex = pos; const m = re.exec(needStr(text, "expected string or bytes-like object")); return m ? new Match(m, text) : null; }
-  all(text) { return [...needStr(text, "expected string or bytes-like object").matchAll(this.global)].map((m) => new Match(m, text)); }
+  run(re, text, pos = 0) { re.lastIndex = pos; const m = re.exec(needStr(text, "expected string or bytes-like object")); return m ? new Match(m, text, this.bytes) : null; }
+  all(text) { return [...needStr(text, "expected string or bytes-like object").matchAll(this.global)].map((m) => new Match(m, text, this.bytes)); }
   sub(repl, text, count = 0) {
     let n = 0; let last = 0; let out = "";
     for (const match of this.all(text)) {
       if (count && n >= count) break; n += 1; const [a, b] = match.span();
-      out += text.slice(last, a) + (typeof repl === "string" ? repl.replace(/\\(?:g<(\w+)>|(\d{1,2})|([\s\S]))/g, (_, name, num, ch) => (name !== undefined ? match.one(/^\d+$/.test(name) ? Number(name) : name) ?? "" : num !== undefined ? match.one(Number(num)) ?? "" : { n: "\n", t: "\t", r: "\r", "\\": "\\" }[ch] ?? `\\${ch}`)) : str(call(repl, [match])));
+      out += text.slice(last, a) + (typeof repl === "string" ? repl.replace(/\\(?:g<(\w+)>|(\d{1,2})|([\s\S]))/g, (_, name, num, ch) => (name !== undefined ? match.raw(/^\d+$/.test(name) ? Number(name) : name) ?? "" : num !== undefined ? match.raw(Number(num)) ?? "" : { n: "\n", t: "\t", r: "\r", "\\": "\\" }[ch] ?? `\\${ch}`)) : this.bytes ? latin(call(repl, [match]).b) : str(call(repl, [match])));
       last = b;
     }
     return [out + text.slice(last), n];
@@ -85,7 +90,14 @@ class Pattern extends PyObj {
     for (const match of this.all(text)) { if (max && n >= max) break; const [a, b] = match.span(); out.push(text.slice(last, a), ...Array.from(match.m).slice(1).map((g) => g ?? null)); last = b; n += 1; }
     return [...out, text.slice(last)];
   }
-  get(name) {
+  get(name) { // a bytes pattern works on latin-1 text inside and gives bytes back
+    const own = this.member(name); if (!(own instanceof PyNative)) return own;
+    return new PyNative(name, (args, kw) => {
+      const each = (v) => { if (v instanceof PyBytes !== this.bytes && (v instanceof PyBytes || typeof v === "string")) raise("TypeError", this.bytes ? "cannot use a bytes pattern on a string-like object" : "cannot use a string pattern on a bytes-like object"); return v instanceof PyBytes ? latin(v.b) : v; };
+      const out = own.fn(args.map(each), Object.fromEntries(Object.entries(kw || {}).map(([k, v]) => [k, each(v)]))); return this.bytes ? unlatin(out) : out;
+    });
+  }
+  member(name) {
     switch (name) {
       case "search": return native(name, (t, pos) => this.run(this.global, t, pos), ["string", "pos"]);
       case "match": return native(name, (t, pos) => this.run(this.sticky, t, pos), ["string", "pos"]);
@@ -105,12 +117,13 @@ class Pattern extends PyObj {
 }
 const compileRe = (source, flags = 0) => {
   if (source instanceof Pattern) return source;
-  const id = `${flags}/${needStr(source, "first argument must be string or compiled pattern")}`;
-  if (!regexCache.has(id)) { try { regexCache.set(id, new Pattern(source, Number(flags))); } catch (e) { if (e instanceof PyError) throw e; throw new PyError(makeExc(reError, String(e.message).replace(/^Invalid regular expression: /, ""))); } }
+  const bytes = source instanceof PyBytes; if (bytes) source = latin(source.b);
+  const id = `${bytes ? "b" : ""}${flags}/${needStr(source, "first argument must be string or compiled pattern")}`;
+  if (!regexCache.has(id)) { try { regexCache.set(id, new Pattern(source, Number(flags), bytes)); } catch (e) { if (e instanceof PyError) throw e; throw new PyError(makeExc(reError, String(e.message).replace(/^Invalid regular expression: /, ""))); } }
   return regexCache.get(id);
 };
 const reModule = () => {
-  const d = { ...FLAGS, error: reError, PatternError: reError, Pattern: typed("re.Pattern", () => null), Match: typed("re.Match", () => null), compile: native("compile", compileRe, ["pattern", "flags"]), escape: native("escape", (s) => s.replace(/[^\w]/g, (c) => (/[\\^$.*+?()[\]{}|\-#&~\s]/.test(c) ? `\\${c}` : c))) };
+  const d = { ...FLAGS, error: reError, PatternError: reError, Pattern: typed("re.Pattern", () => null), Match: typed("re.Match", () => null), compile: native("compile", compileRe, ["pattern", "flags"]), escape: native("escape", (v) => { const s = v instanceof PyBytes ? latin(v.b) : v; const out = s.replace(/[^\w]/g, (c) => (/[\\^$.*+?()[\]{}|\-#&~\s]/.test(c) ? `\\${c}` : c)); return v instanceof PyBytes ? unlatin(out) : out; }) };
   const argNames = { search: ["string"], match: ["string"], fullmatch: ["string"], findall: ["string"], finditer: ["string"], split: ["string", "maxsplit"], sub: ["repl", "string", "count"], subn: ["repl", "string", "count"] };
   for (const [name, names] of Object.entries(argNames)) {
     d[name] = new PyNative(name, (args, kw) => {
@@ -369,7 +382,7 @@ const globRegex = (g) => new RegExp(`^${g.replace(/[*?]|\[!?[^\]]+\]|[\s\S]/g, (
 const combos = (items, r) => { const out = []; const go = (start, pick) => { if (pick.length === r) { out.push(new PyTuple([...pick])); return; } for (let i = start; i < items.length; i += 1) go(i + 1, [...pick, items[i]]); }; go(0, []); return out; };
 const perms = (items, r) => { const out = []; const go = (pick, used) => { if (pick.length === r) { out.push(new PyTuple([...pick])); return; } items.forEach((v, i) => { if (!used.has(i)) go([...pick, v], new Set([...used, i])); }); }; go([], new Set()); return out; };
 const makeDataclass = (cls, kw = {}) => {
-  const fields = cls.mro.slice().reverse().flatMap((c) => c.fields || []).filter((f, i, all) => all.indexOf(f) === i); cls.frozen = truthy(kw.frozen);
+  const fields = cls.mro.slice().reverse().flatMap((c) => c.fields || []).filter((f, i, all) => all.indexOf(f) === i); cls.frozen = truthy(kw.frozen); cls.d.set("__match_args__", new PyTuple(fields));
   cls.d.set("__init__", new PyNative("__init__", ([self, ...args], named) => {
     if (args.length > fields.length) raise("TypeError", `${cls.name}.__init__() takes ${fields.length + 1} positional arguments but ${args.length + 1} were given`);
     fields.forEach((f, i) => { let v = i < args.length ? args[i] : named[f]; if (v === undefined) { const d = cls.find(f); if (d === undefined) raise("TypeError", `${cls.name}.__init__() missing 1 required positional argument: '${f}'`); v = d instanceof PyObj && d.type === "field" ? (d.factory ? call(d.factory) : d.default) : d; } self.d.set(f, v); });
@@ -377,11 +390,11 @@ const makeDataclass = (cls, kw = {}) => {
   }));
   if (!cls.d.has("__repr__")) cls.d.set("__repr__", native("__repr__", (self) => `${cls.name}(${fields.map((f) => `${f}=${repr(self.d.get(f))}`).join(", ")})`));
   cls.d.set("__eq__", native("__eq__", (a, b) => b instanceof PyInst && b.cls === cls && fields.every((f) => eq(a.d.get(f), b.d.get(f)))));
-  if (truthy(kw.order)) cls.d.set("__lt__", native("__lt__", (a, b) => truthy(binaryLt(fields.map((f) => a.d.get(f)), fields.map((f) => b.d.get(f))))));
+  if (truthy(kw.order)) cls.d.set("__lt__", native("__lt__", (a, b) => lt(new PyTuple(fields.map((f) => a.d.get(f))), new PyTuple(fields.map((f) => b.d.get(f))))));
   if (cls.frozen) cls.d.set("__hash__", native("__hash__", (self) => key(new PyTuple(fields.map((f) => self.d.get(f))))));
   return cls;
 };
-const binaryLt = (a, b) => { for (let i = 0; i < a.length; i += 1) if (!eq(a[i], b[i])) return toNum(a[i]) < toNum(b[i]) || String(a[i]) < String(b[i]); return false; };
+const deepDict = (v) => (v instanceof PyInst && v.cls.fields?.length ? makeDict([...v.d].map(([k, x]) => [k, deepDict(x)])) : Array.isArray(v) ? v.map(deepDict) : v instanceof PyTuple ? new PyTuple(v.a.map(deepDict)) : v instanceof PyDict ? makeDict([...v.m.values()].map(([k, x]) => [k, deepDict(x)])) : v);
 class Field extends PyObj { constructor(kw) { super(); this.type = "field"; this.factory = kw.default_factory; this.default = kw.default; } }
 class Getter extends PyObj { constructor(kind, names) { super(); this.type = kind; this.names = names; } call([v]) { const get = (n) => (this.type === "itemgetter" ? getItem(v, n) : n.split(".").reduce((o, p) => getAttr(o, p), v)); return this.names.length === 1 ? get(this.names[0]) : new PyTuple(this.names.map(get)); } }
 const makeDeque = () => typed("collections.deque", ([v, max], kw) => { const a = v === undefined ? [] : toList(v); const limit = kw.maxlen ?? max; const d = new Deque(a, none(limit) ? Infinity : Number(limit)); d.trim(); return d; });
@@ -420,7 +433,7 @@ const MODULES = {
     shuffle: native("shuffle", (a) => { for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } }), choices: native("choices", (v, w, c, k = 1) => Array.from({ length: Number(k) }, () => getItem(v, Math.floor(Math.random() * (typeof v === "string" ? v.length : toList(v).length)))), ["population", "weights", "cum_weights", "k"]), sample: native("sample", (v, k) => { const a = toList(v); return Array.from({ length: Number(k) }, () => a.splice(Math.floor(Math.random() * a.length), 1)[0]); }), randrange: native("randrange", (a, b) => (none(b) ? Math.floor(Math.random() * a) : a + Math.floor(Math.random() * (b - a))))
   }),
   base64: () => ({ b64encode: native("b64encode", (b) => ascii(toBase64(asBytes(b)))), b64decode: native("b64decode", (v) => unb64(v), ["s", "altchars", "validate"]), urlsafe_b64encode: native("urlsafe_b64encode", (b) => ascii(b64url(asBytes(b)))), urlsafe_b64decode: native("urlsafe_b64decode", (v) => unb64(v, true)), b16encode: native("b16encode", (b) => ascii(Array.from(asBytes(b), (x) => pad(x.toString(16))).join("").toUpperCase())) }),
-  binascii: () => ({ Error: BinError, hexlify: native("hexlify", (b) => ascii(Array.from(asBytes(b), (x) => pad(x.toString(16))).join(""))), unhexlify: native("unhexlify", (h) => { const t = typeof h === "string" ? h : new TextDecoder().decode(h.b); if (t.length % 2 || /[^0-9a-fA-F]/.test(t)) throw new PyError(makeExc(BinError, t.length % 2 ? "Odd-length string" : "Non-hexadecimal digit found")); return new PyBytes(Uint8Array.from(t.match(/../g) || [], (x) => parseInt(x, 16))); }), a2b_base64: native("a2b_base64", (v) => unb64(v)) }),
+  binascii: () => ({ Error: BinError, crc32: native("crc32", (b) => crc32(asBytes(b))), hexlify: native("hexlify", (b) => ascii(Array.from(asBytes(b), (x) => pad(x.toString(16))).join(""))), unhexlify: native("unhexlify", (h) => { const t = typeof h === "string" ? h : new TextDecoder().decode(h.b); if (t.length % 2 || /[^0-9a-fA-F]/.test(t)) throw new PyError(makeExc(BinError, t.length % 2 ? "Odd-length string" : "Non-hexadecimal digit found")); return new PyBytes(Uint8Array.from(t.match(/../g) || [], (x) => parseInt(x, 16))); }), a2b_base64: native("a2b_base64", (v) => unb64(v)) }),
   collections: () => ({
     Counter: typed("collections.Counter", ([v], kw) => counter(v, kw), { test: (v) => v instanceof PyDict && v.kind === "Counter" }), deque: makeDeque(),
     defaultdict: typed("collections.defaultdict", ([factory = null, init]) => { const d = new PyDict("defaultdict"); d.factory = factory; if (init) for (const [k, v] of init.m.values()) dictSet(d, k, v); return d; }),
@@ -446,9 +459,22 @@ const MODULES = {
   }),
   functools: () => ({ reduce: native("reduce", (f, v, init) => { const a = toList(v); let acc = init === undefined ? a.shift() : init; for (const x of a) acc = call(f, [acc, x]); return acc; }), partial: new PyNative("partial", ([f, ...bound], kw) => new PyNative("partial", (args, kw2) => call(f, [...bound, ...args], { ...kw, ...kw2 }))), wraps: native("wraps", (f) => native("wraps", (g) => { if (g instanceof PyFunc) g.name = f.name; return g; })), lru_cache: new PyNative("lru_cache", ([f]) => (f instanceof PyFunc ? memo(f) : native("lru_cache", memo))), cache: native("cache", (f) => memo(f)) }),
   operator: () => ({ itemgetter: native("itemgetter", (...n) => new Getter("itemgetter", n)), attrgetter: native("attrgetter", (...n) => new Getter("attrgetter", n)) }),
-  dataclasses: () => ({ dataclass: new PyNative("dataclass", ([cls], kw) => (cls ? makeDataclass(cls, kw) : native("dataclass", (c) => makeDataclass(c, kw)))), field: new PyNative("field", (_, kw) => new Field(kw)), asdict: native("asdict", (o) => makeDict(o.d)) }),
+  dataclasses: () => ({ dataclass: new PyNative("dataclass", ([cls], kw) => (cls ? makeDataclass(cls, kw) : native("dataclass", (c) => makeDataclass(c, kw)))), field: new PyNative("field", (_, kw) => new Field(kw)), asdict: native("asdict", deepDict), astuple: native("astuple", (o) => new PyTuple([...o.d.values()])), replace: new PyNative("replace", ([o], kw) => call(o.cls, [], { ...Object.fromEntries(o.d), ...kw })), fields: native("fields", (o) => new PyTuple((o instanceof PyClass ? o : o.cls).find("__match_args__").a.map((name) => Object.assign(new PyObj(), { type: "Field", attrs: { name } })))), FrozenInstanceError: FROZEN }),
   typing: () => Object.fromEntries(["Any", "Dict", "List", "Optional", "Tuple", "Set", "Union", "Iterable", "Iterator", "Callable", "Sequence"].map((n) => [n, Object.assign(new PyObj(), { type: "typing", item: () => null })])),
-  enum: () => ({ Enum: new PyClass("Enum") }), __future__: () => ({ annotations: null }), abc: () => ({ ABC: new PyClass("ABC"), abstractmethod: native("abstractmethod", (f) => f) }),
+  enum: () => {
+    const base = (name, bases, methods) => Object.assign(new PyClass(name, bases, new Map(Object.entries(methods).map(([k, f]) => [k, native(k, f)]))), { enumBase: true });
+    const value = (v) => (v instanceof PyInst && v.cls.members ? v.d.get("value") : v);
+    const Enum = base("Enum", [], { __str__: (m) => `${m.cls.name}.${m.d.get("name")}`, __repr__: (m) => `<${m.cls.name}.${m.d.get("name")}: ${repr(m.d.get("value"))}>` });
+    const IntEnum = base("IntEnum", [Enum], { __str__: (m) => str(value(m)), __int__: value, __eq__: (a, b) => eq(value(a), value(b)), __hash__: value, __lt__: (a, b) => lt(value(a), value(b)), __gt__: (a, b) => lt(value(b), value(a)), __add__: (a, b) => binary("+", value(a), value(b)), __radd__: (a, b) => binary("+", value(b), value(a)) });
+    return { Enum, IntEnum, auto: native("auto", () => Object.assign(new PyObj(), { type: "auto" })), unique: native("unique", (c) => c) };
+  },
+  __future__: () => ({ annotations: null }),
+  abc: () => ({ ABC: Object.assign(new PyClass("ABC"), { abstractBase: true }), abstractmethod: native("abstractmethod", (f) => { f.abstract = true; return f; }) }),
+  struct: structModule, zlib: zlibModule, contextlib: contextlibModule,
+  codecs: () => {
+    const rot = (s) => s.replace(/[a-zA-Z]/g, (c) => String.fromCharCode((c <= "Z" ? 65 : 97) + ((c.charCodeAt(0) - (c <= "Z" ? 65 : 97) + 13) % 26))); const isRot = (n) => /^rot[-_]?13$/i.test(n);
+    return { decode: native("decode", (v, enc = "utf-8") => (isRot(enc) ? rot(needStr(v, "decode()")) : call(getAttr(v, "decode"), [enc])), ["obj", "encoding"]), encode: native("encode", (v, enc = "utf-8") => (isRot(enc) ? rot(needStr(v, "encode()")) : call(getAttr(v, "encode"), [enc])), ["obj", "encoding"]) };
+  },
   shlex: () => ({ quote: native("quote", (s) => shQuote(needStr(s, "quote()"))), split: native("split", shSplit), join: native("join", (l) => toList(l).map(shQuote).join(" ")) }),
   ast: () => ({ literal_eval: native("literal_eval", (src) => { let tree; try { tree = literalParser(needStr(src, "literal_eval()").trim()); } catch (e) { if (e instanceof PyError) throw e; raise("ValueError", `invalid syntax: ${e.message}`); } return tree.length === 1 && tree[0].type === "Expr" ? literal(tree[0].value) : raise("ValueError", "malformed node or string"); }) }),
   fnmatch: () => ({ fnmatch: native("fnmatch", (n, p) => globRegex(p.replaceAll("/", "\u0001")).test(n.replaceAll("/", "\u0001"))), filter: native("filter", (l, p) => toList(l).filter((n) => globRegex(p).test(n))) }),

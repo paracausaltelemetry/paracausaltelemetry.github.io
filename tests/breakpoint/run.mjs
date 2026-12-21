@@ -1,11 +1,11 @@
 // Breakpoint level tests: every reference solution passes every case, every
 // starter fails (so no level is solved before the player types), and the ids
 // are unique and in order. Run: node tests/breakpoint/run.mjs [level-id...]
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { parseTrack, solveLevel } from "../../scripts/lib/breakpoint-levels.mjs";
-import { grade } from "../../breakpoint/engine/check.js?v=bp1";
+import { RUNNERS, firstDifference, grade, normalise } from "../../breakpoint/engine/check.js?v=bp2";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const only = new Set(process.argv.slice(2));
@@ -29,5 +29,12 @@ for (const track of ["python", "bash", "powershell"]) {
     if (only.size) for (const c of level.cases) console.log(`--- ${level.id} ${c.name} (exit ${c.exit})\n${c.expect}`);
   }
 }
-console.log(`${count} levels checked, ${failures} failure(s)`);
+// Engine fixtures: each script's .out file was recorded from the real language.
+let fixtures = 0; const dir = join(root, "tests", "breakpoint", "fixtures"); const langs = { py: "python", sh: "bash", ps1: "powershell" };
+for (const file of only.size ? [] : readdirSync(dir).filter((f) => !f.endsWith(".out"))) {
+  fixtures += 1; const read = (f) => normalise(readFileSync(join(dir, f), "utf8"));
+  const result = RUNNERS[langs[file.split(".").pop()]]({ code: `${read(file)}\n` }); const difference = firstDifference(read(`${file}.out`), normalise(result.stdout));
+  if (difference) fail(`${file}: line ${difference.line} should be "${difference.expected}", got "${difference.got}" ${result.stderr}`);
+}
+console.log(`${count} levels and ${fixtures} engine fixtures checked, ${failures} failure(s)`);
 process.exit(failures ? 1 : 0);

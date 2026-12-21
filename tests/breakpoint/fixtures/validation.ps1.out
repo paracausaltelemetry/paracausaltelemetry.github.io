@@ -1,0 +1,17 @@
+a allow 443 1.2 x1
+Cannot validate argument on parameter 'Name'. The argument is null or empty. Provide an argument that is not null or empty, and then try the command again.
+Cannot validate argument on parameter 'Action'. The argument "Drop" does not belong to the set "Allow,Block" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+Cannot validate argument on parameter 'Port'. The 0 argument is less than the minimum allowed range of 1. Supply an argument that is greater than or equal to 1 and then try the command again.
+Cannot validate argument on parameter 'Port'. The 70000 argument is greater than the maximum allowed range of 65535. Supply an argument that is less than or equal to 65535 and then try the command again.
+Cannot validate argument on parameter 'Net'. The argument "z" does not match the "^\d+\.\d+$" pattern. Supply an argument that matches "^\d+\.\d+$" and try the command again.
+script
+text a
+int 5
+b
+True
+10
+stack is empty
+y
+[{"A":1,"B":"x"},{"A":2,"B":"y"}]
+5
+-4

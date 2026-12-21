@@ -1,13 +1,13 @@
 // The cmdlets, Out-Default's table and list formatting, and the host mocks:
 // Get-Service, Get-WinEvent and friends read JSON fixtures from /host/ps/,
 // and the remediation cmdlets (Stop-Process, Disable-LocalUser...) change them.
-import { HASHES, toHex, utf8 } from "./common.js?v=bp1";
+import { HASHES, toHex, utf8 } from "./common.js?v=bp2";
 import {
   PSError, PSHash, PSObj, ScriptBlock, RegexMatch, asList, callMethod, collapse, equal, fmtNum, formatString, getMember, getProp,
   hashGet, hashSet, keyOf, makeObj, netRegex, order, setProp, sortCompare, toNum, toStr, truthy, wildcard
-} from "./powershell.js?v=bp1";
-import { NOW, PSChar, PSDate, PSSpan, castTo, enumerable, newObject, parseDate } from "./powershell-types.js?v=bp1";
-import { PsParser } from "./powershell-parser.js?v=bp1";
+} from "./powershell.js?v=bp2";
+import { NOW, PSChar, PSDate, PSSpan, castTo, enumerable, newObject, parseDate } from "./powershell-types.js?v=bp2";
+import { PsParser } from "./powershell-parser.js?v=bp2";
 
 export const CMDLETS = {};
 const def = (name, params, fn, opts = {}) => { CMDLETS[name.toLowerCase()] = { name, params: params.map((p) => (typeof p === "string" ? parseSpec(p) : p)), fn, ...opts }; };
@@ -35,7 +35,7 @@ export const cellText = (v) => {
   return toStr(v).replace(/\r?\n/g, " ");
 };
 const isNumeric = (v) => typeof v === "number";
-const columnsOf = (o) => (o instanceof PSHash ? null : Array.isArray(o.view) ? o.view : [...o.props.values()].map((p) => p.name));
+const columnsOf = (o) => (o instanceof PSHash ? null : Array.isArray(o.view) ? o.view : [...o.props.values()].filter((p) => !p.hidden).map((p) => p.name));
 function table(rows, cols, valueOf = (o, c) => getMember(o, c)) {
   const cells = rows.map((o) => cols.map((c) => valueOf(o, c)));
   const right = cols.map((_, i) => cells.length > 0 && cells.every((r) => r[i] === null || r[i] === undefined || isNumeric(r[i])) && cells.some((r) => isNumeric(r[i])));

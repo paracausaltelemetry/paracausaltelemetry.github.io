@@ -445,9 +445,513 @@ echo "$suspicious suspicious of $total files"
 - case main: The uploads folder
 - case spaced: Names with spaces
 
+@@@ level sh-21
+title: Countdown
+act: 2
+concepts: arithmetic, for (( )), if, %
+read: bash-arithmetic, bash-loops
+
+## brief
+
+A server restarts in `$1` minutes. Print one line per minute, counting **down** to 1, then `restart`.
+
+- minutes that divide by 5: `15 minutes left`
+- the last three: `3!`, `2!`, `1!`
+- any other minute: just the number
+
+If the argument is missing or is not a whole number, print `usage: main.sh MINUTES` and exit with status 2.
+
+## files
+
+```args case=main
+7
+```
+
+```args case=long
+15
+```
+
+```args case=word
+soon
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+minutes=$1
+for ((m = 1; m <= minutes; m++)); do
+  echo "$m"
+done
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+minutes=$1
+if [[ ! $minutes =~ ^[0-9]+$ ]]; then
+  echo "usage: main.sh MINUTES"
+  exit 2
+fi
+for ((m = minutes; m > 0; m--)); do
+  if ((m <= 3)); then
+    echo "$m!"
+  elif ((m % 5 == 0)); then
+    echo "$m minutes left"
+  else
+    echo "$m"
+  fi
+done
+echo "restart"
+```
+
+## hints
+
+- `for ((m = minutes; m > 0; m--))` counts down.
+- Inside `(( ))` you can write `m % 5 == 0` with no dollar sign.
+- `[[ $minutes =~ ^[0-9]+$ ]]` is true for digits only. An empty value fails too.
+- `exit 2` stops the script. By custom, 2 means "you called this wrongly".
+
+## debrief
+
+Check the input, then do the work. `(( ))` only handles whole numbers, which is why the check matters: a word inside it is treated as a variable name, not an error.
+
+## check
+
+- case main: Seven minutes
+- case long: Fifteen minutes
+- case word: Not a number
+- exit word 2
+
+@@@ level sh-22
+title: Sort the inbox
+act: 2
+concepts: case, glob patterns, counters
+read: bash-tests, bash-loops
+
+## brief
+
+`inbox.txt` lists file names, one per line. Count each kind with a `case` statement:
+
+- `scripts`: `.sh`, `.ps1`, `.py`
+- `archives`: `.zip`, `.gz`, `.7z`
+- `documents`: `.pdf`, `.docx`, `.xlsx`
+- `suspicious`: a document name followed by a script or `.exe` ending, such as `invoice.pdf.exe`
+- `other`: the rest
+
+Endings can be in capitals. Print all five lines in that order:
+
+```text
+scripts 2
+archives 1
+documents 2
+suspicious 1
+other 1
+```
+
+## files
+
+```file inbox.txt
+backup.sh
+notes.txt
+Invoice.PDF
+invoice.pdf.exe
+logs.tar.gz
+scan.py
+rota.xlsx
+```
+
+```file inbox.txt case=tricky
+Report.docx.PS1
+setup.exe
+photo.zip.sh
+pdf
+a.7z
+b.pdf.sh
+.zip
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+scripts=0
+while read -r name; do
+  case $name in
+    *.sh) ((scripts++)) ;;
+  esac
+done < inbox.txt
+echo "scripts $scripts"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+scripts=0 archives=0 documents=0 suspicious=0 other=0
+while read -r name; do
+  case ${name,,} in
+    *.pdf.exe | *.pdf.sh | *.pdf.ps1 | *.pdf.py | \
+    *.docx.exe | *.docx.sh | *.docx.ps1 | *.docx.py | \
+    *.xlsx.exe | *.xlsx.sh | *.xlsx.ps1 | *.xlsx.py) ((suspicious++)) ;;
+    *.sh | *.ps1 | *.py) ((scripts++)) ;;
+    *.zip | *.gz | *.7z) ((archives++)) ;;
+    *.pdf | *.docx | *.xlsx) ((documents++)) ;;
+    *) ((other++)) ;;
+  esac
+done < inbox.txt
+echo "scripts $scripts"
+echo "archives $archives"
+echo "documents $documents"
+echo "suspicious $suspicious"
+echo "other $other"
+```
+
+## hints
+
+- `${name,,}` is the name in lower case.
+- One branch can take several patterns: `*.zip | *.gz | *.7z)`.
+- `case` stops at the first match, so put the most specific pattern first.
+- `*.pdf.exe | *.pdf.sh | ...` works, if a little long.
+- `*)` at the end catches everything else.
+
+## debrief
+
+A double ending is an old trick: many desktops hide the last part, so `invoice.pdf.exe` shows as `invoice.pdf`. Checking the final ending only would have missed the point.
+
+## check
+
+- case main: A normal inbox
+- case tricky: Capitals, doubles and names with no ending
+- require /case\s/: Use a case statement.
+
+@@@ level sh-23
+title: Line them up
+act: 2
+concepts: arrays, "${a[@]}", ${#a[@]}
+read: bash-arrays
+
+## brief
+
+The script receives host names as arguments. Some contain spaces, so quoting matters. Using an array, print:
+
+1. `count: N`
+2. `first: X` and `last: X`
+3. each host on its own line, numbered from 1, as `1) web01`
+4. `reversed:` and the hosts in reverse order, joined with commas
+
+With no arguments, print only `count: 0`.
+
+## files
+
+```args case=main
+web01
+db server
+cam07
+```
+
+```args case=single
+only one
+```
+
+```args case=none
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+hosts=($@)
+echo "count: ${#hosts[@]}"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+hosts=("$@")
+echo "count: ${#hosts[@]}"
+((${#hosts[@]})) || exit 0
+echo "first: ${hosts[0]}"
+echo "last: ${hosts[-1]}"
+for i in "${!hosts[@]}"; do
+  echo "$((i + 1))) ${hosts[i]}"
+done
+reversed=()
+for ((i = ${#hosts[@]} - 1; i >= 0; i--)); do
+  reversed+=("${hosts[i]}")
+done
+joined=$(printf ',%s' "${reversed[@]}")
+echo "reversed: ${joined:1}"
+```
+
+## hints
+
+- `hosts=($@)` splits `db server` in two. `hosts=("$@")` keeps each argument whole.
+- `${hosts[0]}` is the first item and `${hosts[-1]}` the last.
+- `"${!hosts[@]}"` gives the positions: 0, 1, 2.
+- `reversed+=("$host")` adds to the end of a list. Loop over the positions from the last to 0.
+- `printf ',%s' "${reversed[@]}"` puts a comma before every item. `${joined:1}` drops the first one.
+
+## debrief
+
+`"${array[@]}"`, with the quotes, is the only form that keeps each item whole. Almost every bug with spaces in file names is a missing pair of quotes around it.
+
+## check
+
+- case main: Three hosts, one with a space
+- case single: Just one
+- case none: No arguments
+
+@@@ level sh-24
+title: Settings file
+act: 2
+concepts: while read, IFS, skipping lines
+read: bash-loops, bash-tests
+
+## brief
+
+Read `app.conf`, which holds `key=value` lines. Ignore blank lines and lines that start with `#`. Values may contain `=`.
+
+Print each setting as `key -> value`, except that any key containing `password`, `token` or `secret` prints `key -> ********`. Finish with `N settings, M hidden`.
+
+Do not use `source`: it would run whatever is in the file.
+
+## files
+
+```file app.conf
+# web front end
+host=web01
+port=8080
+
+db_password=hunter2
+start=./run --mode=fast
+api_token=abc=123
+```
+
+```file app.conf case=small
+#port=1
+name=
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+total=0
+while read -r line; do
+  echo "$line"
+done < app.conf
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+total=0 hidden=0
+while IFS= read -r line; do
+  [[ -z $line || $line == \#* ]] && continue
+  key=${line%%=*}
+  value=${line#*=}
+  if [[ $key =~ password|token|secret ]]; then
+    value='********'
+    ((hidden++))
+  fi
+  ((total++))
+  echo "$key -> $value"
+done < app.conf
+echo "$total settings, $hidden hidden"
+```
+
+## hints
+
+- `continue` skips to the next line.
+- `[[ $line == \#* ]]` matches a comment line.
+- `${line%%=*}` is everything before the **first** `=`. `${line#*=}` is everything after it.
+- `[[ $key =~ password|token|secret ]]` tests for any of the three.
+- Quote the stars, or Bash may swap them for file names.
+
+## debrief
+
+Reading a file as data is safe. `source app.conf` is not: a line such as `x=$(some command)` would run with your permissions. Masking secrets in output keeps them out of logs and screenshots.
+
+## check
+
+- case main: Comments, blanks and secrets
+- case small: An empty value
+- forbid /(^|\s)(source|\.)\s+\S*app\.conf/m: Do not run the settings file. Read it line by line.
+
+@@@ level sh-25
+title: Cut and trim
+act: 2
+concepts: ${v##}, ${v%}, ${v/}, substrings
+read: bash-strings
+
+## brief
+
+`paths.txt` lists full paths to evidence files. For each one, print the parts separated by ` | `:
+
+1. the folder
+2. the file name without its last ending
+3. the last ending in upper case, or `NONE` if there is no ending
+4. the first 8 characters of the file name
+
+```text
+/cases/0042 | disk.image | GZ | disk.ima
+```
+
+Do it with Bash parameter expansion only, not `basename`, `sed`, `cut` or `awk`.
+
+## files
+
+```file paths.txt
+/cases/0042/disk.image.gz
+/cases/0042/notes
+/srv/evidence.old/memory.raw
+```
+
+```file paths.txt case=more
+/a/b.c/d
+/x/y/longfilename.tar
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+while read -r path; do
+  folder=${path%/*}
+  echo "$folder"
+done < paths.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+while IFS= read -r path; do
+  folder=${path%/*}
+  file=${path##*/}
+  stem=${file%.*}
+  ending=NONE
+  if [[ $file == *.* ]]; then
+    ending=${file##*.}
+    ending=${ending^^}
+  fi
+  echo "$folder | $stem | $ending | ${file:0:8}"
+done < paths.txt
+```
+
+## hints
+
+- `#` cuts from the front and `%` from the back. Doubled, they cut as much as they can.
+- `${path##*/}` leaves the file name.
+- `${file%.*}` drops the last ending. With no dot, it changes nothing.
+- `${ending^^}` is upper case, and `${file:0:8}` is the first eight characters.
+
+## debrief
+
+Parameter expansion runs inside Bash, so there is no new process for each line. Over a hundred thousand paths, that turns minutes into seconds.
+
+## check
+
+- case main: Three kinds of path
+- case more: A dot in the folder name
+- forbid /\b(basename|dirname|sed|awk|cut|python3?|perl)\b/: Use parameter expansion only.
+
+@@@ level sh-26
+title: Did it work?
+act: 2
+concepts: exit status, ||, &&, >&2
+read: bash-errors, bash-functions
+
+## brief
+
+Every command reports success (`0`) or failure (anything else). Write the function `check_file PATH`:
+
+- prints `ok PATH` and returns 0 if the file exists and is not empty
+- prints `empty PATH` and returns 1 if it exists but has nothing in it
+- prints `missing PATH` to **standard error** and returns 2 if it is not there
+
+Then check `a.log`, `b.log` and `c.log` in that order. At the end print `N problems`, and make the script itself exit with status 1 if there were any.
+
+## files
+
+```file a.log
+started
+```
+
+```file b.log nonl
+```
+
+```file b.log case=fine
+ready
+```
+
+```file c.log case=fine
+ready
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+check_file() {
+  echo "ok $1"
+}
+
+problems=0
+for file in a.log b.log c.log; do
+  check_file "$file"
+done
+echo "$problems problems"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+check_file() {
+  if [[ ! -e $1 ]]; then
+    echo "missing $1" >&2
+    return 2
+  elif [[ ! -s $1 ]]; then
+    echo "empty $1"
+    return 1
+  fi
+  echo "ok $1"
+}
+
+problems=0
+for file in a.log b.log c.log; do
+  check_file "$file" || problems=$((problems + 1))
+done
+echo "$problems problems"
+((problems == 0))
+```
+
+## hints
+
+- `-e` asks whether a path exists. `-s` asks whether it has any content.
+- `return 2` sets a function's exit status.
+- `check_file "$file" || problems=$((problems + 1))` counts failures.
+- `>&2` sends a message to standard error.
+- A script ends with the status of its last command, or use `exit 1`.
+
+## debrief
+
+Other tools rely on your exit status: `cron`, CI jobs and `&&` chains only see that number. Error text goes to standard error so that it never mixes with data in a pipe.
+
+## check
+
+- case main: One fine, one empty, one missing
+- case fine: All present
+- exit main 1
+
 @@@ level sh-07
 title: Bytes per IP
-act: 2
+act: 3
 concepts: awk arrays, END blocks, sort -k
 read: bash-awk
 
@@ -515,7 +1019,7 @@ awk treats `-` as 0 when you add it, so the starter happens to get the totals ri
 
 @@@ level sh-08
 title: Redact
-act: 2
+act: 3
 concepts: sed, regular expressions, s///g
 read: bash-sed
 
@@ -575,7 +1079,7 @@ Regex redaction is a safety net, not a guarantee: it misses IPv6, names, and any
 
 @@@ level sh-09
 title: Root twins
-act: 2
+act: 3
 concepts: awk -F, /etc/passwd fields
 read: bash-awk, linux-accounts
 
@@ -639,7 +1143,7 @@ UID 0 twins (`useradd -o -u 0`) and service accounts quietly given a real shell 
 
 @@@ level sh-10
 title: Loose permissions
-act: 2
+act: 3
 concepts: find, -perm, -type
 read: bash-find, linux-permissions
 
@@ -724,7 +1228,7 @@ A world-writable `config.php` lets any local user change what the site runs; a s
 
 @@@ level sh-11
 title: Cron review
-act: 2
+act: 3
 concepts: while read, [[ =~ ]], grep -n
 read: bash-loops, bash-tests, linux-persistence
 
@@ -815,7 +1319,7 @@ The `base64` line decodes to another `curl | sh`: attackers wrap one layer aroun
 
 @@@ level sh-12
 title: Private or public?
-act: 2
+act: 3
 concepts: functions, return codes, IFS, local
 read: bash-functions, networking-ranges
 
@@ -874,9 +1378,586 @@ Knowing which addresses are internal is the first step of triage: a burst of fai
 
 - case main: Classifies every address
 
+@@@ level sh-27
+title: Toolbox
+act: 4
+concepts: functions, local, return values
+read: bash-functions
+
+## brief
+
+Write three small functions. Each prints its answer and changes **no** variable outside itself:
+
+- `max N...`: the largest of its whole-number arguments
+- `join_by SEP ITEM...`: the items joined with `SEP`, which can be longer than one character
+- `contains WORD ITEM...`: prints nothing, and succeeds only if `WORD` is one of the items
+
+The checker sets variables with common names first and makes sure that they survive.
+
+## starter
+
+```bash starter
+#!/bin/bash
+max() {
+  max=$1
+  echo "$max"
+}
+
+join_by() {
+  :
+}
+
+contains() {
+  :
+}
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+max() {
+  local best=$1 n
+  for n in "$@"; do
+    ((n > best)) && best=$n
+  done
+  echo "$best"
+}
+
+join_by() {
+  local sep=$1 out=$2 item
+  shift 2
+  for item in "$@"; do
+    out+=$sep$item
+  done
+  echo "$out"
+}
+
+contains() {
+  local want=$1 item
+  shift
+  for item in "$@"; do
+    [[ $item == "$want" ]] && return 0
+  done
+  return 1
+}
+```
+
+```bash tail
+i=I n=N item=ITEM out=OUT best=BEST sep=SEP want=WANT max=MAX result=RESULT word=WORD
+max 3 9 2
+max -5 -2 -9
+max 7
+join_by ', ' web01 'db server' cam07
+join_by - one
+contains ssh http ssh dns && echo "found ssh"
+contains ss http ssh dns || echo "no ss"
+contains '*' a b || echo "no star"
+echo "$i $n $item $out $best $sep $want $max $result $word"
+```
+
+## hints
+
+- `local name=value` keeps a variable inside the function.
+- `shift` drops the first argument, so `"$@"` is what remains.
+- Start `max` with the first argument, not 0, or negative numbers go wrong.
+- `return 0` means yes and `return 1` means no.
+- Quote the right-hand side in `[[ $item == "$want" ]]`, or `*` matches anything.
+
+## debrief
+
+Without `local`, every variable in Bash is global. Two functions that both use `i` will quietly break each other. Make `local` a habit.
+
+## check
+
+- case main: All three, with nothing leaking out
+
+@@@ level sh-28
+title: Look it up
+act: 4
+concepts: declare -A, associative arrays
+read: bash-arrays
+
+## brief
+
+`owners.txt` maps a server to its team, as `web01 platform`. `alerts.txt` has one server name per line, and names repeat.
+
+Count alerts per **team**. Servers with no owner count under `unowned`. Print the teams with the most alerts first, and alphabetically when counts are equal:
+
+```text
+4 platform
+2 data
+1 unowned
+```
+
+Read each file once, and use associative arrays.
+
+## files
+
+```file owners.txt
+web01 platform
+web02 platform
+db01 data
+hr01 people
+```
+
+```file alerts.txt
+web01
+db01
+web02
+web01
+cam07
+db01
+web02
+```
+
+```file alerts.txt case=ties
+hr01
+db01
+ghost1
+ghost2
+hr01
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+declare -A owner
+while read -r server team; do
+  owner[$server]=$team
+done < owners.txt
+
+echo "${owner[web01]}"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+declare -A owner count
+while read -r server team; do
+  owner[$server]=$team
+done < owners.txt
+
+while read -r server; do
+  team=${owner[$server]:-unowned}
+  count[$team]=$((${count[$team]:-0} + 1))
+done < alerts.txt
+
+for team in "${!count[@]}"; do
+  echo "${count[$team]} $team"
+done | sort -k1,1nr -k2
+```
+
+## hints
+
+- `declare -A` makes an array whose keys are words. Without it, every word becomes position 0.
+- `${owner[$server]:-unowned}` supplies a value when there is none.
+- `"${!count[@]}"` lists the keys, in no useful order.
+- `sort -k1,1nr -k2` sorts by number, largest first, then by name.
+
+## debrief
+
+A lookup table beats running `grep` inside a loop: each file is read once however many alerts there are. When a script needs nested data or a lot of arithmetic, that is the time to move to Python.
+
+## check
+
+- case main: Three teams
+- case ties: Equal counts
+- require /declare\s+-A|local\s+-A|typeset\s+-A/: Use an associative array (declare -A).
+
+@@@ level sh-29
+title: Proper options
+act: 4
+concepts: getopts, OPTARG, shift, defaults
+read: bash-getopts
+
+## brief
+
+Give a script real options. `main.sh [-v] [-l LEVEL] [-o FILE] HOST...`
+
+- `-l` sets the level. The default is `info`.
+- `-o` sets the output file. The default is `none`.
+- `-v` turns on verbose. Options can be combined, as in `-vl warn`.
+- everything left is a host
+
+Print:
+
+```text
+level=info output=none verbose=no
+host web01
+```
+
+For an unknown option, a missing value or no hosts at all, print `usage: main.sh [-v] [-l LEVEL] [-o FILE] HOST...` and exit with status 2.
+
+## files
+
+```args case=main
+-l
+warn
+web01
+db 02
+```
+
+```args case=joined
+-vl
+debug
+-o
+out.txt
+web01
+```
+
+```args case=unknown
+-x
+web01
+```
+
+```args case=novalue
+web01
+-l
+```
+
+```args case=missing
+-v
+-l
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+level=info
+while getopts "l:" option; do
+  case $option in
+    l) level=$OPTARG ;;
+  esac
+done
+echo "level=$level"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+usage() {
+  echo "usage: main.sh [-v] [-l LEVEL] [-o FILE] HOST..."
+  exit 2
+}
+
+level=info output=none verbose=no
+while getopts ":vl:o:" option; do
+  case $option in
+    v) verbose=yes ;;
+    l) level=$OPTARG ;;
+    o) output=$OPTARG ;;
+    *) usage ;;
+  esac
+done
+shift $((OPTIND - 1))
+(($#)) || usage
+
+echo "level=$level output=$output verbose=$verbose"
+for host in "$@"; do
+  echo "host $host"
+done
+```
+
+## hints
+
+- In `":vl:o:"`, a colon **after** a letter means that it takes a value.
+- The colon at the very front tells `getopts` to stay quiet, so you can print your own message.
+- For an unknown option or a missing value, `$option` becomes `?` or `:`. A `*)` branch catches both.
+- `shift $((OPTIND - 1))` removes the options and leaves the hosts.
+
+## debrief
+
+`getopts` follows the usual rules: options come first, short flags can be joined, and parsing stops at the first plain word. In the fourth hidden case, `-l` comes after a host, so it counts as a host itself.
+
+## check
+
+- case main: A level and two hosts
+- case joined: Joined flags and a file
+- case unknown: An option that does not exist
+- case novalue: An option after a host
+- case missing: An option with no value
+- exit unknown 2
+- exit missing 2
+- require /getopts/: Use getopts to read the options.
+
+@@@ level sh-30
+title: Down the tree
+act: 4
+concepts: recursion, local, depth
+read: bash-recursion, linux-processes
+
+## brief
+
+`ps.txt` lists processes as `PID PPID NAME`, where `PPID` is the parent. Write a recursive function that prints the tree below process 1, two spaces deeper at each level:
+
+```text
+1 init
+  210 sshd
+    388 bash
+```
+
+Children print in the order they appear in the file. After the tree, print `depth: N`, where process 1 alone is depth 1.
+
+## files
+
+```file ps.txt
+1 0 init
+210 1 sshd
+300 1 nginx
+388 210 bash
+301 300 nginx
+412 388 vim
+302 300 nginx
+```
+
+```file ps.txt case=chain
+5 4 e
+4 3 d
+3 2 c
+2 1 b
+1 0 a
+```
+
+```file ps.txt case=alone
+1 0 init
+9 8 stray
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+show() {
+  pid=$1
+  while read -r child parent name; do
+    if [[ $parent == "$pid" ]]; then
+      echo "$child $name"
+    fi
+  done < ps.txt
+}
+show 0
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+deepest=0
+show() {
+  local wanted=$1 level=$2 child parent name
+  while read -r child parent name; do
+    [[ $parent == "$wanted" ]] || continue
+    printf '%*s%s %s\n' $(((level - 1) * 2)) '' "$child" "$name"
+    ((level > deepest)) && deepest=$level
+    show "$child" $((level + 1))
+  done < ps.txt
+}
+show 0 1
+echo "depth: $deepest"
+```
+
+## hints
+
+- After printing a child, call the same function for that child.
+- Without `local`, the inner call overwrites the outer call's variables. This is the usual bug.
+- Pass the level as a second argument, and add 1 on each call.
+- `printf '%*s' 4 ''` prints four spaces.
+
+## debrief
+
+The shape is the same as in any language: handle one item, then call yourself on what is below it. Process trees matter in investigations. A web server that starts a shell is a warning sign, and only the tree shows it.
+
+## check
+
+- case main: Three branches
+- case chain: A straight line, listed backwards
+- case alone: One process and a stray
+
+@@@ level sh-31
+title: Last in, first out
+act: 4
+concepts: local -n, array append, unset
+read: bash-arrays, bash-functions
+
+## brief
+
+Bash has no classes, but functions can share a structure if you pass the **name** of an array. Write a stack:
+
+- `push NAME ITEM`: add an item to the array called `NAME`
+- `pop NAME`: remove the newest item and store it in the variable `REPLY`. Return 1 if the stack is empty.
+- `size NAME`: print how many items there are
+
+Several stacks must work side by side, and items can contain spaces.
+
+## starter
+
+```bash starter
+#!/bin/bash
+push() {
+  local -n stack=$1
+  :
+}
+
+pop() {
+  return 1
+}
+
+size() {
+  echo 0
+}
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+push() {
+  local -n stack=$1
+  stack+=("$2")
+}
+
+pop() {
+  local -n stack=$1
+  ((${#stack[@]})) || return 1
+  REPLY=${stack[-1]}
+  unset 'stack[-1]'
+}
+
+size() {
+  local -n stack=$1
+  echo "${#stack[@]}"
+}
+```
+
+```bash tail
+undo=() todo=()
+push undo "edit hosts"
+push undo "add rule"
+push todo "call ana"
+size undo
+size todo
+pop undo && echo "popped: $REPLY"
+push undo "close port"
+pop undo && echo "popped: $REPLY"
+pop undo && echo "popped: $REPLY"
+pop undo || echo "undo is empty"
+size undo
+echo "left: ${todo[*]}"
+```
+
+## hints
+
+- `local -n stack=$1` makes `stack` another name for the caller's array.
+- `stack+=("$2")` adds one item. Without the brackets, it glues text to item 0.
+- `${stack[-1]}` is the last item, and `unset 'stack[-1]'` removes it.
+- Quote the `unset`, so Bash does not treat the brackets as a file pattern.
+
+## debrief
+
+Name references let a function change the caller's data without global variables. Printing the popped value instead would mean calling `$(pop undo)`, which runs in a subshell where the removal is lost.
+
+## check
+
+- case main: Two stacks side by side
+
+@@@ level sh-32
+title: Test your script
+act: 4
+concepts: testing, comparing output, printf
+read: bash-testing, bash-functions
+
+## brief
+
+Write a tiny test helper, `expect NAME WANT COMMAND ARGS...`. It runs the command and compares what it prints with `WANT`:
+
+- the same: print `pass NAME`
+- different: print `FAIL NAME: wanted [WANT] got [ACTUAL]`
+
+Keep totals in `passed` and `failed`. Then write `finish`, which prints `N passed, M failed` and returns 1 if anything failed.
+
+A test must never stop the ones after it, even if the command fails.
+
+## starter
+
+```bash starter
+#!/bin/bash
+passed=0 failed=0
+
+expect() {
+  local name=$1 want=$2
+  shift 2
+  "$@"
+}
+
+finish() {
+  echo "$passed passed, $failed failed"
+}
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+passed=0 failed=0
+
+expect() {
+  local name=$1 want=$2 got
+  shift 2
+  got=$("$@")
+  if [[ $got == "$want" ]]; then
+    passed=$((passed + 1))
+    echo "pass $name"
+  else
+    failed=$((failed + 1))
+    echo "FAIL $name: wanted [$want] got [$got]"
+  fi
+}
+
+finish() {
+  echo "$passed passed, $failed failed"
+  ((failed == 0))
+}
+```
+
+```bash tail
+upper() { echo "${1^^}"; }
+port_of() { echo "${1##*:}"; }
+give_up() { echo "stopping"; exit 9; }
+
+expect "upper case" "ABC" upper abc
+expect "port" "443" port_of web01:443
+expect "with spaces" "A B" upper "a b"
+expect "is literal" "*" upper abc
+expect "survives exit" "stopping" give_up
+finish || echo "finish returned 1"
+passed=0 failed=0
+expect "alone" "X" upper x
+finish && echo "all good"
+```
+
+## hints
+
+- After `shift 2`, `"$@"` is the command with its arguments. `got=$("$@")` runs it and keeps the output.
+- `$( )` runs in a subshell, so an `exit` inside it does not end your script.
+- Quote `"$want"` inside `[[ ]]`, or `*` will match everything.
+- Update the totals in `expect` itself, not in a subshell, or the change is lost.
+
+## debrief
+
+Forty lines like these are enough to test a real script. For more, look at `bats`, which adds set-up steps and reports. `shellcheck` finds many bugs before you run anything at all.
+
+## check
+
+- case main: Passing, failing and exiting commands
+
 @@@ level sh-13
 title: Tamper check
-act: 3
+act: 5
 concepts: sha256sum, while read, file tests
 read: bash-hashing
 
@@ -974,7 +2055,7 @@ File integrity monitoring (AIDE, Tripwire, osquery's FIM) works exactly like thi
 
 @@@ level sh-14
 title: Decode the dropper
-act: 3
+act: 5
 concepts: grep -o, base64 -d, loops
 read: bash-encoding
 
@@ -1039,7 +2120,7 @@ Decoding inside a sandbox is fine; piping the result into `sh` to "see what it d
 
 @@@ level sh-15
 title: SSH audit
-act: 3
+act: 5
 concepts: config parsing, case-insensitive matching, defaults
 read: bash-loops, linux-ssh
 
@@ -1139,238 +2220,9 @@ The "first value wins" rule catches people out: appending `PasswordAuthenticatio
 - case main: A drifted config
 - case empty: All defaults
 
-@@@ level sh-16
-title: Quote everything
-act: 4
-concepts: word splitting, globs, "$f", --
-read: bash-quoting, vuln-shell-quoting
-
-## brief
-
-The nightly job copies every report into `backup/`. It was written with `for f in $(ls reports)` and unquoted variables, so the file `q1 summary.txt` becomes two words, and a name with `*` in it expands to other files.
-
-Rewrite it so every file is copied under its exact name and reported as `copied <name>`. Loop over the glob `reports/*` and quote every variable. The checker lists `backup/` afterwards.
-
-## files
-
-```file "reports/q1 summary.txt"
-Q1 numbers
-```
-
-```file reports/q2.txt
-Q2 numbers
-```
-
-```file "reports/[draft] q3.txt" case=nasty
-draft
-```
-
-```file reports/*.txt case=nasty
-literal star
-```
-
-```file reports/-v case=nasty
-dash
-```
-
-## starter
-
-```bash starter
-#!/bin/bash
-mkdir -p backup
-for f in $(ls reports); do
-  cp reports/$f backup/
-  echo "copied $f"
-done
-```
-
-## solution
-
-```bash solution
-#!/bin/bash
-mkdir -p backup
-for f in reports/*; do
-  [ -e "$f" ] || continue
-  name=${f#reports/}
-  cp -- "$f" "backup/$name"
-  echo "copied $name"
-done
-```
-
-```bash tail
-echo "--- backup/"
-ls backup
-```
-
-## hints
-
-- `for f in reports/*` hands you each path as one word, spaces and all.
-- Quote every use: `cp -- "$f" "backup/$name"`. `--` tells `cp` that nothing after it is an option, which matters for a file called `-v`.
-- `${f#reports/}` strips the folder prefix to get the bare name.
-- `[ -e "$f" ] || continue` skips the literal `reports/*` you get when the folder is empty.
-
-## debrief
-
-Unquoted expansion turns file names into code: spaces split them, `*` and `[` expand them, and a leading `-` turns them into options. The same bug in a cleanup script (`rm $f`) has deleted far more than intended. ShellCheck (SC2086, SC2045) flags every case in this level.
-
-## check
-
-- case main: Spaces in names
-- case nasty: Brackets, stars and dashes
-- forbid /\$\(ls/: Loop over a glob instead of parsing ls.
-
-@@@ level sh-17
-title: Eval is evil
-act: 4
-concepts: eval, input validation, printf
-read: bash-quoting, vuln-command-injection
-
-## brief
-
-`greet.sh NAME` is run by a web hook with a name taken from a form. It uses `eval`, so the name is executed as code: `x; cat secrets.txt` prints the secrets file. Try it with **Run**.
-
-Rewrite the script:
-
-- accept only names of 1 to 32 letters, digits, `_` or `-`; anything else prints `invalid name` and exits with status 1
-- print `Hello, NAME` with `printf`, never `eval`
-
-## files
-
-```file secrets.txt
-DB_PASSWORD=Sup3rS3cretDBpass
-```
-
-```args case=main
-x; cat secrets.txt
-```
-
-```args case=normal
-ana_ruiz
-```
-
-```args case=subshell
-$(cat secrets.txt)
-```
-
-```args case=empty
-```
-
-## starter
-
-```bash starter
-#!/bin/bash
-# greet.sh NAME
-eval "echo Hello, $1"
-```
-
-## solution
-
-```bash solution
-#!/bin/bash
-name=$1
-if [[ ! $name =~ ^[A-Za-z0-9_-]{1,32}$ ]]; then
-  echo "invalid name"
-  exit 1
-fi
-printf 'Hello, %s\n' "$name"
-```
-
-## hints
-
-- `[[ $name =~ ^[A-Za-z0-9_-]{1,32}$ ]]` is true only when the whole name matches.
-- `printf 'Hello, %s\n' "$name"` prints the value as data; nothing in it is run.
-- An empty name fails the `{1,32}` length rule.
-
-## debrief
-
-`eval` with any outside input is command injection (CWE-78) waiting to happen; so are `bash -c "$input"`, backticks and unquoted `$( )`. Validate against an allow-list, and pass values as arguments or `printf` data rather than splicing them into code.
-
-## check
-
-- case main: An injection attempt
-- case normal: A normal name
-- case subshell: Command substitution
-- case empty: No name
-- forbid /\beval\b/: Remove eval entirely.
-
-@@@ level sh-18
-title: Safe temp files
-act: 4
-concepts: mktemp, trap, cleanup
-read: bash-tempfiles, vuln-tempfiles
-
-## brief
-
-This report job writes its working data to `/tmp/report.txt`. A fixed name in a shared folder is a gift to a local attacker: they can create that file (or a symlink with that name) first and read, or redirect, what you write.
-
-Keep the output identical, but:
-
-- create the working file with `mktemp`
-- remove it on exit with `trap 'rm -f "$tmp"' EXIT`
-
-The report lists failed logins per user, busiest first:
-
-```text
-root 3
-oracle 1
-```
-
-## files
-
-```file auth.log
-Mar 14 02:13:05 web01 sshd[2201]: Failed password for root from 203.0.113.9 port 52144 ssh2
-Mar 14 02:13:09 web01 sshd[2203]: Failed password for invalid user oracle from 203.0.113.9 port 52150 ssh2
-Mar 14 02:13:12 web01 sshd[2205]: Failed password for root from 203.0.113.9 port 52162 ssh2
-Mar 14 02:14:02 web01 sshd[2210]: Failed password for root from 198.51.100.23 port 40022 ssh2
-Mar 14 02:16:44 web01 sshd[2240]: Accepted password for deploy from 192.0.2.44 port 1022 ssh2
-```
-
-```file auth.log case=other
-Mar 15 01:00:00 web01 sshd[1]: Failed password for invalid user admin from 192.0.2.9 port 1 ssh2
-Mar 15 01:00:01 web01 sshd[2]: Failed password for invalid user admin from 192.0.2.9 port 2 ssh2
-Mar 15 01:00:02 web01 sshd[3]: Failed password for deploy from 192.0.2.9 port 3 ssh2
-```
-
-## starter
-
-```bash starter
-#!/bin/bash
-grep "Failed password" auth.log | sed -E 's/.*Failed password for (invalid user )?([^ ]+) .*/\2/' > /tmp/report.txt
-sort /tmp/report.txt | uniq -c | sort -k1,1nr -k2,2 | awk '{print $2, $1}'
-rm /tmp/report.txt
-```
-
-## solution
-
-```bash solution
-#!/bin/bash
-tmp=$(mktemp)
-trap 'rm -f "$tmp"' EXIT
-grep "Failed password" auth.log | sed -E 's/.*Failed password for (invalid user )?([^ ]+) .*/\2/' > "$tmp"
-sort "$tmp" | uniq -c | sort -k1,1nr -k2,2 | awk '{print $2, $1}'
-```
-
-## hints
-
-- `tmp=$(mktemp)` creates a new, uniquely named file only you can read, and stores its path.
-- `trap 'rm -f "$tmp"' EXIT` runs the clean-up however the script ends, even after an error.
-- Use `"$tmp"` everywhere the old script used `/tmp/report.txt`.
-
-## debrief
-
-Predictable temp names (CWE-377) have given local attackers root more than once, through symlink tricks against scripts run by root. `mktemp` creates the file atomically with a random name and private permissions; `trap ... EXIT` makes sure it is gone afterwards.
-
-## check
-
-- case main: The sample log
-- case other: Another night
-- require /mktemp/: Create the working file with mktemp.
-- require /trap\s/: Clean up with trap ... EXIT.
-- forbid /\/tmp\/report/: Do not use the fixed name /tmp/report.txt.
-
 @@@ level sh-19
 title: New listeners
-act: 3
+act: 5
 concepts: sed -E capture groups, sort -u, comm
 read: bash-sed, bash-pipes
 
@@ -1451,9 +2303,768 @@ Port 4444 with `nc` behind it is about as loud as a backdoor gets, but the metho
 - case main: A new listener
 - case same: Nothing changed
 
+@@@ level sh-33
+title: What is it really?
+act: 6
+concepts: magic bytes, case, cut
+read: malware-safety, malware-static
+
+## brief
+
+Welcome to the malware lab. Every sample here is **made up and harmless**. The methods are the real ones.
+
+A file's name can lie, but its first bytes rarely do. Each line of `samples.txt` is `<name> <first bytes in hex>`. Work out the real type:
+
+| Starts with | Type |
+| --- | --- |
+| `4d5a` | `exe` |
+| `7f454c46` | `elf` |
+| `504b0304` | `zip` |
+| `25504446` | `pdf` |
+| `2321` | `script` |
+| anything else | `unknown` |
+
+Print `<name>: <type>`, adding ` MISMATCH` when the name ends in `.pdf`, `.jpg` or `.txt` and the type is `exe`, `elf` or `script`.
+
+## files
+
+```file samples.txt
+invoice.pdf 4d5a9000030000000400
+manual.pdf 255044462d312e370a25
+update 7f454c46020101000000
+photo.jpg ffd8ffe000104a464946
+```
+
+```file samples.txt case=more
+notes.txt 23212f62696e2f7368
+notes.zip 504b03041400
+run.sh 23212f62696e2f7368
+odd.jpg 7F454C4602
+short.txt 4d
+a4d5a.bin 004d5a
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+while read -r name bytes; do
+  case $bytes in
+    4d5a*) type=exe ;;
+  esac
+  echo "$name: $type"
+done < samples.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+while read -r name bytes; do
+  case ${bytes,,} in
+    4d5a*) type=exe ;;
+    7f454c46*) type=elf ;;
+    504b0304*) type=zip ;;
+    25504446*) type=pdf ;;
+    2321*) type=script ;;
+    *) type=unknown ;;
+  esac
+  note=
+  case $name.$type in
+    *.pdf.exe | *.jpg.exe | *.txt.exe | *.pdf.elf | *.jpg.elf | *.txt.elf | *.pdf.script | *.jpg.script | *.txt.script)
+      note=" MISMATCH" ;;
+  esac
+  echo "$name: $type$note"
+done < samples.txt
+```
+
+## hints
+
+- Set the type on **every** pass. Otherwise a file inherits the type of the line before it.
+- `${bytes,,}` makes the hex lower case.
+- Two tests joined with `&&` find a mismatch: `[[ $name =~ \.(pdf|jpg|txt)$ && $type =~ ^(exe|elf|script)$ ]]`.
+- The pattern `4d5a*` only matches at the start.
+
+## debrief
+
+These are called magic bytes, and the `file` command knows thousands of them. On a real file, `xxd -l 8 sample` shows the first eight. A picture that starts like a program is worth a very close look.
+
+## check
+
+- case main: One impostor
+- case more: Capitals, short files and honest scripts
+
+@@@ level sh-34
+title: Hidden in hex
+act: 6
+concepts: xxd -r -p, strings, grep
+read: malware-static, bash-encoding
+
+## brief
+
+`dump.txt` is a hex dump of a sample: an offset, a colon, hex bytes in pairs, then a comment after `;`. Rebuild the bytes and print the readable strings of **8 or more** characters.
+
+After the strings, print `url: ` for each string that contains `http`, with `http` turned into `hxxp` and every `.` into `[.]`:
+
+```text
+loader started
+http://cdn.example/a
+url: hxxp://cdn[.]example/a
+```
+
+## files
+
+```file dump.txt
+0000: 01 02 00 6c 6f 61 64 65 72 20 73 74 ; row 0
+000c: 61 72 74 65 64 00 9a ff 00 73 68 6f ; row 1
+0018: 72 74 00 68 74 74 70 3a 2f 2f 63 64 ; row 2
+0024: 6e 2e 65 78 61 6d 70 6c 65 2f 61 00 ; row 3
+0030: 81 00 07 77 61 69 74 69 6e 67 20 66 ; row 4
+003c: 6f 72 20 74 69 6d 65 72 00 ; row 5
+```
+
+```file dump.txt case=quiet
+0000: ff d8 00 6e 6f 74 68 69 6e 67 20 74 ; row 0
+000c: 6f 20 73 65 65 20 68 65 72 65 00 90 ; row 1
+0018: 90 74 69 6e 79 00 ; row 2
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+cut -d: -f2 dump.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+found=$(cut -d: -f2 dump.txt | cut -d';' -f1 | xxd -r -p | strings -n 8)
+echo "$found"
+echo "$found" | grep http | sed 's/http/hxxp/g; s/\./[.]/g; s/^/url: /'
+exit 0
+```
+
+## hints
+
+- Take the middle column: cut at `:` for the second part, then at `;` for the first.
+- `xxd -r -p` turns plain hex back into bytes, and ignores spaces.
+- `strings -n 8` prints readable runs of at least eight characters.
+- In `sed`, a dot has to be escaped: `s/\./[.]/g`.
+
+## debrief
+
+One pipeline takes you from a hex dump to an address you can block. Nothing in the sample ran. The bytes were only read, turned into text and searched.
+
+## check
+
+- case main: A sample with an address
+- case quiet: A sample without one
+
+@@@ level sh-35
+title: Layer cake
+act: 6
+concepts: while, base64 -d, counting
+read: malware-static, bash-encoding
+
+## brief
+
+Some samples wrap their settings in Base64 again and again, hoping that you give up. `blob.txt` holds text that was encoded an unknown number of times. The original contains `server=`.
+
+Keep decoding until you see `server=`, then print the number of layers and each setting on its own line, with dots defanged as `[.]`:
+
+```text
+layers: 4
+server=relay[.]example
+port=8443
+```
+
+If 10 layers are not enough, or the text stops being valid Base64, print `gave up` and exit with status 1.
+
+## files
+
+```file blob.txt
+V1hwS1YyVlhVblJXYm14UlYwVndjMWxyWkVkT1ZYaDBWbXBTV2xaNlJqTlphMlJXV2pKT1NFOVliR3RTUkVFd1ZHdFNVbVZyVG01UVZEQTk=
+```
+
+```file blob.txt case=one
+c2VydmVyPTIwMy4wLjExMy44MCBwb3J0PTUzCg==
+```
+
+```file blob.txt case=junk
+this is not base64 at all!
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+text=$(cat blob.txt)
+echo "$text" | base64 -d
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+text=$(cat blob.txt)
+layers=0
+while [[ $text != *server=* ]]; do
+  if ((layers == 10)) || ! text=$(echo "$text" | base64 -d 2>/dev/null); then
+    echo "gave up"
+    exit 1
+  fi
+  layers=$((layers + 1))
+done
+echo "layers: $layers"
+for setting in $text; do
+  echo "${setting//./[.]}"
+done
+```
+
+## hints
+
+- `while [[ $text != *server=* ]]; do` repeats until the word appears.
+- `text=$(echo "$text" | base64 -d)` peels off one layer.
+- `base64 -d` fails on bad input, so you can test it: `if ! text=$(...); then`.
+- Always limit a loop like this. A counter stops it running for ever.
+- `${setting//./[.]}` replaces every dot.
+
+## debrief
+
+Base64 hides text from a quick glance and nothing more. The limit on the loop matters: samples are sometimes built to keep an automatic tool busy for ever.
+
+## check
+
+- case main: Several layers
+- case one: A single layer
+- case junk: Not Base64 at all
+- exit junk 1
+
+@@@ level sh-36
+title: Read the trick
+act: 6
+concepts: ${v:pos:len}, eval-free parsing
+read: malware-safety, bash-strings
+
+## brief
+
+`sample.txt` is a harmless imitation of a script that hides words by picking letters out of a string. **Do not run it**: read it.
+
+It has one line `k=<letters>`, then lines such as `w1=${k:3:1}${k:0:2}`. Each `${k:POS:LEN}` means `LEN` characters of `k`, starting at `POS`. A line may also contain plain text.
+
+Work out each word and print it as `w1 = <text>`. Ignore any other line.
+
+## files
+
+```file sample.txt
+# imitation script, for analysis practice only
+k=axmple.updtn/o
+w1=${k:7:1}${k:8:2}${k:0:1}te
+w2=${k:6:1}e${k:1:1}${k:0:1}${k:2:4}
+w3=${k:12:1}${k:11:1}${k:13:1}${k:10:1}e.txt
+run $w1$w2$w3
+```
+
+```file sample.txt case=second
+k=0123456789abc
+echo hello
+part=${k:10:3}-${k:0:10}
+none=plain
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+k=
+while IFS= read -r line; do
+  if [[ $line == k=* ]]; then
+    k=${line#k=}
+  fi
+done < sample.txt
+echo "$k"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+k=
+piece='\$\{k:([0-9]+):([0-9]+)\}'
+while IFS= read -r line; do
+  if [[ $line == k=* ]]; then
+    k=${line#k=}
+  elif [[ $line =~ ^([a-z0-9]+)=(.*)$ ]]; then
+    name=${BASH_REMATCH[1]}
+    text=${BASH_REMATCH[2]}
+    while [[ $text =~ $piece ]]; do
+      found=${BASH_REMATCH[0]}
+      letters=${k:BASH_REMATCH[1]:BASH_REMATCH[2]}
+      text=${text/"$found"/$letters}
+    done
+    echo "$name = $text"
+  fi
+done < sample.txt
+```
+
+## hints
+
+- `[[ $line =~ ^([a-z0-9]+)=(.*)$ ]]` splits a line. The parts land in `BASH_REMATCH[1]` and `BASH_REMATCH[2]`.
+- Keep a pattern with special characters in a variable, and leave it unquoted after `=~`.
+- While the text still holds a `${k:POS:LEN}`, swap the first one for its letters.
+- `${k:3:1}` takes one character from position 3. The numbers can be variables.
+
+## debrief
+
+Slicing letters out of a string is one of the most common ways to hide a command in shell malware. The quick way to read it is to run it with `eval`, which is just what its author hopes for. Ten more minutes of parsing keeps you safe.
+
+## check
+
+- case main: Three hidden words
+- case second: Plain text mixed in
+- forbid /\b(eval|source)\b/: Do not run the sample. Read it as text.
+
+@@@ level sh-37
+title: Indicator sheet
+act: 6
+concepts: grep -oE, sort -u, sed
+read: malware-iocs, bash-grep, bash-sed
+
+## brief
+
+Turn an analyst's notes into an indicator sheet. From `notes.txt`, collect:
+
+- `ip`: IPv4 addresses, leaving out any that start with `10.` or `192.168.`
+- `domain`: names ending in `.example`, in lower case
+- `md5`: 32-digit hex hashes, in lower case (a longer hash is not an MD5)
+
+Print each one once, sorted within its group, in that order of groups. Defang addresses and names by turning every `.` into `[.]`. End with `N indicators`.
+
+```text
+ip 198[.]51[.]100[.]7
+domain cdn[.]example
+2 indicators
+```
+
+## files
+
+```file notes.txt
+Sample 0873027b844ae38016b15b5e094e4e73 calls CDN.example and 198.51.100.7.
+Lab machine 192.168.4.9 also resolved cdn.example and mail.relay.example.
+Second run: 0873027B844AE38016B15B5E094E4E73, 203.0.113.12, 198.51.100.7
+SHA-256 for the archive: 562470ccf5f1076038861e1e00291fbe227191037df55c9cd430ad22e30945fe
+```
+
+```file notes.txt case=quiet
+Nothing left the lab. Only 10.0.0.5 and 10.9.8.7 were seen.
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' notes.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+sheet=$(
+  grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' notes.txt | grep -vE '^(10|192\.168)\.' | sort -u | sed 's/\./[.]/g; s/^/ip /'
+  grep -oiE '([a-z0-9-]+\.)+example' notes.txt | tr 'A-Z' 'a-z' | sort -u | sed 's/\./[.]/g; s/^/domain /'
+  grep -oiwE '[0-9a-f]{32}' notes.txt | tr 'A-Z' 'a-z' | sort -u | sed 's/^/md5 /'
+)
+if [[ -n $sheet ]]; then
+  echo "$sheet"
+  echo "$(echo "$sheet" | wc -l) indicators"
+else
+  echo "0 indicators"
+fi
+```
+
+## hints
+
+- `grep -oE` prints only the part that matched.
+- `grep -v` drops lines. Use it on the addresses to leave out the internal ranges.
+- `grep -w` only accepts whole words, so 32 digits inside a longer hash do not count.
+- `tr 'A-Z' 'a-z'` before `sort -u` merges names that differ only by case.
+- `sed 's/^/ip /'` puts a label at the front of each line.
+
+## debrief
+
+Sheets like this feed firewalls and search tools, so duplicates and internal addresses do real harm. Blocking your own gateway because it was in the notes is a mistake people make once.
+
+## check
+
+- case main: Repeats, capitals and a longer hash
+- case quiet: Nothing to report
+
+@@@ level sh-38
+title: Quarantine
+act: 6
+difficulty: boss
+concepts: everything from the lab
+read: malware-static, malware-iocs, bash-functions
+
+## brief
+
+A folder of unknown files needs sorting. The samples are harmless text. `known.txt` lists hashes as `<sha256> <family>`.
+
+For each file in `inbox/`, in name order, work out a score:
+
+- 50 if its SHA-256 is in `known.txt`
+- 30 if it holds a run of 40 or more Base64 characters (`A-Z a-z 0-9 + /`)
+- 20 if it mentions a name ending in `.example`
+- 20 if its name has a double ending: `.pdf`, `.docx` or `.jpg`, then another ending
+
+Print a line for each file, with the family in brackets when it is known:
+
+```text
+invoice.pdf.txt 120 quarantine (cratefly)
+meeting notes.txt 0 keep
+```
+
+The action is `quarantine` from 50, `review` from 20, otherwise `keep`. **Move** quarantined files into `vault/`, which may not exist yet, adding `.locked` to the name. End with `N quarantined, M to review`.
+
+Leave `known.txt` and the other files alone. File names can contain spaces.
+
+## files
+
+```file known.txt
+b2583b4b36d7fef66bc1e4a44c058f92c2ce8b92cccffebb644fc0039ee88ac1 cratefly
+50a13a43553708758c7f0ac54dcc9f901a01c97029c89e02e47d5c790522fccb dustmoth
+```
+
+```file inbox/invoice.pdf.txt
+Invoice 1042
+blob=dGhpcyB0ZXh0IGlzIG9ubHkgaGVyZSB0byBiZSBsb25nIGVub3VnaA==
+ask billing.example
+```
+
+```file "inbox/meeting notes.txt"
+Room 4 at ten. Bring the rota.
+```
+
+```file inbox/run.txt
+settings=dGhpcyB0ZXh0IGlzIG9ubHkgaGVyZSB0byBiZSBsb25nIGVub3VnaA==
+```
+
+```file inbox/links.txt
+See wiki.example for the guide.
+```
+
+```file inbox/holiday.jpg.txt case=second
+dGhpcyB0ZXh0IGlzIG9ubHkgaGVyZSB0byBiZSBsb25nIGVub3VnaA==
+```
+
+```file inbox/all.txt case=second
+plain
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+for path in inbox/*; do
+  name=${path##*/}
+  hash=$(sha256sum "$path" | cut -d' ' -f1)
+  echo "$name $hash"
+done
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+declare -A family
+while read -r hash name; do
+  family[$hash]=$name
+done < known.txt
+
+quarantined=0 review=0
+mkdir -p vault
+for path in inbox/*; do
+  name=${path##*/}
+  hash=$(sha256sum "$path" | cut -d' ' -f1)
+  known=${family[$hash]:-}
+  score=0
+  [[ -n $known ]] && score=$((score + 50))
+  grep -qE '[A-Za-z0-9+/]{40}' "$path" && score=$((score + 30))
+  grep -qE '[A-Za-z0-9-]+\.example' "$path" && score=$((score + 20))
+  [[ $name =~ \.(pdf|docx|jpg)\.[^.]+$ ]] && score=$((score + 20))
+
+  action=keep
+  if ((score >= 50)); then
+    action=quarantine
+    quarantined=$((quarantined + 1))
+    mv "$path" "vault/$name.locked"
+  elif ((score >= 20)); then
+    action=review
+    review=$((review + 1))
+  fi
+  echo "$name $score $action${known:+ ($known)}"
+done
+echo "$quarantined quarantined, $review to review"
+```
+
+```bash tail
+echo "--- after"
+find inbox vault -type f | sort
+```
+
+## hints
+
+- Load `known.txt` into an associative array first: hash to family.
+- `grep -q` prints nothing and only sets the exit status, which suits `&&`.
+- `[[ $name =~ \.(pdf|docx|jpg)\.[^.]+$ ]]` finds a double ending.
+- `mkdir -p vault` succeeds even if the folder exists.
+- `${known:+ ($known)}` adds the brackets only when there is a family.
+- Quote every path. One of the names has a space in it.
+
+## debrief
+
+Real mail gateways work on the same lines: known hashes first, then clues that add up. Moving a file and renaming it so that nothing opens it by accident is what quarantine means. Nobody deletes evidence.
+
+## check
+
+- case main: Four files, one known
+- case second: Two more files
+
+@@@ level sh-16
+title: Quote everything
+act: 7
+concepts: word splitting, globs, "$f", --
+read: bash-quoting, vuln-shell-quoting
+
+## brief
+
+The nightly job copies every report into `backup/`. It was written with `for f in $(ls reports)` and unquoted variables, so the file `q1 summary.txt` becomes two words, and a name with `*` in it expands to other files.
+
+Rewrite it so every file is copied under its exact name and reported as `copied <name>`. Loop over the glob `reports/*` and quote every variable. The checker lists `backup/` afterwards.
+
+## files
+
+```file "reports/q1 summary.txt"
+Q1 numbers
+```
+
+```file reports/q2.txt
+Q2 numbers
+```
+
+```file "reports/[draft] q3.txt" case=nasty
+draft
+```
+
+```file reports/*.txt case=nasty
+literal star
+```
+
+```file reports/-v case=nasty
+dash
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+mkdir -p backup
+for f in $(ls reports); do
+  cp reports/$f backup/
+  echo "copied $f"
+done
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+mkdir -p backup
+for f in reports/*; do
+  [ -e "$f" ] || continue
+  name=${f#reports/}
+  cp -- "$f" "backup/$name"
+  echo "copied $name"
+done
+```
+
+```bash tail
+echo "--- backup/"
+ls backup
+```
+
+## hints
+
+- `for f in reports/*` hands you each path as one word, spaces and all.
+- Quote every use: `cp -- "$f" "backup/$name"`. `--` tells `cp` that nothing after it is an option, which matters for a file called `-v`.
+- `${f#reports/}` strips the folder prefix to get the bare name.
+- `[ -e "$f" ] || continue` skips the literal `reports/*` you get when the folder is empty.
+
+## debrief
+
+Unquoted expansion turns file names into code: spaces split them, `*` and `[` expand them, and a leading `-` turns them into options. The same bug in a cleanup script (`rm $f`) has deleted far more than intended. ShellCheck (SC2086, SC2045) flags every case in this level.
+
+## check
+
+- case main: Spaces in names
+- case nasty: Brackets, stars and dashes
+- forbid /\$\(ls/: Loop over a glob instead of parsing ls.
+
+@@@ level sh-17
+title: Eval is evil
+act: 7
+concepts: eval, input validation, printf
+read: bash-quoting, vuln-command-injection
+
+## brief
+
+`greet.sh NAME` is run by a web hook with a name taken from a form. It uses `eval`, so the name is executed as code: `x; cat secrets.txt` prints the secrets file. Try it with **Run**.
+
+Rewrite the script:
+
+- accept only names of 1 to 32 letters, digits, `_` or `-`; anything else prints `invalid name` and exits with status 1
+- print `Hello, NAME` with `printf`, never `eval`
+
+## files
+
+```file secrets.txt
+DB_PASSWORD=Sup3rS3cretDBpass
+```
+
+```args case=main
+x; cat secrets.txt
+```
+
+```args case=normal
+ana_ruiz
+```
+
+```args case=subshell
+$(cat secrets.txt)
+```
+
+```args case=empty
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+# greet.sh NAME
+eval "echo Hello, $1"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+name=$1
+if [[ ! $name =~ ^[A-Za-z0-9_-]{1,32}$ ]]; then
+  echo "invalid name"
+  exit 1
+fi
+printf 'Hello, %s\n' "$name"
+```
+
+## hints
+
+- `[[ $name =~ ^[A-Za-z0-9_-]{1,32}$ ]]` is true only when the whole name matches.
+- `printf 'Hello, %s\n' "$name"` prints the value as data; nothing in it is run.
+- An empty name fails the `{1,32}` length rule.
+
+## debrief
+
+`eval` with any outside input is command injection (CWE-78) waiting to happen; so are `bash -c "$input"`, backticks and unquoted `$( )`. Validate against an allow-list, and pass values as arguments or `printf` data rather than splicing them into code.
+
+## check
+
+- case main: An injection attempt
+- case normal: A normal name
+- case subshell: Command substitution
+- case empty: No name
+- forbid /\beval\b/: Remove eval entirely.
+
+@@@ level sh-18
+title: Safe temp files
+act: 7
+concepts: mktemp, trap, cleanup
+read: bash-tempfiles, vuln-tempfiles
+
+## brief
+
+This report job writes its working data to `/tmp/report.txt`. A fixed name in a shared folder is a gift to a local attacker: they can create that file (or a symlink with that name) first and read, or redirect, what you write.
+
+Keep the output identical, but:
+
+- create the working file with `mktemp`
+- remove it on exit with `trap 'rm -f "$tmp"' EXIT`
+
+The report lists failed logins per user, busiest first:
+
+```text
+root 3
+oracle 1
+```
+
+## files
+
+```file auth.log
+Mar 14 02:13:05 web01 sshd[2201]: Failed password for root from 203.0.113.9 port 52144 ssh2
+Mar 14 02:13:09 web01 sshd[2203]: Failed password for invalid user oracle from 203.0.113.9 port 52150 ssh2
+Mar 14 02:13:12 web01 sshd[2205]: Failed password for root from 203.0.113.9 port 52162 ssh2
+Mar 14 02:14:02 web01 sshd[2210]: Failed password for root from 198.51.100.23 port 40022 ssh2
+Mar 14 02:16:44 web01 sshd[2240]: Accepted password for deploy from 192.0.2.44 port 1022 ssh2
+```
+
+```file auth.log case=other
+Mar 15 01:00:00 web01 sshd[1]: Failed password for invalid user admin from 192.0.2.9 port 1 ssh2
+Mar 15 01:00:01 web01 sshd[2]: Failed password for invalid user admin from 192.0.2.9 port 2 ssh2
+Mar 15 01:00:02 web01 sshd[3]: Failed password for deploy from 192.0.2.9 port 3 ssh2
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+grep "Failed password" auth.log | sed -E 's/.*Failed password for (invalid user )?([^ ]+) .*/\2/' > /tmp/report.txt
+sort /tmp/report.txt | uniq -c | sort -k1,1nr -k2,2 | awk '{print $2, $1}'
+rm /tmp/report.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+grep "Failed password" auth.log | sed -E 's/.*Failed password for (invalid user )?([^ ]+) .*/\2/' > "$tmp"
+sort "$tmp" | uniq -c | sort -k1,1nr -k2,2 | awk '{print $2, $1}'
+```
+
+## hints
+
+- `tmp=$(mktemp)` creates a new, uniquely named file only you can read, and stores its path.
+- `trap 'rm -f "$tmp"' EXIT` runs the clean-up however the script ends, even after an error.
+- Use `"$tmp"` everywhere the old script used `/tmp/report.txt`.
+
+## debrief
+
+Predictable temp names (CWE-377) have given local attackers root more than once, through symlink tricks against scripts run by root. `mktemp` creates the file atomically with a random name and private permissions; `trap ... EXIT` makes sure it is gone afterwards.
+
+## check
+
+- case main: The sample log
+- case other: Another night
+- require /mktemp/: Create the working file with mktemp.
+- require /trap\s/: Clean up with trap ... EXIT.
+- forbid /\/tmp\/report/: Do not use the fixed name /tmp/report.txt.
+
 @@@ level sh-20
 title: Persistence hunt
-act: 4
+act: 7
 difficulty: boss
 concepts: everything so far
 read: linux-persistence, bash-find, bash-awk

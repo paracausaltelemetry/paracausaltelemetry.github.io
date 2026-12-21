@@ -7,7 +7,7 @@ import { initCommandPalette } from "../js/command-palette.js?v=search5";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
-import { highlightAllIn, highlightElement } from "../js/highlight.js?v=276fa973";
+import { highlightAllIn, highlightElement } from "../js/highlight.js?v=bp2";
 
 const DATA_V = document.querySelector("script[data-data-version]")?.dataset.dataVersion || "1";
 const TRACK_OF = { py: "python", sh: "bash", ps: "powershell" };
@@ -80,7 +80,7 @@ const fill = (node, ...children) => node.replaceChildren(...children.filter(Bool
 const setStatus = (text, kind = "") => { els.status.textContent = text; els.status.dataset.kind = kind; };
 
 /* ---------- unlocking and the map ---------- */
-const isUnlocked = (track, index) => state.unlocked || index === 0 || Boolean(state.solved[track.levels[index - 1]?.id]);
+const isUnlocked = (track, index) => state.unlocked || index === 0 || Boolean(state.solved[track.levels[index].id] || state.solved[track.levels[index - 1].id]);
 const solvedCount = (trackId) => Object.keys(state.solved).filter((id) => trackOfLevel(id) === trackId).length;
 
 const refreshProgress = () => {
@@ -317,7 +317,7 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp1", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp2", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };

@@ -416,9 +416,741 @@ Real log parsing is mostly this: find a fixed marker, then cut the variable part
 
 - case main: Parses every kind of line
 
+@@@ level py-25
+title: Heartbeat
+act: 2
+concepts: for, range(), the % operator, elif
+read: python-basics
+
+## brief
+
+A monitor ticks once a second. Write `heartbeat(n)`, which **returns a list** with one word per tick from 1 to `n`:
+
+- `"scan"` when the tick divides by 3
+- `"report"` when it divides by 5
+- `"scan+report"` when it divides by both
+- the tick itself, as text, otherwise
+
+## starter
+
+```python starter
+def heartbeat(n):
+    ticks = []
+    for tick in range(1, n):
+        ticks.append(str(tick))
+    return ticks
+```
+
+## solution
+
+```python solution
+def heartbeat(n):
+    ticks = []
+    for tick in range(1, n + 1):
+        if tick % 15 == 0:
+            ticks.append("scan+report")
+        elif tick % 3 == 0:
+            ticks.append("scan")
+        elif tick % 5 == 0:
+            ticks.append("report")
+        else:
+            ticks.append(str(tick))
+    return ticks
+```
+
+```python tail
+print(" ".join(heartbeat(15)))
+print(heartbeat(1), heartbeat(0))
+print(heartbeat(30)[-1], len(heartbeat(30)))
+```
+
+## hints
+
+- `tick % 3 == 0` is true when `tick` divides by 3 with nothing left over.
+- `range(1, n)` stops **before** `n`. You need one more.
+- Test the "both" case first. An `elif` chain stops at the first match.
+
+## debrief
+
+This is FizzBuzz, the best known interview warm-up. It checks three things: loop bounds, the remainder operator and the order of your conditions.
+
+## check
+
+- case main: 1, 15 and 30 ticks
+
+@@@ level py-26
+title: Mirror match
+act: 2
+concepts: string methods, slicing, bool
+read: python-strings
+
+## brief
+
+Write `is_mirror(text)`. It returns `True` when the text reads the same in both directions, looking only at letters and digits and ignoring case.
+
+`"Was it a rat I saw?"` is a mirror. `"beacon"` is not. Text with no letters or digits counts as a mirror.
+
+## starter
+
+```python starter
+def is_mirror(text):
+    return text == text[::-1]
+```
+
+## solution
+
+```python solution
+def is_mirror(text):
+    clean = [c for c in text.lower() if c.isalnum()]
+    return clean == clean[::-1]
+```
+
+```python tail
+for text in ["level", "beacon", "Was it a rat I saw?", "10.0.0.01", "10.0.0.1", "", "?!", "Ab"]:
+    print(repr(text), is_mirror(text))
+```
+
+## hints
+
+- `text[::-1]` is the text reversed.
+- `c.isalnum()` is true for letters and digits.
+- Clean the text first, then compare it with its reverse.
+
+## debrief
+
+Normalise first, then compare. The same habit matters in security checks: a filter that compares raw text is easy to dodge with a capital letter or an extra dot.
+
+## check
+
+- case main: Eight strings, two of them awkward
+
+@@@ level py-27
+title: What changed?
+act: 2
+concepts: sets, union, difference, sorted()
+read: python-collections
+
+## brief
+
+Two network scans, one host per line: `monday.txt` and `friday.txt`. A host can appear more than once.
+
+Print what changed, with each list sorted alphabetically and joined by commas:
+
+```text
+new: cam07
+gone: hr-old
+same: 2
+```
+
+Print `none` when a list is empty.
+
+## files
+
+```file monday.txt
+web01
+db01
+hr-old
+web01
+```
+
+```file friday.txt
+db01
+web01
+cam07
+```
+
+```file monday.txt case=same
+db01
+web01
+```
+
+```file friday.txt case=same
+web01
+db01
+db01
+```
+
+```file monday.txt case=many
+a1
+b2
+c3
+```
+
+```file friday.txt case=many
+z9
+c3
+k4
+d5
+```
+
+## starter
+
+```python starter
+with open("monday.txt") as f:
+    monday = f.read().split()
+with open("friday.txt") as f:
+    friday = f.read().split()
+
+print("same:", len(monday))
+```
+
+## solution
+
+```python solution
+def read_hosts(path):
+    with open(path) as f:
+        return set(f.read().split())
+
+
+monday = read_hosts("monday.txt")
+friday = read_hosts("friday.txt")
+
+print("new:", ", ".join(sorted(friday - monday)) or "none")
+print("gone:", ", ".join(sorted(monday - friday)) or "none")
+print("same:", len(monday & friday))
+```
+
+## hints
+
+- `set(items)` drops duplicates.
+- `friday - monday` is everything in Friday's set that is not in Monday's.
+- `a & b` is what both sets share.
+- `", ".join(sorted(x)) or "none"` handles the empty case: an empty string is false.
+
+## debrief
+
+Set operations turn "what changed?" into one line. They are also fast: looking up one item in a set takes the same time however large the set is, while a list has to be searched from the start.
+
+## check
+
+- case main: Monday to Friday
+- case same: Nothing changed
+- case many: Several new hosts
+
+@@@ level py-28
+title: Triage order
+act: 2
+concepts: sorted(), key=, lambda, tuples
+read: python-collections, python-functions
+
+## brief
+
+Write `triage(alerts)`. Each alert is a dict with `host`, `severity` and `age` (minutes). Return a **new** list sorted by:
+
+1. severity: `critical`, `high`, `medium`, then `low`
+2. age, oldest first
+3. host, alphabetically
+
+Leave the original list as it was.
+
+## starter
+
+```python starter
+def triage(alerts):
+    alerts.sort(key=lambda a: a["severity"])
+    return alerts
+```
+
+## solution
+
+```python solution
+RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+
+
+def triage(alerts):
+    return sorted(alerts, key=lambda a: (RANK[a["severity"]], -a["age"], a["host"]))
+```
+
+```python tail
+_alerts = [
+    {"host": "web02", "severity": "low", "age": 400},
+    {"host": "db01", "severity": "high", "age": 12},
+    {"host": "web01", "severity": "critical", "age": 3},
+    {"host": "app01", "severity": "high", "age": 45},
+    {"host": "aaa01", "severity": "high", "age": 12},
+    {"host": "vpn01", "severity": "medium", "age": 9},
+    {"host": "hr01", "severity": "critical", "age": 30},
+]
+_before = [a["host"] for a in _alerts]
+for a in triage(_alerts):
+    print(f"{a['severity']:<9}{a['age']:>4}  {a['host']}")
+print("original untouched:", _before == [a["host"] for a in _alerts])
+print(triage([]))
+```
+
+## hints
+
+- Alphabetical order puts `critical` before `high` but `low` before `medium`. Map each word to a number.
+- A key can be a tuple. Python compares the first items, then the second, and so on.
+- `-a["age"]` turns ascending order into descending.
+- `sorted()` returns a new list. `.sort()` changes the list you were given.
+
+## debrief
+
+Sorting by a tuple key is the standard way to break ties. Changing a list that belongs to the caller is a side effect: it works today and surprises someone later.
+
+## check
+
+- case main: Seven alerts and an empty list
+
+@@@ level py-29
+title: Only the useful parts
+act: 2
+concepts: list and dict comprehensions, nested data
+read: python-collections
+
+## brief
+
+`hosts` is already defined for you: a list of dicts, each with a `name` and a list of `ports`. Using **comprehensions**, build:
+
+- `exposed`: names of hosts with port 23 or 3389 open, in the original order
+- `every_port`: every open port across all hosts, once each, sorted
+- `by_name`: a dict of host name to number of open ports, leaving out hosts with none
+
+The checker prints all three.
+
+## starter
+
+```python starter
+hosts = [
+    {"name": "web01", "ports": [80, 443]},
+    {"name": "old01", "ports": [23, 80]},
+    {"name": "lab01", "ports": []},
+    {"name": "win01", "ports": [445, 3389, 5985]},
+]
+RISKY = {23, 3389}
+
+exposed = []
+every_port = []
+by_name = {}
+```
+
+## solution
+
+```python solution
+hosts = [
+    {"name": "web01", "ports": [80, 443]},
+    {"name": "old01", "ports": [23, 80]},
+    {"name": "lab01", "ports": []},
+    {"name": "win01", "ports": [445, 3389, 5985]},
+]
+RISKY = {23, 3389}
+
+exposed = [h["name"] for h in hosts if any(p in RISKY for p in h["ports"])]
+every_port = sorted({p for h in hosts for p in h["ports"]})
+by_name = {h["name"]: len(h["ports"]) for h in hosts if h["ports"]}
+```
+
+```python tail
+print(exposed)
+print(every_port)
+print(by_name)
+```
+
+## hints
+
+- The shape is `[what for item in items if test]`.
+- `any(p in RISKY for p in h["ports"])` is true if at least one port is risky.
+- Two `for` parts read left to right, like nested loops: `for h in hosts for p in h["ports"]`.
+- Curly brackets with `key: value` make a dict. Without the colon they make a set.
+
+## debrief
+
+A comprehension says what you want rather than how to loop. If it needs more than two `for` or `if` parts, write a normal loop: the next reader will thank you.
+
+## check
+
+- case main: All three collections
+- require /for .+ in .+[\]})]/: Use comprehensions rather than filling the lists in by hand.
+
+@@@ level py-30
+title: Bad input
+act: 2
+concepts: try, except, raise, ValueError
+read: python-errors
+
+## brief
+
+Write `parse_port(text)`:
+
+- return the port as a whole number when `text` holds one from 1 to 65535 (spaces around it are fine)
+- otherwise **raise** `ValueError` with the message `bad port: <text>`, showing the text with `!r`
+
+Then write `parse_all(items)`. It returns two lists: the good ports, and the error messages. One bad item must not stop the rest.
+
+## starter
+
+```python starter
+def parse_port(text):
+    return int(text)
+
+
+def parse_all(items):
+    ports = []
+    errors = []
+    for item in items:
+        ports.append(parse_port(item))
+    return ports, errors
+```
+
+## solution
+
+```python solution
+def parse_port(text):
+    try:
+        port = int(text)
+    except ValueError:
+        raise ValueError(f"bad port: {text!r}") from None
+    if not 1 <= port <= 65535:
+        raise ValueError(f"bad port: {text!r}")
+    return port
+
+
+def parse_all(items):
+    ports = []
+    errors = []
+    for item in items:
+        try:
+            ports.append(parse_port(item))
+        except ValueError as error:
+            errors.append(str(error))
+    return ports, errors
+```
+
+```python tail
+print(parse_port(" 443 "))
+for _bad in ["0", "65536", "ssh", ""]:
+    try:
+        print("no error for", repr(_bad), parse_port(_bad))
+    except ValueError as _error:
+        print(_error)
+_ports, _errors = parse_all(["22", "http", "8080", "-1", "65535"])
+print(_ports)
+print(_errors)
+```
+
+## hints
+
+- `int("ssh")` already raises `ValueError`, but with a different message. Catch it and raise your own.
+- `f"{text!r}"` shows the text in quotes, so an empty string is visible.
+- Check the range after converting.
+- In `parse_all`, put the `try` **inside** the loop.
+
+## debrief
+
+Raise an error where the problem is found. Catch it where you know what to do about it. A bare `except:` also hides typos and Ctrl+C, so always name the error you expect.
+
+## check
+
+- case main: Good, bad and borderline ports
+- forbid /except\s*:/: Name the exception you catch: a bare except hides real bugs.
+
+@@@ level py-31
+title: Balanced
+act: 2
+concepts: stacks, append(), pop(), dicts
+read: python-structures
+
+## brief
+
+A detection rule is broken if its brackets do not match. Write `first_problem(rule)`:
+
+- return `None` when every `(`, `[` and `{` is closed by the right partner, in the right order
+- otherwise return the **position** (from 0) of the first bracket that breaks the rule
+- if the text ends with brackets still open, return the position of the **last** one opened
+
+Ignore all other characters.
+
+## starter
+
+```python starter
+PAIRS = {")": "(", "]": "[", "}": "{"}
+
+
+def first_problem(rule):
+    stack = []
+    for position, char in enumerate(rule):
+        pass
+    return None
+```
+
+## solution
+
+```python solution
+PAIRS = {")": "(", "]": "[", "}": "{"}
+
+
+def first_problem(rule):
+    stack = []
+    for position, char in enumerate(rule):
+        if char in PAIRS.values():
+            stack.append((char, position))
+        elif char in PAIRS:
+            if not stack or stack[-1][0] != PAIRS[char]:
+                return position
+            stack.pop()
+    return stack[-1][1] if stack else None
+```
+
+```python tail
+for rule in ["(port == 22)", "a[1] and (b or {c})", "(a or b", "a)", "(a]", "([)]", "((x)", "", "no brackets"]:
+    print(repr(rule), first_problem(rule))
+```
+
+## hints
+
+- A list works as a stack: `append()` pushes, `pop()` takes the newest item off.
+- Push every opening bracket along with its position.
+- A closing bracket must match the item on top. If the stack is empty, that is a problem too.
+- After the loop, anything left on the stack was never closed.
+
+## debrief
+
+Last in, first out. Stacks sit behind undo buttons, function calls and every parser. Any time you meet nested pairs, reach for one.
+
+## check
+
+- case main: Nine rules, some broken
+
+@@@ level py-32
+title: Folders in folders
+act: 2
+concepts: recursion, base case, isinstance()
+read: python-recursion
+
+## brief
+
+`tree` is a nested dict. A value is either a file size in bytes (a number) or another folder (a dict). Write two functions:
+
+- `total_size(tree)`: the bytes in this folder and everything below it
+- `find_paths(tree, ending)`: a sorted list of full paths, joined with `/`, whose names end with `ending`
+
+Folders can be any depth, so the functions should call themselves.
+
+## starter
+
+```python starter
+def total_size(tree):
+    total = 0
+    for name, item in tree.items():
+        total += item
+    return total
+
+
+def find_paths(tree, ending, prefix=""):
+    return []
+```
+
+## solution
+
+```python solution
+def total_size(tree):
+    total = 0
+    for item in tree.values():
+        total += total_size(item) if isinstance(item, dict) else item
+    return total
+
+
+def find_paths(tree, ending, prefix=""):
+    found = []
+    for name, item in tree.items():
+        path = prefix + name
+        if isinstance(item, dict):
+            found.extend(find_paths(item, ending, path + "/"))
+        elif name.endswith(ending):
+            found.append(path)
+    return sorted(found)
+```
+
+```python tail
+_tree = {
+    "readme.txt": 120,
+    "www": {
+        "index.php": 900,
+        "uploads": {"cat.jpg": 48000, "cat.jpg.php": 310, "old": {"x.php": 15}},
+        "empty": {},
+    },
+    "etc": {"app.conf": 75},
+}
+print(total_size(_tree), total_size({}))
+print(find_paths(_tree, ".php"))
+print(find_paths(_tree, ".conf"), find_paths(_tree, ".exe"))
+```
+
+## hints
+
+- The base case is a number: there is nothing further down. The recursive case is a dict.
+- `isinstance(item, dict)` tells you which one you have.
+- Pass the path so far down in `prefix`, and add `/` when you step into a folder.
+- `list.extend()` adds every item from another list.
+
+## debrief
+
+A recursive function needs two things: a case that stops, and a call on something smaller. File systems, JSON and process trees all have this shape.
+
+## check
+
+- case main: A tree four levels deep
+
+@@@ level py-33
+title: Halve it
+act: 2
+concepts: binary search, while, //
+read: python-structures
+
+## brief
+
+`times` is a sorted list of numbers with millions of entries, so reading all of it is too slow. Write `first_at_or_after(times, start)`:
+
+- return the **index** of the first value that is `>= start`
+- return `len(times)` if there is none
+
+Use a binary search: look at the middle, throw away half, repeat. The checker counts how many items you look at and allows 25.
+
+## starter
+
+```python starter
+def first_at_or_after(times, start):
+    for index in range(len(times)):
+        if times[index] >= start:
+            return index
+    return len(times)
+```
+
+## solution
+
+```python solution
+def first_at_or_after(times, start):
+    low, high = 0, len(times)
+    while low < high:
+        middle = (low + high) // 2
+        if times[middle] < start:
+            low = middle + 1
+        else:
+            high = middle
+    return low
+```
+
+```python tail
+class _Counted:
+    """Behaves like a sorted list of even numbers and counts each look."""
+
+    def __init__(self, size):
+        self.size = size
+        self.looks = 0
+
+    def __len__(self):
+        return self.size
+
+    def __getitem__(self, index):
+        self.looks += 1
+        if self.looks > 60:
+            raise RuntimeError("too many looks: use a binary search")
+        if not 0 <= index < self.size:
+            raise IndexError("list index out of range")
+        return index * 2
+
+
+for _start in [0, 7, 8, 1_999_998, 1_999_999, 5_000_000]:
+    _times = _Counted(1_000_000)
+    print(_start, first_at_or_after(_times, _start), "within 25 looks:", _times.looks <= 25)
+print(first_at_or_after([], 5), first_at_or_after([3, 3, 3], 3), first_at_or_after([1, 4, 4, 9], 4))
+```
+
+## hints
+
+- Keep two markers, `low` and `high`. The answer is always between them.
+- If the middle value is too small, the answer is after it: `low = middle + 1`.
+- Otherwise the middle could be the answer, so keep it: `high = middle`.
+- When the markers meet, that is the answer.
+
+## debrief
+
+A million entries take about 20 looks instead of a million. Python ships this as `bisect.bisect_left`, which is what you should use at work. Knowing how it works is what lets you spot where it fits.
+
+## check
+
+- case main: A million entries, 25 looks
+
+@@@ level py-34
+title: Three bugs
+act: 2
+concepts: debugging, default arguments, edge cases
+read: python-errors, python-functions
+
+## brief
+
+A colleague wrote this module and went on leave. The code runs, but it is wrong. Fix it so that it does what the docstrings say:
+
+- `average` of an empty list should be `0`
+- `add_tag` must not share tags between calls
+- `chunks` must not lose the end of the list
+
+Change as little as you can.
+
+## starter
+
+```python starter
+def average(numbers):
+    """Mean of the numbers, or 0 for an empty list."""
+    return sum(numbers) / len(numbers)
+
+
+def add_tag(tag, tags=[]):
+    """Return a list of tags with one more added. A new list by default."""
+    tags.append(tag)
+    return tags
+
+
+def chunks(items, size):
+    """Split items into lists of at most size items."""
+    return [items[i:i + size] for i in range(0, len(items) - size, size)]
+```
+
+## solution
+
+```python solution
+def average(numbers):
+    """Mean of the numbers, or 0 for an empty list."""
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+
+def add_tag(tag, tags=None):
+    """Return a list of tags with one more added. A new list by default."""
+    return [*(tags or []), tag]
+
+
+def chunks(items, size):
+    """Split items into lists of at most size items."""
+    return [items[i:i + size] for i in range(0, len(items), size)]
+```
+
+```python tail
+print(average([2, 4, 9]), average([]))
+print(add_tag("phishing"), add_tag("c2"), add_tag("c2", ["old"]))
+print(chunks([1, 2, 3, 4, 5], 2), chunks([1, 2, 3, 4], 2), chunks([], 3), chunks([1], 5))
+```
+
+## hints
+
+- What is `sum([]) / len([])`? Handle the empty list first.
+- A default value is created **once**, when the function is defined. Every call shares that one list.
+- The usual fix is `tags=None`, then build a new list inside.
+- Work through `range(0, len(items) - size, size)` by hand with five items and a size of 2.
+
+## debrief
+
+Empty input, shared mutable defaults and off-by-one ranges: three of the most common Python bugs. When code misbehaves, find the smallest input that shows the problem before you change anything.
+
+## check
+
+- case main: Each function, with edge cases
+
 @@@ level py-07
 title: Count the failures
-act: 2
+act: 3
 concepts: open(), with, reading files line by line
 read: python-files
 
@@ -504,7 +1236,7 @@ print(f"{count} failed logins")
 
 @@@ level py-08
 title: Who knocked?
-act: 2
+act: 3
 concepts: re module, sets, sorted() with a key, ipaddress
 read: python-regex, python-ipaddress
 
@@ -594,7 +1326,7 @@ Sorting IPs as text is a small bug that produces confusing reports. `ipaddress` 
 
 @@@ level py-09
 title: Brute force
-act: 2
+act: 3
 concepts: collections.Counter, most_common(), thresholds
 read: python-collections, python-regex
 
@@ -711,7 +1443,7 @@ Fixed thresholds are the simplest detection rule and the easiest to evade: an at
 
 @@@ level py-10
 title: Stale admins
-act: 2
+act: 3
 concepts: csv.DictReader, datetime.date, timedelta
 read: python-csv, python-datetime
 
@@ -817,7 +1549,7 @@ Dormant admin accounts and admins without MFA are two of the findings that turn 
 
 @@@ level py-11
 title: Console logins
-act: 2
+act: 3
 concepts: json, nested dictionaries, dict.get()
 read: python-json
 
@@ -904,7 +1636,7 @@ A successful console login without MFA, followed minutes later by `CreateAccessK
 
 @@@ level py-12
 title: Burst
-act: 2
+act: 3
 concepts: datetime.strptime(), timedelta, sliding windows
 read: python-datetime
 
@@ -1031,9 +1763,984 @@ This "N events in T seconds" pattern is the core of rate-based detection everywh
 - case edges: Exactly 60 seconds, and a near miss
 - case slow: A slow, patient attacker
 
+@@@ level py-35
+title: Your first class
+act: 4
+concepts: class, __init__, self, methods
+read: python-classes
+
+## brief
+
+A class bundles data with the functions that work on it. Write a class `Host`:
+
+- `Host(name)` sets `name`, an empty list `ports` and `risk` at `0`
+- `open_port(port)` adds a port once (opening it again changes nothing) and adds 10 to `risk`, or 40 for ports 23 and 3389
+- `summary()` returns text like `web01: 2 ports, risk 50`
+
+## starter
+
+```python starter
+class Host:
+    def __init__(self, name):
+        self.name = name
+
+    def open_port(self, port):
+        pass
+
+    def summary(self):
+        return self.name
+```
+
+## solution
+
+```python solution
+class Host:
+    RISKY = {23, 3389}
+
+    def __init__(self, name):
+        self.name = name
+        self.ports = []
+        self.risk = 0
+
+    def open_port(self, port):
+        if port in self.ports:
+            return
+        self.ports.append(port)
+        self.risk += 40 if port in self.RISKY else 10
+
+    def summary(self):
+        return f"{self.name}: {len(self.ports)} ports, risk {self.risk}"
+```
+
+```python tail
+_web = Host("web01")
+_old = Host("old01")
+_web.open_port(80)
+_web.open_port(23)
+_web.open_port(80)
+print(_web.summary())
+print(_web.ports, _web.risk)
+print(_old.summary())
+_old.open_port(3389)
+print(_old.summary(), "|", _web.summary())
+```
+
+## hints
+
+- `__init__` runs when you write `Host("web01")`. Set the starting values there.
+- `self` is the object the method was called on: `self.ports.append(port)`.
+- Create the list inside `__init__`. A list written directly under `class` is shared by every host.
+- Leave `open_port` early if the port is already known.
+
+## debrief
+
+Each object keeps its own state, so two hosts never mix their ports. A class earns its place when several functions keep passing the same data around.
+
+## check
+
+- case main: Two hosts that stay separate
+
+@@@ level py-36
+title: Guarded values
+act: 4
+concepts: @property, setters, validation
+read: python-classes
+
+## brief
+
+Write a class `Alert` that cannot hold bad data:
+
+- `Alert(title, score)` stores both
+- setting `score`, at any time, raises `ValueError("score must be 0 to 100")` if it is outside that range
+- `level` is **read-only** and worked out from the score: `"high"` from 70, `"medium"` from 40, otherwise `"low"`
+
+`alert.score` and `alert.level` are used without brackets.
+
+## starter
+
+```python starter
+class Alert:
+    def __init__(self, title, score):
+        self.title = title
+        self.score = score
+        self.level = "low"
+```
+
+## solution
+
+```python solution
+class Alert:
+    def __init__(self, title, score):
+        self.title = title
+        self.score = score
+
+    @property
+    def score(self):
+        return self._score
+
+    @score.setter
+    def score(self, value):
+        if not 0 <= value <= 100:
+            raise ValueError("score must be 0 to 100")
+        self._score = value
+
+    @property
+    def level(self):
+        if self.score >= 70:
+            return "high"
+        if self.score >= 40:
+            return "medium"
+        return "low"
+```
+
+```python tail
+_a = Alert("Odd login", 40)
+print(_a.title, _a.score, _a.level)
+_a.score = 70
+print(_a.score, _a.level)
+_a.score = 39
+print(_a.level)
+for _bad in (-1, 101):
+    try:
+        _a.score = _bad
+        print("accepted", _bad)
+    except ValueError as _e:
+        print(_e)
+try:
+    Alert("Broken", 500)
+    print("accepted 500")
+except ValueError as _e:
+    print(_e)
+try:
+    _a.level = "high"
+    print("level was changed")
+except AttributeError:
+    print("level is read-only")
+print(_a.score)
+```
+
+## hints
+
+- `@property` above a method lets callers read it without brackets.
+- `@score.setter` marks the method that runs on `alert.score = 5`.
+- Keep the real value under another name, usually `self._score`. Using `self.score` inside its own setter calls itself for ever.
+- A property with no setter is read-only.
+- `self.score = score` in `__init__` goes through the setter too.
+
+## debrief
+
+Validate at the edge of the object and the rest of the code can trust it. Working `level` out each time also means it can never disagree with `score`.
+
+## check
+
+- case main: Valid changes, bad values and a read-only level
+
+@@@ level py-37
+title: Acts like a list
+act: 4
+concepts: __len__, __contains__, __iter__, __eq__, __repr__
+read: python-classes
+
+## brief
+
+Python calls special "dunder" methods when you use `len()`, `in`, `for` and `==`. Write a class `Watchlist` that supports them:
+
+- `Watchlist(items)` keeps each indicator once, in lower case
+- `len(w)`: how many there are
+- `x in w`: true whatever the case of `x`
+- `for x in w`: alphabetical order
+- `w1 == w2`: true when they hold the same indicators
+- `w1 + w2`: a new `Watchlist` with both
+- `repr(w)`: `Watchlist(3 items)`
+
+## starter
+
+```python starter
+class Watchlist:
+    def __init__(self, items=()):
+        self.items = list(items)
+
+    def __len__(self):
+        return len(self.items)
+```
+
+## solution
+
+```python solution
+class Watchlist:
+    def __init__(self, items=()):
+        self.items = {item.lower() for item in items}
+
+    def __len__(self):
+        return len(self.items)
+
+    def __contains__(self, item):
+        return item.lower() in self.items
+
+    def __iter__(self):
+        return iter(sorted(self.items))
+
+    def __eq__(self, other):
+        return isinstance(other, Watchlist) and self.items == other.items
+
+    def __add__(self, other):
+        return Watchlist(self.items | other.items)
+
+    def __repr__(self):
+        return f"Watchlist({len(self)} items)"
+```
+
+```python tail
+_a = Watchlist(["Update.example", "cdn.example", "update.EXAMPLE"])
+_b = Watchlist(["mail.example"])
+print(len(_a), "CDN.example" in _a, "other.example" in _a)
+print(list(_a))
+print(_a == Watchlist(["cdn.example", "update.example"]), _a == _b, _a == "text")
+_both = _a + _b
+print(_both, len(_a), len(_b))
+print([x for x in _both])
+print(bool(Watchlist()), bool(_a))
+```
+
+## hints
+
+- A set already keeps each item once.
+- `__contains__(self, item)` is what `item in w` calls.
+- `__iter__` can return `iter(sorted(self.items))`.
+- `__add__` should build a new `Watchlist` and leave both originals alone.
+- Check `isinstance(other, Watchlist)` in `__eq__` before touching `other.items`.
+
+## debrief
+
+With a few dunder methods your class works with `sorted()`, `list()`, `for` and the rest of the language. Objects with a `__len__` of zero are also false in an `if`, which you got for free.
+
+## check
+
+- case main: Every operation
+
+@@@ level py-38
+title: Family of rules
+act: 4
+concepts: inheritance, super(), overriding
+read: python-classes
+
+## brief
+
+`Rule` is the parent class and is finished. Write two children:
+
+- `WordRule(name, word)`: matches when `word` appears in the line, ignoring case
+- `CountRule(name, word, limit)`: a **child of `WordRule`** that matches once it has seen its word in `limit` lines or more. It must keep count between calls.
+
+Then write `run(rules, lines)`, which returns a list of `(line number, rule name)` for every match. Lines count from 1.
+
+`run` should not know which kind of rule it has.
+
+## starter
+
+```python starter
+class Rule:
+    def __init__(self, name):
+        self.name = name
+
+    def matches(self, line):
+        raise NotImplementedError(f"{type(self).__name__} needs matches()")
+
+
+class WordRule(Rule):
+    pass
+
+
+class CountRule(WordRule):
+    pass
+
+
+def run(rules, lines):
+    return []
+```
+
+## solution
+
+```python solution
+class Rule:
+    def __init__(self, name):
+        self.name = name
+
+    def matches(self, line):
+        raise NotImplementedError(f"{type(self).__name__} needs matches()")
+
+
+class WordRule(Rule):
+    def __init__(self, name, word):
+        super().__init__(name)
+        self.word = word.lower()
+
+    def matches(self, line):
+        return self.word in line.lower()
+
+
+class CountRule(WordRule):
+    def __init__(self, name, word, limit):
+        super().__init__(name, word)
+        self.limit = limit
+        self.seen = 0
+
+    def matches(self, line):
+        if not super().matches(line):
+            return False
+        self.seen += 1
+        return self.seen >= self.limit
+
+
+def run(rules, lines):
+    return [(number, rule.name) for number, line in enumerate(lines, 1) for rule in rules if rule.matches(line)]
+```
+
+```python tail
+_lines = ["Login FAILED ana", "login ok ana", "login failed root", "sudo by ana", "LOGIN failed root"]
+_rules = [WordRule("sudo-used", "SUDO"), CountRule("brute-force", "failed", 2)]
+for _hit in run(_rules, _lines):
+    print(_hit)
+print(isinstance(_rules[1], WordRule), issubclass(CountRule, Rule), _rules[1].seen)
+try:
+    run([Rule("bare")], ["x"])
+except NotImplementedError as _e:
+    print(_e)
+```
+
+## hints
+
+- `super().__init__(name)` runs the parent's set-up, so you do not repeat it.
+- `super().matches(line)` reuses the parent's test.
+- `CountRule` needs its own counter, created in `__init__`.
+- `enumerate(lines, 1)` counts from 1.
+
+## debrief
+
+`run` works with any object that has a `name` and a `matches` method, including rules nobody has written yet. That is polymorphism, and it is how real detection engines take plug-ins.
+
+## check
+
+- case main: Two kinds of rule over five lines
+
+@@@ level py-39
+title: Less typing
+act: 4
+concepts: @dataclass, Enum, field()
+read: python-classes
+
+## brief
+
+`@dataclass` writes `__init__`, `__repr__` and `__eq__` for you. `Enum` gives names to a fixed set of values. Build:
+
+- an `Enum` called `Status` with `NEW = 1`, `OPEN = 2`, `CLOSED = 3`
+- a dataclass `Case` with `number` (int), `title` (str), `status` (starts as `Status.NEW`) and `notes` (a list that starts empty)
+- a method `advance()` that moves to the next status and raises `ValueError("already closed")` from `CLOSED`
+
+## starter
+
+```python starter
+from dataclasses import dataclass, field
+from enum import Enum
+
+
+class Status(Enum):
+    NEW = 1
+
+
+@dataclass
+class Case:
+    number: int
+    title: str
+```
+
+## solution
+
+```python solution
+from dataclasses import dataclass, field
+from enum import Enum
+
+
+class Status(Enum):
+    NEW = 1
+    OPEN = 2
+    CLOSED = 3
+
+
+@dataclass
+class Case:
+    number: int
+    title: str
+    status: Status = Status.NEW
+    notes: list = field(default_factory=list)
+
+    def advance(self):
+        if self.status is Status.CLOSED:
+            raise ValueError("already closed")
+        self.status = Status(self.status.value + 1)
+```
+
+```python tail
+_a = Case(7, "Odd login")
+_b = Case(7, "Odd login")
+print(_a == _b, _a.status, _a.status.name)
+_a.notes.append("called ana")
+print(_b.notes)
+_a.advance()
+print(_a)
+_a.advance()
+try:
+    _a.advance()
+except ValueError as _e:
+    print(_e)
+print([s.name for s in Status], Status(2), Status["NEW"].value)
+```
+
+## hints
+
+- Dataclass fields are written `name: type`, with an optional `= default`.
+- A list default needs `field(default_factory=list)`, so that each case gets its own.
+- `Status(2)` looks a member up by value.
+- Compare enum members with `is`.
+
+## debrief
+
+An enum turns a typo such as `"clsoed"` into an error on the spot, rather than a case that silently never closes. Dataclasses do the same for boilerplate: less to type, less to get wrong.
+
+## check
+
+- case main: Equality, separate notes and every status
+
+@@@ level py-40
+title: Always clean up
+act: 4
+concepts: custom exceptions, with, __enter__, __exit__
+read: python-errors, python-classes
+
+## brief
+
+Evidence must be sealed when you finish with it, even if something goes wrong. Write:
+
+- `EvidenceError`, your own exception, a child of `Exception`
+- `EvidenceBag(label)`, for use with `with`:
+  - on entering, print `open <label>` and hand back the bag
+  - `add(item)` stores an item, or raises `EvidenceError("bag is sealed")` once the `with` block has ended
+  - on leaving, print `sealed <label>: <n> items`, even after an error
+  - do not swallow errors from inside the block
+
+## starter
+
+```python starter
+class EvidenceError(Exception):
+    pass
+
+
+class EvidenceBag:
+    def __init__(self, label):
+        self.label = label
+        self.items = []
+
+    def add(self, item):
+        self.items.append(item)
+```
+
+## solution
+
+```python solution
+class EvidenceError(Exception):
+    pass
+
+
+class EvidenceBag:
+    def __init__(self, label):
+        self.label = label
+        self.items = []
+        self.sealed = False
+
+    def __enter__(self):
+        print(f"open {self.label}")
+        return self
+
+    def __exit__(self, kind, error, trace):
+        self.sealed = True
+        print(f"sealed {self.label}: {len(self.items)} items")
+        return False
+
+    def add(self, item):
+        if self.sealed:
+            raise EvidenceError("bag is sealed")
+        self.items.append(item)
+```
+
+```python tail
+with EvidenceBag("A1") as _bag:
+    _bag.add("disk.img")
+    _bag.add("memory.raw")
+try:
+    _bag.add("late.txt")
+except EvidenceError as _e:
+    print("refused:", _e)
+try:
+    with EvidenceBag("B2") as _bag:
+        _bag.add("usb.img")
+        raise OSError("disk unplugged")
+except OSError as _e:
+    print("error reached us:", _e)
+print(issubclass(EvidenceError, Exception))
+```
+
+## hints
+
+- `__enter__` returns whatever goes after `as`.
+- `__exit__(self, kind, error, trace)` always runs. The three values are `None` when all went well.
+- Returning `True` from `__exit__` hides the error. Return `False` or nothing.
+- Set a flag on leaving, and check it in `add`.
+
+## debrief
+
+`with open(...)` works the same way, which is why the file is closed even when your code fails. Your own exception type lets callers catch your errors without catching everyone else's.
+
+## check
+
+- case main: A clean exit, a late item and a crash
+
+@@@ level py-41
+title: One at a time
+act: 4
+concepts: yield, generators, lazy evaluation
+read: python-generators
+
+## brief
+
+A log can be bigger than memory, so handle it one line at a time. Write two **generators**:
+
+- `failures(lines)` yields the user name from each line shaped `FAIL <user>` and skips the rest
+- `batches(items, size)` yields lists of up to `size` items, including a short last one
+
+Neither may read ahead further than it has to: the checker feeds them an endless source.
+
+## starter
+
+```python starter
+def failures(lines):
+    return [line.split()[1] for line in lines if line.startswith("FAIL ")]
+
+
+def batches(items, size):
+    yield list(items)
+```
+
+## solution
+
+```python solution
+def failures(lines):
+    for line in lines:
+        if line.startswith("FAIL "):
+            yield line.split()[1]
+
+
+def batches(items, size):
+    batch = []
+    for item in items:
+        batch.append(item)
+        if len(batch) == size:
+            yield batch
+            batch = []
+    if batch:
+        yield batch
+```
+
+```python tail
+_read = 0
+
+
+def _endless():
+    global _read
+    while True:
+        _read += 1
+        if _read > 500:
+            raise RuntimeError("read too far ahead: use yield")
+        yield f"FAIL user{_read}" if _read % 2 else f"OK user{_read}"
+
+
+_stream = batches(failures(_endless()), 3)
+print(next(_stream))
+print(next(_stream))
+print("lines read:", _read)
+print(list(batches([1, 2, 3, 4, 5], 2)), list(batches([], 2)), list(batches("ab", 2)))
+print(list(failures(["OK ana", "FAIL root", "FAILED x"])))
+```
+
+## hints
+
+- `yield` hands one value to the caller and pauses until the next is wanted.
+- A function with `yield` in it returns a generator. It does not run until you loop over it.
+- Fill a list. When it reaches `size`, yield it and start a **new** list.
+- After the loop, yield what is left, if anything.
+
+## debrief
+
+Generators chain like shell pipes: each stage pulls one item from the stage before. Memory use stays flat whether the log has ten lines or ten billion.
+
+## check
+
+- case main: An endless log, in batches
+- require /yield/: Use yield so that lines are handled one at a time.
+
+@@@ level py-42
+title: Try again
+act: 4
+concepts: decorators, *args, closures
+read: python-decorators
+
+## brief
+
+A decorator wraps a function to add behaviour. Write `retry(times)`, used like this:
+
+```python
+@retry(3)
+def fetch(url):
+    ...
+```
+
+- call the function, and return its result if it works
+- on `ConnectionError`, print `attempt 1 failed: <error>` and try again, up to `times` attempts
+- if the last attempt fails, print its line too, then let the error through
+- any other error goes straight through
+
+Arguments, return value and `__name__` must survive the wrapping.
+
+## starter
+
+```python starter
+from functools import wraps
+
+
+def retry(times):
+    def decorate(function):
+        return function
+    return decorate
+```
+
+## solution
+
+```python solution
+from functools import wraps
+
+
+def retry(times):
+    def decorate(function):
+        @wraps(function)
+        def wrapper(*args, **kwargs):
+            for attempt in range(1, times + 1):
+                try:
+                    return function(*args, **kwargs)
+                except ConnectionError as error:
+                    print(f"attempt {attempt} failed: {error}")
+                    if attempt == times:
+                        raise
+        return wrapper
+    return decorate
+```
+
+```python tail
+_calls = []
+
+
+@retry(3)
+def _fetch(host, port=80):
+    _calls.append(host)
+    if len(_calls) < 3:
+        raise ConnectionError("timed out")
+    return f"{host}:{port} ok"
+
+
+print(_fetch("web01", port=8080))
+print(len(_calls), _fetch.__name__)
+
+
+@retry(2)
+def _down():
+    raise ConnectionError("refused")
+
+
+try:
+    _down()
+except ConnectionError as _e:
+    print("gave up:", _e)
+
+
+@retry(5)
+def _broken():
+    raise KeyError("bug")
+
+
+try:
+    _broken()
+except KeyError as _e:
+    print("not retried:", _e)
+```
+
+## hints
+
+- There are three layers: `retry(times)` returns `decorate`, which returns `wrapper`.
+- `wrapper(*args, **kwargs)` accepts anything and passes it on.
+- `return function(*args, **kwargs)` inside the `try` ends the loop on success.
+- A bare `raise` inside `except` throws the same error again.
+- `@wraps(function)` keeps the original name.
+
+## debrief
+
+Retry only the errors that might fix themselves. Retrying a `KeyError` just repeats a bug more slowly. In production, wait a little longer between each attempt so a struggling server can recover.
+
+## check
+
+- case main: A recovery, a give-up and a bug
+
+@@@ level py-43
+title: Forget the oldest
+act: 4
+concepts: classes, OrderedDict, cache design
+read: python-structures, python-classes
+
+## brief
+
+Looking up the same address twice is a waste. Write `Cache(size)`, which remembers the `size` most recently **used** answers:
+
+- `get(key)` returns the stored value, or `None`
+- `put(key, value)` stores or replaces a value. When there are too many, drop the one used longest ago.
+- both `get` (when it finds something) and `put` count as using a key
+- `hits` and `misses` count calls to `get`
+
+## starter
+
+```python starter
+class Cache:
+    def __init__(self, size):
+        self.size = size
+        self.data = {}
+        self.hits = 0
+        self.misses = 0
+
+    def get(self, key):
+        return self.data.get(key)
+
+    def put(self, key, value):
+        self.data[key] = value
+```
+
+## solution
+
+```python solution
+from collections import OrderedDict
+
+
+class Cache:
+    def __init__(self, size):
+        self.size = size
+        self.data = OrderedDict()
+        self.hits = 0
+        self.misses = 0
+
+    def get(self, key):
+        if key not in self.data:
+            self.misses += 1
+            return None
+        self.hits += 1
+        self.data.move_to_end(key)
+        return self.data[key]
+
+    def put(self, key, value):
+        self.data[key] = value
+        self.data.move_to_end(key)
+        if len(self.data) > self.size:
+            self.data.popitem(last=False)
+```
+
+```python tail
+_c = Cache(2)
+_c.put("web01", "10.0.4.1")
+_c.put("db01", "10.0.4.2")
+print(_c.get("web01"))
+_c.put("cam01", "10.0.4.3")
+print(_c.get("db01"), _c.get("web01"), _c.get("cam01"))
+_c.put("web01", "10.0.4.9")
+_c.put("new01", "10.0.4.4")
+print(_c.get("cam01"), _c.get("web01"), _c.get("new01"))
+print(_c.hits, _c.misses)
+```
+
+## hints
+
+- A dict remembers the order keys were added. The oldest is at the front.
+- `OrderedDict.move_to_end(key)` marks a key as the newest.
+- `popitem(last=False)` removes the oldest entry.
+- With a plain dict, `value = d.pop(key)` then `d[key] = value` does the same as moving it to the end.
+
+## debrief
+
+This is an LRU cache, a favourite interview question. For a plain function, `functools.lru_cache` gives you one in a single line. DNS resolvers, browsers and processors all use the same idea.
+
+## check
+
+- case main: Reads and writes keep keys fresh
+
+@@@ level py-44
+title: Break it on purpose
+act: 4
+concepts: assert, testing, edge cases
+read: python-testing
+
+## brief
+
+This time you write the **tests**. `defang(url)` should:
+
+- change `http` at the **start** to `hxxp` (so `https` becomes `hxxps`)
+- change **every** `.` to `[.]`
+- leave the path's capital letters alone
+
+Write `check(defang)`. It receives a version of the function and uses `assert` to prove that it behaves.
+
+The checker passes in one correct version and four broken ones. Your tests must let the good one through and catch every broken one.
+
+## starter
+
+```python starter
+def check(defang):
+    assert defang("http://a.example") == "hxxp://a[.]example"
+```
+
+## solution
+
+```python solution
+def check(defang):
+    assert defang("http://a.example") == "hxxp://a[.]example"
+    assert defang("https://a.example/x") == "hxxps://a[.]example/x"
+    assert defang("http://a.b.example/x.php") == "hxxp://a[.]b[.]example/x[.]php"
+    assert defang("http://a.example/Go") == "hxxp://a[.]example/Go"
+    assert defang("http://a.example/?u=http") == "hxxp://a[.]example/?u=http"
+```
+
+```python tail
+def _good(url):
+    if url.startswith("http"):
+        url = "hxxp" + url[4:]
+    return url.replace(".", "[.]")
+
+
+_versions = [
+    ("the correct version", _good),
+    ("broken: first dot only", lambda url: "hxxp" + url[4:].replace(".", "[.]", 1)),
+    ("broken: loses capitals", lambda url: _good(url).lower()),
+    ("broken: changes http anywhere", lambda url: url.replace("http", "hxxp").replace(".", "[.]")),
+    ("broken: forgets https", lambda url: _good(url).replace("hxxps", "https")),
+]
+for _name, _version in _versions:
+    try:
+        check(_version)
+        print(_name, "-> passed")
+    except AssertionError:
+        print(_name, "-> caught")
+```
+
+## hints
+
+- `assert test` does nothing when the test is true and raises `AssertionError` when it is not.
+- Read the four broken names in the output. Each one needs an example that shows the fault.
+- One URL can hold several dots, a capital letter in the path, or `http` later on.
+- If the correct version is caught, one of your expected answers is wrong.
+
+## debrief
+
+Good tests are aimed at likely mistakes, not at the easy case. Breaking code on purpose to see whether the tests notice is called mutation testing. At work, use `pytest`: the same `assert`, with better reports.
+
+## check
+
+- case main: One good version, four broken ones
+- require /assert/: Use assert to test the function.
+
+@@@ level py-45
+title: Shortest way in
+act: 4
+concepts: graphs, breadth-first search, deque
+read: python-structures
+
+## brief
+
+`links` maps each machine to the machines it can log in to. An intruder has one of them. How few hops do they need to reach the target?
+
+Write `shortest_path(links, start, goal)`:
+
+- return the list of machines from `start` to `goal`, both included, with the fewest hops
+- when two paths tie, prefer the one that uses machines listed earlier
+- return `None` when there is no way through
+
+Machines can link back to each other, so remember where you have been.
+
+## starter
+
+```python starter
+from collections import deque
+
+
+def shortest_path(links, start, goal):
+    queue = deque([[start]])
+    seen = {start}
+    return None
+```
+
+## solution
+
+```python solution
+from collections import deque
+
+
+def shortest_path(links, start, goal):
+    queue = deque([[start]])
+    seen = {start}
+    while queue:
+        path = queue.popleft()
+        if path[-1] == goal:
+            return path
+        for machine in links.get(path[-1], []):
+            if machine not in seen:
+                seen.add(machine)
+                queue.append(path + [machine])
+    return None
+```
+
+```python tail
+_links = {
+    "laptop": ["print01", "files01"],
+    "print01": ["laptop", "files01"],
+    "files01": ["backup01", "app01"],
+    "backup01": ["dc01"],
+    "app01": ["db01", "dc01"],
+    "db01": ["app01"],
+}
+print(shortest_path(_links, "laptop", "dc01"))
+print(shortest_path(_links, "print01", "db01"))
+print(shortest_path(_links, "dc01", "laptop"))
+print(shortest_path(_links, "laptop", "laptop"))
+```
+
+## hints
+
+- Take the oldest path from the queue with `popleft()`. Shorter paths are always handled first.
+- `path[-1]` is where that path has got to.
+- For each unseen neighbour, add a new path: `path + [machine]`.
+- `links.get(machine, [])` copes with machines that link to nothing.
+
+## debrief
+
+Breadth-first search explores in rings, so the first path to arrive is the shortest. Tools that map attack paths through Active Directory ask the same question of a much larger graph.
+
+## check
+
+- case main: Loops, ties and a dead end
+
 @@@ level py-13
 title: Unwrap the payload
-act: 3
+act: 5
 concepts: base64, bytes.decode(), UTF-16LE
 read: python-encoding
 
@@ -1113,7 +2820,7 @@ PowerShell accepts any unambiguous prefix of a parameter, so `-e`, `-en`, `-enc`
 
 @@@ level py-14
 title: Single-byte XOR
-act: 3
+act: 5
 concepts: bytes.fromhex(), XOR, brute force
 read: python-encoding
 
@@ -1181,7 +2888,7 @@ Single-byte XOR is obfuscation, not encryption: 255 guesses always break it, and
 
 @@@ level py-15
 title: IOC sweep
-act: 3
+act: 5
 concepts: hashlib, os.listdir(), reading bytes
 read: python-hashing, python-files
 
@@ -1287,7 +2994,7 @@ Hash matching is exact: change one byte (as the second dropper in the hidden cas
 
 @@@ level py-16
 title: Password policy
-act: 3
+act: 5
 concepts: str methods, any(), lists of reasons
 read: python-strings, python-functions
 
@@ -1351,9 +3058,923 @@ Current guidance (NIST SP 800-63B) actually favours length and a banned-password
 
 - case main: Checks every password
 
+@@@ level py-46
+title: Strings attached
+act: 6
+concepts: bytes, bytes regex, decode()
+read: malware-safety, python-encoding
+
+## brief
+
+Welcome to the malware lab. Every sample here is **made up and harmless**: plain text and hex, reserved addresses and `.example` names. The methods are the real ones.
+
+First look at any sample: the readable text inside it. `sample.hex` holds a file as hex. Print every run of **6 or more** printable characters (byte values 32 to 126), with its position in the file as four hex digits:
+
+```text
+0008 loader v2
+0020 http://cdn.example/a
+```
+
+Finish with `<n> strings`.
+
+## files
+
+```file sample.hex
+01029000ff0000036c6f616465722076320007616263009c1f00000000810000
+687474703a2f2f63646e2e6578616d706c652f6100fe0274696e792100433a5c
+54656d705c6e6f74652e74787400008872756e206576657279203330307307ff
+```
+
+```file sample.hex case=edges
+73746172747320686572657f3132333435003132333435360a7e207e207e2080
+656e64732068657265
+```
+
+## starter
+
+```python starter
+import re
+
+with open("sample.hex") as f:
+    data = bytes.fromhex(f.read())
+
+print(len(data), "bytes")
+```
+
+## solution
+
+```python solution
+import re
+
+with open("sample.hex") as f:
+    data = bytes.fromhex(f.read())
+
+found = list(re.finditer(rb"[ -~]{6,}", data))
+for match in found:
+    print(f"{match.start():04x} {match.group().decode('ascii')}")
+print(len(found), "strings")
+```
+
+## hints
+
+- `bytes.fromhex()` ignores spaces and line breaks.
+- Patterns work on bytes too, if you put `rb` in front of them.
+- In a character class, `[ -~]` covers every printable ASCII character, from space to tilde.
+- `re.finditer()` gives match objects: `.start()` is the position, `.group()` the bytes.
+
+## debrief
+
+This is the `strings` command, usually the first thing an analyst runs. Addresses, file names and error messages often sit there in plain view. If hardly any text turns up, the sample is probably packed, which is the next level.
+
+## check
+
+- case main: The first sample
+- case edges: Short runs, and text at both ends
+
+@@@ level py-47
+title: Packed or plain?
+act: 6
+concepts: entropy, math.log2, Counter
+read: malware-static, python-encoding
+
+## brief
+
+Compressed or encrypted data looks random. **Entropy** measures that, from 0 (one byte repeated) to 8 bits per byte (every value equally likely).
+
+For each byte value, let `p` be its share of the data. Entropy is the sum of `-p * log2(p)`.
+
+Each line of `sections.txt` is `<name> <hex>`. Print the entropy to 2 decimal places, with `PACKED` when it is above 7:
+
+```text
+.text   3.81
+.data   7.16 PACKED
+```
+
+Pad the name to 8 characters. An empty section, written as `-`, scores 0.
+
+## files
+
+```file sections.txt
+.text 480090fc5d00ec10e80010108b008b89108b740000485d00898900e8100fec5d008b4889898be8008b4548ec000f550ffc835d0f480f1000740083e8ece8485dc3fc5583c3ec0048455548554500ec484848455d10835de8c3005d740089898989450f45555d008b748945fce883554583ec4510e80ffc00
+.rdata 5265706f72742073617665642e20507265737320616e79206b657920746f20636c6f736520746869732077696e646f772e
+.data 4e7bd6a17405b4b6bdf3a685224c9de8dad5a9a93c7f4f833aab764bfd5d25345d86b31e033eac98738689621bccdd9188a2658dea1bb70bee4c32c8ccb3d5192d932d33dafbbd2e813aacbb0e42eb9d39b083843ffa00a298821705039b9bde1357bea9b544454e78870efff3f05e677937d48f4b3c8e8a7a1dd644c06f6a173ea4fa95c8031a99450b68b44b89930740254704476d4ef84c311a684e3920a468bb40a0d4fe7e55a763709b6e9ca050efbcde115a443c6218ac9a4668f3d3ee3bcaa4e6413db3583aad35090485289f94a24502e8246c15ad44b5aa81633d3eec5f1a9e33496da35ddd5ccbf83d906055621edf13429f493b33d6fddcf3409e9651be89
+.rsrc 0000000000000000000000000000000000000000000000000000000000000000000000000000000069636f6e69636f6e69636f6e69636f6e69636f6e69636f6e
+```
+
+```file sections.txt case=odd
+.zero 0000000000000000000000000000000000000000000000000000000000000000
+.none -
+.two 00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff
+.all 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff
+```
+
+## starter
+
+```python starter
+from collections import Counter
+from math import log2
+
+
+def entropy(data):
+    return 0
+
+
+with open("sections.txt") as f:
+    for line in f:
+        name, text = line.split()
+        print(name)
+```
+
+## solution
+
+```python solution
+from collections import Counter
+from math import log2
+
+
+def entropy(data):
+    total = len(data)
+    return sum(-n / total * log2(n / total) for n in Counter(data).values())
+
+
+with open("sections.txt") as f:
+    for line in f:
+        name, text = line.split()
+        data = b"" if text == "-" else bytes.fromhex(text)
+        score = entropy(data) + 0.0
+        print(f"{name:<8}{score:.2f}" + (" PACKED" if score > 7 else ""))
+```
+
+## hints
+
+- `Counter(data)` counts each byte value.
+- The share of one value is `n / len(data)`.
+- With no data the sum has no terms, so there is nothing to divide by.
+- `f"{name:<8}{score:.2f}"` pads the name and rounds the number.
+
+## debrief
+
+Plain code and text score about 3 to 6. Packed code scores above 7. High entropy is a clue, not proof: a PNG or a ZIP file scores high as well.
+
+## check
+
+- case main: A normal sample and a packed section
+- case odd: One repeated byte, and nothing at all
+
+@@@ level py-48
+title: Read the header
+act: 6
+concepts: struct, binary formats, little-endian
+read: python-struct, malware-static
+
+## brief
+
+Binary formats start with a fixed header. This made-up one, `BPX`, is little-endian:
+
+| Bytes | Field |
+| --- | --- |
+| 4 | magic, always `BPX1` |
+| 1 | version |
+| 1 | flags: bit 0 = debug, bit 1 = signed |
+| 2 | number of sections |
+
+Then, for each section: an 8-byte name padded with zero bytes, a 4-byte offset and a 4-byte size.
+
+```text
+version 3, signed
+.code   offset 40 size 24
+.cfg    offset 64 size 900 OUT OF FILE
+```
+
+- Flags print as `debug`, `signed`, `debug signed` or `no flags`.
+- A section that ends beyond the end of the file is marked.
+- If the magic is wrong, print `not a BPX file` and nothing else.
+
+## files
+
+```file sample.hex
+42505831030202002e636f646500000028000000180000002e63666700000000
+4000000084030000005d00ecc3e80f0fc348e8fc0fe889fc550055550089c374
+706f72743d383038303b736c6565703d333030
+```
+
+```file sample.hex case=flags
+42505831010303006c6f6e676573740038000000020000002e78000000000000
+3a000000000000002e656e64000000003a0000000a00000061626c6173742062
+79746573
+```
+
+```file sample.hex case=other
+504b030420746869732069732061207a69702c206e6f7420612073616d706c65
+2c20686f6e657374
+```
+
+## starter
+
+```python starter
+import struct
+
+with open("sample.hex") as f:
+    data = bytes.fromhex(f.read())
+
+magic, version, flags, count = struct.unpack("<4sBBH", data[:8])
+print(magic, version, flags, count)
+```
+
+## solution
+
+```python solution
+import struct
+
+with open("sample.hex") as f:
+    data = bytes.fromhex(f.read())
+
+magic, version, flags, count = struct.unpack("<4sBBH", data[:8])
+if magic != b"BPX1":
+    print("not a BPX file")
+else:
+    names = [name for bit, name in ((1, "debug"), (2, "signed")) if flags & bit]
+    print(f"version {version},", " ".join(names) or "no flags")
+    for index in range(count):
+        name, offset, size = struct.unpack_from("<8sII", data, 8 + index * 16)
+        label = name.rstrip(b"\0").decode()
+        note = " OUT OF FILE" if offset + size > len(data) else ""
+        print(f"{label:<8}offset {offset} size {size}{note}")
+```
+
+## hints
+
+- In a format string, `<` is little-endian, `4s` four bytes, `B` one byte, `H` two and `I` four.
+- `flags & 2` is not zero when bit 1 is set.
+- Each section entry is 16 bytes long, and the first starts at byte 8.
+- `struct.unpack_from(format, data, position)` reads from the middle of the data.
+- `name.rstrip(b"\0")` removes the padding.
+
+## debrief
+
+Windows programs (PE) and Linux programs (ELF) are read in just this way. Malware often carries false sizes to crash analysis tools, so check every number in a header before you use it.
+
+## check
+
+- case main: A section that claims too much
+- case flags: Different flags and sections
+- case other: Some other kind of file
+
+@@@ level py-49
+title: Peel the layers
+act: 6
+concepts: base64, repeating-key XOR, zlib, json
+read: python-struct, python-encoding, malware-static
+
+## brief
+
+The sample hides its settings under three layers. To read `config.b64`, undo them in order:
+
+1. Base64 decode.
+2. The first **4 bytes** are the key. XOR the rest with it, repeating the key as often as needed.
+3. Decompress with `zlib`.
+
+You now have JSON. Print the settings sorted by name, and **defang** any text value: `http` becomes `hxxp` and `.` becomes `[.]`.
+
+```text
+interval: 300
+server: hxxp://updates[.]example/feed
+```
+
+If the data does not decompress, print `corrupt config`.
+
+## files
+
+```file config.b64
+EzelWmvtsJFSPSV6A7JE8dub5ndOQj5zNKTpXKY/B+G07Fon/LLno7U7FtquYTvPqe/E/zHeZMkwniiS0heF/skfYxye4Yj2fvBFCewha3vq+bMGnLzewaem/9SwpnOY5DTsizNH
+```
+
+```file config.b64 case=second
+AIF+Qnhb1RQqz1NoS6ws8FLRtGopqFb00lYxDMlSNe9ITVOKSTTMcjGwqO1QUy8SKstTa8rNU0QqtXuwUtPtCNMAkvbEHZyWWoFZfhbY
+```
+
+```file config.b64 case=corrupt
+EzelWj7esJFSPSV6A7JE8dub5ndOQj5zNKTpXKY/B+G07Fon/LLno7U7FtquYTvPqe/E/zHeZMkwniiS0heF/skfYxye4Yj2fvBFCewha3vq+bMGnLzewaem/9SwpnOY5DTsizNH
+```
+
+## starter
+
+```python starter
+import base64
+import json
+import zlib
+
+with open("config.b64") as f:
+    raw = base64.b64decode(f.read())
+
+key, body = raw[:4], raw[4:]
+print(len(body), "bytes to decode")
+```
+
+## solution
+
+```python solution
+import base64
+import json
+import zlib
+
+with open("config.b64") as f:
+    raw = base64.b64decode(f.read())
+
+key, body = raw[:4], raw[4:]
+packed = bytes(byte ^ key[i % 4] for i, byte in enumerate(body))
+
+try:
+    config = json.loads(zlib.decompress(packed))
+except zlib.error:
+    print("corrupt config")
+else:
+    for name, value in sorted(config.items()):
+        if isinstance(value, str):
+            value = value.replace("http", "hxxp").replace(".", "[.]")
+        print(f"{name}: {value}")
+```
+
+## hints
+
+- `enumerate(body)` gives a position and a byte. The matching key byte is `key[i % 4]`.
+- Turn the results back into bytes with `bytes(...)`.
+- `zlib.decompress()` raises `zlib.error` when the data is not valid.
+- Numbers have no `.replace()`, so check `isinstance(value, str)` first.
+
+## debrief
+
+Pulling out the configuration is often the most useful part of malware analysis: it gives the server addresses to block. Because the key travels with the data, this protects nothing. It only hides the text from a quick look.
+
+## check
+
+- case main: The first sample
+- case second: Another key, other settings
+- case corrupt: Damaged data
+
+@@@ level py-50
+title: Read, never run
+act: 6
+concepts: tokenising, re.finditer, static analysis
+read: malware-safety, python-regex
+
+## brief
+
+Scripts hide words by building them from pieces. `dropper.txt` is a harmless imitation in an invented language. Work out what its variables hold **without running anything**.
+
+Lines you care about look like `let <name> = <piece> + <piece> ...`. A piece is one of:
+
+- `"text"`: plain text
+- `chr(104)`: the character with that number
+- `rev("txt")`: the text backwards
+- the name of a variable set earlier
+
+Print `<name> = <value>` for each `let` line, in order. Ignore every other line.
+
+## files
+
+```file dropper.txt
+# invented script, for analysis practice only
+let a = "up" + "dat" + chr(101)
+let b = chr(46) + rev("elpmaxe")
+let host = a + b
+wait 5
+let path = "/" + rev("txt.eton")
+let full = "http" + chr(58) + "//" + host + path
+fetch full
+```
+
+```file dropper.txt case=tricky
+let q = "a + b"
+let empty = ""
+let w = rev("+") + q + empty
+say "let x = no"
+let z = chr(72) + chr(105) + rev("") + w
+```
+
+## starter
+
+```python starter
+import re
+
+values = {}
+with open("dropper.txt") as f:
+    for line in f:
+        print(line.strip())
+```
+
+## solution
+
+```python solution
+import re
+
+PIECE = re.compile(r'chr\((\d+)\)|rev\("([^"]*)"\)|"([^"]*)"|(\w+)')
+
+values = {}
+with open("dropper.txt") as f:
+    for line in f:
+        match = re.match(r"let (\w+) = (.*)", line)
+        if not match:
+            continue
+        name, expression = match.groups()
+        result = ""
+        for number, backwards, text, variable in PIECE.findall(expression):
+            if number:
+                result += chr(int(number))
+            elif variable:
+                result += values[variable]
+            else:
+                result += text + backwards[::-1]
+        values[name] = result
+        print(f"{name} = {result}")
+```
+
+## hints
+
+- Splitting on `+` breaks when a plus sign is inside quotes. Search for pieces with a pattern instead.
+- One pattern can have a branch for each kind of piece, joined with `|`.
+- Put the plain variable name last, or it will match the `chr` in `chr(104)`.
+- `findall()` gives one tuple per piece. Only the group that matched is filled in.
+- Keep finished values in a dict so later lines can use them.
+
+## debrief
+
+`eval()` would have been quicker, and it would also have run the attacker's code on your machine. Real droppers use the same tricks: joined strings, character codes and reversed text. Read them as data.
+
+## check
+
+- case main: The imitation dropper
+- case tricky: Plus signs in quotes, and empty text
+- forbid /\b(eval|exec)\s*\(/: Never run a sample. Work it out as text.
+
+@@@ level py-51
+title: One list, many styles
+act: 6
+concepts: normalising, ipaddress, dedupe
+read: python-regex, python-ipaddress, malware-iocs
+
+## brief
+
+Three teams defanged their indicators in three different ways. Merge `reports.txt` into one clean list.
+
+1. Undo the defanging: `hxxp` becomes `http`, and `[.]`, `(.)` and `[dot]` become `.`
+2. Collect IPv4 addresses, names ending in `.example`, and 64-digit SHA-256 hashes. Lower-case names and hashes.
+3. Drop invalid addresses, and any inside `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`.
+4. Print each indicator once, sorted, grouped as `ip`, `domain`, `sha256`. Defang addresses and names with `[.]`.
+
+```text
+ip 203.0.113[.]9
+```
+
+Only the **last** dot is replaced in an address. In a name, replace every dot.
+
+## files
+
+```file reports.txt
+Team A: beacon to hxxp://CDN[.]example/a and 203.0.113[.]9
+Team B: 203[.]0[.]113[.]9 and 198.51.100(.)20, gateway 10.0.4.1
+Team B: dropped file 562470CCF5F1076038861E1E00291FBE227191037DF55C9CD430AD22E30945FE
+Team C: cdn[dot]example, mail[dot]update[dot]example
+Team C: same file 562470ccf5f1076038861e1e00291fbe227191037df55c9cd430ad22e30945fe
+```
+
+```file reports.txt case=junk
+version 999.1.2.3 of tool, 192.168.1.5 is the lab
+hxxps://a.b[.]example:8443/x 172.16.0.9 172.32.0.9
+not a hash: abc123
+```
+
+## starter
+
+```python starter
+import ipaddress
+import re
+
+with open("reports.txt") as f:
+    text = f.read()
+
+text = text.replace("hxxp", "http")
+```
+
+## solution
+
+```python solution
+import ipaddress
+import re
+
+INTERNAL = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]
+
+with open("reports.txt") as f:
+    text = f.read().replace("hxxp", "http")
+text = re.sub(r"\[\.\]|\(\.\)|\[dot\]", ".", text)
+
+ips = set()
+for candidate in re.findall(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", text):
+    try:
+        address = ipaddress.ip_address(candidate)
+    except ValueError:
+        continue
+    if not any(address in network for network in INTERNAL):
+        ips.add(address)
+
+domains = {d.lower() for d in re.findall(r"\b(?:[\w-]+\.)+example\b", text, re.I)}
+hashes = {h.lower() for h in re.findall(r"\b[0-9a-f]{64}\b", text, re.I)}
+
+for address in sorted(ips):
+    print("ip", "[.]".join(str(address).rsplit(".", 1)))
+for domain in sorted(domains):
+    print("domain", domain.replace(".", "[.]"))
+for digest in sorted(hashes):
+    print("sha256", digest)
+```
+
+## hints
+
+- Refang the whole text first. One pattern then finds each kind of indicator.
+- `re.sub(r"\[\.\]|\(\.\)|\[dot\]", ".", text)` handles all three styles.
+- `ipaddress.ip_address()` raises `ValueError` for `999.1.2.3`, and sorts addresses by number.
+- `re.I` ignores case. Lower-case the results before they go into a set.
+- `text.rsplit(".", 1)` splits at the last dot only.
+
+## debrief
+
+Defanging stops a report from containing live links. Tools need the real form and people need the safe one, so convert on the way in and again on the way out. The rest is removing duplicates.
+
+## check
+
+- case main: Three teams, three styles
+- case junk: Version numbers, internal ranges and ports
+
+@@@ level py-52
+title: Write the scanner
+act: 6
+concepts: classes, byte patterns, wildcards
+read: malware-rules, python-classes
+
+## brief
+
+Analysts share detections as **rules**: named patterns plus a condition. Build a small version of that idea.
+
+`Rule(name, strings, needs)`:
+
+- `strings` maps a label to a pattern. A normal pattern is text to look for. One in curly brackets is hex, such as `"{4d 5a ?? 00}"`, where `??` stands for any byte.
+- `needs` is `"any"`, `"all"` or a number: how many of the patterns must appear.
+- `match(data)` returns the sorted labels that were found if the condition is met, otherwise an empty list.
+
+## starter
+
+```python starter
+import re
+
+
+class Rule:
+    def __init__(self, name, strings, needs="any"):
+        self.name = name
+
+    def match(self, data):
+        return []
+```
+
+## solution
+
+```python solution
+import re
+
+
+def compile_pattern(text):
+    if not text.startswith("{"):
+        return re.compile(re.escape(text.encode()))
+    parts = text.strip("{}").split()
+    return re.compile(b"".join(b"." if p == "??" else re.escape(bytes.fromhex(p)) for p in parts), re.S)
+
+
+class Rule:
+    def __init__(self, name, strings, needs="any"):
+        self.name = name
+        self.patterns = {label: compile_pattern(text) for label, text in strings.items()}
+        self.needed = {"any": 1, "all": len(strings)}.get(needs, needs)
+
+    def match(self, data):
+        found = sorted(label for label, pattern in self.patterns.items() if pattern.search(data))
+        return found if len(found) >= self.needed else []
+```
+
+```python tail
+_rules = [
+    Rule("lab_header", {"magic": "{42 50 ?? 31}"}),
+    Rule("lab_loader", {"name": "loader v2", "url": "cdn.example", "tail": "{00 0a ff}"}, 2),
+    Rule("lab_full", {"name": "loader v2", "note": "note.txt"}, "all"),
+    Rule("dots", {"dot": "a.c"}),
+]
+_samples = {
+    "one.bin": b"BPX1\x00loader v2\x00\x0a\xff",
+    "two.bin": b"\x00BP\n1 http://cdn.example/a note.txt",
+    "three.bin": b"abc plain text loader v2 note.txt",
+}
+for _file, _data in _samples.items():
+    for _rule in _rules:
+        _hit = _rule.match(_data)
+        if _hit:
+            print(_file, _rule.name, ",".join(_hit))
+    print(_file, "done")
+```
+
+## hints
+
+- Turn each pattern into a compiled bytes regex in `__init__`, then `match` only has to search.
+- `re.escape()` makes text match exactly, so the dot in `a.c` is only a dot.
+- For hex, join `re.escape(bytes.fromhex(part))` for each pair, and use `b"."` for `??`.
+- By default `.` does not match a newline byte. The `re.S` flag changes that.
+- Turn `"any"` and `"all"` into numbers: 1 and the number of patterns.
+
+## debrief
+
+You have built the core of **YARA**, the tool most teams use for this. Good rules look for several features together. A rule with one common string will flag half of the office.
+
+## check
+
+- case main: Four rules against three samples
+
+@@@ level py-53
+title: Calling home
+act: 6
+concepts: intervals, statistics, grouping
+read: malware-iocs, python-csv
+
+## brief
+
+People browse in bursts. Implants call home on a timer. `traffic.csv` has the columns `time` (seconds), `source` and `dest`, in no particular order.
+
+For each source and destination pair with **5 or more** connections, sort the times and take the gaps between them. A pair is a **beacon** when every gap is within 10% of the average gap.
+
+```text
+ws-07 -> 203.0.113.50 every 60s (6 calls)
+```
+
+Round the average to a whole number. Sort by source, then destination. Print `no beacons` if there are none.
+
+## files
+
+```file traffic.csv
+time,source,dest
+0,ws-07,203.0.113.50
+12,ws-02,198.51.100.7
+61,ws-07,203.0.113.50
+14,ws-02,198.51.100.7
+120,ws-07,203.0.113.50
+300,ws-02,198.51.100.7
+183,ws-07,203.0.113.50
+301,ws-02,198.51.100.7
+900,ws-02,198.51.100.7
+241,ws-07,203.0.113.50
+302,ws-07,203.0.113.50
+5,ws-03,192.0.2.10
+605,ws-03,192.0.2.10
+1205,ws-03,192.0.2.10
+```
+
+```file traffic.csv case=none
+time,source,dest
+0,a,192.0.2.1
+50,a,192.0.2.1
+100,a,192.0.2.1
+150,a,192.0.2.1
+215,a,192.0.2.1
+```
+
+```file traffic.csv case=two
+time,source,dest
+4000,b,192.0.2.9
+3000,b,192.0.2.9
+2000,b,192.0.2.9
+1000,b,192.0.2.9
+0,b,192.0.2.9
+10,a,192.0.2.9
+20,a,192.0.2.9
+30,a,192.0.2.9
+41,a,192.0.2.9
+51,a,192.0.2.9
+```
+
+## starter
+
+```python starter
+import csv
+from collections import defaultdict
+
+calls = defaultdict(list)
+with open("traffic.csv") as f:
+    for row in csv.DictReader(f):
+        calls[row["source"], row["dest"]].append(row["time"])
+
+for pair, times in calls.items():
+    print(pair, times)
+```
+
+## solution
+
+```python solution
+import csv
+from collections import defaultdict
+
+calls = defaultdict(list)
+with open("traffic.csv") as f:
+    for row in csv.DictReader(f):
+        calls[row["source"], row["dest"]].append(int(row["time"]))
+
+beacons = 0
+for (source, dest), times in sorted(calls.items()):
+    if len(times) < 5:
+        continue
+    times.sort()
+    gaps = [later - earlier for earlier, later in zip(times, times[1:])]
+    average = sum(gaps) / len(gaps)
+    if all(abs(gap - average) <= average * 0.1 for gap in gaps):
+        beacons += 1
+        print(f"{source} -> {dest} every {average:.0f}s ({len(times)} calls)")
+if not beacons:
+    print("no beacons")
+```
+
+## hints
+
+- CSV values are text. Convert `time` with `int()` before sorting, or `"900"` comes after `"1205"`.
+- `zip(times, times[1:])` pairs each time with the next.
+- `all(... for gap in gaps)` is true only if every gap passes.
+- `sorted(calls.items())` sorts by the key, which is the source and destination pair.
+
+## debrief
+
+Attackers add random delay, called jitter, to blur this pattern. Defenders answer with looser limits and longer windows. Some honest software also calls home on a timer, so check what the destination is before raising the alarm.
+
+## check
+
+- case main: One beacon among normal traffic
+- case none: Almost regular
+- case two: Two beacons, out of order
+
+@@@ level py-54
+title: Specimen
+act: 6
+difficulty: boss
+concepts: everything from the lab
+read: malware-static, malware-iocs, python-struct
+
+## brief
+
+A new sample has arrived, and the team wants a one-page report. `specimen.hex` is a harmless `BPX` file: the 8-byte header (`<4sBBH`: magic, version, flags, section count), then one 16-byte entry per section (`<8sII`: name, offset, size).
+
+Print:
+
+1. `sha256: ` and the first 16 hex digits of the whole file's hash
+2. one line per section: name, size and entropy to 2 decimal places, as `.text 96 bytes, entropy 4.31`
+3. the settings from the `.cfg` section: a 1-byte key, then JSON with every byte XORed with that key. Print them sorted by name, as `server = ...`, with every `.` in a text value written as `[.]`.
+4. `score: <n>` and a verdict, scoring:
+   - 40 if there is a `.cfg` section
+   - 30 if any section's entropy is above 7
+   - 20 if the text `disable-alerts` appears anywhere in the file
+   - 10 if the signed flag (bit 1) is **not** set
+
+The verdict is `malicious` from 70, `suspicious` from 30, otherwise `clean`.
+
+## files
+
+```file specimen.hex
+42505831040104002e7465787400000048000000600000002e64617461000000
+a8000000000100002e73747200000000a8010000180000002e63666700000000
+c0010000470000004500c38b55c383ec0f8b905d5dfc90ec74004574835d8bc3
+7448ecfcec0fe8ec005d108b744500108310740f905d89004855e85d00000f00
+8be800485583909000ec0f4510e84510558974480f00104889ec9074555de848
+5de810551089749014ce5f14e754c3d6005d113b1fa4a0175a9c669babf1928d
+3594c0af9942dd5cde9d7bfeaded26b524f3b25543b72075d76a24483d193aa2
+043d0156376bc2e25ddc6d19f67df9b3ad0c6cb9bc026d06de35ac42a1bbe08d
+be3e834ccb8ad7721c3358e4cdae43db55cc08fd12f020493f985c9984c09f24
+407c45b3f52af8def92701772cee3b7612bad7980018f702f414ea2b450565f8
+cef949f43a2b7e17816add55d501c621cd1c965e5a2ec73581376e74db6dcfbe
+55949a051077804552f3ece2a54a815afc95eb3f9529903454732d73ac1351d1
+ca49fba34c69fd927c245208006ca758ca58160437ec1477843e60026257eef4
+40406bd95279f4bb64697361626c652d616c65727473006e6f74652e74787400
+6b1049180e191d0e1949514b49190e070a12450e130a061b070e49474b491b04
+191f49514b535f5f58474b490d0a0707090a080049514b495a5253455e5a455a
+5b5b455d5a4916
+```
+
+```file specimen.hex case=tool
+42505831090202002e7465787400000028000000500000002e73747200000000
+7800000020000000fc898b55908900c3550083487400c3830089104848834545
+0f00ecfc0f458383c300e855fcfc8b8910558bec0010fce8905545834500838b
+00008989558b10fc00900045898300c30000c35d100f83e84261636b75702066
+696e697368656420776974686f7574206572726f72732e00
+```
+
+```file specimen.hex case=middling
+42505831020202002e7465787400000028000000400000002e63666700000000
+6800000030000000005574fc000000ec5dfc008900905d5583900f74830fc30f
+8b8b89fc555dfc555dec0000005d00c3005589559055ec00000f89748b834889
+7448c300ece848482f540d5c4a5d594a5d0d150f0d46415b5d4e414a5b014a57
+4e425f434a0d030f0d594a5d4d405c4a0d150f5b5d5a4a52
+```
+
+## starter
+
+```python starter
+import hashlib
+import json
+import struct
+from collections import Counter
+from math import log2
+
+with open("specimen.hex") as f:
+    data = bytes.fromhex(f.read())
+
+
+def entropy(block):
+    return 0
+
+
+def read_sections(data):
+    """Return a dict of section name to its bytes."""
+    return {}
+
+
+# 1. hash  2. sections  3. settings  4. score and verdict
+```
+
+## solution
+
+```python solution
+import hashlib
+import json
+import struct
+from collections import Counter
+from math import log2
+
+with open("specimen.hex") as f:
+    data = bytes.fromhex(f.read())
+
+
+def entropy(block):
+    total = len(block)
+    return sum(-n / total * log2(n / total) for n in Counter(block).values())
+
+
+def read_sections(data):
+    """Return a dict of section name to its bytes."""
+    count = struct.unpack_from("<H", data, 6)[0]
+    sections = {}
+    for index in range(count):
+        name, offset, size = struct.unpack_from("<8sII", data, 8 + index * 16)
+        sections[name.rstrip(b"\0").decode()] = data[offset:offset + size]
+    return sections
+
+
+print("sha256:", hashlib.sha256(data).hexdigest()[:16])
+sections = read_sections(data)
+for name, block in sections.items():
+    print(f"{name} {len(block)} bytes, entropy {entropy(block):.2f}")
+
+score = 0
+if ".cfg" in sections:
+    score += 40
+    key, body = sections[".cfg"][0], sections[".cfg"][1:]
+    settings = json.loads(bytes(byte ^ key for byte in body))
+    for name, value in sorted(settings.items()):
+        if isinstance(value, str):
+            value = value.replace(".", "[.]")
+        print(f"{name} = {value}")
+if any(entropy(block) > 7 for block in sections.values()):
+    score += 30
+if b"disable-alerts" in data:
+    score += 20
+if not data[5] & 2:
+    score += 10
+
+verdict = "malicious" if score >= 70 else "suspicious" if score >= 30 else "clean"
+print(f"score: {score}")
+print(f"verdict: {verdict}")
+```
+
+## hints
+
+- You have written most of this already: the header in **Read the header**, entropy in **Packed or plain?** and XOR in **Peel the layers**.
+- A dict of section name to bytes makes every later step short.
+- `data[5]` is the flags byte. Indexing bytes gives a number.
+- The first byte of `.cfg` is the key and the rest is the message.
+- Build the score a step at a time, and print it while you debug.
+
+## debrief
+
+Hash, structure, strings, settings, verdict: that is the shape of a real triage report, and you did it all without running the sample. A score like this only sorts the queue. A person still makes the decision.
+
+## check
+
+- case main: The new sample
+- case tool: A signed in-house tool
+- case middling: Not so clear
+
 @@@ level py-17
 title: Query injection
-act: 4
+act: 7
 concepts: sqlite3, parameterised queries, SQL injection
 read: python-sqlite, vuln-sql-injection
 
@@ -1409,7 +4030,7 @@ SQL injection (CWE-89) has been on the OWASP Top 10 since the list began. Escapi
 
 @@@ level py-18
 title: Path traversal
-act: 4
+act: 7
 concepts: posixpath, normalising paths, allow-listing
 read: python-paths, vuln-path-traversal
 
@@ -1471,7 +4092,7 @@ Path traversal (CWE-22) still turns up in VPNs, file servers and web apps every 
 
 @@@ level py-19
 title: Shell game
-act: 4
+act: 7
 concepts: ipaddress, regular expressions, argument lists
 read: python-subprocess, vuln-command-injection
 
@@ -1544,7 +4165,7 @@ Command injection (CWE-78) needs a shell; argument injection (CWE-88) needs only
 
 @@@ level py-20
 title: Dependency audit
-act: 4
+act: 7
 concepts: parsing requirements, version tuples, advisories
 read: python-parsing, vuln-dependencies
 
@@ -1660,7 +4281,7 @@ This is what `pip-audit`, `npm audit`, Dependabot and OSV-Scanner do at scale: m
 
 @@@ level py-21
 title: Secret scanner
-act: 4
+act: 7
 concepts: os.walk(), regular expressions, enumerate()
 read: python-regex, vuln-secrets
 
@@ -1776,7 +4397,7 @@ Leaked keys are found by bots within minutes of a push to a public repository. T
 
 @@@ level py-22
 title: Signed webhooks
-act: 4
+act: 7
 concepts: hmac, hashlib, constant-time comparison
 read: python-hashing, vuln-timing
 
@@ -1846,7 +4467,7 @@ Comparing secrets with `==` stops at the first different character, which leaks 
 
 @@@ level py-23
 title: Token triage
-act: 4
+act: 7
 concepts: JWT structure, base64url, HMAC verification
 read: python-encoding, vuln-jwt
 
@@ -1962,7 +4583,7 @@ The `alg: none` trick (and its cousin, swapping RS256 for HS256) broke many JWT 
 
 @@@ level py-24
 title: The long night
-act: 4
+act: 7
 difficulty: boss
 concepts: everything so far
 read: python-regex, python-datetime, python-collections

@@ -21,15 +21,15 @@ Your code stays in your browser. The interpreters are written for the game and c
 
 ### Python
 
-Python 3 syntax, including f-strings, comprehensions, generators, classes, exceptions and `with` (but not `match` statements: use `if`/`elif`). These modules are available: `re`, `json`, `csv`, `datetime`, `collections`, `ipaddress`, `hashlib`, `hmac`, `secrets`, `random`, `base64`, `binascii`, `sqlite3` (in memory), `os`, `os.path`, `posixpath`, `sys`, `io`, `urllib.parse`, `html`, `math`, `string`, `itertools`, `functools`, `operator`, `dataclasses`, `typing`, `enum`, `shlex`, `ast`, `fnmatch`, `textwrap` and `time`. There is no network and no `subprocess`.
+Python 3 syntax, including f-strings, comprehensions, generators, classes, exceptions, `with` and `match`. These modules are available: `re`, `json`, `csv`, `datetime`, `collections`, `ipaddress`, `hashlib`, `hmac`, `secrets`, `random`, `base64`, `binascii`, `sqlite3` (in memory), `os`, `os.path`, `posixpath`, `sys`, `io`, `urllib.parse`, `html`, `math`, `string`, `itertools`, `functools`, `operator`, `dataclasses`, `typing`, `enum`, `shlex`, `ast`, `fnmatch`, `textwrap`, `abc`, `contextlib`, `struct`, `zlib` (decompress only) and `time`. There is no network and no `subprocess`.
 
 ### Bash
 
-Bash syntax, including functions, arrays, `[[ ]]`, arithmetic, here-documents, process substitution and `trap`. The usual text tools work: `grep`, `sed`, `awk`, `sort`, `uniq`, `cut`, `tr`, `wc`, `head`, `tail`, `find`, `xargs`, `comm`, `diff`, `sha256sum`, `md5sum`, `base64`, `printf`, `date`, `mktemp` and more. Commands that would touch a real system (`ss`, `systemctl`, `crontab`) are replaced by canned output where a level needs them.
+Bash syntax, including functions, arrays, `getopts`, `[[ ]]`, arithmetic, here-documents, process substitution and `trap`. The usual text tools work: `grep`, `sed`, `awk`, `sort`, `uniq`, `cut`, `tr`, `wc`, `head`, `tail`, `find`, `xargs`, `comm`, `diff`, `sha256sum`, `md5sum`, `base64`, `printf`, `date`, `mktemp` and more. Commands that would touch a real system (`ss`, `systemctl`, `crontab`) are replaced by canned output where a level needs them.
 
 ### PowerShell
 
-PowerShell syntax as in Windows PowerShell 5.1 and PowerShell 7: the pipeline, script blocks, hashtables, `[pscustomobject]`, `switch`, `try`/`catch`, classes from .NET such as `[regex]`, `[datetime]`, `[convert]` and `[Text.Encoding]`. The file cmdlets work on the level's files. Cmdlets that read a Windows machine (`Get-Service`, `Get-Process`, `Get-WinEvent`, `Get-LocalUser`, `Get-ScheduledTask`, `Get-ItemProperty` on the registry and others) return the level's simulated machine, and the remediation cmdlets (`Stop-Service`, `Disable-LocalUser`, `Remove-ItemProperty`...) change it, so the checker can see what you did.
+PowerShell syntax as in Windows PowerShell 5.1 and PowerShell 7: the pipeline, script blocks, hashtables, `[pscustomobject]`, `switch`, `try`/`catch`, `class` and `enum`, and .NET types such as `[regex]`, `[datetime]`, `[convert]` and `[Text.Encoding]`. The file cmdlets work on the level's files. Cmdlets that read a Windows machine (`Get-Service`, `Get-Process`, `Get-WinEvent`, `Get-LocalUser`, `Get-ScheduledTask`, `Get-ItemProperty` on the registry and others) return the level's simulated machine, and the remediation cmdlets (`Stop-Service`, `Disable-LocalUser`, `Remove-ItemProperty`...) change it, so the checker can see what you did.
 
 The clock is fixed at **14 March 2025, 09:30 UTC** in every language, so date arithmetic gives the same answer every time.
 
@@ -276,6 +276,168 @@ Real input is messy. A pattern that works:
 
 For real dependency work, use the `packaging` library (`packaging.version.Version`), which also understands pre-releases such as `2.0.0rc1`.
 
+## Errors {#python-errors}
+
+```python
+try:
+    port = int(text)
+except ValueError as error:      # name the error you expect
+    print("not a number:", error)
+else:                            # only when nothing went wrong
+    print("port", port)
+finally:                         # always
+    print("done")
+
+class CaseError(Exception):      # your own type
+    pass
+
+raise CaseError("case 9 not found")
+```
+
+A traceback reads from the bottom up: the last line is the error, and the line above shows where it happened. Shrink the input until it still fails, then print the values just before that line.
+
+## Classes {#python-classes}
+
+```python
+class Host:
+    def __init__(self, name):    # runs on Host("web01")
+        self.name = name
+        self.ports = []          # each object gets its own list
+
+    @property
+    def risky(self):             # read as host.risky, no brackets
+        return 23 in self.ports
+
+class Server(Host):              # a child of Host
+    def __init__(self, name, role):
+        super().__init__(name)
+        self.role = role
+```
+
+| Method | Runs on |
+| --- | --- |
+| `__repr__` | `print([x])`, the debugger |
+| `__eq__`, `__lt__` | `a == b`, `a < b` and sorting |
+| `__len__`, `__contains__`, `__iter__` | `len(x)`, `item in x`, `for item in x` |
+| `__add__` | `a + b` |
+| `__enter__`, `__exit__` | `with x:` |
+
+For classes that mostly hold data:
+
+```python
+from dataclasses import dataclass, field
+from enum import Enum
+
+class Status(Enum):
+    NEW = 1
+    CLOSED = 2
+
+@dataclass
+class Case:                      # __init__, __repr__ and __eq__ are written for you
+    number: int
+    status: Status = Status.NEW
+    notes: list = field(default_factory=list)
+```
+
+## Stacks, queues and searching {#python-structures}
+
+```python
+from collections import OrderedDict, deque
+from bisect import bisect_left   # binary search in a sorted list
+
+stack = []
+stack.append(x)                  # push
+stack.pop()                      # newest first
+
+queue = deque()
+queue.append(x)
+queue.popleft()                  # oldest first; list.pop(0) is slow
+```
+
+| Need | Use |
+| --- | --- |
+| Matching pairs, undo | a stack |
+| Fewest steps between two points | a queue (breadth-first search) |
+| Fast "have I seen this?" | a set or dict |
+| Look up in sorted data | binary search |
+| Forget the oldest entry | `OrderedDict`, or `functools.lru_cache` for a function |
+
+## Recursion {#python-recursion}
+
+```python
+def count_files(tree):
+    total = 0
+    for item in tree.values():
+        if isinstance(item, dict):
+            total += count_files(item)   # the same job on something smaller
+        else:
+            total += 1                   # the base case
+    return total
+```
+
+Python stops at about 1000 calls deep. For deeper data, use a loop with your own stack.
+
+## Generators {#python-generators}
+
+```python
+def failures(lines):
+    for line in lines:
+        if "Failed" in line:
+            yield line           # hand over one item, then pause
+
+with open("auth.log") as log:
+    for line in failures(log):   # one line in memory at a time
+        ...
+```
+
+`next(gen)` takes a single item. `(x * 2 for x in items)` is a generator in one line. A generator can only be read once.
+
+## Decorators {#python-decorators}
+
+```python
+from functools import wraps
+
+def logged(function):
+    @wraps(function)                     # keeps the name and docstring
+    def wrapper(*args, **kwargs):
+        print("calling", function.__name__)
+        return function(*args, **kwargs)
+    return wrapper
+
+@logged                                  # same as: scan = logged(scan)
+def scan(host):
+    ...
+```
+
+A decorator with settings, such as `@retry(3)`, needs one more layer: a function that takes the settings and returns the decorator.
+
+## Testing {#python-testing}
+
+```python
+def test_defang():
+    assert defang("http://a.example") == "hxxp://a[.]example"
+    assert defang("") == ""
+```
+
+Save it as `test_defang.py` and run `pytest`. Aim at the edges: empty input, one item, the first and last allowed value, capitals, repeats.
+
+## struct and zlib {#python-struct}
+
+```python
+import struct, zlib
+
+magic, version, count = struct.unpack("<4sBH", data[:7])
+name, offset = struct.unpack_from("<8sI", data, 16)   # start at byte 16
+zlib.decompress(blob)                                 # raises zlib.error if damaged
+```
+
+| Code | Size | Meaning |
+| --- | --- | --- |
+| `<` / `>` | | little-endian / big-endian, with no padding |
+| `B` / `H` / `I` / `Q` | 1 / 2 / 4 / 8 | unsigned whole numbers |
+| `b` / `h` / `i` / `q` | 1 / 2 / 4 / 8 | signed |
+| `8s` | 8 | bytes of fixed length |
+
 # Bash
 
 ## Basics {#bash-basics}
@@ -458,6 +620,97 @@ trap 'rm -rf "$tmp" "$dir"' EXIT # cleaned up however the script ends
 ```
 
 See [insecure temporary files](#vuln-tempfiles).
+
+## Arithmetic {#bash-arithmetic}
+
+```bash
+total=$((a + b * 2))      # whole numbers only; no $ needed inside
+((count++))               # as a command
+if ((n % 5 == 0)); then echo "divides by 5"; fi
+for ((i = 10; i > 0; i--)); do echo "$i"; done
+echo $((16#ff))           # 255: read a hex number
+```
+
+`((x))` fails when the result is 0. Under `set -e`, write `count=$((count + 1))`.
+
+## Arrays {#bash-arrays}
+
+```bash
+hosts=("web01" "db server")
+hosts+=("cam07")
+"${hosts[@]}"             # every item, each kept whole
+${#hosts[@]}              # how many
+${hosts[-1]}              # the last one
+"${!hosts[@]}"            # the positions
+unset 'hosts[-1]'         # remove one
+
+declare -A owner          # keys are words
+owner[web01]=platform
+${owner[db01]:-unowned}   # a default
+"${!owner[@]}"            # the keys, in no useful order
+```
+
+`local -n list=$1` lets a function work on the caller's array by name.
+
+## Cutting strings {#bash-strings}
+
+| Write | Result for `f=/tmp/disk.image.gz` |
+| --- | --- |
+| `${f##*/}` | `disk.image.gz` |
+| `${f%/*}` | `/tmp` |
+| `${f%.*}` | `/tmp/disk.image` |
+| `${f##*.}` | `gz` |
+| `${f:0:4}` | `/tmp` |
+| `${f/disk/tape}`, `${f//./-}` | first match, every match |
+| `${f^^}`, `${f,,}` | upper, lower case |
+| `${#f}` | its length |
+
+`#` cuts from the front and `%` from the back. Doubled, they cut as much as possible.
+
+## Exit status {#bash-errors}
+
+```bash
+if grep -q root users.txt; then echo found; fi
+mkdir out || { echo "cannot create out" >&2; exit 1; }
+echo $?                   # status of the last command: 0 is success
+```
+
+`set -euo pipefail` stops the script on errors, unset variables and failures inside a pipe. Error messages belong on standard error: `>&2`.
+
+## Options {#bash-getopts}
+
+```bash
+while getopts ":vo:" option; do
+  case $option in
+    v) verbose=yes ;;
+    o) output=$OPTARG ;;          # the colon after o: it takes a value
+    *) echo "usage: $0 [-v] [-o FILE]" >&2; exit 2 ;;
+  esac
+done
+shift $((OPTIND - 1))             # now "$@" holds the rest
+```
+
+## Recursion {#bash-recursion}
+
+```bash
+walk() {
+  local item                      # without local, inner calls overwrite it
+  for item in "$1"/*; do
+    if [[ -d $item ]]; then walk "$item"; else echo "$item"; fi
+  done
+}
+```
+
+## Testing {#bash-testing}
+
+```bash
+got=$(my_function web01)
+[[ $got == "expected" ]] && echo pass || echo "FAIL: [$got]"
+bash -n script.sh                 # check the syntax without running it
+bash -x script.sh                 # show each command as it runs
+```
+
+`shellcheck` finds bugs before you run anything. `bats` is a full test runner.
 
 # PowerShell
 
@@ -658,6 +911,127 @@ Get-ChildItem site -File | Get-FileHash | Export-Csv baseline.csv -NoTypeInforma
 
 `-eq` ignores case, so upper and lower-case hex compare equal.
 
+## switch {#ps-switch}
+
+```powershell
+switch -Regex ($name) {
+    '\.ps1$'        { "script"; break }
+    '\.(exe|dll)$'  { "program"; break }
+    default         { "other" }
+}
+```
+
+Every matching branch runs unless you `break`. Other modes: `-Wildcard`, `-CaseSensitive`, `-File path`. Given a list, `switch` handles each item in turn.
+
+## Errors {#ps-errors}
+
+```powershell
+try {
+    Get-Item missing.txt -ErrorAction Stop   # makes the error catchable
+}
+catch [System.Management.Automation.ItemNotFoundException] {
+    "not there"
+}
+catch {
+    $_.Exception.Message
+}
+finally {
+    "always"
+}
+
+throw "bad port"                             # stop with a message
+throw [System.ArgumentException]::new("bad port")
+```
+
+## Classes and enums {#ps-classes}
+
+```powershell
+class Machine {
+    [string]$Name
+    [int[]]$Ports = @()
+    static [int]$Total = 0                    # belongs to the class
+
+    Machine([string]$name) {                  # constructor
+        $this.Name = $name
+        [Machine]::Total++
+    }
+
+    [void] Open([int]$port) { $this.Ports += $port }
+    [string] ToString() { return $this.Name } # used by "$machine"
+}
+
+class Server : Machine {                      # a child of Machine
+    Server([string]$name) : base("srv-$name") { }
+}
+
+$m = [Machine]::new("web01")
+
+enum Severity { Low = 1; Medium = 5; High = 9 }
+[Severity]::High -gt [Severity]::Low          # True
+[int][Severity]::High                         # 9
+```
+
+- Properties always need `$this.` inside the class.
+- Only `return` sends a value out of a method.
+- `([Parent]$this).Method()` calls the parent's version.
+- Inherit from `System.Exception` to make your own error type.
+
+## Checking input {#ps-validation}
+
+```powershell
+param(
+    [Parameter(Mandatory)] [ValidateNotNullOrEmpty()] [string]$Name,
+    [ValidateRange(1, 65535)] [int]$Port = 443,
+    [ValidateSet("open", "closed")] [string]$State = "open",
+    [ValidatePattern('^\d+\.\d+$')] [string]$Version
+)
+```
+
+Put `[Parameter(ValueFromPipeline)]` on a parameter and add a `process { }` block to accept pipeline input one item at a time.
+
+## Recursion {#ps-recursion}
+
+```powershell
+function Measure-Tree($tree) {
+    $total = 0
+    foreach ($item in $tree.Values) {
+        if ($item -is [hashtable]) { $total += Measure-Tree $item } else { $total++ }
+    }
+    $total
+}
+```
+
+## Stacks and queues {#ps-structures}
+
+```powershell
+$stack = [System.Collections.Generic.Stack[string]]::new()
+$stack.Push("a"); $stack.Pop(); $stack.Peek()        # newest first
+$queue = [System.Collections.Generic.Queue[string]]::new()
+$queue.Enqueue("a"); $queue.Dequeue()                # oldest first
+$seen = [System.Collections.Generic.HashSet[string]]::new()
+$seen.Add("a")                                       # False if already there
+```
+
+Adding to an array with `+=` copies it every time. For thousands of items, use `List`.
+
+## Testing {#ps-testing}
+
+```powershell
+if ((Get-Kind "a.exe") -ne "program") { throw "a.exe should be a program" }
+```
+
+For real projects, use Pester: `Describe "Get-Kind" { It "knows programs" { Get-Kind "a.exe" | Should -Be "program" } }`.
+
+## Bytes {#ps-bytes}
+
+```powershell
+$bytes = [Convert]::FromBase64String($text)
+$bytes = [System.Text.Encoding]::UTF8.GetBytes("text")
+$text = -join ($bytes | ForEach-Object { [char]($_ -bxor 0x21) })
+"{0:x2}" -f 255                                      # ff
+[Convert]::ToInt32("ff", 16)                         # 255
+```
+
 # Linux
 
 ## Accounts {#linux-accounts}
@@ -716,6 +1090,10 @@ Key `sshd_config` settings:
 | `AllowUsers` / `AllowGroups` | named accounts | allow-list who may log in |
 
 Keywords are case-insensitive and **the first value wins**, including values from `Include`d files. `sshd -T` prints the configuration actually in effect.
+
+## Process trees {#linux-processes}
+
+`ps -eo pid,ppid,user,comm` lists every process with its parent, and `pstree -p` draws the tree. Look for a web server or database that has started a shell, and for programs running from `/tmp` or marked `(deleted)`.
 
 # Windows
 
@@ -824,6 +1202,64 @@ Use a secret store instead: `Microsoft.PowerShell.SecretManagement`, Windows Cre
 | `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` | documentation only (RFC 5737): never routed, safe for examples |
 
 `172.16.0.0/12` runs from `172.16.0.0` to `172.31.255.255`; `172.15.x.x` and `172.32.x.x` are public.
+
+# Malware analysis
+
+## Working safely {#malware-safety}
+
+The samples in Breakpoint are invented and do nothing. Real ones are not. If you study them:
+
+- Use an isolated virtual machine with no shared folders and no route to your network. Take a snapshot first and roll back after.
+- Treat a sample as **data**. Read it, decode it, search it. Do not pass it to `eval`, `exec`, `source` or `Invoke-Expression`.
+- Store it in a password-protected archive, with an ending that nothing opens by accident.
+- Do not upload work samples to public sites without permission. Attackers watch for their own files.
+- Defang addresses in notes and reports.
+
+The addresses used here are reserved for documentation: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` and names ending in `.example`.
+
+## Static analysis {#malware-static}
+
+Looking at a file without running it, in the usual order:
+
+| Step | Question | Tools |
+| --- | --- | --- |
+| Hash | Has anyone seen it? | `sha256sum`, `Get-FileHash` |
+| Type | What is it really? | first bytes, `file`, `xxd -l 16` |
+| Strings | What does it mention? | `strings -n 8` |
+| Entropy | Is it packed? | above 7 bits per byte is suspicious |
+| Structure | Do the headers make sense? | `struct`, `pefile`, `readelf` |
+| Config | Where does it call? | Base64, XOR, zlib |
+
+First bytes worth knowing: `4d 5a` (MZ, Windows program), `7f 45 4c 46` (ELF, Linux program), `50 4b 03 04` (ZIP and Office files), `25 50 44 46` (PDF), `23 21` (script).
+
+Common ways to hide text: Base64, one-byte or repeating XOR, reversed strings, character codes, joined pieces, letters picked from a longer string. None of them is encryption.
+
+## Indicators {#malware-iocs}
+
+An indicator of compromise (IOC) is something you can search for. From easiest for an attacker to change to hardest:
+
+1. file hashes
+2. IP addresses
+3. domain names
+4. file paths, registry keys and user agents
+5. tools and habits, such as a call home every 60 seconds
+
+Normalise before you compare: lower case, refanged, no repeats. Leave out internal addresses and shared services, or you will block yourself.
+
+## Writing detection rules {#malware-rules}
+
+```text
+rule lab_loader
+{
+    strings:
+        $name = "loader v2"
+        $head = { 42 50 ?? 31 }
+    condition:
+        all of them
+}
+```
+
+YARA rules match bytes in files, and Sigma rules do the same for log events. A good rule asks for several features that rarely appear together. Test it against ordinary files as well as samples, because a noisy rule is soon ignored.
 
 # Vulnerabilities and secure alternatives
 

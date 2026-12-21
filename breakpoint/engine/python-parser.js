@@ -218,13 +218,48 @@ export class Parser {
         default:
       }
     }
-    if (type === "name" && value === "match" && this.looksLikeMatch()) this.fail("match statements are not supported in this game's Python; use if/elif");
+    if (type === "name" && value === "match" && this.looksLikeMatch()) return [this.matchStatement()];
     return this.simpleLine();
   }
   looksLikeMatch() {
     let i = this.at + 1;
     while (this.tokens[i].type !== "nl" && this.tokens[i].type !== "eof") i += 1;
     return this.tokens[i - 1].value === ":" && this.tokens[i + 1]?.type === "indent" && this.tokens[i + 2]?.value === "case";
+  }
+  matchStatement() {
+    const { line } = this.tok; this.at += 1; const subject = this.exprList(); this.expect(":"); this.at += 2; const cases = [];
+    while (this.tok.type === "name" && this.tok.value === "case") {
+      const at = this.tok.line; this.at += 1; let pattern = this.pattern();
+      if (this.is(",")) { const items = [pattern]; while (this.accept(",")) { if (this.is(":") || this.is("if")) break; items.push(this.pattern()); } pattern = { type: "PatSeq", items }; }
+      const guard = this.accept("if") ? this.namedExpr() : null; cases.push({ pattern, guard, body: this.block("'case' statement"), line: at });
+    }
+    if (this.tok.type === "dedent") this.at += 1; else this.fail();
+    return this.node("Match", { subject, cases }, line);
+  }
+  pattern() {
+    if (this.accept("*")) { const name = this.name(); return { type: "PatStar", name: name === "_" ? null : name }; }
+    const options = [this.closedPattern()]; while (this.accept("|")) options.push(this.closedPattern());
+    const pattern = options.length > 1 ? { type: "PatOr", options } : options[0];
+    return this.accept("as") ? { type: "PatAs", pattern, name: this.name() } : pattern;
+  }
+  closedPattern() {
+    const list = (close) => { const items = []; let comma = false; while (!this.is(close)) { items.push(this.pattern()); if (!this.accept(",")) break; comma = true; } this.expect(close); return { items, comma }; };
+    if (this.accept("[")) return { type: "PatSeq", items: list("]").items };
+    if (this.accept("(")) { const { items, comma } = list(")"); return items.length === 1 && !comma ? items[0] : { type: "PatSeq", items }; }
+    if (this.accept("{")) {
+      const entries = []; let rest = null;
+      while (!this.is("}")) { if (this.accept("**")) rest = this.name(); else { const key = this.binary(0); this.expect(":"); entries.push({ key, pattern: this.pattern() }); } if (!this.accept(",")) break; }
+      this.expect("}"); return { type: "PatMap", entries, rest };
+    }
+    if (this.tok.type !== "name") return { type: "PatValue", value: this.unary() };
+    const { line } = this.tok; const name = this.name(); let cls = this.node("Name", { name }, line); let dotted = false;
+    while (this.accept(".")) { cls = this.node("Attr", { value: cls, name: this.name() }, line); dotted = true; }
+    if (this.accept("(")) {
+      const args = []; const kwargs = [];
+      while (!this.is(")")) { if (this.tok.type === "name" && this.peekIs("=")) { const key = this.name(); this.at += 1; kwargs.push([key, this.pattern()]); } else args.push(this.pattern()); if (!this.accept(",")) break; }
+      this.expect(")"); return { type: "PatClass", cls, args, kwargs };
+    }
+    return dotted ? { type: "PatValue", value: cls } : name === "_" ? { type: "PatWild" } : { type: "PatName", name };
   }
   parenWith() { // "with (a as b, c as d):" rather than "with (expr):"
     let depth = 0;
@@ -557,6 +592,12 @@ export class Parser {
 function analyse(params, body) {
   const locals = new Set(params.map((p) => p.name)); const outside = new Set(); let generator = false;
   const bind = (t) => { if (!t) return; if (t.type === "Name") locals.add(t.name); else if (t.items) t.items.forEach(bind); else if (t.type === "Star") bind(t.value); };
+  const visitPattern = (p) => {
+    if (!p || typeof p !== "object") return;
+    if (["PatName", "PatStar", "PatAs"].includes(p.type) && p.name) locals.add(p.name);
+    if (p.rest) locals.add(p.rest);
+    [...(p.items || []), ...(p.options || []), ...(p.args || []), ...(p.kwargs || []).map(([, x]) => x), ...(p.entries || []).map((e) => e.pattern), p.pattern].forEach(visitPattern);
+  };
   const visitExpr = (node) => {
     if (!node || typeof node !== "object") return;
     if (Array.isArray(node)) { node.forEach(visitExpr); return; }
@@ -573,6 +614,7 @@ function analyse(params, body) {
     if (s.type === "With") s.items.forEach((i) => bind(i.target));
     if (s.type === "Import") s.names.forEach((n) => locals.add(n.as || n.name.split(".")[0]));
     if (s.type === "ImportFrom" && s.names !== "*") s.names.forEach((n) => locals.add(n.as || n.name));
+    if (s.type === "Match") s.cases.forEach((c) => { visitPattern(c.pattern); visit(c.body); });
     if (s.type === "Try") s.handlers.forEach((h) => { if (h.name) locals.add(h.name); visit(h.body); });
     for (const key of ["body", "orelse", "final"]) if (Array.isArray(s[key])) visit(s[key]);
     for (const key of ["value", "test", "iter", "exc"]) if (s[key]) visitExpr(s[key]);

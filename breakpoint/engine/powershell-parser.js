@@ -40,7 +40,7 @@ export class PsParser {
       if (this.ch === ")" || this.ch === "}") { if (end) return list; this.fail(); }
       const st = this.statement(); list.push(st);
       this.blank();
-      if (this.ch !== undefined && !"\n;})".includes(this.ch) && st.t !== "param" && st.t !== "function") this.fail();
+      if (this.ch !== undefined && !"\n;})".includes(this.ch) && !["param", "function", "if", "foreach", "for", "while", "switch", "try", "class", "enum"].includes(st.t)) this.fail();
     }
   }
   block() { this.nl(); this.take("{"); const body = this.statements("}"); this.take("}"); return body; }
@@ -48,6 +48,7 @@ export class PsParser {
   statement() {
     const line = this.line; const k = this.keyword(); const node = (t, extra) => ({ t, line, ...extra });
     if (this.ch === "[" && /^\[(?:CmdletBinding|Parameter|OutputType|Alias|Validate\w*)\b/i.test(this.rest())) { this.attribute(); this.nl(); return this.statement(); }
+    if (/^(?:class|enum)\s+[A-Za-z_]\w*\s*[:{]/i.test(this.rest())) return this.typeStatement(line);
     switch (k) {
       case "if": {
         this.i += 2; const clauses = [{ test: this.condition(), body: this.block() }]; let orelse = null;
@@ -69,6 +70,47 @@ export class PsParser {
     }
     return { ...this.pipelineStatement(), line };
   }
+  typeStatement(line) {
+    const kind = this.word().toLowerCase(); this.i += kind.length; this.blank(); const name = this.word(); this.i += name.length; this.nl();
+    if (kind === "enum") {
+      this.take("{"); const members = [];
+      for (;;) {
+        this.nl(); if (this.ch === "}") { this.i += 1; return { t: "enum", line, name, members }; }
+        const label = /^\w+/.exec(this.rest())?.[0]; if (!label) this.fail("Missing closing '}' in enum definition."); this.i += label.length; this.blank();
+        let value = null; if (this.ch === "=") { this.i += 1; this.blank(); value = this.expression(); this.blank(); }
+        members.push({ name: label, value }); if (this.ch === undefined || !"\n;}".includes(this.ch)) this.fail();
+      }
+    }
+    let base = null; if (this.ch === ":") { this.i += 1; const names = /^\s*([\w.]+)(?:\s*,\s*[\w.]+)*/.exec(this.rest()); if (!names) this.fail("Missing base class name."); [, base] = names; this.i += names[0].length; this.nl(); }
+    this.take("{"); const node = { t: "class", line, name, base, props: [], methods: [], ctors: [] };
+    for (;;) {
+      this.nl(); if (this.ch === "}") { this.i += 1; return node; } if (this.ch === undefined) this.fail("Missing closing '}' in statement block or type definition.");
+      const member = { static: false, hidden: false, type: null, checks: [] };
+      for (;;) {
+        this.nl(); const mod = /^(static|hidden)\b/i.exec(this.rest());
+        if (mod) { member[mod[1].toLowerCase()] = true; this.i += mod[0].length; } else if (this.ch === "[") { const got = this.attributeOrType(); if (got.check) member.checks.push(got.check); if (got.type) member.type = got.type; } else break;
+      }
+      if (this.ch === "$") {
+        const v = this.variable(); this.blank(); let dflt = null; if (this.ch === "=") { this.i += 1; this.nl(); dflt = this.pipeline(); this.blank(); }
+        if (this.ch === undefined || !"\n;}".includes(this.ch)) this.fail(); node.props.push({ ...member, name: v.name, dflt }); continue;
+      }
+      const label = /^\w+/.exec(this.rest())?.[0]; if (!label) this.fail(); this.i += label.length; this.blank(); this.take("("); const params = this.paramList(")"); this.take(")"); this.nl();
+      const isCtor = label.toLowerCase() === name.toLowerCase(); let baseArgs = null;
+      if (isCtor && this.ch === ":") {
+        this.i += 1; this.nl(); if (!/^base\s*\(/i.test(this.rest())) this.fail("Missing 'base' in the constructor."); this.i += 4; this.blank(); this.take("("); baseArgs = []; this.nl();
+        while (this.ch !== ")") { baseArgs.push(this.binaryNoComma()); this.nl(); if (this.ch === ",") { this.i += 1; this.nl(); } else if (this.ch !== ")") this.fail(); }
+        this.i += 1;
+      }
+      const body = this.block(); (isCtor ? node.ctors : node.methods).push({ ...member, name: label, params, baseArgs, body });
+    }
+  }
+  attributeOrType() { // [Parameter()], [ValidateSet()], or a type such as [string]
+    const start = this.i; this.attribute(); const text = this.s.slice(start, this.i);
+    if (/^\[Parameter\b/i.test(text)) return { parameter: text };
+    const m = /^\[(Validate\w+)\s*(?:\(([\s\S]*)\))?\s*\]$/i.exec(text);
+    if (m) { const script = /script/i.test(m[1]); return { check: { kind: m[1].toLowerCase(), args: script || !m[2] ? [] : [new PsParser(`@(${m[2]})`).expression()], script: script ? new PsParser(m[2]).expression() : null, src: m[2] || "" } }; }
+    return /^\[(?:Alias|AllowNull|AllowEmpty\w*|Flags)\b/i.test(text) ? {} : { type: text.slice(1, -1).trim() };
+  }
   attribute() { let depth = 0; do { if (this.ch === "[") depth += 1; if (this.ch === "]") depth -= 1; this.i += 1; } while (depth > 0 && this.ch !== undefined); }
   switchStatement(line) {
     this.i += 6; const flags = {}; this.blank();
@@ -77,7 +119,7 @@ export class PsParser {
     for (;;) {
       this.nl(); if (this.ch === "}") { this.i += 1; break; }
       const isDefault = /^default(?![\w-])/i.test(this.rest()); let pattern = null;
-      if (isDefault) this.i += 7; else if (this.ch === "{") pattern = { t: "sb", body: this.scriptBody() }; else pattern = this.ch === "(" ? this.unary() : this.argument();
+      if (isDefault) this.i += 7; else if (this.ch === "{") pattern = this.scriptBody(); else pattern = this.ch === "(" ? this.unary() : this.argument();
       clauses.push({ pattern, isDefault, body: this.block() });
     }
     return { t: "switch", line, flags, value, clauses };
@@ -85,10 +127,10 @@ export class PsParser {
   paramList(end) {
     const params = [];
     for (;;) {
-      this.nl(); if (this.ch === end) return params; let type = null; let mandatory = false; let pipeline = false;
-      while (this.ch === "[") { const start = this.i; this.attribute(); const text = this.s.slice(start, this.i); if (/^\[Parameter/i.test(text)) { mandatory = /Mandatory(?!\s*=\s*\$false)/i.test(text); pipeline = /ValueFromPipeline\b/i.test(text); } else if (!/^\[(?:Validate|Alias|AllowNull|AllowEmpty)/i.test(text)) type = text.slice(1, -1).trim(); this.nl(); }
-      const v = this.variable(); this.blank(); let dflt = null; if (this.ch === "=") { this.i += 1; this.nl(); dflt = this.expression(); }
-      params.push({ name: v.name, type, dflt, mandatory, pipeline }); this.nl(); if (this.ch === ",") this.i += 1; else if (this.ch !== end) this.fail();
+      this.nl(); if (this.ch === end) return params; let type = null; let mandatory = false; let pipeline = false; const checks = [];
+      while (this.ch === "[") { const got = this.attributeOrType(); if (got.parameter) { mandatory = /Mandatory(?!\s*=\s*\$false)/i.test(got.parameter); pipeline = /ValueFromPipeline\b/i.test(got.parameter) ? "value" : /ValueFromPipelineByPropertyName\b/i.test(got.parameter) ? "property" : false; } else if (got.check) checks.push(got.check); else if (got.type) type = got.type; this.nl(); }
+      const v = this.variable(); this.blank(); let dflt = null; if (this.ch === "=") { this.i += 1; this.nl(); const before = this.noComma; this.noComma = true; dflt = this.expression(); this.noComma = before; }
+      params.push({ name: v.name, type, dflt, mandatory, pipeline, checks }); this.nl(); if (this.ch === ",") this.i += 1; else if (this.ch !== end) this.fail();
     }
   }
   scriptBody() { // { [param(...)] begin/process/end or statements }
@@ -106,7 +148,9 @@ export class PsParser {
     const save = this.i;
     if (this.ch === "$" || this.ch === "[" || this.ch === "@" && this.s[this.i + 1] === "(") {
       try {
-        const target = this.ch === "[" ? this.unary() : this.postfix(); this.blank(); const m = ASSIGN.exec(this.rest());
+        let target = this.ch === "[" ? this.unary() : this.postfix(); this.blank();
+        if (this.ch === "," && ["var", "member", "index", "cast"].includes(target.t)) { const items = [target]; while (this.ch === ",") { this.i += 1; this.nl(); items.push(this.ch === "[" ? this.unary() : this.postfix()); this.blank(); } target = { t: "arraylit", items }; }
+        const m = ASSIGN.exec(this.rest());
         if (m && ["var", "member", "index", "cast", "arraylit"].includes(target.t)) { this.i += m[0].length; this.nl(); const value = this.keyword() && ["if", "switch", "foreach", "for", "while", "try", "do"].includes(this.keyword()) ? { t: "stmt", body: this.statement() } : this.pipeline(); return { t: "assign", op: m[0], target, value }; }
       } catch (e) { if (!(e instanceof PsSyntax)) throw e; }
       this.i = save;
@@ -254,7 +298,7 @@ export class PsParser {
     const entries = []; const ordered = false;
     for (;;) {
       this.nl(); if (this.ch === "}") { this.i += 1; break; }
-      let key; if (this.ch === "'" || this.ch === '"') key = this.stringLiteral(); else if (this.ch === "(" || this.ch === "$") key = this.postfix(); else { const m = /^[\w-]+/.exec(this.rest()); if (!m) this.fail("Missing key before '=' in hash literal."); this.i += m[0].length; key = { t: "str", v: m[0] }; }
+      let key; if (this.ch === "'" || this.ch === '"') key = this.stringLiteral(); else if (this.ch === "(" || this.ch === "$") key = this.postfix(); else { const m = /^[\w-]+/.exec(this.rest()); if (!m) this.fail("Missing key before '=' in hash literal."); this.i += m[0].length; key = /^\d+$/.test(m[0]) ? { t: "num", v: Number(m[0]) } : { t: "str", v: m[0] }; }
       this.blank(); this.take("="); this.nl(); const value = this.pipelineStatement(); entries.push({ key, value }); this.blank(); if (this.ch === ";" || this.ch === "\n") this.i += 1;
     }
     return { t: "hash", entries, ordered };

@@ -1,0 +1,13 @@
+[HIGH] web01 [LOW] db01 2
+[Alert('web01', 'high'), Alert('db01', 'low')] False True True
+[Alert('db01', 'low'), Alert('web01', 'high')] [HIGH] web01
+1
+Alert Alert True True 5
+x {'host': 'db01', 'level': 'low'}
+An alert.
+child:x:22 mix True True
+['G', 'Child', 'Base', 'Mix', 'object']
+NIE subclass must implement check
+HostDown web01 is down web01 ('web01 is down',)
+done
+ScanError('bad') ValueError

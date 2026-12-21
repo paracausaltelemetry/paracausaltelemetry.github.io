@@ -1,8 +1,9 @@
 // The slice of .NET that PowerShell scripts reach for: casts, dates and
 // timespans, chars, versions, URIs and IP addresses, and the static classes
 // ([math], [convert], [regex], [Text.Encoding], [BitConverter] and friends).
-import { DAYS, MONTHS, HASHES, fromBase64, fromUtf8, pad, toBase64, utf8 } from "./common.js?v=bp1";
-import { PSError, PSHash, PSObj, Ref, ScriptBlock, RegexMatch, asList, collapse, makeObj, netRegex, toNum, toStr, truthy, formatString } from "./powershell.js?v=bp1";
+import { enumHelper, findType, isExceptionName, makeException } from "./powershell-class.js?v=bp2";
+import { DAYS, MONTHS, HASHES, fromBase64, fromUtf8, pad, toBase64, utf8 } from "./common.js?v=bp2";
+import { PSError, PSHash, PSObj, Ref, ScriptBlock, RegexMatch, asList, collapse, makeObj, netRegex, toNum, toStr, truthy, formatString } from "./powershell.js?v=bp2";
 
 /* ---------- chars ---------- */
 export class PSChar {
@@ -64,7 +65,7 @@ export class PSDate {
     }
   }
 }
-export class PSEnum { constructor(name, value) { this.name = name; this.value = value; } toPs() { return this.name; } equals(o) { return typeof o === "number" ? o === this.value : toStr(o).toLowerCase() === this.name.toLowerCase(); } getMember(n) { if (n === "value__") return this.value; return undefined; } }
+export class PSEnum { constructor(name, value, enumName = "") { this.name = name; this.value = value; this.enumName = enumName; } toPs() { return this.name; } equals(o) { return typeof o === "number" ? o === this.value : toStr(o).toLowerCase() === this.name.toLowerCase(); } getMember(n) { if (n === "value__") return this.value; return undefined; } }
 
 const MON = Object.fromEntries(MONTHS.map((m, i) => [m.slice(0, 3).toLowerCase(), i]));
 export function parseDate(text, exact = null) {
@@ -76,7 +77,7 @@ export function parseDate(text, exact = null) {
   if (m) { let h = +(m[4] || 0); if (m[7]) h = (h % 12) + (/pm/i.test(m[7]) ? 12 : 0); return new PSDate(Date.UTC(+m[3], +m[1] - 1, +m[2], h, +(m[5] || 0), +(m[6] || 0))); }
   m = /^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*[ -](\d{4})(?:\s+(\d\d):(\d\d)(?::(\d\d))?)?$/.exec(s);
   if (m && MON[m[2].toLowerCase()] !== undefined) return new PSDate(Date.UTC(+m[3], MON[m[2].toLowerCase()], +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)));
-  throw new PSError(`Cannot convert value "${s}" to type "System.DateTime". Error: "String '${s}' was not recognized as a valid DateTime."`, "InvalidArgument");
+  throw new PSError(`Cannot convert value "${s}" to type "System.DateTime". Error: "String '${s}' was not recognized as a valid DateTime."`, "PSInvalidCastException");
 }
 function parseExact(s, fmt) {
   const fields = {}; let re = "^";
@@ -107,12 +108,12 @@ export class PSSpan {
   }
   callMethod(name, args) { if (name === "tostring") return args.length ? this.format(toStr(args[0])) : this.toPs(); if (name === "add") return new PSSpan(this.ms + args[0].ms); if (name === "negate") return new PSSpan(-this.ms); return undefined; }
 }
-const spanFrom = (text) => { const m = /^(-)?(?:(\d+)\.)?(\d+):(\d+)(?::(\d+)(?:\.(\d+))?)?$/.exec(toStr(text).trim()); if (!m) throw new PSError(`Cannot convert value "${toStr(text)}" to type "System.TimeSpan".`, "InvalidArgument"); const ms = (((+(m[2] || 0) * 24 + +m[3]) * 60 + +m[4]) * 60 + +(m[5] || 0)) * 1000 + Number(`0.${m[6] || 0}`) * 1000; return new PSSpan(m[1] ? -ms : ms); };
+const spanFrom = (text) => { const m = /^(-)?(?:(\d+)\.)?(\d+):(\d+)(?::(\d+)(?:\.(\d+))?)?$/.exec(toStr(text).trim()); if (!m) throw new PSError(`Cannot convert value "${toStr(text)}" to type "System.TimeSpan".`, "PSInvalidCastException"); const ms = (((+(m[2] || 0) * 24 + +m[3]) * 60 + +m[4]) * 60 + +(m[5] || 0)) * 1000 + Number(`0.${m[6] || 0}`) * 1000; return new PSSpan(m[1] ? -ms : ms); };
 
 /* ---------- versions, URIs, IP addresses ---------- */
 export class PSVersion {
   constructor(parts) { this.parts = parts; }
-  static parse(text) { const s = toStr(text).trim(); if (!/^\d+(\.\d+){1,3}$/.test(s)) throw new PSError(`Cannot convert value "${s}" to type "System.Version". Error: "Version string portion was too short or too long."`, "InvalidArgument"); return new PSVersion(s.split(".").map(Number)); }
+  static parse(text) { const s = toStr(text).trim(); if (!/^\d+(\.\d+){1,3}$/.test(s)) throw new PSError(`Cannot convert value "${s}" to type "System.Version". Error: "Version string portion was too short or too long."`, "PSInvalidCastException"); return new PSVersion(s.split(".").map(Number)); }
   compare(o) { for (let i = 0; i < 4; i += 1) { const a = this.parts[i] ?? -1; const b = o.parts[i] ?? -1; if (a !== b) return a < b ? -1 : 1; } return 0; }
   toPs() { return this.parts.join("."); }
   equals(o) { return o instanceof PSVersion && this.compare(o) === 0; }
@@ -120,7 +121,7 @@ export class PSVersion {
   callMethod(name, args) { if (name === "compareto") return this.compare(args[0] instanceof PSVersion ? args[0] : PSVersion.parse(args[0])); return undefined; }
 }
 export class PSUri {
-  constructor(text) { const s = toStr(text); let u; try { u = new URL(s); } catch { throw new PSError(`Cannot convert value "${s}" to type "System.Uri". Error: "Invalid URI: The format of the URI could not be determined."`, "InvalidArgument"); } this.u = u; this.text = s; }
+  constructor(text) { const s = toStr(text); let u; try { u = new URL(s); } catch { throw new PSError(`Cannot convert value "${s}" to type "System.Uri". Error: "Invalid URI: The format of the URI could not be determined."`, "PSInvalidCastException"); } this.u = u; this.text = s; }
   toPs() { return this.u.href; }
   getMember(n) {
     const u = this.u; const scheme = u.protocol.replace(/:$/, ""); const defaults = { http: 80, https: 443, ftp: 21 };
@@ -148,7 +149,7 @@ export class PSIp {
       }
     }
     if (soft) return null;
-    throw new PSError(`Cannot convert value "${s}" to type "System.Net.IPAddress". Error: "An invalid IP address was specified."`, "InvalidArgument");
+    throw new PSError(`Cannot convert value "${s}" to type "System.Net.IPAddress". Error: "An invalid IP address was specified."`, "PSInvalidCastException");
   }
   toPs() {
     if (this.bytes.length === 4) return this.bytes.join(".");
@@ -226,7 +227,7 @@ export const typeOf = (v) => {
   if (v instanceof PSHash) return v.ordered ? "System.Collections.Specialized.OrderedDictionary" : "System.Collections.Hashtable";
   if (v instanceof PSObj) return v.type; if (v instanceof ScriptBlock) return "System.Management.Automation.ScriptBlock"; if (v instanceof PSChar) return "System.Char";
   if (v instanceof PSDate) return "System.DateTime"; if (v instanceof PSSpan) return "System.TimeSpan"; if (v instanceof PSVersion) return "System.Version"; if (v instanceof PSUri) return "System.Uri"; if (v instanceof PSIp) return "System.Net.IPAddress";
-  if (v instanceof RegexMatch) return "System.Text.RegularExpressions.Match"; if (v instanceof PSHashSet) return "System.Collections.Generic.HashSet`1"; if (v instanceof PSStringBuilder) return "System.Text.StringBuilder"; if (v instanceof PSEnum) return "System.Enum";
+  if (v instanceof RegexMatch) return "System.Text.RegularExpressions.Match"; if (v instanceof PSHashSet) return "System.Collections.Generic.HashSet`1"; if (v instanceof PSStringBuilder) return "System.Text.StringBuilder"; if (v instanceof PSEnum) return v.enumName || "System.Enum";
   if (v instanceof PSRegex) return "System.Text.RegularExpressions.Regex";
   return "System.Object";
 };
@@ -238,22 +239,23 @@ const toInt = (v, bits, typeName) => {
   if (v instanceof PSChar) return v.c.codePointAt(0);
   if (typeof v === "string" && v.trim() === "") return 0;
   let n;
-  try { n = toNum(v); } catch { throw new PSError(`Cannot convert value "${toStr(v)}" to type "${typeName}". Error: "The input string '${toStr(v)}' was not in a correct format."`, "InvalidArgument"); }
-  if (Number.isNaN(n)) throw new PSError(`Cannot convert value "${toStr(v)}" to type "${typeName}". Error: "The input string '${toStr(v)}' was not in a correct format."`, "InvalidArgument");
+  try { n = toNum(v); } catch { throw new PSError(`Cannot convert value "${toStr(v)}" to type "${typeName}". Error: "The input string '${toStr(v)}' was not in a correct format."`, "PSInvalidCastException"); }
+  if (Number.isNaN(n)) throw new PSError(`Cannot convert value "${toStr(v)}" to type "${typeName}". Error: "The input string '${toStr(v)}' was not in a correct format."`, "PSInvalidCastException");
   n = bankers(n); const limit = 2 ** (bits - 1);
-  if (bits === 8 ? n < 0 || n > 255 : n < -limit || n >= limit) throw new PSError(`Cannot convert value "${toStr(v)}" to type "${typeName}". Error: "Value was either too large or too small for ${typeName === "System.Byte" ? "an unsigned byte" : `an ${typeName.replace("System.", "")}`}."`, "InvalidArgument");
+  if (bits === 8 ? n < 0 || n > 255 : n < -limit || n >= limit) throw new PSError(`Cannot convert value "${toStr(v)}" to type "${typeName}". Error: "Value was either too large or too small for ${typeName === "System.Byte" ? "an unsigned byte" : `an ${typeName.replace("System.", "")}`}."`, "PSInvalidCastException");
   return n;
 };
 export function castTo(v, type) {
+  const own = findType(HOST.interp, toStr(type).trim()); if (own) return own.cast(v);
   const t = normType(type);
   const arrayOf = /^(.*)\[\]$/.exec(t);
   if (arrayOf) { const items = asList(enumerable(v instanceof PSHash ? [v] : typeof v === "string" && arrayOf[1] === "char" ? [...v].map((c) => new PSChar(c)) : v)); const out = arrayOf[1] === "char" && typeof v === "string" ? items : items.map((x) => castTo(x, arrayOf[1])); if (arrayOf[1] === "byte") out.byteArray = true; return out; }
   switch (t) {
     case "int": case "int32": return toInt(v, 32, "System.Int32"); case "long": case "int64": return toInt(v, 64, "System.Int64"); case "int16": case "short": return toInt(v, 16, "System.Int16");
-    case "byte": return toInt(v, 8, "System.Byte"); case "uint32": case "uint": { const n = toInt(v, 64, "System.UInt32"); if (n < 0 || n > 4294967295) throw new PSError(`Cannot convert value "${toStr(v)}" to type "System.UInt32". Error: "Value was either too large or too small for a UInt32."`, "InvalidArgument"); return n; } case "uint64": case "ulong": return toInt(v, 65, "System.UInt64");
+    case "byte": return toInt(v, 8, "System.Byte"); case "uint32": case "uint": { const n = toInt(v, 64, "System.UInt32"); if (n < 0 || n > 4294967295) throw new PSError(`Cannot convert value "${toStr(v)}" to type "System.UInt32". Error: "Value was either too large or too small for a UInt32."`, "PSInvalidCastException"); return n; } case "uint64": case "ulong": return toInt(v, 65, "System.UInt64");
     case "double": case "float": case "single": case "decimal": { if (v instanceof PSChar) return v.c.codePointAt(0); const n = toNum(v); return n; }
     case "string": return v === null ? "" : Array.isArray(v) ? v.map(toStr).join(" ") : toStr(v);
-    case "char": { if (v instanceof PSChar) return v; if (typeof v === "number") return new PSChar(String.fromCodePoint(v)); const s = toStr(v); if (s.length !== 1) throw new PSError(`Cannot convert value "${s}" to type "System.Char". Error: "String must be exactly one character long."`, "InvalidArgument"); return new PSChar(s); }
+    case "char": { if (v instanceof PSChar) return v; if (typeof v === "number") return new PSChar(String.fromCodePoint(v)); const s = toStr(v); if (s.length !== 1) throw new PSError(`Cannot convert value "${s}" to type "System.Char". Error: "String must be exactly one character long."`, "PSInvalidCastException"); return new PSChar(s); }
     case "bool": case "boolean": return truthy(v);
     case "array": case "object[]": return asList(enumerable(v));
     case "object": case "psobject": return v;
@@ -269,14 +271,19 @@ export function castTo(v, type) {
     case "regex": case "text.regularexpressions.regex": return new PSRegex(toStr(v));
     case "scriptblock": if (v instanceof ScriptBlock) return v; break;
     case "text.stringbuilder": return new PSStringBuilder(v);
-    case "collections.arraylist": return listOf("ArrayList", asList(enumerable(v)));
+    case "collections.arraylist": return v?.resizable === "ArrayList" ? v : listOf("ArrayList", asList(enumerable(v)));
     case "guid": return toStr(v);
     case "ref": return v;
     default:
-      if (/^collections\.generic\.list\[/.test(t)) return listOf("List", asList(enumerable(v)));
+      if (v === null && /^(?:collections|text|net|io)\./.test(t)) return null;
+      if (v instanceof PSQueue && /^collections\.(?:generic\.)?(?:queue|stack)/.test(t)) return v;
+      if (v instanceof PSHash && /^collections\.(?:generic\.(?:sorted)?dictionary|idictionary)/.test(t)) return v;
+      if (v instanceof PSHashSet && /^collections\.generic\.hashset/.test(t)) return v;
+      if (isExceptionName(t)) return v?.isException ? v : makeException(type, [v]);
+      if (/^collections\.generic\.list\[/.test(t)) return v?.resizable === "List" ? v : listOf("List", asList(enumerable(v)));
       if (/^collections\.generic\.hashset\[/.test(t)) return new PSHashSet(asList(enumerable(v)));
   }
-  throw new PSError(`Cannot convert the "${toStr(v)}" value of type "${typeOf(v)}" to type "${type}".`, "InvalidArgument");
+  throw new PSError(`Cannot convert the "${toStr(v)}" value of type "${typeOf(v)}" to type "${type}".`, "PSInvalidCastException");
 }
 
 /* ---------- regex objects ---------- */
@@ -339,6 +346,7 @@ export function staticMember(typeName, member, args) {
   const t = normType(typeName); const m = member.toLowerCase(); const call = args !== null; const a = args || [];
   const unsupported = () => { throw new PSError(call ? `Method invocation failed because [${typeName}] does not contain a method named '${member}'.` : `The property '${member}' cannot be found on type [${typeName}].`, "MethodNotFound"); };
   if (m === "new" && call) return newObject(typeName, a);
+  const own = findType(HOST.interp, typeName); if (own) return own.static(member, args); if (t === "enum") return enumHelper(HOST.interp, m, a);
   switch (t) {
     case "math": if (m === "pi") return Math.PI; if (m === "e") return Math.E; if (MATH[m] && call) return MATH[m](...a.map((x) => toNum(x))); return unsupported();
     case "convert": switch (m) {
@@ -351,7 +359,7 @@ export function staticMember(typeName, member, args) {
       case "tochar": return castTo(a[0], "char"); case "toboolean": return /^true$/i.test(toStr(a[0])) || (typeof a[0] === "number" && a[0] !== 0); case "todouble": return toNum(a[0]); case "todatetime": return castTo(a[0], "datetime");
       default: return unsupported();
     }
-    case "bitconverter": if (m === "tostring") return bytesOf(a[0]).slice(a[1] ?? 0).map((b) => b.toString(16).padStart(2, "0").toUpperCase()).join("-"); if (m === "getbytes") { const n = toNum(a[0]); return byteArray([n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255]); } if (m === "toint32") { const b = bytesOf(a[0]); const i = a[1] ?? 0; return b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24); } if (m === "isLittleEndian".toLowerCase()) return true; return unsupported();
+    case "bitconverter": if (m === "tostring") return bytesOf(a[0]).slice(a[1] ?? 0).map((b) => b.toString(16).padStart(2, "0").toUpperCase()).join("-"); if (m === "getbytes") { const n = toNum(a[0]); return byteArray([n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255]); } if (m === "toint32") { const b = bytesOf(a[0]); const i = a[1] ?? 0; return b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24); } if (m === "isLittleEndian".toLowerCase()) return true; const wide = /^to(u?)int(16|32|64)$/.exec(m); if (wide) { const b = bytesOf(a[0]); const i = toNum(a[1] ?? 0); let n = 0n; for (let k = Number(wide[2]) / 8 - 1; k >= 0; k -= 1) n = (n << 8n) | BigInt(b[i + k] ?? 0); if (!wide[1]) n = BigInt.asIntN(Number(wide[2]), n); return Number(n); } return unsupported();
     case "text.encoding": if (ENCODINGS[m]) return ENCODINGS[m]; if (m === "getencoding") return ENCODINGS[toStr(a[0]).toLowerCase().replace(/[-_]/g, "")] ?? ENCODINGS.utf8; return unsupported();
     case "string": switch (m) {
       case "isnullorempty": return a[0] === null || a[0] === undefined || toStr(a[0]) === ""; case "isnullorwhitespace": return a[0] === null || a[0] === undefined || toStr(a[0]).trim() === "";
@@ -367,7 +375,7 @@ export function staticMember(typeName, member, args) {
     case "int": case "int32": case "long": case "int64": case "double": case "byte": case "uint32": case "int16": {
       const bits = { int: 2147483647, int32: 2147483647, long: Number.MAX_SAFE_INTEGER, int64: Number.MAX_SAFE_INTEGER, double: Number.MAX_VALUE, byte: 255, uint32: 4294967295, int16: 32767 }[t];
       if (m === "maxvalue") return bits; if (m === "minvalue") return t === "byte" || t === "uint32" ? 0 : t === "double" ? -Number.MAX_VALUE : -bits - 1;
-      if (m === "parse") return castTo(a[0], t);
+      if (m === "parse") { try { return castTo(a[0], t); } catch { throw new PSError(`Exception calling "Parse" with "1" argument(s): "The input string '${toStr(a[0])}' was not in a correct format."`, "FormatException"); } }
       if (m === "tryparse") { const ref = a.at(-1); try { const v = castTo(toStr(a[0]).trim() === "" ? "x" : a[0], t); if (t !== "double" && !/^\s*[-+]?\d+\s*$/.test(toStr(a[0]))) throw new Error(); if (ref instanceof Ref) ref.set(v); return true; } catch { if (ref instanceof Ref) ref.set(0); return false; } }
       return unsupported();
     }
@@ -420,6 +428,7 @@ function fileStatic(m, a, unsupported) {
 
 /* ---------- New-Object and ::new() ---------- */
 export function newObject(typeName, args = []) {
+  const own = findType(HOST.interp, typeName); if (own) return own.create(args);
   const t = normType(typeName);
   switch (t) {
     case "psobject": case "pscustomobject": case "object": return new PSObj();
@@ -443,6 +452,7 @@ export function newObject(typeName, args = []) {
       if (/^collections\.generic\.(dictionary|sorteddictionary)\[/.test(t)) return new PSHash(true);
       if (/^collections\.generic\.queue\[/.test(t)) return new PSQueue(false); if (/^collections\.generic\.stack\[/.test(t)) return new PSQueue(true);
       if (hasherName(t)) return new PSHasher(hasherName(t));
-      throw new PSError(`Cannot find type [${typeName}]: verify that the assembly containing this type is loaded.`, "TypeNotFound");
+      if (isExceptionName(t)) return makeException(typeName, args);
+      throw new PSError(`Unable to find type [${typeName}].`, "TypeNotFound");
   }
 }

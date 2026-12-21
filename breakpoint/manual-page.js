@@ -5,7 +5,7 @@ import { initCommandPalette } from "../js/command-palette.js?v=search5";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
-import { highlightAllIn } from "../js/highlight.js?v=276fa973";
+import { highlightAllIn } from "../js/highlight.js?v=bp2";
 
 const markCurrent = () => {
   const toc = document.querySelector(".bp-manual-toc");
