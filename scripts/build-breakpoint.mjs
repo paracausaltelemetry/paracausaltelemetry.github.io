@@ -26,8 +26,8 @@ const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "bp5";
-const JS_V = "bp6";
-const DATA_V = "bp5";
+const JS_V = "bp7";
+const DATA_V = "bp6";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -41,7 +41,7 @@ const TRACKS = [
   // Mixed languages, so nothing is locked behind a language the player does not know.
   { id: "hunts", name: "Bug hunts", open: true, blurb: "Scripts that look right and are not. Find the bug or the security hole and fix it.", acts: { 1: "Wrong answers", 2: "Open doors", 3: "Cold cases" } },
   // Steps unlock in order inside a case; every case is open. Any of the three languages will do.
-  { id: "cases", name: "Investigations", unit: "Case", blurb: "Work an incident step by step, from the first clue to the final report, in any language.", acts: { 1: "The Thursday invoice", 2: "The bookshop" } }
+  { id: "cases", name: "Investigations", unit: "Case", blurb: "Work an incident step by step, from the first clue to the final report, in any language.", acts: { 1: "The Thursday invoice", 2: "The bookshop", 3: "Patient zero" } }
 ];
 const LANG = { python: { name: "Python", file: "main.py" }, bash: { name: "Bash", file: "main.sh" }, powershell: { name: "PowerShell", file: "main.ps1" } };
 const ACTS = { 1: "First shift", 2: "Core skills", 3: "Reading the logs", 4: "Building tools", 5: "Hunting", 6: "Malware lab", 7: "Hardening and response" };

@@ -3,7 +3,7 @@
 // responsive. Messages in: { id, mode: "run" | "check", level, code }.
 // Messages out: { id, ok: true, result } or { id, ok: false, message }.
 // Hidden cases report only whether they passed and why, never their output.
-import { grade, gradeCase, sourceProblems } from "./check.js?v=bp5";
+import { grade, gradeCase, sourceProblems } from "./check.js?v=bp6";
 
 const visibleResult = (c) => ({
   name: c.name, label: c.label, hidden: false, pass: c.pass,

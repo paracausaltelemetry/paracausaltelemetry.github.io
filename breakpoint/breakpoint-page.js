@@ -355,7 +355,7 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp5", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp6", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };

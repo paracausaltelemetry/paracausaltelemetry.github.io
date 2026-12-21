@@ -1,9 +1,9 @@
 // A small Bash: expansion, control flow and builtins. The external commands
 // (grep, sed, awk, sort...) are in bash-tools.js. Nothing here touches a real
 // system; files live in the virtual file system.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp5";
-import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp5";
-import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp5";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp6";
+import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp6";
+import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp6";
 
 class Flow extends Error { constructor(kind, value) { super(kind); this.kind = kind; this.value = value; } }
 class BashError extends Error { constructor(message, code = 1) { super(message); this.code = code; } }
@@ -173,9 +173,9 @@ export class Shell {
 
   /* ---------- arithmetic ---------- */
   arith(text) {
-    const src = String(text); const tokens = src.match(/\d+#\w+|0[xX][0-9a-fA-F]+|\d+|[A-Za-z_]\w*|\*\*|<<=|>>=|[-+*/%&|^]=|\+\+|--|<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%()<>!~&|^?:,=[\]]|\S/g) || []; let i = 0;
+    const src = String(text); const found = [...src.matchAll(/\d+#\w+|0[xX][0-9a-fA-F]+|\d+|[A-Za-z_]\w*|\*\*|<<=|>>=|[-+*/%&|^]=|\+\+|--|<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%()<>!~&|^?:,=[\]]|\S/g)]; const tokens = found.map((m) => m[0]); let i = 0;
     const fail = () => { throw new BashError(`${src.trim()}: syntax error: operand expected (error token is "${tokens.slice(i).join("") || src.trim()}")`); }; const num = (v, depth = 0) => { const t = String(v ?? "").trim(); if (t === "") return 0; if (/^-?\d+$/.test(t) && !/^-?0\d/.test(t)) return Number(t); if (depth > 8) return 0; return this.arith(t); };
-    const ref = () => { const name = tokens[i++]; let index; if (tokens[i] === "[") { i += 1; const start = i; let depth = 1; while (depth && i < tokens.length) { if (tokens[i] === "[") depth += 1; if (tokens[i] === "]") depth -= 1; i += 1; } const inner = tokens.slice(start, i - 1).join(""); index = this.vars.get(name)?.assoc ? inner : String(this.arith(inner)); } return { get: () => { const v = this.get(name, index); if (v === undefined && this.opts.u) throw new BashError(`${name}: unbound variable`); return num(v); }, set: (v) => { this.set(name, String(v), index); return v; } }; };
+    const ref = () => { const name = tokens[i++]; let index; if (tokens[i] === "[") { i += 1; const start = i; let depth = 1; while (depth && i < tokens.length) { if (tokens[i] === "[") depth += 1; if (tokens[i] === "]") depth -= 1; i += 1; } const inner = tokens.slice(start, i - 1).join(""); index = this.vars.get(name)?.assoc ? src.slice(found[start - 1].index + 1, found[i - 1].index) : String(this.arith(inner)); } return { get: () => { const v = this.get(name, index); if (v === undefined && this.opts.u) throw new BashError(`${name}: unbound variable`); return num(v); }, set: (v) => { this.set(name, String(v), index); return v; } }; };
     const prim = () => {
       const t = tokens[i]; if (t === undefined) return fail(); if (t === "(") { i += 1; const v = comma(); if (tokens[i++] !== ")") fail(); return v; }
       if (t === "++" || t === "--") { i += 1; const r = ref(); return r.set(r.get() + (t === "++" ? 1 : -1)); } if (t === "-" || t === "+" || t === "!" || t === "~") { i += 1; const v = power(); return t === "-" ? -v : t === "!" ? Number(!v) : t === "~" ? ~v : v; }

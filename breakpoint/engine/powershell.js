@@ -1,11 +1,11 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp5";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp5";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp5";
-import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp5";
-import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp5";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp6";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp6";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp6";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp6";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp6";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }
@@ -233,7 +233,8 @@ export class Interp {
     else { const out = this.pipeline(s.value, scope); const single = s.value.elements.length === 1 && s.value.elements[0].t !== "command" && !s.value.elements[0].redirs; value = single ? this.lastValue : collapse(out); empty = !single && !out.length; }
     if (s.op !== "=") {
       const cur = this.value(s.target, scope);
-      value = s.op === "??=" ? cur ?? value : this.binop({ "+=": "+", "-=": "-", "*=": "*", "/=": "/", "%=": "%" }[s.op], cur, value);
+      // an array plus "no output" stays as it was; plus $null gains a $null
+      value = s.op === "+=" && empty && Array.isArray(cur) ? [...cur] : s.op === "??=" ? cur ?? value : this.binop({ "+=": "+", "-=": "-", "*=": "*", "/=": "/", "%=": "%" }[s.op], cur, value);
     }
     this.store(s.target, value, scope);
     if (empty && s.op === "=" && s.target.t === "var") { const cell = this.findVar(s.target.name, scope); if (cell && cell.value === null) cell.empty = true; }
