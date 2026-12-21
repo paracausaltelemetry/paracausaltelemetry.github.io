@@ -12,7 +12,7 @@ services: []
 ports: []
 tags: [sniffing, credentials, traffic, cleartext, mitm, network]
 attack: [T1040, T1557]
-summary: Capturing and reading network traffic to pull out the secrets that cross it in the clear — FTP, Telnet, HTTP basic auth, SNMP community strings, and protocol handshakes. tcpdump grabs the packets on a foothold, Wireshark (or net-creds) reads them. Free credentials when a protocol was never encrypted.
+summary: Capturing and reading network traffic to pull out the secrets that cross it in the clear: FTP, Telnet, HTTP basic auth, SNMP community strings, and protocol handshakes. tcpdump grabs the packets on a foothold, Wireshark (or net-creds) reads them. Free credentials when a protocol was never encrypted.
 references:
   - tcpdump man page | https://www.tcpdump.org/manpages/tcpdump.1.html
   - Wireshark User's Guide | https://www.wireshark.org/docs/wsug_html_chunked/
@@ -20,7 +20,7 @@ references:
 
 ## When to reach for it
 
-You can see traffic — you are on a host that routes it, or on a segment where legacy protocols are in use. Capture it and look for credentials sent in the clear, or protocol material (NetNTLM challenges, SNMP strings) you can take offline. Even a few minutes on a busy link can hand you a login.
+You can see traffic; you are on a host that routes it, or on a segment where legacy protocols are in use. Capture it and look for credentials sent in the clear, or protocol material (NetNTLM challenges, SNMP strings) you can take offline. Even a few minutes on a busy link can hand you a login.
 
 ## Key flags
 
@@ -60,4 +60,4 @@ strings cap.pcap | grep -iE 'user|pass|login'
 
 ## Notes
 
-Only cleartext and crackable material is useful here — TLS traffic shows only metadata without the key. Tools like `net-creds` and `Pcredz` automate credential extraction from a live interface or a pcap, which is faster than reading streams by hand. On a switched network you see only your own traffic unless you are inline; combine with Responder/mitm6 to make hosts talk to you. Capturing traffic may expose third-party data — stay within the engagement scope.
+Only cleartext and crackable material is useful here: TLS traffic shows only metadata without the key. Tools like `net-creds` and `Pcredz` automate credential extraction from a live interface or a pcap, which is faster than reading streams by hand. On a switched network you see only your own traffic unless you are inline; combine with Responder/mitm6 to make hosts talk to you. Capturing traffic may expose third-party data: stay within the engagement scope.

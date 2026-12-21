@@ -24,7 +24,7 @@ Any input that reaches a SQL query. [sqlmap](/cpts/#tool-sqlmap) automates most 
 
 ## Spot it and break out
 
-Send a value that would break the query, then one that fixes it. An error, a changed response or a different row count confirms injection. Try each metacharacter — `'` `"` `#` `;` `)` — and its URL-encoded form (`%27 %22 %23 %3b %29`) when the payload rides in a URL or hits a filter.
+Send a value that would break the query, then one that fixes it. An error, a changed response or a different row count confirms injection. Try each metacharacter (`'` `"` `#` `;` `)`) and its URL-encoded form (`%27 %22 %23 %3b %29`) when the payload rides in a URL or hits a filter.
 
 ```sql
 '           -- error or changed behaviour = the input reaches the query
@@ -56,7 +56,7 @@ Match the column count, find a column that renders, then select data into it:
 ' UNION SELECT 1,user(),2-- -
 ```
 
-Fingerprint the DBMS from what comes back: `@@version` returns a MySQL/MariaDB banner (`10.3.22-MariaDB`), `SELECT POW(1,1)` gives `1` where only a number renders, and `SELECT SLEEP(5)` delays only on MySQL/MariaDB — each errors or behaves differently on MSSQL or PostgreSQL.
+Fingerprint the DBMS from what comes back: `@@version` returns a MySQL/MariaDB banner (`10.3.22-MariaDB`), `SELECT POW(1,1)` gives `1` where only a number renders, and `SELECT SLEEP(5)` delays only on MySQL/MariaDB; each errors or behaves differently on MSSQL or PostgreSQL.
 
 ## Error-based and blind
 
@@ -85,7 +85,7 @@ Walk `information_schema` to list databases, tables and columns, then dump:
 
 ## Read and write files
 
-First check you can: you need the `FILE` privilege, and for a write the `secure_file_priv` variable must be empty (a path limits you to that directory; `NULL` blocks file I/O entirely — MySQL defaults to the restricted `/var/lib/mysql-files`, MariaDB defaults to empty):
+First check you can: you need the `FILE` privilege, and for a write the `secure_file_priv` variable must be empty (a path limits you to that directory; `NULL` blocks file I/O entirely; MySQL defaults to the restricted `/var/lib/mysql-files`, MariaDB defaults to empty):
 
 ```sql
 ' UNION SELECT 1,user(),super_priv FROM mysql.user-- -                 -- who am I, superuser? (Y)

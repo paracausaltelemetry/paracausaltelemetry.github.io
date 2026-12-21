@@ -11,7 +11,7 @@ services: []
 ports: []
 tags: [pivoting, socks, proxy, tunnelling, lateral movement]
 attack: [T1090.001, T1572]
-summary: Forces an ordinary tool's TCP connections through a SOCKS proxy, so nmap, smbclient or Impacket on your box can reach a network they have no route to. It is the glue between a tunnel — a Chisel, ligolo-ng or SSH SOCKS proxy on a foothold — and the tools you already know. No tool rewrites, just a prefix.
+summary: Forces an ordinary tool's TCP connections through a SOCKS proxy, so nmap, smbclient or Impacket on your box can reach a network they have no route to. It is the glue between a tunnel (a Chisel, ligolo-ng or SSH SOCKS proxy on a foothold) and the tools you already know. No tool rewrites, just a prefix.
 references:
   - proxychains-ng | https://github.com/rofl0r/proxychains-ng
   - Ligolo-ng | https://github.com/nicocha30/ligolo-ng
@@ -23,7 +23,7 @@ You have a foothold that can see an internal network, and a SOCKS proxy standing
 
 ## Key flags
 
-- `/etc/proxychains4.conf`: the config — add a `socks5 127.0.0.1 1080` line at the end.
+- `/etc/proxychains4.conf`: the config; add a `socks5 127.0.0.1 1080` line at the end.
 - `-f conf`: use a specific config file instead of the global one.
 - `strict_chain` / `dynamic_chain`: how it walks a multi-proxy chain.
 - `proxy_dns`: resolve names through the proxy (avoid DNS leaks).
@@ -55,7 +55,7 @@ proxychains -q netexec smb 10.10.20.25 -u user -p 'Password'
 2. Add the `socks5 127.0.0.1 <port>` line to `proxychains4.conf`.
 3. Test with a single `proxychains` connection to a known internal host.
 4. Run your enumeration and attack tools prefixed with `proxychains`.
-5. Prefer `-sT`/full-connect tools — raw-socket scans and ICMP do not traverse SOCKS.
+5. Prefer `-sT`/full-connect tools: raw-socket scans and ICMP do not traverse SOCKS.
 
 ## Notes
 

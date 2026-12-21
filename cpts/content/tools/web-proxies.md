@@ -49,10 +49,10 @@ For tools that only speak SOCKS, point Burp's upstream at them, or chain `proxyc
 
 `Repeater` replays one request you can edit freely: send to Repeater, change a value, resend, read the response. The workhorse for manual testing. `Intruder` automates it, marking payload positions with `§...§` and iterating a payload set:
 
-- **Sniper** — one payload set, one position at a time (the default; fuzz a single field).
-- **Battering ram** — one set, same payload in every position at once.
-- **Pitchfork** — multiple sets in lockstep (e.g. matched user/password pairs).
-- **Cluster bomb** — multiple sets, every combination (credential brute force).
+- **Sniper**: one payload set, one position at a time (the default; fuzz a single field).
+- **Battering ram**: one set, same payload in every position at once.
+- **Pitchfork**: multiple sets in lockstep (e.g. matched user/password pairs).
+- **Cluster bomb**: multiple sets, every combination (credential brute force).
 
 Use the Grep-Match and response-length columns to spot the anomalous response. The community edition throttles Intruder, so a wordlist attack is often faster with `ffuf` against the same request.
 

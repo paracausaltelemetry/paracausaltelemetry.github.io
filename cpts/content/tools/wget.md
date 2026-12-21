@@ -19,7 +19,7 @@ references:
 
 ## When to reach for it
 
-You need a file on the box and the box has `wget`: fetching [PEASS](/cpts/#tool-peass), a static binary or an exploit from your HTTP server, or grabbing a site's contents to read offline. It is the download half of [curl](/cpts/#tool-curl) with saner defaults for scripting — no flags needed to write the file to disk.
+You need a file on the box and the box has `wget`: fetching [PEASS](/cpts/#tool-peass), a static binary or an exploit from your HTTP server, or grabbing a site's contents to read offline. It is the download half of [curl](/cpts/#tool-curl) with saner defaults for scripting, no flags needed to write the file to disk.
 
 ## Key flags
 
@@ -68,11 +68,11 @@ wget -m -A pdf,txt http://HOST/files/                    # mirror, keep only pdf
 ## Workflow
 
 1. Confirm `wget` exists (`command -v wget`); if only `curl` is present, switch to [curl](/cpts/#tool-curl).
-2. Host the file on your box (`python3 -m http.server 8000`) — see [File transfer](/cpts/#tool-file-transfer).
+2. Host the file on your box (`python3 -m http.server 8000`): see [File transfer](/cpts/#tool-file-transfer).
 3. Pull with `-O /tmp/name`, or `-qO- | bash` when you want it in memory and nothing on disk.
 4. For a site, start with `-r -np -l 1` and raise the depth only if needed, to avoid dragging down a huge tree.
 5. Verify the file (`md5sum`) before you run it, especially after a resumed or recursive pull.
 
 ## Notes
 
-`wget` ships on most Linux hosts but not on stock Windows (there `curl.exe`, `certutil` or PowerShell do the job — see [File transfer](/cpts/#tool-file-transfer)). `-qO- | bash` is the fastest way to run a remote script, but it runs code you have not read — fetch to a file and check it first unless the source is yours. Recursive and mirror pulls can be heavy and noisy; cap the depth (`-l`) and narrow with `-A`/`-R` so you take only what you need. `--no-check-certificate` drops transport trust, so keep it to lab targets.
+`wget` ships on most Linux hosts but not on stock Windows (there `curl.exe`, `certutil` or PowerShell do the job: see [File transfer](/cpts/#tool-file-transfer)). `-qO- | bash` is the fastest way to run a remote script, but it runs code you have not read: fetch to a file and check it first unless the source is yours. Recursive and mirror pulls can be heavy and noisy; cap the depth (`-l`) and narrow with `-A`/`-R` so you take only what you need. `--no-check-certificate` drops transport trust, so keep it to lab targets.

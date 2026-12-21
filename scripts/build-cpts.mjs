@@ -7,7 +7,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 
 /*
  * CPTS: a command-first pentest reference, stripped to the tool level and
- * organised by where you are in an engagement — three stages: Pre Compromise
+ * organised by where you are in an engagement: three stages: Pre Compromise
  * (recon up to a foothold), Post Compromise Elevation (privilege escalation),
  * and Miscellaneous (the cross-cutting plumbing). Source is
  * cpts/content/stages.json (the three stages) plus one
@@ -317,7 +317,7 @@ const head = ({ title, description, url, jsonLd, image, cssHref = `/cpts/cpts.cs
 
 const page = () => {
   const url = `${SITE}/cpts/`;
-  const description = "A command-first pentest and CPTS study reference, stripped to the tool level and organised by stage: Pre Compromise (recon to a foothold), Post Compromise Elevation (privilege escalation) and Miscellaneous. Search by port, service or tool, and each tile is tagged with the target OS it applies to.";
+  const description = "Pentest commands by stage, for CPTS study. Search by port, service or tool, and filter by target OS.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -398,7 +398,7 @@ const paletteEntries = () => {
       if (!count) continue;
       entries.push({
         label: `CPTS: ${group.name}`, type: "CPTS group",
-        detail: `${count} tool${count === 1 ? "" : "s"} — ${stage.name}`,
+        detail: `${count} tool${count === 1 ? "" : "s"}: ${stage.name}`,
         href: `/cpts/#group-${stage.id}-${group.id}`,
         terms: ["cpts", group.name.toLowerCase(), stage.name.toLowerCase()]
       });

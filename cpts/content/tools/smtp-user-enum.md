@@ -11,7 +11,7 @@ services: [smtp, pop3]
 ports: [25, 587, 110]
 tags: [enumeration, smtp, pop3, mail, users, footprinting]
 attack: [T1087, T1589.002]
-summary: Asks a mail server whether a username exists using the SMTP verbs VRFY, EXPN and RCPT TO. A server that answers differently for valid and invalid users hands you a verified account list to spray or feed into other services — a quiet win from an open port 25.
+summary: Asks a mail server whether a username exists using the SMTP verbs VRFY, EXPN and RCPT TO. A server that answers differently for valid and invalid users hands you a verified account list to spray or feed into other services: a quiet win from an open port 25.
 references:
   - smtp-user-enum | https://github.com/pentestmonkey/smtp-user-enum
   - RFC 5321 (SMTP) | https://www.rfc-editor.org/rfc/rfc5321
@@ -19,7 +19,7 @@ references:
 
 ## When to reach for it
 
-Port 25 (or 587) is open and you need valid usernames — for spraying, for matching to other services, or just to confirm a naming convention. smtp-user-enum automates the VRFY/EXPN/RCPT probes that leak which accounts the server knows.
+Port 25 (or 587) is open and you need valid usernames, for spraying, for matching to other services, or just to confirm a naming convention. smtp-user-enum automates the VRFY/EXPN/RCPT probes that leak which accounts the server knows.
 
 ## Key flags
 
@@ -52,7 +52,7 @@ VRFY root
 VRFY nonexistentuser
 ```
 
-POP3 leaks usernames too: `USER <name>` answered `+OK` means the account exists, `-ERR` means it does not — a second oracle on port 110 when SMTP VRFY/EXPN/RCPT are all locked down:
+POP3 leaks usernames too: `USER <name>` answered `+OK` means the account exists, `-ERR` means it does not, a second oracle on port 110 when SMTP VRFY/EXPN/RCPT are all locked down:
 
 ```bash
 nc -nv HOST 110
@@ -70,4 +70,4 @@ USER nobody      # -ERR -> unknown
 
 ## Notes
 
-Many hardened servers disable VRFY/EXPN and return the same response for every address, which defeats this — RCPT TO sometimes still leaks via timing or error codes. It is fast and low-risk but does generate mail-server logs. The names it confirms are most useful as spray fodder and for guessing AD `sAMAccountName`s when the email convention matches the domain one.
+Many hardened servers disable VRFY/EXPN and return the same response for every address, which defeats this: RCPT TO sometimes still leaks via timing or error codes. It is fast and low-risk but does generate mail-server logs. The names it confirms are most useful as spray fodder and for guessing AD `sAMAccountName`s when the email convention matches the domain one.

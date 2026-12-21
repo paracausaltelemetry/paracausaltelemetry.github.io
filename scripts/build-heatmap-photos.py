@@ -243,7 +243,7 @@ def boarding_pass(rng):
         for j in range(78):
             if rng.random() < 0.5:
                 pd.rectangle([bx + j * cell, by + i * cell, bx + j * cell + cell - 1, by + i * cell + cell - 1], fill=(10, 10, 12))
-    # biro note (deliberately vague — no deployment detail)
+    # biro note (deliberately vague, no deployment detail)
     pd.text((90, 790), "coach from arrivals 11:30", font=font("segoepr.ttf", 44), fill=(28, 52, 140, 230))
     # gentle fold + crease shading
     fold = Image.new("L", (pw, ph), 0)

@@ -138,7 +138,7 @@ jobs:
         with:
           node-version: 22
       # Regenerate the content index and fail if the committed sitemap.xml is
-      # stale — catches new pages missing from STATIC_PAGES (feed.xml is not
+      # stale: catches new pages missing from STATIC_PAGES (feed.xml is not
       # diffed because its lastBuildDate is time-dependent by design).
       # The token lifts the GitHub API limit: without it the writeup listing
       # can be refused (403) on shared runners and the check fails falsely.

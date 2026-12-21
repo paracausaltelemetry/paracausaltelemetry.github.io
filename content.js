@@ -5,7 +5,7 @@ export const portfolio = {
     branch: "main",
     autoDetectGithubPages: true
   },
-  // Offline/no-network fallback only — normally the writeups page discovers
+  // Offline/no-network fallback only: normally the writeups page discovers
   // folders from the baked /writeups/index.json (foldersMeta), so a new
   // top-level folder in the CTF-Writeups repo needs no edit here.
   writeupFolders: [

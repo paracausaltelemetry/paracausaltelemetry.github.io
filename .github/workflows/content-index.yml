@@ -5,7 +5,7 @@ on:
     - cron: "0 */6 * * *" # every 6h, safety net in case a dispatch is missed
   workflow_dispatch:
   # Fired by a small workflow in the CTF-Writeups repo on every push to main
-  # (see writeups/FORMAT.md for the one-time setup there) — a new writeup
+  # (see writeups/FORMAT.md for the one-time setup there): a new writeup
   # rebuilds the site within about a minute instead of waiting for the cron.
   repository_dispatch:
     types: [writeups-updated]
@@ -85,7 +85,7 @@ jobs:
             echo "No changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Rebuild content index, feed, and sitemap"
+            git commit -m "Rebuild"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi

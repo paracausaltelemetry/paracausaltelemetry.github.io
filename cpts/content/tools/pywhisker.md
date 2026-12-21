@@ -11,10 +11,10 @@ services: [ldap, kerberos]
 ports: [636, 88]
 tags: [active directory, shadow-credentials, keycredentiallink, pkinit, acl-abuse]
 attack: [T1556, T1098]
-summary: The Linux tool for the Shadow Credentials attack. Given write access to a victim's msDS-KeyCredentialLink attribute, pywhisker adds a key credential you control and exports a PFX — which you then exchange for the victim's Kerberos TGT via PKINIT. A quiet, reversible takeover that needs no password reset.
+summary: The Linux tool for the Shadow Credentials attack. Given write access to a victim's msDS-KeyCredentialLink attribute, pywhisker adds a key credential you control and exports a PFX, which you then exchange for the victim's Kerberos TGT via PKINIT. A quiet, reversible takeover that needs no password reset.
 references:
   - pywhisker on GitHub | https://github.com/ShutdownRepo/pywhisker
-  - SpecterOps — Shadow Credentials | https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab
+  - SpecterOps: Shadow Credentials | https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab
 ---
 
 ## When to reach for it
@@ -47,9 +47,9 @@ pywhisker -d DOMAIN --dc-ip TARGET -u attacker -p 'Password123' --target victim 
 1. Confirm the write right over the target (BloodHound `AddKeyCredentialLink`, or generic write).
 2. `--action add`; note the PFX file and its password.
 3. Turn the PFX into a TGT with [PKINITtools](/cpts/#tool-pkinittools) (`gettgtpkinit`).
-4. `export KRB5CCNAME` and act as the victim — shell, DCSync, onward enumeration.
+4. `export KRB5CCNAME` and act as the victim: shell, DCSync, onward enumeration.
 5. `--action remove` to delete your key credential and leave no backdoor.
 
 ## Notes
 
-pywhisker is the mechanism; the full attack, prerequisites and cleanup are in the [Shadow Credentials note](/cpts/#tool-shadow-credentials). It needs a 2016+ DC and PKINIT available in the domain. Certipy's `shadow auto` wraps the whole add-authenticate-remove cycle in one command if you would rather not drive the steps by hand. Always remove the entry when done — a lingering key credential is a durable, easily-missed backdoor on the object.
+pywhisker is the mechanism; the full attack, prerequisites and cleanup are in the [Shadow Credentials note](/cpts/#tool-shadow-credentials). It needs a 2016+ DC and PKINIT available in the domain. Certipy's `shadow auto` wraps the whole add-authenticate-remove cycle in one command if you would rather not drive the steps by hand. Always remove the entry when done: a lingering key credential is a durable, easily-missed backdoor on the object.

@@ -266,7 +266,7 @@ const HOMEPAGE_CARDS = 4;
 
 const hubPage = () => {
   const url = `${SITE}/field-guides/`;
-  const description = "Working references for the security tools I use in an MSSP: query languages, investigation workflows and detections.";
+  const description = "Queries, investigation workflows and detections for MSSP tools.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -286,7 +286,7 @@ const hubPage = () => {
         <header class="guide-hub-head">
           <p class="eyebrow">Field guides</p>
           <h1>Tools of the trade<span class="signal-stop">.</span></h1>
-          <p>${esc(description)} Written as a reference to keep open beside the console, with every query ready to copy.</p>
+          <p>${esc(description)}</p>
         </header>
         ${categories().map(([category, list]) => `<section class="guide-hub-group" aria-labelledby="cat-${esc(slugifyText(category))}">
           <h2 id="cat-${esc(slugifyText(category))}">${esc(category)}</h2>

@@ -11,10 +11,10 @@ services: [ldap, smb]
 ports: [389, 445]
 tags: [active directory, enumeration, powershell, acls, situational awareness]
 attack: [T1087.002, T1069.002, T1018, T1482]
-summary: The PowerShell workhorse for Active Directory enumeration from a Windows foothold. It wraps LDAP in friendly cmdlets — users, groups, computers, GPOs, ACLs, sessions and local-admin access — so you can map attack paths by hand when BloodHound is not an option. Part of PowerSploit; the go-to for living-off-the-land AD recon.
+summary: The PowerShell workhorse for Active Directory enumeration from a Windows foothold. It wraps LDAP in friendly cmdlets (users, groups, computers, GPOs, ACLs, sessions and local-admin access) so you can map attack paths by hand when BloodHound is not an option. Part of PowerSploit; the go-to for living-off-the-land AD recon.
 references:
   - PowerView (PowerSploit) | https://github.com/PowerShellMafia/PowerSploit/blob/master/Recon/PowerView.ps1
-  - HarmJ0y — PowerView cheat sheet | https://gist.github.com/HarmJ0y/184f9822b195c52dd50c379ed3117993
+  - HarmJ0y: PowerView cheat sheet | https://gist.github.com/HarmJ0y/184f9822b195c52dd50c379ed3117993
 ---
 
 ## When to reach for it
@@ -63,4 +63,4 @@ Get-DomainObjectAcl -Identity "Domain Admins" -ResolveGUIDs |
 
 ## Notes
 
-PowerView is flagged by AMSI and most EDR; load it in memory, obfuscate, or use the compiled `SharpView` where scripts are blocked. It reads the same LDAP data as BloodHound — use BloodHound for pathfinding at scale, PowerView for targeted questions and for environments where you cannot export a zip. On newer systems, `Get-ADObject` and the AD PowerShell module cover some of the same ground natively.
+PowerView is flagged by AMSI and most EDR; load it in memory, obfuscate, or use the compiled `SharpView` where scripts are blocked. It reads the same LDAP data as BloodHound; use BloodHound for pathfinding at scale, PowerView for targeted questions and for environments where you cannot export a zip. On newer systems, `Get-ADObject` and the AD PowerShell module cover some of the same ground natively.

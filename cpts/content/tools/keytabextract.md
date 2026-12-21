@@ -11,10 +11,10 @@ services: [kerberos]
 ports: []
 tags: [active directory, kerberos, keytab, credentials, pass-the-hash, cracking]
 attack: [T1003.007, T1558, T1550.002]
-summary: A keytab file on a domain-joined Linux host stores the keys an account uses to authenticate with Kerberos. KeyTabExtract reads a .keytab and recovers the NTLM and AES keys inside — so a keytab you can read turns into a Pass-the-Hash, a forged ticket, or a hash to crack for the plaintext password.
+summary: A keytab file on a domain-joined Linux host stores the keys an account uses to authenticate with Kerberos. KeyTabExtract reads a .keytab and recovers the NTLM and AES keys inside, so a keytab you can read turns into a Pass-the-Hash, a forged ticket, or a hash to crack for the plaintext password.
 references:
   - KeyTabExtract on GitHub | https://github.com/sosdave/KeyTabExtract
-  - MIT Kerberos — kinit | https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/kinit.html
+  - MIT Kerberos: kinit | https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/kinit.html
 ---
 
 ## When to reach for it
@@ -50,4 +50,4 @@ klist -k -t /opt/svc_user.keytab
 
 ## Notes
 
-The NTLM hash is the quickest win — pass it immediately, or crack it (often a weak service-account password). AES keys matter where the domain has disabled RC4, since a forged ticket must then use AES to be accepted. A keytab's keys only change when the account's password changes, so a stale keytab recovered from a backup or an old host can still be valid. This pairs directly with the [Pass the Ticket (Linux) note](/cpts/#tool-linux-ticket-abuse), which covers finding keytabs and reusing the resulting access.
+The NTLM hash is the quickest win: pass it immediately, or crack it (often a weak service-account password). AES keys matter where the domain has disabled RC4, since a forged ticket must then use AES to be accepted. A keytab's keys only change when the account's password changes, so a stale keytab recovered from a backup or an old host can still be valid. This pairs directly with the [Pass the Ticket (Linux) note](/cpts/#tool-linux-ticket-abuse), which covers finding keytabs and reusing the resulting access.

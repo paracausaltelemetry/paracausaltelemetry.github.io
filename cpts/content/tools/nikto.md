@@ -19,7 +19,7 @@ references:
 
 ## When to reach for it
 
-A web server is open and you want a quick, broad pass for low-hanging fruit — server version, risky default files, leftover admin scripts, known CGI issues — before and alongside content discovery. It is loud, so run it on an authorised target, not stealthily.
+A web server is open and you want a quick, broad pass for low-hanging fruit (server version, risky default files, leftover admin scripts, known CGI issues) before and alongside content discovery. It is loud, so run it on an authorised target, not stealthily.
 
 ## Key flags
 
@@ -61,4 +61,4 @@ nikto -h http://HOST -Tuning 1,2,3,4
 
 ## Notes
 
-Nikto's findings are a starting point, not proof — it fingerprints by banner and path, so confirm before you report. It makes thousands of requests and trips every WAF and IDS; keep it to in-scope testing. Pair the version it reports with `searchsploit` to turn an "outdated software" line into an actual exploit.
+Nikto's findings are a starting point, not proof; it fingerprints by banner and path, so confirm before you report. It makes thousands of requests and trips every WAF and IDS; keep it to in-scope testing. Pair the version it reports with `searchsploit` to turn an "outdated software" line into an actual exploit.

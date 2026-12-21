@@ -5,7 +5,7 @@
  * - writeups/index.json: listing of the CTF-Writeups repo (per folder) with
  *   frontmatter metadata, so the writeups page doesn't depend on visitors
  *   hitting the rate-limited GitHub API. Skipped (not overwritten) if the
- *   GitHub listing is unavailable — the page then falls back to the live API.
+ *   GitHub listing is unavailable: the page then falls back to the live API.
  * - feed.xml: RSS 2.0 feed of writeups and talks. Always written; writeup items are included
  *   when the GitHub listing is available.
  * - sitemap.xml: static pages, writeups, and threat-actor dossiers.
@@ -351,7 +351,7 @@ const writeupPageHtml = (record, folderLabel, body, neighbours = {}) => {
   // fluid type all live in styles.css now.
   const style = ".writeup-article{max-width:var(--container-narrow,52rem);margin:0 auto}.writeup-article-head{margin:0 0 2rem}.writeup-meta{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1.2rem 0 0}.writeup-chip{border:1px solid var(--line-strong);color:var(--muted);font:600 0.72rem/1 var(--font-mono,ui-monospace,monospace);letter-spacing:0.06em;padding:0.35rem 0.55rem;text-transform:uppercase}.writeup-chip-tag{text-transform:none;letter-spacing:0}.writeup-sources{display:flex;flex-wrap:wrap;gap:1.2rem;margin:1rem 0 0;font-size:0.82rem}.writeup-sources a,.writeup-article-footer a{display:inline-flex;align-items:center;min-height:24px}.writeup-article-footer{border-top:1px solid var(--line);margin:2.5rem 0 0;padding:1.2rem 0 0}.writeup-page-pager{margin:0 0 1.2rem}";
   // The article header already prints the title, and most source files open
-  // with the same "# Title" — keeping both gives the page two visible h1s.
+  // with the same "# Title": keeping both gives the page two visible h1s.
   // the page header carries the title, so drop it along with the
   // hand-written facts list the info card and chips now show
   // an event card carries the challenge prompt, so it leaves the body
@@ -580,7 +580,7 @@ ${lastBuildLine}${itemsXml}
 };
 
 // --- Sitemap ---
-// Core static pages (kept in sync by hand — they change rarely) plus one entry
+// Core static pages (kept in sync by hand; they change rarely) plus one entry
 // per writeup deep link, so search engines can discover individual writeups.
 
 const STATIC_PAGES = [
@@ -681,7 +681,7 @@ const main = async () => {
     writeFileSync(IMAGE_MANIFEST, JSON.stringify(images, null, 2) + "\n");
     console.log(`writeups/meta/writeup-images.json written (${images.length} images)`);
   } catch (error) {
-    console.warn(`writeups index skipped (${error.message}) — site falls back to the live GitHub API`);
+    console.warn(`writeups index skipped (${error.message}): site falls back to the live GitHub API`);
   }
 
   writeFileSync(resolve(ROOT, "feed.xml"), buildFeed(writeupsIndex));

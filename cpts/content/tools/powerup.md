@@ -11,7 +11,7 @@ services: []
 ports: []
 tags: [privilege escalation, windows, services, powershell, enumeration]
 attack: [T1068, T1574.009, T1574.011]
-summary: Hunts the common misconfigurations that let a normal user become SYSTEM on Windows — unquoted service paths, weak service and binary permissions, AlwaysInstallElevated, modifiable scheduled tasks and registry autoruns — and, with PowerUp, can abuse them directly. SharpUp is the compiled C# version for when PowerShell is blocked.
+summary: Hunts the common misconfigurations that let a normal user become SYSTEM on Windows (unquoted service paths, weak service and binary permissions, AlwaysInstallElevated, modifiable scheduled tasks and registry autoruns) and, with PowerUp, can abuse them directly. SharpUp is the compiled C# version for when PowerShell is blocked.
 references:
   - PowerUp (PowerSploit) | https://github.com/PowerShellMafia/PowerSploit/blob/master/Privesc/PowerUp.ps1
   - SharpUp (GhostPack) | https://github.com/GhostPack/SharpUp
@@ -19,7 +19,7 @@ references:
 
 ## When to reach for it
 
-You have a user shell on Windows and want a fast, targeted read of the privesc landscape — specifically the service and installer misconfigurations that are quick to exploit. PowerUp enumerates and can weaponise them in one tool; reach for it alongside winPEAS when you want the service angle in depth.
+You have a user shell on Windows and want a fast, targeted read of the privesc landscape: specifically the service and installer misconfigurations that are quick to exploit. PowerUp enumerates and can weaponise them in one tool; reach for it alongside winPEAS when you want the service angle in depth.
 
 ## Key flags
 
@@ -27,7 +27,7 @@ You have a user shell on Windows and want a fast, targeted read of the privesc l
 - `Get-ServiceUnquoted` / `Get-ModifiableServiceFile` / `Get-ModifiableService`: the service issues.
 - `Invoke-ServiceAbuse -Name <svc>`: exploit a weak service to add an admin.
 - `Get-RegistryAlwaysInstallElevated`: the MSI-as-SYSTEM misconfiguration.
-- SharpUp: `SharpUp.exe audit` (enumerate only) — no PowerShell needed.
+- SharpUp: `SharpUp.exe audit` (enumerate only), no PowerShell needed.
 
 ## Commands
 
@@ -60,4 +60,4 @@ Compiled alternative when scripts are blocked:
 
 ## Notes
 
-PowerUp overlaps winPEAS but goes deeper on services and can exploit, not just report — use both: winPEAS/Seatbelt for breadth, PowerUp for the service kill. Both are AMSI-flagged; load in memory, obfuscate, or use SharpUp as a BOF. The Windows privesc note covers the manual equivalents (`sc qc`, `icacls`) when you cannot run a script.
+PowerUp overlaps winPEAS but goes deeper on services and can exploit, not just report; use both: winPEAS/Seatbelt for breadth, PowerUp for the service kill. Both are AMSI-flagged; load in memory, obfuscate, or use SharpUp as a BOF. The Windows privesc note covers the manual equivalents (`sc qc`, `icacls`) when you cannot run a script.

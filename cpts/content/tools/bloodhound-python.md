@@ -25,7 +25,7 @@ You have a domain credential and a Linux attack box, and you want the BloodHound
 
 - `-u user -p 'Password'`: the domain credential (or `--hashes` for pass-the-hash).
 - `-d DOMAIN`: the target domain (FQDN).
-- `-ns HOST`: the DNS server to use — usually the domain controller.
+- `-ns HOST`: the DNS server to use, usually the domain controller.
 - `-c All`: collection methods (`All`, `DCOnly`, `Group`, `Session`, `ACL`).
 - `--zip`: bundle the JSON into one zip for import.
 - `-k` / `--use-kerberos`: authenticate with a ticket instead of a password.

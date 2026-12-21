@@ -52,7 +52,7 @@ $files = Get-ChildItem -Path $repoRoot -Recurse -File -Include *.html, *.js, *.m
   Where-Object { $_.FullName.Substring($repoRoot.Length) -notmatch '\\(?:\.git|node_modules|\.claude|tmp)\\' }
 
 # Read via [System.IO.File]::ReadAllText (UTF-8 with BOM detection) instead of
-# Get-Content -Encoding utf8 — the latter mis-decodes BOM-less UTF-8 as
+# Get-Content -Encoding utf8: the latter mis-decodes BOM-less UTF-8 as
 # Windows-1252 on PS5.1, which baked mojibake into every multi-byte character
 # in earlier runs of this script.
 $utf8NoBom = New-Object System.Text.UTF8Encoding $false

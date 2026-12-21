@@ -29,18 +29,18 @@ const createCopyIcon = () => document.createRange().createContextualFragment(COP
 // Writeups hide their answers behind click-to-reveal spoilers so the archive can
 // be browsed without spoiling rooms. Two sources feed one pipeline:
 //
-//   1. Explicit `||spoiler||` markup — authored anywhere (prose, tables, lists,
+//   1. Explicit `||spoiler||` markup: authored anywhere (prose, tables, lists,
 //      code fences), for flags, passwords, hashes, anything. Handled up-front in
 //      renderMarkdown by extractExplicitSpoilers.
-//   2. Auto-detected flags — `PREFIX{...}` (THM/HTB/CTF/pico/generic) and, in
+//   2. Auto-detected flags: `PREFIX{...}` (THM/HTB/CTF/pico/generic) and, in
 //      prose only, 32-hex hashes near the word "flag". A safety net for authors
 //      who forget the markup.
 //
 // The decision is made on *source text*, never on the highlighted DOM: a flag in
 // a syntax-highlighted block would otherwise be split across token <span>s and
 // slip through. Each spoiler is replaced with a private-use sentinel that carries
-// its value PUA-encoded — invisible to escapeHtml and to the highlighter's
-// tokenizer (no grammar rule matches the private-use range) — then materialized
+// its value PUA-encoded: invisible to escapeHtml and to the highlighter's
+// tokenizer (no grammar rule matches the private-use range), then materialized
 // into a button after highlighting.
 
 const BRACED_FLAG_SOURCE = /\b[A-Za-z][A-Za-z0-9_]{1,}\{[^{}\s]{2,160}\}/;
@@ -159,7 +159,7 @@ const materializeSpoilers = (body) => {
 };
 
 // Prose safety net: auto-detect unmarked flags left in ordinary text (and inline
-// code). Code fences are handled at source, so <pre> is skipped here — the
+// code). Code fences are handled at source, so <pre> is skipped here: the
 // post-highlight DOM splits flags across token spans and can't be matched.
 const redactFlagTextNode = (node) => {
   const text = node.nodeValue || "";
@@ -329,7 +329,7 @@ const parseListItems = (block) => {
       }
       items.push({ indent, ordered: /\d/.test(match[2]), checked, text });
     } else if (items.length) {
-      // Indented continuation line — fold into the previous item.
+      // Indented continuation line: fold into the previous item.
       items[items.length - 1].text += ` ${raw.trim()}`;
     }
   });
@@ -384,7 +384,7 @@ const calloutVariant = (firstLine) => {
 
 export const renderMarkdown = (markdown, { resolveLink = identity, headingOffset = 0 } = {}) => {
   // Extract explicit ||spoiler|| markup up-front (pre-parse) so it survives every
-  // downstream stage — escaping, table splitting, and code highlighting — as an
+  // downstream stage (escaping, table splitting, and code highlighting) as an
   // opaque sentinel, then becomes a reveal button in enhanceMarkdownBody.
   const lines = extractExplicitSpoilers(markdown.replace(/\r\n/g, "\n")).split("\n");
   let index = 0;
@@ -588,7 +588,7 @@ export const enhanceMarkdownBody = (body, { tocPanel = null, toc = null } = {}) 
 
     const langLabel = document.createElement("span");
     langLabel.className = "writeup-code-lang";
-    langLabel.textContent = language; // empty for untagged blocks — bar still holds the copy button
+    langLabel.textContent = language; // empty for untagged blocks: bar still holds the copy button
     header.append(langLabel);
 
     const btn = document.createElement("button");

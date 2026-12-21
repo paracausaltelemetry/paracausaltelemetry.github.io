@@ -34,9 +34,9 @@ const esc = (value = "") => String(value)
 
 /* ---------- tracks and acts ---------- */
 const TRACKS = [
-  { id: "python", name: "Python", file: "main.py", blurb: "Parse logs, decode payloads, hunt IOCs, then fix SQL injection, path traversal and JWT handling in real code." },
-  { id: "bash", name: "Bash", file: "main.sh", blurb: "Pipelines over auth logs, webshell and persistence hunts, and the quoting, eval and temp-file bugs that sink shell scripts." },
-  { id: "powershell", name: "PowerShell", file: "main.ps1", blurb: "Services, processes, event logs and the registry, from first triage to containing a live Windows intrusion." }
+  { id: "python", name: "Python", file: "main.py", blurb: "Parse logs, decode payloads, hunt IOCs and fix SQL injection." },
+  { id: "bash", name: "Bash", file: "main.sh", blurb: "Search logs, hunt webshells and persistence, and fix unsafe scripts." },
+  { id: "powershell", name: "PowerShell", file: "main.ps1", blurb: "Triage services, event logs and the registry, and contain an intrusion." }
 ];
 const ACTS = { 1: "First shift", 2: "Reading the logs", 3: "Hunting", 4: "Hardening and response" };
 
@@ -152,7 +152,7 @@ const trackMap = (track) => {
 
 const gamePage = () => {
   const url = `${SITE}/breakpoint/`;
-  const description = `Breakpoint is a minimalist code-editor game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell, from parsing auth logs to fixing SQL injection and containing a Windows intrusion, checked in your browser.`;
+  const description = `A code-editor game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell, checked in your browser.`;
   const jsonLd = { "@context": "https://schema.org", "@type": "WebApplication", name: "Breakpoint", applicationCategory: "EducationalApplication", operatingSystem: "Any (runs in the browser)", description, url, isAccessibleForFree: true };
   return `${head({ title: "Breakpoint", description, url, jsonLd })}
   <body class="bp-body">
@@ -165,7 +165,7 @@ const gamePage = () => {
         ${hero({
           eyebrow: "Coding game",
           title: "Breakpoint",
-          copy: `${totalLevels} security scripting challenges in Python, Bash and PowerShell. Read the brief, write the script, check it against hidden cases, and work up from your first <code>print()</code> to containing a live intrusion. Everything runs in your browser.`,
+          copy: `${totalLevels} security scripting challenges in Python, Bash and PowerShell. Everything runs in your browser.`,
           actions: `<p class="bp-hero-actions"><a class="action primary" href="#bp-game">Start playing</a> <a class="action secondary" href="/breakpoint/manual/">Field manual</a></p>`
         })}
         <section class="bp-game" id="bp-game" aria-label="Breakpoint game">
@@ -233,7 +233,7 @@ const manualSection = (s) => {
 };
 const manualPage = () => {
   const url = `${SITE}/breakpoint/manual/`;
-  const description = "The Breakpoint field manual: Python, Bash and PowerShell references for security scripting, Linux and Windows background, and a guide to common vulnerabilities and the secure library alternatives.";
+  const description = "Python, Bash and PowerShell references, Linux and Windows background, and common vulnerabilities with secure alternatives.";
   const jsonLd = { "@context": "https://schema.org", "@type": "TechArticle", headline: "Breakpoint field manual", description, url, isPartOf: { "@type": "WebApplication", name: "Breakpoint", url: `${SITE}/breakpoint/` } };
   const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return `${head({ title: "Breakpoint field manual", description, url, jsonLd })}
@@ -247,7 +247,7 @@ const manualPage = () => {
         ${hero({
           eyebrow: "Breakpoint",
           title: "Field manual",
-          copy: "Language references for Python, Bash and PowerShell, the Linux and Windows background the levels lean on, and a guide to common vulnerabilities with the secure alternatives to reach for instead.",
+          copy: "Python, Bash and PowerShell references, Linux and Windows background, and common vulnerabilities with secure alternatives.",
           actions: `<p class="bp-hero-actions"><a class="action primary" href="/breakpoint/">Play Breakpoint</a></p>`
         })}
         <div class="bp-manual-layout">

@@ -8,7 +8,7 @@
 // <span class="tok-<type>">…</span>. Plain text runs are emitted verbatim
 // (after HTML escaping).
 //
-// Adding a language: define a `grammars[name]` entry. Order matters — put
+// Adding a language: define a `grammars[name]` entry. Order matters: put
 // longer / more specific patterns first (e.g. multi-char operators before
 // single-char ones; comments before everything).
 //
@@ -65,7 +65,7 @@ const grammars = {
     SHARED.singleString,
     // here-strings (basic)
     { type: "string", pattern: /^(?:@"[\s\S]*?"@|@'[\s\S]*?'@)/ },
-    // variables — $var, $script:var, ${complex name}
+    // variables: $var, $script:var, ${complex name}
     { type: "variable", pattern: /^\$(?:\{[^}]+\}|[A-Za-z_][\w:]*)/ },
     {
       type: "keyword",
@@ -79,7 +79,7 @@ const grammars = {
         /^\b(?:Get|Set|Add|Remove|New|Start|Stop|Restart|Enable|Disable|Test|Invoke|Out|Write|Read|Select|Sort|Group|Measure|Export|Import|ConvertTo|ConvertFrom|Where|ForEach|Format|Reset|Revoke|Disconnect|Connect|Push|Pop|Use)-[A-Za-z]+/,
     },
     SHARED.number,
-    // parameter flags — -Path, -Recurse
+    // parameter flags: -Path, -Recurse
     { type: "property", pattern: /^-[A-Za-z]\w*\b(?!\w)/ },
     { type: "operator", pattern: /^-(?:eq|ne|gt|ge|lt|le|like|notlike|match|notmatch|contains|notcontains|in|notin|and|or|not|band|bor|bxor|bnot|replace)\b/ },
     { type: "operator", pattern: /^(?:\|\||&&|::|\.\.|[|=+\-*/%<>!])/ },
@@ -92,9 +92,9 @@ const grammars = {
     { type: "comment", pattern: /^#[^\n]*/ },
     SHARED.doubleString,
     SHARED.singleString,
-    // here-doc start (basic — highlights the marker)
+    // here-doc start (basic: highlights the marker)
     { type: "string", pattern: /^<<-?\s*['"]?[A-Za-z_]\w*['"]?/ },
-    // variables — $var, ${var}, $1
+    // variables: $var, ${var}, $1
     { type: "variable", pattern: /^\$(?:\{[^}]+\}|\d+|[A-Za-z_]\w*)/ },
     {
       type: "keyword",
@@ -140,7 +140,7 @@ const grammars = {
       pattern:
         /^\b(?:ago|now|datetime|timespan|bin|floor|ceiling|count|countif|dcount|dcountif|sum|sumif|avg|avgif|min|max|arg_max|arg_min|make_list|make_set|make_bag|percentile|percentiles|strcat|strcat_delim|split|extract|extract_all|parse_json|parse_xml|parse_url|parse_path|parse_user_agent|todynamic|tostring|toint|tolong|todouble|tobool|todatetime|totimespan|tohex|isempty|isnotempty|isnull|isnotnull|iff|iif|case|coalesce|tolower|toupper|trim|trim_start|trim_end|substring|strlen|indexof|replace_string|replace_regex|countof|format_datetime|format_timespan|startofday|endofday|startofweek|startofmonth|dayofweek|hourofday|datetime_diff|datetime_add|hash|hash_sha256|hash_md5|base64_decode_tostring|base64_encode_tostring|geo_info_from_ip_address|ipv4_is_private|ipv4_is_in_range|pack|pack_array|bag_pack|bag_keys|array_length|array_sort_asc|array_sort_desc|set_has_element|column_ifexists|materialize|toscalar|row_number|prev|next|series_decompose_anomalies)\(/,
     },
-    // timespan literals — 7d, 24h, 90m, 30s, 500ms
+    // timespan literals: 7d, 24h, 90m, 30s, 500ms
     { type: "number", pattern: /^\d+(?:\.\d+)?(?:ms|[dhms])\b/ },
     SHARED.number,
     { type: "operator", pattern: /^(?:\|+|==|!=|=~|!~|<=|>=|<>|\.\.|[=<>+\-*/%!])/ },
@@ -274,7 +274,7 @@ const grammars = {
     { type: "comment", pattern: /^(?:;[^\n]*|#[^\n]*|\/\/[^\n]*)/ },
     SHARED.doubleString,
     SHARED.singleString,
-    // labels — a name immediately followed by a colon
+    // labels: a name immediately followed by a colon
     { type: "property", pattern: /^[A-Za-z_.$][\w.$]*:/ },
     // directives and operand-size keywords
     {
@@ -383,7 +383,7 @@ const renderTokens = (tokens) =>
 // --- Public API ------------------------------------------------------------
 
 // Highlights a single <code> element if it has a language-* class.
-// Idempotent — already-highlighted elements are skipped.
+// Idempotent: already-highlighted elements are skipped.
 export const highlightElement = (codeEl) => {
   if (!(codeEl instanceof HTMLElement)) return;
   if (codeEl.dataset.highlighted === "true") return;
@@ -394,7 +394,7 @@ export const highlightElement = (codeEl) => {
   const language = match[1].toLowerCase();
   if (!grammars[ALIASES[language] || language]) return;
 
-  // textContent gives us the raw, unescaped source — perfect for tokenising
+  // textContent gives us the raw, unescaped source: perfect for tokenising
   const source = codeEl.textContent || "";
   const tokens = tokenize(source, language);
   // Safe: every value passes through escapeForHtml before being wrapped in a

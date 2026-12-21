@@ -11,15 +11,15 @@ services: [smb, msrpc, ldap]
 ports: [139, 445, 389]
 tags: [enumeration, smb, rpc, users, groups, shares, policy, active directory]
 attack: [T1087.002, T1135, T1201]
-summary: A rewrite of the classic enum4linux that fires every useful SMB/RPC enumeration at a host and files the results — users, groups, shares, the password policy, OS info and RID-cycled accounts — in one command. The quickest way to turn an open 445 into a full picture of a Windows or Samba host.
+summary: A rewrite of the classic enum4linux that fires every useful SMB/RPC enumeration at a host and files the results (users, groups, shares, the password policy, OS info and RID-cycled accounts) in one command. The quickest way to turn an open 445 into a full picture of a Windows or Samba host.
 references:
   - enum4linux-ng on GitHub | https://github.com/cddmp/enum4linux-ng
-  - The Hacker Recipes — SMB | https://www.thehacker.recipes/ad/recon/
+  - The Hacker Recipes: SMB | https://www.thehacker.recipes/ad/recon/
 ---
 
 ## When to reach for it
 
-SMB is open and you want the whole enumeration in one pass rather than driving rpcclient, smbclient and ldapsearch by hand. enum4linux-ng runs the lot — sessions, shares, users, groups, policy, RID cycling — and prints a tidy, greppable (or JSON/YAML) report.
+SMB is open and you want the whole enumeration in one pass rather than driving rpcclient, smbclient and ldapsearch by hand. enum4linux-ng runs the lot (sessions, shares, users, groups, policy, RID cycling) and prints a tidy, greppable (or JSON/YAML) report.
 
 ## Key flags
 
@@ -59,4 +59,4 @@ enum4linux-ng -P HOST
 
 ## Notes
 
-enum4linux-ng is the maintained successor to Perl enum4linux — faster, structured output, fewer false "unknown" results. It is a convenience wrapper over the same RPC/SMB calls rpcclient and smbclient make, so when it reports something odd, drop to rpcclient to confirm. NetExec covers much of the same ground across many hosts at once; reach for enum4linux-ng when you want depth on a single target.
+enum4linux-ng is the maintained successor to Perl enum4linux: faster, structured output, fewer false "unknown" results. It is a convenience wrapper over the same RPC/SMB calls rpcclient and smbclient make, so when it reports something odd, drop to rpcclient to confirm. NetExec covers much of the same ground across many hosts at once; reach for enum4linux-ng when you want depth on a single target.

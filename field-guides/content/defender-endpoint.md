@@ -117,8 +117,8 @@ note: The timeline keeps 180 days; Advanced Hunting raw events keep 30
 | --- | --- | --- |
 | Isolate device | Cuts all network except the Defender service. Selective isolation keeps Outlook and Teams | Release from isolation |
 | Restrict app execution | Only Microsoft-signed binaries can run | Remove restriction |
-| Run antivirus scan | Quick or full scan | — |
-| Collect investigation package | Zip of autoruns, processes, connections, scheduled tasks, prefetch, event logs | — |
+| Run antivirus scan | Quick or full scan | n/a |
+| Collect investigation package | Zip of autoruns, processes, connections, scheduled tasks, prefetch, event logs | n/a |
 | Stop and quarantine file | Kills the process and quarantines the file on every device that has it | Restore from quarantine |
 | Initiate live response session | A remote shell over the sensor | End session |
 | Troubleshoot mode | Lets a local admin change Defender settings for a few hours, even with tamper protection | Ends on its own |

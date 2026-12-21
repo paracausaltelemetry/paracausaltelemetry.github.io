@@ -57,7 +57,7 @@ find /mnt/share -iname '*cred*'                        # matching filenames
 grep -rni -e cred -e password -e secret /mnt/share     # matching contents
 ```
 
-On Windows, map the share with `net use` and search with built-ins — `dir /s /b` for names, `findstr /s /i` for contents:
+On Windows, map the share with `net use` and search with built-ins: `dir /s /b` for names, `findstr /s /i` for contents:
 
 ```cmd
 net use n: \\TARGET\Finance pass /user:DOMAIN\user

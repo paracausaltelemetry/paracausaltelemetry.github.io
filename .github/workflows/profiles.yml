@@ -45,7 +45,7 @@ jobs:
             echo "No changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Refresh platform profiles"
+            git commit -m "Refresh"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi

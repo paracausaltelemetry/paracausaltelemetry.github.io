@@ -14,7 +14,7 @@ attack: [T1087.002, T1018, T1069.002]
 summary: Queries a domain controller's directory over LDAP. Anonymous, it often leaks the naming context and the domain's basic shape; with any credential it dumps users, groups, computers, descriptions and account flags. The low-level read behind BloodHound and NetExec, handy when you want the raw objects.
 references:
   - ldapsearch man page | https://linux.die.net/man/1/ldapsearch
-  - The Hacker Recipes — LDAP | https://www.thehacker.recipes/ad/recon/ldap
+  - The Hacker Recipes: LDAP | https://www.thehacker.recipes/ad/recon/ldap
 ---
 
 ## When to reach for it
@@ -71,4 +71,4 @@ ldapsearch -x -H ldap://HOST -D 'user@DOMAIN' -w 'Password' \
 
 ## Notes
 
-The `userAccountControl:1.2.840.113556.1.4.803:=` matching rule is a bitwise AND — `4194304` is "don't require pre-auth", `2` is "disabled". NetExec's `--users` and BloodHound collect the same data more conveniently, but raw ldapsearch wins when a filter needs tuning or tooling is unavailable. Use `windapsearch` for a friendlier front-end over the same queries.
+The `userAccountControl:1.2.840.113556.1.4.803:=` matching rule is a bitwise AND: `4194304` is "don't require pre-auth", `2` is "disabled". NetExec's `--users` and BloodHound collect the same data more conveniently, but raw ldapsearch wins when a filter needs tuning or tooling is unavailable. Use `windapsearch` for a friendlier front-end over the same queries.

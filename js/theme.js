@@ -34,7 +34,7 @@ export function initTheme({ onDesktopViewport } = {}) {
     try {
       localStorage.setItem("theme", theme);
     } catch (e) {
-      /* private mode / storage disabled — the cookie still carries the choice */
+      /* private mode / storage disabled: the cookie still carries the choice */
     }
     writeThemeCookie(theme);
     themeToggle?.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");

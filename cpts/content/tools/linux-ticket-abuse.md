@@ -12,15 +12,15 @@ services: [kerberos]
 ports: [88]
 tags: [active directory, kerberos, pass-the-ticket, ccache, keytab, lateral movement]
 attack: [T1550.003, T1558, T1003.007]
-summary: Domain-joined Linux boxes authenticate to Active Directory with Kerberos, so a foothold on one often hands you other users' tickets. Harvest the ccache files in /tmp and the keytab files on disk, import them with kinit, and reuse them with -k against the domain — frequently a straight line from a low-priv shell to a Domain Admin on the DC.
+summary: Domain-joined Linux boxes authenticate to Active Directory with Kerberos, so a foothold on one often hands you other users' tickets. Harvest the ccache files in /tmp and the keytab files on disk, import them with kinit, and reuse them with -k against the domain: frequently a straight line from a low-priv shell to a Domain Admin on the DC.
 references:
-  - HackTricks — Pass the Ticket | https://book.hacktricks.xyz/windows-hardening/active-directory-methodology/pass-the-ticket
-  - MIT Kerberos — credential cache | https://web.mit.edu/kerberos/krb5-1.12/doc/basic/ccache_def.html
+  - HackTricks: Pass the Ticket | https://book.hacktricks.xyz/windows-hardening/active-directory-methodology/pass-the-ticket
+  - MIT Kerberos: credential cache | https://web.mit.edu/kerberos/krb5-1.12/doc/basic/ccache_def.html
 ---
 
 ## When to reach for it
 
-You have a shell on a Linux host and suspect it is joined to, or authenticates against, Active Directory. Kerberos material left on the box — live ccache files in `/tmp`, keytab files used by cron jobs and services, the machine's own `/etc/krb5.keytab` — lets you act as whoever owns it, without ever knowing a password. Root on the box means every user's tickets are yours.
+You have a shell on a Linux host and suspect it is joined to, or authenticates against, Active Directory. Kerberos material left on the box (live ccache files in `/tmp`, keytab files used by cron jobs and services, the machine's own `/etc/krb5.keytab`) lets you act as whoever owns it, without ever knowing a password. Root on the box means every user's tickets are yours.
 
 ## Confirm the host talks to Active Directory
 
@@ -43,7 +43,7 @@ klist -k -t /etc/krb5.keytab              # principals inside a keytab
 ## Import a ticket and reuse it
 
 ```bash
-# From a keytab: request a TGT as that principal (case matters — lower user, UPPER realm)
+# From a keytab: request a TGT as that principal (case matters, lower user, UPPER realm)
 kinit svc_user@DOMAIN -k -t /opt/svc_user.keytab
 # From a stolen ccache: just point the variable at it
 export KRB5CCNAME=/tmp/krb5cc_1234_abcd
@@ -74,4 +74,4 @@ impacket-ticketConverter ticket.kirbi krb5cc_out
 
 ## Notes
 
-ccache files are time-limited — a ticket past its "Expires" time is dead, so work quickly and check `klist` first. Attacking from a Linux box that is *not* domain-joined (your own attack host) works too, but you must reach the KDC: proxy through the foothold with [Chisel](/cpts/#tool-chisel) and [Proxychains](/cpts/#tool-proxychains), hardcode the DC and realm in `/etc/hosts`, and set `default_realm`/`kdc` in `/etc/krb5.conf`. Some SSSD setups prefix the variable as `KRB5CCNAME=FILE:/path` — drop the `FILE:` for Impacket. Keytabs are portable: the machine account's `/etc/krb5.keytab` impersonates `HOSTNAME$` across the domain. For roasting and the Windows side of ticket abuse, see the [Kerberos attacks note](/cpts/#tool-kerberos-attacks).
+ccache files are time-limited: a ticket past its "Expires" time is dead, so work quickly and check `klist` first. Attacking from a Linux box that is *not* domain-joined (your own attack host) works too, but you must reach the KDC: proxy through the foothold with [Chisel](/cpts/#tool-chisel) and [Proxychains](/cpts/#tool-proxychains), hardcode the DC and realm in `/etc/hosts`, and set `default_realm`/`kdc` in `/etc/krb5.conf`. Some SSSD setups prefix the variable as `KRB5CCNAME=FILE:/path`: drop the `FILE:` for Impacket. Keytabs are portable: the machine account's `/etc/krb5.keytab` impersonates `HOSTNAME$` across the domain. For roasting and the Windows side of ticket abuse, see the [Kerberos attacks note](/cpts/#tool-kerberos-attacks).

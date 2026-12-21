@@ -1,5 +1,5 @@
 // "Threat actors" on the homepage: one card per published dossier, read from
-// the baked threat-actor index. The dossiers are the product here — there is no
+// the baked threat-actor index. The dossiers are the product here; there is no
 // hub page any more, so these cards are the only route into them. The section
 // ships visible with placeholder cards holding its height (no layout shift);
 // if the index fails to load, the section is hidden instead.

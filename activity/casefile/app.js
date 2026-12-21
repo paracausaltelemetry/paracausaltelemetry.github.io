@@ -49,7 +49,7 @@ fields.forEach(f => f.addEventListener(f.type === "radio" ? "change" : "input", 
 function asText(){
   const g = id => (document.getElementById(id) || {}).value || "";
   return [
-    "OPERATION HEATMAP — ANALYST CASEFILE",
+    "OPERATION HEATMAP: ANALYST CASEFILE",
     "",
     "Analyst / team: " + g("analyst"),
     "Date: " + g("date"),

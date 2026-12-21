@@ -219,7 +219,7 @@ const page = `<!DOCTYPE html>
             <div class="page-hero-copy">
               <p class="eyebrow">Tools and references</p>
               <h1>Links<span class="signal-stop">.</span></h1>
-              <p>The tools and references I actually keep open, in ${pluralWord(collections.length, "collection")}. Not a directory of everything: if something here stops earning its place, it comes off.</p>
+              <p>The tools and references I keep open, in ${pluralWord(collections.length, "collection")}.</p>
               <p class="osint-facts">${plural(total, "link")} &middot; ${plural(collections.length, "collection")} &middot; reviewed ${esc(dateDisplay(data.reviewed))}</p>
             </div>
           </div>

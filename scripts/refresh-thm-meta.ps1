@@ -74,7 +74,7 @@ try {
   git diff --cached --quiet
   if ($LASTEXITCODE -eq 0) { Write-Output "No new TryHackMe details."; return }
 
-  git -c user.name="Xûr | Agent of the Nine" -c user.email="109699239+paracausaltelemetry@users.noreply.github.com" commit -q -m "Refresh TryHackMe room details"
+  git -c user.name="Xûr | Agent of the Nine" -c user.email="109699239+paracausaltelemetry@users.noreply.github.com" commit -q -m "Refresh"
   # a scheduled task can't prompt: use the saved token, else the GitHub CLI login
   if (Test-Path $tokenFile) {
     $secure = Get-Content $tokenFile | ConvertTo-SecureString

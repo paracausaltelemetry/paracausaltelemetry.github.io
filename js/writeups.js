@@ -67,7 +67,7 @@ const formatDate = (value) => {
   return parsed.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 };
 
-// Parses sanitised Markdown HTML into a DocumentFragment — avoids innerHTML on a live node
+// Parses sanitised Markdown HTML into a DocumentFragment: avoids innerHTML on a live node
 const htmlToFragment = (html) => document.createRange().createContextualFragment(html);
 
 
@@ -92,7 +92,7 @@ const writeWriteupCache = (key, data) => {
   try {
     localStorage.setItem(`${WRITEUP_CACHE_PREFIX}${key}`, JSON.stringify({ timestamp: Date.now(), data }));
   } catch {
-    // localStorage may be full — silently skip caching
+    // localStorage may be full: silently skip caching
   }
 };
 
@@ -579,7 +579,7 @@ const renderEmptyWriteupViewer = (title, message = "") => {
 
 // Baked records don't carry a body (see buildBakedWriteupRecord) so it's
 // fetched on first open and cached on the record for instant revisits within
-// the session (a full reload re-fetches — the localStorage listing cache only
+// the session (a full reload re-fetches: the localStorage listing cache only
 // covers the lightweight tree/meta fields, not full markdown bodies).
 const loadWriteupBody = async (writeup) => {
   if (writeup.bodyLoaded) return writeup.body;
@@ -644,13 +644,13 @@ const syncWriteupUrl = (writeup) => {
     url.searchParams.set("path", writeup.path);
     window.history.replaceState({}, "", url);
   } catch {
-    // history API unavailable — deep links just won't update
+    // history API unavailable: deep links just won't update
   }
 };
 
 // --- Box Info side panel ---
 // Generic monochrome platform marks (a hexagon, a shield, a flag) drawn in
-// currentColor — not the official brand logos. Drop official SVGs under /src
+// currentColor, not the official brand logos. Drop official SVGs under /src
 // and swap them in here if exact branding is wanted.
 const PLATFORM_LOGOS = {
   htb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4 20 7v10l-8 4.6L4 17V7z"/><path d="m12 7 4 2.3v4.6L12 16.2 8 13.9V9.3z"/></svg>',
@@ -699,7 +699,7 @@ const buildMetaPanel = (writeup) => {
   if (fallbackLogo || logoSrc) {
     const logoWrap = document.createElement("span");
     logoWrap.className = "meta-platform-logo";
-    // Trusted static SVG — createContextualFragment avoids innerHTML on a live node
+    // Trusted static SVG: createContextualFragment avoids innerHTML on a live node
     const useFallback = () => {
       logoWrap.classList.remove("has-image");
       if (fallbackLogo) logoWrap.replaceChildren(htmlToFragment(fallbackLogo));
@@ -964,7 +964,7 @@ const renderWriteup = (writeup, options = {}) => {
   }
 
   // Baked records defer the raw-markdown fetch until the writeup is actually
-  // opened (see buildBakedWriteupRecord) — show a loading state, then swap in
+  // opened (see buildBakedWriteupRecord): show a loading state, then swap in
   // the rendered body. Guarded against the user clicking elsewhere meanwhile.
   teardownReadingAids();
   showWriteupBodyLoading(body);
@@ -989,7 +989,7 @@ const renderWriteup = (writeup, options = {}) => {
 const GALLERY_DIFFICULTIES = ["easy", "medium", "hard"];
 
 const gallerySortComparators = {
-  // Delegate lazily — sortWriteups is declared further down the module.
+  // Delegate lazily: sortWriteups is declared further down the module.
   newest: (left, right) => sortWriteups(left, right),
   oldest: (left, right) => {
     if (left.sortDate && right.sortDate && left.sortDate !== right.sortDate) {
@@ -1202,7 +1202,7 @@ const openWriteupFromGallery = (writeup) => {
     url.searchParams.set("path", writeup.path);
     window.history.pushState({}, "", url);
   } catch {
-    // history API unavailable — the view still swaps, the URL just stays put
+    // history API unavailable: the view still swaps, the URL just stays put
   }
   setView("reader");
   renderWriteup(writeup, { focusHeading: true });
@@ -1221,7 +1221,7 @@ const returnToGallery = () => {
   renderGallery();
 };
 
-// Single source of truth for which view the URL describes — run on popstate so
+// Single source of truth for which view the URL describes: run on popstate so
 // browser Back/Forward walk between gallery and reader.
 const syncViewFromLocation = () => {
   const params = new URLSearchParams(window.location.search);
@@ -1271,7 +1271,7 @@ const sortWriteups = (left, right) => {
 };
 
 // Baked index.json already carries every field the tree + Box Info need (see
-// scripts/build-content-index.mjs), so this never fetches the raw markdown —
+// scripts/build-content-index.mjs), so this never fetches the raw markdown: 
 // the body is loaded lazily, only once the writeup is actually opened (see
 // loadWriteupBody / renderWriteup).
 const buildBakedWriteupRecord = (file, folder) => ({

@@ -12,10 +12,10 @@ services: [nfs]
 ports: [111, 2049]
 tags: [enumeration, nfs, shares, privilege escalation, footprinting]
 attack: [T1135, T1083, T1068]
-summary: Lists a host's NFS exports, mounts the ones you can reach, and reads or writes the files inside. A misconfigured export — world-readable data, or the dangerous no_root_squash — turns a network share into file access and sometimes a direct route to root.
+summary: Lists a host's NFS exports, mounts the ones you can reach, and reads or writes the files inside. A misconfigured export (world-readable data, or the dangerous no_root_squash) turns a network share into file access and sometimes a direct route to root.
 references:
   - NFS (Arch wiki) | https://wiki.archlinux.org/title/NFS
-  - HackTricks — NFS | https://book.hacktricks.xyz/network-services-pentesting/nfs-service-pentesting
+  - HackTricks: NFS | https://book.hacktricks.xyz/network-services-pentesting/nfs-service-pentesting
 ---
 
 ## When to reach for it
@@ -57,11 +57,11 @@ chmod +s /mnt/nfs/rootbash
 ## Workflow
 
 1. `showmount -e` to see every export and its access rules.
-2. Mount what you can and read it — configs, keys, home directories, backups.
+2. Mount what you can and read it: configs, keys, home directories, backups.
 3. Check the export options for `no_root_squash` and whether it is writable.
 4. If so, drop a root-owned SUID binary from your (root) box and run it on the target.
-5. Note file UIDs — matching a local user to them may let you read "protected" files.
+5. Note file UIDs: matching a local user to them may let you read "protected" files.
 
 ## Notes
 
-NFS trusts the client's UID/GID, so access control is only as good as the export options. `no_root_squash` is the headline misconfiguration, but even plain read access to home directories often yields SSH keys and credentials. Unmount cleanly when done (`umount /mnt/nfs`). Pair this with the Linux privesc note — the SUID-binary trick is a standard escalation once a writable export exists.
+NFS trusts the client's UID/GID, so access control is only as good as the export options. `no_root_squash` is the headline misconfiguration, but even plain read access to home directories often yields SSH keys and credentials. Unmount cleanly when done (`umount /mnt/nfs`). Pair this with the Linux privesc note: the SUID-binary trick is a standard escalation once a writable export exists.

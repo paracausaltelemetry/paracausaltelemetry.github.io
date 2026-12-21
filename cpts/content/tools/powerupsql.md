@@ -19,7 +19,7 @@ references:
 
 ## When to reach for it
 
-You are in a domain and SQL Servers are about (port 1433, or MSSQL SPNs in LDAP). PowerUpSQL discovers them without a scan, tells you which ones accept your current Windows account, and finds the misconfigurations — excessive privileges, impersonation, linked servers — that lead to command execution.
+You are in a domain and SQL Servers are about (port 1433, or MSSQL SPNs in LDAP). PowerUpSQL discovers them without a scan, tells you which ones accept your current Windows account, and finds the misconfigurations (excessive privileges, impersonation, linked servers) that lead to command execution.
 
 ## Key flags
 
@@ -52,7 +52,7 @@ Get-SQLServerLinkCrawl -Instance "SQL01" -Query "exec master..xp_cmdshell 'whoam
 
 ## Workflow
 
-1. `Get-SQLInstanceDomain` to list every SQL Server from SPNs — no noisy port sweep.
+1. `Get-SQLInstanceDomain` to list every SQL Server from SPNs, no noisy port sweep.
 2. `Get-SQLConnectionTestThreaded` to see which accept your current token.
 3. `Invoke-SQLAudit` on the reachable ones for impersonation and privilege issues.
 4. `Get-SQLServerLinkCrawl` to reach instances through trusted links.

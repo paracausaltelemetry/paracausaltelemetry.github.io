@@ -11,7 +11,7 @@ services: []
 ports: []
 tags: [wordlists, password-profiling, osint, brute-force, mangling]
 attack: [T1589.001, T1110.001]
-summary: The Common User Passwords Profiler turns what you know about a person — names, dates, pets, hobbies — into a tailored password list, mutating each fact with capitalisation, years, special characters and leet. Far likelier to hold someone's real password than any off-the-shelf dictionary.
+summary: The Common User Passwords Profiler turns what you know about a person (names, dates, pets, hobbies) into a tailored password list, mutating each fact with capitalisation, years, special characters and leet. Far likelier to hold someone's real password than any off-the-shelf dictionary.
 references:
   - CUPP on GitHub | https://github.com/Mebus/cupp
   - The Hacker Recipes: bruteforcing | https://www.thehacker.recipes/ad/movement/credentials/bruteforcing/guessing
@@ -19,11 +19,11 @@ references:
 
 ## When to reach for it
 
-You are targeting a specific individual and have OSINT on them — birthday, partner, pet, employer, interests. Generic lists cast too wide a net; CUPP builds candidates from the person's own life, which is where human-chosen passwords come from. It is the password counterpart to [Username Anarchy](/cpts/#tool-username-anarchy), and feeds [Hydra](/cpts/#tool-hydra)/[Medusa](/cpts/#tool-medusa).
+You are targeting a specific individual and have OSINT on them: birthday, partner, pet, employer, interests. Generic lists cast too wide a net; CUPP builds candidates from the person's own life, which is where human-chosen passwords come from. It is the password counterpart to [Username Anarchy](/cpts/#tool-username-anarchy), and feeds [Hydra](/cpts/#tool-hydra)/[Medusa](/cpts/#tool-medusa).
 
 ## Key flags
 
-- `-i`: interactive — CUPP prompts for the target's details and builds the list.
+- `-i`: interactive, CUPP prompts for the target's details and builds the list.
 - `-w profile.txt`: improve/extend an existing wordlist.
 - `-l`: download the bundled common/default wordlists.
 - `-a`: pull default-credential lists from the Alecto DB.
@@ -47,7 +47,7 @@ grep -E '^.{6,}$' jane.txt | grep -E '[A-Z]' | grep -E '[a-z]' | grep -E '[0-9]'
 
 ## Workflow
 
-1. Build a profile from OSINT — social media, company bios, public records, news.
+1. Build a profile from OSINT: social media, company bios, public records, news.
 2. Run `cupp -i` and feed in every detail; blanks are fine, more detail means a better list.
 3. Filter the output to the enumerated policy (above) to cut it down sharply.
 4. Pair with a [Username Anarchy](/cpts/#tool-username-anarchy) username list.
@@ -55,4 +55,4 @@ grep -E '^.{6,}$' jane.txt | grep -E '[A-Z]' | grep -E '[a-z]' | grep -E '[0-9]'
 
 ## Notes
 
-CUPP's output is only as good as the intelligence behind it — thin OSINT yields a weak list. The raw list runs large (tens of thousands of words), so policy-filtering it first is the difference between a focused spray and an account-locking flood. The personal data you collect and the list it produces are sensitive; handle them as engagement loot and use only in scope. See [Wordlists and rules](/cpts/#tool-wordlists) for rule-based mangling of the result.
+CUPP's output is only as good as the intelligence behind it: thin OSINT yields a weak list. The raw list runs large (tens of thousands of words), so policy-filtering it first is the difference between a focused spray and an account-locking flood. The personal data you collect and the list it produces are sensitive; handle them as engagement loot and use only in scope. See [Wordlists and rules](/cpts/#tool-wordlists) for rule-based mangling of the result.

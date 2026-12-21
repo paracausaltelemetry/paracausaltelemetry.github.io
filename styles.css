@@ -59,7 +59,7 @@
 
   --shadow: none;
   /* Modal/overlay scrim (near-black, faint cyan cast); alpha applied per use
-     via color-mix. Uniform across themes — a dark scrim over the light page
+     via color-mix. Uniform across themes: a dark scrim over the light page
      is the intended backdrop. */
   --scrim: #000101;
   /* Compact mobile bottom-nav tile hover fill. */
@@ -104,7 +104,7 @@
   --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
 }
 
-/* Self-hosted webfonts (latin subset) — replaces the third-party Google Fonts
+/* Self-hosted webfonts (latin subset): replaces the third-party Google Fonts
    request. Built from the vendor files by scripts/build-webfonts.py; licence
    texts sit alongside them in src/fonts/. */
 @font-face {
@@ -303,7 +303,7 @@ and footer share left/right
 }
 
 /* Brand tile: hard-edged square (matches the theme toggle and card borders)
-   holding the radar mark — rings and crosshair in the theme ink, a cobalt
+   holding the radar mark: rings and crosshair in the theme ink, a cobalt
    sweep beam trailed by ordered-dither afterglow cells (same grid language
    as the hero field), and the red contact blip. Hovering the brand spins
    the sweep; the blip breathes unless the user prefers reduced motion. */
@@ -1051,7 +1051,7 @@ body.light-mode .command-panel {
   padding: 0.9rem;
 }
 
-/* Subpage hero: a compact cousin of the home dithering card — the same
+/* Subpage hero: a compact cousin of the home dithering card, the same
    hard-edged surface and WebGL warp field (js/hero-dither.js initialises
    every canvas.hero-dither), with the page title pinned to the lower left. */
 .page-hero {
@@ -1961,7 +1961,7 @@ body.light-mode .writeup-tile[data-difficulty="insane"] { --tile-accent: #c42b2b
 }
 
 /* Copy button lives in the code-block header bar (see .writeup-code-header).
-   Ghost button — transparent until hover, clipboard icon + label. */
+   Ghost button: transparent until hover, clipboard icon + label. */
 .writeup-code-copy {
   display: inline-flex;
   align-items: center;
@@ -2144,7 +2144,7 @@ body.light-mode .writeup-toc-panel {
 }
 
 /* Prev/next: a small uppercase direction label over the target title, both
-   inside the shared hard-edged .action frame. (Writeups page only — the
+   inside the shared hard-edged .action frame. (Writeups page only: the
    Blue Team reader doesn't paginate.) */
 .writeup-nav-button {
   display: grid;
@@ -2481,7 +2481,7 @@ body.light-mode .writeup-toc-panel {
   text-decoration-color: var(--accent-blue);
 }
 
-/* Inline code — a subtle monochrome pill so it reads as code and stays
+/* Inline code: a subtle monochrome pill so it reads as code and stays
    distinct from the underlined accent links. */
 .markdown-body code {
   padding: 0.12em 0.4em;
@@ -2894,10 +2894,6 @@ body.light-mode .markdown-body th {
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.footer-quote-cite::before {
-  content: "— ";
 }
 
 where the
@@ -3432,7 +3428,7 @@ main#top[tabindex="-1"]:focus-visible {
 }
 
 
-/* ── BIKINI State: RED — operator panel additions ─────────────────────────── */
+/* ── BIKINI State: RED, operator panel additions ─────────────────────────── */
 
 /* Download panel ----------------------------------------------------------- */
 
@@ -3467,7 +3463,7 @@ main#top[tabindex="-1"]:focus-visible {
   top: 0;
 }
 
-/* Visually-hidden but exposed to assistive tech — used for section-level
+/* Visually-hidden but exposed to assistive tech: used for section-level
    headings that anchor the document outline without adding visible chrome. */
 .visually-hidden {
   position: absolute;
@@ -3546,7 +3542,7 @@ main#top[tabindex="-1"]:focus-visible {
 
 /* Paper (document inserted into folder) */
 
-/* Typography defaults inside the paper — period serif */
+/* Typography defaults inside the paper: period serif */
 
 /* Cover-paper specifics */
 
@@ -3566,10 +3562,10 @@ main#top[tabindex="-1"]:focus-visible {
 
 /* Doc footer (nav between pages) */
 
-/* Folder variants — Holmes (slight blue tint at edge) / Lupin (slight red) */
+/* Folder variants: Holmes (slight blue tint at edge) / Lupin (slight red) */
 
 /* ─────────────────────────────────────────────────────────────
-   Blue Team knowledge base — callouts + code language tag.
+   Blue Team knowledge base: callouts + code language tag.
    Re-uses the existing .writeup-* browser layout, .markdown-body
    rendering, and .writeup-code-* copy controls.
    ───────────────────────────────────────────────────────────── */
@@ -3623,14 +3619,14 @@ main#top[tabindex="-1"]:focus-visible {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Syntax highlighting tokens — emitted by js/highlight.js AND the
+   Syntax highlighting tokens: emitted by js/highlight.js AND the
    KQL Lab's live console lexer (js/kql/editor.js),
 so both share one
    palette. Ten token classes,
 every colour taken from the --syntax-* tokens
    at the top of this sheet,
 which are themselves positions on the accent
-   ring — so a code block belongs to the page around it,
+   ring, so a code block belongs to the page around it,
 and light mode needs
    no overrides here because the tokens already carry both themes.
    Code renders outside .markdown-body in three places (the KQL console
@@ -3806,12 +3802,12 @@ hence the extra
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Writeups reader — markdown fidelity, sticky TOC, line numbers,
+   Writeups reader: markdown fidelity, sticky TOC, line numbers,
    and sidebar platform/difficulty chips. Builds on .markdown-body
    and .writeup-* above; monochrome + the single signal red only.
    ───────────────────────────────────────────────────────────── */
 
-/* Tables — header weight + a divider rule, subtle zebra on the body. */
+/* Tables: header weight + a divider rule, subtle zebra on the body. */
 .markdown-body table {
   font-size: 0.95rem;
 }
@@ -3827,7 +3823,7 @@ hence the extra
   background: rgba(142, 151, 156, 0.06);
 }
 
-/* Task lists — drop the bullet, align the checkbox with the text. */
+/* Task lists: drop the bullet, align the checkbox with the text. */
 .markdown-body li.task-item {
   list-style: none;
   margin-left: -1.4rem;
@@ -3849,13 +3845,13 @@ hence the extra
   margin: 0.3rem 0 0;
 }
 
-/* Strikethrough reads as "retired" — mute it. */
+/* Strikethrough reads as "retired": mute it. */
 .markdown-body del {
   color: var(--muted);
   text-decoration-thickness: 1px;
 }
 
-/* Heading anchors — a faint "#" revealed on hover/focus of the heading. */
+/* Heading anchors: a faint "#" revealed on hover/focus of the heading. */
 .markdown-body h1,
 .markdown-body h2,
 .markdown-body h3,
@@ -3945,7 +3941,7 @@ body:has(.docs-shell) .site-header {
   scrollbar-width: thin;
 }
 
-/* Box Info card — platform mark, facts, room link, source links. */
+/* Box Info card: platform mark, facts, room link, source links. */
 .writeup-meta-panel {
   padding: 1rem 1.1rem 1.1rem;
   border: 1px solid var(--line);
@@ -4079,7 +4075,7 @@ body.light-mode .writeup-meta-panel {
   color: var(--accent);
 }
 
-/* Code line numbers — a fixed gutter beside the horizontally scrolling <pre>,
+/* Code line numbers: a fixed gutter beside the horizontally scrolling <pre>,
    inside the .writeup-code-main flex row. aria-hidden + non-selectable, so
    numbers never reach the clipboard. */
 .writeup-code-gutter {
@@ -4106,7 +4102,7 @@ body.light-mode .writeup-code-gutter {
   color: rgba(80, 92, 104, 0.62);
 }
 
-/* Writeup chips (gallery cards, Box Info) — platform + difficulty. Monochrome: difficulty is conveyed by
+/* Writeup chips (gallery cards, Box Info): platform + difficulty. Monochrome: difficulty is conveyed by
    fill weight, never colour (the single signal red stays reserved). */
 .tree-chip {
   font-family: var(--font-mono, monospace);
@@ -4129,7 +4125,7 @@ body.light-mode .writeup-code-gutter {
   color: var(--text);
 }
 
-/* Stack the reader into one column on compact viewports — the info rail returns
+/* Stack the reader into one column on compact viewports: the info rail returns
    to normal flow above the body and stops sticking. */
 @media (max-width: 1080px) {
   .writeup-viewer.has-rail {

@@ -1,28 +1,15 @@
 # Paracausal Telemetry
 
-Static site for [paracausaltelemetry.com](https://paracausaltelemetry.com) — a security engineering portfolio. Deployed via GitHub Pages.
+Source for [paracausaltelemetry.com](https://paracausaltelemetry.com).
 
-## What's here
+- **Writeups**: CTF, Hack The Box and TryHackMe
+- **CPTS**: pentest commands by stage
+- **Breakpoint**: a security scripting game in Python, Bash and PowerShell
+- **Observer**: ports, events and ATT&CK lookup
+- **Threat actors**: sourced dossiers
+- **Field guides**: queries and workflows for MSSP tools
+- **Links** and **Talks**
 
-- **Observer** (`observer/`) — searchable evidence/artefact catalogue
-- **Threat actor dossiers** (`threat-actors/`) — generated from content JSON
-- **Writeups** (`writeups/`) — generated from the `CTF-Writeups` repo
+Run it: `python -m http.server 8080`
 
-## Local development
-
-No build step — serve the repo root with any static server:
-
-```bash
-python -m http.server 8080
-```
-
-## Content builds
-
-Much of the deployed HTML is generated. Edit source content, then regenerate:
-
-```bash
-node scripts/build-threat-actors.mjs
-node scripts/build-content-index.mjs
-```
-
-CI fails if committed output is stale. **Never hand-edit generated files** — see [CLAUDE.md](CLAUDE.md) for the full generated-file map and repo conventions, and [scripts/README.md](scripts/README.md) for the script inventory.
+Some pages are generated. See [CLAUDE.md](CLAUDE.md) before editing.

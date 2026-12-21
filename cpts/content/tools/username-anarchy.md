@@ -11,7 +11,7 @@ services: []
 ports: []
 tags: [usernames, wordlists, osint, brute-force, enumeration]
 attack: [T1589.002, T1110.001]
-summary: Turns a real name into every username convention an organisation might use. Give it "Jane Smith" and it emits jane, jsmith, smithj, j.smith, janes, and dozens more — the username half of a login attack, where guessing the account name matters as much as the password.
+summary: Turns a real name into every username convention an organisation might use. Give it "Jane Smith" and it emits jane, jsmith, smithj, j.smith, janes, and dozens more: the username half of a login attack, where guessing the account name matters as much as the password.
 references:
   - Username Anarchy on GitHub | https://github.com/urbanadventurer/username-anarchy
   - SecLists usernames | https://github.com/danielmiessler/SecLists/tree/master/Usernames
@@ -27,7 +27,7 @@ You know who you are targeting (from OSINT, a company directory, LinkedIn) but n
 - `-i names.txt`: read a file of "First Last" lines (one person per line).
 - `-l`: list the available format plugins and an example of each.
 - `--list-formats` / `-f format`: show, or restrict to, specific conventions.
-- `> users.txt`: it prints to stdout — redirect to a file.
+- `> users.txt`: it prints to stdout; redirect to a file.
 
 ## Commands
 
@@ -56,4 +56,4 @@ See which conventions it knows (to match a format you have observed):
 
 ## Notes
 
-Guessing the username right is half the battle — many sprays fail only because the account name was wrong. Trim to the convention the organisation actually uses when you can see it (a leaked email, a visible account), which cuts the list sharply and reduces lockout-triggering misses. Names harvested for this are OSINT, not secrets, but keep the activity in scope and authorised.
+Guessing the username right is half the battle: many sprays fail only because the account name was wrong. Trim to the convention the organisation actually uses when you can see it (a leaked email, a visible account), which cuts the list sharply and reduces lockout-triggering misses. Names harvested for this are OSINT, not secrets, but keep the activity in scope and authorised.

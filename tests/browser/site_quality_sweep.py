@@ -44,7 +44,7 @@ ROUTES = (
     "/field-guides/kubernetes/",
     "/threat-actors/bauxite/",
     # Operation Heatmap: the interactive training exercise. Dense tool-output
-    # panels and three question forms — the surfaces most at risk of a tiny
+    # panels and three question forms: the surfaces most at risk of a tiny
     # tap target or an overflow regression.
     "/activity/",
     "/activity/investigate/",

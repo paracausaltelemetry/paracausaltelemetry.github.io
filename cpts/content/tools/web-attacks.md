@@ -43,7 +43,7 @@ shell.php%00.png / shell.php.png / shell.pHp                  # null byte / doub
 
 ## HTTP PUT upload (dangerous methods)
 
-When the server allows the `PUT` method — a WebDAV mount, a misconfigured vhost, or a file server with an HTTP listener (Core FTP, HFS…) — you write a web shell straight into the web root with no upload form at all, then browse to it:
+When the server allows the `PUT` method (a WebDAV mount, a misconfigured vhost, or a file server with an HTTP listener (Core FTP, HFS…)), you write a web shell straight into the web root with no upload form at all, then browse to it:
 
 ```bash
 curl -ks -X OPTIONS https://TARGET/ -i | grep -i '^Allow'               # does it list PUT?

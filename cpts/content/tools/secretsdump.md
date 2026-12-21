@@ -46,4 +46,4 @@ secretsdump.py -ntds ntds.dit -system system.save LOCAL  # the whole domain, fro
 
 ## Notes
 
-Output is `uid:rid:lmhash:nthash`; copy the NT hash (fourth field) to crack or pass. DCSync and NTDS extraction pull every domain hash including `krbtgt` and the machine accounts, so they are high-impact and logged (4662 / replication events) — run only in scope, dump to your own machine, and handle the hashes as the sensitive loot they are. Related Impacket tools: `secretsdump` for creds, `psexec`/`wmiexec` for execution; see the [Impacket note](/cpts/#tool-impacket).
+Output is `uid:rid:lmhash:nthash`; copy the NT hash (fourth field) to crack or pass. DCSync and NTDS extraction pull every domain hash including `krbtgt` and the machine accounts, so they are high-impact and logged (4662 / replication events): run only in scope, dump to your own machine, and handle the hashes as the sensitive loot they are. Related Impacket tools: `secretsdump` for creds, `psexec`/`wmiexec` for execution; see the [Impacket note](/cpts/#tool-impacket).

@@ -1,6 +1,6 @@
 // Dithered-warp background fields: a vanilla WebGL port of the
 // @paper-design/shaders "Dithering" effect (shape: warp, type: 4x4) used by
-// the React hero-dithering-card component — rewritten dependency-free so it
+// the React hero-dithering-card component: rewritten dependency-free so it
 // works on this static site under CSP script-src 'self'. Initialises every
 // canvas.hero-dither on the page: the home hero card and the compact
 // page-hero cards on subpages.

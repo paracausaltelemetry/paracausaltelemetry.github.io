@@ -9,19 +9,15 @@ Inside a section use "###" for sub-headings. scripts/build-breakpoint.mjs builds
 
 ## How the game works {#how-it-works}
 
-Each level is a short task: read the brief, write a script in the editor, then press **Run** to try it against the example files or **Check** to grade it.
-
-- **Run** (Ctrl+Enter) runs your script once against the visible example and shows what it printed.
-- **Check** (Ctrl+Shift+Enter) runs it against the example **and** against hidden cases with different data. You pass when every case prints exactly what the reference solution prints. Hidden cases show only pass or fail, so a script that hard-codes the example's answer will not get through.
-- Some levels also check *how* you solved them: a SQL injection fix must use placeholders, an injection fix must remove `eval`. The checker tells you which rule failed.
-- **Hints** open one at a time. After the last hint you can reveal the solution; the level then counts as *assisted*.
-- Solving a level unlocks the next one in that track. Progress is saved in this browser only.
-
-The checker ignores spaces at the end of lines and blank lines at the very start or end of the output. Everything else, including capital letters and punctuation, has to match.
+- **Run** (Ctrl+Enter) tries your script on the example.
+- **Check** (Ctrl+Shift+Enter) adds hidden cases. Some levels also check how you solved them.
+- **Hints** open one at a time, then the solution. Using the solution marks the level as solved with help.
+- Solving a level unlocks the next. Progress is saved in this browser only.
+- Trailing spaces and blank lines at the start or end are ignored. Everything else must match.
 
 ## What runs here {#what-runs-here}
 
-Nothing you write leaves your browser. Breakpoint runs your code in its own interpreters, written for the game, inside a sandboxed worker with a time limit. They cover what the levels need, which is a large part of each language, but not all of it.
+Your code stays in your browser. The interpreters are written for the game and cover most of each language, not all of it.
 
 ### Python
 

@@ -11,21 +11,21 @@ services: []
 ports: []
 tags: [credentials, linux, memory, post-exploitation, dumping]
 attack: [T1003.007, T1555]
-summary: The Linux answer to Mimikatz's cleartext dump. With root, it scrapes the memory of processes that hold a user's password — the display manager, sshd, sudo, VSFTPd — and recovers the plaintext. A quick way to turn a fresh root shell into the actual password behind it, ready to reuse elsewhere.
+summary: The Linux answer to Mimikatz's cleartext dump. With root, it scrapes the memory of processes that hold a user's password (the display manager, sshd, sudo, VSFTPd) and recovers the plaintext. A quick way to turn a fresh root shell into the actual password behind it, ready to reuse elsewhere.
 references:
   - mimipenguin on GitHub | https://github.com/huntergregal/mimipenguin
 ---
 
 ## When to reach for it
 
-You just became root on a Linux host and want the cleartext passwords sitting in memory — the logged-in user's desktop password, an SSH or sudo password typed recently. mimipenguin reads them straight out of process memory, giving you credentials that are almost always reused on other systems.
+You just became root on a Linux host and want the cleartext passwords sitting in memory: the logged-in user's desktop password, an SSH or sudo password typed recently. mimipenguin reads them straight out of process memory, giving you credentials that are almost always reused on other systems.
 
 ## Key flags
 
-- Run as root — it reads `/proc/<pid>/mem`, which needs privilege.
+- Run as root; it reads `/proc/<pid>/mem`, which needs privilege.
 - `mimipenguin.sh`: the shell version (greps known process memory regions).
 - `mimipenguin.py`: the Python version, with more target processes.
-- `2john`-style output is not produced — these are already plaintext.
+- `2john`-style output is not produced; these are already plaintext.
 
 ## Commands
 
@@ -46,7 +46,7 @@ sudo python3 mimipenguin.py
 1. Confirm you are root (it cannot read other processes' memory otherwise).
 2. Run it soon after escalating, while sessions and the display manager are live.
 3. Note every plaintext it recovers and who it belongs to.
-4. Spray those passwords across the estate — desktop passwords are heavily reused.
+4. Spray those passwords across the estate: desktop passwords are heavily reused.
 5. For broader on-host secrets (browsers, vaults), follow with LaZagne.
 
 ## Notes

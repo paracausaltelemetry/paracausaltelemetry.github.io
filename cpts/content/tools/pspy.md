@@ -11,7 +11,7 @@ services: []
 ports: []
 tags: [linux, privilege escalation, cron, processes, enumeration, monitoring]
 attack: [T1057, T1053.003]
-summary: Watches every process start on a Linux host in real time, with no root and no need to read restricted files. It is how you catch root's cron jobs, scheduled scripts and service restarts as they fire — the commands, their arguments and any secrets passed on the command line. Often the finding that turns a user shell into root.
+summary: Watches every process start on a Linux host in real time, with no root and no need to read restricted files. It is how you catch root's cron jobs, scheduled scripts and service restarts as they fire: the commands, their arguments and any secrets passed on the command line. Often the finding that turns a user shell into root.
 references:
   - pspy on GitHub | https://github.com/DominicBreuker/pspy
 ---
@@ -22,7 +22,7 @@ You are a low-privileged user on Linux and `crontab -l` shows nothing, but somet
 
 ## Key flags
 
-- `-p`: print commands (process events) — the useful default.
+- `-p`: print commands (process events), the useful default.
 - `-f`: also print filesystem events (inotify).
 - `-i 1000`: polling interval in milliseconds for the procfs scan.
 - `-c`: print the command's working directory and more context.
@@ -53,4 +53,4 @@ Quieter, process events only:
 
 ## Notes
 
-pspy needs no privileges because it reads `/proc` and subscribes to kernel process events — it cannot be hidden by a root cron that is not world-readable. Watch for secrets leaked on the command line (passwords, tokens) as well as writable targets. It pairs with the Linux privesc note: pspy finds the scheduled job, GTFOBins or a writable-PATH trick weaponises it.
+pspy needs no privileges because it reads `/proc` and subscribes to kernel process events; it cannot be hidden by a root cron that is not world-readable. Watch for secrets leaked on the command line (passwords, tokens) as well as writable targets. It pairs with the Linux privesc note: pspy finds the scheduled job, GTFOBins or a writable-PATH trick weaponises it.

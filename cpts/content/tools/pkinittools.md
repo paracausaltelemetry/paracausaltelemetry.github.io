@@ -14,7 +14,7 @@ attack: [T1550.003, T1558]
 summary: dirkjanm's Python toolkit for the PKINIT side of Kerberos. gettgtpkinit exchanges an X.509 certificate for a TGT, getnthash recovers the account's NT hash from that TGT, and gets4uticket does S4U for constrained-delegation abuse. The engine behind every Pass-the-Certificate and Shadow Credentials attack from Linux.
 references:
   - PKINITtools on GitHub | https://github.com/dirkjanm/PKINITtools
-  - SpecterOps — Certified Pre-Owned | https://posts.specterops.io/certified-pre-owned-d95910965cd2
+  - SpecterOps: Certified Pre-Owned | https://posts.specterops.io/certified-pre-owned-d95910965cd2
 ---
 
 ## When to reach for it
@@ -23,10 +23,10 @@ You hold a certificate (`.pfx`, often from AD CS abuse, an ESC8 relay, or a Shad
 
 ## Key tools and flags
 
-- `gettgtpkinit.py -cert-pfx file.pfx [-pfx-pass PASS] DOMAIN/user out.ccache` — cert → TGT.
-- It prints an **AS-REP encryption key** — save it; `getnthash` needs it.
-- `getnthash.py -key <as-rep-key> DOMAIN/user` — recover the NT hash from the TGT.
-- `gets4uticket.py` — S4U2Self/Proxy to mint a service ticket for delegation abuse.
+- `gettgtpkinit.py -cert-pfx file.pfx [-pfx-pass PASS] DOMAIN/user out.ccache`: cert → TGT.
+- It prints an **AS-REP encryption key**: save it; `getnthash` needs it.
+- `getnthash.py -key <as-rep-key> DOMAIN/user`: recover the NT hash from the TGT.
+- `gets4uticket.py`: S4U2Self/Proxy to mint a service ticket for delegation abuse.
 
 ## Commands
 
@@ -52,4 +52,4 @@ python3 getnthash.py -key <as-rep-key-from-above> DOMAIN/victim
 
 ## Notes
 
-If `gettgtpkinit` reports "Error detecting the version of libcrypto", reinstall `oscrypto` from its git source. Certipy's `auth` does the same cert-to-TGT step inside one toolkit, so PKINITtools is the lighter, scriptable option when you already have the PFX. The NT hash out of `getnthash` is handy where a service rejects Kerberos but accepts NTLM. Keep your clock within five minutes of the DC — PKINIT is as skew-sensitive as the rest of Kerberos.
+If `gettgtpkinit` reports "Error detecting the version of libcrypto", reinstall `oscrypto` from its git source. Certipy's `auth` does the same cert-to-TGT step inside one toolkit, so PKINITtools is the lighter, scriptable option when you already have the PFX. The NT hash out of `getnthash` is handy where a service rejects Kerberos but accepts NTLM. Keep your clock within five minutes of the DC: PKINIT is as skew-sensitive as the rest of Kerberos.

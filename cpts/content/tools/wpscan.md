@@ -19,7 +19,7 @@ references:
 
 ## When to reach for it
 
-Content discovery or Nikto says the app is WordPress (a `/wp-login.php`, `/wp-content/` or `wp-json` path). WPScan maps the install — version, plugins, themes and users — and tells you which of them have known bugs, then helps you brute-force a login.
+Content discovery or Nikto says the app is WordPress (a `/wp-login.php`, `/wp-content/` or `wp-json` path). WPScan maps the install (version, plugins, themes and users) and tells you which of them have known bugs, then helps you brute-force a login.
 
 ## Key flags
 
@@ -57,4 +57,4 @@ wpscan --url http://HOST --password-attack xmlrpc \
 
 ## Notes
 
-Without `--api-token` WPScan still enumerates but shows no vulnerability information, which is most of its value — register for the free token. xmlrpc brute forcing is far faster than wp-login because of `system.multicall`, but a hardened site disables xmlrpc. A stale plugin is usually the shortest path: once you have an admin session, the built-in editor runs PHP.
+Without `--api-token` WPScan still enumerates but shows no vulnerability information, which is most of its value: register for the free token. xmlrpc brute forcing is far faster than wp-login because of `system.multicall`, but a hardened site disables xmlrpc. A stale plugin is usually the shortest path: once you have an admin session, the built-in editor runs PHP.

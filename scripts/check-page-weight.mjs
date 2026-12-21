@@ -1,6 +1,6 @@
 // Advisory page-weight check: sums the statically referenced same-origin
 // assets for a set of key routes and compares each total against a budget.
-// Runtime fetches (Observer shards) are not traced —
+// Runtime fetches (Observer shards) are not traced: 
 // this guards the initial document payload, not the full app.
 //
 // Run: node scripts/check-page-weight.mjs
@@ -116,6 +116,6 @@ for (const [route, budgetKiB] of Object.entries(ROUTES)) {
 }
 
 if (failures) {
-  console.log(`\n${failures} route(s) over budget. Advisory only — tune budgets in scripts/check-page-weight.mjs if intentional.`);
+  console.log(`\n${failures} route(s) over budget. Advisory only: tune budgets in scripts/check-page-weight.mjs if intentional.`);
   process.exit(1);
 }

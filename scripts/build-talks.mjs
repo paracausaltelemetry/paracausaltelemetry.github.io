@@ -164,7 +164,7 @@ const page = (talk) => {
 };
 
 /* ---------- the hub: /talks/ ---------- */
-const HUB_DESCRIPTION = "Slides from talks I have given, to read in the browser or download as a PDF.";
+const HUB_DESCRIPTION = "Slides to read in the browser or download as a PDF.";
 const byNewest = [...talks].sort((a, b) => String(b.added).localeCompare(String(a.added)) || a.title.localeCompare(b.title));
 
 const hubCard = (talk) => `<a class="talk-card" href="/talks/${esc(talk.slug)}/">
@@ -227,7 +227,7 @@ const hub = () => {
             <div class="page-hero-copy">
               <p class="eyebrow">Slides and PDFs</p>
               <h1>Talks<span class="signal-stop">.</span></h1>
-              <p>${esc(HUB_DESCRIPTION)} Each opens in a slide viewer, with the text of every slide and a link straight to any one of them.</p>
+              <p>${esc(HUB_DESCRIPTION)}</p>
             </div>
           </div>
         </section>

@@ -31,7 +31,7 @@ You have a login-bearing service and either a username, a short user list, or a 
 - `-f`: stop after the first valid pair for a host.
 - `-V`: verbose: show each attempt.
 - `-e nsr`: also try no password (`n`), login as password (`s`), reversed (`r`).
-- `-x MIN:MAX:CHARSET`: generate passwords instead of a list (e.g. `6:8:a-zA-Z0-9`) — pure brute force, slow; tiny keyspaces only.
+- `-x MIN:MAX:CHARSET`: generate passwords instead of a list (e.g. `6:8:a-zA-Z0-9`): pure brute force, slow; tiny keyspaces only.
 
 ## Commands
 

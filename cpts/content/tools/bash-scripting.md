@@ -12,7 +12,7 @@ services: []
 ports: []
 tags: [bash, scripting, automation, loops, parsing, one-liners]
 attack: [T1059.004]
-summary: The glue that turns a manual check into a loop. Sweep a subnet, hammer a wordlist, carve tool output, or stand in for a scanner that is not installed — a few lines of bash do by hand what a dedicated tool would, and shape the output of the ones you have.
+summary: The glue that turns a manual check into a loop. Sweep a subnet, hammer a wordlist, carve tool output, or stand in for a scanner that is not installed: a few lines of bash do by hand what a dedicated tool would, and shape the output of the ones you have.
 references:
   - GNU Bash manual | https://www.gnu.org/software/bash/manual/bash.html
   - HackTricks: useful Linux commands | https://hacktricks.wiki/en/linux-hardening/linux-basics/useful-linux-commands.html
@@ -87,4 +87,4 @@ until nc -z TARGET 4444; do sleep 2; done; echo "port up"
 
 ## Notes
 
-Keep scripts in scope and non-destructive — a loop that writes or deletes runs as fast as one that reads. Backgrounding with `&` (and `wait` at the end) turns a slow serial sweep into a fast parallel one, but flooding a target with threads is a quick way to cause a denial of service, so pace it. For fetching the files these loops reference, pair this with [curl](/cpts/#tool-curl) and [wget](/cpts/#tool-wget); for moving them onto a host, see [File transfer](/cpts/#tool-file-transfer). `bash -x script.sh` traces each line when something misbehaves.
+Keep scripts in scope and non-destructive: a loop that writes or deletes runs as fast as one that reads. Backgrounding with `&` (and `wait` at the end) turns a slow serial sweep into a fast parallel one, but flooding a target with threads is a quick way to cause a denial of service, so pace it. For fetching the files these loops reference, pair this with [curl](/cpts/#tool-curl) and [wget](/cpts/#tool-wget); for moving them onto a host, see [File transfer](/cpts/#tool-file-transfer). `bash -x script.sh` traces each line when something misbehaves.

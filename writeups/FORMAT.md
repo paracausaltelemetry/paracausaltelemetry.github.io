@@ -1,18 +1,18 @@
 # Writeup markdown format
 
 Writeups live in the **CTF-Writeups** repo and are rendered by this site's
-`js/markdown.js`. This is the flavour of Markdown the renderer understands — stick
+`js/markdown.js`. This is the flavour of Markdown the renderer understands: stick
 to it so the reader (and the Box Info panel) render correctly.
 
 ## Repo layout
 
 Every top-level folder in the repo becomes a platform section on the site
-automatically — **CTF**, **HTB**, **THM** today, but a new folder (`VULNHUB/`,
+automatically: **CTF**, **HTB**, **THM** today, but a new folder (`VULNHUB/`,
 `PORTSWIGGER/`, whatever) needs no site change: it's picked up on the next
 index rebuild, gets a titleized label (`portswigger` → "Portswigger") and a
 generic platform mark unless you also add a polished label/logo in
 `scripts/build-content-index.mjs`'s `KNOWN_LABELS` and `js/writeups.js`'s
-`PLATFORM_LOGOS`/`PLATFORM_LOGO_SRC` (optional — purely cosmetic).
+`PLATFORM_LOGOS`/`PLATFORM_LOGO_SRC` (optional: purely cosmetic).
 Dot- and underscore-prefixed folders (`.github/`, `_drafts/`) are ignored.
 Folders named `hidden` are also ignored, which is useful for active writeups
 that should not publish yet.
@@ -100,27 +100,27 @@ The user flag is ||THM{example_flag_here}||.
 
 As a safety net, unmarked braced flags (`THM{...}`, `HTB{...}`, `CTF{...}`,
 `picoCTF{...}`, and generic `WORD{...}`) are auto-redacted too, and 32-char hex
-hashes are redacted when they sit near the word "flag". Prefer explicit `||...||`
-— it's unambiguous and covers bare passwords/hashes the auto-detector can't guess.
+hashes are redacted when they sit near the word "flag". Prefer explicit `||...||`:
+it's unambiguous and covers bare passwords/hashes the auto-detector can't guess.
 Inside a GFM table cell, escape a literal double pipe as `\|\|`.
 
 ## Blocks
 
 - **Headings** `#`–`####` (deeper levels clamp to `####`). `##` gets a divider rule.
-- **Code fences** ` ```lang ` — always tag a language for highlighting + the
+- **Code fences** ` ```lang `: always tag a language for highlighting + the
   language pill. Supported: `bash`/`sh`, `powershell`, `python`, `javascript`,
   `sql`, `php`, `json`, `yaml`, `http`, `spl`, `kql`, `asm` (see `js/highlight.js`
   for the full alias list).
-- **Callouts** — a blockquote whose first line is `**Note:**`, `**Tip:**`, or
+- **Callouts**: a blockquote whose first line is `**Note:**`, `**Tip:**`, or
   `**Warning:**`:
 
   ```
   > **Warning:** Don't run this against a box you don't own.
   ```
 
-- **Tables** — standard GFM with `:--`, `:--:`, `--:` alignment.
-- **Lists** — ordered, unordered, nested (by indent), and task lists (`- [x]`).
-- **Images / links** — relative paths resolve against the writeup's repo folder;
+- **Tables**: standard GFM with `:--`, `:--:`, `--:` alignment.
+- **Lists**: ordered, unordered, nested (by indent), and task lists (`- [x]`).
+- **Images / links**: relative paths resolve against the writeup's repo folder;
   bare `http(s)://` URLs auto-link.
 
 ## Inline
@@ -133,7 +133,7 @@ The website repo's `.github/workflows/content-index.yml` rebuilds
 `writeups/index.json`, `feed.xml`, and `sitemap.xml` from this repo's contents.
 It runs on a 6h cron (safety net) and instantly whenever this repo dispatches a
 `writeups-updated` event. That means: **push a writeup here, and it shows up on
-the site within about a minute** — no further steps, nothing to touch on the
+the site within about a minute**, no further steps, nothing to touch on the
 website side.
 
 The dispatch is a small workflow in *this* repo

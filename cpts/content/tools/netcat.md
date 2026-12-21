@@ -67,4 +67,4 @@ nc -zvn HOST 1-1024
 
 ## Notes
 
-There are several netcat flavours — traditional (`-e` for shells), BSD (`-e` removed, use a FIFO trick), and `ncat` from Nmap (adds `--ssl` and `--exec`). Check which you have before relying on `-e`. For anything beyond a one-off — a stable interactive shell, an encrypted channel, or multi-host pivoting — socat and the dedicated tunnellers are sturdier; netcat's strength is being everywhere and instant.
+There are several netcat flavours: traditional (`-e` for shells), BSD (`-e` removed, use a FIFO trick), and `ncat` from Nmap (adds `--ssl` and `--exec`). Check which you have before relying on `-e`. For anything beyond a one-off (a stable interactive shell, an encrypted channel, or multi-host pivoting) socat and the dedicated tunnellers are sturdier; netcat's strength is being everywhere and instant.

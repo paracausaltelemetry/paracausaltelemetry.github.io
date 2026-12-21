@@ -29,8 +29,7 @@ https://securityheaders.com (target grade A).
 ### Note on `frame-src`
 
 `frame-src https://w.soundcloud.com` was added for the SoundCloud embed on a
-planned `/rotation/` page. That page has been dropped (PR #2 closed
-unmerged), so nothing on the site embeds a frame any more. Remove the source
+planned `/rotation/` page. That page has been dropped, so nothing on the site embeds a frame any more. Remove the source
 from the Cloudflare rule so `frame-src` falls back to `default-src 'self'`,
 then drop it from the value above.
 

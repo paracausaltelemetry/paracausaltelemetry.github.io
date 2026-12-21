@@ -14,12 +14,12 @@ attack: [T1087.002, T1135, T1069.002]
 summary: Talks to the Windows (or Samba) MSRPC interfaces over SMB. With a null or valid session it enumerates users, groups, shares, the password policy and more, and RID-cycles to turn one known account into the whole user list. A classic first move against 139/445 before you have credentials.
 references:
   - rpcclient man page | https://www.samba.org/samba/docs/current/man-html/rpcclient.1.html
-  - HackTricks — SMB enumeration (null sessions & RID cycling) | https://book.hacktricks.xyz/network-services-pentesting/pentesting-smb
+  - HackTricks: SMB enumeration (null sessions & RID cycling) | https://book.hacktricks.xyz/network-services-pentesting/pentesting-smb
 ---
 
 ## When to reach for it
 
-SMB is open (139/445) and you want to pull directory data straight from the RPC interfaces — users, groups, the password policy — ideally before you have a credential. If a null session is allowed, rpcclient hands you a lot for free; if not, any low-privileged account still works.
+SMB is open (139/445) and you want to pull directory data straight from the RPC interfaces (users, groups, the password policy) ideally before you have a credential. If a null session is allowed, rpcclient hands you a lot for free; if not, any low-privileged account still works.
 
 ## Key flags
 
@@ -42,7 +42,7 @@ Password policy (useful before spraying):
 rpcclient -U '' -N HOST -c 'getdompwinfo'
 ```
 
-RID cycling — resolve SIDs to names to recover the user list:
+RID cycling: resolve SIDs to names to recover the user list:
 
 ```bash
 for rid in $(seq 500 1100); do

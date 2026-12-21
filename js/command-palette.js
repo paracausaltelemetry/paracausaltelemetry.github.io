@@ -134,7 +134,7 @@ export function initCommandPalette() {
     render("");
     window.requestAnimationFrame(() => input.focus());
     // The search indexes (a few hundred KB) are only fetched on first open, not at page
-    // load — the static commandItems above cover the palette until they land.
+    // load: the static commandItems above cover the palette until they land.
     void loadDynamicItems().then(() => {
       if (!palette.hidden) render(normalizeQuery(input.value));
     });
