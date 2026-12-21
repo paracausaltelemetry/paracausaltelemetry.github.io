@@ -18,9 +18,10 @@
 //   ## debrief       markdown shown once the level is solved
 //   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
-import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp2";
+import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp3";
 
-const LANGS = { python: "python", bash: "bash", powershell: "powershell" };
+// A mixed track has no language of its own: each of its levels says `lang: bash`.
+const LANGS = { python: "python", bash: "bash", powershell: "powershell", hunts: "" };
 const FENCE = /^(`{3,}|~{3,})([^\n]*)\n(?:([\s\S]*?)\n)?\1[ \t]*$/gm;
 
 const attrs = (info) => {
@@ -34,11 +35,11 @@ const inline = (md) => renderMarkdown(md).trim().replace(/^<p>([\s\S]*)<\/p>$/, 
 
 export function parseTrack(text, track) {
   const lang = LANGS[track];
-  if (!lang) throw new Error(`Unknown track ${track}`);
+  if (lang === undefined) throw new Error(`Unknown track ${track}`);
   return text.replace(/\r\n/g, "\n").split(/^@@@ level /m).slice(1).map((chunk) => parseLevel(chunk, track, lang));
 }
 
-function parseLevel(chunk, track, lang) {
+function parseLevel(chunk, track, trackLang) {
   const nl = chunk.indexOf("\n"); const id = chunk.slice(0, nl).trim();
   const body = chunk.slice(nl + 1);
   const firstSection = body.search(/^## /m);
@@ -52,6 +53,7 @@ function parseLevel(chunk, track, lang) {
   const fail = (msg) => { throw new Error(`${id}: ${msg}`); };
   for (const need of ["brief", "starter", "solution", "hints", "check"]) if (!sections[need]) fail(`missing ## ${need}`);
 
+  const lang = trackLang || LANGS[meta.lang] || fail("missing lang");
   const all = Object.values(sections).flatMap(fences);
   const code = (kind) => all.find((f) => f.kind === lang && f.name === kind)?.body ?? fail(`missing ${lang} ${kind} fence`);
   const fileOf = (f) => ({ text: f.opts.nonl ? f.body : `${f.body}\n`, ...(f.opts.mode ? { mode: parseInt(f.opts.mode, 8) } : {}), ...(f.opts.owner ? { owner: f.opts.owner } : {}), ...(f.opts.group ? { group: f.opts.group } : {}), ...(f.opts.mtime ? { mtime: f.opts.mtime } : {}) });
@@ -93,6 +95,13 @@ function parseLevel(chunk, track, lang) {
   };
   for (const name of Object.keys(caseFiles)) if (!cases.some((c) => c.name === name)) fail(`files for unknown case ${name}`);
   return level;
+}
+
+// Lines changed or added to turn one script into another (whole lines, longest common subsequence).
+export function changedLines(from, to) {
+  const a = from.split("\n"); const b = to.split("\n"); let row = Array(b.length + 1).fill(0);
+  for (const line of a) { const next = [0]; b.forEach((other, j) => next.push(line === other ? row[j] + 1 : Math.max(row[j + 1], next[j]))); row = next; }
+  return Math.max(a.length, b.length) - row[b.length];
 }
 
 // Fill in each case's expected output from the reference solution, and refuse

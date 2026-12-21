@@ -1,13 +1,13 @@
 // A small Python 3 interpreter: tree-walking, no eval, enough of the language
 // and standard library for the Breakpoint levels. Statements run as JS
 // generators so `yield` works; expressions are plain recursive functions.
-import { Budget, LimitError, Output, VFS, fromUtf8, utf8 } from "./common.js?v=bp2";
-import { PySyntax, parse } from "./python-parser.js?v=bp2";
+import { Budget, LimitError, Output, VFS, fromUtf8, utf8 } from "./common.js?v=bp3";
+import { PySyntax, parse } from "./python-parser.js?v=bp3";
 import {
   EXC, FROZEN, PyBound, PyByteArray, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PySlice, PyTuple,
   binary, callMethod, compare, dictGet, dictHas, dictSet, eq, format, host, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, sortValues, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp2";
-import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp2";
+} from "./python-types.js?v=bp3";
+import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp3";
 
 const BREAK = Symbol("break"); const CONTINUE = Symbol("continue");
 class Returned { constructor(value) { this.value = value; } }

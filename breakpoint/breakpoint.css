@@ -37,7 +37,7 @@
 
 .bp-tracks {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--line-strong);
 }
 .bp-track {
@@ -120,6 +120,15 @@
 .bp-level:focus-visible { background: color-mix(in srgb, var(--surface) 70%, transparent); }
 .bp-level-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
 .bp-level-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-level-lang {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bp-changes .is-out { color: var(--signal); }
+.bp-changes .is-in { color: var(--ok); }
 .bp-level-boss {
   font-family: var(--font-mono);
   font-size: 0.62rem;

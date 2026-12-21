@@ -10,7 +10,7 @@ import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
 import { highlightAllIn, highlightElement } from "../js/highlight.js?v=bp2";
 
 const DATA_V = document.querySelector("script[data-data-version]")?.dataset.dataVersion || "1";
-const TRACK_OF = { py: "python", sh: "bash", ps: "powershell" };
+const TRACK_OF = { py: "python", sh: "bash", ps: "powershell", bh: "hunts" };
 const INDENT = { python: "    ", bash: "  ", powershell: "    " };
 const RUN_TIMEOUT = 10000;
 const $ = (id) => document.getElementById(id);
@@ -80,7 +80,7 @@ const fill = (node, ...children) => node.replaceChildren(...children.filter(Bool
 const setStatus = (text, kind = "") => { els.status.textContent = text; els.status.dataset.kind = kind; };
 
 /* ---------- unlocking and the map ---------- */
-const isUnlocked = (track, index) => state.unlocked || index === 0 || Boolean(state.solved[track.levels[index].id] || state.solved[track.levels[index - 1].id]);
+const isUnlocked = (track, index) => track.open || state.unlocked || index === 0 || Boolean(state.solved[track.levels[index].id] || state.solved[track.levels[index - 1].id]);
 const solvedCount = (trackId) => Object.keys(state.solved).filter((id) => trackOfLevel(id) === trackId).length;
 
 const refreshProgress = () => {
@@ -111,6 +111,7 @@ const selectTrack = async (trackId, { openLevel: levelId = null, focus = false }
   state.track = trackId; save();
   for (const b of document.querySelectorAll(".bp-track")) b.setAttribute("aria-pressed", String(b.dataset.track === trackId));
   for (const m of document.querySelectorAll(".bp-map")) m.hidden = m.dataset.track !== trackId;
+  $("bp-map-note").hidden = trackId === "hunts";
   let track;
   try { track = await loadTrack(trackId); }
   catch { setStatus("The levels could not be loaded. Check your connection and reload the page.", "error"); return; }
@@ -131,7 +132,7 @@ const openLevel = (track, index, { focus = false } = {}) => {
   current = { track, level, index };
   state.open[track.track] = level.id; save();
   els.workspace.hidden = false;
-  els.file.textContent = track.file;
+  els.file.textContent = level.file;
   els.highlight.className = `language-${level.lang}`;
   setCode(state.code[level.id] ?? level.starter, { keepUndo: false });
   renderSide();
@@ -150,6 +151,7 @@ const sideTabsFor = (level) => {
   for (const path of level.visibleFiles) tabs.push({ id: `file:${path}`, label: path });
   const main = level.cases[0];
   if (main.stdin || main.args.length) tabs.push({ id: "input", label: "Input" });
+  if (level.par) tabs.push({ id: "changes", label: "Changes" });
   tabs.push({ id: "readme", label: "README.md" });
   return tabs;
 };
@@ -167,6 +169,7 @@ const renderSide = (tabId = "brief") => {
   els.sideBody.scrollTop = 0;
   if (tabId === "brief") renderBrief();
   else if (tabId === "input") renderInput();
+  else if (tabId === "changes") renderChanges();
   else if (tabId === "readme") renderReadme(level.read[0]?.id);
   else renderFile(tabId.slice(5));
 };
@@ -186,7 +189,7 @@ const renderBrief = () => {
   const solved = state.solved[level.id];
   const shown = Math.min(state.hints[level.id] || 0, level.hints.length);
   const head = make("header", { class: "bp-brief-head" },
-    make("p", { class: "bp-brief-kicker", text: `${track.name} · Level ${index + 1} of ${track.levels.length} · Act ${level.act}: ${track.acts[level.act] || ""}${level.difficulty === "boss" ? " · Boss" : ""}` }),
+    make("p", { class: "bp-brief-kicker", text: `${track.name}${track.open ? ` · ${level.langName}` : ""} · Level ${index + 1} of ${track.levels.length} · Act ${level.act}: ${track.acts[level.act] || ""}${level.difficulty === "boss" ? " · Boss" : ""}` }),
     make("h2", { class: "bp-brief-title", text: level.title }),
     level.concepts.length ? make("ul", { class: "bp-concepts", "aria-label": "Concepts" }, level.concepts.map((c) => make("li", { text: c }))) : null);
   const brief = make("div", { class: "bp-brief markdown-body", html: level.brief });
@@ -204,6 +207,27 @@ const renderFile = (path) => {
   const mode = file.mode ? ` · mode ${file.mode.toString(8).padStart(4, "0")}` : "";
   els.sideBody.replaceChildren(make("p", { class: "bp-file-note", text: `${path} · read-only${mode}. Your script opens it by this path.` }), make("pre", { class: "bp-file-view" }, code));
   if (lang) highlightElement(code);
+};
+// Whole-line differences between the original script and the player's.
+const diffLines = (from, to) => {
+  const a = from.replace(/\s+$/, "").split("\n"); const b = to.replace(/\s+$/, "").split("\n");
+  const same = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i -= 1) for (let j = b.length - 1; j >= 0; j -= 1) same[i][j] = a[i] === b[j] ? same[i + 1][j + 1] + 1 : Math.max(same[i + 1][j], same[i][j + 1]);
+  const rows = []; let i = 0; let j = 0;
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && a[i] === b[j]) { rows.push([" ", a[i]]); i += 1; j += 1; }
+    else if (j >= b.length || (i < a.length && same[i + 1][j] >= same[i][j + 1])) rows.push(["-", a[i++]]);
+    else rows.push(["+", b[j++]]);
+  }
+  return { rows, changed: Math.max(a.length, b.length) - same[0][0] };
+};
+const lines = (n) => `${n} line${n === 1 ? "" : "s"}`;
+const renderChanges = () => {
+  const { rows, changed } = diffLines(current.level.starter, els.input.value);
+  const names = { "-": "is-out", "+": "is-in", " ": "" };
+  els.sideBody.replaceChildren(
+    make("p", { class: "bp-file-note", text: changed ? `You have changed ${lines(changed)}. The reference fix changes ${current.level.par}.` : `Nothing changed yet. The reference fix changes ${lines(current.level.par)}.` }),
+    make("pre", { class: "bp-file-view bp-changes" }, rows.map(([mark, text]) => make("span", { class: names[mark], text: `${mark} ${text}\n` }))));
 };
 const renderInput = () => {
   const main = current.level.cases[0];
@@ -250,7 +274,7 @@ const syncEditor = () => {
 };
 let paintQueued = false;
 const onEdit = () => {
-  if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; syncEditor(); }); }
+  if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; syncEditor(); if (activeTab === "changes") renderChanges(); }); }
   if (current) { state.code[current.level.id] = els.input.value; save(); }
 };
 const setCode = (text, { keepUndo = true } = {}) => {
@@ -317,7 +341,7 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp2", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp3", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };
@@ -395,6 +419,7 @@ const check = () => withBusy("Checking…", async () => {
     const next = track.levels[index + 1];
     const win = make("div", { class: "bp-win" },
       make("p", { class: "bp-win-title", text: index === track.levels.length - 1 ? `${track.name} track complete.` : first ? "Level complete." : "Still passing." }),
+      level.par ? make("p", { class: "bp-win-par", text: `You changed ${lines(diffLines(level.starter, els.input.value).changed)}. The reference fix changes ${level.par}.` }) : null,
       level.debrief ? make("div", { class: "bp-win-debrief markdown-body", html: level.debrief }) : null,
       next ? make("button", { type: "button", class: "bp-button bp-check", text: `Next: ${next.title}`, onclick: () => openLevel(track, index + 1, { focus: true }) }) : make("a", { class: "bp-button bp-check", href: "/breakpoint/manual/", text: "Browse the field manual" }));
     parts.unshift(win);
@@ -434,6 +459,7 @@ els.reset.addEventListener("click", () => {
   if (!current) return;
   els.input.focus({ preventScroll: true });
   setCode(current.level.starter);
+  if (activeTab === "changes") renderChanges();
   clearConsole();
   setStatus("Starter code restored. Ctrl+Z undoes this.", "");
 });
@@ -454,8 +480,8 @@ for (const link of document.querySelectorAll(".bp-level")) {
 }
 const route = () => {
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (["python", "bash", "powershell"].includes(hash)) { selectTrack(hash, { focus: false }); return true; }
-  if (/^(py|sh|ps)-\d+$/.test(hash)) { selectTrack(trackOfLevel(hash), { openLevel: hash, focus: true }); return true; }
+  if (Object.values(TRACK_OF).includes(hash)) { selectTrack(hash, { focus: false }); return true; }
+  if (/^(py|sh|ps|bh)-\d+$/.test(hash)) { selectTrack(trackOfLevel(hash), { openLevel: hash, focus: true }); return true; }
   return false;
 };
 window.addEventListener("hashchange", route);

@@ -12,7 +12,8 @@ Inside a section use "###" for sub-headings. scripts/build-breakpoint.mjs builds
 - **Run** (Ctrl+Enter) tries your script on the example.
 - **Check** (Ctrl+Shift+Enter) adds hidden cases. Some levels also check how you solved them.
 - **Hints** open one at a time, then the solution. Using the solution marks the level as solved with help.
-- Solving a level unlocks the next. Progress is saved in this browser only.
+- **Bug hunts** are all open from the start. The script looks right on the example, so press Check to see which hidden case fails. The Changes tab compares your fix with the original.
+- In the other tracks, solving a level unlocks the next. Progress is saved in this browser only.
 - Trailing spaces and blank lines at the start or end are ignored. Everything else must match.
 
 ## What runs here {#what-runs-here}

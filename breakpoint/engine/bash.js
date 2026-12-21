@@ -1,9 +1,9 @@
 // A small Bash: expansion, control flow and builtins. The external commands
 // (grep, sed, awk, sort...) are in bash-tools.js. Nothing here touches a real
 // system; files live in the virtual file system.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp2";
-import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp2";
-import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp2";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp3";
+import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp3";
+import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp3";
 
 class Flow extends Error { constructor(kind, value) { super(kind); this.kind = kind; this.value = value; } }
 class BashError extends Error { constructor(message, code = 1) { super(message); this.code = code; } }
@@ -119,7 +119,7 @@ export class Shell {
   partValue(p, io) {
     if (p.t === "var") return this.param(p, io);
     if (p.t === "cmd") return this.capture(p.body, io);
-    if (p.t === "arith") return String(this.arith(this.string(p.expr.parts, io)));
+    if (p.t === "arith") { try { return String(this.arith(this.string(p.expr.parts, io))); } catch (e) { if (e instanceof BashError) e.discard = true; throw e; } }
     if (p.t === "proc") { const path = `/dev/fd/${(this.procs = (this.procs || 62) + 1)}`; const out = sink(); this.fork().runList(p.body, { ...io, out }, true); this.vfs.write(path, out.text); return path; }
     return p.v;
   }
@@ -214,8 +214,15 @@ export class Shell {
 
   /* ---------- running ---------- */
   runList(items, io, sub = false) {
-    try { for (const item of items) { if (item.line) this.line = item.line; this.runItem(item, io); } return this.status; }
-    catch (e) { if (sub && e instanceof Flow && (e.kind === "exit" || e.kind === "return")) { this.status = e.value; return e.value; } throw e; } finally { if (sub && this.traps.EXIT) { const t = this.traps.EXIT; this.traps = {}; this.source(t, io); } }
+    let dropped = 0; // a bad $(( )) abandons the rest of its line, loops and functions included
+    try {
+      for (const item of items) {
+        if (item.line) { if (item.line === dropped) continue; this.line = item.line; }
+        try { this.runItem(item, io); } catch (e) { if (sub !== "script" || !(e instanceof Flow) || e.kind !== "discard") throw e; this.status = 1; if (this.opts.e) throw new Flow("exit", 1); dropped = item.line; }
+      }
+      return this.status;
+    }
+    catch (e) { if (sub && e instanceof Flow && ["exit", "return", "discard"].includes(e.kind)) { this.status = e.value; return e.value; } throw e; } finally { if (sub && this.traps.EXIT) { const t = this.traps.EXIT; this.traps = {}; this.source(t, io); } }
   }
   runItem(item, io) {
     let status; const guard = item.rest.length > 0;
@@ -256,7 +263,7 @@ export class Shell {
   command(cmd, io) {
     this.budget.tick(); if (cmd.line) this.line = cmd.line;
     try { if (cmd.t === "simple") return this.simple(cmd, io); return this.compound(cmd, cmd.redirs?.length ? this.redirect(cmd.redirs, io) : io); }
-    catch (e) { if (e instanceof BashError) return this.error(io, e.message, e.code); if (e instanceof RangeError && /call stack/i.test(e.message)) throw new LimitError("Stopped: the script recursed too deeply."); throw e; }
+    catch (e) { if (e instanceof BashError) { const status = this.error(io, e.message, e.code); if (e.discard) throw new Flow("discard", 1); return status; } if (e instanceof RangeError && /call stack/i.test(e.message)) throw new LimitError("Stopped: the script recursed too deeply."); throw e; }
   }
   quietly(fn) { this.quiet += 1; try { return fn(); } finally { this.quiet -= 1; } }
   loop(body, io) { // false: stop looping
@@ -369,7 +376,7 @@ BUILTINS.sudo = (sh, args, io) => sh.exec(args[0], args.slice(1), io); BUILTINS.
 export function runBash({ code, files = {}, args = [], stdin = "", env = {}, tail = "", steps }) {
   const output = new Output(); const vfs = files instanceof VFS ? files : new VFS(files); const sh = new Shell({ vfs, output, budget: new Budget(steps ?? 1_500_000), args, env });
   const io = { in: new InStream(stdin), out: { write: (t) => output.write(t) }, err: { write: (t) => output.write(t, "err") } }; let error = null; let exit = 0;
-  const run = (text) => { try { return sh.runList(new BashParser(text).parse(), io, true); } catch (e) { if (e instanceof Flow) return sh.status; throw e; } };
+  const run = (text) => { try { return sh.runList(new BashParser(text).parse(), io, "script"); } catch (e) { if (e instanceof Flow) return sh.status; throw e; } };
   try { const ast = new BashParser(code).parse(); void ast; exit = run(code); if (tail) exit = run(tail); }
   catch (e) { exit = 2; if (e instanceof BashSyntax) { error = { line: e.line, message: e.message }; output.write(`main.sh: line ${e.line}: ${e.message}\n`, "err"); } else if (e instanceof LimitError) { error = { line: sh.line, message: e.message, limit: true }; try { output.write(`${e.message}\n`, "err"); } catch { /* output is full */ } } else throw e; }
   if (!error && exit && output.stderr) { const m = output.stderr.match(/^main\.sh: line (\d+): (.*)$/m); if (m) error = { line: Number(m[1]), message: m[2] }; }

@@ -1,11 +1,11 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp2";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp2";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp2";
-import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp2";
-import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp2";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp3";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp3";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp3";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp3";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp3";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }
@@ -157,7 +157,7 @@ export class Interp {
     const where = scopeName === "global" ? this.global : scopeName === "script" ? this.script : scope;
     if (lower === "null") return; const cur = where.vars.get(lower); if (cur?.constant) throw new PSError(`Cannot overwrite variable ${name} because it is read-only or constant.`, "WriteError");
     if (cur?.type) value = castTo(value, cur.type);
-    where.vars.set(lower, { ...cur, value });
+    where.vars.set(lower, { ...cur, value, empty: false });
   }
 
   /* ---------- statements ---------- */
@@ -228,15 +228,17 @@ export class Interp {
     } finally { if (s.fin) this.run(s.fin, scope, emit); }
   }
   assign(s, scope) {
-    let value;
+    let value; let empty = false; // "no output" is not the same as $null: it sends nothing down a pipeline
     if (s.value.t === "stmt") { const out = []; this.stmt(s.value.body, scope, (v) => out.push(v)); value = collapse(out); }
-    else { const out = this.pipeline(s.value, scope); const single = s.value.elements.length === 1 && s.value.elements[0].t !== "command" && !s.value.elements[0].redirs; value = single ? this.lastValue : collapse(out); }
+    else { const out = this.pipeline(s.value, scope); const single = s.value.elements.length === 1 && s.value.elements[0].t !== "command" && !s.value.elements[0].redirs; value = single ? this.lastValue : collapse(out); empty = !single && !out.length; }
     if (s.op !== "=") {
       const cur = this.value(s.target, scope);
       value = s.op === "??=" ? cur ?? value : this.binop({ "+=": "+", "-=": "-", "*=": "*", "/=": "/", "%=": "%" }[s.op], cur, value);
     }
     this.store(s.target, value, scope);
+    if (empty && s.op === "=" && s.target.t === "var") { const cell = this.findVar(s.target.name, scope); if (cell && cell.value === null) cell.empty = true; }
   }
+  findVar(name, scope) { for (let s = scope; s; s = s.parent) { const cell = s.vars.get(name.toLowerCase()); if (cell) return cell; } return null; }
   store(target, value, scope) {
     switch (target.t) {
       case "var": this.setVar(target.name, value, scope, target.scope); return;
@@ -263,7 +265,7 @@ export class Interp {
           left.forEach(onPartial); throw e;
         }
       }
-      else { if (i > 0) throw new PSError("Expressions are only allowed as the first element of a pipeline.", "ExpressionsMustBeFirstInPipeline"); const whole = this.expr(el, scope); const v = enumerable(whole); this.lastValue = whole; stream = v === null || v === undefined ? (node.elements.length > 1 ? [null] : []) : Array.isArray(v) ? (el.t === "arraylit" && el.unary ? [v[0]] : v) : [v]; if (Array.isArray(v) && el.t === "arraylit" && el.unary) stream = [v[0]]; }
+      else { if (i > 0) throw new PSError("Expressions are only allowed as the first element of a pipeline.", "ExpressionsMustBeFirstInPipeline"); const whole = this.expr(el, scope); const v = enumerable(whole); this.lastValue = whole; stream = v === null || v === undefined ? (node.elements.length > 1 && !(el.t === "var" && this.findVar(el.name, scope)?.empty) ? [null] : []) : Array.isArray(v) ? (el.t === "arraylit" && el.unary ? [v[0]] : v) : [v]; if (Array.isArray(v) && el.t === "arraylit" && el.unary) stream = [v[0]]; }
     });
     const all = redirs || node.elements.at(-1).redirs;
     if (all?.length) stream = this.redirect(all, stream, scope);
@@ -514,7 +516,8 @@ const isType = (v, t) => {
 /* ---------- members and methods ---------- */
 export function getMember(obj, name) {
   const lower = name.toLowerCase();
-  if (obj === null || obj === undefined) return null;
+  if (obj === null || obj === undefined) return lower === "count" ? 0 : null;
+  if (lower === "count" && ["string", "number", "boolean"].includes(typeof obj)) return 1;
   if (obj instanceof PSHash) { if (obj.m.has(keyOf(name))) return hashGet(obj, name); if (lower === "count") return obj.m.size; if (lower === "keys") return [...obj.m.values()].map((x) => x.key); if (lower === "values") return [...obj.m.values()].map((x) => x.value); return null; }
   if (obj instanceof PSObj) { if (obj.props.has(lower)) return getProp(obj, name); if (obj.getMember) { const v = obj.getMember(lower); if (v !== undefined) return v; } if (lower === "psobject") return makeObj([["Properties", [...obj.props.values()].map((p) => makeObj([["Name", p.name], ["Value", p.value]]))]]); return null; }
   if (Array.isArray(obj)) { if (lower === "count" || lower === "length") return obj.length; if (lower === "rank") return 1; return collapse(obj.flatMap((x) => asList(getMember(x, name)))); } // member enumeration

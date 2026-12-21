@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderMarkdown } from "../js/markdown.js?v=276fa973-th";
-import { parseTrack, solveLevel } from "./lib/breakpoint-levels.mjs";
+import { changedLines, parseTrack, solveLevel } from "./lib/breakpoint-levels.mjs";
 import { renderFooter, renderHeader } from "./lib/site-shell.mjs";
 import { SHARE_IMAGE } from "./lib/share-image.mjs";
 
@@ -24,9 +24,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "bp2";
-const JS_V = "bp2";
-const DATA_V = "bp2";
+const CSS_V = "bp3";
+const JS_V = "bp3";
+const DATA_V = "bp3";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -34,10 +34,13 @@ const esc = (value = "") => String(value)
 
 /* ---------- tracks and acts ---------- */
 const TRACKS = [
-  { id: "python", name: "Python", file: "main.py", blurb: "From first script to classes, log hunting and a malware lab." },
-  { id: "bash", name: "Bash", file: "main.sh", blurb: "From first command to real tools, persistence hunts and safe scripts." },
-  { id: "powershell", name: "PowerShell", file: "main.ps1", blurb: "From the console to classes, event logs, malware and containment." }
+  { id: "python", name: "Python", blurb: "From first script to classes, log hunting and a malware lab." },
+  { id: "bash", name: "Bash", blurb: "From first command to real tools, persistence hunts and safe scripts." },
+  { id: "powershell", name: "PowerShell", blurb: "From the console to classes, event logs, malware and containment." },
+  // Mixed languages, so nothing is locked behind a language the player does not know.
+  { id: "hunts", name: "Bug hunts", open: true, blurb: "Scripts that look right and are not. Find the bug or the security hole and fix it.", acts: { 1: "Wrong answers", 2: "Open doors", 3: "Cold cases" } }
 ];
+const LANG = { python: { name: "Python", file: "main.py" }, bash: { name: "Bash", file: "main.sh" }, powershell: { name: "PowerShell", file: "main.ps1" } };
 const ACTS = { 1: "First shift", 2: "Core skills", 3: "Reading the logs", 4: "Building tools", 5: "Hunting", 6: "Malware lab", 7: "Hardening and response" };
 
 /* ---------- the manual ---------- */
@@ -78,13 +81,13 @@ const totalLevels = tracks.reduce((n, t) => n + t.levels.length, 0);
 
 const levelData = (track) => ({
   schemaVersion: 1,
-  track: track.id, name: track.name, file: track.file,
-  acts: ACTS,
+  track: track.id, name: track.name, ...(track.open ? { open: true } : {}),
+  acts: track.acts || ACTS,
   levels: track.levels.map((l) => ({
     id: l.id, title: l.title, act: l.act, difficulty: l.difficulty, concepts: l.concepts,
     read: l.read.map((id) => ({ id, title: sectionById.get(id).title })),
     brief: l.brief, debrief: l.debrief, hints: l.hints,
-    starter: l.starter, solution: l.solution, lang: l.lang,
+    starter: l.starter, solution: l.solution, lang: l.lang, langName: LANG[l.lang].name, file: LANG[l.lang].file, ...(track.open ? { par: changedLines(l.starter, l.solution) } : {}),
     files: l.files, visibleFiles: l.visibleFiles, tail: l.tail, require: l.require, forbid: l.forbid,
     cases: l.cases
   }))
@@ -135,14 +138,14 @@ const hero = ({ eyebrow, title, copy, actions = "" }) => `<section class="page-h
         </section>`;
 
 /* ---------- the game page ---------- */
-const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-index="${index}"><span class="bp-level-num">${String(index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
+const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-index="${index}"><span class="bp-level-num">${String(index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
 const trackMap = (track) => {
   const byAct = new Map();
   track.levels.forEach((level, i) => { if (!byAct.has(level.act)) byAct.set(level.act, []); byAct.get(level.act).push([level, i]); });
   return `<section class="bp-map" id="map-${track.id}" data-track="${track.id}" aria-labelledby="map-${track.id}-title"${track.id === "python" ? "" : " hidden"}>
             <h2 class="bp-visually-hidden" id="map-${track.id}-title">${esc(track.name)} levels</h2>
             ${[...byAct].map(([act, list]) => `<div class="bp-act">
-              <h3 class="bp-act-title"><span>Act ${act}</span> ${esc(ACTS[act] || "")}</h3>
+              <h3 class="bp-act-title"><span>Act ${act}</span> ${esc((track.acts || ACTS)[act] || "")}</h3>
               <ol class="bp-levels" start="${list[0][1] + 1}">
                 ${list.map(([level, i]) => levelButton(track, level, i)).join("\n                ")}
               </ol>
@@ -169,13 +172,13 @@ const gamePage = () => {
           actions: `<p class="bp-hero-actions"><a class="action primary" href="#bp-game">Start playing</a> <a class="action secondary" href="/breakpoint/manual/">Field manual</a></p>`
         })}
         <section class="bp-game" id="bp-game" aria-label="Breakpoint game">
-          <div class="bp-tracks" role="group" aria-label="Choose a language">
+          <div class="bp-tracks" role="group" aria-label="Choose a track">
             ${tracks.map((t, i) => `<button type="button" class="bp-track" data-track="${t.id}" aria-pressed="${i === 0}"><span class="bp-track-name">${esc(t.name)}</span><span class="bp-track-progress" data-progress="${t.id}">${t.levels.length} levels</span></button>`).join("\n            ")}
           </div>
           <div class="bp-board">
             <nav class="bp-maps" aria-label="Levels">
               ${tracks.map(trackMap).join("\n              ")}
-              <p class="bp-map-note">Levels unlock in order. <button type="button" class="bp-link-button" id="bp-unlock">Unlock every level</button></p>
+              <p class="bp-map-note" id="bp-map-note">Levels unlock in order. <button type="button" class="bp-link-button" id="bp-unlock">Unlock every level</button></p>
             </nav>
             <div class="bp-workspace" id="bp-workspace" hidden>
               <section class="bp-panel bp-side" aria-label="Level information">
@@ -278,7 +281,7 @@ const manualPage = () => {
 /* ---------- Ctrl+K palette entries ---------- */
 const paletteEntries = () => {
   const entries = [
-    { label: "Breakpoint", type: "Game", detail: `A coding game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell`, href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "challenges", "python", "bash", "powershell", "learn", "scripting", "ctf"] },
+    { label: "Breakpoint", type: "Game", detail: `A coding game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell`, href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "challenges", "python", "bash", "powershell", "learn", "scripting", "ctf", "bug hunt", "debugging", "code review"] },
     { label: "Breakpoint field manual", type: "Game", detail: "Language references, Linux and Windows background, vulnerabilities and secure alternatives", href: "/breakpoint/manual/", terms: ["breakpoint", "manual", "readme", "reference", "docs", "libraries", "secure alternatives"] }
   ];
   for (const t of tracks) entries.push({ label: `Breakpoint: ${t.name}`, type: "Game track", detail: `${t.levels.length} levels. ${t.blurb}`, href: `/breakpoint/#${t.id}`, terms: ["breakpoint", t.id, t.name.toLowerCase()] });
