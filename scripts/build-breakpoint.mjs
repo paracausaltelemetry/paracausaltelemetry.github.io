@@ -25,8 +25,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "bp4";
-const JS_V = "bp5";
+const CSS_V = "bp5";
+const JS_V = "bp6";
 const DATA_V = "bp5";
 
 const esc = (value = "") => String(value)
@@ -179,8 +179,10 @@ const gamePage = () => {
           <div class="bp-tracks" role="group" aria-label="Choose a track">
             ${tracks.map((t, i) => `<button type="button" class="bp-track" data-track="${t.id}" aria-pressed="${i === 0}"><span class="bp-track-name">${esc(t.name)}</span><span class="bp-track-progress" data-progress="${t.id}">${t.levels.length} levels</span></button>`).join("\n            ")}
           </div>
-          <div class="bp-board">
-            <nav class="bp-maps" aria-label="Levels">
+          <div class="bp-board" id="bp-board">
+            <button type="button" class="bp-map-toggle" id="bp-map-toggle" aria-controls="bp-maps" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span>Levels</span><span class="bp-map-at" id="bp-map-at"></span></button>
+            <nav class="bp-maps" id="bp-maps" aria-label="Levels">
+              <p class="bp-map-pin"><button type="button" class="bp-link-button" id="bp-map-pin">Keep the list open</button></p>
               ${tracks.map(trackMap).join("\n              ")}
               <p class="bp-map-note" id="bp-map-note">Levels unlock in order. <button type="button" class="bp-link-button" id="bp-unlock">Unlock every level</button></p>
             </nav>

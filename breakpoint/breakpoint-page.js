@@ -58,6 +58,7 @@ const els = {
   workspace: $("bp-workspace"), sideTabs: $("bp-side-tabs"), sideBody: $("bp-side-body"), file: $("bp-file"),
   input: $("bp-input"), highlight: $("bp-highlight"), gutter: $("bp-gutter"), editor: $("bp-editor"),
   run: $("bp-run"), check: $("bp-check"), reset: $("bp-reset"), hint: $("bp-hint"),
+  board: $("bp-board"), mapToggle: $("bp-map-toggle"), maps: $("bp-maps"), mapAt: $("bp-map-at"),
   console: $("bp-console"), consoleTitle: $("bp-console-title"), status: $("bp-status"), langs: $("bp-langs"), unlock: $("bp-unlock")
 };
 let current = null; // { track, level, index }
@@ -148,6 +149,8 @@ const openLevel = (track, index, { focus = false } = {}) => {
   updateHintButton();
   setStatus("");
   refreshMap(track);
+  els.mapAt.textContent = track.unit ? `${stepOf(track, index)}/${track.levels.filter((l) => l.act === level.act).length}` : `${index + 1}/${track.levels.length}`;
+  closeMap();
   if (location.hash !== `#${level.id}`) history.replaceState(null, "", `#${level.id}`);
   if (focus) { els.workspace.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); els.input.focus({ preventScroll: true }); }
 };
@@ -481,6 +484,43 @@ els.langs.addEventListener("click", (event) => {
   state.lang = lang; openLevel(current.track, current.index);
 });
 els.unlock.addEventListener("click", async () => { state.unlocked = !state.unlocked; save(true); refreshMap(await loadTrack(state.track)); });
+
+/* ---------- the level list: kept open beside the editor, or a rail that opens over it ----------
+   Laptops get the rail, so the brief and editor have the width; the choice is remembered. */
+const MAP_KEY = "breakpoint:map";
+const mapMode = () => els.board.dataset.map;
+const paintMap = () => els.mapToggle.setAttribute("aria-expanded", String(mapMode() === "pinned" || els.board.hasAttribute("data-open")));
+const setMapMode = (mode) => {
+  els.board.dataset.map = mode;
+  els.board.removeAttribute("data-open");
+  try { localStorage.setItem(MAP_KEY, mode); } catch { /* the choice lasts the visit */ }
+  paintMap();
+};
+function closeMap({ focus = false } = {}) {
+  if (!els.board.hasAttribute("data-open")) return;
+  els.board.removeAttribute("data-open");
+  paintMap();
+  if (focus) els.mapToggle.focus();
+}
+const openMap = () => {
+  els.board.setAttribute("data-open", "");
+  paintMap();
+  const here = els.maps.querySelector(".bp-map:not([hidden]) .is-current") ?? els.maps.querySelector(".bp-map:not([hidden]) .bp-level");
+  if (here) els.maps.scrollTop += here.getBoundingClientRect().top - els.maps.getBoundingClientRect().top - els.maps.clientHeight / 3;
+  here?.focus({ preventScroll: true });
+};
+els.board.dataset.map = (() => { try { return localStorage.getItem(MAP_KEY); } catch { return null; } })() ?? (matchMedia("(min-width: 1500px)").matches ? "pinned" : "rail");
+paintMap();
+els.mapToggle.addEventListener("click", () => {
+  if (mapMode() === "pinned") setMapMode("rail");
+  else if (els.board.hasAttribute("data-open")) closeMap();
+  else openMap();
+});
+$("bp-map-pin").addEventListener("click", () => setMapMode("pinned"));
+els.maps.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMap({ focus: true }); });
+document.addEventListener("pointerdown", (event) => {
+  if (!els.maps.contains(event.target) && !els.mapToggle.contains(event.target)) closeMap();
+});
 
 /* ---------- tracks, levels and the address bar ---------- */
 for (const button of document.querySelectorAll(".bp-track")) button.addEventListener("click", () => { history.replaceState(null, "", `#${button.dataset.track}`); selectTrack(button.dataset.track); });
