@@ -10,6 +10,10 @@
 //   concepts: open(), for loops, in
 //   read: python-files            (manual anchors, comma separated)
 //
+//   lang: any                     (mixed tracks: python, bash, powershell, or any to give all three)
+//   carry: evidence/hosts.txt     (cases: save the example's output as a file for the case's later steps)
+//   finding: what was learned     (cases: shown in the notes of later steps)
+//
 //   ## brief         markdown shown beside the editor
 //   ## files         ```file auth.log``` fences (case=<name>, mode=, owner=, hidden; quote a path with spaces)
 //   ## starter       ```python starter```
@@ -18,10 +22,10 @@
 //   ## debrief       markdown shown once the level is solved
 //   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
-import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp3";
+import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp4";
 
 // A mixed track has no language of its own: each of its levels says `lang: bash`.
-const LANGS = { python: "python", bash: "bash", powershell: "powershell", hunts: "" };
+const LANGS = { python: "python", bash: "bash", powershell: "powershell", hunts: "", cases: "" };
 const FENCE = /^(`{3,}|~{3,})([^\n]*)\n(?:([\s\S]*?)\n)?\1[ \t]*$/gm;
 
 const attrs = (info) => {
@@ -53,9 +57,9 @@ function parseLevel(chunk, track, trackLang) {
   const fail = (msg) => { throw new Error(`${id}: ${msg}`); };
   for (const need of ["brief", "starter", "solution", "hints", "check"]) if (!sections[need]) fail(`missing ## ${need}`);
 
-  const lang = trackLang || LANGS[meta.lang] || fail("missing lang");
+  const langs = trackLang ? [trackLang] : meta.lang === "any" ? ["python", "bash", "powershell"] : [LANGS[meta.lang] || fail("missing lang")]; const lang = langs[0];
   const all = Object.values(sections).flatMap(fences);
-  const code = (kind) => all.find((f) => f.kind === lang && f.name === kind)?.body ?? fail(`missing ${lang} ${kind} fence`);
+  const code = (kind, of = lang) => all.find((f) => f.kind === of && f.name === kind)?.body ?? fail(`missing ${of} ${kind} fence`);
   const fileOf = (f) => ({ text: f.opts.nonl ? f.body : `${f.body}\n`, ...(f.opts.mode ? { mode: parseInt(f.opts.mode, 8) } : {}), ...(f.opts.owner ? { owner: f.opts.owner } : {}), ...(f.opts.group ? { group: f.opts.group } : {}), ...(f.opts.mtime ? { mtime: f.opts.mtime } : {}) });
   const files = {}; const caseFiles = {}; const hiddenFiles = new Set(); const removed = {};
   for (const f of fences(sections.files || "")) {
@@ -86,6 +90,8 @@ function parseLevel(chunk, track, trackLang) {
     read: (meta.read || "").split(",").map((s) => s.trim()).filter(Boolean), difficulty: meta.difficulty || "",
     brief: renderMarkdown(sections.brief), debrief: sections.debrief ? renderMarkdown(sections.debrief) : "",
     hints: sections.hints.split(/^[-*] /m).map((h) => h.trim()).filter(Boolean).map(inline),
+    ...(langs.length > 1 ? { variants: Object.fromEntries(langs.map((l) => [l, { starter: code("starter", l), solution: code("solution", l) }])) } : {}),
+    ...(meta.carry ? { carry: meta.carry } : {}), ...(meta.finding ? { finding: meta.finding } : {}),
     starter: code("starter"), solution: code("solution"), tail: tails["*"] ?? "",
     files, visibleFiles: Object.keys(files).filter((p) => !hiddenFiles.has(p)), require, forbid,
     cases: cases.map((c, i) => ({
@@ -116,7 +122,21 @@ export function solveLevel(level) {
     delete c.compare;
     if (!c.expect && !Object.keys(c.expectFiles).length) throw new Error(`${level.id} case ${c.name}: the solution printed nothing`);
   }
-  const check = grade(level, level.solution);
-  if (!check.pass) throw new Error(`${level.id}: the solution does not pass its own check: ${JSON.stringify(check.problems.concat(check.cases.filter((c) => !c.pass).map((c) => c.name)))}`);
+  for (const version of versionsOf(level)) {
+    const check = grade(version, version.solution);
+    if (!check.pass) throw new Error(`${level.id}: the ${version.lang} solution does not pass its own check: ${JSON.stringify(check.problems.concat(check.cases.filter((c) => !c.pass).map((c) => [c.name, c.difference, c.stderr])))}`);
+  }
   return level;
+}
+
+// A level that takes any language, once per language; every other level just as it is.
+export const versionsOf = (level) => (level.variants ? Object.entries(level.variants).map(([lang, code]) => ({ ...level, ...code, lang })) : [level]);
+
+// Hand a solved step's output to the later steps of its case.
+export function carryEvidence(level, levels) {
+  if (!level.carry) return;
+  for (const later of levels.slice(levels.indexOf(level) + 1)) {
+    if (later.act !== level.act || later.files[level.carry]) continue;
+    later.files[level.carry] = { text: `${level.cases[0].expect}\n` }; later.visibleFiles.push(level.carry);
+  }
 }

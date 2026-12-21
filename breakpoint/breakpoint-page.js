@@ -10,7 +10,7 @@ import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
 import { highlightAllIn, highlightElement } from "../js/highlight.js?v=bp2";
 
 const DATA_V = document.querySelector("script[data-data-version]")?.dataset.dataVersion || "1";
-const TRACK_OF = { py: "python", sh: "bash", ps: "powershell", bh: "hunts" };
+const TRACK_OF = { py: "python", sh: "bash", ps: "powershell", bh: "hunts", iv: "cases" };
 const INDENT = { python: "    ", bash: "  ", powershell: "    " };
 const RUN_TIMEOUT = 10000;
 const $ = (id) => document.getElementById(id);
@@ -58,7 +58,7 @@ const els = {
   workspace: $("bp-workspace"), sideTabs: $("bp-side-tabs"), sideBody: $("bp-side-body"), file: $("bp-file"),
   input: $("bp-input"), highlight: $("bp-highlight"), gutter: $("bp-gutter"), editor: $("bp-editor"),
   run: $("bp-run"), check: $("bp-check"), reset: $("bp-reset"), hint: $("bp-hint"),
-  console: $("bp-console"), consoleTitle: $("bp-console-title"), status: $("bp-status"), unlock: $("bp-unlock")
+  console: $("bp-console"), consoleTitle: $("bp-console-title"), status: $("bp-status"), langs: $("bp-langs"), unlock: $("bp-unlock")
 };
 let current = null; // { track, level, index }
 
@@ -80,7 +80,7 @@ const fill = (node, ...children) => node.replaceChildren(...children.filter(Bool
 const setStatus = (text, kind = "") => { els.status.textContent = text; els.status.dataset.kind = kind; };
 
 /* ---------- unlocking and the map ---------- */
-const isUnlocked = (track, index) => track.open || state.unlocked || index === 0 || Boolean(state.solved[track.levels[index].id] || state.solved[track.levels[index - 1].id]);
+const isUnlocked = (track, index) => track.open || state.unlocked || index === 0 || (track.unit && track.levels[index].act !== track.levels[index - 1].act) || Boolean(state.solved[track.levels[index].id] || state.solved[track.levels[index - 1].id]);
 const solvedCount = (trackId) => Object.keys(state.solved).filter((id) => trackOfLevel(id) === trackId).length;
 
 const refreshProgress = () => {
@@ -127,14 +127,22 @@ const firstOpenUnsolved = (track) => {
 };
 
 /* ---------- opening a level ---------- */
+// Each language keeps its own draft.
+const codeKey = (level) => (level.variants ? `${level.id}:${level.lang}` : level.id);
 const openLevel = (track, index, { focus = false } = {}) => {
-  const level = track.levels[index];
+  let level = track.levels[index];
+  if (level.variants) { // the player picks the language; start with the one they have solved most in
+    const lang = state.lang ?? ["python", "bash", "powershell"].reduce((a, b) => (solvedCount(b) > solvedCount(a) ? b : a));
+    level = { ...level, ...level.variants[lang], lang };
+  }
+  els.langs.hidden = !level.variants;
+  for (const b of els.langs.children) b.setAttribute("aria-pressed", String(b.dataset.lang === level.lang));
   current = { track, level, index };
   state.open[track.track] = level.id; save();
   els.workspace.hidden = false;
   els.file.textContent = level.file;
   els.highlight.className = `language-${level.lang}`;
-  setCode(state.code[level.id] ?? level.starter, { keepUndo: false });
+  setCode(state.code[codeKey(level)] ?? level.starter, { keepUndo: false });
   renderSide();
   clearConsole();
   updateHintButton();
@@ -189,15 +197,17 @@ const renderBrief = () => {
   const solved = state.solved[level.id];
   const shown = Math.min(state.hints[level.id] || 0, level.hints.length);
   const head = make("header", { class: "bp-brief-head" },
-    make("p", { class: "bp-brief-kicker", text: `${track.name}${track.open ? ` · ${level.langName}` : ""} · Level ${index + 1} of ${track.levels.length} · Act ${level.act}: ${track.acts[level.act] || ""}${level.difficulty === "boss" ? " · Boss" : ""}` }),
+    make("p", { class: "bp-brief-kicker", text: `${track.name}${track.open ? ` · ${level.langName}` : ""} · ${track.unit ? "Step" : "Level"} ${index + 1} of ${track.levels.length} · ${track.unit || "Act"} ${level.act}: ${track.acts[level.act] || ""}${level.difficulty === "boss" ? " · Boss" : ""}` }),
     make("h2", { class: "bp-brief-title", text: level.title }),
     level.concepts.length ? make("ul", { class: "bp-concepts", "aria-label": "Concepts" }, level.concepts.map((c) => make("li", { text: c }))) : null);
+  const earlier = track.unit ? track.levels.slice(0, index).filter((l) => l.act === level.act && l.finding) : [];
+  const notes = earlier.length ? make("section", { class: "bp-notes", "aria-label": "Case notes" }, make("h3", { text: "Case notes" }), make("ol", {}, earlier.map((l) => make("li", { text: l.finding })))) : null;
   const brief = make("div", { class: "bp-brief markdown-body", html: level.brief });
   const hints = shown ? make("section", { class: "bp-hints", "aria-label": "Hints" },
     make("h3", { text: "Hints" }),
     make("ol", {}, level.hints.slice(0, shown).map((h, i) => make("li", { html: h, id: `bp-hint-${i}`, tabindex: "-1" })))) : null;
   const debrief = solved && level.debrief ? make("section", { class: "bp-debrief", "aria-label": "Debrief" }, make("h3", { text: solved.assisted ? "Solved with help" : "Solved" }), make("div", { class: "markdown-body", html: level.debrief })) : null;
-  fill(els.sideBody, head, brief, hints, debrief);
+  fill(els.sideBody, head, notes, brief, hints, debrief);
   highlightAllIn(els.sideBody);
 };
 const renderFile = (path) => {
@@ -275,7 +285,7 @@ const syncEditor = () => {
 let paintQueued = false;
 const onEdit = () => {
   if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; syncEditor(); if (activeTab === "changes") renderChanges(); }); }
-  if (current) { state.code[current.level.id] = els.input.value; save(); }
+  if (current) { state.code[codeKey(current.level)] = els.input.value; save(); }
 };
 const setCode = (text, { keepUndo = true } = {}) => {
   if (keepUndo && document.activeElement === els.input) replaceRange(0, els.input.value.length, text);
@@ -341,7 +351,7 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp3", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp4", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };
@@ -418,7 +428,7 @@ const check = () => withBusy("Checking…", async () => {
     refreshMap(track);
     const next = track.levels[index + 1];
     const win = make("div", { class: "bp-win" },
-      make("p", { class: "bp-win-title", text: index === track.levels.length - 1 ? `${track.name} track complete.` : first ? "Level complete." : "Still passing." }),
+      make("p", { class: "bp-win-title", text: track.unit && track.levels[index + 1]?.act !== level.act ? "Case closed." : track.unit ? "Step complete." : index === track.levels.length - 1 ? `${track.name} track complete.` : first ? "Level complete." : "Still passing." }),
       level.par ? make("p", { class: "bp-win-par", text: `You changed ${lines(diffLines(level.starter, els.input.value).changed)}. The reference fix changes ${level.par}.` }) : null,
       level.debrief ? make("div", { class: "bp-win-debrief markdown-body", html: level.debrief }) : null,
       next ? make("button", { type: "button", class: "bp-button bp-check", text: `Next: ${next.title}`, onclick: () => openLevel(track, index + 1, { focus: true }) }) : make("a", { class: "bp-button bp-check", href: "/breakpoint/manual/", text: "Browse the field manual" }));
@@ -465,6 +475,10 @@ els.reset.addEventListener("click", () => {
 });
 els.run.addEventListener("click", run);
 els.check.addEventListener("click", check);
+els.langs.addEventListener("click", (event) => {
+  const lang = event.target.closest("[data-lang]")?.dataset.lang; if (!lang || !current?.level.variants || busy) return;
+  state.lang = lang; openLevel(current.track, current.index);
+});
 els.unlock.addEventListener("click", async () => { state.unlocked = !state.unlocked; save(true); refreshMap(await loadTrack(state.track)); });
 
 /* ---------- tracks, levels and the address bar ---------- */
@@ -481,7 +495,7 @@ for (const link of document.querySelectorAll(".bp-level")) {
 const route = () => {
   const hash = decodeURIComponent(location.hash.slice(1));
   if (Object.values(TRACK_OF).includes(hash)) { selectTrack(hash, { focus: false }); return true; }
-  if (/^(py|sh|ps|bh)-\d+$/.test(hash)) { selectTrack(trackOfLevel(hash), { openLevel: hash, focus: true }); return true; }
+  if (/^(py|sh|ps|bh|iv)-\d+$/.test(hash)) { selectTrack(trackOfLevel(hash), { openLevel: hash, focus: true }); return true; }
   return false;
 };
 window.addEventListener("hashchange", route);

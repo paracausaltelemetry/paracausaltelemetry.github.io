@@ -37,7 +37,7 @@
 
 .bp-tracks {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border: 1px solid var(--line-strong);
 }
 .bp-track {
@@ -127,6 +127,22 @@
   text-transform: uppercase;
   color: var(--muted);
 }
+.bp-langs:not([hidden]) { display: inline-flex; flex-wrap: wrap; margin-right: auto; margin-left: 0.8rem; border: 1px solid var(--line); }
+.bp-lang {
+  min-height: 28px;
+  padding: 0.2rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.bp-lang:hover { color: var(--text); }
+.bp-lang[aria-pressed="true"] { color: var(--text); background: color-mix(in srgb, var(--accent-blue) 22%, transparent); }
+.bp-notes { margin: 0 0 1rem; padding: 0.7rem 0.9rem; border-left: 2px solid var(--accent-blue); background: var(--surface); font-size: 0.88rem; }
+.bp-side-body .bp-notes h3 { margin: 0 0 0.3rem; font-size: 0.8rem; }
+.bp-notes ol { margin: 0; padding-left: 1.2rem; }
 .bp-changes .is-out { color: var(--signal); }
 .bp-changes .is-in { color: var(--ok); }
 .bp-level-boss {

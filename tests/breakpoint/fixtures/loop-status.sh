@@ -1,0 +1,6 @@
+for x in 1 2; do [[ $x == 9 ]] || continue; done; echo "continue $?"
+for x in 1 2; do [[ $x == 9 ]] || break; done; echo "break $?"
+for x in 1 2; do [[ $x == 9 ]]; done; echo "plain $?"
+printf 'a\nb\n' | while read -r l; do [[ $l == a ]] && continue; done; echo "pipe $?"
+for x in 1 2; do for y in 1 2; do false || continue 2; done; done; echo "outer $?"
+while false; do :; done; echo "never $?"

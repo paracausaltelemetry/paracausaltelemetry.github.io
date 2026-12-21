@@ -4,26 +4,26 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { parseTrack, solveLevel } from "../../scripts/lib/breakpoint-levels.mjs";
-import { RUNNERS, firstDifference, grade, normalise } from "../../breakpoint/engine/check.js?v=bp3";
+import { carryEvidence, parseTrack, solveLevel, versionsOf } from "../../scripts/lib/breakpoint-levels.mjs";
+import { RUNNERS, firstDifference, grade, normalise } from "../../breakpoint/engine/check.js?v=bp4";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const only = new Set(process.argv.slice(2));
 let failures = 0; let count = 0; const seen = new Set();
 const fail = (msg) => { failures += 1; console.error(`FAIL ${msg}`); };
 
-for (const track of ["python", "bash", "powershell", "hunts"]) {
+for (const track of ["python", "bash", "powershell", "hunts", "cases"]) {
   let levels;
   try { levels = parseTrack(readFileSync(join(root, "breakpoint", "content", "levels", `${track}.md`), "utf8"), track); }
   catch (e) { fail(`${track}: ${e.message}`); continue; }
   for (const level of levels) {
     if (seen.has(level.id)) fail(`${level.id}: duplicate id`); seen.add(level.id);
-    if (only.size && !only.has(level.id)) continue;
+    if (only.size && !only.has(level.id) && !level.carry) continue;
     count += 1;
     const started = Date.now();
-    try { solveLevel(level); } catch (e) { fail(e.message); continue; }
+    try { solveLevel(level); carryEvidence(level, levels); } catch (e) { fail(e.message); continue; }
     const starter = grade(level, level.starter);
-    if (starter.pass) fail(`${level.id}: the starter code already passes`);
+    for (const version of versionsOf(level)) if (grade(version, version.starter).pass) fail(`${level.id}: the ${version.lang} starter code already passes`);
     // A bug hunt has to look right: the example passes and only hidden cases fail.
     if (track === "hunts" && !starter.cases[0].pass) fail(`${level.id}: the buggy script should pass the example`);
     const ms = Date.now() - started;

@@ -1,7 +1,7 @@
 // A tiny in-memory SQL engine behind Python's sqlite3 API, so the injection
 // levels run against a database that really can be injected.
-import { EXC, PyClass, PyDict, PyError, PyFloat, PyNative, PyObj, PyTuple, dictGet, isNum, makeExc, raise, toNum, typeName } from "./python-types.js?v=bp3";
-import { native, toList } from "./python.js?v=bp3";
+import { EXC, PyClass, PyDict, PyError, PyFloat, PyNative, PyObj, PyTuple, dictGet, isNum, makeExc, raise, toNum, typeName } from "./python-types.js?v=bp4";
+import { native, toList } from "./python.js?v=bp4";
 
 const tokenise = (sql, fail) => {
   const out = []; const re = /\s+|--[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|('(?:[^']|'')*')|("[^"]*")|(\d+(?:\.\d+)?)|(:\w+)|([A-Za-z_]\w*)|(<>|!=|<=|>=|\|\||[=<>(),.*;?+\-/%])/y;

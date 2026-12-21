@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderMarkdown } from "../js/markdown.js?v=276fa973-th";
-import { changedLines, parseTrack, solveLevel } from "./lib/breakpoint-levels.mjs";
+import { carryEvidence, changedLines, parseTrack, solveLevel } from "./lib/breakpoint-levels.mjs";
 import { renderFooter, renderHeader } from "./lib/site-shell.mjs";
 import { SHARE_IMAGE } from "./lib/share-image.mjs";
 
@@ -24,9 +24,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "bp3";
-const JS_V = "bp3";
-const DATA_V = "bp3";
+const CSS_V = "bp4";
+const JS_V = "bp4";
+const DATA_V = "bp4";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -38,7 +38,9 @@ const TRACKS = [
   { id: "bash", name: "Bash", blurb: "From first command to real tools, persistence hunts and safe scripts." },
   { id: "powershell", name: "PowerShell", blurb: "From the console to classes, event logs, malware and containment." },
   // Mixed languages, so nothing is locked behind a language the player does not know.
-  { id: "hunts", name: "Bug hunts", open: true, blurb: "Scripts that look right and are not. Find the bug or the security hole and fix it.", acts: { 1: "Wrong answers", 2: "Open doors", 3: "Cold cases" } }
+  { id: "hunts", name: "Bug hunts", open: true, blurb: "Scripts that look right and are not. Find the bug or the security hole and fix it.", acts: { 1: "Wrong answers", 2: "Open doors", 3: "Cold cases" } },
+  // Steps unlock in order inside a case; every case is open. Any of the three languages will do.
+  { id: "cases", name: "Investigations", unit: "Case", blurb: "Follow one incident from the first email to the final report, in any language.", acts: { 1: "The Thursday invoice" } }
 ];
 const LANG = { python: { name: "Python", file: "main.py" }, bash: { name: "Bash", file: "main.sh" }, powershell: { name: "PowerShell", file: "main.ps1" } };
 const ACTS = { 1: "First shift", 2: "Core skills", 3: "Reading the logs", 4: "Building tools", 5: "Hunting", 6: "Malware lab", 7: "Hardening and response" };
@@ -70,7 +72,7 @@ const sectionById = new Map(manual.parts.flatMap((p) => p.sections.map((s) => [s
 const tracks = TRACKS.map((track) => {
   const levels = parseTrack(readFileSync(resolve(CONTENT, "levels", `${track.id}.md`), "utf8"), track.id);
   for (const level of levels) {
-    solveLevel(level);
+    solveLevel(level); carryEvidence(level, levels);
     for (const anchor of level.read) if (!sectionById.has(anchor)) throw new Error(`${level.id}: read: #${anchor} is not a manual section`);
   }
   return { ...track, levels };
@@ -81,13 +83,14 @@ const totalLevels = tracks.reduce((n, t) => n + t.levels.length, 0);
 
 const levelData = (track) => ({
   schemaVersion: 1,
-  track: track.id, name: track.name, ...(track.open ? { open: true } : {}),
+  track: track.id, name: track.name, ...(track.open ? { open: true } : {}), ...(track.unit ? { unit: track.unit } : {}),
   acts: track.acts || ACTS,
   levels: track.levels.map((l) => ({
     id: l.id, title: l.title, act: l.act, difficulty: l.difficulty, concepts: l.concepts,
     read: l.read.map((id) => ({ id, title: sectionById.get(id).title })),
     brief: l.brief, debrief: l.debrief, hints: l.hints,
-    starter: l.starter, solution: l.solution, lang: l.lang, langName: LANG[l.lang].name, file: LANG[l.lang].file, ...(track.open ? { par: changedLines(l.starter, l.solution) } : {}),
+    starter: l.starter, ...(l.variants ? { variants: Object.fromEntries(Object.entries(l.variants).map(([id, v]) => [id, { ...v, langName: LANG[id].name, file: LANG[id].file }])), finding: l.finding } : {}),
+    solution: l.solution, lang: l.lang, langName: LANG[l.lang].name, file: LANG[l.lang].file, ...(track.open ? { par: changedLines(l.starter, l.solution) } : {}),
     files: l.files, visibleFiles: l.visibleFiles, tail: l.tail, require: l.require, forbid: l.forbid,
     cases: l.cases
   }))
@@ -145,7 +148,7 @@ const trackMap = (track) => {
   return `<section class="bp-map" id="map-${track.id}" data-track="${track.id}" aria-labelledby="map-${track.id}-title"${track.id === "python" ? "" : " hidden"}>
             <h2 class="bp-visually-hidden" id="map-${track.id}-title">${esc(track.name)} levels</h2>
             ${[...byAct].map(([act, list]) => `<div class="bp-act">
-              <h3 class="bp-act-title"><span>Act ${act}</span> ${esc((track.acts || ACTS)[act] || "")}</h3>
+              <h3 class="bp-act-title"><span>${track.unit || "Act"} ${act}</span> ${esc((track.acts || ACTS)[act] || "")}</h3>
               <ol class="bp-levels" start="${list[0][1] + 1}">
                 ${list.map(([level, i]) => levelButton(track, level, i)).join("\n                ")}
               </ol>
@@ -188,6 +191,7 @@ const gamePage = () => {
               <section class="bp-panel bp-edit" aria-label="Editor and output">
                 <div class="bp-edit-bar">
                   <span class="bp-file" id="bp-file">main.py</span>
+                  <span class="bp-langs" id="bp-langs" role="group" aria-label="Language" hidden>${Object.entries(LANG).map(([id, l]) => `<button type="button" class="bp-lang" data-lang="${id}" aria-pressed="false">${l.name}</button>`).join("")}</span>
                   <span class="bp-edit-actions">
                     <button type="button" class="bp-button" id="bp-reset">Reset</button>
                     <button type="button" class="bp-button" id="bp-hint">Hint</button>
@@ -281,7 +285,7 @@ const manualPage = () => {
 /* ---------- Ctrl+K palette entries ---------- */
 const paletteEntries = () => {
   const entries = [
-    { label: "Breakpoint", type: "Game", detail: `A coding game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell`, href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "challenges", "python", "bash", "powershell", "learn", "scripting", "ctf", "bug hunt", "debugging", "code review"] },
+    { label: "Breakpoint", type: "Game", detail: `A coding game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell`, href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "challenges", "python", "bash", "powershell", "learn", "scripting", "ctf", "bug hunt", "debugging", "code review", "investigation", "incident response", "dfir"] },
     { label: "Breakpoint field manual", type: "Game", detail: "Language references, Linux and Windows background, vulnerabilities and secure alternatives", href: "/breakpoint/manual/", terms: ["breakpoint", "manual", "readme", "reference", "docs", "libraries", "secure alternatives"] }
   ];
   for (const t of tracks) entries.push({ label: `Breakpoint: ${t.name}`, type: "Game track", detail: `${t.levels.length} levels. ${t.blurb}`, href: `/breakpoint/#${t.id}`, terms: ["breakpoint", t.id, t.name.toLowerCase()] });

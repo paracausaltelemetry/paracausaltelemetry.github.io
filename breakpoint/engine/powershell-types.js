@@ -1,9 +1,9 @@
 // The slice of .NET that PowerShell scripts reach for: casts, dates and
 // timespans, chars, versions, URIs and IP addresses, and the static classes
 // ([math], [convert], [regex], [Text.Encoding], [BitConverter] and friends).
-import { enumHelper, findType, isExceptionName, makeException } from "./powershell-class.js?v=bp3";
-import { DAYS, MONTHS, HASHES, fromBase64, fromUtf8, pad, toBase64, utf8 } from "./common.js?v=bp3";
-import { PSError, PSHash, PSObj, Ref, ScriptBlock, RegexMatch, asList, collapse, makeObj, netRegex, toNum, toStr, truthy, formatString } from "./powershell.js?v=bp3";
+import { enumHelper, findType, isExceptionName, makeException } from "./powershell-class.js?v=bp4";
+import { DAYS, MONTHS, HASHES, fromBase64, fromUtf8, pad, toBase64, utf8 } from "./common.js?v=bp4";
+import { PSError, PSHash, PSObj, Ref, ScriptBlock, RegexMatch, asList, collapse, makeObj, netRegex, toNum, toStr, truthy, formatString } from "./powershell.js?v=bp4";
 
 /* ---------- chars ---------- */
 export class PSChar {

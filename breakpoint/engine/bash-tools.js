@@ -1,7 +1,7 @@
 // The commands a Bash script calls: a coreutils-style toolbox over the virtual
 // file system. Each takes { args, io, sh, vfs, fail } and returns an exit code.
-import { DAYS, HASHES, MONTHS, escapeRegex, fromBase64, fromUtf8, pad, toBase64, toHex, utf8 } from "./common.js?v=bp3";
-import { runAwk } from "./bash-awk.js?v=bp3";
+import { DAYS, HASHES, MONTHS, escapeRegex, fromBase64, fromUtf8, pad, toBase64, toHex, utf8 } from "./common.js?v=bp4";
+import { runAwk } from "./bash-awk.js?v=bp4";
 
 /* ---------- POSIX regular expressions (BRE and ERE) to JavaScript ---------- */
 const CLASS = { alpha: "A-Za-z", digit: "0-9", alnum: "A-Za-z0-9", upper: "A-Z", lower: "a-z", space: " \\t\\n\\r\\f\\v", punct: "!-\\/:-@\\[-`{-~", xdigit: "0-9A-Fa-f", blank: " \\t", cntrl: "\\x00-\\x1f\\x7f", print: " -~", graph: "!-~", word: "\\w" };

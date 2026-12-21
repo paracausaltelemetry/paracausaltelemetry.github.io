@@ -1,11 +1,11 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp3";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp3";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp3";
-import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp3";
-import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp3";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp4";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp4";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp4";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp4";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp4";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }

@@ -1,9 +1,9 @@
 // A small Bash: expansion, control flow and builtins. The external commands
 // (grep, sed, awk, sort...) are in bash-tools.js. Nothing here touches a real
 // system; files live in the virtual file system.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp3";
-import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp3";
-import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp3";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp4";
+import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp4";
+import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp4";
 
 class Flow extends Error { constructor(kind, value) { super(kind); this.kind = kind; this.value = value; } }
 class BashError extends Error { constructor(message, code = 1) { super(message); this.code = code; } }
@@ -267,7 +267,7 @@ export class Shell {
   }
   quietly(fn) { this.quiet += 1; try { return fn(); } finally { this.quiet -= 1; } }
   loop(body, io) { // false: stop looping
-    try { this.runList(body, io); } catch (e) { if (!(e instanceof Flow) || !["break", "continue"].includes(e.kind)) throw e; if (e.value > 1) throw new Flow(e.kind, e.value - 1); return e.kind === "continue"; } return true;
+    try { this.runList(body, io); } catch (e) { if (!(e instanceof Flow) || !["break", "continue"].includes(e.kind)) throw e; if (e.value > 1) throw new Flow(e.kind, e.value - 1); this.status = 0; return e.kind === "continue"; } return true;
   }
   compound(cmd, io) {
     switch (cmd.t) {
