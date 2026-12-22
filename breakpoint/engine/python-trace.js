@@ -1,8 +1,8 @@
 // Python for the step-through view (trace.js). Values are described here rather
 // than with repr(), which could run the player's own __repr__ and change what
 // the script does.
-import { PyBytes, PyClass, PyDict, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PyTuple, repr } from "./python-types.js?v=bp8";
-import { MAX_TEXT, Recorder, listText } from "./trace.js?v=bp8";
+import { PyBytes, PyClass, PyDict, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PyTuple, repr } from "./python-types.js?v=bp9";
+import { MAX_TEXT, Recorder, listText } from "./trace.js?v=bp9";
 
 export function describe(value, room = MAX_TEXT, depth = 0) {
   if (typeof value === "string") return value.length > room ? `${repr(value.slice(0, room))}…` : repr(value);

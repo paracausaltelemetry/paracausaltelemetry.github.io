@@ -1,11 +1,12 @@
 // Breakpoint's sandbox: runs a player's script in this worker so a slow or
 // endless script can be stopped by terminating the worker, and the page stays
-// responsive. Messages in: { id, mode: "run" | "check" | "lab" | "trace",
-// level, code }, plus testCase for "lab" and "trace": the input to use.
+// responsive. Messages in: { id, mode: "run" | "check" | "lab" | "trace" | "free",
+// level, code }, plus testCase for "lab", "trace" and "free" (the
+// playground, where nothing is graded): the input to use.
 // Messages out: { id, ok: true, result } or { id, ok: false, message }.
 // Hidden cases report only whether they passed and why, never their output.
-import { grade, gradeCase, runCase, sourceProblems } from "./check.js?v=bp8";
-import { gradeLab, withDifferences } from "./lab.js?v=bp8";
+import { grade, gradeCase, runCase, sourceProblems } from "./check.js?v=bp9";
+import { gradeLab, withDifferences } from "./lab.js?v=bp9";
 
 const visibleResult = (c) => ({
   name: c.name, label: c.label, hidden: false, pass: c.pass,
@@ -23,6 +24,11 @@ self.addEventListener("message", ({ data }) => {
     if (mode === "lab") {
       const c = gradeLab(level, code, testCase);
       self.postMessage({ id, ok: true, result: { mode, case: visibleResult(c), referenceFailed: c.referenceFailed } });
+      return;
+    }
+    if (mode === "free") {
+      const { stdout, stderr, exit, error } = runCase(level, code, testCase);
+      self.postMessage({ id, ok: true, result: { mode, case: { stdout, stderr, exit, expectedExit: exit, error } } });
       return;
     }
     if (mode === "trace") {

@@ -1,7 +1,7 @@
 // A compact awk: patterns and actions, fields, associative arrays, printf,
 // the string functions and user functions. Enough for log triage one-liners
 // and short programs, which is what the levels use it for.
-import { posixSource } from "./bash-tools.js?v=bp8";
+import { posixSource } from "./bash-tools.js?v=bp9";
 
 class Num { constructor(s) { this.s = s; } } // a field that may compare as a number
 const looksNumeric = (s) => /^\s*[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?\s*$/.test(s);
@@ -41,7 +41,7 @@ const lex = (src) => {
 class Parser {
   constructor(src) { this.toks = lex(src); this.i = 0; this.noIn = false; this.noGt = false; }
   get tok() { return this.toks[this.i]; }
-  is(v, t = "op") { return this.tok.t === t && this.tok.v === v; }
+  is(v, t = "op") { return this.tok.v === v && this.tok.t === t || (v === ";" && this.tok.t === ";"); }
   accept(v, t = "op") { if (!this.is(v, t)) return false; this.i += 1; return true; }
   expect(v, t = "op") { if (!this.accept(v, t)) this.fail(); }
   fail() { const t = this.tok; throw new Error(`syntax error at source line 1 near ${t.t === "eof" ? "end of program" : `'${t.v ?? t.t}'`}`); }
@@ -205,7 +205,7 @@ export const runAwk = (ctx) => {
     if ((budget += 1) % 512 === 0) ctx.sh.budget.tick(512);
     switch (e.t) {
       case "num": return e.v; case "str": return e.v; case "re": return re(e.v).test(toStr(getField(0))) ? 1 : 0;
-      case "var": return getVar(e.name); case "field": return getField(toNum(ev(e.e))); case "index": return array(e.name).get(key(e.idx)) ?? new Num("");
+      case "var": return getVar(e.name); case "field": return getField(toNum(ev(e.e))); case "index": { const map = array(e.name); const k = key(e.idx); if (!map.has(k)) map.set(k, new Num("")); return map.get(k); } // reading an element makes it, as in awk
       case "group": return e.list.map((x) => toStr(ev(x))).join(toStr(vars.get("SUBSEP")));
       case "assign": { if (e.op === "=") { const v = ev(e.value); return assignTo(e.target, v instanceof Num ? v : v); } const cur = toNum(read(e.target)); const rhs = toNum(ev(e.value)); const op = e.op[0]; return assignTo(e.target, op === "+" ? cur + rhs : op === "-" ? cur - rhs : op === "*" ? cur * rhs : op === "/" ? cur / rhs : op === "%" ? cur % rhs : cur ** rhs); }
       case "pre": { const v = toNum(read(e.target)) + (e.op === "++" ? 1 : -1); return assignTo(e.target, v); }

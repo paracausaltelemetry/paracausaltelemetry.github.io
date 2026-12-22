@@ -1,13 +1,13 @@
 // The cmdlets, Out-Default's table and list formatting, and the host mocks:
 // Get-Service, Get-WinEvent and friends read JSON fixtures from /host/ps/,
 // and the remediation cmdlets (Stop-Process, Disable-LocalUser...) change them.
-import { HASHES, toHex, utf8 } from "./common.js?v=bp8";
+import { HASHES, toHex, utf8 } from "./common.js?v=bp9";
 import {
   PSError, PSHash, PSObj, ScriptBlock, RegexMatch, asList, callMethod, collapse, equal, fmtNum, formatString, getMember, getProp,
   hashGet, hashSet, keyOf, makeObj, netRegex, order, setProp, sortCompare, toNum, toStr, truthy, wildcard
-} from "./powershell.js?v=bp8";
-import { NOW, PSChar, PSDate, PSSpan, castTo, enumerable, newObject, parseDate } from "./powershell-types.js?v=bp8";
-import { PsParser } from "./powershell-parser.js?v=bp8";
+} from "./powershell.js?v=bp9";
+import { NOW, PSChar, PSDate, PSSpan, castTo, enumerable, newObject, parseDate } from "./powershell-types.js?v=bp9";
+import { PsParser } from "./powershell-parser.js?v=bp9";
 
 export const CMDLETS = {};
 const def = (name, params, fn, opts = {}) => { CMDLETS[name.toLowerCase()] = { name, params: params.map((p) => (typeof p === "string" ? parseSpec(p) : p)), fn, ...opts }; };
@@ -630,6 +630,10 @@ const task = { param: "TaskName", prop: "TaskName", extra: ["TaskPath", "Confirm
 remediate("Disable-ScheduledTask", "Get-ScheduledTask", task, "Disable-ScheduledTask", (o) => setProp(o, "State", "Disabled"));
 remediate("Enable-ScheduledTask", "Get-ScheduledTask", task, "Enable-ScheduledTask", (o) => setProp(o, "State", "Ready"));
 remediate("Unregister-ScheduledTask", "Get-ScheduledTask", task, "Unregister-ScheduledTask", (o, ctx) => { const d = mockData(ctx, "Get-ScheduledTask"); d.splice(d.indexOf(o), 1); });
+const rule = { param: "DisplayName", prop: "DisplayName", extra: ["Confirm"], missing: (n) => `No MSFT_NetFirewallRule objects found with property 'DisplayName' equal to '${n}'.  Verify the value of the property and retry.`, label: (o) => getProp(o, "DisplayName") };
+remediate("Disable-NetFirewallRule", "Get-NetFirewallRule", rule, "Disable-NetFirewallRule", (o) => setProp(o, "Enabled", "False"));
+remediate("Enable-NetFirewallRule", "Get-NetFirewallRule", rule, "Enable-NetFirewallRule", (o) => setProp(o, "Enabled", "True"));
+remediate("Remove-NetFirewallRule", "Get-NetFirewallRule", rule, "Remove-NetFirewallRule", (o, ctx) => { const d = mockData(ctx, "Get-NetFirewallRule"); d.splice(d.indexOf(o), 1); });
 def("Remove-LocalGroupMember", ["Group:0", "Member:1"], (p, input, ctx) => { const d = mockData(ctx, "Get-LocalGroupMember"); for (const m of asList(p.Member)) { const hit = d.find((o) => equal(getProp(o, "Group"), p.Group) && (wildcard(`*${toStr(m)}`).test(toStr(getProp(o, "Name"))))); if (!hit) { ctx.emitError(`${toStr(m)} is not a member of group ${toStr(p.Group)}.`, "ObjectNotFound"); continue; } if (whatIf(ctx, p, "Remove member", `${toStr(p.Group)}: ${toStr(m)}`)) continue; d.splice(d.indexOf(hit), 1); } return []; });
 def("New-NetFirewallRule", ["DisplayName", "Direction", "Action", "RemoteAddress", "LocalPort", "RemotePort", "Protocol", "Enabled", "Profile", "Program", "Name"], (p, input, ctx) => { const o = makeObj([["Name", toStr(p.Name ?? p.DisplayName)], ["DisplayName", toStr(p.DisplayName)], ["Enabled", toStr(p.Enabled ?? "True")], ["Direction", toStr(p.Direction ?? "Inbound")], ["Action", toStr(p.Action ?? "Allow")], ["RemoteAddress", p.RemoteAddress ?? "Any"], ["LocalPort", p.LocalPort ?? "Any"], ["Protocol", toStr(p.Protocol ?? "Any")]], "Mock.Get-NetFirewallRule"); o.view = "list"; if (whatIf(ctx, p, "New-NetFirewallRule", toStr(p.DisplayName))) return []; mockData(ctx, "Get-NetFirewallRule").push(o); return [o]; });
 

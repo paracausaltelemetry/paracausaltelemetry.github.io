@@ -27,6 +27,8 @@ If you are stuck:
 - Read [When it goes wrong](#reading-errors) if you see an error.
 - Look at the solution if you need to. Later, use **Practise again** to solve the level yourself.
 
+Only have two minutes? Try a **warm-up**. They are short puzzles with little or no typing, and they are all open from the start.
+
 Everyone looks things up, however long they have been coding. You are not meant to remember it all.
 
 ## Words you will meet {#words}
@@ -121,9 +123,20 @@ Bash carries on after most errors, so look at the **first** message, not the las
 
 ### The tracks
 
+- **Warm-ups** are short puzzles in all three languages. In **Predict**, you read a script and type what it prints. In **Order**, you put its lines in the right order, by dragging them or with the arrow buttons. In **Fill in**, you replace each `____`. After you solve a Predict level, Step shows you how it runs.
 - **Python**, **Bash** and **PowerShell** start from nothing. Solving a level unlocks the next.
 - **Bug hunts** are all open from the start. The script looks right on the example, so press Check to see which hidden case fails, or use Test input to find an input that breaks it. The Changes tab compares your fix with the original.
 - **Investigations** follow one incident over several steps. Use any of the three languages, and switch whenever you like. What you find in one step becomes a file under `evidence/` in the next.
+
+### The playground
+
+The **Playground** runs any script you like, with no task and no marks. Each language keeps its own script. Under **Files and input** you can give it files to read, arguments and typed input. Step works there too.
+
+### Keeping going
+
+- **Today's level** picks one unsolved level for you each day, from those you can open.
+- **Surprise me** opens a random one.
+- **Your progress** shows how far you are in each track, the days you solved something, levels worth another go and your milestones.
 
 ### Good to know
 

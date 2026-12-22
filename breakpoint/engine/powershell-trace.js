@@ -1,8 +1,8 @@
 // PowerShell for the step-through view (trace.js). Values are described here
 // rather than with toStr(), which could run the player's own ToString().
-import { PSHash, PSObj, RegexMatch, ScriptBlock, fmtNum } from "./powershell.js?v=bp8";
-import { PSChar, PSHashSet, PSQueue, typeOf } from "./powershell-types.js?v=bp8";
-import { MAX_TEXT, Recorder, listText } from "./trace.js?v=bp8";
+import { PSHash, PSObj, RegexMatch, ScriptBlock, fmtNum } from "./powershell.js?v=bp9";
+import { PSChar, PSHashSet, PSQueue, typeOf } from "./powershell-types.js?v=bp9";
+import { MAX_TEXT, Recorder, listText } from "./trace.js?v=bp9";
 
 const cut = (s, room) => (s.length > room ? `${s.slice(0, room)}…` : s);
 const NAMED = { "\n": "`n", "\t": "`t", "\r": "`r", "\0": "`0" };

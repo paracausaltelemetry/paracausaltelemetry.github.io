@@ -932,6 +932,533 @@ PowerShell also rounds halves to the nearest even number, so `[int]2.5` is 2 and
 - case over: lengths nearer the next minute
 - case half: exact halves
 
+@@@ level bh-28
+title: Yesterday's name
+lang: powershell
+act: 1
+concepts: -match, $Matches
+read: ps-regex
+
+## brief
+
+**Ticket:** "The report blames people for things they did not do."
+
+Each line of `door.log` that has `user=` names somebody. The script prints the name for each line, or `nobody` when a line has no name.
+
+## files
+
+```file door.log
+08:01 opened user=ana
+08:07 opened user=ben
+```
+
+```file door.log case=alarm
+08:01 opened user=ana
+08:03 alarm test
+08:07 opened user=ben
+```
+
+```file door.log case=first
+07:55 power on
+08:01 opened user=cat
+08:02 power off
+```
+
+## starter
+
+```powershell starter
+foreach ($line in Get-Content door.log) {
+    $time = $line.Substring(0, 5)
+    $line -match "user=(\w+)" | Out-Null
+    if ($Matches) {
+        "$time $($Matches[1])"
+    } else {
+        "$time nobody"
+    }
+}
+```
+
+## solution
+
+```powershell solution
+foreach ($line in Get-Content door.log) {
+    $time = $line.Substring(0, 5)
+    if ($line -match "user=(\w+)") {
+        "$time $($Matches[1])"
+    } else {
+        "$time nobody"
+    }
+}
+```
+
+## hints
+
+- Try a line with no name in it, after one that has a name.
+- When `-match` fails, it does **not** empty `$Matches`. What is left in there?
+- Test the answer from `-match` itself, not `$Matches`.
+
+## debrief
+
+Old values that hang around cause some of the hardest bugs to see, because the output looks perfectly normal. Only read `$Matches` right after a match that worked.
+
+## check
+
+- case main: every line has a name
+- case alarm: a line without one
+- case first: no name on the first line
+
+@@@ level bh-29
+title: Three pennies
+lang: python
+act: 1
+concepts: floats, money, rounding
+read: python-basics
+
+## brief
+
+**Ticket:** "The till says the drawer is wrong when it is right."
+
+The first line of input is what the till expects, in pounds. The rest are the payments. If they add up to **exactly** that, print `balanced`. If not, print how far out they are, as `out by 0.05`.
+
+## files
+
+```stdin
+7.50
+5.00
+2.50
+```
+
+```stdin case=pennies
+0.30
+0.10
+0.20
+```
+
+```stdin case=short
+10.00
+3.30
+3.30
+3.35
+```
+
+```stdin case=over
+1.10
+0.70
+0.10
+0.40
+```
+
+## starter
+
+```python starter
+import sys
+
+numbers = [float(line) for line in sys.stdin]
+expected, payments = numbers[0], numbers[1:]
+
+total = sum(payments)
+if total == expected:
+    print("balanced")
+else:
+    print(f"out by {abs(total - expected):.2f}")
+```
+
+## solution
+
+```python solution
+import sys
+
+numbers = [round(float(line) * 100) for line in sys.stdin]
+expected, payments = numbers[0], numbers[1:]
+
+total = sum(payments)
+if total == expected:
+    print("balanced")
+else:
+    print(f"out by {abs(total - expected) / 100:.2f}")
+```
+
+## hints
+
+- Print `0.1 + 0.2` in Python. What do you get?
+- Computers store decimals in binary, and 0.1 does not fit exactly. It is a hair out.
+- Whole numbers are exact. Work in pennies: `round(float(line) * 100)`.
+
+## debrief
+
+Never keep money in a float. Use whole pennies, or Python's `decimal` module. The same goes for any test that asks whether two decimals are **equal**.
+
+## check
+
+- case main: round numbers
+- case pennies: 10p and 20p
+- case short: not enough
+- case over: too much
+
+@@@ level bh-30
+title: Last but not least
+lang: bash
+act: 1
+concepts: while read, missing newlines
+read: bash-loops
+
+## brief
+
+**Ticket:** "The block list has three addresses, but only two are blocked. It depends who edited the file."
+
+The script prints `blocked ADDRESS` for each line of `block.txt`, then the total.
+
+## files
+
+```file block.txt
+203.0.113.9
+198.51.100.7
+```
+
+```file block.txt case=edited nonl
+203.0.113.9
+198.51.100.7
+192.0.2.44
+```
+
+```file block.txt case=one nonl
+192.0.2.1
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+count=0
+while read -r address; do
+  echo "blocked $address"
+  count=$((count + 1))
+done < block.txt
+echo "$count blocked"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+count=0
+while read -r address || [[ -n $address ]]; do
+  echo "blocked $address"
+  count=$((count + 1))
+done < block.txt
+echo "$count blocked"
+```
+
+## hints
+
+- Look at the very end of the file in the case that fails. What comes after the last address?
+- `read` reports failure when it reaches the end of the file before a new line. It has still read the text.
+- Keep going if there is something in the variable: `|| [[ -n $address ]]`.
+
+## debrief
+
+Some editors do not put a new line at the end of a file. This loop, exactly as it was, is in thousands of scripts, dropping the last line of a list.
+
+## check
+
+- case main: a well-behaved file
+- case edited: no new line at the end
+- case one: a single address
+
+@@@ level bh-31
+title: Two on a line
+lang: bash
+act: 1
+concepts: grep -c, grep -o
+read: bash-grep
+
+## brief
+
+**Ticket:** "The report says 2 bad addresses. I can see 4."
+
+The script counts how many times an address starting with `203.0.113.` appears in `mail.txt`.
+
+## files
+
+```file mail.txt
+Received from 203.0.113.9
+Sent to 10.0.0.5
+Received from 203.0.113.40
+```
+
+```file mail.txt case=chain
+Path: 203.0.113.9, 203.0.113.10, 203.0.113.11
+Received from 203.0.113.9
+```
+
+```file mail.txt case=close
+Path: 203.0.113.9,203.0.113.9
+Version 203a0b113.5
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+count=$(grep -c '203.0.113.' mail.txt)
+echo "$count bad addresses"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+count=$(grep -oF '203.0.113.' mail.txt | wc -l)
+echo "$count bad addresses"
+```
+
+## hints
+
+- `grep -c` counts **lines**, not matches.
+- `grep -o` prints each match on a line of its own. Then count those.
+- A dot in a pattern stands for any character. `-F` searches for plain text, and `\.` is a real dot.
+
+## debrief
+
+"How many lines?" and "how many times?" sound like the same question. They give the same answer until the day they do not.
+
+## check
+
+- case main: one on each line
+- case chain: three on one line
+- case close: something that only looks like it
+
+@@@ level bh-32
+title: Uninvited numbers
+lang: powershell
+act: 1
+concepts: function output, ArrayList
+read: ps-functions
+
+## brief
+
+**Ticket:** "The list of locked accounts has numbers in it, and the total is wrong."
+
+`Get-Locked` returns the names in `accounts.csv` whose `State` is `locked`. The script prints the total and the names.
+
+## files
+
+```file accounts.csv
+Name,State
+ana,ok
+ben,ok
+```
+
+```file accounts.csv case=locked
+Name,State
+ana,locked
+ben,ok
+cat,locked
+dan,locked
+```
+
+```file accounts.csv case=one
+Name,State
+eve,locked
+```
+
+## starter
+
+```powershell starter
+function Get-Locked {
+    $list = New-Object System.Collections.ArrayList
+    foreach ($account in Import-Csv accounts.csv) {
+        if ($account.State -eq "locked") {
+            $list.Add($account.Name)
+        }
+    }
+    return $list
+}
+
+$locked = @(Get-Locked)
+"$($locked.Count) locked"
+$locked
+```
+
+## solution
+
+```powershell solution
+function Get-Locked {
+    $list = New-Object System.Collections.ArrayList
+    foreach ($account in Import-Csv accounts.csv) {
+        if ($account.State -eq "locked") {
+            $list.Add($account.Name) | Out-Null
+        }
+    }
+    return $list
+}
+
+$locked = @(Get-Locked)
+"$($locked.Count) locked"
+$locked
+```
+
+## hints
+
+- Run it on the failing case. The strange numbers are 0, 1 and 2. What counts from 0?
+- `ArrayList.Add()` gives back the position of the new item.
+- Everything a function does not catch becomes part of what it returns. Send it to `Out-Null`, or put `[void]` in front.
+
+## debrief
+
+In PowerShell, `return` does not mean "return only this". Anything left lying on a line of its own goes out too. A `List` has an `Add` that gives nothing back, which avoids the problem.
+
+## check
+
+- case main: nobody locked
+- case locked: three of them
+- case one: only one
+
+@@@ level bh-33
+title: Dots are wild
+lang: powershell
+act: 1
+concepts: -replace, regex, anchors
+read: ps-regex, ps-strings
+
+## brief
+
+**Ticket:** "The script that takes `.log` off the end of file names is eating other parts too."
+
+For each name in `names.txt`, print it without a `.log` **ending**. Names without that ending stay as they are.
+
+## files
+
+```file names.txt
+auth.log
+notes.txt
+```
+
+```file names.txt case=dialog
+dialog.log
+catalog.txt
+```
+
+```file names.txt case=middle
+web.log.old
+web.log.log
+```
+
+## starter
+
+```powershell starter
+foreach ($name in Get-Content names.txt) {
+    $name -replace ".log", ""
+}
+```
+
+## solution
+
+```powershell solution
+foreach ($name in Get-Content names.txt) {
+    $name -replace "\.log$", ""
+}
+```
+
+## hints
+
+- `-replace` uses a pattern. What does a dot mean in a pattern?
+- `dialog` has any character followed by `log`. Write `\.` for a real dot.
+- `$` at the end of a pattern means the end of the text.
+
+## debrief
+
+`"text".Replace(".log", "")` uses plain text and not a pattern, but it would still remove the one in the middle. When you mean the end, say so.
+
+## check
+
+- case main: two ordinary names
+- case dialog: words that contain "log"
+- case middle: in the middle, and twice
+
+@@@ level bh-34
+title: One change, every server
+lang: python
+act: 1
+concepts: copies, nested lists
+read: python-dictionaries, python-loops
+
+## brief
+
+**Ticket:** "I opened a port on one server and it opened on all of them."
+
+Every server starts from the same template, which has port 22 open. Each input line is `server port`, and opens one more port on that server. Print each server's ports, by name.
+
+## files
+
+```stdin
+web01 443
+```
+
+```stdin case=two
+web01 443
+db02 5432
+```
+
+```stdin case=mixed
+web01 443
+db02 5432
+web01 80
+app03 8080
+```
+
+## starter
+
+```python starter
+import sys
+
+TEMPLATE = {"os": "linux", "ports": [22]}
+servers = {}
+
+for line in sys.stdin:
+    name, port = line.split()
+    if name not in servers:
+        servers[name] = TEMPLATE.copy()
+    servers[name]["ports"].append(int(port))
+
+for name in sorted(servers):
+    print(name, servers[name]["ports"])
+```
+
+## solution
+
+```python solution
+import sys
+
+TEMPLATE = {"os": "linux", "ports": [22]}
+servers = {}
+
+for line in sys.stdin:
+    name, port = line.split()
+    if name not in servers:
+        servers[name] = {**TEMPLATE, "ports": list(TEMPLATE["ports"])}
+    servers[name]["ports"].append(int(port))
+
+for name in sorted(servers):
+    print(name, servers[name]["ports"])
+```
+
+## hints
+
+- Add two servers. Whose ports does each one have?
+- `.copy()` makes a new dictionary, but the list **inside** it is still the same list.
+- Give each server a list of its own: `list(TEMPLATE["ports"])`.
+
+## debrief
+
+This is a **shallow copy**. It copies the box, but not the smaller boxes inside. Python's `copy.deepcopy()` copies the lot.
+
+## check
+
+- case main: a single server
+- case two: two servers
+- case mixed: three servers, back and forth
+
 @@@ level bh-13
 title: Safe to follow
 lang: python
@@ -1892,6 +2419,391 @@ Despite how it sounds, `-contains` does not look inside text. It asks whether a 
 - case news: a longer group name
 - case former: words before the name
 
+@@@ level bh-35
+title: Anyone but guests
+lang: powershell
+act: 2
+concepts: allow lists, roles
+read: ps-if, ps-collections
+
+## brief
+
+**Report from a tester:** "You added a role for contractors last week. They can download payroll."
+
+Each line of `requests.csv` is a `User` and a `Role`. Only `staff` and `admin` may download. Everybody else is `refused`, including anyone whose role is empty.
+
+## files
+
+```file requests.csv
+User,Role
+ana,staff
+gus,guest
+root,admin
+```
+
+```file requests.csv case=new
+User,Role
+ana,staff
+con,contractor
+```
+
+```file requests.csv case=blank
+User,Role
+nemo,
+Kit,Staff
+gus,GUEST
+tim,staff-temp
+```
+
+## starter
+
+```powershell starter
+foreach ($request in Import-Csv requests.csv) {
+    if ($request.Role -ne "guest") {
+        "$($request.User): download"
+    } else {
+        "$($request.User): refused"
+    }
+}
+```
+
+## solution
+
+```powershell solution
+$allowed = "staff", "admin"
+
+foreach ($request in Import-Csv requests.csv) {
+    if ($allowed -contains $request.Role) {
+        "$($request.User): download"
+    } else {
+        "$($request.User): refused"
+    }
+}
+```
+
+## hints
+
+- The script knows who may **not** download. What happens to a role nobody has thought of yet?
+- Turn it round. List the roles that may, and refuse the rest.
+- `$allowed -contains $request.Role` asks whether the role is in the list.
+
+## debrief
+
+A list of what is forbidden is out of date the moment something new appears. A list of what is allowed fails safely: the worst that happens is that somebody has to ask.
+
+## check
+
+- case main: the roles it was written for
+- case new: a role that was added later
+- case blank: no role, capitals and a lookalike
+
+@@@ level bh-36
+title: Two people, one key
+lang: python
+act: 2
+concepts: caches, keys, tuples
+read: python-dictionaries
+
+## brief
+
+**Report from a tester:** "I made an account called `a` in the team `an`. I can read the notes of `na` in team `a`."
+
+Each input line is `save team user note` or `read team user`. A note belongs to one team **and** one user. Reading prints the note, or `nothing`.
+
+## files
+
+```stdin
+save a na secret-plan
+read a na
+read a ben
+```
+
+```stdin case=clash
+save a na secret-plan
+read an a
+```
+
+```stdin case=dash
+save red-team ana one
+save red team-ana two
+read red-team ana
+read red team-ana
+```
+
+## starter
+
+```python starter
+import sys
+
+notes = {}
+
+for line in sys.stdin:
+    action, team, user, *note = line.split()
+    key = team + user
+    if action == "save":
+        notes[key] = note[0]
+    else:
+        print(notes.get(key, "nothing"))
+```
+
+## solution
+
+```python solution
+import sys
+
+notes = {}
+
+for line in sys.stdin:
+    action, team, user, *note = line.split()
+    key = (team, user)
+    if action == "save":
+        notes[key] = note[0]
+    else:
+        print(notes.get(key, "nothing"))
+```
+
+## hints
+
+- Work out the key for team `a`, user `na`. Now do team `an`, user `a`.
+- A dash between them helps, until somebody has a dash in their name.
+- A tuple keeps the two parts apart: `(team, user)`.
+
+## debrief
+
+Joining values without a safe way to tell them apart causes trouble in caches, file names and digital signatures. Keep the parts separate, or record how long each one is.
+
+## check
+
+- case main: one note, two readers
+- case clash: names that run together
+- case dash: names with a dash in them
+
+@@@ level bh-37
+title: Masked, mostly
+lang: bash
+act: 2
+concepts: redaction, ${var//}, patterns
+read: bash-strings, vuln-secrets
+
+## brief
+
+**Report from a tester:** "Your support log hides the token. Well, it hides one of them."
+
+The secret is in `token.txt`. The script prints `app.log` with **every** copy of it replaced by `[hidden]`. The token may contain any characters.
+
+## files
+
+```file token.txt
+tok-8841
+```
+
+```file app.log
+start
+login with tok-8841 ok
+```
+
+```file app.log case=twice
+retry tok-8841, then tok-8841 again
+sent tok-8842
+```
+
+```file token.txt case=stars
+a*b?
+```
+
+```file app.log case=stars
+key a*b? used
+all about bob, key a*b? twice a*b?
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+token=$(cat token.txt)
+while IFS= read -r line; do
+  echo "${line/$token/[hidden]}"
+done < app.log
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+token=$(cat token.txt)
+while IFS= read -r line; do
+  echo "${line//"$token"/[hidden]}"
+done < app.log
+```
+
+## hints
+
+- What happens to a line that has the token twice?
+- One slash replaces the first match. Two slashes replace them all.
+- Without quotes, `*` and `?` in the token act as wildcards and hide too much. Write `"$token"` inside the expansion.
+
+## debrief
+
+Logs get copied into tickets, emails and chat. The best place to hide a secret is before it is written, and the best fix after a leak is a new secret.
+
+## check
+
+- case main: one on a line
+- case twice: two on a line, and a neighbour
+- case stars: a token with odd characters
+
+@@@ level bh-38
+title: Checked too soon
+lang: python
+act: 2
+concepts: decoding order, path traversal
+read: vuln-path-traversal, python-encoding
+
+## brief
+
+**Report from a tester:** "Your download page blocks `../`. It does not block `%2e%2e/`."
+
+Each input line is the file name from a web address, in which special characters may be written as `%` and two digits. Print the path to send, or `refused` if the name, **once decoded**, contains `..` or starts with `/`.
+
+Decode exactly once, as the web server does.
+
+## files
+
+```stdin
+report.pdf
+../secret.txt
+my%20notes.txt
+```
+
+```stdin case=encoded
+%2e%2e/secret.txt
+..%2Fsecret.txt
+```
+
+```stdin case=slash
+%2Fetc/passwd
+/etc/passwd
+100%25.txt
+```
+
+## starter
+
+```python starter
+import sys
+from urllib.parse import unquote
+
+for line in sys.stdin:
+    name = line.strip()
+    if ".." in name or name.startswith("/"):
+        print("refused")
+        continue
+    print("files/" + unquote(name))
+```
+
+## solution
+
+```python solution
+import sys
+from urllib.parse import unquote
+
+for line in sys.stdin:
+    name = unquote(line.strip())
+    if ".." in name or name.startswith("/"):
+        print("refused")
+        continue
+    print("files/" + name)
+```
+
+## hints
+
+- `%2e` is a dot. When does the script find that out?
+- The check looks at one thing, and the last line uses another.
+- Decode first. Then check the same value that you are going to use.
+
+## debrief
+
+Decode, **then** check, then use exactly what you checked. Famous holes in web servers have come from doing it in the other order, and from decoding twice.
+
+## check
+
+- case main: an ordinary day
+- case encoded: hidden dots and slashes
+- case slash: a hidden slash at the start
+
+@@@ level bh-39
+title: Valid, but whose?
+lang: powershell
+act: 2
+concepts: code signing, trust
+read: malware-static, ps-csv
+
+## brief
+
+**Report from a tester:** "I signed my own program with my own certificate, and your allow list ran it."
+
+`files.csv` holds what `Get-AuthenticodeSignature` said about each program. A program may run only if its `Status` is `Valid` **and** its `Signer` is exactly `CN=Kestrel Ltd`. Print `run` or `block`.
+
+## files
+
+```file files.csv
+File,Status,Signer
+setup.exe,Valid,CN=Kestrel Ltd
+crack.exe,NotSigned,
+old.exe,HashMismatch,CN=Kestrel Ltd
+```
+
+```file files.csv case=other
+File,Status,Signer
+tool.exe,Valid,CN=Somebody Else
+```
+
+```file files.csv case=close
+File,Status,Signer
+a.exe,Valid,CN=Kestrel Ltd Fans
+b.exe,Valid,CN=Not Kestrel Ltd
+c.exe,Valid,CN=Kestrel Ltd
+```
+
+## starter
+
+```powershell starter
+foreach ($file in Import-Csv files.csv) {
+    if ($file.Status -eq "Valid") {
+        "run $($file.File)"
+    } else {
+        "block $($file.File)"
+    }
+}
+```
+
+## solution
+
+```powershell solution
+foreach ($file in Import-Csv files.csv) {
+    if ($file.Status -eq "Valid" -and $file.Signer -eq "CN=Kestrel Ltd") {
+        "run $($file.File)"
+    } else {
+        "block $($file.File)"
+    }
+}
+```
+
+## hints
+
+- What does `Valid` promise? That the file was not changed since somebody signed it.
+- It does not say **who**. Check the signer too.
+- Use `-eq`. With `-like "*Kestrel Ltd*"`, a lookalike gets through.
+
+## debrief
+
+A valid signature means "this is really from them", and says nothing about whether you should trust them. Attackers buy certificates, and steal them. Real tools compare the certificate's thumbprint, because anyone can choose a name.
+
+## check
+
+- case main: signed, unsigned and changed
+- case other: signed by a stranger
+- case close: names that are nearly right
+
 @@@ level bh-25
 title: Lockout
 lang: python
@@ -2230,3 +3142,252 @@ Each bug alone looks like a small slip. Together they leave a leaver's account o
 - case names: names that look exempt
 - case one: a single stale account
 - case none: nothing stale
+
+@@@ level bh-40
+title: The day the music stopped
+lang: python
+act: 3
+concepts: leap years, endless loops
+read: python-loops, python-datetime
+
+## brief
+
+**31 December 2008.** All over the world, thousands of the same music player freeze as they are switched on. The next day, they work again.
+
+The player's clock counted days from **1 January 1980**, which is day 1. This code, rebuilt here in Python, turned that number into a year and a day of the year. Find out why it stopped, and fix it.
+
+Input is one day number on each line. Print the year and the day, as `2008 365`.
+
+## files
+
+```stdin
+1
+400
+10592
+```
+
+```stdin case=freeze
+10593
+```
+
+```stdin case=after
+366
+367
+10594
+```
+
+## starter
+
+```python starter
+import sys
+
+
+def is_leap(year):
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
+for line in sys.stdin:
+    days = int(line)
+    year = 1980
+    while days > 365:
+        if is_leap(year):
+            if days > 366:
+                days -= 366
+                year += 1
+        else:
+            days -= 365
+            year += 1
+    print(year, days)
+```
+
+## solution
+
+```python solution
+import sys
+
+
+def is_leap(year):
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
+for line in sys.stdin:
+    days = int(line)
+    year = 1980
+    while days > (366 if is_leap(year) else 365):
+        days -= 366 if is_leap(year) else 365
+        year += 1
+    print(year, days)
+```
+
+## hints
+
+- Walk through it with `days` at 366 in a leap year. What changes on each turn?
+- Nothing does. 366 is more than 365, so the loop goes on, but it is not more than 366, so nothing is taken away.
+- Make the loop itself ask how long **this** year is.
+
+## debrief
+
+This is the bug that froze the 30 GB Zune on the last day of 2008, a leap year. The advice was to let the battery run flat and wait until noon the next day. Whenever a loop waits for something to change, ask what happens if it does not.
+
+## check
+
+- case main: ordinary days
+- case freeze: 31 December 2008
+- case after: other days around the end of a leap year
+
+@@@ level bh-41
+title: Say it back
+lang: python
+act: 3
+concepts: trusting lengths, memory leaks
+read: python-strings, vuln-secrets
+
+## brief
+
+**April 2014.** To check that a connection is alive, one computer sends a word and its length: "say this back, it is 5 letters". The other one answers.
+
+This server keeps the word in memory, next to other things. Each input line is `length word`. Print the first `length` characters of the word. If the length is **more** than the word really has, print `ignored` and send nothing.
+
+## files
+
+```stdin
+5 hello
+4 bird
+```
+
+```stdin case=greedy
+40 hat
+```
+
+```stdin case=edges
+3 hat
+4 hat
+2 hat
+0 hat
+```
+
+## starter
+
+```python starter
+import sys
+
+SECRETS = "|user=ana|password=correct-horse|key=9f31c7"
+
+for line in sys.stdin:
+    length, word = line.split()
+    memory = word + SECRETS
+    print(memory[:int(length)])
+```
+
+## solution
+
+```python solution
+import sys
+
+SECRETS = "|user=ana|password=correct-horse|key=9f31c7"
+
+for line in sys.stdin:
+    length, word = line.split()
+    if int(length) > len(word):
+        print("ignored")
+        continue
+    memory = word + SECRETS
+    print(memory[:int(length)])
+```
+
+## hints
+
+- Ask for 40 letters of a 3-letter word, and read the answer.
+- The server believes the length it was told. It could count for itself.
+- Compare `int(length)` with `len(word)` before answering.
+
+## debrief
+
+This was **Heartbleed** (CVE-2014-0160), in software that protected a large part of the web. Anyone could ask, again and again, and get back scraps of memory with passwords and keys in them. It left nothing in the logs. Never trust a length that somebody else gives you.
+
+## check
+
+- case main: honest requests
+- case greedy: far too long
+- case edges: exactly right, and one either side
+
+@@@ level bh-42
+title: One line too many
+lang: powershell
+act: 3
+concepts: checks that never run, early return
+read: ps-if, ps-functions
+
+## brief
+
+**February 2014.** A phone maker sends out an urgent update. For more than a year, its devices have accepted forged certificates. The whole cause was a single line, pasted twice.
+
+This is the same mistake, in PowerShell. A certificate is `trusted` only if its name matches the site, it has not expired by **14 March 2025** and its signature is `good`. Otherwise, print the **first** problem: `wrong name`, `expired` or `bad signature`.
+
+## files
+
+```file certs.csv
+Site,Name,Expires,Signature
+shop.example,shop.example,2026-01-01,good
+shop.example,other.example,2026-01-01,good
+shop.example,shop.example,2025-03-13,good
+```
+
+```file certs.csv case=forged
+Site,Name,Expires,Signature
+shop.example,shop.example,2026-01-01,forged
+```
+
+```file certs.csv case=mixed
+Site,Name,Expires,Signature
+shop.example,shop.example,2025-03-14,good
+shop.example,shop.example,2024-01-01,forged
+shop.example,shop.example,2027-01-01,
+```
+
+## starter
+
+```powershell starter
+function Test-Certificate($cert) {
+    $today = [datetime]"2025-03-14"
+
+    if ($cert.Name -ne $cert.Site) { return "wrong name" }
+    if ([datetime]$cert.Expires -lt $today) { return "expired" }
+        return "trusted"
+    if ($cert.Signature -ne "good") { return "bad signature" }
+        return "trusted"
+}
+
+foreach ($cert in Import-Csv certs.csv) { Test-Certificate $cert }
+```
+
+## solution
+
+```powershell solution
+function Test-Certificate($cert) {
+    $today = [datetime]"2025-03-14"
+
+    if ($cert.Name -ne $cert.Site) { return "wrong name" }
+    if ([datetime]$cert.Expires -lt $today) { return "expired" }
+    if ($cert.Signature -ne "good") { return "bad signature" }
+    return "trusted"
+}
+
+foreach ($cert in Import-Csv certs.csv) { Test-Certificate $cert }
+```
+
+## hints
+
+- Press Step on the forged certificate, and watch which lines run.
+- Spaces at the start of a line mean nothing to PowerShell. Which `if` does the first `return "trusted"` belong to?
+- None of them, so it always runs. Delete it.
+
+## debrief
+
+This was known as **goto fail** (CVE-2014-1266). The real code was C, and the extra line was a second `goto fail;`. Every test with a good certificate passed. Nobody had tested a bad one.
+
+## check
+
+- case main: one good, two bad
+- case forged: a forged signature
+- case mixed: the last day, and two problems at once

@@ -1,7 +1,7 @@
 // Bash for the step-through view (trace.js): one step per command line, however
 // many commands its pipeline has. Everything is text, shown quoted as you would
 // type it.
-import { MAX_TEXT, Recorder, listText } from "./trace.js?v=bp8";
+import { MAX_TEXT, Recorder, listText } from "./trace.js?v=bp9";
 
 const CONTROL = /[\u0000-\u001f]/;
 const NAMED = { "\n": "\\n", "\t": "\\t", "\r": "\\r" };

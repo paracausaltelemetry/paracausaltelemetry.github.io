@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const ORDER = ["cases", "hunts", "python", "bash", "powershell"];
+const ORDER = ["cases", "hunts", "warmups", "python", "bash", "powershell"];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Heatmap's questions live in activity/quiz.js, so the totals are counted there.

@@ -109,7 +109,7 @@ def check_launcher(browser: Browser) -> None:
     page.goto(f"{BASE_URL}/", wait_until="networkidle")
     tabs = page.locator("#launcher [role=tab]")
     assert tabs.locator("span:first-child").all_text_contents() == [
-        "Investigations", "Bug hunts", "Python", "Bash", "PowerShell", "Operation Heatmap", "Observer",
+        "Investigations", "Bug hunts", "Warm-ups", "Python", "Bash", "PowerShell", "Operation Heatmap", "Observer",
     ]
     active = page.locator("#launcher [role=tabpanel].is-active")
     assert active.locator("h3").inner_text() == "Investigations"

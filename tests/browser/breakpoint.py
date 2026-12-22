@@ -1,4 +1,4 @@
-"""Breakpoint journeys: test input, practise again, level search, notes and backup."""
+"""Breakpoint journeys: test input, practise again, warm-ups, the playground, progress, level search, notes and backup."""
 
 from __future__ import annotations
 
@@ -204,7 +204,123 @@ def check_learning(browser: Browser, size: dict, name: str) -> None:
     context.close()
 
 
+def check_warmups(browser: Browser, size: dict, name: str) -> None:
+    context = browser.new_context(viewport=size, reduced_motion="reduce")
+    page = context.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    # Predict: the script is read-only, and a wrong line is named without its answer.
+    predict = level("warmups", "wu-01")
+    expected = predict["cases"][0]["expect"].split("\n")
+    open_level(page, "wu-01")
+    expect(page.locator("#bp-run")).to_be_hidden()
+    expect(page.locator("#bp-step")).to_be_hidden()
+    assert not page.locator("#bp-input").is_editable()
+    page.locator("#bp-check").click()
+    expect(page.locator("#bp-console")).to_contain_text("Type what you think")
+    answer = page.get_by_label("What does it print?")
+    answer.fill("\n".join([expected[0], "wrong", *expected[2:]]))
+    answer.press("Control+Enter")
+    expect(page.locator(".bp-verdict")).to_have_text("Line 2 is not right yet.")
+    fits(page)
+    shot(page, f"{name}-predict")
+    page.reload(wait_until="networkidle")
+    expect(answer).to_have_value("\n".join([expected[0], "wrong", *expected[2:]]))
+    answer.fill("\n".join(expected) + "\n")
+    page.locator("#bp-check").click()
+    expect(page.locator(".bp-win-title")).to_have_text("Level complete.")
+    page.locator("#bp-step").click()
+    expect(page.locator(".bp-line-mark, #bp-line-mark").first).to_be_visible()
+
+    # Order: the arrows move a line and keep the focus, and any order that works passes.
+    order = level("warmups", "wu-02")
+    open_level(page, "wu-02")
+    lines = page.locator(".bp-order code")
+    assert lines.all_inner_texts() == order["starter"].split("\n")
+    page.locator("#bp-check").click()
+    expect(page.locator("#bp-check")).to_be_enabled()
+    expect(page.locator(".bp-win-title")).to_have_count(0)
+    want = order["solution"].split("\n")
+    for target, text in enumerate(want):
+        while (at := lines.all_inner_texts().index(text)) > target:
+            page.locator(".bp-order li").nth(at).get_by_role("button", name=f"Move line {at + 1} up").press("Enter")
+            assert page.evaluate("document.activeElement.closest('.bp-order') !== null")
+    assert lines.all_inner_texts() == want
+    fits(page)
+    shot(page, f"{name}-order")
+    page.locator("#bp-check").click()
+    expect(page.locator(".bp-win-title")).to_have_text("Level complete.")
+    page.locator("#bp-step").click()
+    expect(page.locator(".bp-order .is-next")).to_have_count(1)
+    page.locator("#bp-reset").click()
+    assert lines.all_inner_texts() == order["starter"].split("\n")
+    if size["width"] > 900:
+        page.locator(".bp-order li").nth(0).drag_to(page.locator(".bp-order li").nth(2))
+        assert lines.all_inner_texts()[2] == order["starter"].split("\n")[0]
+
+    # Fill in is an ordinary level again.
+    open_level(page, "wu-03")
+    expect(page.locator("#bp-puzzle")).to_be_hidden()
+    page.locator("#bp-input").fill(level("warmups", "wu-03")["solution"])
+    page.locator("#bp-check").click()
+    expect(page.locator(".bp-win-title")).to_have_text("Level complete.")
+    assert not errors, errors
+    context.close()
+
+
+def check_playground_and_progress(browser: Browser, size: dict, name: str) -> None:
+    context = browser.new_context(viewport=size, reduced_motion="reduce")
+    page = context.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    # The playground keeps a script for each language, and gives it files, arguments and input.
+    open_level(page, "play")
+    expect(page.locator("#bp-check")).to_be_hidden()
+    expect(page.locator("#bp-hint")).to_be_hidden()
+    tab(page, "Files and input").click()
+    page.get_by_role("button", name="Add a file").click()
+    page.get_by_label("What is in it").fill("alpha\nbeta\n")
+    page.get_by_label("Arguments, one per line").fill("two words")
+    page.get_by_label("Typed input, read by input() or read").fill("hello")
+    page.locator("#bp-input").fill("import sys\nprint(open('notes.txt').read().split(), sys.argv[1:], input())")
+    page.locator("#bp-run").click()
+    expect(page.locator("#bp-console")).to_contain_text("['alpha', 'beta'] ['two words'] hello")
+    page.locator("#bp-step").click()
+    expect(page.locator(".bp-step-bar")).to_be_visible()
+    fits(page)
+    shot(page, f"{name}-playground")
+    page.reload(wait_until="networkidle")
+    expect(page.locator("#bp-input")).to_have_value("import sys\nprint(open('notes.txt').read().split(), sys.argv[1:], input())")
+
+    # Today's level opens, solving it counts the day, and the progress panel shows it.
+    page.goto(f"{BASE_URL}/breakpoint/#wu-01", wait_until="networkidle")
+    title = page.locator("#bp-today-go").inner_text()
+    page.locator("#bp-today-go").click()
+    expect(page.locator(".bp-brief-title")).to_have_text(title)
+    page.locator("#bp-surprise").click()
+    expect(page.locator(".bp-brief-title")).not_to_have_text(title)
+    open_level(page, "wu-01")
+    page.get_by_label("What does it print?").fill(level("warmups", "wu-01")["cases"][0]["expect"])
+    page.locator("#bp-check").click()
+    expect(page.locator(".bp-win-milestone")).to_contain_text("First light")
+    expect(page.locator("#bp-streak")).to_have_text("1 day in a row")
+    page.locator("#bp-progress-open").click()
+    dialog = page.get_by_role("dialog", name="Your progress")
+    expect(dialog).to_contain_text("You solved something on 1 day.")
+    expect(dialog.locator(".bp-milestones .is-done")).to_have_count(1)
+    shot(page, f"{name}-progress")
+    assert dialog.evaluate("e => e.scrollWidth <= e.clientWidth")
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    expect(page.locator("#bp-progress-open")).to_be_focused()
+    assert not errors, errors
+    context.close()
+
+
 def check_search_notes_and_backup(browser: Browser) -> None:
+    count = len(json.loads((ROOT / "breakpoint" / "levels" / "cases.json").read_text(encoding="utf-8"))["levels"])
     context = browser.new_context(viewport={"width": 1600, "height": 1000}, reduced_motion="reduce")
     page = context.new_page()
     open_level(page, "iv-01")
@@ -251,7 +367,7 @@ def check_search_notes_and_backup(browser: Browser) -> None:
     page.goto(f"{BASE_URL}/breakpoint/#cases", wait_until="networkidle")
     page.locator("#bp-load-file").set_input_files({"name": "p.json", "mimeType": "application/json", "buffer": backup})
     expect(page.locator("#bp-backup-status")).to_contain_text("1 newly solved level added")
-    expect(page.locator('[data-progress="cases"]')).to_contain_text("1 of 18")
+    expect(page.locator('[data-progress="cases"]')).to_contain_text(f"1 of {count}")
     page.locator("#bp-load-file").set_input_files({"name": "p.json", "mimeType": "application/json", "buffer": b"{}"})
     expect(page.locator("#bp-backup-status")).to_contain_text("not a Breakpoint progress file")
     context.close()
@@ -266,6 +382,10 @@ def main() -> None:
         check_learning(browser, {"width": 1440, "height": 1000}, "desktop")
         check_stepping(browser, {"width": 390, "height": 844}, "phone")
         check_learning(browser, {"width": 390, "height": 844}, "phone")
+        check_warmups(browser, {"width": 1440, "height": 1000}, "desktop")
+        check_warmups(browser, {"width": 390, "height": 844}, "phone")
+        check_playground_and_progress(browser, {"width": 1440, "height": 1000}, "desktop")
+        check_playground_and_progress(browser, {"width": 390, "height": 844}, "phone")
         check_search_notes_and_backup(browser)
         browser.close()
     print("Breakpoint journeys passed")

@@ -1814,11 +1814,114 @@ Real log parsing is mostly this: find a fixed marker, then cut the variable part
 
 - case main: Parses every kind of line
 
+@@@ level py-71
+title: Lock the door
+act: 2
+concepts: while loops
+read: python-loops
+
+## learn
+
+A `for` loop goes through a list. A `while` loop keeps going **for as long as a test is true**. Use it when you do not know how many times you will need.
+
+```python run
+water = 10
+while water > 0:
+    print(water, "litres left")
+    water = water - 4
+print("empty")
+```
+
+Something inside the loop has to change, or the test stays true and the loop never ends. Here, `water` gets smaller each time.
+
+## brief
+
+An account locks after too many wrong passwords, and each lock is **twice as long** as the one before. The first lasts 1 minute.
+
+Read a number of minutes, and print each lock until one is **at least** that long. For `10`:
+
+```text
+1
+2
+4
+8
+16
+```
+
+## files
+
+```stdin case=main
+10
+```
+
+```stdin case=exact
+8
+```
+
+```stdin case=one
+1
+```
+
+## starter
+
+```python starter
+limit = int(input())
+lock = 1
+
+# While lock is less than the limit: print it, then double it.
+
+print(lock)
+```
+
+## solution
+
+```python solution
+limit = int(input())
+lock = 1
+
+while lock < limit:
+    print(lock)
+    lock = lock * 2
+
+print(lock)
+```
+
+## hints
+
+- The line is `while lock < limit:`.
+- Inside, print `lock` first and double it second.
+- The last `print()` is already there. It shows the first lock that is long enough.
+
+## debrief
+
+Waiting longer after each failure is called **backoff**. It hardly bothers a person who mistyped, and it ruins the day of a script trying millions of passwords.
+
+## check
+
+- case main: At least 10 minutes
+- case exact: Exactly 8 minutes
+- case one: The first lock is enough
+- require /\bwhile\b/: Use a while loop.
+
 @@@ level py-25
 title: Heartbeat
 act: 2
 concepts: for, range(), the % operator, elif
 read: python-basics
+
+## learn
+
+`%` gives you the **remainder** of a division. When the remainder is 0, the number divides exactly.
+
+```python run
+for n in range(1, 7):
+    if n % 2 == 0:
+        print(n, "is even")
+```
+
+`range(1, 7)` counts from 1 up to 6. It stops **before** the last number, so to include `n`, write `range(1, n + 1)`.
+
+When a number could pass more than one test, put the strictest test first.
 
 ## brief
 
@@ -1876,11 +1979,84 @@ This is FizzBuzz, the best known interview warm-up. It checks three things: loop
 
 - case main: 1, 15 and 30 ticks
 
+@@@ level py-72
+title: Straight columns
+act: 2
+concepts: f-string widths, tuples
+read: python-strings
+
+## learn
+
+A colon inside the curly brackets says how wide to make a value. `<` puts it on the left and `>` puts it on the right.
+
+```python run
+for name, price in [("tea", 2), ("coffee", 13)]:
+    print(f"{name:<8}{price:>4}")
+```
+
+`{name:<8}` fills the name out to 8 characters with spaces. `{price:>4}` puts the number at the right of 4.
+
+The loop also shows **unpacking**: each item is a pair, and `name, price` gives each half its own name.
+
+## brief
+
+Print the list as a table. The host goes on the left in **10** characters, and the count goes on the right in **6**:
+
+```text
+web01         12
+db02           3
+mail01       140
+```
+
+## starter
+
+```python starter
+rows = [("web01", 12), ("db02", 3), ("mail01", 140)]
+
+for host, count in rows:
+    print(f"{host} {count}")
+```
+
+## solution
+
+```python solution
+rows = [("web01", 12), ("db02", 3), ("mail01", 140)]
+
+for host, count in rows:
+    print(f"{host:<10}{count:>6}")
+```
+
+## hints
+
+- Take out the space between the two sets of curly brackets. The widths make the gap.
+- The host is `{host:<10}`.
+- The count is `{count:>6}`.
+
+## debrief
+
+Numbers on the right line up by their units, so a big one stands out before you have read any of them.
+
+## check
+
+- case main: Three hosts
+
 @@@ level py-26
 title: Mirror match
 act: 2
 concepts: string methods, slicing, bool
 read: python-strings
+
+## learn
+
+A **slice** takes part of some text or a list: `[start:stop:step]`. A step of `-1` goes backwards, which reverses it.
+
+```python run
+word = "Stop 9!"
+print(word[::-1])
+print([c for c in word if c.isalpha()])
+```
+
+The second line builds a list with a loop inside the brackets: every `c` in the word, but only if it is a letter. `.isalnum()` says yes to letters **and** digits.
 
 ## brief
 
@@ -1922,11 +2098,94 @@ Normalise first, then compare. The same habit matters in security checks: a filt
 
 - case main: Eight strings, two of them awkward
 
+@@@ level py-73
+title: Side by side
+act: 2
+concepts: zip(), enumerate()
+read: python-loops
+
+## learn
+
+`zip()` walks through two lists together, and gives you one item from each. `enumerate()` numbers the items as you go.
+
+```python run
+names = ["Ann", "Bob"]
+scores = [7, 9]
+
+for name, score in zip(names, scores):
+    print(name, "scored", score)
+
+for number, name in enumerate(names, 1):
+    print(number, name)
+```
+
+The `1` tells `enumerate()` where to start counting. Without it, it starts at 0.
+
+## brief
+
+Two lists hold the same checks before and after an update, in the same order. Print the **number** of each check whose result changed, counting from 1, and what happened to it:
+
+```text
+2: ok -> fail
+4: fail -> ok
+```
+
+## starter
+
+```python starter
+before = ["ok", "ok", "fail", "fail"]
+after = ["ok", "fail", "fail", "ok"]
+
+for old, new in zip(before, after):
+    print(old, new)
+```
+
+## solution
+
+```python solution
+before = ["ok", "ok", "fail", "fail"]
+after = ["ok", "fail", "fail", "ok"]
+
+for number, (old, new) in enumerate(zip(before, after), 1):
+    if old != new:
+        print(f"{number}: {old} -> {new}")
+```
+
+## hints
+
+- Only print when `old != new`.
+- For the number, wrap the `zip` in `enumerate(..., 1)`.
+- `enumerate` gives a number and a pair, so the loop starts `for number, (old, new) in`.
+- A counter that you add to yourself works just as well.
+
+## debrief
+
+`zip()` stops at the end of the shorter list and says nothing about it. If the lists should be the same length, check that first.
+
+## check
+
+- case main: Four checks
+
 @@@ level py-27
 title: What changed?
 act: 2
 concepts: sets, union, difference, sorted()
 read: python-collections
+
+## learn
+
+A **set** holds each value once, in no particular order. Two sets can be compared in one step.
+
+```python run
+mine = {"tea", "milk", "jam"}
+yours = {"milk", "rice"}
+
+print(sorted(mine - yours))
+print(sorted(mine & yours))
+print(", ".join(sorted(yours - mine)) or "nothing")
+```
+
+`-` keeps what is only in the first, and `&` keeps what is in both. `or` gives you the second value when the first one is empty.
 
 ## brief
 
@@ -2025,11 +2284,89 @@ Set operations turn "what changed?" into one line. They are also fast: looking u
 - case same: Nothing changed
 - case many: Several new hosts
 
+@@@ level py-74
+title: The noisiest one
+act: 2
+concepts: max(), sum(), key=
+read: python-collections
+
+## learn
+
+`sum()`, `min()` and `max()` work on a whole list. For a dictionary, `max()` looks at the **keys**. Add `key=` to say what to compare.
+
+```python run
+ages = {"Rex": 4, "Tom": 11, "Kit": 2}
+
+print(max(ages))
+print(max(ages, key=ages.get))
+print(sum(ages.values()))
+```
+
+The first line gives `Tom`, but only because T comes last in the alphabet. The second asks for the key with the biggest value, which is what we wanted.
+
+## brief
+
+`alerts` holds how many alerts each host raised. Print the noisiest host, and its share of all the alerts with no decimal places:
+
+```text
+web01 raised 60% of 50 alerts
+```
+
+## starter
+
+```python starter
+alerts = {"db02": 12, "web01": 30, "mail01": 8}
+
+total = 0
+noisiest = max(alerts)
+print(f"{noisiest} raised {alerts[noisiest]}% of {total} alerts")
+```
+
+## solution
+
+```python solution
+alerts = {"db02": 12, "web01": 30, "mail01": 8}
+
+total = sum(alerts.values())
+noisiest = max(alerts, key=alerts.get)
+share = alerts[noisiest] / total * 100
+print(f"{noisiest} raised {share:.0f}% of {total} alerts")
+```
+
+## hints
+
+- The starter code picks the right host by luck. Make it compare the counts: `max(alerts, key=alerts.get)`.
+- The total is `sum(alerts.values())`.
+- The share is the host's count divided by the total, times 100. `:.0f` shows no decimals.
+
+## debrief
+
+A single noisy host is often a broken rule and not an attack. Fixing that one rule can cut a team's workload in half.
+
+## check
+
+- case main: Three hosts
+- require /key\s*=|sorted|for /: Compare the counts, not the names.
+
 @@@ level py-28
 title: Triage order
 act: 2
 concepts: sorted(), key=, lambda, tuples
 read: python-collections, python-functions
+
+## learn
+
+`sorted()` can sort by anything you can work out from an item. Give it a small function as `key`.
+
+```python run
+SIZE = {"small": 0, "medium": 1, "large": 2}
+cups = [("tea", "large"), ("milk", "small"), ("cocoa", "large")]
+
+print(sorted(cups, key=lambda cup: (SIZE[cup[1]], cup[0])))
+print(sorted([3, 9, 5], key=lambda n: -n))
+```
+
+The key can be a **tuple**: sort by the first part, then use the second to settle ties. A minus sign turns a number's order round.
 
 ## brief
 
@@ -2091,11 +2428,113 @@ Sorting by a tuple key is the standard way to break ties. Changing a list that b
 
 - case main: Seven alerts and an empty list
 
+@@@ level py-75
+title: Pack them together
+act: 2
+concepts: dictionaries of lists, setdefault()
+read: python-dictionaries
+
+## learn
+
+A dictionary's value can be a list. That is how you **group** things: one key, many items.
+
+`setdefault(key, [])` gives you the list for a key, and makes an empty one first if there is none.
+
+```python run
+pets = [("cat", "Tom"), ("dog", "Rex"), ("cat", "Kit")]
+groups = {}
+
+for kind, name in pets:
+    groups.setdefault(kind, []).append(name)
+
+print(groups)
+```
+
+## brief
+
+`logins.txt` has a user and a host on each line. Group the hosts by user, then print one line for each user in alphabetical order. The hosts stay in the order they appear:
+
+```text
+ana: web01, db02
+ben: mail01
+```
+
+## files
+
+```file logins.txt
+ben mail01
+ana web01
+ana db02
+```
+
+```file logins.txt case=more
+zoe web01
+ana web01
+zoe db02
+zoe mail01
+```
+
+## starter
+
+```python starter
+hosts_by_user = {}
+
+with open("logins.txt") as f:
+    for line in f:
+        user, host = line.split()
+        # Add the host to this user's list.
+
+for user in sorted(hosts_by_user):
+    print(f"{user}: {', '.join(hosts_by_user[user])}")
+```
+
+## solution
+
+```python solution
+hosts_by_user = {}
+
+with open("logins.txt") as f:
+    for line in f:
+        user, host = line.split()
+        hosts_by_user.setdefault(user, []).append(host)
+
+for user in sorted(hosts_by_user):
+    print(f"{user}: {', '.join(hosts_by_user[user])}")
+```
+
+## hints
+
+- One line is enough: `hosts_by_user.setdefault(user, []).append(host)`.
+- The long way: if the user is not in the dictionary, give them an empty list. Then append.
+
+## debrief
+
+Group first, then look at each group. Who logged in to the most machines? Which address used the most names? They all start here.
+
+## check
+
+- case main: Two users
+- case more: Another day
+
 @@@ level py-29
 title: Only the useful parts
 act: 2
 concepts: list and dict comprehensions, nested data
 read: python-collections
+
+## learn
+
+A **comprehension** builds a new list in one line. Read it as "this, for each of these, if this is true".
+
+```python run
+pets = [{"name": "Tom", "toys": ["ball", "mouse"]}, {"name": "Rex", "toys": []}]
+
+print([p["name"] for p in pets if p["toys"]])
+print([toy for p in pets for toy in p["toys"]])
+print({p["name"]: len(p["toys"]) for p in pets})
+```
+
+The second one has two loops, read from left to right. Curly brackets build a set, or a dictionary when there is a colon.
 
 ## brief
 
@@ -2161,11 +2600,104 @@ A comprehension says what you want rather than how to loop. If it needs more tha
 - case main: All three collections
 - require /for .+ in .+[\]})]/: Use comprehensions rather than filling the lists in by hand.
 
+@@@ level py-76
+title: Sensible defaults
+act: 2
+concepts: default arguments, keyword arguments
+read: python-functions
+
+## learn
+
+A parameter can have a **default**: the value it gets when nobody gives one. You can also give arguments by name, in any order.
+
+```python run
+def order(drink, size="small", sugar=False):
+    text = f"{size} {drink}"
+    if sugar:
+        text += " with sugar"
+    return text
+
+print(order("tea"))
+print(order("tea", "large"))
+print(order("coffee", sugar=True))
+```
+
+Parameters with a default go after those without one.
+
+## brief
+
+Write `alert(host, level="info", count=1)`. It returns text such as:
+
+- `alert("web01")` gives `[INFO] web01`
+- `alert("web01", "high")` gives `[HIGH] web01`
+- `alert("db02", count=3)` gives `[INFO] db02 (x3)`
+
+The level is always shown in capitals. The count is only shown when it is more than 1.
+
+## starter
+
+```python starter
+def alert(host):
+    return f"[INFO] {host}"
+```
+
+## solution
+
+```python solution
+def alert(host, level="info", count=1):
+    text = f"[{level.upper()}] {host}"
+    if count > 1:
+        text += f" (x{count})"
+    return text
+```
+
+```python tail
+print(alert("web01"))
+print(alert("web01", "high"))
+print(alert("db02", count=3))
+print(alert("db02", count=2, level="low"))
+print(alert("db02", "low", 1))
+```
+
+## hints
+
+- The first line is `def alert(host, level="info", count=1):`.
+- `level.upper()` makes the capitals.
+- Build the text first, and add ` (x3)` to the end only if `count > 1`.
+
+## debrief
+
+Good defaults make the common case short. Never use a list or a dictionary as a default, though: Python makes it once and shares it between every call.
+
+## check
+
+- case main: Five different calls
+
 @@@ level py-30
 title: Bad input
 act: 2
 concepts: try, except, raise, ValueError
 read: python-errors
+
+## learn
+
+When something goes wrong, Python **raises** an error. `try` and `except` let you deal with it instead of stopping.
+
+```python run
+def read_age(text):
+    age = int(text)
+    if age < 0:
+        raise ValueError(f"too young: {text!r}")
+    return age
+
+for text in ["31", "-4", "old"]:
+    try:
+        print(read_age(text))
+    except ValueError as error:
+        print("problem:", error)
+```
+
+`raise` makes an error of your own. The loop carries on, because each problem is caught inside it. `!r` shows the text with its quotes.
 
 ## brief
 
@@ -2249,6 +2781,21 @@ act: 2
 concepts: stacks, append(), pop(), dicts
 read: python-structures
 
+## learn
+
+A **stack** is a list where you only touch the end. The last thing you put on is the first you take off, like a pile of plates.
+
+```python run
+plates = []
+plates.append("blue")
+plates.append("red")
+print(plates[-1])
+print(plates.pop())
+print(plates)
+```
+
+`append()` puts one on top, `[-1]` looks at the top and `pop()` takes it off. Brackets work the same way: the last one opened must be the first one closed.
+
 ## brief
 
 A detection rule is broken if its brackets do not match. Write `first_problem(rule)`:
@@ -2315,6 +2862,25 @@ title: Folders in folders
 act: 2
 concepts: recursion, base case, isinstance()
 read: python-recursion
+
+## learn
+
+A **recursive** function calls itself on a smaller part of the problem. It needs a case where it stops.
+
+```python run
+def count_items(box):
+    total = 0
+    for thing in box:
+        if isinstance(thing, list):
+            total += count_items(thing)
+        else:
+            total += 1
+    return total
+
+print(count_items(["pen", ["cup", ["key"]], "map"]))
+```
+
+`isinstance(thing, list)` asks whether `thing` is a list. If so, it is a box inside the box, and the same function counts what is in it.
 
 ## brief
 
@@ -2396,6 +2962,22 @@ act: 2
 concepts: binary search, while, //
 read: python-structures
 
+## learn
+
+To find a name in a phone book, you open it in the middle and throw half away. Then you do it again. That is a **binary search**.
+
+Keep two markers, `low` and `high`, around the part you still have to search. Look at the middle:
+
+```python run
+low, high = 0, 100
+middle = (low + high) // 2
+print(middle)
+low = middle + 1
+print(low, high, (low + high) // 2)
+```
+
+`//` divides and drops the remainder, because an index must be a whole number. If the middle is too small, everything before it is too. Each look halves what is left, so 20 looks are enough for a million items.
+
 ## brief
 
 `times` is a sorted list of numbers with millions of entries, so reading all of it is too slow. Write `first_at_or_after(times, start)`:
@@ -2475,6 +3057,21 @@ title: Three bugs
 act: 2
 concepts: debugging, default arguments, edge cases
 read: python-errors, python-functions
+
+## learn
+
+Nothing is wrong with this code's spelling, so Python gives no error. To find this kind of bug, **test the edges**: an empty list, one item, calling it twice.
+
+```python run
+def add_guest(name, guests=[]):
+    guests.append(name)
+    return guests
+
+print(add_guest("ana"))
+print(add_guest("ben"))
+```
+
+The second list should only have `ben` in it. Python makes a default value **once**, when it reads the `def` line, and every call shares it.
 
 ## brief
 
@@ -2631,6 +3228,164 @@ print(f"{count} failed logins")
 - case main: The sample log
 - case quiet: A quiet morning
 - case busy: A noisy night
+
+@@@ level py-77
+title: First and last seen
+act: 3
+concepts: files, dictionaries, tracking state
+read: python-files, python-dictionaries
+
+## brief
+
+`door.log` has a time, a name and a direction on each line, in time order. For each person, print when they were **first** and **last** seen, in alphabetical order:
+
+```text
+ana 08:01 17:30
+ben 08:05 08:05
+```
+
+## files
+
+```file door.log
+08:01 ana in
+08:05 ben in
+12:00 ana out
+12:45 ana in
+17:30 ana out
+```
+
+```file door.log case=busy
+07:10 zoe in
+07:11 cat in
+07:12 zoe out
+07:13 dan in
+09:00 cat out
+```
+
+## starter
+
+```python starter
+first = {}
+last = {}
+
+with open("door.log") as f:
+    for line in f:
+        time, name, direction = line.split()
+        # Remember the first and the last time for this name.
+
+for name in sorted(first):
+    print(name, first[name], last[name])
+```
+
+## solution
+
+```python solution
+first = {}
+last = {}
+
+with open("door.log") as f:
+    for line in f:
+        time, name, direction = line.split()
+        if name not in first:
+            first[name] = time
+        last[name] = time
+
+for name in sorted(first):
+    print(name, first[name], last[name])
+```
+
+## hints
+
+- Only store the first time if the name is not in `first` yet.
+- Store the last time on every line. Each one replaces the one before, so the final one stays.
+
+## debrief
+
+First seen and last seen are the first two things an investigator asks about any address, file or account. They tell you where to start reading, and where you can stop.
+
+## check
+
+- case main: Two people
+- case busy: Another morning
+
+@@@ level py-78
+title: Status report
+act: 3
+concepts: grouping, integer division, sorting
+read: python-files, python-dictionaries
+
+## brief
+
+Web servers answer each request with a status code. The first digit gives its family: `2` worked, `3` moved, `4` was the visitor's mistake and `5` was the server's.
+
+Each line of `access.log` is `address path status`. Count each family and print them in order:
+
+```text
+2xx: 3
+4xx: 2
+5xx: 1
+```
+
+Leave out any family that never appears.
+
+## files
+
+```file access.log
+10.0.0.5 / 200
+10.0.0.5 /about 200
+10.0.0.9 /admin 403
+10.0.0.9 /old 404
+10.0.0.5 /buy 500
+10.0.0.7 / 204
+```
+
+```file access.log case=moved
+10.0.0.5 / 301
+10.0.0.5 /200 404
+10.0.0.5 /new 200
+10.0.0.5 /500 302
+```
+
+## starter
+
+```python starter
+families = {}
+
+with open("access.log") as f:
+    for line in f:
+        address, path, status = line.split()
+
+# Print each family in order.
+```
+
+## solution
+
+```python solution
+families = {}
+
+with open("access.log") as f:
+    for line in f:
+        address, path, status = line.split()
+        family = status[0]
+        families[family] = families.get(family, 0) + 1
+
+for family in sorted(families):
+    print(f"{family}xx: {families[family]}")
+```
+
+## hints
+
+- `status` is text, so `status[0]` is its first digit.
+- Count with `families[family] = families.get(family, 0) + 1`.
+
+## debrief
+
+A jump in `4xx` often means somebody is guessing at pages. A jump in `5xx` means something is breaking, and it may be the same person.
+
+## check
+
+- case main: An ordinary hour
+- case moved: Redirects, and numbers in the paths
 
 @@@ level py-08
 title: Who knocked?
@@ -2839,6 +3594,84 @@ Fixed thresholds are the simplest detection rule and the easiest to evade: an at
 - case calm: Nobody over the threshold
 - case tie: Two attackers with the same count
 
+@@@ level py-79
+title: Put it in writing
+act: 3
+concepts: open() with "w", writing files
+read: python-files
+
+## brief
+
+Read `alerts.txt`, and write the ones marked `high` to a new file called `urgent.txt`. Give each a number and leave out the word `high`:
+
+```text
+1. web01 new admin account
+2. db02 large download
+```
+
+Then print how many you wrote: `2 urgent alerts`.
+
+If there are none, `urgent.txt` should still be made, and be empty.
+
+## files
+
+```file alerts.txt
+low web01 disk nearly full
+high web01 new admin account
+medium mail01 slow
+high db02 large download
+```
+
+```file alerts.txt case=quiet
+low web01 high disk use
+```
+
+## starter
+
+```python starter
+urgent = []
+
+with open("alerts.txt") as f:
+    for line in f:
+        level, text = line.strip().split(" ", 1)
+
+print(f"{len(urgent)} urgent alerts")
+```
+
+## solution
+
+```python solution
+urgent = []
+
+with open("alerts.txt") as f:
+    for line in f:
+        level, text = line.strip().split(" ", 1)
+        if level == "high":
+            urgent.append(text)
+
+with open("urgent.txt", "w") as out:
+    for number, text in enumerate(urgent, 1):
+        out.write(f"{number}. {text}\n")
+
+print(f"{len(urgent)} urgent alerts")
+```
+
+## hints
+
+- `open("urgent.txt", "w")` opens a file for writing. It makes the file, or empties it if it is there.
+- `out.write()` does not add a new line for you. End each one with `\n`.
+- `print(text, file=out)` works too, and does add it.
+
+## debrief
+
+`"w"` wipes whatever was in the file before. To add to the end of a log, open it with `"a"`.
+
+## check
+
+- case main: Two urgent alerts
+- case quiet: The word "high" somewhere else
+- compare urgent.txt
+
 @@@ level py-10
 title: Stale admins
 act: 3
@@ -3032,6 +3865,99 @@ A successful console login without MFA, followed minutes later by `CreateAccessK
 - case main: The sample export
 - case sparse: Events with missing fields
 
+@@@ level py-80
+title: The missing pages
+act: 3
+concepts: gaps in a sequence, ranges
+read: python-files, python-loops
+
+## brief
+
+Every record in `audit.log` has a number, and the numbers go up by one. If some are missing, somebody may have deleted them.
+
+Print each gap. Use a dash when more than one record is gone, and finish with the total:
+
+```text
+missing 104
+missing 108-110
+4 records missing
+```
+
+If nothing is missing, print only `0 records missing`.
+
+## files
+
+```file audit.log
+102 logon ana
+103 logon ben
+105 logoff ana
+106 logon cat
+107 new-user svc2
+111 logoff cat
+```
+
+```file audit.log case=whole
+7 start
+8 logon ana
+9 logoff ana
+```
+
+```file audit.log case=long
+998 logon ana
+1002 logon ana
+1003 logon ben
+1005 logon cat
+```
+
+## starter
+
+```python starter
+previous = None
+missing = 0
+
+with open("audit.log") as f:
+    for line in f:
+        number = int(line.split()[0])
+        # Compare number with previous, then remember it.
+
+print(f"{missing} records missing")
+```
+
+## solution
+
+```python solution
+previous = None
+missing = 0
+
+with open("audit.log") as f:
+    for line in f:
+        number = int(line.split()[0])
+        if previous is not None and number > previous + 1:
+            first, last = previous + 1, number - 1
+            missing += last - first + 1
+            print(f"missing {first}" if first == last else f"missing {first}-{last}")
+        previous = number
+
+print(f"{missing} records missing")
+```
+
+## hints
+
+- There is a gap when `number` is more than `previous + 1`.
+- The gap runs from `previous + 1` to `number - 1`.
+- The first line has nothing before it, so check that `previous` is not `None`.
+- Set `previous = number` at the end of every turn.
+
+## debrief
+
+Attackers who clean up after themselves usually delete the lines that mention them. They rarely remember the numbers. A gap does not say what happened, but it does say when to look.
+
+## check
+
+- case main: Two gaps
+- case whole: Nothing missing
+- case long: Gaps across a thousand
+
 @@@ level py-12
 title: Burst
 act: 3
@@ -3160,6 +4086,88 @@ This "N events in T seconds" pattern is the core of rate-based detection everywh
 - case main: The sample log
 - case edges: Exactly 60 seconds, and a near miss
 - case slow: A slow, patient attacker
+
+@@@ level py-81
+title: Faster than a plane
+act: 3
+concepts: datetime, comparing neighbours, dictionaries
+read: python-datetime
+
+## brief
+
+If somebody logs in from Leeds and then from Lima 20 minutes later, at least one of them is not who they say.
+
+Each line of `logins.txt` is `date time user city`, in time order. Print a line whenever a user logs in from a **different city less than 2 hours** after their last login:
+
+```text
+ana: Leeds -> Lima in 20 minutes
+```
+
+Compare each login with the same user's previous one.
+
+## files
+
+```file logins.txt
+2025-03-14 08:00 ana Leeds
+2025-03-14 08:05 ben York
+2025-03-14 08:20 ana Lima
+2025-03-14 09:00 ben York
+2025-03-14 13:00 ben Leeds
+```
+
+```file logins.txt case=edges
+2025-03-13 23:50 cat Oslo
+2025-03-14 00:30 cat Cairo
+2025-03-14 02:30 cat Oslo
+2025-03-14 04:29 cat Cairo
+```
+
+## starter
+
+```python starter
+from datetime import datetime
+
+last = {}
+
+with open("logins.txt") as f:
+    for line in f:
+        date, time, user, city = line.split()
+        when = datetime.strptime(f"{date} {time}", "%Y-%m-%d %H:%M")
+```
+
+## solution
+
+```python solution
+from datetime import datetime
+
+last = {}
+
+with open("logins.txt") as f:
+    for line in f:
+        date, time, user, city = line.split()
+        when = datetime.strptime(f"{date} {time}", "%Y-%m-%d %H:%M")
+        if user in last:
+            before, old_city = last[user]
+            minutes = int((when - before).total_seconds() // 60)
+            if city != old_city and minutes < 120:
+                print(f"{user}: {old_city} -> {city} in {minutes} minutes")
+        last[user] = (when, city)
+```
+
+## hints
+
+- Keep the last time and city for each user as a pair: `last[user] = (when, city)`.
+- Taking one `datetime` from another gives a length of time. `.total_seconds() // 60` turns it into minutes.
+- Update `last` on every login, not only the odd ones.
+
+## debrief
+
+Analysts call this **impossible travel**. VPNs set it off all day long, because they make people appear to be somewhere else. A good rule knows the company's own VPN addresses.
+
+## check
+
+- case main: Leeds to Lima
+- case edges: Midnight, and exactly two hours
 
 @@@ level py-35
 title: Your first class
@@ -3700,6 +4708,151 @@ print(issubclass(EvidenceError, Exception))
 ## check
 
 - case main: A clean exit, a late item and a crash
+
+@@@ level py-82
+title: Call me when it happens
+act: 4
+concepts: functions as values, dictionaries of lists
+read: python-functions, python-classes
+
+## brief
+
+Write a class `EventBus` that lets one part of a program react to another:
+
+- `on(name, handler)` remembers a function to call for that event
+- `emit(name, value)` calls every handler for that event **in the order they were added**, passing `value`, and returns a list of what they gave back
+- a handler for `"*"` hears **every** event, after that event's own handlers
+
+An event with no handlers returns an empty list.
+
+## starter
+
+```python starter
+class EventBus:
+    def __init__(self):
+        self.handlers = {}
+
+    def on(self, name, handler):
+        pass
+
+    def emit(self, name, value):
+        return []
+```
+
+## solution
+
+```python solution
+class EventBus:
+    def __init__(self):
+        self.handlers = {}
+
+    def on(self, name, handler):
+        self.handlers.setdefault(name, []).append(handler)
+
+    def emit(self, name, value):
+        chosen = self.handlers.get(name, []) + self.handlers.get("*", [])
+        return [handler(value) for handler in chosen]
+```
+
+```python tail
+bus = EventBus()
+bus.on("login", lambda user: f"welcome {user}")
+bus.on("login", lambda user: f"log {user}")
+bus.on("*", lambda value: f"seen {value}")
+print(bus.emit("login", "ana"))
+print(bus.emit("logout", "ben"))
+other = EventBus()
+print(other.emit("login", "cat"))
+other.on("login", str.upper)
+print(other.emit("login", "cat"), len(bus.emit("login", "dan")))
+```
+
+## hints
+
+- A function is a value. You can put it in a list without calling it: leave off the brackets.
+- `self.handlers.setdefault(name, []).append(handler)` stores it.
+- To call each one: `[handler(value) for handler in chosen]`.
+
+## debrief
+
+Detection tools are built like this. A parser sends out events, and rules listen for the ones they care about. New rules can be added without touching the parser.
+
+## check
+
+- case main: Several handlers on two buses
+
+@@@ level py-83
+title: Tokens in a bucket
+act: 4
+concepts: classes, state over time, min()
+read: python-classes
+
+## brief
+
+A **rate limiter** stops anyone asking too often. Picture a bucket of tokens: each request takes one, and the bucket fills up again slowly.
+
+Write `Bucket(size, per_second)`:
+
+- it starts full, with `size` tokens
+- `allow(now)` first adds `per_second` tokens for each second since the last call, never going above `size`
+- if there is at least 1 token, it takes one and returns `True`. Otherwise it returns `False`
+
+`now` is a time in seconds. The first call only starts the clock.
+
+## starter
+
+```python starter
+class Bucket:
+    def __init__(self, size, per_second):
+        self.size = size
+        self.per_second = per_second
+
+    def allow(self, now):
+        return True
+```
+
+## solution
+
+```python solution
+class Bucket:
+    def __init__(self, size, per_second):
+        self.size = size
+        self.per_second = per_second
+        self.tokens = size
+        self.last = None
+
+    def allow(self, now):
+        if self.last is not None:
+            self.tokens = min(self.size, self.tokens + (now - self.last) * self.per_second)
+        self.last = now
+        if self.tokens >= 1:
+            self.tokens -= 1
+            return True
+        return False
+```
+
+```python tail
+bucket = Bucket(2, 1)
+print([bucket.allow(t) for t in (100, 100, 100, 101, 101)])
+print([bucket.allow(t) for t in (200, 200, 200)])
+slow = Bucket(1, 0.5)
+print([slow.allow(t) for t in (0, 1, 2, 3, 4)])
+```
+
+## hints
+
+- Keep two things between calls: how many tokens there are, and when you last looked.
+- Refill first: the seconds that have passed, times `per_second`.
+- `min(self.size, ...)` stops the bucket overflowing.
+- Move the clock on every call, even when the answer is `False`.
+
+## debrief
+
+Most big websites use this idea. A short burst is fine, a steady flood is not, and nobody has to store a list of every request.
+
+## check
+
+- case main: Bursts, waits and a slow bucket
 
 @@@ level py-41
 title: One at a time
@@ -4285,6 +5438,79 @@ Single-byte XOR is obfuscation, not encryption: 255 guesses always break it, and
 - case main: The first sample
 - case second: Another sample, another key
 
+@@@ level py-84
+title: Shifted letters
+act: 5
+concepts: ord(), chr(), brute force
+read: python-strings, python-encoding
+
+## brief
+
+One of the oldest codes moves every letter along the alphabet by the same amount, and wraps round from `z` to `a`. There are only 25 shifts, so try them all.
+
+Write `crack(text, word)`. Return the pair `(shift, message)` for the first shift from 1 to 25 that makes `word` appear in the message, or `None` if none does.
+
+- Undo a shift of 3 by moving each letter **back** 3 places.
+- Keep capitals as capitals. Leave everything that is not a letter alone.
+- Look for `word` without caring about capitals.
+
+## starter
+
+```python starter
+def unshift(text, shift):
+    out = ""
+    for char in text:
+        out += char
+    return out
+
+
+def crack(text, word):
+    return None
+```
+
+## solution
+
+```python solution
+def unshift(text, shift):
+    out = ""
+    for char in text:
+        if "a" <= char <= "z":
+            out += chr((ord(char) - ord("a") - shift) % 26 + ord("a"))
+        elif "A" <= char <= "Z":
+            out += chr((ord(char) - ord("A") - shift) % 26 + ord("A"))
+        else:
+            out += char
+    return out
+
+
+def crack(text, word):
+    for shift in range(1, 26):
+        message = unshift(text, shift)
+        if word.lower() in message.lower():
+            return shift, message
+    return None
+```
+
+```python tail
+print(crack("Phhw dw grfn 7, eulqj wkh nhb.", "key"))
+print(crack("Uryyb, Jbeyq!", "world"))
+print(crack("nothing to see", "password"))
+```
+
+## hints
+
+- `ord("a")` is a letter's number, and `chr()` turns a number back into a letter.
+- Take the number of `a` away first, so `a` is 0 and `z` is 25.
+- `% 26` wraps round. In Python, `-1 % 26` is 25, which is just what you need.
+
+## debrief
+
+Malware still uses this, usually with a shift of 13. It is not there to stop you. It is there to stop a scanner that only looks for the plain word.
+
+## check
+
+- case main: Three messages
+
 @@@ level py-15
 title: IOC sweep
 act: 5
@@ -4456,6 +5682,187 @@ Current guidance (NIST SP 800-63B) actually favours length and a banned-password
 ## check
 
 - case main: Checks every password
+
+@@@ level py-85
+title: Almost the right name
+act: 5
+concepts: comparing text, functions, lookalike domains
+read: python-strings, malware-iocs
+
+## brief
+
+Criminals register names that are **one mistake away** from a real one. Write `one_edit(a, b)`. It returns `True` when you can turn `a` into `b` with exactly one of these:
+
+- change one character
+- add one character
+- remove one character
+
+Two names that are the same return `False`. Then `domains.txt` is checked for you, and the lookalikes of `kestrel.example` are printed.
+
+## files
+
+```file domains.txt
+kestrel.example
+kestre1.example
+kestrell.example
+kestel.example
+kes-trel.example
+kestler.example
+falcon.example
+```
+
+```file domains.txt case=edges
+xkestrel.example
+kestrel.exampl
+kestrel.example2
+estrel.example
+kestrel.exampel
+```
+
+## starter
+
+```python starter
+def one_edit(a, b):
+    return False
+
+
+with open("domains.txt") as f:
+    for name in f.read().split():
+        if one_edit(name, "kestrel.example"):
+            print(name)
+```
+
+## solution
+
+```python solution
+def one_edit(a, b):
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    i = 0
+    while i < min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    if len(a) == len(b):
+        return a[i + 1:] == b[i + 1:]
+    if len(a) > len(b):
+        return a[i + 1:] == b[i:]
+    return a[i:] == b[i + 1:]
+
+
+with open("domains.txt") as f:
+    for name in f.read().split():
+        if one_edit(name, "kestrel.example"):
+            print(name)
+```
+
+## hints
+
+- If the lengths differ by more than 1, the answer is `False` straight away.
+- Walk along both names until they differ. That is where the one mistake must be.
+- After that point, the rest has to match. Skip a character in both names (a change), or only in the longer one.
+
+## debrief
+
+Swapping two letters, as in `kestler`, counts as two changes here, so it slips through. Real tools count a swap as one mistake, and also know that `1` looks like `l`.
+
+## check
+
+- case main: Six other names
+- case edges: Mistakes at the very start and end
+
+@@@ level py-86
+title: Too much in a name
+act: 5
+concepts: DNS tunnelling, grouping, sets
+read: python-collections, malware-iocs
+
+## brief
+
+Every network lets machines look up names. Attackers use that to smuggle data out: they hide it in the name itself, as in `4a7d9f3e01b2.t.bad.example`.
+
+Each line of `dns.log` is `machine name`. The **parent** is the last two parts of the name, and everything before it is the hidden part. For each machine and parent, count the **different** hidden parts. Print those with at least **4** whose hidden parts are, on average, **longer than 10** characters:
+
+```text
+WS-042 bad.example 5 names, average 14.0
+```
+
+Sort the lines alphabetically. Names with only two parts have nothing hidden, so skip them.
+
+## files
+
+```file dns.log
+WS-042 4a7d9f3e01b2.t.bad.example
+WS-042 88c1e07fa9d4.t.bad.example
+WS-007 www.kestrel.example
+WS-042 0f3b62d7c5ee.t.bad.example
+WS-042 0f3b62d7c5ee.t.bad.example
+WS-007 mail.kestrel.example
+WS-042 91ad44c07b63.t.bad.example
+WS-007 vpn.kestrel.example
+WS-007 files.kestrel.example
+WS-042 e5f0a2b9d816.t.bad.example
+WS-042 bad.example
+```
+
+```file dns.log case=quiet
+WS-001 a-very-long-server-name.cdn.example
+WS-001 a-very-long-server-name.cdn.example
+WS-001 a-very-long-server-name.cdn.example
+WS-001 a-very-long-server-name.cdn.example
+WS-002 abcdefghij.cdn.example
+WS-002 bcdefghijk.cdn.example
+WS-002 cdefghijkl.cdn.example
+WS-002 defghijklm.cdn.example
+WS-003 abcdefghijk.cdn.example
+WS-003 bcdefghijkl.cdn.example
+WS-003 cdefghijklm.cdn.example
+WS-003 defghijklmn.cdn.example
+```
+
+## starter
+
+```python starter
+hidden = {}
+
+with open("dns.log") as f:
+    for line in f:
+        machine, name = line.split()
+        parts = name.split(".")
+```
+
+## solution
+
+```python solution
+hidden = {}
+
+with open("dns.log") as f:
+    for line in f:
+        machine, name = line.split()
+        parts = name.split(".")
+        if len(parts) <= 2:
+            continue
+        parent = ".".join(parts[-2:])
+        hidden.setdefault((machine, parent), set()).add(".".join(parts[:-2]))
+
+for (machine, parent), names in sorted(hidden.items()):
+    average = sum(len(name) for name in names) / len(names)
+    if len(names) >= 4 and average > 10:
+        print(f"{machine} {parent} {len(names)} names, average {average:.1f}")
+```
+
+## hints
+
+- `parts[-2:]` is the parent, and `parts[:-2]` is the hidden part. Join each with dots.
+- Use the pair `(machine, parent)` as the key and a set as the value. A set ignores repeats.
+- The average is the total length divided by how many there are.
+
+## debrief
+
+One long name is normal: content networks use them. Hundreds of **different** long names under one parent are not, because nobody types those. The names are the message.
+
+## check
+
+- case main: One machine talks too much
+- case quiet: Long but repeated, and just long enough
 
 @@@ level py-46
 title: Strings attached
@@ -4718,6 +6125,80 @@ Windows programs (PE) and Linux programs (ELF) are read in just this way. Malwar
 - case main: A section that claims too much
 - case flags: Different flags and sections
 - case other: Some other kind of file
+
+@@@ level py-87
+title: The key is the last byte
+act: 6
+concepts: XOR, bytes, rolling keys
+read: python-encoding, malware-static
+
+## brief
+
+A single XOR key is easy to break, so this sample uses a **rolling** key. The first byte is XORed with a starting key. After that, each byte is XORed with the **encoded** byte before it.
+
+Write two functions that work on `bytes`:
+
+- `decode(data, key)` returns the decoded bytes
+- `find_key(data, start)` returns the key (0 to 255) that makes the decoded bytes begin with `start`, or `None`
+
+## starter
+
+```python starter
+def decode(data, key):
+    return data
+
+
+def find_key(data, start):
+    return None
+```
+
+## solution
+
+```python solution
+def decode(data, key):
+    out = []
+    for byte in data:
+        out.append(byte ^ key)
+        key = byte
+    return bytes(out)
+
+
+def find_key(data, start):
+    for key in range(256):
+        if decode(data, key).startswith(start):
+            return key
+    return None
+```
+
+```python tail
+def encode(text, key):
+    out = []
+    for byte in text:
+        key = byte ^ key
+        out.append(key)
+    return bytes(out)
+
+
+sample = encode(b"MZ inert training sample", 0x5A)
+print(sample[:6].hex())
+print(decode(sample, 0x5A))
+print(find_key(sample, b"MZ"), find_key(sample, b"PK"))
+print(decode(sample, 0)[1:9])
+```
+
+## hints
+
+- Go through the bytes one at a time. In Python, each one is already a number, and `^` is XOR.
+- After decoding a byte, the key for the next one is the byte you just **read**, not the one you worked out.
+- There are only 256 keys to try.
+
+## debrief
+
+Look at the last line. Even with the wrong key, only the **first** byte is wrong, because every later key is in the data itself. It looks stronger than a single key, and is actually weaker.
+
+## check
+
+- case main: Encoded with 0x5A
 
 @@@ level py-49
 title: Peel the layers
@@ -5863,6 +7344,164 @@ Comparing secrets with `==` stops at the first different character, which leaks 
 
 - case main: Valid and invalid signatures
 - require /compare_digest/: Compare the signatures with hmac.compare_digest.
+
+@@@ level py-88
+title: Is it really a picture?
+act: 7
+concepts: input validation, magic bytes, allow lists
+read: vuln-path-traversal, malware-static
+
+## brief
+
+A website takes profile pictures. Write `check_upload(name, data)`. It returns `"ok"`, or the **first** reason to refuse the file:
+
+1. `bad name` if the name has anything except letters, digits, `-`, `_` and dots, or starts with a dot
+2. `bad type` if the last ending is not `.png`, `.jpg` or `.gif`, in any capitals, or if there is **more than one dot**
+3. `too big` if there are more than 1000 bytes
+4. `not a picture` if the first bytes do not match the ending
+
+The first bytes are `89504e47` in hex for a PNG, `ffd8ff` for a JPG, and `GIF8` as text for a GIF.
+
+## starter
+
+```python starter
+import re
+
+STARTS = {
+    "png": bytes.fromhex("89504e47"),
+    "jpg": bytes.fromhex("ffd8ff"),
+    "gif": b"GIF8",
+}
+
+
+def check_upload(name, data):
+    if name.endswith(".png"):
+        return "ok"
+    return "bad type"
+```
+
+## solution
+
+```python solution
+import re
+
+STARTS = {
+    "png": bytes.fromhex("89504e47"),
+    "jpg": bytes.fromhex("ffd8ff"),
+    "gif": b"GIF8",
+}
+
+
+def check_upload(name, data):
+    if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]*", name):
+        return "bad name"
+    parts = name.lower().split(".")
+    if len(parts) != 2 or parts[1] not in STARTS:
+        return "bad type"
+    if len(data) > 1000:
+        return "too big"
+    if not data.startswith(STARTS[parts[1]]):
+        return "not a picture"
+    return "ok"
+```
+
+```python tail
+png = bytes.fromhex("89504e470d0a1a0a")
+for name, data in [
+    ("me.png", png), ("ME.PNG", png), ("cat.gif", b"GIF89a"), ("dog.jpg", png),
+    ("../me.png", png), (".png", png), ("me.png\n", png), ("shell.php", b"text"),
+    ("me.php.png", png), ("me", png), ("big.png", png * 200), ("me.png", b"#!/bin/sh"),
+]:
+    print(repr(name), check_upload(name, data))
+```
+
+## hints
+
+- `re.fullmatch()` has to match the whole name. With `re.match()` and `$`, a new line at the end would slip past.
+- Split the lower-case name at the dots. There must be exactly two parts.
+- Keep the checks in the order given, and return as soon as one fails.
+
+## debrief
+
+Each check catches something the others miss. Even so, the safest websites also give the file a **new name** and keep it where the server will never run it.
+
+## check
+
+- case main: Twelve uploads
+
+@@@ level py-89
+title: Who may do what?
+act: 7
+concepts: access control, recursion, deny by default
+read: python-recursion, python-dictionaries
+
+## brief
+
+`ROLES` says what each role may do. A role can also **include** other roles, and gets everything they allow. A permission that starts with `!` is refused, and a refusal always wins, wherever it comes from.
+
+Write `can(role, action)`. Return `True` only if the action is allowed and not refused. Unknown roles can do nothing. Two roles may include each other, so do not go round in circles.
+
+## starter
+
+```python starter
+ROLES = {
+    "reader": {"allow": ["view"], "include": []},
+    "editor": {"allow": ["edit"], "include": ["reader"]},
+    "trainee": {"allow": ["!delete"], "include": ["editor", "cleaner"]},
+    "cleaner": {"allow": ["delete"], "include": ["night"]},
+    "night": {"allow": ["lock"], "include": ["cleaner"]},
+}
+
+
+def can(role, action):
+    return action in ROLES[role]["allow"]
+```
+
+## solution
+
+```python solution
+ROLES = {
+    "reader": {"allow": ["view"], "include": []},
+    "editor": {"allow": ["edit"], "include": ["reader"]},
+    "trainee": {"allow": ["!delete"], "include": ["editor", "cleaner"]},
+    "cleaner": {"allow": ["delete"], "include": ["night"]},
+    "night": {"allow": ["lock"], "include": ["cleaner"]},
+}
+
+
+def permissions(role, seen):
+    if role in seen or role not in ROLES:
+        return set()
+    seen.add(role)
+    found = set(ROLES[role]["allow"])
+    for other in ROLES[role]["include"]:
+        found |= permissions(other, seen)
+    return found
+
+
+def can(role, action):
+    found = permissions(role, set())
+    return action in found and f"!{action}" not in found
+```
+
+```python tail
+for role in ["reader", "editor", "trainee", "cleaner", "night", "ghost"]:
+    print(role, [action for action in ["view", "edit", "delete", "lock"] if can(role, action)])
+```
+
+## hints
+
+- Collect every permission first: the role's own, and those of each role it includes.
+- Pass a set of roles you have already visited, and stop when you meet one again.
+- At the end, the action must be in the set and `!action` must not be.
+
+## debrief
+
+"Refuse unless allowed" and "a refusal always wins" are the two habits that keep access control safe. Most real mistakes come from roles inside roles that nobody has looked at in years.
+
+## check
+
+- case main: Six roles, one of them unknown
 
 @@@ level py-23
 title: Token triage

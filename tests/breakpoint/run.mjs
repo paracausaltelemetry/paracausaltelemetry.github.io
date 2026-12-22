@@ -5,19 +5,19 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { carryEvidence, parseTrack, solveLevel, versionsOf } from "../../scripts/lib/breakpoint-levels.mjs";
-import { runBash } from "../../breakpoint/engine/bash.js?v=bp8";
-import { runPowerShell } from "../../breakpoint/engine/powershell.js?v=bp8";
-import { runPython } from "../../breakpoint/engine/python.js?v=bp8";
-import { gradeLab } from "../../breakpoint/engine/lab.js?v=bp8";
-import { backup, caseReport, labCase, labFields, mergeBackup, nextOnLine, solvedEntry, stepVariables, worthRevisiting } from "../../breakpoint/study.js?v=bp9";
-import { RUNNERS, firstDifference, grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp8";
+import { runBash } from "../../breakpoint/engine/bash.js?v=bp9";
+import { runPowerShell } from "../../breakpoint/engine/powershell.js?v=bp9";
+import { runPython } from "../../breakpoint/engine/python.js?v=bp9";
+import { gradeLab } from "../../breakpoint/engine/lab.js?v=bp9";
+import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, longestStreak, mergeBackup, milestones, nextOnLine, pickFor, playCase, sameLines, solvedEntry, stepVariables, streak, worthRevisiting } from "../../breakpoint/study.js?v=bp10";
+import { RUNNERS, firstDifference, grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp9";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const only = new Set(process.argv.slice(2));
 let failures = 0; let count = 0; const seen = new Set();
 const fail = (msg) => { failures += 1; console.error(`FAIL ${msg}`); };
 
-for (const track of ["python", "bash", "powershell", "hunts", "cases"]) {
+for (const track of ["warmups", "python", "bash", "powershell", "hunts", "cases"]) {
   let levels;
   try { levels = parseTrack(readFileSync(join(root, "breakpoint", "content", "levels", `${track}.md`), "utf8"), track); }
   catch (e) { fail(`${track}: ${e.message}`); continue; }
@@ -44,7 +44,7 @@ for (const track of ["python", "bash", "powershell", "hunts", "cases"]) {
 }
 // Step through: recording a run never changes it, and every step is a line of the script.
 const python = (code, more = {}) => runPython({ code, trace: true, ...more });
-for (const track of only.size ? [] : ["python", "bash", "powershell", "hunts", "cases"]) {
+for (const track of only.size ? [] : ["warmups", "python", "bash", "powershell", "hunts", "cases"]) {
   for (const level of parseTrack(readFileSync(join(root, "breakpoint", "content", "levels", `${track}.md`), "utf8"), track).flatMap(versionsOf)) {
     for (const code of [level.solution, level.starter]) {
       const where = `${level.id} (${level.lang})`;
@@ -102,6 +102,13 @@ for (const track of only.size ? [] : ["python", "bash", "powershell", "hunts", "
   expect("PowerShell branches, returns and catches are explained", lines(branch) === "1,8,2,4,5,9,10,12,0" && noted(branch, "Line 4: the condition was $true.") && noted(branch, "Get-A returned 'mid'.") && noted(branch, "a catch block caught it: no"));
   expect("PowerShell test variables stay hidden", !seen(branch, "$hiddentest") && seen(branch, "$m") === ",'no'");
 }
+// Warm-ups: the puzzles need everything the page relies on.
+for (const l of only.size ? [] : JSON.parse(readFileSync(join(root, "breakpoint", "levels", "warmups.json"), "utf8")).levels) {
+  if (!["predict", "order", "fill"].includes(l.kind)) fail(`${l.id}: a warm-up needs a kind`);
+  if (l.kind === "order" && (!sameLines(l.starter, l.solution) || l.starter === l.solution)) fail(`${l.id}: the shuffled lines are not the solution's`);
+  if (l.kind === "predict" && (l.cases.length !== 1 || firstWrongLine(l.cases[0].expect, `${l.cases[0].expect}  \n`) || !firstWrongLine(l.cases[0].expect, "nope"))) fail(`${l.id}: the answer cannot be marked`);
+  if (l.kind === "fill" && !l.starter.includes("____")) fail(`${l.id}: there is no gap to fill`);
+}
 // Engine fixtures: each script's .out file was recorded from the real language.
 let fixtures = 0; const dir = join(root, "tests", "breakpoint", "fixtures"); const langs = { py: "python", sh: "bash", ps1: "powershell" };
 for (const file of only.size ? [] : readdirSync(dir).filter((f) => !f.endsWith(".out"))) {
@@ -121,6 +128,20 @@ for (const file of only.size ? [] : readdirSync(dir).filter((f) => !f.endsWith("
   expect("a backup adds levels and keeps local code", mergeBackup(to, JSON.parse(JSON.stringify(backup(from)))) === 2 && to.code["py-01"] === "mine" && to.code["iv-01:bash"] === "echo" && to.notes["case-1"] === "hello" && to.hints["py-01"] === 2);
   const odd = blank(); mergeBackup(odd, JSON.parse('{"app":"breakpoint","solved":{"__proto__":{"x":1},"zz-1":{}},"code":{"py-01":5,"../x":"y"}}'));
   expect("a backup only brings in what it should", !Object.keys(odd.solved).length && !Object.keys(odd.code).length);
+  // Days are the player's own, so build them from local dates.
+  const at = (y, m, d, h = 12) => new Date(y, m - 1, d, h).getTime(); const today = dayKey(at(2025, 3, 31));
+  expect("days cross months, years and clock changes", today === "2025-03-31" && dayBefore("2025-03-01") === "2025-02-28" && dayBefore("2025-01-01") === "2024-12-31" && dayBefore("2025-03-31", 2) === "2025-03-29" && dayBefore("2024-02-28", -1) === "2024-02-29");
+  const days = { "2025-03-28": 1, "2025-03-29": 3, "2025-03-30": 1, "2025-03-01": 1 };
+  expect("a streak lasts until a day is missed", streak(days, today) === 3 && streak({ ...days, [today]: 1 }, today) === 4 && streak(days, "2025-04-01") === 0 && longestStreak(days) === 3 && longestStreak({}) === 0);
+  expect("today's level stays the same all day", pickFor(today, ["a", "b", "c"]) === pickFor(today, ["a", "b", "c"]) && pickFor(today, []) === null && new Set(Array.from({ length: 30 }, (_, i) => pickFor(dayBefore(today, i), ["a", "b", "c", "d"]))).size > 2);
+  const tracks = [{ id: "python", levels: [{ id: "py-01", act: 1 }, { id: "py-02", act: 2 }] }, { id: "bash", levels: [] }, { id: "powershell", levels: [] }, { id: "cases", unit: "Case", levels: [{ id: "iv-01", act: 1 }, { id: "iv-02", act: 1 }] }];
+  const done = (solved) => milestones(tracks, solved, {}).filter((m) => m.done).map((m) => m.name).join();
+  expect("milestones count whole acts and cases", done({}) === "" && done({ "py-01": {}, "iv-01": {} }) === "First light,First shift done" && done({ "iv-01": {}, "iv-02": {} }) === "First light,Case closed");
+  const wide = { ...blank(), days: { "2025-03-30": 2 } };
+  mergeBackup(wide, { app: "breakpoint", solved: { "wu-01": {} }, code: { "play:bash": "echo" }, days: { "2025-03-30": 1, "2025-03-29": 4, nope: 9, "2025-03-28": -1 }, play: { files: [{ name: "a", text: "b" }, 5], args: 3 } });
+  expect("a backup brings days, warm-ups and the playground", JSON.stringify(wide.days) === '{"2025-03-30":2,"2025-03-29":4}' && wide.solved["wu-01"] && wide.code["play:bash"] === "echo" && JSON.stringify(wide.play) === '{"files":[{"name":"a","text":"b"}],"args":"","stdin":""}');
+  const free = playCase({ files: [{ name: " a.txt ", text: "x" }, { name: "", text: "y" }], args: "one\ntwo words\n", stdin: "hi" });
+  expect("the playground passes files, arguments and input", Object.keys(free.files).join() === "a.txt" && free.args.length === 2 && free.stdin === "hi\n" && playCase(cleanPlay()).args.length === 0);
   let refused = false; try { mergeBackup(blank(), { solved: {} }); } catch { refused = true; }
   expect("other files are refused", refused);
   const report = caseReport({ acts: { 1: "Demo" }, levels: [{ id: "iv-01", act: 1, title: "One", finding: "Found it." }, { id: "iv-02", act: 1, title: "Two", finding: "Later." }] }, 1, { solved: { "iv-01": { lang: "bash" } }, code: { "iv-01:bash": "echo hi" }, notes: { "case-1": "My note" } });

@@ -26,9 +26,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "bp8";
-const JS_V = "bp10";
-const DATA_V = "bp9";
+const CSS_V = "bp9";
+const JS_V = "bp11";
+const DATA_V = "bp10";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -36,13 +36,15 @@ const esc = (value = "") => String(value)
 
 /* ---------- tracks and acts ---------- */
 const TRACKS = [
+  // Short puzzles with little or no typing, grouped by language. The kinds are explained in breakpoint-levels.mjs.
+  { id: "warmups", name: "Warm-ups", open: true, blurb: "Two-minute puzzles. Work out what a script prints, put its lines in order or fill a gap.", acts: { 1: "Python", 2: "Bash", 3: "PowerShell" } },
   { id: "python", name: "Python", blurb: "From first script to classes, log hunting and a malware lab." },
   { id: "bash", name: "Bash", blurb: "From first command to real tools, persistence hunts and safe scripts." },
   { id: "powershell", name: "PowerShell", blurb: "From the console to classes, event logs, malware and containment." },
   // Mixed languages, so nothing is locked behind a language the player does not know.
   { id: "hunts", name: "Bug hunts", open: true, blurb: "Scripts that look right and are not. Find the bug or the security hole and fix it.", acts: { 1: "Wrong answers", 2: "Open doors", 3: "Cold cases" } },
   // Steps unlock in order inside a case; every case is open. Any of the three languages will do.
-  { id: "cases", name: "Investigations", unit: "Case", blurb: "Work an incident step by step, from the first clue to the final report, in any language.", acts: { 1: "The Thursday invoice", 2: "The bookshop", 3: "Patient zero" } }
+  { id: "cases", name: "Investigations", unit: "Case", blurb: "Work an incident step by step, from the first clue to the final report, in any language.", acts: { 1: "The Thursday invoice", 2: "The bookshop", 3: "Patient zero", 4: "The leaver", 5: "The hot server" } }
 ];
 const LANG = { python: { name: "Python", file: "main.py" }, bash: { name: "Bash", file: "main.sh" }, powershell: { name: "PowerShell", file: "main.ps1" } };
 const ACTS = { 1: "First shift", 2: "Core skills", 3: "Reading the logs", 4: "Building tools", 5: "Hunting", 6: "Malware lab", 7: "Hardening and response" };
@@ -92,7 +94,7 @@ const levelData = (track) => ({
     read: l.read.map((id) => ({ id, title: sectionById.get(id).title })),
     ...(l.learn ? { learn: l.learn } : {}), brief: l.brief, debrief: l.debrief, hints: l.hints,
     starter: l.starter, ...(l.variants ? { variants: Object.fromEntries(Object.entries(l.variants).map(([id, v]) => [id, { ...v, langName: LANG[id].name, file: LANG[id].file }])), finding: l.finding } : {}),
-    solution: l.solution, lang: l.lang, langName: LANG[l.lang].name, file: LANG[l.lang].file, ...(track.open ? { par: changedLines(l.starter, l.solution) } : {}),
+    solution: l.solution, lang: l.lang, langName: LANG[l.lang].name, file: LANG[l.lang].file, ...(l.kind ? { kind: l.kind } : {}), ...(track.id === "hunts" ? { par: changedLines(l.starter, l.solution) } : {}),
     files: l.files, visibleFiles: l.visibleFiles, tail: l.tail, ...(l.secretTail ? { secretTail: true } : {}), require: l.require, forbid: l.forbid,
     cases: l.cases
   }))
@@ -143,13 +145,15 @@ const hero = ({ eyebrow, title, copy, actions = "" }) => `<section class="page-h
         </section>`;
 
 /* ---------- the game page ---------- */
-const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-find="${esc([level.title, ...level.concepts, ...level.read.flatMap((id) => [id, sectionById.get(id).title]), track.open ? LANG[level.lang].name : ""].join(" ").trim().toLowerCase())}" data-index="${index}"><span class="bp-level-num">${String(track.unit ? track.levels.slice(0, index + 1).filter((l) => l.act === level.act).length : index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
+const KIND_NAMES = { predict: "Predict", order: "Order", fill: "Fill in" };
+const KIND_WORDS = { predict: "predict read output", order: "order lines arrange", fill: "fill in the gap" };
+const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-find="${esc([level.title, ...level.concepts, ...level.read.flatMap((id) => [id, sectionById.get(id).title]), track.open ? LANG[level.lang].name : "", KIND_WORDS[level.kind] ?? ""].join(" ").trim().toLowerCase())}" data-index="${index}"><span class="bp-level-num">${String(track.unit ? track.levels.slice(0, index + 1).filter((l) => l.act === level.act).length : index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(level.kind ? KIND_NAMES[level.kind] : LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
 const trackMap = (track) => {
   const byAct = new Map();
   track.levels.forEach((level, i) => { if (!byAct.has(level.act)) byAct.set(level.act, []); byAct.get(level.act).push([level, i]); });
-  return `<section class="bp-map" id="map-${track.id}" data-track="${track.id}" aria-labelledby="map-${track.id}-title"${track.id === "python" ? "" : " hidden"}>
+  return `<section class="bp-map" id="map-${track.id}" data-track="${track.id}"${track.open ? " data-open-track" : ""}${track.unit ? ` data-unit="${track.unit}"` : ""} aria-labelledby="map-${track.id}-title"${track.id === "python" ? "" : " hidden"}>
             <h2 class="bp-visually-hidden" id="map-${track.id}-title">${esc(track.name)} levels</h2>
-            ${[...byAct].map(([act, list]) => `<div class="bp-act">
+            ${[...byAct].map(([act, list]) => `<div class="bp-act" data-act="${act}">
               <h3 class="bp-act-title"><span>${track.unit || "Act"} ${act}</span> ${esc((track.acts || ACTS)[act] || "")}</h3>
               <ol class="bp-levels" start="${track.unit ? 1 : list[0][1] + 1}">
                 ${list.map(([level, i]) => levelButton(track, level, i)).join("\n                ")}
@@ -178,8 +182,17 @@ const gamePage = () => {
         })}
         <section class="bp-game" id="bp-game" aria-label="Breakpoint game">
           <div class="bp-tracks" role="group" aria-label="Choose a track">
-            ${tracks.map((t, i) => `<button type="button" class="bp-track" data-track="${t.id}" aria-pressed="${i === 0}"><span class="bp-track-name">${esc(t.name)}</span><span class="bp-track-progress" data-progress="${t.id}">${t.levels.length} levels</span></button>`).join("\n            ")}
+            ${tracks.map((t) => `<button type="button" class="bp-track" data-track="${t.id}" aria-pressed="${t.id === "python"}"><span class="bp-track-name">${esc(t.name)}</span><span class="bp-track-progress" data-progress="${t.id}">${t.levels.length} levels</span></button>`).join("\n            ")}
+            <button type="button" class="bp-track" data-track="play" aria-pressed="false"><span class="bp-track-name">Playground</span><span class="bp-track-progress">Your own scripts</span></button>
           </div>
+          <div class="bp-today" id="bp-today" hidden>
+            <p><span class="bp-today-label">Today's level</span> <button type="button" class="bp-link-button" id="bp-today-go"></button> <span id="bp-today-state"></span></p>
+            <p class="bp-today-actions"><span id="bp-streak"></span> <button type="button" class="bp-button" id="bp-surprise">Surprise me</button> <button type="button" class="bp-button" id="bp-progress-open">Your progress</button></p>
+          </div>
+          <dialog class="bp-dialog" id="bp-progress" aria-labelledby="bp-progress-title">
+            <div class="bp-dialog-head"><h2 id="bp-progress-title">Your progress</h2><button type="button" class="bp-button" id="bp-progress-close">Close</button></div>
+            <div id="bp-progress-body"></div>
+          </dialog>
           <div class="bp-board" id="bp-board">
             <button type="button" class="bp-map-toggle" id="bp-map-toggle" aria-controls="bp-maps" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span>Levels</span><span class="bp-map-at" id="bp-map-at"></span></button>
             <nav class="bp-maps" id="bp-maps" aria-label="Levels">
@@ -221,6 +234,7 @@ const gamePage = () => {
                     <textarea class="bp-input" id="bp-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor" aria-describedby="bp-editor-help"></textarea>
                   </div>
                 </div>
+                <div class="bp-puzzle" id="bp-puzzle" hidden></div>
                 <p class="bp-editor-help" id="bp-editor-help">Tab indents. Press Esc, then Tab, to leave the editor. Ctrl+Enter runs, Ctrl+Shift+Enter checks.</p>
                 <div class="bp-console-head"><span id="bp-console-title">Output</span><span class="bp-status" id="bp-status" role="status" aria-live="polite"></span></div>
                 <div class="bp-console" id="bp-console" tabindex="0" aria-label="Output"><p class="bp-console-empty">Press Run to see what your script prints.</p></div>
@@ -301,6 +315,7 @@ const manualPage = () => {
 const paletteEntries = () => {
   const entries = [
     { label: "Breakpoint", type: "Game", detail: `A coding game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell`, href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "challenges", "python", "bash", "powershell", "learn", "scripting", "ctf", "bug hunt", "debugging", "code review", "investigation", "incident response", "dfir"] },
+    { label: "Breakpoint playground", type: "Game", detail: "Run your own Python, Bash or PowerShell script in the browser, with your own files", href: "/breakpoint/#play", terms: ["breakpoint", "playground", "sandbox", "repl", "try", "run code", "python", "bash", "powershell"] },
     { label: "Breakpoint field manual", type: "Game", detail: "Language references, Linux and Windows background, vulnerabilities and secure alternatives", href: "/breakpoint/manual/", terms: ["breakpoint", "manual", "readme", "reference", "docs", "libraries", "secure alternatives"] }
   ];
   for (const t of tracks) entries.push({ label: `Breakpoint: ${t.name}`, type: "Game track", detail: `${t.levels.length} levels. ${t.blurb}`, href: `/breakpoint/#${t.id}`, terms: ["breakpoint", t.id, t.name.toLowerCase()] });

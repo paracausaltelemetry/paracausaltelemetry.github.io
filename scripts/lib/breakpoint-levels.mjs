@@ -12,6 +12,8 @@
 //
 //   lang: any                     (mixed tracks: python, bash, powershell, or any to give all three)
 //   carry: evidence/hosts.txt     (cases: save the example's output as a file for the case's later steps)
+//   kind: predict | order | fill   (warm-ups: type what the solution prints, or put its shuffled lines in order;
+//                                  neither takes a starter, and predict and order need no ## check)
 //   tail: secret                  (keep the test code out of the Test input tab: it gives the answer away)
 //   finding: what was learned     (cases: shown in the notes of later steps)
 //
@@ -25,12 +27,13 @@
 //   ## debrief       markdown shown once the level is solved
 //   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
-import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp8";
+import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp9";
 import { runExamples } from "./breakpoint-examples.mjs";
 import { FENCE, attrs } from "./breakpoint-fences.mjs";
 
 // A mixed track has no language of its own: each of its levels says `lang: bash`.
-const LANGS = { python: "python", bash: "bash", powershell: "powershell", hunts: "", cases: "" };
+const LANGS = { python: "python", bash: "bash", powershell: "powershell", warmups: "", hunts: "", cases: "" };
+const KINDS = ["predict", "order", "fill"];
 const fences = (text) => [...text.matchAll(FENCE)].map((m) => ({ ...attrs(m[2]), body: m[3] ?? "" }));
 const inline = (md) => renderMarkdown(md).trim().replace(/^<p>([\s\S]*)<\/p>$/, "$1");
 
@@ -52,7 +55,12 @@ function parseLevel(chunk, track, trackLang) {
   const parts = body.slice(firstSection).split(/^## (\w+)[ \t]*$/m);
   for (let i = 1; i < parts.length; i += 2) sections[parts[i].toLowerCase()] = parts[i + 1].trim();
   const fail = (msg) => { throw new Error(`${id}: ${msg}`); };
-  for (const need of ["brief", "starter", "solution", "hints", "check"]) if (!sections[need]) fail(`missing ## ${need}`);
+  const kind = meta.kind || "";
+  if (kind && !KINDS.includes(kind)) fail(`unknown kind ${kind}`);
+  const puzzle = kind === "predict" || kind === "order";
+  if (puzzle) sections.check ||= "- case main: The script";
+  if (kind === "predict") sections.brief ||= "Read the script. Then type **exactly** what it prints, one line for each line of output.";
+  for (const need of ["brief", ...(puzzle ? [] : ["starter"]), "solution", "hints", "check"]) if (!sections[need]) fail(`missing ## ${need}`);
 
   const langs = trackLang ? [trackLang] : meta.lang === "any" ? ["python", "bash", "powershell"] : [LANGS[meta.lang] || fail("missing lang")]; const lang = langs[0];
   const all = Object.values(sections).flatMap(fences);
@@ -91,7 +99,7 @@ function parseLevel(chunk, track, trackLang) {
     ...(langs.length > 1 ? { variants: Object.fromEntries(langs.map((l) => [l, { starter: code("starter", l), solution: code("solution", l) }])) } : {}),
     ...(meta.tail === "secret" ? { secretTail: true } : {}),
     ...(meta.carry ? { carry: meta.carry } : {}), ...(meta.finding ? { finding: meta.finding } : {}),
-    starter: code("starter"), solution: code("solution"), tail: tails["*"] ?? "",
+    ...(kind ? { kind } : {}), starter: puzzle ? "" : code("starter"), solution: code("solution"), tail: tails["*"] ?? "",
     files, visibleFiles: Object.keys(files).filter((p) => !hiddenFiles.has(p)), require, forbid,
     cases: cases.map((c, i) => ({
       name: c.name, label: c.label, hidden: i > 0, files: caseFiles[c.name] || {}, remove: removed[c.name] || [],
@@ -121,11 +129,25 @@ export function solveLevel(level) {
     delete c.compare;
     if (!c.expect && !Object.keys(c.expectFiles).length) throw new Error(`${level.id} case ${c.name}: the solution printed nothing`);
   }
+  if (level.kind === "order") level.starter = shuffled(level);
   for (const version of versionsOf(level)) {
     const check = grade(version, version.solution);
     if (!check.pass) throw new Error(`${level.id}: the ${version.lang} solution does not pass its own check: ${JSON.stringify(check.problems.concat(check.cases.filter((c) => !c.pass).map((c) => [c.name, c.difference, c.stderr])))}`);
   }
   return level;
+}
+
+// The solution's lines in an order that does not work, and the same one on every build.
+function shuffled(level) {
+  const lines = level.solution.split("\n"); let seed = [...level.id].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) >>> 0;
+  if (lines.some((line) => !line.trim())) throw new Error(`${level.id}: a level to put in order cannot have blank lines`);
+  const random = (n) => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return (seed >>> 8) % n; };
+  for (let tries = 0; tries < 200; tries += 1) {
+    const out = [...lines];
+    for (let i = out.length - 1; i > 0; i -= 1) { const j = random(i + 1); [out[i], out[j]] = [out[j], out[i]]; }
+    if (out.filter((line, i) => line === lines[i]).length <= lines.length / 3 && !grade(level, out.join("\n")).pass) return out.join("\n");
+  }
+  throw new Error(`${level.id}: every order seems to work`);
 }
 
 // A level that takes any language, once per language; every other level just as it is.

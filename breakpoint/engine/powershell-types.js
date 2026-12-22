@@ -1,9 +1,9 @@
 // The slice of .NET that PowerShell scripts reach for: casts, dates and
 // timespans, chars, versions, URIs and IP addresses, and the static classes
 // ([math], [convert], [regex], [Text.Encoding], [BitConverter] and friends).
-import { enumHelper, findType, isExceptionName, makeException } from "./powershell-class.js?v=bp8";
-import { DAYS, MONTHS, HASHES, fromBase64, fromUtf8, pad, toBase64, utf8 } from "./common.js?v=bp8";
-import { PSError, PSHash, PSObj, Ref, ScriptBlock, RegexMatch, asList, collapse, makeObj, netRegex, toNum, toStr, truthy, formatString } from "./powershell.js?v=bp8";
+import { enumHelper, findType, isExceptionName, makeException } from "./powershell-class.js?v=bp9";
+import { DAYS, MONTHS, HASHES, fromBase64, fromUtf8, pad, toBase64, utf8 } from "./common.js?v=bp9";
+import { PSError, PSHash, PSObj, Ref, ScriptBlock, RegexMatch, asList, collapse, makeObj, netRegex, toNum, toStr, truthy, formatString } from "./powershell.js?v=bp9";
 
 /* ---------- chars ---------- */
 export class PSChar {
@@ -302,7 +302,7 @@ function regexStatic(name, args) {
     case "ismatch": return make("", opts(third)).test(text);
     case "match": { const m = make("", opts(third)).exec(text); return m ? asMatch(m) : makeObj([["Success", false], ["Value", ""], ["Groups", []]]); }
     case "matches": return [...text.matchAll(make("g", opts(third)))].map(asMatch);
-    case "replace": { const rep = third; const re = make("g", opts(fourth)); return text.replace(re, (...m) => { const groups = typeof m.at(-1) === "object" ? m.at(-1) : {}; if (rep instanceof ScriptBlock) return toStr(collapse(HOST.interp.invoke(rep, [], { dollar: asMatch(Object.assign(m.slice(0, -2).filter((x) => typeof x !== "object"), { groups })) }))); return toStr(rep).replace(/\$(\d+|\{(\w+)\}|&|\$)/g, (all, g, nm) => (g === "$" ? "$" : g === "&" ? m[0] : nm ? groups?.[nm] ?? all : m[Number(g)] ?? all)); }); }
+    case "replace": { const rep = third; const re = make("g", opts(fourth)); return text.replace(re, (...m) => { const groups = typeof m.at(-1) === "object" ? m.at(-1) : {}; if (rep instanceof ScriptBlock) { const hit = asMatch(Object.assign(m.slice(0, -2).filter((x) => typeof x !== "object"), { groups })); return toStr(collapse(HOST.interp.invoke(rep, [hit], { dollar: hit }))); } return toStr(rep).replace(/\$(\d+|\{(\w+)\}|&|\$)/g, (all, g, nm) => (g === "$" ? "$" : g === "&" ? m[0] : nm ? groups?.[nm] ?? all : m[Number(g)] ?? all)); }); }
     case "split": return text.split(make("", opts(third)));
     case "escape": return text.replace(/[\\*+?|{[()^$.#\s]/g, (c) => (c === " " ? "\\ " : c === "\t" ? "\\t" : c === "\n" ? "\\n" : `\\${c}`));
     case "unescape": return text.replace(/\\(.)/g, "$1");

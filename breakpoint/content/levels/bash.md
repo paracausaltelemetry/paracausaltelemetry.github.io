@@ -1833,11 +1833,126 @@ echo "$suspicious suspicious of $total files"
 - case main: The uploads folder
 - case spaced: Names with spaces
 
+@@@ level sh-54
+title: Fill the disk
+act: 2
+concepts: while loops, $(( ))
+read: bash-loops, bash-arithmetic
+
+## learn
+
+A `for` loop goes through a list. A `while` loop keeps going **for as long as a test is true**.
+
+```bash run
+WATER=10
+while [ "$WATER" -gt 0 ]; do
+  echo "$WATER litres left"
+  WATER=$((WATER - 4))
+done
+echo "empty"
+```
+
+Something inside the loop has to change, or it never ends. Here, `WATER` gets smaller each time. Sums go inside `$(( ))`.
+
+## brief
+
+A log grows by the same amount every day. The script gets two numbers: how much space is free, and how much the log grows in a day.
+
+Print what is left after each day, for as long as another whole day **fits**. For `10 3`:
+
+```text
+day 1: 7 left
+day 2: 4 left
+day 3: 1 left
+full after 3 days
+```
+
+## files
+
+```args case=main
+10
+3
+```
+
+```args case=exact
+8
+4
+```
+
+```args case=never
+2
+5
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+FREE=$1
+GROWTH=$2
+DAY=0
+
+# While FREE is at least GROWTH: take a day's growth away and print what is left.
+
+echo "full after $DAY days"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+FREE=$1
+GROWTH=$2
+DAY=0
+
+while [ "$FREE" -ge "$GROWTH" ]; do
+  FREE=$((FREE - GROWTH))
+  DAY=$((DAY + 1))
+  echo "day $DAY: $FREE left"
+done
+
+echo "full after $DAY days"
+```
+
+## hints
+
+- "At least" is `-ge`, so the loop starts `while [ "$FREE" -ge "$GROWTH" ]; do`.
+- Inside, change `FREE` and `DAY` first, then print them.
+- `DAY=$((DAY + 1))` adds one.
+
+## debrief
+
+A full disk stops a server from writing logs, and sometimes from working at all. Attackers know this too: filling a disk is a cheap way to hide.
+
+## check
+
+- case main: 10 free, 3 a day
+- case exact: The last day fits exactly
+- case never: Not even one day fits
+
 @@@ level sh-21
 title: Countdown
 act: 2
 concepts: arithmetic, for (( )), if, %
 read: bash-arithmetic, bash-loops
+
+## learn
+
+A `for` loop can count. Inside `(( ))`, say where to start, when to stop and how to move on.
+
+```bash run
+for ((n = 1; n <= 6; n++)); do
+  if ((n % 3 == 0)); then
+    echo "$n: every third one"
+  else
+    echo "$n"
+  fi
+done
+```
+
+`n++` adds one and `n--` takes one away. `%` gives the remainder of a division, so `n % 3 == 0` is true when 3 divides `n` exactly.
+
+`[[ $x =~ ^[0-9]+$ ]]` is true when `x` is digits from start to end.
 
 ## brief
 
@@ -1912,11 +2027,104 @@ Check the input, then do the work. `(( ))` only handles whole numbers, which is 
 - case word: Not a number
 - exit word 2
 
+@@@ level sh-55
+title: Neat columns
+act: 2
+concepts: printf, while read
+read: bash-basics, bash-loops
+
+## learn
+
+`printf` prints text with gaps in it, and fills each gap from the words that follow. `%s` is for text and `%d` is for a whole number.
+
+```bash run
+printf "%s costs %d\n" tea 2
+printf "%-8s|%4d\n" tea 2
+printf "%-8s|%4d\n" coffee 13
+```
+
+A number sets the width. `%-8s` starts on the left and fills 8 characters. `%4d` is pushed to the right of 4.
+
+`printf` does not start a new line by itself, so end with `\n`.
+
+## brief
+
+`disks.txt` holds a server and how full it is. Print a table: the server on the left in **10** characters, and the number on the right in **3**, followed by a percent sign:
+
+```text
+web01       9%
+db02       81%
+mail01    100%
+```
+
+## files
+
+```file disks.txt
+web01 9
+db02 81
+mail01 100
+```
+
+```file disks.txt case=long
+fileserver 7
+a 55
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+while read -r HOST USED; do
+  echo "$HOST $USED%"
+done < disks.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+while read -r HOST USED; do
+  printf "%-10s%3d%%\n" "$HOST" "$USED"
+done < disks.txt
+```
+
+## hints
+
+- Swap the `echo` for a `printf`.
+- The two gaps are `%-10s` and `%3d`.
+- To print a real percent sign, write it twice: `%%`.
+
+## debrief
+
+Never write `printf "$TEXT"`. If the text has a `%` in it, `printf` will try to fill it. Write `printf "%s\n" "$TEXT"`.
+
+## check
+
+- case main: Three servers
+- case long: A name that fills the column
+
 @@@ level sh-22
 title: Sort the inbox
 act: 2
 concepts: case, glob patterns, counters
 read: bash-tests, bash-loops
+
+## learn
+
+`case` tries patterns from top to bottom and stops at the **first** one that fits. Use `|` between patterns that share an answer.
+
+```bash run
+cats=0
+for pet in Tom.CAT rex.dog kit.cat; do
+  case ${pet,,} in
+    *.cat | *.kitten) ((cats++)) ;;
+    *) echo "not a cat: $pet" ;;
+  esac
+done
+echo "$cats cats"
+```
+
+`${pet,,}` is the value in small letters, so capitals do not matter. `((cats++))` adds one. Put the most particular patterns first.
 
 ## brief
 
@@ -2020,6 +2228,23 @@ act: 2
 concepts: arrays, "${a[@]}", ${#a[@]}
 read: bash-arrays
 
+## learn
+
+An **array** holds many values under one name. `"$@"` is every argument the script was given.
+
+```bash run
+set -- red "dark blue" green
+colours=("$@")
+echo "${#colours[@]} colours, first is ${colours[0]}"
+for i in "${!colours[@]}"; do
+  echo "$i is ${colours[i]}"
+done
+colours+=(pink)
+echo "last is ${colours[-1]}"
+```
+
+`${#colours[@]}` counts the items and `"${!colours[@]}"` gives their numbers, starting at 0. `+=( )` adds one to the end. Keep the double quotes, or `dark blue` splits in two.
+
 ## brief
 
 The script receives host names as arguments. Some contain spaces, so quoting matters. Using an array, print:
@@ -2092,11 +2317,118 @@ echo "reversed: ${joined:1}"
 - case single: Just one
 - case none: No arguments
 
+@@@ level sh-56
+title: One box per name
+act: 2
+concepts: declare -A, associative arrays
+read: bash-arrays
+
+## learn
+
+A normal array counts its items 0, 1, 2. An **associative array** uses names instead. Make one with `declare -A`.
+
+```bash run
+declare -A COUNT
+for PET in cat dog cat; do
+  COUNT[$PET]=$((COUNT[$PET] + 1))
+done
+echo "cats: ${COUNT[cat]}"
+echo "dogs: ${COUNT[dog]}"
+```
+
+A name that has not been used yet counts as 0 in a sum. `"${!COUNT[@]}"` gives you all the names, in no useful order, so sort them.
+
+## brief
+
+Each line of `sizes.txt` is a user and the size of a file they own. Add the sizes up for each user, and print the totals in alphabetical order:
+
+```text
+ana 150
+ben 20
+```
+
+## files
+
+```file sizes.txt
+ben 20
+ana 100
+ana 50
+```
+
+```file sizes.txt case=more
+zoe 5
+cat 1
+zoe 5
+dan 300
+cat 2
+zoe 5
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+declare -A TOTAL
+
+while read -r USER SIZE; do
+  echo "$USER $SIZE"
+done < sizes.txt
+
+for USER in "${!TOTAL[@]}"; do
+  echo "$USER ${TOTAL[$USER]}"
+done | sort
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+declare -A TOTAL
+
+while read -r USER SIZE; do
+  TOTAL[$USER]=$((TOTAL[$USER] + SIZE))
+done < sizes.txt
+
+for USER in "${!TOTAL[@]}"; do
+  echo "$USER ${TOTAL[$USER]}"
+done | sort
+```
+
+## hints
+
+- Only the line inside the first loop needs to change.
+- The new total is the old total plus `SIZE`.
+- `TOTAL[$USER]=$((TOTAL[$USER] + SIZE))`
+
+## debrief
+
+Forget `declare -A` and Bash makes a normal array, where every name counts as 0. All your totals land in one box.
+
+## check
+
+- case main: Two users
+- case more: Three users, mixed up
+
 @@@ level sh-24
 title: Settings file
 act: 2
 concepts: while read, IFS, skipping lines
 read: bash-loops, bash-tests
+
+## learn
+
+To read a line and cut it at the **first** `=`, use these two:
+
+```bash run
+line="colour=red=ish"
+echo "${line%%=*}"
+echo "${line#*=}"
+if [[ $line == colour* ]]; then echo "it is a colour"; fi
+```
+
+`${line%%=*}` cuts from the first `=` to the end, which leaves the name. `${line#*=}` cuts up to the first `=`, which leaves the value.
+
+In `[[ ]]`, `==` can use `*` as a wildcard. `continue` goes straight to the next turn of a loop.
 
 ## brief
 
@@ -2170,11 +2502,116 @@ Reading a file as data is safe. `source app.conf` is not: a line such as `x=$(so
 - case small: An empty value
 - forbid /(^|\s)(source|\.)\s+\S*app\.conf/m: Do not run the settings file. Read it line by line.
 
+@@@ level sh-57
+title: If nothing is given
+act: 2
+concepts: ${1:-default}, [ -z ]
+read: bash-strings, bash-tests
+
+## learn
+
+`${NAME:-value}` gives you the variable, or the value after `:-` if the variable is empty or was never set.
+
+```bash run
+CITY=""
+echo "Weather for ${CITY:-London}"
+CITY=Leeds
+echo "Weather for ${CITY:-London}"
+```
+
+It does not change the variable. To keep the result, store it: `CITY=${CITY:-London}`.
+
+`[ -z "$CITY" ]` is the other way to ask: it is true when the text is empty.
+
+## brief
+
+The script takes a host, a port and a time limit. Only the host is needed. The port is `443` and the limit is `10` if they are not given.
+
+```text
+checking web01 on port 443 for 10s
+```
+
+With no host, print `usage: main.sh HOST [PORT] [SECONDS]` and exit with status 2.
+
+## files
+
+```args case=main
+web01
+```
+
+```args case=all
+db02
+5432
+30
+```
+
+```args case=none
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+HOST=$1
+PORT=$2
+LIMIT=$3
+
+echo "checking $HOST on port $PORT for ${LIMIT}s"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+HOST=$1
+PORT=${2:-443}
+LIMIT=${3:-10}
+
+if [ -z "$HOST" ]; then
+  echo "usage: main.sh HOST [PORT] [SECONDS]"
+  exit 2
+fi
+
+echo "checking $HOST on port $PORT for ${LIMIT}s"
+```
+
+## hints
+
+- `$2` with a default is `${2:-443}`.
+- Check the host before you print: `if [ -z "$HOST" ]; then`.
+- `exit 2` stops the script with that status.
+
+## debrief
+
+`rm -rf "$DIR"/*` with an empty `DIR` means `rm -rf /*`. Checking for an empty variable is not fussiness.
+
+## check
+
+- case main: Only a host
+- case all: All three
+- case none: Nothing at all
+- exit none 2
+
 @@@ level sh-25
 title: Cut and trim
 act: 2
 concepts: ${v##}, ${v%}, ${v/}, substrings
 read: bash-strings
+
+## learn
+
+Bash can cut up text without any other command. `#` cuts from the front and `%` cuts from the back. Doubled, they cut as **much** as they can.
+
+```bash run
+song=music/live/blue.moon.mp3
+echo "${song##*/}"
+echo "${song%/*}"
+name=${song##*/}
+echo "${name%.*} and ${name##*.}"
+echo "${name:0:4} ${name^^}"
+```
+
+`${name:0:4}` is 4 characters, starting at the first. `^^` makes capitals.
 
 ## brief
 
@@ -2248,11 +2685,119 @@ Parameter expansion runs inside Bash, so there is no new process for each line. 
 - case more: A dot in the folder name
 - forbid /\b(basename|dirname|sed|awk|cut|python3?|perl)\b/: Use parameter expansion only.
 
+@@@ level sh-58
+title: Keep it local
+act: 2
+concepts: functions, local, $( )
+read: bash-functions
+
+## learn
+
+Variables in a Bash function are shared with the whole script, unless you mark them `local`.
+
+```bash run
+NAME=ana
+greet() {
+  local NAME=$1
+  echo "hello $NAME"
+}
+greet ben
+echo "still $NAME"
+```
+
+A function hands back text by printing it. Catch that with `$( )`: `TEXT=$(greet ben)`.
+
+## brief
+
+`percent` works out a share, but it breaks the rest of the script by changing `TOTAL`. Finish the function so that it:
+
+- keeps its own variables to itself
+- prints the share as a whole number, such as `25`
+
+Then the script prints:
+
+```text
+web01 25%
+db02 50%
+total is still 200
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+TOTAL=200
+
+percent() {
+  PART=$1
+  TOTAL=$((PART * 100 / TOTAL))
+  echo "$TOTAL"
+}
+
+for ROW in "web01 50" "db02 100"; do
+  read -r HOST COUNT <<< "$ROW"
+  percent "$COUNT"
+  echo "$HOST"
+done
+echo "total is still $TOTAL"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+TOTAL=200
+
+percent() {
+  local PART=$1
+  local SHARE=$((PART * 100 / TOTAL))
+  echo "$SHARE"
+}
+
+for ROW in "web01 50" "db02 100"; do
+  read -r HOST COUNT <<< "$ROW"
+  echo "$HOST $(percent "$COUNT")%"
+done
+echo "total is still $TOTAL"
+```
+
+## hints
+
+- Give the answer a name of its own, such as `SHARE`, and put `local` in front of it.
+- `$(percent "$COUNT")` puts what the function prints into your text.
+
+## debrief
+
+Multiply before you divide. Bash drops the remainder, so `PART / TOTAL * 100` would be 0 every time.
+
+## check
+
+- case main: Two servers and an unharmed total
+- require /\blocal\b/: Use local.
+
 @@@ level sh-26
 title: Did it work?
 act: 2
 concepts: exit status, ||, &&, >&2
 read: bash-errors, bash-functions
+
+## learn
+
+Every command ends with a number: 0 for success, anything else for failure. A function sets its own with `return`.
+
+```bash run
+is_open() {
+  if [[ $1 == shop ]]; then
+    return 0
+  fi
+  echo "$1 is shut" >&2
+  return 1
+}
+is_open shop && echo "go in"
+is_open bank || echo "come back tomorrow"
+```
+
+`&&` runs the next command if the first worked, and `||` runs it if it failed. `>&2` sends a message to **standard error**, the separate channel for problems.
 
 ## brief
 
@@ -2336,6 +2881,72 @@ Other tools rely on your exit status: `cron`, CI jobs and `&&` chains only see t
 - case main: One fine, one empty, one missing
 - case fine: All present
 - exit main 1
+
+@@@ level sh-59
+title: Rush hour
+act: 3
+concepts: cut, sort, uniq -c, pipes
+read: bash-pipes, bash-awk
+
+## brief
+
+`auth.log` has one failed login on each line, starting with the date and time. Count the failures in each **hour**, and print the hours in time order:
+
+```text
+02 4
+09 1
+14 2
+```
+
+Every line is from the same day.
+
+## files
+
+```file auth.log
+2025-03-14 02:10:01 failed root 203.0.113.9
+2025-03-14 02:10:03 failed root 203.0.113.9
+2025-03-14 02:10:04 failed admin 203.0.113.9
+2025-03-14 02:59:59 failed admin 203.0.113.9
+2025-03-14 09:14:40 failed ana 10.0.0.5
+2025-03-14 14:02:12 failed ben 10.0.0.7
+2025-03-14 14:02:50 failed ben 10.0.0.7
+```
+
+```file auth.log case=evening
+2025-03-14 00:00:00 failed 09:00 10.0.0.5
+2025-03-14 21:15:09 failed cat 10.0.0.5
+2025-03-14 23:15:21 failed cat 10.0.0.5
+2025-03-14 23:15:30 failed cat 10.0.0.5
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+cut -c1-10 auth.log
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+cut -c12-13 auth.log | sort | uniq -c | awk '{print $2, $1}'
+```
+
+## hints
+
+- `cut -c12-13` keeps characters 12 and 13. Count along the line: that is the hour.
+- `sort | uniq -c` counts equal lines, but puts the number first.
+- `awk '{print $2, $1}'` swaps the two columns.
+
+## debrief
+
+People log in when they are at work. A pile of failures at two in the morning is worth five minutes of your time, even if every one of them failed.
+
+## check
+
+- case main: A busy night
+- case evening: Midnight, and an odd user name
 
 @@@ level sh-07
 title: Bytes per IP
@@ -2528,6 +3139,176 @@ UID 0 twins (`useradd -o -u 0`) and service accounts quietly given a real shell 
 
 - case main: The suspect server
 - case quiet: A clean server
+
+@@@ level sh-60
+title: Who is new here?
+act: 3
+concepts: comm, sort, process substitution
+read: bash-pipes, linux-accounts
+
+## brief
+
+`monday.txt` and `friday.txt` list the accounts on a server, in no special order. Compare them. Print the new accounts first and then the missing ones, each group in alphabetical order:
+
+```text
++ backup2
+- dan
+```
+
+If nothing changed, print `no changes`.
+
+## files
+
+```file monday.txt
+root
+ana
+dan
+www-data
+```
+
+```file friday.txt
+www-data
+backup2
+ana
+root
+```
+
+```file monday.txt case=many
+eve
+bob
+al
+```
+
+```file friday.txt case=many
+zed
+bobby
+al
+```
+
+```file monday.txt case=same
+root
+ana
+```
+
+```file friday.txt case=same
+ana
+root
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+sort monday.txt > old.txt
+sort friday.txt > new.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+sort monday.txt > old.txt
+sort friday.txt > new.txt
+
+CHANGES=$(
+  comm -13 old.txt new.txt | sed 's/^/+ /'
+  comm -23 old.txt new.txt | sed 's/^/- /'
+)
+echo "${CHANGES:-no changes}"
+```
+
+## hints
+
+- `comm` compares two **sorted** files. It has three columns: only in the first, only in the second, and in both.
+- The options hide columns. `comm -13` leaves only what is new, and `comm -23` leaves only what has gone.
+- `sed 's/^/+ /'` puts `+ ` at the start of each line.
+- Catch it all in a variable, and use `${CHANGES:-no changes}`.
+
+## debrief
+
+An account that nobody remembers making is one of the clearest signs of a break-in. Keep a list from a good day, and this check takes a second.
+
+## check
+
+- case main: One in, one out
+- case many: Names that start the same
+- case same: Same names, different order
+
+@@@ level sh-61
+title: Between the hours
+act: 3
+concepts: awk, comparing text, variables in awk
+read: bash-awk
+
+## brief
+
+The script gets a start and an end time. Print every line of `events.log` from the start up to and **including** the end, then how many there were:
+
+```text
+02:14:09 web01 login root
+02:15:00 web01 new file /tmp/x
+2 events
+```
+
+The time is the first thing on every line.
+
+## files
+
+```file events.log
+02:13:59 web01 backup done
+02:14:09 web01 login root
+02:15:00 web01 new file /tmp/x
+02:15:01 web01 logout root
+09:00:00 db02 login ana
+```
+
+```args case=main
+02:14:00
+02:15:00
+```
+
+```args case=none
+03:00:00
+04:00:00
+```
+
+```args case=wide
+02:15:01
+23:59:59
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+awk '{ print }' events.log
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+awk -v from="$1" -v to="$2" '
+  $1 >= from && $1 <= to { print; n++ }
+  END { print n + 0, "events" }
+' events.log
+```
+
+## hints
+
+- `awk -v from="$1"` hands a Bash variable to awk.
+- Times written like this sort properly as text, so `$1 >= from && $1 <= to` works.
+- Count with `n++`, and print the count in an `END` block. `n + 0` shows 0 when nothing matched.
+
+## debrief
+
+"What happened between 02:14 and 02:20, on every machine?" is most of an investigation. It only works if the clocks agree, so check that first.
+
+## check
+
+- case main: One minute
+- case none: A quiet hour
+- case wide: The rest of the day
 
 @@@ level sh-10
 title: Loose permissions
@@ -3253,6 +4034,189 @@ Name references let a function change the caller's data without global variables
 
 - case main: Two stacks side by side
 
+@@@ level sh-63
+title: Look before you leap
+act: 4
+concepts: dry runs, functions, "$@"
+read: bash-functions, bash-quoting
+
+## brief
+
+A script that deletes things should be able to **show** you what it would do. Write one that removes every `.tmp` file in the `work` folder:
+
+- each deletion goes through a function called `run`
+- normally, `run` does what it is told
+- if the script's first argument is `-n`, `run` only prints `would run:` and the command
+
+At the end, print how many `.tmp` files there were: `2 files`. Some names contain spaces.
+
+## files
+
+```file work/a.tmp
+x
+```
+
+```file "work/old notes.tmp"
+x
+```
+
+```file work/keep.txt
+x
+```
+
+```args case=main
+-n
+```
+
+```args case=real
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+run() {
+  "$@"
+}
+
+rm work/a.tmp
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+DRY=$1
+
+run() {
+  if [[ $DRY == -n ]]; then
+    echo "would run: $*"
+  else
+    "$@"
+  fi
+}
+
+COUNT=0
+for FILE in work/*.tmp; do
+  run rm "$FILE"
+  COUNT=$((COUNT + 1))
+done
+echo "$COUNT files"
+```
+
+```bash tail
+echo "--- left"
+ls work
+```
+
+## hints
+
+- Save the script's `$1` before the function. Inside a function, `$1` means the function's own argument.
+- `"$@"` is every argument, each one kept whole. On a line by itself it runs them as a command.
+- `"$*"` joins them into one piece of text, which is what you want for the message.
+- Loop over `work/*.tmp` and call `run rm "$FILE"`.
+
+## debrief
+
+Many good tools have this: `rsync -n`, `make -n`, `git clean -n`. Use it every time you are about to do something you cannot undo.
+
+## check
+
+- case main: Dry run
+- case real: For real
+
+@@@ level sh-64
+title: Make room
+act: 4
+concepts: rotation, counting down, mv
+read: bash-loops, bash-tests
+
+## brief
+
+Logs are **rotated** so that they do not grow for ever. Write a script that rotates `app.log`, keeping at most `$1` old copies:
+
+- `app.log.1` becomes `app.log.2`, `app.log.2` becomes `app.log.3`, and so on
+- a copy that would go past the limit is deleted
+- `app.log` becomes `app.log.1`, and a new, empty `app.log` is made
+
+Some numbers may be missing. Print nothing.
+
+## files
+
+```file app.log
+today
+```
+
+```file app.log.1
+yesterday
+```
+
+```file app.log.2
+two days ago
+```
+
+```args case=main
+3
+```
+
+```args case=full
+2
+```
+
+```args case=gap
+5
+```
+
+```file app.log.4 case=gap
+four days ago
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+KEEP=$1
+mv app.log app.log.1
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+KEEP=$1
+
+rm -f "app.log.$KEEP"
+for ((N = KEEP - 1; N >= 1; N--)); do
+  if [[ -e app.log.$N ]]; then
+    mv "app.log.$N" "app.log.$((N + 1))"
+  fi
+done
+mv app.log app.log.1
+touch app.log
+```
+
+```bash tail
+for FILE in app.log*; do
+  echo "$FILE: $(cat "$FILE")"
+done
+```
+
+## hints
+
+- Start from the **oldest**. If you move 1 to 2 first, you lose the old 2.
+- Delete number `KEEP` first, then count down from `KEEP - 1` to 1.
+- `[[ -e app.log.$N ]]` checks that a copy exists before you move it.
+
+## debrief
+
+Rotation decides how far back you can look. Many break-ins are found weeks later, so a limit of a few days can mean the answer has already been deleted.
+
+## check
+
+- case main: Room for one more
+- case full: The oldest has to go
+- case gap: A missing number
+
 @@@ level sh-32
 title: Test your script
 act: 4
@@ -3342,6 +4306,84 @@ Forty lines like these are enough to test a real script. For more, look at `bats
 ## check
 
 - case main: Passing, failing and exiting commands
+
+@@@ level sh-62
+title: The one that got in
+act: 3
+concepts: awk arrays, state, order of events
+read: bash-awk, linux-ssh
+
+## brief
+
+Thousands of failed logins are noise. A **success right after** a run of failures is not.
+
+Each line of `logins.txt` is `time address user result`. For each address, count the failures **in a row**. When it succeeds after **3 or more**, print:
+
+```text
+203.0.113.9 got in as admin after 4 failures
+```
+
+A success sets that address's count back to 0.
+
+## files
+
+```file logins.txt
+02:00:01 203.0.113.9 root fail
+02:00:02 203.0.113.9 root fail
+02:00:03 10.0.0.5 ana fail
+02:00:04 203.0.113.9 admin fail
+02:00:05 10.0.0.5 ana ok
+02:00:06 203.0.113.9 admin fail
+02:00:07 203.0.113.9 admin ok
+02:00:08 203.0.113.9 admin ok
+```
+
+```file logins.txt case=resets
+01:00:00 198.51.100.7 ben fail
+01:00:01 198.51.100.7 ben fail
+01:00:02 198.51.100.7 ben ok
+01:00:03 198.51.100.7 ben fail
+01:00:04 198.51.100.7 ben ok
+01:00:05 192.0.2.44 cat fail
+01:00:06 192.0.2.44 cat fail
+01:00:07 192.0.2.44 cat fail
+01:00:08 192.0.2.44 dan ok
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+awk '$4 == "fail" { fails[$2]++ }' logins.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+awk '
+  $4 == "fail" { fails[$2]++ }
+  $4 == "ok" {
+    if (fails[$2] >= 3) print $2, "got in as", $3, "after", fails[$2], "failures"
+    fails[$2] = 0
+  }
+' logins.txt
+```
+
+## hints
+
+- `fails[$2]++` keeps a count for each address. That part is done.
+- Add a second block for `$4 == "ok"`.
+- Inside it, print if the count is 3 or more. Then set the count to 0, whatever it was.
+
+## debrief
+
+This is one of the best detection rules there is. It is quiet, and when it fires, somebody has a password they should not have.
+
+## check
+
+- case main: One attacker, one typing mistake
+- case resets: Counts that start again
 
 @@@ level sh-13
 title: Tamper check
@@ -3607,6 +4649,194 @@ The "first value wins" rule catches people out: appending `PasswordAuthenticatio
 
 - case main: A drifted config
 - case empty: All defaults
+
+@@@ level sh-65
+title: Who can be root?
+act: 5
+concepts: groups, joining files, sort -u
+read: linux-accounts, bash-awk
+
+## brief
+
+Several roads lead to root. From these files, list every account that has one, in alphabetical order, with **all** its reasons joined by commas:
+
+```text
+ana sudo-group
+root uid-0
+svc uid-0,sudo-rule
+```
+
+Give the reasons in this order:
+
+- `uid-0`: the user ID (third field) in `passwd` is 0
+- `sudo-group`: listed as a member of `sudo` or `wheel` in `group` (the fourth field, with commas between names)
+- `sudo-rule`: the account's name is the first word of a line in `sudoers`. Ignore comments, `Defaults`, and lines that start with `%`, which are groups
+
+## files
+
+```file passwd
+root:x:0:0:root:/root:/bin/bash
+ana:x:1000:1000::/home/ana:/bin/bash
+ben:x:1001:1001::/home/ben:/bin/bash
+svc:x:0:1002::/srv:/bin/sh
+```
+
+```file group
+root:x:0:
+sudo:x:27:ana
+staff:x:50:ben,ana
+```
+
+```file sudoers
+# local rules
+Defaults env_reset
+%sudo ALL=(ALL:ALL) ALL
+svc ALL=(ALL) NOPASSWD: ALL
+```
+
+```file passwd case=wheel
+root:x:0:0:root:/root:/bin/bash
+cat:x:1000:0::/home/cat:/bin/bash
+dan:x:1001:1001::/home/dan:/bin/bash
+eve:x:10:1002::/home/eve:/bin/bash
+```
+
+```file group case=wheel
+wheel:x:10:dan,cat
+nosudo:x:28:eve
+```
+
+```file sudoers case=wheel
+#eve ALL=(ALL) ALL
+Defaults:eve !authenticate
+dan ALL=(root) /usr/bin/less
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+awk -F: '$3 == 0 { print $1 }' passwd
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+{
+  awk -F: '$3 == 0 { print $1, 1, "uid-0" }' passwd
+  awk -F: '$1 == "sudo" || $1 == "wheel" { n = split($4, names, ","); for (i = 1; i <= n; i++) print names[i], 2, "sudo-group" }' group
+  awk 'NF && !/^(#|%|Defaults)/ { print $1, 3, "sudo-rule" }' sudoers
+} | sort -u | awk '
+  $1 != last { if (last) print last, why; last = $1; why = $3; next }
+  { why = why "," $3 }
+  END { if (last) print last, why }
+'
+```
+
+## hints
+
+- Make three small lists of `name number reason`, where the number is 1, 2 or 3. Sorting then puts the reasons in order.
+- In awk, `split($4, names, ",")` cuts up the member list.
+- Put the three commands inside `{ }` and pipe the lot into `sort -u`.
+- A last awk joins lines that share a name. Remember the name before, and print it when it changes.
+
+## debrief
+
+`svc` is the worrying one. It is not called root, but with user ID 0 it **is** root. And `dan` may only run `less`, but `less` can open a shell.
+
+## check
+
+- case main: Three roads
+- case wheel: Comments, lookalike groups and user ID 10
+
+@@@ level sh-66
+title: Regular as clockwork
+act: 5
+concepts: beacons, gaps between times, awk arrays
+read: bash-awk, malware-iocs
+
+## brief
+
+Malware often calls home on a timer. Each line of `conn.log` is `seconds destination`, in time order.
+
+For each destination with **at least 4** connections, look at the gaps between them. If the longest gap is no more than **5 seconds** longer than the shortest, print it with the average gap, rounded down:
+
+```text
+203.0.113.50 every 60s (5 connections)
+```
+
+Sort the output.
+
+## files
+
+```file conn.log
+1000 203.0.113.50
+1003 10.0.0.8
+1060 203.0.113.50
+1070 10.0.0.8
+1072 10.0.0.8
+1121 203.0.113.50
+1179 203.0.113.50
+1200 10.0.0.8
+1240 203.0.113.50
+1300 192.0.2.10
+1360 192.0.2.10
+1420 192.0.2.10
+```
+
+```file conn.log case=two
+0 198.51.100.4
+10 192.0.2.77
+300 198.51.100.4
+310 192.0.2.77
+605 198.51.100.4
+610 192.0.2.77
+905 198.51.100.4
+916 192.0.2.77
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+awk '{ count[$2]++ } END { for (d in count) print d, count[d] }' conn.log | sort
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+awk '
+  $2 in last {
+    gap = $1 - last[$2]
+    if (!($2 in min) || gap < min[$2]) min[$2] = gap
+    if (gap > max[$2]) max[$2] = gap
+  }
+  !($2 in first) { first[$2] = $1 }
+  { last[$2] = $1; count[$2]++ }
+  END {
+    for (d in count)
+      if (count[d] >= 4 && max[d] - min[d] <= 5)
+        printf "%s every %ds (%d connections)\n", d, int((last[d] - first[d]) / (count[d] - 1)), count[d]
+  }
+' conn.log | sort
+```
+
+## hints
+
+- Keep the last time for each destination. The gap is this time minus that one.
+- Keep the shortest and longest gap for each destination too.
+- 5 connections have 4 gaps. The average is the last time minus the first, divided by the number of gaps.
+
+## debrief
+
+Better malware adds **jitter**: it waits a random bit longer each time to look less like a machine. That is why the rule allows a few seconds, and why real tools allow far more.
+
+## check
+
+- case main: One beacon among ordinary traffic
+- case two: A gap of exactly 5 and one of 6
 
 @@@ level sh-19
 title: New listeners
@@ -4014,6 +5244,84 @@ Slicing letters out of a string is one of the most common ways to hide a command
 - case second: Plain text mixed in
 - forbid /\b(eval|source)\b/: Do not run the sample. Read it as text.
 
+@@@ level sh-67
+title: Written backwards
+act: 6
+concepts: rev, tr, base64, layers
+read: bash-encoding, malware-static
+
+## brief
+
+Each line of `samples.txt` is `name method text`. The text has been hidden in one of four ways:
+
+- `rev`: written backwards
+- `rot13`: every letter moved 13 places along
+- `b64`: Base64
+- `revb64`: Base64, **then** written backwards
+
+Decode each one. Print the name and the text, and make any address safe to paste by changing `http` to `hxxp`:
+
+```text
+a.js hxxp://bad.example/x
+```
+
+An unknown method prints `name ?`.
+
+## files
+
+```file samples.txt
+a.js rev x/elpmaxe.dab//:ptth
+b.vbs rot13 uggc://onq.rknzcyr/l
+c.ps1 b64 aHR0cDovL2JhZC5leGFtcGxlL3o=
+```
+
+```file samples.txt case=layers
+d.hta revb64 =c3LlxGctFGel5CZhJ2LvoDc0RHa
+e.bat zip UEsDBA
+f.lnk rot13 cbjrefuryy -j uvqqra
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+while read -r NAME METHOD TEXT; do
+  echo "$NAME $TEXT"
+done < samples.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+while read -r NAME METHOD TEXT; do
+  case $METHOD in
+    rev) PLAIN=$(echo "$TEXT" | rev) ;;
+    rot13) PLAIN=$(echo "$TEXT" | tr 'A-Za-z' 'N-ZA-Mn-za-m') ;;
+    b64) PLAIN=$(echo "$TEXT" | base64 -d) ;;
+    revb64) PLAIN=$(echo "$TEXT" | rev | base64 -d) ;;
+    *) PLAIN='?' ;;
+  esac
+  echo "$NAME ${PLAIN//http/hxxp}"
+done < samples.txt
+```
+
+## hints
+
+- A `case` on `$METHOD` keeps the four ways apart.
+- `rev` turns a line round, and `base64 -d` decodes.
+- For rot13, `tr 'A-Za-z' 'N-ZA-Mn-za-m'` swaps the two halves of the alphabet.
+- To undo two layers, take off the **last** one first.
+
+## debrief
+
+A Base64 text that starts with `=` is a giveaway. The `=` belongs at the end, so someone has written it backwards.
+
+## check
+
+- case main: One layer each
+- case layers: Two layers, an unknown one and spaces
+
 @@@ level sh-37
 title: Indicator sheet
 act: 6
@@ -4375,6 +5683,116 @@ printf 'Hello, %s\n' "$name"
 - case empty: No name
 - forbid /\beval\b/: Remove eval entirely.
 
+@@@ level sh-68
+title: Only what you expect
+act: 7
+concepts: input validation, allow lists, =~
+read: bash-tests, vuln-command-injection
+
+## brief
+
+A web page passes a host name and a count to your script, which builds a `ping` command. Check both before you use them.
+
+- `HOST` may have letters, digits, dots and dashes only. It must start with a letter or a digit, and be at most 63 characters long
+- `COUNT` must be a whole number from 1 to 10, with no zeros in front
+
+If both are fine, print `ping -c COUNT -- HOST`. If not, print `refused: host` or `refused: count` (check the host first) and exit with status 1.
+
+## files
+
+```args case=main
+web01.example
+3
+```
+
+```args case=chained
+web01;id
+3
+```
+
+```args case=option
+-f
+3
+```
+
+```args case=lines
+web01
+3
+rm
+```
+
+```args case=count
+web01
+010
+```
+
+```args case=eleven
+web01
+11
+```
+
+```args case=empty
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+HOST=$1
+COUNT=$2
+
+case $HOST in
+  *";"*) echo "refused: host"; exit 1 ;;
+esac
+
+echo "ping -c $COUNT -- $HOST"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+HOST=$1
+COUNT=$2
+
+if [[ ! $HOST =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || ((${#HOST} > 63)); then
+  echo "refused: host"
+  exit 1
+fi
+if [[ ! $COUNT =~ ^([1-9]|10)$ ]]; then
+  echo "refused: count"
+  exit 1
+fi
+
+echo "ping -c $COUNT -- $HOST"
+```
+
+## hints
+
+- Do not list the bad characters: you will miss one. Say what is allowed, and refuse the rest.
+- `[[ $HOST =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]` checks the whole name.
+- `${#HOST}` is its length.
+- The numbers 1 to 10 are `^([1-9]|10)$`.
+
+## debrief
+
+`-f` has no strange characters in it, but `ping` would read it as an option. That is why the first character has its own rule, and why `--` is there as well.
+
+## check
+
+- case main: A good request
+- case chained: A second command
+- case option: A name that is really an option
+- case lines: An extra argument
+- case count: Zeros in front
+- case eleven: One too many
+- case empty: Nothing at all
+- exit chained 1
+- exit option 1
+- exit count 1
+- exit eleven 1
+- exit empty 1
+
 @@@ level sh-18
 title: Safe temp files
 act: 7
@@ -4449,6 +5867,111 @@ Predictable temp names (CWE-377) have given local attackers root more than once,
 - require /mktemp/: Create the working file with mktemp.
 - require /trap\s/: Clean up with trap ... EXIT.
 - forbid /\/tmp\/report/: Do not use the fixed name /tmp/report.txt.
+
+@@@ level sh-69
+title: Against the baseline
+act: 7
+concepts: comparing settings, associative arrays, reports
+read: bash-arrays, bash-loops
+
+## brief
+
+`baseline.txt` says how a server's kernel settings should be. `current.txt` says how they are. Both use `name = value`, with any amount of space round the `=`, and may have `#` comments and blank lines. If a setting appears twice in `current.txt`, the **last** one counts.
+
+For each setting in the baseline, in its order, print one of:
+
+```text
+PASS net.ipv4.ip_forward
+FAIL kernel.randomize_va_space is 0, should be 2
+MISSING kernel.kptr_restrict, should be 1
+```
+
+Finish with `1 of 3 correct`. Exit with status 1 if anything is wrong.
+
+## files
+
+```file baseline.txt
+# agreed in January
+net.ipv4.ip_forward = 0
+kernel.randomize_va_space = 2
+
+kernel.kptr_restrict = 1
+```
+
+```file current.txt
+kernel.randomize_va_space=0
+net.ipv4.ip_forward   =   0
+vm.swappiness = 60
+```
+
+```file current.txt case=good
+net.ipv4.ip_forward = 1
+kernel.kptr_restrict=1
+# net.ipv4.ip_forward = 1
+kernel.randomize_va_space = 2
+net.ipv4.ip_forward = 0
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+declare -A CURRENT
+
+while IFS='=' read -r NAME VALUE; do
+  CURRENT[$NAME]=$VALUE
+done < current.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+declare -A CURRENT
+
+clean() {
+  sed 's/#.*//; s/[[:space:]]//g; /^$/d' "$1"
+}
+
+while IFS='=' read -r NAME VALUE; do
+  CURRENT[$NAME]=$VALUE
+done < <(clean current.txt)
+
+GOOD=0
+TOTAL=0
+while IFS='=' read -r NAME WANT; do
+  TOTAL=$((TOTAL + 1))
+  HAVE=${CURRENT[$NAME]}
+  if [[ -z $HAVE ]]; then
+    echo "MISSING $NAME, should be $WANT"
+  elif [[ $HAVE == "$WANT" ]]; then
+    echo "PASS $NAME"
+    GOOD=$((GOOD + 1))
+  else
+    echo "FAIL $NAME is $HAVE, should be $WANT"
+  fi
+done < <(clean baseline.txt)
+
+echo "$GOOD of $TOTAL correct"
+[[ $GOOD -eq $TOTAL ]]
+```
+
+## hints
+
+- Clean both files the same way first. `sed` can drop comments, spaces and blank lines in one go.
+- `done < <(clean current.txt)` reads from a command, and keeps your variables. A pipe into `while` would lose them.
+- Storing a setting twice keeps the last one, which is the rule you want.
+- The status of the last command is the status of the script.
+
+## debrief
+
+This is what configuration scanners do, with a longer list. Run it every night, and you find out about a weakened server before somebody else does.
+
+## check
+
+- case main: One of each
+- case good: Set twice, and set in a comment
+- exit main 1
 
 @@@ level sh-20
 title: Persistence hunt

@@ -2,9 +2,10 @@
 // go, the test lab's fields, moving progress between browsers, and the case
 // report. Kept apart from breakpoint-page.js so tests/breakpoint can run them.
 
-const LEVEL_ID = /^(py|sh|ps|bh|iv)-\d+$/;
-const CODE_KEY = /^(py|sh|ps|bh|iv)-\d+(:(python|bash|powershell))?$/;
-const NOTE_KEY = /^((py|sh|ps|bh)-\d+|case-\d+)$/;
+const LEVEL_ID = /^(wu|py|sh|ps|bh|iv)-\d+$/;
+const CODE_KEY = /^((wu|py|sh|ps|bh|iv)-\d+(:(python|bash|powershell))?|play:(python|bash|powershell))$/;
+const NOTE_KEY = /^((wu|py|sh|ps|bh)-\d+|case-\d+|play)$/;
+const DAY = /^\d{4}-\d\d-\d\d$/;
 const REVISIT_AFTER = 21 * 24 * 60 * 60 * 1000;
 
 // Solved with help, or solved three weeks ago or more.
@@ -55,8 +56,72 @@ export function nextOnLine(steps, at, line) {
   return -1;
 }
 
+/* ---------- warm-ups ---------- */
+// Trailing spaces, and blank lines at either end, never decide an answer (as in engine/check.js).
+export const tidy = (text = "") => text.replace(/\r\n?/g, "\n").split("\n").map((line) => line.replace(/\s+$/, "")).join("\n").replace(/^\n+|\n+$/g, "");
+// Which line of a typed answer goes wrong first, without giving the right one away. 0 if it is right.
+export function firstWrongLine(expected, answer) {
+  const a = tidy(expected).split("\n"); const b = tidy(answer).split("\n");
+  for (let i = 0; i < Math.max(a.length, b.length); i += 1) if (a[i] !== b[i]) return i + 1;
+  return 0;
+}
+// A saved order is only used if it still has the level's own lines in it.
+export const sameLines = (a, b) => a.split("\n").sort().join("\n") === b.split("\n").sort().join("\n");
+
+/* ---------- the playground ---------- */
+export const cleanPlay = (play) => ({
+  files: (Array.isArray(play?.files) ? play.files : []).filter((f) => f && typeof f.name === "string" && typeof f.text === "string").map(({ name, text }) => ({ name, text })),
+  args: typeof play?.args === "string" ? play.args : "", stdin: typeof play?.stdin === "string" ? play.stdin : ""
+});
+export const playCase = ({ files, args, stdin }) => ({
+  name: "main", label: "", args: args === "" ? [] : args.replace(/\n$/, "").split("\n"), stdin: stdin && !stdin.endsWith("\n") ? `${stdin}\n` : stdin,
+  files: Object.fromEntries(files.filter((f) => f.name.trim()).map((f) => [f.name.trim(), { text: f.text }]))
+});
+
+/* ---------- days, today's level and milestones ---------- */
+// A day in the player's own time zone, as 2025-03-14.
+export const dayKey = (at = Date.now()) => { const d = new Date(at); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-"); };
+// Middays, so a clock change never skips or repeats a day.
+export const dayBefore = (day, n = 1) => { const [y, m, d] = day.split("-").map(Number); return dayKey(new Date(y, m - 1, d - n, 12).getTime()); };
+// Days in a row with something solved. A streak is still alive if the last day was yesterday.
+export function streak(days, today = dayKey()) {
+  let day = days[today] ? today : dayBefore(today); let n = 0;
+  while (days[day]) { n += 1; day = dayBefore(day); }
+  return n;
+}
+export function longestStreak(days) {
+  let best = 0;
+  for (const day of Object.keys(days)) if (!days[dayBefore(day)]) { let n = 0; for (let d = day; days[d]; d = dayBefore(d, -1)) n += 1; best = Math.max(best, n); }
+  return best;
+}
+// The same pick all day for the same choices.
+export function pickFor(day, ids) {
+  let h = 2166136261; for (const c of day) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return ids.length ? ids[h % ids.length] : null;
+}
+// tracks: [{ id, unit, levels: [{ id, act }] }]
+export function milestones(tracks, solved, days) {
+  const all = Object.keys(solved); const count = (id) => tracks.find((t) => t.id === id)?.levels.filter((l) => solved[l.id]).length ?? 0;
+  const alone = all.filter((id) => !solved[id].assisted).length;
+  const languages = ["python", "bash", "powershell"];
+  const actDone = (t, act) => { const levels = t.levels.filter((l) => l.act === act); return levels.length > 0 && levels.every((l) => solved[l.id]); };
+  const closed = tracks.filter((t) => t.unit).reduce((n, t) => n + [...new Set(t.levels.map((l) => l.act))].filter((act) => actDone(t, act)).length, 0);
+  return [
+    ["First light", "Solve your first level", all.length, 1],
+    ["Warmed up", "Solve 15 warm-ups", count("warmups"), 15],
+    ["First shift done", "Finish Act 1 in any language", Math.max(0, ...languages.map((id) => { const t = tracks.find((x) => x.id === id); return t ? Number(actDone(t, 1)) : 0; })), 1],
+    ["Three tongues", "Solve 5 levels in each language", Math.min(...languages.map((id) => Math.min(5, count(id)))), 5],
+    ["Under your own steam", "Solve 50 levels without the solution", alone, 50],
+    ["Exterminator", "Fix 10 bug hunts", count("hunts"), 10],
+    ["Case closed", "Finish an investigation", closed, 1],
+    ["Every day counts", "Solve something 7 days in a row", longestStreak(days), 7],
+    ["Century", "Solve 100 levels", all.length, 100],
+    ["Paracausal", "Solve 250 levels", all.length, 250]
+  ].map(([name, text, now, goal]) => ({ name, text, now: Math.min(now, goal), goal, done: now >= goal }));
+}
+
 /* ---------- moving progress to another browser ---------- */
-export const backup = (state) => ({ app: "breakpoint", version: 1, saved: new Date().toISOString(), solved: state.solved, code: state.code, notes: state.notes, hints: state.hints, assisted: state.assisted });
+export const backup = (state) => ({ app: "breakpoint", version: 1, saved: new Date().toISOString(), solved: state.solved, code: state.code, notes: state.notes, hints: state.hints, assisted: state.assisted, days: state.days, ...(state.play ? { play: state.play } : {}) });
 
 // Adds a saved file to this browser's progress. Anything already here is kept;
 // returns how many levels were newly solved. Throws if it is not a backup.
@@ -76,6 +141,8 @@ export function mergeBackup(state, data) {
   for (const [k, text] of entries("notes", NOTE_KEY)) if (typeof text === "string") state.notes[k] ||= text;
   for (const [id, n] of entries("hints", LEVEL_ID)) if (Number.isInteger(n) && n > 0) state.hints[id] = Math.max(state.hints[id] || 0, n);
   for (const [id, on] of entries("assisted", LEVEL_ID)) if (on === true) state.assisted[id] ??= true;
+  for (const [day, n] of entries("days", DAY)) if (Number.isInteger(n) && n > 0) (state.days ??= {})[day] = Math.max(state.days[day] || 0, n);
+  if (!state.play && isObject(data.play)) state.play = cleanPlay(data.play);
   return added;
 }
 

@@ -1,7 +1,7 @@
 // The homepage launcher: one panel at a time, with progress read from what
 // Breakpoint and Operation Heatmap already save in this browser. The markup
 // comes from scripts/lib/launcher.mjs and works as plain links without this.
-const DATA = "/breakpoint/launcher.json?v=bp7";
+const DATA = "/breakpoint/launcher.json?v=bp8";
 
 const read = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
