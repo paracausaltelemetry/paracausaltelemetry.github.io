@@ -1,15 +1,15 @@
 // A small Python 3 interpreter: tree-walking, no eval, enough of the language
 // and standard library for the Breakpoint levels. Statements run as JS
 // generators so `yield` works; expressions are plain recursive functions.
-import { Budget, LimitError, Output, VFS, fromUtf8, utf8 } from "./common.js?v=bp9";
-import { PySyntax, parse } from "./python-parser.js?v=bp9";
-import { Trace } from "./python-trace.js?v=bp9";
-import { TraceFull } from "./trace.js?v=bp9";
+import { Budget, LimitError, Output, VFS, fromUtf8, outOfStack, utf8 } from "./common.js?v=bp10";
+import { PySyntax, parse } from "./python-parser.js?v=bp10";
+import { Trace } from "./python-trace.js?v=bp10";
+import { TraceFull } from "./trace.js?v=bp10";
 import {
   EXC, FROZEN, PyBound, PyByteArray, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PySlice, PyTuple,
   binary, callMethod, compare, dictGet, dictHas, dictSet, eq, format, host, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, sortValues, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp9";
-import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp9";
+} from "./python-types.js?v=bp10";
+import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp10";
 
 const BREAK = Symbol("break"); const CONTINUE = Symbol("continue");
 class Returned { constructor(value) { this.value = value; } }
@@ -504,7 +504,7 @@ function* exec(node, scope) {
   I.budget.tick(); I.trace?.step(node, scope, I.output.size);
   try { return yield* run(node, scope); }
   catch (error) {
-    if (error instanceof RangeError && /call stack|recursion/i.test(error.message)) { const e = new PyError(makeExc(EXC.RecursionError, "maximum recursion depth exceeded")); e.line = node.line; throw e; }
+    if (outOfStack(error)) { const e = new PyError(makeExc(EXC.RecursionError, "maximum recursion depth exceeded")); e.line = node.line; throw e; }
     if (error instanceof PyError && !error.line) { error.line = node.line; error.file = I.file; }
     throw error;
   }

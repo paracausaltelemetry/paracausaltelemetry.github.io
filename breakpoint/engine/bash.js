@@ -1,11 +1,11 @@
 // A small Bash: expansion, control flow and builtins. The external commands
 // (grep, sed, awk, sort...) are in bash-tools.js. Nothing here touches a real
 // system; files live in the virtual file system.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp9";
-import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp9";
-import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp9";
-import { BashTrace } from "./bash-trace.js?v=bp9";
-import { TraceFull } from "./trace.js?v=bp9";
+import { Budget, LimitError, Output, VFS, escapeRegex, outOfStack } from "./common.js?v=bp10";
+import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp10";
+import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp10";
+import { BashTrace } from "./bash-trace.js?v=bp10";
+import { TraceFull } from "./trace.js?v=bp10";
 
 class Flow extends Error { constructor(kind, value) { super(kind); this.kind = kind; this.value = value; } }
 class BashError extends Error { constructor(message, code = 1) { super(message); this.code = code; } }
@@ -198,7 +198,7 @@ export class Shell {
     const node = this.vfs.get(path); switch (op) { case "-e": case "-a": return Boolean(node); case "-f": return Boolean(node && !node.dir); case "-d": return Boolean(node?.dir); case "-s": return Boolean(node && (node.dir || node.text.length)); case "-r": case "-O": return Boolean(node && (node.owner === "analyst" || node.mode & 4)); case "-w": return Boolean(node && (node.owner === "analyst" ? node.mode & 0o200 : node.mode & 2)); case "-x": return Boolean(node && node.mode & 0o111); case "-u": return Boolean(node && node.mode & 0o4000); case "-g": return Boolean(node && node.mode & 0o2000); case "-k": return Boolean(node && node.mode & 0o1000); default: return false; }
   }
   unary(op, v) { return op === "-z" ? v === "" : op === "-n" ? v !== "" : op === "-v" ? (() => { const m = /^(\w+)\[(.*)\]$/.exec(v); return this.get(m ? m[1] : v, m ? m[2] : undefined) !== undefined; })() : op === "-t" ? false : this.fileTest(op, v); }
-  numeric(op, a, b, strict) { const n = (v) => { if (strict && !/^\s*[-+]?\d+\s*$/.test(v)) throw new BashError(`${v}: integer expression expected`, 2); return strict ? Number(v) : this.arith(v); }; const [x, y] = [n(a), n(b)]; return { "-eq": x === y, "-ne": x !== y, "-lt": x < y, "-le": x <= y, "-gt": x > y, "-ge": x >= y }[op]; }
+  numeric(op, a, b, strict) { const n = (v) => { if (strict && !/^\s*[-+]?\d+\s*$/.test(v)) throw new BashError(`[: ${v}: integer expression expected`, 2); return strict ? Number(v) : this.arith(v); }; const [x, y] = [n(a), n(b)]; return { "-eq": x === y, "-ne": x !== y, "-lt": x < y, "-le": x <= y, "-gt": x > y, "-ge": x >= y }[op]; }
   cond(node, io) {
     switch (node.op) {
       case "&&": return this.cond(node.left, io) && this.cond(node.right, io); case "||": return this.cond(node.left, io) || this.cond(node.right, io); case "!": return !this.cond(node.value, io);
@@ -212,7 +212,7 @@ export class Shell {
     const a = [...args]; let i = 0; const or = () => { let v = and(); while (a[i] === "-o") { i += 1; const r = and(); v = v || r; } return v; }; const and = () => { let v = not(); while (a[i] === "-a") { i += 1; const r = not(); v = v && r; } return v; };
     const BIN = ["=", "==", "!=", "<", ">", "-eq", "-ne", "-lt", "-le", "-gt", "-ge"];
     const not = () => { if (a[i] === "!" && i + 1 < a.length) { i += 1; return !not(); } if (a[i] === "(" && a.length - i > 2) { i += 1; const v = or(); i += 1; return v; } if (BIN.includes(a[i + 1]) && a[i + 2] !== undefined) { const [x, op, y] = a.slice(i, i + 3); i += 3; return op === "=" || op === "==" ? x === y : op === "!=" ? x !== y : op === "<" ? x < y : op === ">" ? x > y : this.numeric(op, x, y, true); } if (/^-[a-zA-Z]$/.test(a[i] || "") && a[i + 1] !== undefined) { i += 2; return this.unary(a[i - 2], a[i - 1]); } i += 1; return (a[i - 1] ?? "") !== ""; };
-    const v = or(); if (i < a.length) throw new BashError(a.length > 3 ? "[: too many arguments" : `[: ${a[1] ?? a[0]}: binary operator expected`, 2); return v;
+    const v = or(); if (i < a.length) throw new BashError(a.length > 3 ? "[: too many arguments" : a.length === 2 ? `[: ${a[0]}: unary operator expected` : `[: ${a[1] ?? a[0]}: binary operator expected`, 2); return v;
   }
 
   /* ---------- running ---------- */
@@ -267,7 +267,7 @@ export class Shell {
   command(cmd, io) {
     this.budget.tick(); if (cmd.line) this.line = cmd.line;
     try { if (cmd.t === "simple") return this.simple(cmd, io); return this.compound(cmd, cmd.redirs?.length ? this.redirect(cmd.redirs, io) : io); }
-    catch (e) { if (e instanceof BashError) { const status = this.error(io, e.message, e.code); if (e.discard) throw new Flow("discard", 1); return status; } if (e instanceof RangeError && /call stack/i.test(e.message)) throw new LimitError("Stopped: the script recursed too deeply."); throw e; }
+    catch (e) { if (e instanceof BashError) { const status = this.error(io, e.message, e.code); if (e.discard) throw new Flow("discard", 1); return status; } if (outOfStack(e)) throw new LimitError("Stopped: the script recursed too deeply."); throw e; }
   }
   quietly(fn) { this.quiet += 1; try { return fn(); } finally { this.quiet -= 1; } }
   loop(body, io) { // false: stop looping

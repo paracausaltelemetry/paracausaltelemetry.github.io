@@ -6,7 +6,7 @@
 //   ```bash run args="alice,30"            script arguments
 //   ```python run fails                    must stop with an error, which is shown
 //   ```file names.txt                      a file the examples after it can read
-import { RUNNERS } from "../../breakpoint/engine/check.js?v=bp9";
+import { RUNNERS } from "../../breakpoint/engine/check.js?v=bp10";
 import { FENCE, attrs } from "./breakpoint-fences.mjs";
 
 const block = (kind, text) => `\`\`\`${kind}\n${text.replace(/\n+$/, "")}\n\`\`\``;

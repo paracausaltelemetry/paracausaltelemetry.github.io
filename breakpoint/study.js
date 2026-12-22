@@ -68,6 +68,24 @@ export function firstWrongLine(expected, answer) {
 // A saved order is only used if it still has the level's own lines in it.
 export const sameLines = (a, b) => a.split("\n").sort().join("\n") === b.split("\n").sort().join("\n");
 
+/* ---------- brackets and quotes in the editor ---------- */
+const PAIRS = { "(": ")", "[": "]", "{": "}", '"': '"', "'": "'" };
+const countOf = (text, c) => text.split(c).length - 1;
+// What typing a key should do, or null to let it through:
+// { move } steps over the character already there; otherwise replace from..to with text.
+export function pairEdit(text, start, end, key) {
+  const before = text[start - 1] ?? ""; const after = text[end] ?? "";
+  if (key === "Backspace") return start === end && before && PAIRS[before] === after ? { from: start - 1, to: start + 1, text: "", caret: start - 1 } : null;
+  const close = PAIRS[key]; const isQuote = close === key;
+  if (start !== end) return close ? { from: start, to: end, text: key + text.slice(start, end) + close, caret: start + 1, caretEnd: end + 1 } : null;
+  const from = text.lastIndexOf("\n", start - 1) + 1; const to = (text.indexOf("\n", start) + 1 || text.length + 1) - 1; const line = text.slice(from, to); const left = text.slice(from, start);
+  if (/^\s*#/.test(left)) return null; // a comment is prose
+  if (after === key && (isQuote ? countOf(line, key) % 2 === 0 && before !== "\\" : Object.values(PAIRS).includes(key) && countOf(line, key) >= countOf(line, Object.keys(PAIRS).find((k) => PAIRS[k] === key)))) return { move: true };
+  if (!close || (after && !/[\s)\]},;:]/.test(after))) return null;
+  if (isQuote && (countOf(left, key) % 2 === 1 || before === "\\" || before === key || (/\w/.test(before) && !/(?:^|[^\w])[rbfuRBFU]{1,2}$/.test(left)))) return null;
+  return { from: start, to: start, text: key + close, caret: start + 1 };
+}
+
 /* ---------- the playground ---------- */
 export const cleanPlay = (play) => ({
   files: (Array.isArray(play?.files) ? play.files : []).filter((f) => f && typeof f.name === "string" && typeof f.text === "string").map(({ name, text }) => ({ name, text })),

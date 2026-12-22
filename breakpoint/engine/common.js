@@ -4,6 +4,10 @@
 
 export class LimitError extends Error {}
 
+// Too many calls inside each other. Firefox has its own error for it. Compare
+// names only: there is next to no stack left here, and a regex needs some.
+export const outOfStack = (e) => (e instanceof RangeError && e.message.startsWith("Maximum call stack")) || e?.name === "InternalError";
+
 export class Budget {
   constructor(steps = 4_000_000) { this.left = steps; }
   tick(n = 1) {

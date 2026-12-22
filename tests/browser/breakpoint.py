@@ -1,9 +1,11 @@
-"""Breakpoint journeys: test input, practise again, warm-ups, the playground, progress, level search, notes and backup."""
+"""Breakpoint journeys: test input, practise again, warm-ups, the playground, progress, level search, notes and
+backup, results staying on screen, locked links, explained errors and the editor's options."""
 
 from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 from playwright.sync_api import Browser, Page, expect, sync_playwright
@@ -11,6 +13,7 @@ from playwright.sync_api import Browser, Page, expect, sync_playwright
 BASE_URL = os.environ.get("BREAKPOINT_BASE_URL", "http://127.0.0.1:8765").rstrip("/")
 SHOTS = os.environ.get("BREAKPOINT_SHOTS")
 ROOT = Path(__file__).resolve().parents[2]
+SIZES = {"desktop": {"width": 1440, "height": 1000}, "phone": {"width": 390, "height": 844}}
 
 
 def level(track: str, level_id: str) -> dict:
@@ -340,12 +343,15 @@ def check_search_notes_and_backup(browser: Browser) -> None:
     text = Path(report.value.path()).read_text(encoding="utf-8")
     assert step["finding"] in text and "Ask Priya" in text and "~~~~bash" in text
     shot(page, "wide-notes")
+    page.locator("#bp-progress-open").click()
     with page.expect_download() as saved:
         page.locator("#bp-save").click()
     backup = Path(saved.value.path()).read_bytes()
+    page.locator("#bp-progress-close").click()
 
     page.locator('.bp-track[data-track="python"]').click()
     page.locator("#bp-find").fill("regex")
+    expect(page.locator('#map-python [data-level="py-08"]')).to_be_visible()  # by concept, once the track is in
     assert 1 < page.locator("#map-python .bp-level:visible").count() < 54
     fits(page)
     shot(page, "wide-search")
@@ -353,6 +359,8 @@ def check_search_notes_and_backup(browser: Browser) -> None:
     page.locator("#bp-show").select_option("revisit")
     expect(page.locator("#bp-find-none")).to_contain_text("Nothing to revisit")
     page.locator("#bp-show").select_option("all")
+    # With the search cleared, only the act in use is unfolded.
+    assert page.locator("#map-python .bp-act[open]").count() == 1
 
     # An error offers the way to its line.
     page.locator("#bp-input").fill("a = 1\nb = a / 0\n")
@@ -373,20 +381,117 @@ def check_search_notes_and_backup(browser: Browser) -> None:
     context.close()
 
 
+def on_screen(page: Page, selector: str) -> None:
+    """The element is inside the window, clear of the sticky header."""
+    page.wait_for_function(
+        """(s) => { const e = document.querySelector(s); if (!e) return false; const b = e.getBoundingClientRect();
+          return b.height > 0 && b.top >= document.querySelector('.site-header').getBoundingClientRect().bottom && b.bottom <= innerHeight + 1; }""",
+        arg=selector,
+        timeout=3000,
+    )
+
+
+def check_layout_and_guidance(browser: Browser, size: dict, name: str) -> None:
+    context = browser.new_context(viewport=size, reduced_motion="reduce")
+    page = context.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    # Someone new sees the full banner. A failed run lands on screen, is marked, and is explained.
+    page.goto(f"{BASE_URL}/breakpoint/", wait_until="networkidle")
+    expect(page.locator("#bp-start")).to_have_text("Start playing")
+    expect(page.locator(".bp-brief-title")).to_be_visible()
+    page.locator("#bp-input").fill('host = "web01"\nprint(hsot)\n')
+    page.locator("#bp-run").click()
+    expect(page.locator(".bp-explain")).to_contain_text("Did you mean host?")
+    on_screen(page, ".bp-explain")
+    expect(page.locator("#bp-line-mark")).to_have_class("bp-line-mark is-error")
+    fits(page)
+    shot(page, f"{name}-explain")
+    page.get_by_role("link", name="Read about it in the manual").click()
+    expect(tab(page, "README.md")).to_have_attribute("aria-selected", "true")
+    page.locator("#bp-input").fill('host = "web01"\n')
+    expect(page.locator("#bp-line-mark")).to_be_hidden()
+
+    # Three failed checks offer a hint, and a pass puts Next on screen.
+    page.locator("#bp-input").fill('print("one")\nprint("two")\nprint("three")\n')
+    for tries in range(1, 4):
+        page.locator("#bp-check").click()
+        expect(page.locator("#bp-check")).to_be_enabled()
+        expect(page.locator(".bp-nudge")).to_have_count(1 if tries == 3 else 0)
+    page.locator(".bp-compare summary").click()
+    expect(page.locator(".bp-compare .is-in").first).to_contain_text("want")
+    page.get_by_role("button", name="Show hint 1").click()
+    expect(page.locator("#bp-hint-0")).to_be_focused()
+    page.locator("#bp-input").fill(level("python", "py-01")["solution"])
+    page.locator("#bp-check").click()
+    on_screen(page, ".bp-win .bp-check")
+    page.get_by_role("button", name="Next: Name the host").click()
+
+    # Coming back: a slim banner carries on, and a link to a locked level says why it did not open.
+    page.goto(f"{BASE_URL}/404.html")
+    page.goto(f"{BASE_URL}/breakpoint/", wait_until="networkidle")
+    expect(page.locator("#bp-start")).to_have_text("Continue: Name the host")
+    expect(page.locator(".bp-hero .eyebrow")).to_be_hidden()
+    page.locator("#bp-start").click()
+    on_screen(page, ".bp-brief-title")
+    page.goto(f"{BASE_URL}/404.html")
+    page.goto(f"{BASE_URL}/breakpoint/#py-08", wait_until="networkidle")
+    expect(page.locator("#bp-notice")).to_contain_text("“Who knocked?” is locked.")
+    expect(page.locator(".bp-brief-title")).to_have_text("Name the host")
+    fits(page)
+    shot(page, f"{name}-locked")
+    page.get_by_role("button", name="Unlock every level").first.click()
+    expect(page.locator(".bp-brief-title")).to_have_text("Who knocked?")
+    expect(page.locator("#bp-notice")).to_be_hidden()
+    page.locator("#bp-input").fill(level("python", "py-08")["solution"])
+    page.locator("#bp-check").click()
+    expect(page.locator("#bp-start")).to_have_text("Continue: Brute force")
+    page.get_by_role("button", name="Previous level").click()
+    expect(page.locator(".bp-brief-title")).to_have_text("Status report")
+
+    # The editor closes brackets, and its options are kept.
+    editor = page.locator("#bp-input")
+    editor.fill("")
+    editor.focus()
+    page.keyboard.type('print("a")')
+    expect(editor).to_have_value('print("a")')
+    page.keyboard.press("Enter")
+    page.keyboard.type("x = [")
+    page.keyboard.press("Enter")
+    expect(editor).to_have_value('print("a")\nx = [\n    \n]')
+    page.locator("#bp-options-open").click()
+    options = page.get_by_role("dialog", name="Editor options")
+    before = editor.evaluate("e => parseFloat(getComputedStyle(e).fontSize)")
+    options.get_by_label("Large").check()
+    options.get_by_label("Close brackets and quotes as I type").uncheck()
+    fits(page)
+    shot(page, f"{name}-options")
+    options.get_by_role("button", name="Close", exact=True).click()
+    page.reload(wait_until="networkidle")
+    assert editor.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") > before
+    editor.fill("")
+    editor.focus()
+    page.keyboard.type("f(")
+    expect(editor).to_have_value("f(")
+    assert not errors, errors
+    context.close()
+
+
+JOURNEYS = {
+    "practice": lambda b: [check_bug_hunt(b, s, n) for n, s in SIZES.items()] + [check_learning(b, s, n) for n, s in SIZES.items()],
+    "stepping": lambda b: [check_stepping(b, s, n) for n, s in SIZES.items()],
+    "warmups": lambda b: [check_warmups(b, s, n) for n, s in SIZES.items()] + [check_playground_and_progress(b, s, n) for n, s in SIZES.items()],
+    "guidance": lambda b: [check_layout_and_guidance(b, s, n) for n, s in {**SIZES, "laptop": {"width": 1366, "height": 768}}.items()] + [check_search_notes_and_backup(b)],
+}
+
+
 def main() -> None:
+    """Runs every journey, or only those named on the command line."""
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        check_bug_hunt(browser, {"width": 1440, "height": 1000}, "desktop")
-        check_bug_hunt(browser, {"width": 390, "height": 844}, "phone")
-        check_stepping(browser, {"width": 1440, "height": 1000}, "desktop")
-        check_learning(browser, {"width": 1440, "height": 1000}, "desktop")
-        check_stepping(browser, {"width": 390, "height": 844}, "phone")
-        check_learning(browser, {"width": 390, "height": 844}, "phone")
-        check_warmups(browser, {"width": 1440, "height": 1000}, "desktop")
-        check_warmups(browser, {"width": 390, "height": 844}, "phone")
-        check_playground_and_progress(browser, {"width": 1440, "height": 1000}, "desktop")
-        check_playground_and_progress(browser, {"width": 390, "height": 844}, "phone")
-        check_search_notes_and_backup(browser)
+        for journey in sys.argv[1:] or JOURNEYS:
+            JOURNEYS[journey](browser)
         browser.close()
     print("Breakpoint journeys passed")
 

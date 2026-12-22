@@ -1,7 +1,7 @@
 // Python modules for reading binary data: struct, zlib (inflate and checksums)
 // and contextlib. Kept apart from python-modules.js, which registers them.
-import { EXC, PyBytes, PyClass, PyError, PyFloat, PyIter, PyNative, PyObj, PyTuple, isInt, makeExc, norm, raise, toNum, truthy, typeName } from "./python-types.js?v=bp9";
-import { advance, call, native, toList } from "./python.js?v=bp9";
+import { EXC, PyBytes, PyClass, PyError, PyFloat, PyIter, PyNative, PyObj, PyTuple, isInt, makeExc, norm, raise, toNum, truthy, typeName } from "./python-types.js?v=bp10";
+import { advance, call, native, toList } from "./python.js?v=bp10";
 
 const bytesIn = (v) => (v instanceof PyBytes ? v.b : raise("TypeError", `a bytes-like object is required, not '${typeName(v)}'`));
 

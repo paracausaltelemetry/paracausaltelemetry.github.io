@@ -1,9 +1,9 @@
 // Runs a player's code against a level's cases and grades it. The same module
 // runs in the page's worker and in the Node tests, so a level passes in the
 // browser exactly when it passes in CI.
-import { runPython } from "./python.js?v=bp9";
-import { runBash } from "./bash.js?v=bp9";
-import { runPowerShell } from "./powershell.js?v=bp9";
+import { runPython } from "./python.js?v=bp10";
+import { runBash } from "./bash.js?v=bp10";
+import { runPowerShell } from "./powershell.js?v=bp10";
 
 export const RUNNERS = { python: runPython, bash: runBash, powershell: runPowerShell };
 

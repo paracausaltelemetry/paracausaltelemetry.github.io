@@ -26,8 +26,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "bp9";
-const JS_V = "bp11";
+const CSS_V = "bp10";
+const JS_V = "bp12";
 const DATA_V = "bp10";
 
 const esc = (value = "") => String(value)
@@ -146,19 +146,18 @@ const hero = ({ eyebrow, title, copy, actions = "" }) => `<section class="page-h
 
 /* ---------- the game page ---------- */
 const KIND_NAMES = { predict: "Predict", order: "Order", fill: "Fill in" };
-const KIND_WORDS = { predict: "predict read output", order: "order lines arrange", fill: "fill in the gap" };
-const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-find="${esc([level.title, ...level.concepts, ...level.read.flatMap((id) => [id, sectionById.get(id).title]), track.open ? LANG[level.lang].name : "", KIND_WORDS[level.kind] ?? ""].join(" ").trim().toLowerCase())}" data-index="${index}"><span class="bp-level-num">${String(track.unit ? track.levels.slice(0, index + 1).filter((l) => l.act === level.act).length : index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(level.kind ? KIND_NAMES[level.kind] : LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
+const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-index="${index}"><span class="bp-level-num">${String(track.unit ? track.levels.slice(0, index + 1).filter((l) => l.act === level.act).length : index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(level.kind ? KIND_NAMES[level.kind] : LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
 const trackMap = (track) => {
   const byAct = new Map();
   track.levels.forEach((level, i) => { if (!byAct.has(level.act)) byAct.set(level.act, []); byAct.get(level.act).push([level, i]); });
   return `<section class="bp-map" id="map-${track.id}" data-track="${track.id}"${track.open ? " data-open-track" : ""}${track.unit ? ` data-unit="${track.unit}"` : ""} aria-labelledby="map-${track.id}-title"${track.id === "python" ? "" : " hidden"}>
             <h2 class="bp-visually-hidden" id="map-${track.id}-title">${esc(track.name)} levels</h2>
-            ${[...byAct].map(([act, list]) => `<div class="bp-act" data-act="${act}">
-              <h3 class="bp-act-title"><span>${track.unit || "Act"} ${act}</span> ${esc((track.acts || ACTS)[act] || "")}</h3>
+            ${[...byAct].map(([act, list]) => `<details class="bp-act" data-act="${act}">
+              <summary class="bp-act-head"><h3 class="bp-act-title"><span>${track.unit || "Act"} ${act}</span> ${esc((track.acts || ACTS)[act] || "")}</h3><span class="bp-act-count">${list.length}</span></summary>
               <ol class="bp-levels" start="${track.unit ? 1 : list[0][1] + 1}">
                 ${list.map(([level, i]) => levelButton(track, level, i)).join("\n                ")}
               </ol>
-            </div>`).join("\n            ")}
+            </details>`).join("\n            ")}
           </section>`;
 };
 
@@ -178,7 +177,7 @@ const gamePage = () => {
           eyebrow: "Coding game",
           title: "Breakpoint",
           copy: `${totalLevels} security scripting challenges in Python, Bash and PowerShell. Everything runs in your browser.`,
-          actions: `<p class="bp-hero-actions"><a class="action primary" href="#bp-game">Start playing</a> <a class="action secondary" href="/breakpoint/manual/">Field manual</a></p>`
+          actions: `<p class="bp-hero-actions"><a class="action primary" id="bp-start" href="#bp-game">Start playing</a> <a class="action secondary" href="/breakpoint/manual/">Field manual</a></p>`
         })}
         <section class="bp-game" id="bp-game" aria-label="Breakpoint game">
           <div class="bp-tracks" role="group" aria-label="Choose a track">
@@ -192,6 +191,17 @@ const gamePage = () => {
           <dialog class="bp-dialog" id="bp-progress" aria-labelledby="bp-progress-title">
             <div class="bp-dialog-head"><h2 id="bp-progress-title">Your progress</h2><button type="button" class="bp-button" id="bp-progress-close">Close</button></div>
             <div id="bp-progress-body"></div>
+            <h3>Keep it safe</h3>
+            <p class="bp-file-note">Progress stays in this browser. Save it to a file to move it to another one.</p>
+            <p class="bp-lab-actions"><button type="button" class="bp-button" id="bp-save">Save to a file</button> <button type="button" class="bp-button" id="bp-load">Load a file</button> <span class="bp-file-note" id="bp-backup-status" role="status"></span></p>
+            <input type="file" id="bp-load-file" accept=".json,application/json" aria-label="Progress file" hidden />
+          </dialog>
+          <dialog class="bp-dialog is-narrow" id="bp-options" aria-labelledby="bp-options-title">
+            <div class="bp-dialog-head"><h2 id="bp-options-title">Editor options</h2><button type="button" class="bp-button" id="bp-options-close">Close</button></div>
+            <fieldset class="bp-option"><legend>Text size</legend>${["Small", "Normal", "Large"].map((name) => `<label><input type="radio" name="bp-size" value="${name.toLowerCase()}"${name === "Normal" ? " checked" : ""} /> ${name}</label>`).join("")}</fieldset>
+            <p class="bp-option"><label><input type="checkbox" id="bp-pairs" checked /> Close brackets and quotes as I type</label></p>
+            <h3>Keys</h3>
+            <dl class="bp-keys">${[["Ctrl+Enter", "Run"], ["Ctrl+Shift+Enter", "Check"], ["Tab, Shift+Tab", "Indent, or take it back"], ["Ctrl+/", "Turn lines into comments, or back"], ["Esc, then Tab", "Leave the editor"], ["Ctrl+Z", "Undo, even after Reset"]].map(([keys, does]) => `<div><dt><kbd>${keys}</kbd></dt><dd>${does}</dd></div>`).join("")}</dl>
           </dialog>
           <div class="bp-board" id="bp-board">
             <button type="button" class="bp-map-toggle" id="bp-map-toggle" aria-controls="bp-maps" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span>Levels</span><span class="bp-map-at" id="bp-map-at"></span></button>
@@ -206,15 +216,14 @@ const gamePage = () => {
               <p class="bp-map-note" id="bp-find-none" role="status" hidden></p>
               ${tracks.map(trackMap).join("\n              ")}
               <p class="bp-map-note" id="bp-map-note">Levels unlock in order. <button type="button" class="bp-link-button" id="bp-unlock">Unlock every level</button></p>
-              <p class="bp-map-note">Progress stays in this browser. <button type="button" class="bp-link-button" id="bp-save">Save it to a file</button> or <button type="button" class="bp-link-button" id="bp-load">load one</button>. <span id="bp-backup-status" role="status"></span></p>
-              <input type="file" id="bp-load-file" accept=".json,application/json" aria-label="Progress file" hidden />
             </nav>
             <div class="bp-workspace" id="bp-workspace" hidden>
               <section class="bp-panel bp-side" aria-label="Level information">
+                <div class="bp-notice" id="bp-notice" role="status" hidden></div>
                 <div class="bp-tabs" role="tablist" aria-label="Level information" id="bp-side-tabs"></div>
                 <div class="bp-side-body" id="bp-side-body"></div>
               </section>
-              <section class="bp-panel bp-edit" aria-label="Editor and output">
+              <section class="bp-panel bp-edit" id="bp-edit" aria-label="Editor and output">
                 <div class="bp-edit-bar">
                   <span class="bp-file" id="bp-file">main.py</span>
                   <span class="bp-langs" id="bp-langs" role="group" aria-label="Language" hidden>${Object.entries(LANG).map(([id, l]) => `<button type="button" class="bp-lang" data-lang="${id}" aria-pressed="false">${l.name}</button>`).join("")}</span>
@@ -235,8 +244,8 @@ const gamePage = () => {
                   </div>
                 </div>
                 <div class="bp-puzzle" id="bp-puzzle" hidden></div>
-                <p class="bp-editor-help" id="bp-editor-help">Tab indents. Press Esc, then Tab, to leave the editor. Ctrl+Enter runs, Ctrl+Shift+Enter checks.</p>
-                <div class="bp-console-head"><span id="bp-console-title">Output</span><span class="bp-status" id="bp-status" role="status" aria-live="polite"></span></div>
+                <div class="bp-editor-foot"><p class="bp-editor-help" id="bp-editor-help">Tab indents. Press Esc, then Tab, to leave the editor. Ctrl+Enter runs, Ctrl+Shift+Enter checks.</p><button type="button" class="bp-link-button" id="bp-options-open">Options</button></div>
+                <div class="bp-console-head" id="bp-console-head"><span id="bp-console-title">Output</span><span class="bp-status" id="bp-status" role="status" aria-live="polite"></span></div>
                 <div class="bp-console" id="bp-console" tabindex="0" aria-label="Output"><p class="bp-console-empty">Press Run to see what your script prints.</p></div>
               </section>
             </div>

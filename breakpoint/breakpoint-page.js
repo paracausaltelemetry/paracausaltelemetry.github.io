@@ -8,7 +8,7 @@ import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
 import { highlightAllIn, highlightElement } from "../js/highlight.js?v=bp2";
-import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, longestStreak, mergeBackup, milestones, nextOnLine, noteKey, pickFor, playCase, sameLines, solvedEntry, stepVariables, streak, worthRevisiting } from "./study.js?v=bp10";
+import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, longestStreak, mergeBackup, milestones, nextOnLine, noteKey, pickFor, playCase, pairEdit, sameLines, solvedEntry, stepVariables, streak, tidy, worthRevisiting } from "./study.js?v=bp11";
 
 const DATA_V = document.querySelector("script[data-data-version]")?.dataset.dataVersion || "1";
 const TRACK_OF = { wu: "warmups", pl: "play", py: "python", sh: "bash", ps: "powershell", bh: "hunts", iv: "cases" };
@@ -80,9 +80,12 @@ const els = {
   run: $("bp-run"), step: $("bp-step"), lineMark: $("bp-line-mark"), check: $("bp-check"), reset: $("bp-reset"), hint: $("bp-hint"),
   board: $("bp-board"), mapToggle: $("bp-map-toggle"), maps: $("bp-maps"), mapAt: $("bp-map-at"),
   console: $("bp-console"), consoleTitle: $("bp-console-title"), status: $("bp-status"), langs: $("bp-langs"), unlock: $("bp-unlock"),
-  puzzle: $("bp-puzzle"), find: $("bp-find"), show: $("bp-show"), findNone: $("bp-find-none"), backupStatus: $("bp-backup-status")
+  edit: $("bp-edit"), notice: $("bp-notice"), consoleHead: $("bp-console-head"), start: $("bp-start"), puzzle: $("bp-puzzle"), find: $("bp-find"), show: $("bp-show"), findNone: $("bp-find-none"), backupStatus: $("bp-backup-status")
 };
 let current = null; // { track, level, index }
+const stacked = matchMedia("(max-width: 1100px)"); // the brief sits above the editor, not beside it
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const scrollTo = (node) => node.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
 
 /* ---------- small DOM helpers ---------- */
 const make = (tag, props = {}, ...children) => {
@@ -99,6 +102,7 @@ const make = (tag, props = {}, ...children) => {
 };
 // replaceChildren would print "null" for a missing optional part
 const fill = (node, ...children) => node.replaceChildren(...children.filter(Boolean));
+const withCode = (text) => text.split("`").map((part, i) => (i % 2 ? make("code", { text: part }) : part));
 const setStatus = (text, kind = "") => { els.status.textContent = text; els.status.dataset.kind = kind; };
 
 /* ---------- unlocking and the map ---------- */
@@ -114,10 +118,12 @@ const refreshProgress = () => {
   }
   els.unlock.textContent = state.unlocked ? "Lock levels again" : "Unlock every level";
 };
+const KIND_WORDS = { predict: "predict read output", order: "order lines arrange", fill: "fill in the gap" };
 const refreshMap = (track) => {
   for (const link of document.querySelectorAll(`#map-${track.track} [data-level]`)) {
     const index = Number(link.dataset.index); const id = link.dataset.level;
-    const open = isUnlocked(track, index); const solved = state.solved[id];
+    const open = isUnlocked(track, index); const solved = state.solved[id]; const level = track.levels[index];
+    link.dataset.find ??= [level.title, ...level.concepts, ...level.read.flatMap((r) => [r.id, r.title]), track.open ? level.langName : "", KIND_WORDS[level.kind] ?? ""].join(" ").toLowerCase(); // what the search looks through
     link.classList.toggle("is-locked", !open);
     link.classList.toggle("is-solved", Boolean(solved));
     link.classList.toggle("is-current", current?.level.id === id);
@@ -127,9 +133,15 @@ const refreshMap = (track) => {
     label.textContent = solved ? (solved.assisted ? "Solved with help" : "Solved") : open ? "" : "Locked";
     link.setAttribute("aria-label", `${track.unit ? `Case ${track.levels[index].act}, step ${stepOf(track, index)}` : `Level ${index + 1}`}: ${link.querySelector(".bp-level-title").textContent}${solved ? ", solved" : open ? "" : ", locked"}`);
   }
+  for (const act of document.querySelectorAll(`#map-${track.track} .bp-act`)) {
+    const links = [...act.querySelectorAll("[data-level]")]; const done = links.filter((l) => state.solved[l.dataset.level]).length;
+    const count = act.querySelector(".bp-act-count"); count.textContent = `${done}/${links.length}`; count.setAttribute("aria-label", `${done} of ${links.length} solved`); count.setAttribute("role", "img");
+    act.classList.toggle("is-done", done === links.length);
+  }
   refreshProgress();
   filterMap();
 };
+const openAct = (map, only = false) => { for (const act of map.querySelectorAll(".bp-act")) { const here = Boolean(act.querySelector(".is-current")); if (here || only) act.open = here; } };
 // The search box and the "Show" list work on the track that is open.
 const filterMap = () => {
   const map = document.querySelector(".bp-map:not([hidden])"); if (!map) return;
@@ -137,10 +149,14 @@ const filterMap = () => {
   for (const link of map.querySelectorAll("[data-level]")) {
     const solved = state.solved[link.dataset.level];
     const wanted = els.show.value === "todo" ? !solved : els.show.value === "revisit" ? worthRevisiting(solved) : true;
-    const hit = wanted && words.every((w) => link.dataset.find.includes(w));
+    const text = link.dataset.find ?? link.textContent.toLowerCase(); // titles only, until the track has loaded
+    const hit = wanted && words.every((w) => text.includes(w));
     link.parentElement.hidden = !hit; if (hit) shown += 1;
   }
-  for (const act of map.querySelectorAll(".bp-act")) act.hidden = !act.querySelector("li:not([hidden])");
+  const filtering = words.length > 0 || els.show.value !== "all";
+  for (const act of map.querySelectorAll(".bp-act")) { act.hidden = !act.querySelector("li:not([hidden])"); if (filtering) act.open = true; }
+  if (!filtering && "filtered" in map.dataset) openAct(map, true); // fold the list up again
+  map.toggleAttribute("data-filtered", filtering);
   els.findNone.hidden = shown > 0;
   els.findNone.textContent = els.show.value === "revisit" && !words.length ? "Nothing to revisit yet. Levels solved with help, or over three weeks ago, show up here." : "No levels match.";
 };
@@ -160,8 +176,21 @@ const selectTrack = async (trackId, { openLevel: levelId = null, focus = false }
   refreshMap(track);
   const wanted = levelId ?? state.open[trackId] ?? null;
   let index = wanted ? track.levels.findIndex((l) => l.id === wanted) : -1;
-  if (index < 0 || !isUnlocked(track, index)) index = levelId ? -1 : firstOpenUnsolved(track);
-  if (index >= 0) openLevel(track, index, { focus });
+  const locked = levelId && index >= 0 && !isUnlocked(track, index) ? index : -1;
+  if (index < 0 || !isUnlocked(track, index)) index = firstOpenUnsolved(track);
+  openLevel(track, index, { focus });
+  if (locked >= 0) showLocked(track, locked);
+};
+// Say why a level did not open, and offer the ways on.
+const showLocked = (track, index) => {
+  const needed = track.levels[index - 1]; let left = 0;
+  for (let i = index - 1; i >= 0 && !isUnlocked(track, i + 1); i -= 1) left += 1;
+  fill(els.notice, make("p", { text: `“${track.levels[index].title}” is locked. Levels open in order: ${left === 1 ? `solve “${needed.title}” first` : `there are ${left} to solve before it`}.` }),
+    make("p", { class: "bp-lab-actions" },
+      isUnlocked(track, index - 1) && current.level.id !== needed.id ? make("button", { type: "button", class: "bp-button", text: `Open “${needed.title}”`, onclick: () => openLevel(track, index - 1, { focus: true }) }) : null,
+      make("button", { type: "button", class: "bp-button", text: "Unlock every level", onclick: () => { state.unlocked = true; save(true); openLevel(track, index, { focus: true }); } })));
+  els.notice.hidden = false;
+  scrollTo(els.workspace);
 };
 // Carry on from the furthest level solved, then go back for any that were skipped.
 const firstOpenUnsolved = (track) => {
@@ -184,7 +213,7 @@ const openLevel = (track, index, { focus = false } = {}) => {
   for (const b of els.langs.children) b.setAttribute("aria-pressed", String(b.dataset.lang === level.lang));
   current = { track, level, index };
   state.open[track.track] = level.id; save();
-  els.workspace.hidden = false;
+  els.workspace.hidden = false; els.notice.hidden = true;
   els.file.textContent = level.file;
   els.highlight.className = `language-${level.lang}`;
   showControls(level);
@@ -196,21 +225,21 @@ const openLevel = (track, index, { focus = false } = {}) => {
   clearConsole();
   updateHintButton();
   setStatus("");
-  refreshMap(track);
+  refreshMap(track); openAct($(`map-${track.track}`) ?? els.maps); paintStart();
   els.mapAt.textContent = track.unit ? `${stepOf(track, index)}/${track.levels.filter((l) => l.act === level.act).length}` : `${index + 1}/${track.levels.length}`;
   closeMap();
   if (location.hash !== `#${level.id}`) history.replaceState(null, "", `#${level.id}`);
-  if (focus) { els.workspace.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); editorFocus().focus({ preventScroll: true }); }
+  if (focus) { scrollTo(els.workspace); (stacked.matches ? els.sideBody.querySelector(".bp-brief-title") : editorFocus()).focus({ preventScroll: true }); } // on a phone, read first: the editor would bring the keyboard up
 };
 const editorFocus = () => (current.level.kind === "predict" ? $("bp-answer") : current.level.kind === "order" ? els.puzzle.querySelector("button:not(:disabled)") : els.input);
 // Each kind of level uses a different part of the editor bar.
 const showControls = (level) => {
-  const { kind } = level; const predict = kind === "predict";
+  const { kind } = level; const predict = kind === "predict"; els.edit.dataset.kind = kind || "code";
   els.run.hidden = predict; els.step.hidden = predict && !finished(level.id);
   els.check.hidden = kind === "free"; els.hint.hidden = kind === "free";
   els.editor.hidden = kind === "order"; els.puzzle.hidden = !["predict", "order"].includes(kind);
   els.input.readOnly = predict; els.input.setAttribute("aria-label", predict ? "The script, read-only" : "Code editor");
-  els.editor.classList.toggle("is-short", predict); els.editor.style.setProperty("--lines", level.solution.split("\n").length);
+  els.editor.classList.toggle("is-short", predict);
   $("bp-editor-help").textContent = predict ? "Ctrl+Enter in the answer box checks it." : kind === "order" ? "Drag a line, or use its arrow buttons. Ctrl+Enter runs, Ctrl+Shift+Enter checks." : `Tab indents. Press Esc, then Tab, to leave the editor. Ctrl+Enter runs${kind === "free" ? "" : ", Ctrl+Shift+Enter checks"}.`;
 };
 
@@ -265,14 +294,15 @@ els.sideTabs.addEventListener("keydown", (event) => {
 });
 
 const stepOf = (track, index) => track.levels.slice(0, index + 1).filter((l) => l.act === track.levels[index].act).length;
-const renderBrief = () => {
+const renderBrief = ({ won = false } = {}) => {
   if (current.level.kind === "free") { renderAbout(); return; }
   const { track, level, index } = current;
   const solved = finished(level.id); const practising = state.practice[level.id];
   const shown = Math.min(state.hints[level.id] || 0, level.hints.length);
   const head = make("header", { class: "bp-brief-head" },
     make("p", { class: "bp-brief-kicker", text: `${track.name}${track.open && !level.kind ? ` · ${level.langName}` : ""} · ${track.unit ? `Step ${stepOf(track, index)} of ${track.levels.filter((l) => l.act === level.act).length}` : `Level ${index + 1} of ${track.levels.length}`} · ${level.kind ? track.acts[level.act] : `${track.unit || "Act"} ${level.act}: ${track.acts[level.act] || ""}`}${level.difficulty === "boss" ? " · Boss" : ""}` }),
-    make("h2", { class: "bp-brief-title", text: level.title }),
+    make("div", { class: "bp-brief-row" }, make("h2", { class: "bp-brief-title", tabindex: "-1", text: level.title }),
+      make("span", { class: "bp-brief-nav" }, [[-1, "Previous", "←"], [1, "Next", "→"]].map(([by, name, mark]) => { const to = track.levels[index + by]; return make("button", { type: "button", class: "bp-button", "aria-label": to ? `${name} level: ${to.title}` : `No ${name.toLowerCase()} level`, title: to?.title, disabled: !to || !isUnlocked(track, index + by), text: mark, onclick: () => openLevel(track, index + by, { focus: true }) }); }))),
     level.concepts.length ? make("ul", { class: "bp-concepts", "aria-label": "Concepts" }, level.concepts.map((c) => make("li", { text: c }))) : null);
   const earlier = track.unit ? track.levels.slice(0, index).filter((l) => l.act === level.act && l.finding) : [];
   const notes = earlier.length ? make("section", { class: "bp-notes", "aria-label": "Case notes" }, make("h3", { text: "Case notes" }), make("ol", {}, earlier.map((l) => make("li", { text: l.finding })))) : null;
@@ -284,7 +314,7 @@ const renderBrief = () => {
   const hints = shown ? make("section", { class: "bp-hints", "aria-label": "Hints" },
     make("h3", { text: "Hints" }),
     make("ol", {}, level.hints.slice(0, shown).map((h, i) => make("li", { html: h, id: `bp-hint-${i}`, tabindex: "-1" })))) : null;
-  const debrief = solved && level.debrief ? make("section", { class: "bp-debrief", "aria-label": "Debrief" }, make("h3", { text: solved.assisted ? "Solved with help" : "Solved" }), make("div", { class: "markdown-body", html: level.debrief })) : null;
+  const debrief = solved && level.debrief && !won ? make("section", { class: "bp-debrief", "aria-label": "Debrief" }, make("h3", { text: solved.assisted ? "Solved with help" : "Solved" }), make("div", { class: "markdown-body", html: level.debrief })) : null;
   const again = solved ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Practise again", onclick: practise }), make("span", { text: solved.assisted ? "Start from the original code. Pass without the solution to clear “with help”." : "Start from the original code. The level stays solved." })) : null;
   const practice = practising ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Stop and restore my code", onclick: stopPractice }), make("span", { text: "You are doing this level again." })) : null;
   fill(els.sideBody, head, practice, notes, learn, task, brief, hints, debrief, again);
@@ -292,7 +322,7 @@ const renderBrief = () => {
 };
 /* ---------- the playground: about, files and input ---------- */
 const renderAbout = () => fill(els.sideBody,
-  make("h2", { class: "bp-brief-title", text: "Playground" }),
+  make("h2", { class: "bp-brief-title", tabindex: "-1", text: "Playground" }),
   make("div", { class: "bp-brief markdown-body" },
     make("p", { text: "Write any script you like. Nothing here is checked, and nothing leaves your browser." }),
     make("ul", {},
@@ -417,13 +447,13 @@ const checkAnswer = () => {
   if (!(state.code[level.id] ?? "").trim()) { fill(els.console, make("p", { class: "bp-verdict", text: "Type what you think the script prints, then press Check." })); setStatus(""); $("bp-answer").focus(); return; }
   if (wrong) {
     const have = state.code[level.id].trim().split("\n").length; const want = level.cases[0].expect.split("\n").length;
-    fill(els.console, make("p", { class: "bp-verdict is-fail", text: `Line ${wrong} is not right yet.` }), have !== want ? make("p", { class: "bp-file-note", text: `The script prints ${lines(want)}. You have ${have}.` }) : make("p", { class: "bp-file-note", text: "Capitals, spaces and full stops all count." }));
-    setStatus(`Line ${wrong} is not right yet`, "fail"); return;
+    fill(els.console, make("p", { class: "bp-verdict is-fail", text: `Line ${wrong} is not right yet.` }), have !== want ? make("p", { class: "bp-file-note", text: `The script prints ${lines(want)}. You have ${have}.` }) : make("p", { class: "bp-file-note", text: "Capitals, spaces and full stops all count." }), nudge());
+    reveal(); setStatus(`Line ${wrong} is not right yet`, "fail"); return;
   }
   const won = passed();
   fill(els.console, won, make("p", { class: "bp-file-note", text: "Press Step to watch it run, one line at a time." }));
   els.step.hidden = false;
-  highlightAllIn(els.console);
+  highlightAllIn(els.console); reveal();
 };
 
 /* ---------- notes, and the report an investigation ends with ---------- */
@@ -501,18 +531,33 @@ els.sideBody.addEventListener("click", (event) => {
   if (link.dataset.section || link.getAttribute("href")?.startsWith("#")) { event.preventDefault(); if (activeTab !== "readme") renderSide("readme"); renderReadme(id); }
 });
 
+els.console.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-section]"); if (!link) return;
+  event.preventDefault(); renderSide("readme"); renderReadme(link.dataset.section); if (stacked.matches) scrollTo(els.workspace);
+});
+
 /* ---------- the editor ---------- */
+const OPTIONS = "breakpoint:editor";
+const options = { size: "normal", pairs: true };
+try { const saved = JSON.parse(localStorage.getItem(OPTIONS) || "{}"); if (["small", "normal", "large"].includes(saved.size)) options.size = saved.size; if (typeof saved.pairs === "boolean") options.pairs = saved.pairs; } catch { /* the defaults do */ }
+const applyOptions = () => { els.board.dataset.size = options.size; try { localStorage.setItem(OPTIONS, JSON.stringify(options)); } catch { /* lasts the visit */ } };
+els.board.dataset.size = options.size;
+for (const radio of document.querySelectorAll('[name="bp-size"]')) { radio.checked = radio.value === options.size; radio.addEventListener("change", () => { options.size = radio.value; applyOptions(); }); }
+$("bp-pairs").checked = options.pairs;
+$("bp-pairs").addEventListener("change", (event) => { options.pairs = event.target.checked; applyOptions(); });
+$("bp-options-open").addEventListener("click", () => $("bp-options").showModal());
 const syncEditor = () => {
   const text = els.input.value;
   els.highlight.textContent = `${text}\n`;
   delete els.highlight.dataset.highlighted;
   highlightElement(els.highlight);
   const lines = text.split("\n").length;
-  if (els.gutter.dataset.lines !== String(lines)) { els.gutter.textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n"); els.gutter.dataset.lines = String(lines); }
+  if (els.gutter.dataset.lines !== String(lines)) { els.gutter.textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n"); els.gutter.dataset.lines = String(lines); els.editor.style.setProperty("--lines", lines); }
 };
 let paintQueued = false;
 const onEdit = () => {
   if (stepping && els.input.value !== stepping.code) { clearConsole(); setStatus("The code changed. Press Step to start again."); }
+  else if (!stepping && !els.lineMark.hidden) els.lineMark.hidden = true;
   if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; syncEditor(); if (activeTab === "changes") renderChanges(); }); }
   if (current && current.level.kind !== "predict") { state.code[codeKey(current.level)] = els.input.value; save(); }
 };
@@ -552,12 +597,18 @@ els.input.addEventListener("keydown", (event) => {
     return;
   }
   escaped = false;
+  if (options.pairs && !event.ctrlKey && !event.metaKey && !event.altKey && !event.isComposing) {
+    const edit = pairEdit(text, s, e, event.key);
+    if (edit) { event.preventDefault(); if (edit.move) el.setSelectionRange(s + 1, s + 1); else replaceRange(edit.from, edit.to, edit.text, edit.caret, edit.caretEnd); return; }
+  }
   if (event.key === "Enter" && !event.shiftKey && !event.altKey) {
     const from = lineStartOf(text, s); const line = text.slice(from, s);
     let lead = /^[ \t]*/.exec(line)[0];
     const lang = current?.level.lang;
     if ((lang === "python" && /:\s*(#.*)?$/.test(line)) || /[{(\[]\s*$/.test(line) || (lang === "bash" && /\b(then|do|else)\s*$/.test(line))) lead += indent;
-    event.preventDefault(); replaceRange(s, e, `\n${lead}`); return;
+    event.preventDefault();
+    if (/[{(\[]$/.test(line) && s === e && { "{": "}", "(": ")", "[": "]" }[text[s - 1]] === text[s]) { const at = s + 1 + lead.length; replaceRange(s, e, `\n${lead}\n${/^[ \t]*/.exec(line)[0]}`, at); return; }
+    replaceRange(s, e, `\n${lead}`); return;
   }
   if (event.key === "/" && (event.ctrlKey || event.metaKey)) {
     event.preventDefault();
@@ -582,7 +633,7 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp10", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp11", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };
@@ -602,6 +653,35 @@ const withBusy = async (label, fn) => {
   try { await fn(); } finally { busy = false; els.run.disabled = false; els.check.disabled = false; els.step.disabled = false; }
 };
 const clearConsole = () => { endStepping(); els.consoleTitle.textContent = "Output"; els.console.replaceChildren(make("p", { class: "bp-console-empty", text: "Press Run to see what your script prints." })); };
+// Bring the result into view when it is off the screen, as it is on a phone.
+const reveal = () => {
+  if (stacked.matches) {
+    const { top } = els.consoleHead.getBoundingClientRect(); const { bottom } = els.console.getBoundingClientRect(); const header = parseFloat(getComputedStyle(els.edit).scrollMarginTop);
+    if (bottom <= innerHeight && top >= els.edit.querySelector(".bp-edit-bar").getBoundingClientRect().bottom) return;
+    scrollTo(els.edit.offsetHeight <= innerHeight - header ? els.edit : els.consoleHead); // the code as well, if there is room
+  }
+  else if (els.console.getBoundingClientRect().bottom > innerHeight) scrollTo(els.workspace);
+};
+const failedLine = (c) => { const line = c.error?.line || Number(/^main\.sh: line (\d+):/m.exec(c.stderr || "")?.[1]); return line >= 1 && line <= els.input.value.split("\n").length ? line : 0; };
+// Mark the line that failed, and say in plain words what the message means.
+let explainer = null;
+const explainInto = async (c) => {
+  if (!c.stderr) return;
+  const line = failedLine(c); if (line) markLine(line, true);
+  const { level } = current; const code = els.input.value; const place = els.console.querySelector(".bp-err"); if (!place) return;
+  try { explainer ??= import("./explain.js?v=bp1"); const { explain } = await explainer; const found = explain(level.lang, c.stderr, code);
+    if (found && place.isConnected) place.after(make("div", { class: "bp-explain" }, make("p", {}, make("strong", { text: "What this means: " }), withCode(found.text)), make("p", {}, make("a", { href: `/breakpoint/manual/#${found.section}`, "data-section": found.section, text: "Read about it in the manual" }))));
+  } catch { explainer = null; /* the message itself is still there */ }
+};
+// Every line of the example, for when the first difference is not enough.
+const compareBlock = (c, expected) => {
+  if (c.pass || !c.stdout || !c.difference || expected === undefined) return null;
+  const mine = tidy(c.stdout).split("\n"); const cut = mine.length > 300;
+  const { rows } = diffLines(tidy(expected), mine.slice(0, 300).join("\n")); if (rows.length < 3) return null;
+  const names = { "-": "is-in", "+": "is-out", " ": "" }; const marks = { "-": "want", "+": "got ", " ": "    " };
+  return make("details", { class: "bp-compare" }, make("summary", { text: "Compare every line" }),
+    make("pre", { class: "bp-file-view bp-changes" }, rows.map(([mark, text]) => make("span", { class: names[mark], text: `${marks[mark]} ${text}\n` })), cut ? "Only the first 300 lines are compared." : null));
+};
 const outputBlock = (c) => {
   const parts = [];
   if (c.stdout) parts.push(make("pre", { class: "bp-out" }, c.stdout.replace(/\n$/, "")));
@@ -644,7 +724,7 @@ const runFree = () => withBusy("Running…", async () => {
   if (!data.ok) { failure(data); return; }
   const c = data.result.case;
   els.consoleTitle.textContent = "Output";
-  fill(els.console, ...outputBlock(c), errorLine(c));
+  fill(els.console, ...outputBlock(c), errorLine(c)); explainInto(c); reveal();
   setStatus(c.error ? "Stopped with an error" : "Finished", c.error ? "fail" : "ok");
 });
 const run = () => (current?.level.kind === "free" ? runFree() : current?.level.kind === "predict" ? undefined : withBusy("Running…", async () => {
@@ -655,7 +735,9 @@ const run = () => (current?.level.kind === "free" ? runFree() : current?.level.k
   const verdict = c.pass
     ? make("p", { class: "bp-verdict is-pass", text: data.result.problems.length ? "The output matches the example, but the checker has more to say: press Check." : "The output matches the example. Press Check to try the hidden cases." })
     : make("p", { class: "bp-verdict is-fail", text: c.error ? "Your script stopped with an error (shown in red above)." : "Not quite: the output does not match the example yet." });
-  fill(els.console, ...outputBlock(c), errorLine(c), verdict, differenceBlock(c), ...fileBlocks(c));
+  fill(els.console, ...outputBlock(c), errorLine(c), verdict, differenceBlock(c), compareBlock(c, current.level.cases[0].expect), ...fileBlocks(c));
+  if (!c.pass) explainInto(c);
+  reveal();
   setStatus(c.pass ? "Example matches" : "Example differs", c.pass ? "ok" : "fail");
 }));
 
@@ -672,7 +754,8 @@ const testInput = () => withBusy("Testing…", async () => {
       : level.par && els.input.value === level.starter ? "Found one: on this input the script and the reference solution differ." : "Different from the reference solution on this input." });
   fill(els.console, ...outputBlock(c), errorLine(c), verdict, ...(referenceFailed ? [] : [differenceBlock(c), ...fileBlocks(c)]));
   setStatus(referenceFailed ? "Nothing to compare" : same ? "Same as the reference" : "Differs from the reference", referenceFailed ? "" : same ? "ok" : "fail");
-  if (matchMedia("(max-width: 1100px)").matches) els.console.scrollIntoView({ block: "nearest" });
+  if (!same && !referenceFailed) explainInto(c);
+  reveal();
 });
 
 /* ---------- stepping through a run ----------
@@ -730,9 +813,16 @@ const stepThrough = (testCase = current.level.cases[0], source = "the example") 
   go(0);
   slider.focus({ preventScroll: true });
   els.console.scrollTop = 0;
-  if (matchMedia("(max-width: 1100px)").matches) els.editor.scrollIntoView({ block: "start" });
+  if (stacked.matches) scrollTo(els.edit); else reveal();
 });
 
+// After three failed checks, offer the next hint. Counted for this visit only.
+const misses = new Map();
+const nudge = () => {
+  const { level } = current; const n = (misses.get(level.id) || 0) + 1; misses.set(level.id, n);
+  const shown = state.hints[level.id] || 0; if (n < 3 || shown >= level.hints.length) return null;
+  return make("p", { class: "bp-nudge" }, `${n} tries so far. A hint may help: `, make("button", { type: "button", class: "bp-link-button", text: `Show hint ${shown + 1}`, onclick: () => els.hint.click() }));
+};
 // Record a pass, and the panel that says so.
 const passed = () => {
   const { level, track, index } = current;
@@ -744,17 +834,18 @@ const passed = () => {
   if (first || again) state.days[dayKey()] = (state.days[dayKey()] || 0) + 1;
   delete state.practice[level.id];
   save(true);
-  refreshMap(track); paintToday();
+  refreshMap(track); paintToday(); paintStart();
   const reached = milestones(outline, state.solved, state.days).filter((m) => m.done && !before.includes(m.name));
-  const next = track.levels[index + 1];
+  const next = track.levels[index + 1]; misses.delete(level.id);
   const win = make("div", { class: "bp-win" },
-    make("p", { class: "bp-win-title", text: track.unit && track.levels[index + 1]?.act !== level.act ? "Case closed." : track.unit ? "Step complete." : index === track.levels.length - 1 ? `${track.name} track complete.` : first ? "Level complete." : again ? "Solved again." : "Still passing." }),
+    make("div", { class: "bp-win-head" }, make("p", { class: "bp-win-title", text: track.unit && track.levels[index + 1]?.act !== level.act ? "Case closed." : track.unit ? "Step complete." : index === track.levels.length - 1 ? `${track.name} track complete.` : first ? "Level complete." : again ? "Solved again." : "Still passing." }),
+      next ? make("button", { type: "button", class: "bp-button bp-check", text: `Next: ${next.title}`, onclick: () => openLevel(track, index + 1, { focus: true }) }) : make("a", { class: "bp-button bp-check", href: "/breakpoint/manual/", text: "Browse the field manual" })),
     ...reached.map((m) => make("p", { class: "bp-win-milestone" }, make("strong", { text: `Milestone: ${m.name}.` }), ` ${m.text}.`)),
     level.par ? make("p", { class: "bp-win-par", text: `You changed ${lines(diffLines(level.starter, els.input.value).changed)}. The reference fix changes ${level.par}.` }) : null,
     level.debrief ? make("div", { class: "bp-win-debrief markdown-body", html: level.debrief }) : null,
-    next ? make("button", { type: "button", class: "bp-button bp-check", text: `Next: ${next.title}`, onclick: () => openLevel(track, index + 1, { focus: true }) }) : make("a", { class: "bp-button bp-check", href: "/breakpoint/manual/", text: "Browse the field manual" }));
+    level.kind === "predict" || level.kind === "order" || tidy(els.input.value) === tidy(level.solution) ? null : make("p", { class: "bp-win-par" }, make("button", { type: "button", class: "bp-link-button", text: "See how we solved it", onclick: () => { renderSide("solution"); if (stacked.matches) scrollTo(els.workspace); } })));
   renderTabs(activeTab); // the Solution tab is there now
-  if (activeTab === "brief") renderBrief();
+  if (activeTab === "brief") renderBrief({ won: true }); // the panel below already has the debrief
   setStatus("All cases pass", "ok");
   return win;
 };
@@ -771,13 +862,15 @@ const check = () => (current?.level.kind === "free" ? run() : current?.level.kin
     c.hidden && !c.pass && labFields(current.level, current.level.cases[0]).length ? make("button", { type: "button", class: "bp-link-button", text: state.assisted[current.level.id] ? "Show this case" : "Show this case (counts as help)", "aria-label": `Show this case: ${c.label}${state.assisted[current.level.id] ? "" : " (counts as help)"}`, onclick: () => showCase(c.name) }) : null));
   const parts = [];
   if (problems.length) parts.push(make("div", { class: "bp-problems" }, make("p", { text: "The checker also looks at how you solved it:" }), make("ul", {}, problems.map((p) => make("li", { text: p })))));
-  parts.push(make("ul", { class: "bp-cases" }, items));
+  parts.push(make("ul", { class: "bp-cases" }, items), pass ? null : nudge());
   const visible = cases.find((c) => !c.hidden && !c.pass);
-  if (visible) parts.push(make("h3", { class: "bp-console-sub", text: "The example run" }), ...outputBlock(visible), errorLine(visible), differenceBlock(visible), ...fileBlocks(visible));
+  if (visible) parts.push(make("h3", { class: "bp-console-sub", text: "The example run" }), ...outputBlock(visible), errorLine(visible), differenceBlock(visible), compareBlock(visible, current.level.cases[0].expect), ...fileBlocks(visible));
   if (pass) parts.unshift(passed());
   else setStatus(`${cases.filter((c) => c.pass).length} of ${cases.length} cases pass${problems.length ? ", plus a rule" : ""}`, "fail");
-  els.console.replaceChildren(...parts.filter(Boolean));
+  els.console.replaceChildren(...parts.filter(Boolean)); els.console.scrollTop = 0;
   highlightAllIn(els.console);
+  if (visible) explainInto(visible);
+  reveal();
 }));
 
 /* ---------- hints, reset, solution ---------- */
@@ -793,7 +886,7 @@ els.hint.addEventListener("click", () => {
   if (shown < level.hints.length) {
     state.hints[level.id] = shown + 1; save();
     renderSide("brief"); updateHintButton();
-    const hint = $(`bp-hint-${shown}`); hint?.scrollIntoView({ block: "nearest" }); hint?.focus({ preventScroll: true });
+    const hint = $(`bp-hint-${shown}`); hint?.scrollIntoView({ block: "center" }); hint?.focus({ preventScroll: true });
     setStatus(`Hint ${shown + 1} of ${level.hints.length} is in the brief`, "");
     return;
   }
@@ -834,6 +927,7 @@ $("bp-load-file").addEventListener("change", async (event) => {
   catch { els.backupStatus.textContent = "That is not a Breakpoint progress file."; return; }
   save(true); refreshMap(await loadTrack(state.track)); paintToday();
   if (current) { renderSide(activeTab); updateHintButton(); }
+  renderProgress();
   els.backupStatus.textContent = `Loaded. ${added} newly solved level${added === 1 ? "" : "s"} added; your own code was kept.`;
 });
 els.unlock.addEventListener("click", async () => { state.unlocked = !state.unlocked; save(true); refreshMap(await loadTrack(state.track)); });
@@ -926,9 +1020,23 @@ const renderProgress = () => {
     make("h3", { text: "Milestones" }),
     make("ul", { class: "bp-milestones" }, milestones(outline, state.solved, state.days).map((m) => make("li", { class: m.done ? "is-done" : "" }, make("strong", { text: m.name }), make("span", { text: `${m.text}.` }), make("span", { class: "bp-bar-count", text: m.done ? "Done" : `${m.now} of ${m.goal}` })))));
 };
-$("bp-progress-open").addEventListener("click", () => { renderProgress(); dialog.showModal(); });
-$("bp-progress-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+$("bp-progress-open").addEventListener("click", () => { els.backupStatus.textContent = ""; renderProgress(); dialog.showModal(); });
+for (const box of [dialog, $("bp-options")]) {
+  $(`${box.id}-close`).addEventListener("click", () => box.close());
+  box.addEventListener("click", (event) => { if (event.target === box) box.close(); });
+}
+
+/* ---------- coming back ----------
+   Anyone with progress gets a small banner that carries straight on. */
+const returning = Object.keys(state.solved).length > 0 || Object.keys(state.code).length > 0;
+document.querySelector(".bp-hero").toggleAttribute("data-compact", returning);
+const nextUp = () => { const { track, index, level } = current; const at = state.solved[level.id] && level.kind !== "free" ? firstOpenUnsolved(track) : index; return state.solved[track.levels[at].id] ? index : at; };
+function paintStart() { if (returning) els.start.textContent = `Continue: ${current.track.levels[nextUp()].title}`; }
+els.start.addEventListener("click", (event) => {
+  if (!returning || !current) return; // someone new sees the tracks first
+  event.preventDefault(); const at = nextUp();
+  if (at === current.index) { scrollTo(els.workspace); (stacked.matches ? els.sideBody.querySelector("h2") : editorFocus())?.focus({ preventScroll: true }); } else openLevel(current.track, at, { focus: true });
+});
 
 /* ---------- tracks, levels and the address bar ---------- */
 for (const button of document.querySelectorAll(".bp-track")) button.addEventListener("click", () => { history.replaceState(null, "", `#${button.dataset.track}`); selectTrack(button.dataset.track); });
@@ -937,7 +1045,7 @@ for (const link of document.querySelectorAll(".bp-level")) {
     event.preventDefault();
     const track = await loadTrack(trackOfLevel(link.dataset.level));
     const index = Number(link.dataset.index);
-    if (!isUnlocked(track, index)) { setStatus(`Locked: solve “${track.levels[index - 1].title}” first, or unlock every level below the map.`, "fail"); return; }
+    if (!isUnlocked(track, index)) { closeMap(); showLocked(track, index); return; }
     openLevel(track, index, { focus: true });
   });
 }

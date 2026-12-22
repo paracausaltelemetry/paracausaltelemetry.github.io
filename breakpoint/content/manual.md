@@ -111,8 +111,10 @@ Bash carries on after most errors, so look at the **first** message, not the las
 - **Run** (Ctrl+Enter) tries your script on the example.
 - **Check** (Ctrl+Shift+Enter) also tries it on hidden cases, to make sure it works with other input. Some levels also check how you solved them.
 - **Step** runs the example one line at a time. The marked line is the one about to run. Move back and forth to see each variable change.
+- **Reading errors:** when a script fails, the line is marked in red and a note under the message says what it means. **Compare every line** shows your output beside the expected output.
 - **Hint** opens one hint at a time, then the solution. Using the solution marks the level as solved with help. So does opening a hidden case that failed.
 - **Reset** puts the starter code back.
+- **Options**, under the editor, changes the text size, turns off closing brackets and lists the keys.
 
 ### The tabs
 
@@ -141,7 +143,7 @@ The **Playground** runs any script you like, with no task and no marks. Each lan
 ### Good to know
 
 - **Practise again** restarts a solved level from its original code. Pass without the solution to clear "with help". The level list can show the ones worth another go.
-- Progress is saved in this browser only. Save it to a file below the level list to move it to another one.
+- Progress is saved in this browser only. Save it to a file from **Your progress** to move it to another one.
 - Trailing spaces and blank lines at the start or end are ignored. Everything else must match.
 - In Bash, a whole pipeline is one step. Steps marked "in a subshell" change copies of your variables, and the copies are lost when it ends.
 - In PowerShell, each command in a pipeline finishes here before the next one starts. Real PowerShell passes items along one at a time.

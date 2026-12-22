@@ -1,13 +1,13 @@
 // The cmdlets, Out-Default's table and list formatting, and the host mocks:
 // Get-Service, Get-WinEvent and friends read JSON fixtures from /host/ps/,
 // and the remediation cmdlets (Stop-Process, Disable-LocalUser...) change them.
-import { HASHES, toHex, utf8 } from "./common.js?v=bp9";
+import { HASHES, toHex, utf8 } from "./common.js?v=bp10";
 import {
   PSError, PSHash, PSObj, ScriptBlock, RegexMatch, asList, callMethod, collapse, equal, fmtNum, formatString, getMember, getProp,
   hashGet, hashSet, keyOf, makeObj, netRegex, order, setProp, sortCompare, toNum, toStr, truthy, wildcard
-} from "./powershell.js?v=bp9";
-import { NOW, PSChar, PSDate, PSSpan, castTo, enumerable, newObject, parseDate } from "./powershell-types.js?v=bp9";
-import { PsParser } from "./powershell-parser.js?v=bp9";
+} from "./powershell.js?v=bp10";
+import { NOW, PSChar, PSDate, PSSpan, castTo, enumerable, newObject, parseDate } from "./powershell-types.js?v=bp10";
+import { PsParser } from "./powershell-parser.js?v=bp10";
 
 export const CMDLETS = {};
 const def = (name, params, fn, opts = {}) => { CMDLETS[name.toLowerCase()] = { name, params: params.map((p) => (typeof p === "string" ? parseSpec(p) : p)), fn, ...opts }; };

@@ -5,12 +5,13 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { carryEvidence, parseTrack, solveLevel, versionsOf } from "../../scripts/lib/breakpoint-levels.mjs";
-import { runBash } from "../../breakpoint/engine/bash.js?v=bp9";
-import { runPowerShell } from "../../breakpoint/engine/powershell.js?v=bp9";
-import { runPython } from "../../breakpoint/engine/python.js?v=bp9";
-import { gradeLab } from "../../breakpoint/engine/lab.js?v=bp9";
-import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, longestStreak, mergeBackup, milestones, nextOnLine, pickFor, playCase, sameLines, solvedEntry, stepVariables, streak, worthRevisiting } from "../../breakpoint/study.js?v=bp10";
-import { RUNNERS, firstDifference, grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp9";
+import { runBash } from "../../breakpoint/engine/bash.js?v=bp10";
+import { runPowerShell } from "../../breakpoint/engine/powershell.js?v=bp10";
+import { runPython } from "../../breakpoint/engine/python.js?v=bp10";
+import { gradeLab } from "../../breakpoint/engine/lab.js?v=bp10";
+import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, longestStreak, mergeBackup, milestones, nextOnLine, pairEdit, pickFor, playCase, sameLines, solvedEntry, stepVariables, streak, worthRevisiting } from "../../breakpoint/study.js?v=bp11";
+import { explain, sections } from "../../breakpoint/explain.js?v=bp1";
+import { RUNNERS, firstDifference, grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp10";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const only = new Set(process.argv.slice(2));
@@ -116,6 +117,21 @@ for (const file of only.size ? [] : readdirSync(dir).filter((f) => !f.endsWith("
   const result = RUNNERS[langs[file.split(".").pop()]]({ code: `${read(file)}\n` }); const difference = firstDifference(read(`${file}.out`), normalise(result.stdout));
   if (difference) fail(`${file}: line ${difference.line} should be "${difference.expected}", got "${difference.got}" ${result.stderr}`);
 }
+// Common mistakes: each is run for real, and its message must be explained with these words.
+const MISTAKES = {
+  python: [["pritn('a')", "print"], ["nmae = 1\nname = 2\nprint(naem)", "name"], ["print(missing_thing)", "exists yet"], ["print('a'", "no partner"], ["print('a)", "no matching quote"], ["if True\n    print(1)", "`:`"], ["if True:\nprint(1)", "indented"], ["  print(1)", "further right"], ["print('n: ' + 3)", "f-string"], ["print('3' - 1)", "int()"], ["x = [1]\nprint(x[4])", "Counting starts at 0"], ["d = {}\nprint(d['ip'])", "'ip'"], ["int('abc')", "whole number"], ["float('abc')", "not a number"], ["print(1/0)", "zero"], ["open('nope.txt')", "nope.txt"], ["'a'.push(1)", "push"], ["x = 5\nif x = 5:\n    print(x)", "`==`"], ["import requests", "not available"], ["for i in 5:\n    print(i)", "range()"], ["def f(a):\n    return a\nf()", "too few"], ["a, b = [1]", "number of names"], ["x = None\nx.split()", "nothing"], ["print 'hi'", "round brackets"], ["while True:\n    pass", "never finished"], ["x = 5\nx()", "as if it were a function"], ["x = 5\nx[0]", "Square brackets"], ["input()", "nothing left to read"], ["def f():\n    return f()\nf()", "calling itself"], ["'a' < 3", "same type"]],
+  bash: [["ecoh hi", "`echo`"], ["x = 5", "no spaces"], ["if [ 1 -eq 1 ]\necho hi\nfi", "; then"], ["if [1 -eq 1]; then echo hi; fi", "space after"], ["cat nope.txt", "nope.txt"], ["echo \"hi", "never closed"], ["for i in 1 2; do echo $i", "`done`"], ["if true; then echo hi", "`fi`"], ["[ $x -gt 3 ] && echo y", "empty"], ["x='a b'; [ $x = 3 ]", "space inside"], ["x='a b'; [ \"$x\" -gt 3 ]", "whole numbers"], ["echo $((1/0))", "zero"], ["set -u; echo $nope", "never given a value"], ["f() { f; }\nf", "calling itself"]],
+  powershell: [["Write-Outptu hi", "Write-Output"], ["x = 5", "dollar sign"], ["$x = ", "nothing after"], ["if ($true) { 'a'", "no partner"], ["if (1 = 1) { 'a' }", "-eq"], ["Get-Content nope.txt", "nope.txt"], ["'abc'.Foo()", "Foo"], ["[int]'abc'", "not a number"], ["1/0", "zero"], ["$null.Split(',')", "empty"], ["'hi", "matching quote"], ["function F { F }\nF", "calling itself"]]
+};
+if (!only.size) {
+  for (const [lang, list] of Object.entries(MISTAKES)) for (const [code, words] of list) {
+    const { stderr } = RUNNERS[lang]({ code }); const found = explain(lang, stderr, code);
+    if (!found?.text.includes(words)) fail(`explain ${lang}: ${JSON.stringify(code)} should mention "${words}", got ${JSON.stringify(found?.text ?? null)} for ${JSON.stringify(stderr)}`);
+  }
+  const manual = readFileSync(join(root, "breakpoint", "content", "manual.md"), "utf8");
+  for (const id of new Set(sections)) if (!manual.includes(`{#${id}}`)) fail(`explain: the manual has no section ${id}`);
+  if (explain("python", "all good\n", "print(1)") !== null) fail("explain: ordinary output needs no explanation");
+}
 // Study tools: revisiting, moving progress and the case report.
 {
   const expect = (name, ok) => { if (!ok) fail(`study tools: ${name}`); };
@@ -142,6 +158,11 @@ for (const file of only.size ? [] : readdirSync(dir).filter((f) => !f.endsWith("
   expect("a backup brings days, warm-ups and the playground", JSON.stringify(wide.days) === '{"2025-03-30":2,"2025-03-29":4}' && wide.solved["wu-01"] && wide.code["play:bash"] === "echo" && JSON.stringify(wide.play) === '{"files":[{"name":"a","text":"b"}],"args":"","stdin":""}');
   const free = playCase({ files: [{ name: " a.txt ", text: "x" }, { name: "", text: "y" }], args: "one\ntwo words\n", stdin: "hi" });
   expect("the playground passes files, arguments and input", Object.keys(free.files).join() === "a.txt" && free.args.length === 2 && free.stdin === "hi\n" && playCase(cleanPlay()).args.length === 0);
+  // "|" is the cursor, or the two ends of a selection.
+  const press = (before, key) => { const a = before.indexOf("|"); const b = before.lastIndexOf("|"); const text = before.replaceAll("|", ""); const end = b === a ? a : b - 1; const e = pairEdit(text, a, end, key); if (!e) return "as typed"; if (e.move) return `${text.slice(0, a + 1)}|${text.slice(a + 1)}`; const out = text.slice(0, e.from) + e.text + text.slice(e.to); return e.caretEnd ? `${out.slice(0, e.caret)}|${out.slice(e.caret, e.caretEnd)}|${out.slice(e.caretEnd)}` : `${out.slice(0, e.caret)}|${out.slice(e.caret)}`; };
+  for (const [before, key, after] of [["print|", "(", "print(|)"], ["print(|)", ")", "print()|"], ["f((a)|", ")", "as typed"], ["f((a|)", ")", "as typed"], ["x = |", "'", "x = '|'"], ["x = 'a|'", "'", "x = 'a'|"], ["don|", "'", "as typed"], ["f|", '"', 'f"|"'], ["# it|", "'", "as typed"], ["|name", "(", "as typed"], ["a |b c| d", '"', 'a "|b c|" d'], ["(|)", "Backspace", "|"], ["(a|)", "Backspace", "as typed"], ["a\n[|]\nb", "]", "a\n[]|\nb"], ["", "x", "as typed"]]) {
+    const got = press(before || "|", key); if (got !== after) fail(`brackets: ${key} in ${JSON.stringify(before)} gave ${JSON.stringify(got)}, not ${JSON.stringify(after)}`);
+  }
   let refused = false; try { mergeBackup(blank(), { solved: {} }); } catch { refused = true; }
   expect("other files are refused", refused);
   const report = caseReport({ acts: { 1: "Demo" }, levels: [{ id: "iv-01", act: 1, title: "One", finding: "Found it." }, { id: "iv-02", act: 1, title: "Two", finding: "Later." }] }, 1, { solved: { "iv-01": { lang: "bash" } }, code: { "iv-01:bash": "echo hi" }, notes: { "case-1": "My note" } });

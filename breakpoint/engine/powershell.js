@@ -1,13 +1,13 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp9";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp9";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp9";
-import { PowerShellTrace } from "./powershell-trace.js?v=bp9";
-import { TraceFull } from "./trace.js?v=bp9";
-import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp9";
-import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp9";
+import { Budget, LimitError, Output, VFS, escapeRegex, outOfStack } from "./common.js?v=bp10";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp10";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp10";
+import { PowerShellTrace } from "./powershell-trace.js?v=bp10";
+import { TraceFull } from "./trace.js?v=bp10";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp10";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp10";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }
@@ -628,7 +628,7 @@ export function runPowerShell({ code, files = {}, args = [], env = {}, stdin = "
     else if (e instanceof PSError) { exit = 1; const where = e.command ? `${e.command}: ` : e.thrown !== undefined ? "Exception: " : ""; report(`${where}${e.message}`, interp.line); error.message = `Line ${interp.line}: ${where}${e.message}`; }
     else if (e instanceof PsSyntax) { exit = 1; report(`ParserError: line ${e.line}: ${e.message}`, e.line); }
     else if (e instanceof LimitError) { exit = 1; report(e.message, interp.line); error.limit = true; }
-    else if (e instanceof RangeError) { exit = 1; report("The script failed due to call depth overflow.", interp.line); }
+    else if (outOfStack(e)) { exit = 1; report("The script failed due to call depth overflow.", interp.line); }
     else throw e;
   }
   return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs, trace: interp.trace?.finish(interp.global, output.size, error && !error.limit && interp.trace.here ? error.line : 0) };

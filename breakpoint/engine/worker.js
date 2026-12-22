@@ -5,8 +5,8 @@
 // playground, where nothing is graded): the input to use.
 // Messages out: { id, ok: true, result } or { id, ok: false, message }.
 // Hidden cases report only whether they passed and why, never their output.
-import { grade, gradeCase, runCase, sourceProblems } from "./check.js?v=bp9";
-import { gradeLab, withDifferences } from "./lab.js?v=bp9";
+import { grade, gradeCase, runCase, sourceProblems } from "./check.js?v=bp10";
+import { gradeLab, withDifferences } from "./lab.js?v=bp10";
 
 const visibleResult = (c) => ({
   name: c.name, label: c.label, hidden: false, pass: c.pass,

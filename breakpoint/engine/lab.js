@@ -1,6 +1,6 @@
 // The test lab: runs the player's script on an input they chose, and compares
 // it with what the reference solution does with the same input.
-import { firstDifference, gradeCase, normalise, runCase } from "./check.js?v=bp9";
+import { firstDifference, gradeCase, normalise, runCase } from "./check.js?v=bp10";
 
 export function gradeLab(level, code, testCase) {
   const reference = runCase(level, level.solution, testCase);
