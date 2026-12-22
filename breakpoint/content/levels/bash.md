@@ -79,6 +79,74 @@ Quoting is the single most important Bash habit. `"$VAR"` keeps a value with spa
 
 - case main: Prints the status lines
 
+@@@ level sh-46
+title: Spot the mistakes
+act: 1
+concepts: reading errors, fixing typos
+read: reading-errors, bash-basics
+
+## learn
+
+Every coder makes typing mistakes, every day. When Bash does not know a command, it says so:
+
+```bash run fails
+ecko "Hello"
+```
+
+The message gives the line number, the word it did not know, and the problem.
+
+Bash does **not** warn you about a misspelt variable. It treats it as empty and carries on:
+
+```bash run
+DRINK=tea
+echo "One cup of $DRNK"
+```
+
+So if part of a sentence is missing, check how you spelt the variable.
+
+## brief
+
+This script has **two** small typing mistakes. Fix them so that it prints:
+
+```text
+Checking web01
+All done
+```
+
+Press Run first, and read the message.
+
+## starter
+
+```bash starter
+#!/bin/bash
+SERVER = web01
+echo "Checking $SEVER"
+echo "All done"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+SERVER=web01
+echo "Checking $SERVER"
+echo "All done"
+```
+
+## hints
+
+- The message is about line 2. Bash thinks `SERVER` is a command, because of the space after it.
+- There must be no spaces around the `=`.
+- Then compare the name on line 3 with the name on line 2, letter by letter.
+
+## debrief
+
+Bash printed "All done" even though line 2 had failed. It carries on after most errors, which is why you should always read the first message and not just the last line.
+
+## check
+
+- case main: Prints both lines
+
 @@@ level sh-39
 title: Disk check
 act: 1
@@ -179,6 +247,271 @@ A full disk stops logs from being written, so it can hide an attack as well as b
 - case low: 40% full
 - case edge: Exactly 90%
 
+@@@ level sh-47
+title: Is it the admin?
+act: 1
+concepts: comparing text, if, else
+read: bash-if, bash-tests
+
+## learn
+
+Numbers are compared with words like `-ge`. **Text** is compared with `=`, which asks "are these the same?", or `!=`, which asks "are these different?"
+
+```bash run args="cat"
+PET=$1
+
+if [ "$PET" = "dog" ]; then
+  echo "$PET goes for walks"
+else
+  echo "$PET stays at home"
+fi
+```
+
+This `=` has a space on each side. The one that makes a variable has none.
+
+## brief
+
+The script is given a user name. If it is `root`, the most powerful account on a Linux machine, print:
+
+```text
+root: take care
+```
+
+For anyone else, such as `ana`:
+
+```text
+ana: normal user
+```
+
+## files
+
+```args case=main
+root
+```
+
+```args case=other
+ana
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+NAME=$1
+
+# Compare NAME with root.
+echo "$NAME: take care"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+NAME=$1
+
+if [ "$NAME" = "root" ]; then
+  echo "$NAME: take care"
+else
+  echo "$NAME: normal user"
+fi
+```
+
+## hints
+
+- The test is `[ "$NAME" = "root" ]`.
+- Put `if` before it and `; then` after it.
+- Add `else`, the other line, and `fi` at the end.
+
+## debrief
+
+The quotes round `"$NAME"` matter. If somebody runs the script with no name at all, the test still works, because Bash sees an empty piece of text and not a gap.
+
+## check
+
+- case main: root
+- case other: Another user
+
+@@@ level sh-48
+title: How bad is it?
+act: 1
+concepts: if, elif, else
+read: bash-if
+
+## learn
+
+`if` and `else` give you two choices. For more, add `elif`, which is short for "else if". It needs its own `; then`.
+
+```bash run args="14"
+AGE=$1
+
+if [ "$AGE" -ge 18 ]; then
+  echo "adult ticket"
+elif [ "$AGE" -ge 5 ]; then
+  echo "child ticket"
+else
+  echo "free"
+fi
+```
+
+Bash tries the tests from top to bottom, and stops at the **first** one that is true. 14 is not 18 or more, so it moves on. It is 5 or more, so it prints "child ticket" and skips the rest.
+
+## brief
+
+Security tools often give a problem a score from 0 to 10. The script is given a score. Print how serious it is:
+
+- 7 or more: `high`
+- 4 or more: `medium`
+- anything lower: `low`
+
+For a score of `5`:
+
+```text
+medium
+```
+
+## files
+
+```args case=main
+5
+```
+
+```args case=high
+9
+```
+
+```args case=low
+1
+```
+
+```args case=edge
+7
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+SCORE=$1
+
+if [ "$SCORE" -ge 7 ]; then
+  echo "high"
+# Add an elif for medium here.
+else
+  echo "low"
+fi
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+SCORE=$1
+
+if [ "$SCORE" -ge 7 ]; then
+  echo "high"
+elif [ "$SCORE" -ge 4 ]; then
+  echo "medium"
+else
+  echo "low"
+fi
+```
+
+## hints
+
+- The new part goes between the first `echo` and the `else`.
+- The line is `elif [ "$SCORE" -ge 4 ]; then`.
+- Under it: `echo "medium"`. There is still only one `fi`, at the end.
+
+## debrief
+
+The order matters. If the test for 4 came first, a score of 9 would pass it and be called medium. Start with the strictest test.
+
+## check
+
+- case main: A score of 5
+- case high: A score of 9
+- case low: A score of 1
+- case edge: Exactly 7
+
+@@@ level sh-49
+title: Space left
+act: 1
+concepts: $1 and $2, arithmetic $(( ))
+read: bash-basics, bash-loops
+
+## learn
+
+A script can take more than one argument. The first is `$1` and the second is `$2`.
+
+Sums go inside `$(( ))`. Bash works out the answer and puts it in their place.
+
+```bash run args="20,6"
+SEATS=$1
+TAKEN=$2
+
+FREE=$((SEATS - TAKEN))
+echo "$FREE seats free"
+```
+
+You can use `+`, `-`, `*` and `/`. Bash only knows whole numbers, so `7 / 2` gives 3.
+
+## brief
+
+The script is given two numbers: the size of a disk in GB, then how much of it is used. Print how much is **left**. For `500` and `380`:
+
+```text
+120 GB free
+```
+
+## files
+
+```args case=main
+500
+380
+```
+
+```args case=full
+250
+250
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+SIZE=$1
+USED=$2
+
+# Work out how much is left, then print it.
+echo "$SIZE GB free"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+SIZE=$1
+USED=$2
+
+FREE=$((SIZE - USED))
+echo "$FREE GB free"
+```
+
+## hints
+
+- Take the used space away from the size: `$((SIZE - USED))`.
+- Store it: `FREE=$((SIZE - USED))`, with no spaces around the `=`.
+- Then print `$FREE` instead of `$SIZE`.
+
+## debrief
+
+Without the `$(( ))`, Bash treats a sum as plain text. `FREE=$SIZE-$USED` would store `500-380`, minus sign and all.
+
+## check
+
+- case main: 500 GB, 380 used
+- case full: A full disk
+
 @@@ level sh-02
 title: Arguments
 act: 1
@@ -260,6 +593,93 @@ Exit codes are how shell tools talk to each other: `if grep -q ...`, `cmd1 && cm
 - case none: No arguments
 - case one: Only one argument
 
+@@@ level sh-50
+title: First and last
+act: 1
+concepts: head, tail, reading files
+read: bash-pipes
+
+## learn
+
+Logs can be thousands of lines long. `head` prints the start of a file, and `tail` prints the end. `-n` says how many lines.
+
+```file queue.txt
+Ann
+Bob
+Cy
+Dee
+```
+
+```bash run
+echo "Next:"
+head -n 2 queue.txt
+echo "Last in line:"
+tail -n 1 queue.txt
+```
+
+## brief
+
+`door.log` records who used a door. New lines are added at the end. Print the **first** line, then the **last two**:
+
+```text
+First:
+08:01 ana in
+Latest:
+08:15 dan in
+08:20 ana out
+```
+
+## files
+
+```file door.log
+08:01 ana in
+08:02 ben in
+08:09 cat in
+08:15 dan in
+08:20 ana out
+```
+
+```file door.log case=evening
+18:00 eve in
+18:05 fay in
+18:30 eve out
+18:31 fay out
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+echo "First:"
+# Print the first line of door.log.
+echo "Latest:"
+# Print the last two lines.
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+echo "First:"
+head -n 1 door.log
+echo "Latest:"
+tail -n 2 door.log
+```
+
+## hints
+
+- For the first line: `head -n 1 door.log`.
+- For the last two, use `tail`, with a different number.
+
+## debrief
+
+`tail` is often the first command people type when something breaks, because the newest lines are at the bottom. On a real machine, `tail -f` keeps watching and prints new lines as they arrive.
+
+## check
+
+- case main: The morning's log
+- case evening: The evening's log
+
 @@@ level sh-40
 title: Find the lines
 act: 1
@@ -338,6 +758,82 @@ grep "denied" door.log
 
 - case main: The morning's log
 - case evening: The evening's log
+
+@@@ level sh-51
+title: Everything but
+act: 1
+concepts: grep -v
+read: bash-grep
+
+## learn
+
+`grep` prints the lines that match. With `-v` it does the opposite: it prints the lines that do **not**.
+
+```file shopping.txt
+milk 2
+bread 1
+oat milk 1
+eggs 6
+```
+
+```bash run
+grep -v "milk" shopping.txt
+```
+
+Letters like `-v` are called **options**. They go after the command's name, and change what it does.
+
+## brief
+
+`checks.log` lists the health checks on some servers. Most are `ok`, and nobody needs to read those. Print every line that is **not** `ok`:
+
+```text
+db02 slow
+mail01 down
+```
+
+## files
+
+```file checks.log
+web01 ok
+db02 slow
+web02 ok
+mail01 down
+```
+
+```file checks.log case=later
+web01 down
+db02 ok
+web02 full
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+# This prints the ok lines. Print all the others instead.
+grep "ok" checks.log
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+grep -v "ok" checks.log
+```
+
+## hints
+
+- You only need to add one option.
+- It goes between `grep` and the text: `grep -v "ok" checks.log`.
+
+## debrief
+
+You could search for `slow` and `down`, but then you would miss `full`. Hiding the lines you know are fine, then reading the rest, is a good way to find problems you did not expect.
+
+## check
+
+- case main: The first round of checks
+- case later: A later round
 
 @@@ level sh-03
 title: Count with grep
@@ -662,6 +1158,88 @@ Matching `root` on its own would also catch `rootkit`, `root2` and every cron li
 - case main: The sample log
 - case more: Look-alike account names
 
+@@@ level sh-52
+title: Write it down
+act: 1
+concepts: saving output with > and >>
+read: bash-basics
+
+## learn
+
+`>` sends what a command prints into a file, instead of showing it. `>>` adds to the end of a file that is already there.
+
+```bash run
+echo "milk" > list.txt
+echo "bread" >> list.txt
+cat list.txt
+```
+
+`cat` prints the file, so we can see what went in.
+
+Take care: `>` **replaces** the whole file. If the second line had used `>`, the milk would be gone.
+
+## brief
+
+Make a small report in a file called `report.txt`. It should hold a title, then every `denied` line from `door.log`. The last line of the script prints it:
+
+```text
+Denied today
+08:02 ben denied
+08:09 cat denied
+```
+
+## files
+
+```file door.log
+08:01 ana allowed
+08:02 ben denied
+08:09 cat denied
+```
+
+```file door.log case=evening
+18:30 dan denied
+18:32 dan allowed
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+echo "Denied today" > report.txt
+
+# Find the denied lines, and add them to report.txt.
+grep "denied" door.log > /dev/null
+
+cat report.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+echo "Denied today" > report.txt
+
+grep "denied" door.log >> report.txt
+
+cat report.txt
+```
+
+## hints
+
+- `/dev/null` is a place where output is thrown away. Send it to `report.txt` instead.
+- Use `>>`, so that the title stays.
+- The line is `grep "denied" door.log >> report.txt`.
+
+## debrief
+
+Saving what you found, as you find it, is a good habit. Screens scroll and windows get closed, but a file is still there tomorrow.
+
+## check
+
+- case main: The morning's log
+- case evening: The evening's log
+- require />>/: Add the lines to report.txt with >>.
+
 @@@ level sh-43
 title: Count the repeats
 act: 1
@@ -863,6 +1441,75 @@ grep "Failed password" auth.log \
 
 - case main: The sample log
 - case ties: Equal counts
+
+@@@ level sh-53
+title: Roll call
+act: 1
+concepts: for loops
+read: bash-loops
+
+## learn
+
+A **for loop** runs the same lines once for each thing in a list. The list is just words with spaces between them.
+
+```bash run
+for FRUIT in apple pear plum; do
+  echo "I like $FRUIT"
+done
+echo "That is all"
+```
+
+The first time round, `FRUIT` is `apple`. The next time it is `pear`, and so on. You choose the name.
+
+The lines between `do` and `done` are repeated. The last `echo` comes after `done`, so it runs once.
+
+Press **Step** to watch a loop go round, one line at a time.
+
+## brief
+
+Print one line for each of the three servers, `web01`, `db02` and `mail01`, then a last line:
+
+```text
+Checking web01
+Checking db02
+Checking mail01
+All checked
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+# Add the other two servers, and change the line inside the loop.
+for SERVER in web01; do
+  echo "$SERVER"
+done
+echo "All checked"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+for SERVER in web01 db02 mail01; do
+  echo "Checking $SERVER"
+done
+echo "All checked"
+```
+
+## hints
+
+- The names go one after another, with spaces and no commas: `web01 db02 mail01`.
+- Inside the loop, print `"Checking $SERVER"`.
+
+## debrief
+
+Swap `echo` for a real command and this becomes useful straight away: one loop can check, copy to or restart every server you look after.
+
+## check
+
+- case main: Three servers
+- require /\bfor\b/: Use a for loop, so it would work for a longer list too.
 
 @@@ level sh-44
 title: Every file

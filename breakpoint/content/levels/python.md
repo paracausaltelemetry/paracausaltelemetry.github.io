@@ -132,6 +132,66 @@ Naming a value once and using it many times means there is only one place to cha
 - case main: Prints the sentence
 - require /\{\s*alerts\s*\}/: Use the variable with {alerts}, not the number 3.
 
+@@@ level py-63
+title: Spot the mistakes
+act: 1
+concepts: reading errors, fixing typos
+read: reading-errors, python-basics
+
+## learn
+
+Every coder makes typing mistakes, every day. When Python cannot follow a line, it stops and tells you why.
+
+```python run fails
+drink = "tea"
+print(f"One cup of {drnk}")
+```
+
+Read it from the bottom up. The last line says what is wrong: there is no variable called `drnk`. The line above says where: line 2.
+
+Python stops at the **first** problem it meets. Fix that one, press Run, and it may show you the next. That is progress, not a new failure.
+
+## brief
+
+This script has **two** small typing mistakes. Fix them so that it prints:
+
+```text
+Checking web01
+All done
+```
+
+Press Run first, and read the message.
+
+## starter
+
+```python starter
+server = "web01"
+print(f"Checking {sever}")
+print("All done"
+```
+
+## solution
+
+```python solution
+server = "web01"
+print(f"Checking {server}")
+print("All done")
+```
+
+## hints
+
+- The first message is about line 3. Compare it with line 2: how does each one end?
+- Every `(` needs a `)` to match.
+- The second mistake is on line 2. Compare the name in the curly brackets with the name on line 1.
+
+## debrief
+
+Did you notice that Python complained about line 3 before line 2? It checks that the whole script is written properly before it runs any of it. Spelling mistakes in names only show up once it is running.
+
+## check
+
+- case main: Prints both lines
+
 @@@ level py-56
 title: Minutes to seconds
 act: 1
@@ -201,6 +261,81 @@ Forgetting `int()` is a mistake everyone makes. `"2" * 60` does not give 120: it
 
 - case main: 2 minutes
 - case longer: 15 minutes
+
+@@@ level py-64
+title: Space left
+act: 1
+concepts: input(), int(), subtraction
+read: python-input
+
+## learn
+
+Each `input()` reads the **next** line. For two numbers, use it twice, and give each number its own name.
+
+```python run stdin="20,6"
+seats = int(input())
+taken = int(input())
+
+free = seats - taken
+print(f"{free} seats free")
+```
+
+The first `input()` got `20`, and the second got `6`.
+
+## brief
+
+The input has two numbers: the size of a disk in GB, then how much of it is used. Print how much is **left**. For `500` and then `380`:
+
+```text
+120 GB free
+```
+
+## files
+
+```stdin case=main
+500
+380
+```
+
+```stdin case=full
+250
+250
+```
+
+## starter
+
+```python starter
+size = int(input())
+used = int(input())
+
+# Work out how much is left, then print it.
+print(f"{size} GB free")
+```
+
+## solution
+
+```python solution
+size = int(input())
+used = int(input())
+
+free = size - used
+print(f"{free} GB free")
+```
+
+## hints
+
+- Take the used space away from the size: `size - used`.
+- Put the answer in a variable: `free = size - used`.
+- Then change the name inside the curly brackets to `free`.
+
+## debrief
+
+You could also write the sum straight into the text: `{size - used}`. Giving it a name takes one more line, and makes the script easier to read.
+
+## check
+
+- case main: 500 GB, 380 used
+- case full: A full disk
 
 @@@ level py-57
 title: Too many
@@ -297,6 +432,103 @@ A number that decides when to raise an alert is called a **threshold**. Picking 
 - case main: 7 failures
 - case low: 2 failures
 - case edge: Exactly 5
+
+@@@ level py-65
+title: How bad is it?
+act: 1
+concepts: if, elif, else
+read: python-if
+
+## learn
+
+`if` and `else` give you two choices. For more, add `elif`, which is short for "else if".
+
+```python run stdin="14"
+age = int(input())
+
+if age >= 18:
+    print("adult ticket")
+elif age >= 5:
+    print("child ticket")
+else:
+    print("free")
+```
+
+Python tries the tests from top to bottom, and stops at the **first** one that is true. 14 is not 18 or more, so it moves on. It is 5 or more, so it prints "child ticket" and skips the rest.
+
+## brief
+
+Security tools often give a problem a score from 0 to 10. Read the score, and print how serious it is:
+
+- 7 or more: `high`
+- 4 or more: `medium`
+- anything lower: `low`
+
+For an input of `5`:
+
+```text
+medium
+```
+
+## files
+
+```stdin case=main
+5
+```
+
+```stdin case=high
+9
+```
+
+```stdin case=low
+1
+```
+
+```stdin case=edge
+7
+```
+
+## starter
+
+```python starter
+score = int(input())
+
+if score >= 7:
+    print("high")
+# Add an elif for medium here.
+else:
+    print("low")
+```
+
+## solution
+
+```python solution
+score = int(input())
+
+if score >= 7:
+    print("high")
+elif score >= 4:
+    print("medium")
+else:
+    print("low")
+```
+
+## hints
+
+- The new part goes between the `if` and the `else`.
+- The line is `elif score >= 4:`. Do not forget the colon.
+- Under it, moved in by four spaces: `print("medium")`.
+
+## debrief
+
+The order matters. If the test for 4 came first, a score of 9 would pass it and be called medium. Start with the strictest test.
+
+## check
+
+- case main: A score of 5
+- case high: A score of 9
+- case low: A score of 1
+- case edge: Exactly 7
 
 @@@ level py-02
 title: Failure rate
@@ -463,6 +695,236 @@ The loop does not care whether the list has three servers or three thousand. Tha
 
 - case main: Three servers
 - require /\bfor\b/: Use a for loop, so it would work for a longer list too.
+
+@@@ level py-66
+title: On the list?
+act: 1
+concepts: lists, in, input()
+read: python-if, python-loops
+
+## learn
+
+`in` asks whether a list contains something. The answer is true or false, so it fits straight into an `if`.
+
+```python run stdin="plum"
+fruits = ["apple", "pear", "plum"]
+wanted = input()
+
+if wanted in fruits:
+    print(f"Yes, we have {wanted}")
+else:
+    print(f"Sorry, no {wanted}")
+```
+
+There is no `int()` this time, because we are reading a word and not a number.
+
+## brief
+
+Only some people may open the server room. Read a name and check whether it is on the list. For `ben`:
+
+```text
+ben may enter
+```
+
+For anyone else, such as `zoe`:
+
+```text
+zoe is not on the list
+```
+
+## files
+
+```stdin case=main
+ben
+```
+
+```stdin case=stranger
+zoe
+```
+
+## starter
+
+```python starter
+allowed = ["ana", "ben", "cat"]
+name = input()
+
+# Check whether the name is in the list.
+print(f"{name} may enter")
+```
+
+## solution
+
+```python solution
+allowed = ["ana", "ben", "cat"]
+name = input()
+
+if name in allowed:
+    print(f"{name} may enter")
+else:
+    print(f"{name} is not on the list")
+```
+
+## hints
+
+- The test is `if name in allowed:`.
+- Move the `print()` you already have under it, with four spaces in front.
+- Then add `else:` and the other sentence.
+
+## debrief
+
+This is called an **allow list**: anyone who is not on it is refused. It is safer than listing the people to keep out, because you can never think of them all.
+
+## check
+
+- case main: Somebody on the list
+- case stranger: Somebody who is not
+
+@@@ level py-67
+title: Running total
+act: 1
+concepts: for loops, adding up
+read: python-loops
+
+## learn
+
+To add up a list, start a total at 0 **before** the loop, and add each number to it **inside** the loop.
+
+```python run
+prices = [3, 5, 2]
+total = 0
+
+for price in prices:
+    total = total + price
+    print(f"so far: {total}")
+
+print(f"Total: {total}")
+```
+
+`total = total + price` looks odd at first. Python works out the right side, then stores the answer back in `total`. A shorter way to write it is `total += price`.
+
+## brief
+
+The list holds the size of each file that somebody downloaded, in MB. Add them up:
+
+```text
+Downloaded 175 MB
+```
+
+## starter
+
+```python starter
+sizes = [20, 5, 110, 40]
+total = 0
+
+for size in sizes:
+    # Add this size to the total.
+    pass
+
+print(f"Downloaded {total} MB")
+```
+
+## solution
+
+```python solution
+sizes = [20, 5, 110, 40]
+total = 0
+
+for size in sizes:
+    total = total + size
+
+print(f"Downloaded {total} MB")
+```
+
+## hints
+
+- `pass` means "do nothing". Replace it.
+- The new line is `total = total + size`.
+- Press **Step** to watch the total grow each time round.
+
+## debrief
+
+Python can do this in one go with `sum(sizes)`. It is still worth knowing the long way, because the same pattern counts things, finds the biggest and much more.
+
+## check
+
+- case main: Four downloads
+- forbid /print\([^)]*175/: Work the total out in the loop, so it is right for other lists too.
+
+@@@ level py-68
+title: Only the failures
+act: 1
+concepts: for loops, if inside a loop, in with text
+read: python-loops, python-strings
+
+## learn
+
+You can put an `if` inside a loop, to use some items and skip the others. The lines that belong to the `if` move in by another four spaces.
+
+`in` works on text too: it asks whether one piece of text appears anywhere in another.
+
+```python run
+meals = ["cheese toast", "apple", "cheese pie"]
+
+for meal in meals:
+    if "cheese" in meal:
+        print(meal)
+```
+
+Nothing is printed for "apple", because the test is not true and there is no `else`.
+
+## brief
+
+The list holds four lines from a log. Print only the lines that contain the word `failed`:
+
+```text
+ben login failed
+cat login failed
+```
+
+## starter
+
+```python starter
+lines = [
+    "ana login ok",
+    "ben login failed",
+    "cat login failed",
+    "dan login ok",
+]
+
+for line in lines:
+    # Only print the line if it contains "failed".
+    print(line)
+```
+
+## solution
+
+```python solution
+lines = [
+    "ana login ok",
+    "ben login failed",
+    "cat login failed",
+    "dan login ok",
+]
+
+for line in lines:
+    if "failed" in line:
+        print(line)
+```
+
+## hints
+
+- The test is `if "failed" in line:`.
+- It goes inside the loop, so it needs four spaces in front.
+- `print(line)` goes inside the `if`, so it needs eight.
+
+## debrief
+
+Going through lines and keeping the ones that matter is most of what log tools do. Later you will do the same with a real file, and only the first few lines of the script change.
+
+## check
+
+- case main: Four log lines
+- require /\bif\b/: Use an if inside the loop.
 
 @@@ level py-59
 title: What runs there?
@@ -660,6 +1122,102 @@ Telnet, FTP, SMB, RDP and VNC turn up again and again in breach reports because 
 - case main: A mixed scan
 - case clean: Nothing risky
 - case spaces: Spaces around the numbers
+
+@@@ level py-69
+title: Tidy the name
+act: 1
+concepts: .strip(), .lower()
+read: python-strings
+
+## learn
+
+People type things in all sorts of ways. To a computer, `Sam`, `SAM` and `sam` are three different names. Tidy text before you compare it.
+
+```python run stdin="  YES "
+answer = input()
+print(f"[{answer}]")
+
+answer = answer.strip()
+print(f"[{answer}]")
+
+answer = answer.lower()
+print(f"[{answer}]")
+```
+
+`.strip()` removes the spaces from both ends. `.lower()` makes every letter small. Neither changes the original text: they hand you a new copy, so store it with `=`.
+
+## brief
+
+Read a user name, tidy it, then say whether it is the `admin` account. For an input of `Admin` with spaces around it:
+
+```text
+admin: yes
+```
+
+For `  Ben`:
+
+```text
+ben: no
+```
+
+The checking is done for you. Write the tidying.
+
+## files
+
+```stdin case=main
+  Admin 
+```
+
+```stdin case=other
+  Ben
+```
+
+```stdin case=shout
+ADMIN
+```
+
+## starter
+
+```python starter
+name = input()
+
+# Remove the spaces from both ends, then make the letters small.
+
+if name == "admin":
+    print(f"{name}: yes")
+else:
+    print(f"{name}: no")
+```
+
+## solution
+
+```python solution
+name = input()
+
+name = name.strip()
+name = name.lower()
+
+if name == "admin":
+    print(f"{name}: yes")
+else:
+    print(f"{name}: no")
+```
+
+## hints
+
+- The first line is `name = name.strip()`.
+- The second is the same, with `.lower()`.
+- Do not forget `name =` at the start. Without it, the tidy copy is thrown away.
+
+## debrief
+
+You can join the two together: `name.strip().lower()`. Attackers use odd capitals and spaces on purpose, to slip past checks that forget to tidy first.
+
+## check
+
+- case main: Spaces and a capital
+- case other: Another user
+- case shout: All capitals
 
 @@@ level py-60
 title: Keep count
@@ -1014,6 +1572,75 @@ Off-by-one mistakes at range boundaries are a classic source of security bugs: a
 ## check
 
 - case main: Classifies every port
+
+@@@ level py-70
+title: Make it safe
+act: 1
+concepts: .replace()
+read: python-strings
+
+## learn
+
+`.replace()` swaps one piece of text for another, everywhere it appears. Give it the old text, then the new.
+
+```python run
+note = "Meet on Monday. Monday at 9."
+new_note = note.replace("Monday", "Friday")
+print(new_note)
+```
+
+## brief
+
+When people share a dangerous web address, they change it so that nobody can click on it by accident. Each `.` becomes `[.]`.
+
+Read an address and print the safe version. For `login.bad.example`:
+
+```text
+login[.]bad[.]example
+```
+
+## files
+
+```stdin case=main
+login.bad.example
+```
+
+```stdin case=ip
+203.0.113.9
+```
+
+## starter
+
+```python starter
+address = input()
+
+# Swap each . for [.] and print the result.
+print(address)
+```
+
+## solution
+
+```python solution
+address = input()
+
+safe = address.replace(".", "[.]")
+print(safe)
+```
+
+## hints
+
+- The old text is `"."` and the new text is `"[.]"`.
+- `safe = address.replace(".", "[.]")`.
+- Print `safe`, not `address`.
+
+## debrief
+
+This is called **defanging**. You will see it in nearly every security report, often with `http` changed to `hxxp` as well.
+
+## check
+
+- case main: A web address
+- case ip: An IP address
 
 @@@ level py-62
 title: Take it apart

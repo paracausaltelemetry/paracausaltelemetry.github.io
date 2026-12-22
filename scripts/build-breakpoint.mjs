@@ -28,7 +28,7 @@ const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "bp8";
 const JS_V = "bp10";
-const DATA_V = "bp8";
+const DATA_V = "bp9";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")

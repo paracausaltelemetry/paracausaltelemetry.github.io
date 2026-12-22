@@ -73,6 +73,135 @@ Write-Output "Open alerts: $alerts"
 
 - case main: Prints the status lines
 
+@@@ level ps-45
+title: Spot the mistakes
+act: 1
+concepts: reading errors, fixing typos
+read: reading-errors, ps-basics
+
+## learn
+
+Every coder makes typing mistakes, every day. When PowerShell does not know a command, it says so:
+
+```powershell run fails
+Write-Ouput "Hello"
+```
+
+The message repeats the word it did not know. Here, a `t` is missing from `Write-Output`.
+
+PowerShell does **not** warn you about a misspelt variable. It treats it as empty and carries on:
+
+```powershell run
+$drink = "tea"
+Write-Output "One cup of $drnk"
+```
+
+So if part of a sentence is missing, check how you spelt the variable.
+
+## brief
+
+This script has **two** small typing mistakes. Fix them so that it prints:
+
+```text
+Checking WS-042
+All done
+```
+
+Press Run first, and read the message.
+
+## starter
+
+```powershell starter
+$computer = "WS-042"
+Write-Output "Checking $computr"
+Write-Outptu "All done"
+```
+
+## solution
+
+```powershell solution
+$computer = "WS-042"
+Write-Output "Checking $computer"
+Write-Output "All done"
+```
+
+## hints
+
+- The message is about the command on line 3. Compare it with line 2.
+- The second mistake gives no message. Which part of the first sentence is missing?
+- Compare the variable on line 2 with the one on line 1, letter by letter.
+
+## debrief
+
+Mistakes with no message are the hardest to find. When a script runs but the answer is wrong, look for a value that is empty when it should not be.
+
+## check
+
+- case main: Prints both lines
+
+@@@ level ps-46
+title: Space left
+act: 1
+concepts: arithmetic, variables
+read: ps-basics
+
+## learn
+
+PowerShell can do sums with `+`, `-`, `*` and `/`. Store the answer in a variable, then use it in a sentence.
+
+```powershell run
+$seats = 20
+$taken = 6
+
+$free = $seats - $taken
+Write-Output "$free seats free"
+```
+
+Do the sum on its own line. Inside quotes, `"$seats - $taken"` is only text, and would print `20 - 6`.
+
+## brief
+
+A disk holds 500 GB, and 380 GB of it is used. Work out how much is **left**, and print:
+
+```text
+120 GB free
+```
+
+## starter
+
+```powershell starter
+$size = 500
+$used = 380
+
+# Work out how much is left, then print it.
+Write-Output "$size GB free"
+```
+
+## solution
+
+```powershell solution
+$size = 500
+$used = 380
+
+$free = $size - $used
+Write-Output "$free GB free"
+```
+
+## hints
+
+- Take the used space away from the size: `$size - $used`.
+- Store it: `$free = $size - $used`.
+- Then print `$free` instead of `$size`.
+
+## debrief
+
+PowerShell knows about file sizes. You can type `500GB` or `20MB` as a number, and it turns it into bytes for you.
+
+## check
+
+- case main: 500 GB, 380 used
+- require /\$size\s*-\s*\$used/i: Let PowerShell do the sum: $size - $used.
+
 @@@ level ps-39
 title: Too many
 act: 1
@@ -167,6 +296,106 @@ if ($failed -ge 5) {
 - case low: 2 failures
 - case edge: Exactly 5
 
+@@@ level ps-47
+title: How bad is it?
+act: 1
+concepts: if, elseif, else
+read: ps-if
+
+## learn
+
+`if` and `else` give you two choices. For more, add `elseif`, with a test of its own.
+
+```powershell run
+$age = 14
+
+if ($age -ge 18) {
+    Write-Output "adult ticket"
+} elseif ($age -ge 5) {
+    Write-Output "child ticket"
+} else {
+    Write-Output "free"
+}
+```
+
+PowerShell tries the tests from top to bottom, and stops at the **first** one that is true. 14 is not 18 or more, so it moves on. It is 5 or more, so it prints "child ticket" and skips the rest.
+
+## brief
+
+Security tools often give a problem a score from 0 to 10. The starter code reads one from `score.txt`. Print how serious it is:
+
+- 7 or more: `high`
+- 4 or more: `medium`
+- anything lower: `low`
+
+For a score of `5`:
+
+```text
+medium
+```
+
+## files
+
+```file score.txt
+5
+```
+
+```file score.txt case=high
+9
+```
+
+```file score.txt case=low
+1
+```
+
+```file score.txt case=edge
+7
+```
+
+## starter
+
+```powershell starter
+$score = [int](Get-Content score.txt)
+
+if ($score -ge 7) {
+    Write-Output "high"
+} else {
+    # Add an elseif for medium, before the else.
+    Write-Output "low"
+}
+```
+
+## solution
+
+```powershell solution
+$score = [int](Get-Content score.txt)
+
+if ($score -ge 7) {
+    Write-Output "high"
+} elseif ($score -ge 4) {
+    Write-Output "medium"
+} else {
+    Write-Output "low"
+}
+```
+
+## hints
+
+- The new part goes between the `if` block and the `else`.
+- It starts `} elseif ($score -ge 4) {`.
+- Under it, print `medium`. Then carry on with `} else {`.
+
+## debrief
+
+The order matters. If the test for 4 came first, a score of 9 would pass it and be called medium. Start with the strictest test.
+
+## check
+
+- case main: A score of 5
+- case high: A score of 9
+- case low: A score of 1
+- case edge: Exactly 7
+
 @@@ level ps-40
 title: Roll call
 act: 1
@@ -244,6 +473,164 @@ Write-Output "$($computers.Count) computers checked"
 - case main: Three computers
 - require /foreach/i: Use foreach, so it would work for a longer list too.
 
+@@@ level ps-48
+title: On the list?
+act: 1
+concepts: arrays, -contains
+read: ps-if, ps-loops
+
+## learn
+
+`-contains` asks whether an array has something in it. The answer is true or false, so it fits straight into an `if`.
+
+```powershell run
+$fruits = @("apple", "pear", "plum")
+$wanted = "plum"
+
+if ($fruits -contains $wanted) {
+    Write-Output "Yes, we have $wanted"
+} else {
+    Write-Output "Sorry, no $wanted"
+}
+```
+
+The array goes first, and the thing you are looking for goes second.
+
+## brief
+
+Only some people may open the server room. `visitor.txt` holds the name of the person at the door. Check whether they are on the list. For `ben`:
+
+```text
+ben may enter
+```
+
+For anyone else, such as `zoe`:
+
+```text
+zoe is not on the list
+```
+
+## files
+
+```file visitor.txt
+ben
+```
+
+```file visitor.txt case=stranger
+zoe
+```
+
+## starter
+
+```powershell starter
+$allowed = @("ana", "ben", "cat")
+$name = Get-Content visitor.txt
+
+# Check whether $allowed contains $name.
+Write-Output "$name may enter"
+```
+
+## solution
+
+```powershell solution
+$allowed = @("ana", "ben", "cat")
+$name = Get-Content visitor.txt
+
+if ($allowed -contains $name) {
+    Write-Output "$name may enter"
+} else {
+    Write-Output "$name is not on the list"
+}
+```
+
+## hints
+
+- The test is `($allowed -contains $name)`.
+- Put the line you already have inside the first pair of curly brackets.
+- Then add `else { }` with the other sentence.
+
+## debrief
+
+This is called an **allow list**: anyone who is not on it is refused. It is safer than listing the people to keep out, because you can never think of them all.
+
+## check
+
+- case main: Somebody on the list
+- case stranger: Somebody who is not
+
+@@@ level ps-49
+title: Running total
+act: 1
+concepts: foreach, adding up
+read: ps-loops
+
+## learn
+
+To add up an array, start a total at 0 **before** the loop, and add each number to it **inside** the loop.
+
+```powershell run
+$prices = @(3, 5, 2)
+$total = 0
+
+foreach ($price in $prices) {
+    $total = $total + $price
+    Write-Output "so far: $total"
+}
+
+Write-Output "Total: $total"
+```
+
+`$total = $total + $price` looks odd at first. PowerShell works out the right side, then stores the answer back in `$total`. A shorter way to write it is `$total += $price`.
+
+## brief
+
+The array holds the size of each file that somebody downloaded, in MB. Add them up:
+
+```text
+Downloaded 175 MB
+```
+
+## starter
+
+```powershell starter
+$sizes = @(20, 5, 110, 40)
+$total = 0
+
+foreach ($size in $sizes) {
+    # Add this size to the total.
+}
+
+Write-Output "Downloaded $total MB"
+```
+
+## solution
+
+```powershell solution
+$sizes = @(20, 5, 110, 40)
+$total = 0
+
+foreach ($size in $sizes) {
+    $total = $total + $size
+}
+
+Write-Output "Downloaded $total MB"
+```
+
+## hints
+
+- The new line goes inside the curly brackets of the loop.
+- It is `$total = $total + $size`.
+- Press **Step** to watch the total grow each time round.
+
+## debrief
+
+PowerShell can do this in one go with `Measure-Object -Sum`. It is still worth knowing the long way, because the same pattern counts things, finds the biggest and much more.
+
+## check
+
+- case main: Four downloads
+- forbid /\b175\b/: Work the total out in the loop, so it is right for other arrays too.
+
 @@@ level ps-41
 title: Keep the big ones
 act: 1
@@ -305,6 +692,65 @@ You will write `Where-Object { ... }` in nearly every PowerShell script. A port 
 
 - case main: Six open ports
 - require /where-object|\?\s*\{|\bwhere\b/i: Use Where-Object to choose the ports.
+
+@@@ level ps-50
+title: Top three
+act: 1
+concepts: Sort-Object, Select-Object -First
+read: ps-pipeline
+
+## learn
+
+`Sort-Object` puts values in order, smallest first. Add `-Descending` for biggest first. `Select-Object -First` keeps only the first few.
+
+```powershell run
+$scores = @(12, 40, 7, 31)
+
+$scores | Sort-Object -Descending | Select-Object -First 2
+```
+
+You can join as many commands as you like with pipes. Each one works on what the last one passed on.
+
+## brief
+
+The array holds how many alerts each computer raised today. Print the **three biggest** numbers, biggest first:
+
+```text
+88
+41
+17
+```
+
+## starter
+
+```powershell starter
+$alerts = @(3, 41, 0, 17, 88, 5)
+
+# This is in order, but smallest first. Fix that, then keep three.
+$alerts | Sort-Object
+```
+
+## solution
+
+```powershell solution
+$alerts = @(3, 41, 0, 17, 88, 5)
+
+$alerts | Sort-Object -Descending | Select-Object -First 3
+```
+
+## hints
+
+- Add `-Descending` after `Sort-Object`, and press Run.
+- Then add another pipe: ` | Select-Object -First 3`.
+
+## debrief
+
+"Show me the top few" is one of the most useful questions you can ask. Sort first, then select: the other way round would only sort the first three it happened to find.
+
+## check
+
+- case main: Six computers
+- require /sort/i: Use Sort-Object to put the numbers in order.
 
 @@@ level ps-02
 title: Risky ports
@@ -529,6 +975,77 @@ A stopped Defender (`WinDefend`) or firewall (`mpssvc`) on a machine where they 
 
 - case main: This machine's services
 
+@@@ level ps-51
+title: Only the failures
+act: 1
+concepts: Get-Content, Where-Object, -like
+read: ps-pipeline, ps-if
+
+## learn
+
+`Get-Content` reads a file and sends its lines down the pipe, one at a time. `-like` compares text with a pattern, where `*` means "anything at all".
+
+So `"*cheese*"` means "has cheese in it somewhere".
+
+```powershell run
+$meals = @("cheese toast", "apple", "grilled cheese")
+
+$meals | Where-Object { $_ -like "*cheese*" }
+```
+
+Without the stars, only a line that was exactly `cheese` would match.
+
+## brief
+
+`logins.log` records who logged in. Open its tab to read it. Print only the lines that contain the word `failed`:
+
+```text
+08:02 ben login failed
+08:09 cat login failed
+```
+
+## files
+
+```file logins.log
+08:01 ana login ok
+08:02 ben login failed
+08:09 cat login failed
+08:15 dan login ok
+```
+
+```file logins.log case=evening
+18:30 dan login failed
+18:31 dan login ok
+```
+
+## starter
+
+```powershell starter
+# This prints every line. Keep only the ones with "failed" in them.
+Get-Content logins.log
+```
+
+## solution
+
+```powershell solution
+Get-Content logins.log | Where-Object { $_ -like "*failed*" }
+```
+
+## hints
+
+- Add ` | Where-Object { }` to the end of the line.
+- Inside the curly brackets, `$_` is the line being looked at.
+- The test is `$_ -like "*failed*"`, with a star on each side.
+
+## debrief
+
+Going through lines and keeping the ones that matter is most of what log tools do. You can now do it with one line of PowerShell.
+
+## check
+
+- case main: The morning's log
+- case evening: The evening's log
+
 @@@ level ps-04
 title: Odd processes
 act: 1
@@ -613,6 +1130,85 @@ Get-Process |
 ## check
 
 - case main: This machine's processes
+
+@@@ level ps-52
+title: Take it apart
+act: 1
+concepts: -split, indexes
+read: ps-strings
+
+## learn
+
+`-split` cuts text into an array of pieces. Tell it what to cut at: here, a space. A number in square brackets picks one piece out. **Counting starts at 0**, so the first piece is `[0]`.
+
+```powershell run
+$line = "Monday 9am Dentist"
+$words = $line -split " "
+
+$words[0]
+$words[2]
+```
+
+## brief
+
+`event.txt` holds one line with a date, a computer, an event and a user:
+
+```text
+2025-03-14 WS-042 logon ana
+```
+
+Print it like this:
+
+```text
+ana on WS-042: logon
+```
+
+## files
+
+```file event.txt
+2025-03-14 WS-042 logon ana
+```
+
+```file event.txt case=other
+2025-03-15 SRV-01 logoff ben
+```
+
+## starter
+
+```powershell starter
+$line = Get-Content event.txt
+$words = $line -split " "
+
+# $words[0] is the date. Find the computer, the event and the user.
+$words
+```
+
+## solution
+
+```powershell solution
+$line = Get-Content event.txt
+$words = $line -split " "
+
+$computer = $words[1]
+$action = $words[2]
+$user = $words[3]
+Write-Output "$user on ${computer}: $action"
+```
+
+## hints
+
+- Press Run first. The starter code prints the pieces, so you can count down them.
+- Give each piece a name: `$computer = $words[1]`.
+- In the sentence, write `${computer}:` with curly brackets. Without them, PowerShell reads the colon as part of the name.
+
+## debrief
+
+Giving the pieces names costs three lines and saves whoever reads the script next from counting along the array. Often that is you, a month later.
+
+## check
+
+- case main: A logon
+- case other: Another line
 
 @@@ level ps-43
 title: Look it up
