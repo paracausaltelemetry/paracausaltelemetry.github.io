@@ -1,8 +1,8 @@
 // PowerShell classes and enums: definition, construction, overloads,
 // inheritance, static members, typed properties and exception subclasses.
-import { LimitError } from "./common.js?v=bp6";
-import { Flow, PSError, PSHash, PSObj, Scope, setProp, toNum, toStr } from "./powershell.js?v=bp6";
-import { PSEnum, castTo, typeOf } from "./powershell-types.js?v=bp6";
+import { LimitError } from "./common.js?v=bp8";
+import { Flow, PSError, PSHash, PSObj, Scope, setProp, toNum, toStr } from "./powershell.js?v=bp8";
+import { PSEnum, castTo, typeOf } from "./powershell-types.js?v=bp8";
 
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 export const isExceptionName = (t) => /(?:^|\.)\w*exception$/i.test(t);
@@ -74,7 +74,7 @@ export class ClassType {
     throw new PSError(`Cannot find an overload for "${label}" and the argument count: "${args.length}".`, "MethodException");
   }
   enter(method, self, values) { // a method sees its parameters, $this and script-level names
-    const scope = new Scope(this.interp.global); if (self) scope.vars.set("this", { value: self });
+    const scope = new Scope(this.interp.global); scope.label = `${this.name}.${this.node.ctors.includes(method) ? "new" : method.name}()`; if (self) scope.vars.set("this", { value: self });
     method.params.forEach((p, i) => { if (p.checks.length) this.interp.validate(p, values[i], scope); scope.vars.set(p.name.toLowerCase(), { value: values[i], type: p.type }); });
     return scope;
   }
@@ -98,7 +98,7 @@ export class ClassType {
   find(name, isStatic) { for (const c of this.chain()) { const list = c.node.methods.filter((m) => same(m.name, name) && m.static === isStatic); if (list.length) return { owner: c, list }; } return null; }
   call(self, name, args) { // undefined when there is no such method
     const found = this.find(name, !self); if (!found) return undefined;
-    const { m, values } = this.pick(found.list, args, name); const out = found.owner.run(m, found.owner.enter(m, self, values));
+    const { m, values } = this.pick(found.list, args, name); const out = found.owner.run(m, found.owner.enter(m, self, values)); if (out !== null) this.interp.trace?.returned(m, `${found.owner.name}.${m.name}`, out);
     return !m.type ? out : /^void$/i.test(m.type) ? null : castTo(out, m.type);
   }
   static(member, args) {

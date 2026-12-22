@@ -12,6 +12,7 @@
 //
 //   lang: any                     (mixed tracks: python, bash, powershell, or any to give all three)
 //   carry: evidence/hosts.txt     (cases: save the example's output as a file for the case's later steps)
+//   tail: secret                  (keep the test code out of the Test input tab: it gives the answer away)
 //   finding: what was learned     (cases: shown in the notes of later steps)
 //
 //   ## brief         markdown shown beside the editor
@@ -22,7 +23,7 @@
 //   ## debrief       markdown shown once the level is solved
 //   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
-import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp6";
+import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp8";
 
 // A mixed track has no language of its own: each of its levels says `lang: bash`.
 const LANGS = { python: "python", bash: "bash", powershell: "powershell", hunts: "", cases: "" };
@@ -91,6 +92,7 @@ function parseLevel(chunk, track, trackLang) {
     brief: renderMarkdown(sections.brief), debrief: sections.debrief ? renderMarkdown(sections.debrief) : "",
     hints: sections.hints.split(/^[-*] /m).map((h) => h.trim()).filter(Boolean).map(inline),
     ...(langs.length > 1 ? { variants: Object.fromEntries(langs.map((l) => [l, { starter: code("starter", l), solution: code("solution", l) }])) } : {}),
+    ...(meta.tail === "secret" ? { secretTail: true } : {}),
     ...(meta.carry ? { carry: meta.carry } : {}), ...(meta.finding ? { finding: meta.finding } : {}),
     starter: code("starter"), solution: code("solution"), tail: tails["*"] ?? "",
     files, visibleFiles: Object.keys(files).filter((p) => !hiddenFiles.has(p)), require, forbid,

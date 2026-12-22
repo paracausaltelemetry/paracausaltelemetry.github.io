@@ -11,10 +11,17 @@ Inside a section use "###" for sub-headings. scripts/build-breakpoint.mjs builds
 
 - **Run** (Ctrl+Enter) tries your script on the example.
 - **Check** (Ctrl+Shift+Enter) adds hidden cases. Some levels also check how you solved them.
-- **Hints** open one at a time, then the solution. Using the solution marks the level as solved with help.
-- **Bug hunts** are all open from the start. The script looks right on the example, so press Check to see which hidden case fails. The Changes tab compares your fix with the original.
+- **Step** runs your script on the example one line at a time. Move back and forth to see each variable change. The marked line is the one about to run. In Test input, you can step through your own input too.
+- In Bash, a whole pipeline is one step. Steps marked "in a subshell" change copies of your variables, and the copies are lost when it ends.
+- In PowerShell, each command in a pipeline finishes here before the next one starts. Real PowerShell passes items along one at a time.
+- **Test input** lets you change the files, arguments or test code. Your script and the reference solution both run on it, and you see where they differ.
+- **Hints** open one at a time, then the solution. Using the solution marks the level as solved with help. So does opening a hidden case that failed.
+- **Solution** appears once a level is solved, so you can compare your answer with the reference.
+- **Practise again** restarts a solved level from its original code. Pass without the solution to clear "with help". The level list can show the ones worth another go.
+- **Notes** are yours to write. An investigation shares one set across its steps, and can be downloaded as a case report.
+- **Bug hunts** are all open from the start. The script looks right on the example, so press Check to see which hidden case fails, or use Test input to find an input that breaks it. The Changes tab compares your fix with the original.
 - **Investigations** follow one incident over several steps. Use any of the three languages, and switch whenever you like. What you find in one step becomes a file under `evidence/` in the next.
-- In the other tracks, solving a level unlocks the next. Progress is saved in this browser only.
+- In the other tracks, solving a level unlocks the next. Progress is saved in this browser only. Save it to a file below the level list to move it to another one.
 - Trailing spaces and blank lines at the start or end are ignored. Everything else must match.
 
 ## What runs here {#what-runs-here}

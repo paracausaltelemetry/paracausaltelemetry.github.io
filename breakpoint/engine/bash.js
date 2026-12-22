@@ -1,9 +1,11 @@
 // A small Bash: expansion, control flow and builtins. The external commands
 // (grep, sed, awk, sort...) are in bash-tools.js. Nothing here touches a real
 // system; files live in the virtual file system.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp6";
-import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp6";
-import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp6";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp8";
+import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp8";
+import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp8";
+import { BashTrace } from "./bash-trace.js?v=bp8";
+import { TraceFull } from "./trace.js?v=bp8";
 
 class Flow extends Error { constructor(kind, value) { super(kind); this.kind = kind; this.value = value; } }
 class BashError extends Error { constructor(message, code = 1) { super(message); this.code = code; } }
@@ -39,14 +41,15 @@ export class Shell {
   constructor({ vfs, output, budget, args = [], env = {}, name = "main.sh" }) {
     this.vfs = vfs; this.output = output; this.budget = budget; this.args = args; this.name = name;
     this.vars = new Map(); this.locals = []; this.funcs = new Map(); this.opts = { e: false, u: false, pipefail: false, x: false }; this.status = 0; this.line = 1; this.quiet = 0; this.depth = 0; this.traps = {}; this.shopt = new Set();
+    this.trace = null; this.calls = []; this.level = 0; // for the step-through view: the functions running now, and how many subshells deep
     for (const [k, v] of Object.entries({ HOME: "/home/analyst", USER: "analyst", PATH: "/usr/local/bin:/usr/bin:/bin", PWD: vfs.cwd, SHELL: "/bin/bash", IFS: " \t\n", HOSTNAME: "sandbox", ...env })) this.vars.set(k, { v, exported: k !== "IFS" });
   }
   fork() {
-    const sub = Object.create(Shell.prototype); Object.assign(sub, this, { opts: { ...this.opts }, args: [...this.args], funcs: new Map(this.funcs), locals: [], traps: {}, cwd: this.vfs.cwd });
+    const sub = Object.create(Shell.prototype); Object.assign(sub, this, { opts: { ...this.opts }, args: [...this.args], funcs: new Map(this.funcs), locals: [], traps: {}, cwd: this.vfs.cwd, calls: [...this.calls], level: this.level + 1 });
     sub.vars = new Map([...this.vars].map(([k, x]) => [k, { ...x, v: x.v instanceof Map ? new Map(x.v) : x.v }])); return sub;
   }
   ref(name) { for (let n = 0; n < 8; n += 1) { const to = this.vars.get(name)?.ref; if (!to || to === name) return name; name = to; } return name; }
-  error(io, message, code = 1) { io.err.write(`${this.name}: line ${this.line}: ${message}\n`); this.status = code; return code; }
+  error(io, message, code = 1) { this.trace?.failed(message); io.err.write(`${this.name}: line ${this.line}: ${message}\n`); this.status = code; return code; }
 
   /* variables: v is a string, or a Map for arrays */
   get(name, index) {
@@ -218,6 +221,7 @@ export class Shell {
     try {
       for (const item of items) {
         if (item.line) { if (item.line === dropped) continue; this.line = item.line; }
+        this.trace?.step(item, this, this.output.size);
         try { this.runItem(item, io); } catch (e) { if (sub !== "script" || !(e instanceof Flow) || e.kind !== "discard") throw e; this.status = 1; if (this.opts.e) throw new Flow("exit", 1); dropped = item.line; }
       }
       return this.status;
@@ -227,8 +231,8 @@ export class Shell {
   runItem(item, io) {
     let status; const guard = item.rest.length > 0;
     if (guard) this.quiet += 1; try { status = this.pipeline(item.first, io); } finally { if (guard) this.quiet -= 1; }
-    item.rest.forEach(({ op, pipe }, i) => { if ((op === "&&") !== (status === 0)) return; const last = i === item.rest.length - 1; if (!last) this.quiet += 1; try { status = this.pipeline(pipe, io); } finally { if (!last) this.quiet -= 1; } });
-    this.status = status; return status;
+    item.rest.forEach(({ op, pipe }, i) => { if ((op === "&&") !== (status === 0)) { this.trace?.skipped(item, op, status); return; } const last = i === item.rest.length - 1; if (!last) this.quiet += 1; try { status = this.pipeline(pipe, io); } finally { if (!last) this.quiet -= 1; } });
+    this.status = status; this.trace?.ended(item, status); return status;
   }
   pipeline(pipe, io) {
     if (pipe.negate) this.quiet += 1; let status; const each = [];
@@ -242,7 +246,7 @@ export class Shell {
     } finally { if (pipe.negate) this.quiet -= 1; }
     this.vars.set("PIPESTATUS", { v: new Map((each.length ? each : [status]).map((s, i) => [String(i), String(s)])) });
     if (pipe.negate) status = status ? 0 : 1; this.status = status;
-    if (status && this.opts.e && !this.quiet && !pipe.negate && !["if", "while", "for", "forc", "case", "group"].includes(pipe.cmds[0].t)) throw new Flow("exit", status); return status;
+    if (status && this.opts.e && !this.quiet && !pipe.negate && !["if", "while", "for", "forc", "case", "group"].includes(pipe.cmds[0].t)) { this.trace?.stopped(pipe.cmds[0], status); throw new Flow("exit", status); } return status;
   }
   redirect(redirs, io) {
     const next = { ...io };
@@ -271,10 +275,10 @@ export class Shell {
   }
   compound(cmd, io) {
     switch (cmd.t) {
-      case "if": { this.quietly(() => this.runList(cmd.test, io)); if (this.status === 0) return this.runList(cmd.body, io); this.status = 0; return cmd.orelse ? this.runList(cmd.orelse, io) : 0; }
-      case "while": { let status = 0; for (;;) { this.budget.tick(); this.quietly(() => this.runList(cmd.test, io)); if ((this.status === 0) === cmd.until) break; const go = this.loop(cmd.body, io); status = this.status; if (!go) break; } this.status = status; return status; }
-      case "for": { let status = 0; for (const v of cmd.words ? cmd.words.flatMap((w) => this.fields(w, io)) : [...this.args]) { this.budget.tick(); this.set(cmd.name, v); const go = this.loop(cmd.body, io); status = this.status; if (!go) break; } this.status = status; return status; }
-      case "forc": { const run = (t) => (t.trim() ? this.arith(this.string(new BashParser(t.replaceAll('"', '\\"')).quotedBody(), io)) : 1); run(cmd.parts[0]); while (run(cmd.parts[1])) { this.budget.tick(); if (!this.loop(cmd.body, io)) break; run(cmd.parts[2]); } return (this.status = 0); }
+      case "if": { this.quietly(() => this.runList(cmd.test, io)); this.trace?.condition(cmd, this.status === 0); if (this.status === 0) return this.runList(cmd.body, io); this.status = 0; return cmd.orelse ? this.runList(cmd.orelse, io) : 0; }
+      case "while": { let status = 0; for (;;) { this.budget.tick(); this.quietly(() => this.runList(cmd.test, io)); this.trace?.condition(cmd, this.status === 0); if ((this.status === 0) === cmd.until) break; const go = this.loop(cmd.body, io); status = this.status; if (!go) break; this.trace?.step(cmd, this, this.output.size); } this.status = status; return status; }
+      case "for": { let status = 0; for (const v of cmd.words ? cmd.words.flatMap((w) => this.fields(w, io)) : [...this.args]) { this.budget.tick(); this.set(cmd.name, v); const go = this.loop(cmd.body, io); status = this.status; if (!go) break; this.trace?.step(cmd, this, this.output.size); } this.status = status; return status; }
+      case "forc": { const run = (t) => (t.trim() ? this.arith(this.string(new BashParser(t.replaceAll('"', '\\"')).quotedBody(), io)) : 1); const test = () => { const met = Boolean(run(cmd.parts[1])); this.trace?.condition(cmd, met); return met; }; run(cmd.parts[0]); while (test()) { this.budget.tick(); if (!this.loop(cmd.body, io)) break; run(cmd.parts[2]); this.trace?.step(cmd, this, this.output.size); } return (this.status = 0); }
       case "case": { const word = this.string(cmd.word, io); this.status = 0; let fall = false; for (const c of cmd.clauses) { if (!fall && !c.patterns.some((p) => globTest(this.pattern(p, io), word))) continue; this.runList(c.body, io); if (c.end === ";;") break; fall = c.end === ";&"; } return this.status; }
       case "group": return this.runList(cmd.body, io);
       case "subshell": { const { cwd } = this.vfs; const sub = this.fork(); this.status = sub.runList(cmd.body, io, true); this.vfs.cwd = cwd; return this.status; }
@@ -303,8 +307,10 @@ export class Shell {
     return this.error(io, `${name}: command not found`, 127);
   }
   callFunction(name, args, io) {
-    const before = this.args; const frame = new Map(); this.args = args.map(String); this.locals.push(frame); this.depth += 1; if (this.depth > 300) throw new LimitError("Stopped: the script recursed too deeply.");
-    try { this.command(this.funcs.get(name), io); return this.status; } catch (e) { if (e instanceof Flow && e.kind === "return") return e.value; throw e; } finally { this.depth -= 1; this.args = before; this.locals.pop(); for (const [k, old] of frame) if (old) this.vars.set(k, old); else this.vars.delete(k); }
+    const before = this.args; const frame = new Map(); this.args = args.map(String); this.locals.push(frame); this.calls.push({ name, locals: frame, args: before }); this.depth += 1; if (this.depth > 300) throw new LimitError("Stopped: the script recursed too deeply.");
+    const body = this.funcs.get(name); let status;
+    try { this.command(body, io); status = this.status; } catch (e) { if (!(e instanceof Flow) || e.kind !== "return") throw e; status = e.value; } finally { this.depth -= 1; this.args = before; this.locals.pop(); this.calls.pop(); for (const [k, old] of frame) if (old) this.vars.set(k, old); else this.vars.delete(k); }
+    this.trace?.returned(body, name, status); return status;
   }
   script(text, args, io, name) { const sub = this.fork(); sub.args = args; sub.name = name; sub.opts = { e: false, u: false, pipefail: false }; return sub.runList(new BashParser(text).parse(), io, true); }
   source(text, io) { return this.runList(new BashParser(text, this.line).parse(), io); }
@@ -373,12 +379,12 @@ const BUILTINS = {
 BUILTINS["."] = BUILTINS.source; BUILTINS.typeset = BUILTINS.declare; BUILTINS.readarray = BUILTINS.mapfile; BUILTINS.sh = BUILTINS.bash; BUILTINS.exec = (sh, args, io) => { if (args.length) throw new Flow("exit", sh.exec(args[0], args.slice(1), io)); };
 BUILTINS.sudo = (sh, args, io) => sh.exec(args[0], args.slice(1), io); BUILTINS.nohup = BUILTINS.sudo; BUILTINS.time = BUILTINS.sudo; BUILTINS.timeout = (sh, args, io) => sh.exec(args[1], args.slice(2), io); BUILTINS.builtin = BUILTINS.sudo;
 
-export function runBash({ code, files = {}, args = [], stdin = "", env = {}, tail = "", steps }) {
+export function runBash({ code, files = {}, args = [], stdin = "", env = {}, tail = "", steps, trace = false }) {
   const output = new Output(); const vfs = files instanceof VFS ? files : new VFS(files); const sh = new Shell({ vfs, output, budget: new Budget(steps ?? 1_500_000), args, env });
   const io = { in: new InStream(stdin), out: { write: (t) => output.write(t) }, err: { write: (t) => output.write(t, "err") } }; let error = null; let exit = 0;
-  const run = (text) => { try { return sh.runList(new BashParser(text).parse(), io, "script"); } catch (e) { if (e instanceof Flow) return sh.status; throw e; } };
-  try { const ast = new BashParser(code).parse(); void ast; exit = run(code); if (tail) exit = run(tail); }
-  catch (e) { exit = 2; if (e instanceof BashSyntax) { error = { line: e.line, message: e.message }; output.write(`main.sh: line ${e.line}: ${e.message}\n`, "err"); } else if (e instanceof LimitError) { error = { line: sh.line, message: e.message, limit: true }; try { output.write(`${e.message}\n`, "err"); } catch { /* output is full */ } } else throw e; }
+  const run = (ast) => { try { return sh.runList(ast, io, "script"); } catch (e) { if (e instanceof Flow) return sh.status; throw e; } };
+  try { const ast = new BashParser(code).parse(); if (trace) sh.trace = new BashTrace(ast, sh, env); exit = run(ast); if (tail) { sh.trace?.testsStart(sh.vars.keys()); exit = run(new BashParser(tail).parse()); } }
+  catch (e) { exit = 2; if (e instanceof TraceFull) exit = 0; else if (e instanceof BashSyntax) { error = { line: e.line, message: e.message }; output.write(`main.sh: line ${e.line}: ${e.message}\n`, "err"); } else if (e instanceof LimitError) { error = { line: sh.line, message: e.message, limit: true }; try { output.write(`${e.message}\n`, "err"); } catch { /* output is full */ } } else throw e; }
   if (!error && exit && output.stderr) { const m = output.stderr.match(/^main\.sh: line (\d+): (.*)$/m); if (m) error = { line: Number(m[1]), message: m[2] }; }
-  return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs };
+  return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs, trace: sh.trace?.finish(sh, output.size) };
 }

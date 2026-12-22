@@ -1,13 +1,13 @@
 // The slice of the Python standard library the levels use. Each entry builds a
 // PyModule on first import.
-import { DAYS, HASHES, LimitError, MONTHS, escapeRegex, fromBase64, hmac, pad, pbkdf2, toBase64, utf8 } from "./common.js?v=bp6";
+import { DAYS, HASHES, LimitError, MONTHS, escapeRegex, fromBase64, hmac, pad, pbkdf2, toBase64, utf8 } from "./common.js?v=bp8";
 import {
   EXC, FROZEN, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PyTuple,
   binary, callMethod, dictGet, dictSet, eq, floatRepr, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp6";
-import { PyStream, advance, call, counter, getAttr, getItem, iterate, native, throwOs, toIndex, toList } from "./python.js?v=bp6";
-import { contextlibModule, crc32, structModule, zlibModule } from "./python-binary.js?v=bp6";
-import { connect } from "./python-sqlite.js?v=bp6";
+} from "./python-types.js?v=bp8";
+import { PyStream, advance, call, counter, getAttr, getItem, iterate, native, throwOs, toIndex, toList } from "./python.js?v=bp8";
+import { contextlibModule, crc32, structModule, zlibModule } from "./python-binary.js?v=bp8";
+import { connect } from "./python-sqlite.js?v=bp8";
 
 const none = (v) => v === undefined || v === null;
 const needStr = (v, where) => (typeof v === "string" ? v : raise("TypeError", `${where}: expected str, got ${typeName(v)}`));

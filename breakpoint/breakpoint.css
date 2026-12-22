@@ -363,6 +363,45 @@
 .bp-readme-body > h3 { margin-top: 0; font-size: 1.2rem; }
 .bp-readme-full { margin: 1rem 0 0; font-size: 0.82rem; }
 
+/* test input, notes, practise again */
+.bp-field { margin: 0 0 0.9rem; }
+.bp-field label { display: block; margin-bottom: 0.3rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
+.bp-textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre;
+  resize: vertical;
+}
+.bp-textarea.is-prose { font-family: inherit; font-size: 0.92rem; white-space: pre-wrap; }
+.bp-textarea:focus-visible { outline: 1px solid var(--accent-blue); outline-offset: -1px; }
+.bp-lab-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.bp-again { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin: 1.1rem 0; font-size: 0.82rem; color: var(--muted); }
+.bp-again span { flex: 1 1 12rem; }
+.bp-side-body p.bp-langs:not([hidden]) { margin: 0 0 0.8rem; }
+.bp-goto { margin: 0 0 0.6rem; font-size: 0.84rem; }
+.bp-find { display: grid; gap: 0.4rem; margin: 0 0.5rem 0.8rem; }
+.bp-find input, .bp-find select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.bp-act[hidden], .bp-levels li[hidden], .bp-map-note[hidden] { display: none; }
+
 /* editor */
 .bp-edit-bar {
   display: flex;
@@ -481,6 +520,34 @@
   color: var(--muted);
 }
 
+/* step through: the line about to run, and the state at that moment */
+.bp-line-mark {
+  position: absolute;
+  top: calc(var(--bp-pad-y) + var(--line, 0) * var(--bp-line) * 1em);
+  right: 0;
+  left: 0;
+  height: calc(var(--bp-line) * 1em);
+  background: color-mix(in srgb, var(--warn) 24%, transparent);
+  box-shadow: inset 3px 0 0 var(--warn);
+  pointer-events: none;
+}
+.bp-line-mark.is-error { background: color-mix(in srgb, var(--signal) 20%, transparent); box-shadow: inset 3px 0 0 var(--signal); }
+.bp-line-mark[hidden], .bp-button[hidden] { display: none; }
+.bp-step-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.bp-step-bar .bp-button:disabled { cursor: default; }
+.bp-step-range { flex: 1 1 10rem; min-width: 0; height: 2rem; margin: 0; accent-color: var(--accent-blue); }
+.bp-step-where { margin: 0.7rem 0 0.3rem; font-weight: 600; }
+.bp-step-where.is-error { color: var(--signal); }
+.bp-step-notes { margin: 0; padding: 0; list-style: none; color: var(--muted); overflow-wrap: anywhere; }
+.bp-step-vars .bp-console-sub { letter-spacing: 0.02em; text-transform: none; }
+.bp-step-vars dl { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; }
+.bp-step-vars dl > div { display: grid; grid-template-columns: minmax(5rem, 9rem) minmax(0, 1fr); gap: 0.6rem; padding: 0.2rem 0.4rem; border-left: 2px solid transparent; }
+.bp-step-vars dl > .is-changed { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+.bp-step-vars dt { color: var(--muted); overflow-wrap: anywhere; }
+.bp-step-vars dd { margin: 0; overflow-wrap: anywhere; }
+.bp-step-vars code { font: inherit; }
+.bp-step-new { margin-left: 0.6rem; font-size: 0.7rem; color: var(--muted); }
+
 /* the editor's highlighted copy and the file viewer share the site palette */
 .bp-highlight .tok-comment, .bp-file-view .tok-comment { color: var(--syntax-comment); font-style: italic; }
 .bp-highlight .tok-keyword, .bp-file-view .tok-keyword { color: var(--syntax-keyword); }
@@ -546,7 +613,8 @@
 .bp-diff dd { margin: 0; }
 .bp-diff code { font-family: var(--font-mono); font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bp-cases { margin: 0 0 0.8rem; padding: 0; list-style: none; }
-.bp-cases li { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.2rem 0; font-size: 0.86rem; }
+.bp-cases li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; padding: 0.2rem 0; font-size: 0.86rem; }
+.bp-case-label { flex: 1 1 60%; min-width: 0; }
 .bp-case-mark { font-family: var(--font-mono); font-weight: 700; }
 .bp-cases .is-pass .bp-case-mark { color: var(--ok); }
 .bp-cases .is-fail .bp-case-mark { color: var(--signal); }

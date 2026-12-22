@@ -1,14 +1,16 @@
 // Breakpoint's sandbox: runs a player's script in this worker so a slow or
 // endless script can be stopped by terminating the worker, and the page stays
-// responsive. Messages in: { id, mode: "run" | "check", level, code }.
+// responsive. Messages in: { id, mode: "run" | "check" | "lab" | "trace",
+// level, code }, plus testCase for "lab" and "trace": the input to use.
 // Messages out: { id, ok: true, result } or { id, ok: false, message }.
 // Hidden cases report only whether they passed and why, never their output.
-import { grade, gradeCase, sourceProblems } from "./check.js?v=bp6";
+import { grade, gradeCase, runCase, sourceProblems } from "./check.js?v=bp8";
+import { gradeLab, withDifferences } from "./lab.js?v=bp8";
 
 const visibleResult = (c) => ({
   name: c.name, label: c.label, hidden: false, pass: c.pass,
   stdout: c.stdout, stderr: c.stderr, exit: c.exit, expectedExit: c.expectedExit,
-  error: c.error, difference: c.difference, fileDiffs: c.fileDiffs
+  error: c.error, difference: c.difference, fileDiffs: withDifferences(c.fileDiffs)
 });
 const hiddenResult = (c) => ({
   name: c.name, label: c.label, hidden: true, pass: c.pass,
@@ -16,8 +18,18 @@ const hiddenResult = (c) => ({
 });
 
 self.addEventListener("message", ({ data }) => {
-  const { id, mode, level, code } = data;
+  const { id, mode, level, code, testCase } = data;
   try {
+    if (mode === "lab") {
+      const c = gradeLab(level, code, testCase);
+      self.postMessage({ id, ok: true, result: { mode, case: visibleResult(c), referenceFailed: c.referenceFailed } });
+      return;
+    }
+    if (mode === "trace") {
+      const r = runCase(level, code, testCase, { trace: true });
+      self.postMessage({ id, ok: true, result: { mode, ...r.trace, text: r.log.map((part) => part.text).join(""), error: r.error, exit: r.exit } });
+      return;
+    }
     if (mode === "run") {
       const c = gradeCase(level, code, level.cases[0]);
       self.postMessage({ id, ok: true, result: { mode, case: visibleResult(c), problems: sourceProblems(level, code) } });

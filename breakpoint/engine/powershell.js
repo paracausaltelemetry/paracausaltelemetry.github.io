@@ -1,11 +1,13 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp6";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp6";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp6";
-import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp6";
-import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp6";
+import { Budget, LimitError, Output, VFS, escapeRegex } from "./common.js?v=bp8";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp8";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp8";
+import { PowerShellTrace } from "./powershell-trace.js?v=bp8";
+import { TraceFull } from "./trace.js?v=bp8";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp8";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp8";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }
@@ -135,7 +137,7 @@ let R = null; // the running interpreter
 
 export class Interp {
   constructor({ vfs, output, budget, args = [], env = {} }) {
-    this.vfs = vfs; this.output = output; this.budget = budget; this.global = new Scope(); this.depth = 0; this.line = 1; this.types = new Map();
+    this.vfs = vfs; this.output = output; this.budget = budget; this.global = new Scope(); this.depth = 0; this.line = 1; this.types = new Map(); this.trace = null;
     this.env = new Map(Object.entries({ USERNAME: "analyst", COMPUTERNAME: "SANDBOX-01", USERPROFILE: "C:\\Users\\analyst", PATH: "/usr/bin", TEMP: "/tmp", ...env }).map(([k, v]) => [k.toLowerCase(), { name: k, value: v }]));
     const set = (k, v) => this.global.vars.set(k.toLowerCase(), { value: v, constant: ["true", "false", "null"].includes(k) });
     set("true", true); set("false", false); set("null", null); set("args", args); set("ErrorActionPreference", "Continue"); set("HOME", "/home/analyst"); set("PSVersionTable", makeHash([["PSVersion", PSVersion.parse("7.4.0")], ["PSEdition", "Core"]])); set("OFS", " "); set("Error", []); set("LASTEXITCODE", 0); set("IsWindows", false); set("IsLinux", true); set("PID", 4242); set("PWD", vfs.cwd);
@@ -163,16 +165,16 @@ export class Interp {
   /* ---------- statements ---------- */
   run(list, scope, emit) { for (const s of list) this.stmt(s, scope, emit); }
   stmt(s, scope, emit) {
-    this.budget.tick(); if (s.line) this.line = s.line;
+    this.budget.tick(); if (s.line) this.line = s.line; this.trace?.step(s, scope, this.output.size);
     switch (s.t) {
       case "pipeline": if (s.elements.length === 1 && (s.elements[0].t === "postinc" || s.elements[0].t === "preinc") && !s.elements[0].redirs) { this.expr(s.elements[0], scope); return; } // falls through
       case "command": { const out = this.pipeline(s.t === "command" ? { t: "pipeline", elements: [s] } : s, scope, null, s.redirs, emit); for (const v of out) emit(v); return; }
       case "assign": this.assign(s, scope); return;
-      case "if": { for (const c of s.clauses) if (truthy(this.value(c.test, scope))) { this.run(c.body, scope, emit); return; } if (s.orelse) this.run(s.orelse, scope, emit); return; }
-      case "foreach": { const items = asList(enumerable(this.value(s.items, scope))); for (const item of items) { this.budget.tick(); this.setVar(s.name, item, scope); if (!this.loopBody(s.body, scope, emit)) break; } return; }
-      case "for": { if (s.init) this.stmt(s.init, scope, () => {}); while (!s.test || truthy(collapse(this.collect(s.test, scope)))) { this.budget.tick(); if (!this.loopBody(s.body, scope, emit)) break; if (s.step) this.stmt(s.step, scope, () => {}); } return; }
-      case "while": while (truthy(this.value(s.test, scope))) { this.budget.tick(); if (!this.loopBody(s.body, scope, emit)) break; } return;
-      case "do": do { this.budget.tick(); if (!this.loopBody(s.body, scope, emit)) break; } while (truthy(this.value(s.test, scope)) !== s.until); return;
+      case "if": { for (const c of s.clauses) { if (c !== s.clauses[0]) this.trace?.step(c, scope, this.output.size); const met = truthy(this.value(c.test, scope)); this.trace?.condition(c, met); if (met) { this.run(c.body, scope, emit); return; } } if (s.orelse) this.run(s.orelse, scope, emit); return; }
+      case "foreach": { const items = asList(enumerable(this.value(s.items, scope))); for (const item of items) { this.budget.tick(); this.setVar(s.name, item, scope); if (!this.loopBody(s.body, scope, emit)) break; this.trace?.step(s, scope, this.output.size); } return; }
+      case "for": { if (s.init) this.stmt(s.init, scope, () => {}); const test = () => { const met = !s.test || truthy(collapse(this.collect(s.test, scope))); if (s.test) this.trace?.condition(s, met); return met; }; while (test()) { this.budget.tick(); if (!this.loopBody(s.body, scope, emit)) break; if (s.step) this.stmt(s.step, scope, () => {}); this.trace?.step(s, scope, this.output.size); } return; }
+      case "while": { const test = () => { const met = truthy(this.value(s.test, scope)); this.trace?.condition(s, met); return met; }; while (test()) { this.budget.tick(); if (!this.loopBody(s.body, scope, emit)) break; this.trace?.step(s, scope, this.output.size); } return; }
+      case "do": { const test = () => { this.trace?.step(s.last, scope, this.output.size); const met = truthy(this.value(s.test, scope)); this.trace?.condition(s.last, met); return met; }; do { this.budget.tick(); if (!this.loopBody(s.body, scope, emit)) break; } while (test() !== s.until); return; }
       case "switch": this.switchStatement(s, scope, emit); return;
       case "function": (scope.funcs.set(s.name.toLowerCase(), { name: s.name, body: s.body, scope })); return;
       case "try": this.tryStatement(s, scope, emit); return;
@@ -222,7 +224,7 @@ export class Interp {
     catch (e) {
       if (!(e instanceof PSError)) throw e;
       const handler = s.catches.find((c) => !c.types.length || c.types.some((t) => errorMatches(e, t)));
-      if (!handler) throw e;
+      if (!handler) throw e; this.trace?.caught(s, this.line, e);
       const record = errorRecord(e); const prev = scope.vars.get("_"); scope.vars.set("_", { value: record });
       try { this.run(handler.body, scope, emit); } finally { if (prev) scope.vars.set("_", prev); else scope.vars.delete("_"); }
     } finally { if (s.fin) this.run(s.fin, scope, emit); }
@@ -369,10 +371,10 @@ export class Interp {
     return { positional, named };
   }
   invoke(sb, given = [], opts = {}) {
-    const { input = null, raw = null, dollar, dot = false } = opts; const node = sb.node;
+    const { input = null, raw = null, dollar, dot = false, name = "" } = opts; const node = sb.node;
     const { positional, named } = raw ? this.sortArgs(node.params, raw) : { positional: given, named: {} };
     this.depth += 1; if (this.depth > 300) throw new LimitError("Stopped: the script recursed too deeply.");
-    const scope = dot ? sb.scope : new Scope(sb.scope);
+    const scope = dot ? sb.scope : new Scope(sb.scope); if (name) scope.label = `${name}()`;
     if (dollar !== undefined) scope.vars.set("_", { value: dollar });
     const out = []; const emit = (v) => out.push(v);
     try {
@@ -385,7 +387,7 @@ export class Interp {
       if (node.process || node.filter) { for (const item of items ?? [null]) { this.budget.tick(); scope.vars.set("_", { value: item }); if (pp && items) this.bindPipeline(node.params, scope, item); runPart(node.process || node.end); } if (node.end && node.process) runPart(node.end); }
       else if (node.end) runPart(node.end);
     } catch (e) { e.partial = out; throw e; } finally { this.depth -= 1; }
-    return out;
+    if (name && out.length) this.trace?.returned(node, name, collapse(out)); return out;
   }
 
   /* ---------- expressions ---------- */
@@ -607,27 +609,28 @@ function bindCmdlet(cmdlet, args) {
 }
 
 /* ---------- entry point ---------- */
-export function runPowerShell({ code, files = {}, args = [], env = {}, stdin = "", tail = "", steps }) {
+export function runPowerShell({ code, files = {}, args = [], env = {}, stdin = "", tail = "", steps, trace = false }) {
   const output = new Output(); const vfs = files instanceof VFS ? files : new VFS(files);
   const interp = new Interp({ vfs, output, budget: new Budget(steps ?? 2_000_000), args, env }); R = interp; interp.script = interp.global; setHost(interp);
   interp.stdin = stdin ? stdin.replace(/\n$/, "").split("\n") : [];
   const out = new OutDefault(output); interp.out = out;
   let exit = 0; let error = null;
-  const runText = (text) => {
-    const body = new PsParser(text).parse();
+  const runText = (text, record) => {
+    const body = new PsParser(text).parse(); if (record) interp.trace = new PowerShellTrace(body, interp, env);
     defineTypes(body, interp);
     for (const s of body) { try { interp.stmt(s, interp.global, (v) => out.push(v)); } finally { out.flush(); } }
   };
   const report = (message, line) => { error = { line, message }; try { out.flush(); output.write(`${message}\n`, "err"); } catch { /* output is full */ } };
-  try { runText(code); if (tail) runText(tail); }
+  try { runText(code, trace); if (tail) { interp.trace?.testsStart(interp.global.vars.keys()); runText(tail); } }
   catch (e) {
-    if (e instanceof Flow) exit = e.kind === "exit" ? e.value : 0;
+    if (e instanceof TraceFull) exit = 0; // the recording stops there, and says so
+    else if (e instanceof Flow) exit = e.kind === "exit" ? e.value : 0;
     else if (e instanceof PSError) { exit = 1; const where = e.command ? `${e.command}: ` : e.thrown !== undefined ? "Exception: " : ""; report(`${where}${e.message}`, interp.line); error.message = `Line ${interp.line}: ${where}${e.message}`; }
     else if (e instanceof PsSyntax) { exit = 1; report(`ParserError: line ${e.line}: ${e.message}`, e.line); }
     else if (e instanceof LimitError) { exit = 1; report(e.message, interp.line); error.limit = true; }
     else if (e instanceof RangeError) { exit = 1; report("The script failed due to call depth overflow.", interp.line); }
     else throw e;
   }
-  return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs };
+  return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs, trace: interp.trace?.finish(interp.global, output.size, error && !error.limit && interp.trace.here ? error.line : 0) };
 }
 export { Scope, Flow };

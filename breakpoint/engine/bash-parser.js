@@ -98,10 +98,11 @@ export class BashParser {
   ifCommand() {
     this.i += this.keyword().length; const test = this.body("then"); this.takeKeyword("then"); const body = this.body("elif", "else", "fi"); this.gap();
     let orelse = null;
-    if (this.keyword() === "elif") return { t: "if", test, body, orelse: [{ first: { cmds: [Object.assign(this.ifCommand(), { redirs: [], line: this.line })] }, rest: [] }] };
+    if (this.keyword() === "elif") return { t: "if", test, body, orelse: [this.elif()] };
     if (this.keyword() === "else") { this.i += 4; orelse = this.body("fi"); }
     this.takeKeyword("fi"); return { t: "if", test, body, orelse };
   }
+  elif() { const { line } = this; return { first: { cmds: [Object.assign(this.ifCommand(), { redirs: [], line })] }, rest: [], line }; }
   forCommand() {
     this.i += 3; this.blank();
     if (this.has("((")) {

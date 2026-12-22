@@ -119,6 +119,7 @@ jobs:
           trap 'kill $server' EXIT
           THREAT_ACTOR_BASE_URL=http://127.0.0.1:8765 python tests/browser/threat_actors.py
           FOUNDATION_BASE_URL=http://127.0.0.1:8765 python tests/browser/foundation_homepage.py
+          BREAKPOINT_BASE_URL=http://127.0.0.1:8765 python tests/browser/breakpoint.py
           SITE_SWEEP_BASE_URL=http://127.0.0.1:8765 python tests/browser/site_quality_sweep.py
       - name: Accessibility smoke checks
         run: |

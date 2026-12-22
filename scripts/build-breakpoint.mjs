@@ -25,9 +25,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "bp5";
-const JS_V = "bp7";
-const DATA_V = "bp6";
+const CSS_V = "bp7";
+const JS_V = "bp9";
+const DATA_V = "bp7";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -92,7 +92,7 @@ const levelData = (track) => ({
     brief: l.brief, debrief: l.debrief, hints: l.hints,
     starter: l.starter, ...(l.variants ? { variants: Object.fromEntries(Object.entries(l.variants).map(([id, v]) => [id, { ...v, langName: LANG[id].name, file: LANG[id].file }])), finding: l.finding } : {}),
     solution: l.solution, lang: l.lang, langName: LANG[l.lang].name, file: LANG[l.lang].file, ...(track.open ? { par: changedLines(l.starter, l.solution) } : {}),
-    files: l.files, visibleFiles: l.visibleFiles, tail: l.tail, require: l.require, forbid: l.forbid,
+    files: l.files, visibleFiles: l.visibleFiles, tail: l.tail, ...(l.secretTail ? { secretTail: true } : {}), require: l.require, forbid: l.forbid,
     cases: l.cases
   }))
 });
@@ -142,7 +142,7 @@ const hero = ({ eyebrow, title, copy, actions = "" }) => `<section class="page-h
         </section>`;
 
 /* ---------- the game page ---------- */
-const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-index="${index}"><span class="bp-level-num">${String(track.unit ? track.levels.slice(0, index + 1).filter((l) => l.act === level.act).length : index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
+const levelButton = (track, level, index) => `<li><a class="bp-level" href="#${esc(level.id)}" data-level="${esc(level.id)}" data-find="${esc([level.title, ...level.concepts, ...level.read.flatMap((id) => [id, sectionById.get(id).title]), track.open ? LANG[level.lang].name : ""].join(" ").trim().toLowerCase())}" data-index="${index}"><span class="bp-level-num">${String(track.unit ? track.levels.slice(0, index + 1).filter((l) => l.act === level.act).length : index + 1).padStart(2, "0")}</span><span class="bp-level-title">${esc(level.title)}</span>${track.open ? `<span class="bp-level-lang">${esc(LANG[level.lang].name)}</span>` : ""}${level.difficulty === "boss" ? `<span class="bp-level-boss">Boss</span>` : ""}<span class="bp-level-state" aria-hidden="true"></span></a></li>`;
 const trackMap = (track) => {
   const byAct = new Map();
   track.levels.forEach((level, i) => { if (!byAct.has(level.act)) byAct.set(level.act, []); byAct.get(level.act).push([level, i]); });
@@ -183,8 +183,17 @@ const gamePage = () => {
             <button type="button" class="bp-map-toggle" id="bp-map-toggle" aria-controls="bp-maps" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span>Levels</span><span class="bp-map-at" id="bp-map-at"></span></button>
             <nav class="bp-maps" id="bp-maps" aria-label="Levels">
               <p class="bp-map-pin"><button type="button" class="bp-link-button" id="bp-map-pin">Keep the list open</button></p>
+              <div class="bp-find">
+                <label class="bp-visually-hidden" for="bp-find">Find a level by name or concept</label>
+                <input type="search" id="bp-find" placeholder="Name or concept" autocomplete="off" />
+                <label class="bp-visually-hidden" for="bp-show">Which levels to show</label>
+                <select id="bp-show"><option value="all">All levels</option><option value="todo">Not solved yet</option><option value="revisit">Worth another go</option></select>
+              </div>
+              <p class="bp-map-note" id="bp-find-none" role="status" hidden></p>
               ${tracks.map(trackMap).join("\n              ")}
               <p class="bp-map-note" id="bp-map-note">Levels unlock in order. <button type="button" class="bp-link-button" id="bp-unlock">Unlock every level</button></p>
+              <p class="bp-map-note">Progress stays in this browser. <button type="button" class="bp-link-button" id="bp-save">Save it to a file</button> or <button type="button" class="bp-link-button" id="bp-load">load one</button>. <span id="bp-backup-status" role="status"></span></p>
+              <input type="file" id="bp-load-file" accept=".json,application/json" aria-label="Progress file" hidden />
             </nav>
             <div class="bp-workspace" id="bp-workspace" hidden>
               <section class="bp-panel bp-side" aria-label="Level information">
@@ -198,6 +207,7 @@ const gamePage = () => {
                   <span class="bp-edit-actions">
                     <button type="button" class="bp-button" id="bp-reset">Reset</button>
                     <button type="button" class="bp-button" id="bp-hint">Hint</button>
+                    <button type="button" class="bp-button" id="bp-step" title="Run one line at a time and watch the variables">Step</button>
                     <button type="button" class="bp-button bp-run" id="bp-run" title="Run (Ctrl+Enter)">Run</button>
                     <button type="button" class="bp-button bp-check" id="bp-check" title="Check (Ctrl+Shift+Enter)">Check</button>
                   </span>
@@ -205,6 +215,7 @@ const gamePage = () => {
                 <div class="bp-editor" id="bp-editor">
                   <div class="bp-gutter" id="bp-gutter" aria-hidden="true"></div>
                   <div class="bp-code-wrap">
+                    <div class="bp-line-mark" id="bp-line-mark" aria-hidden="true" hidden></div>
                     <pre class="bp-highlight" aria-hidden="true"><code id="bp-highlight"></code></pre>
                     <textarea class="bp-input" id="bp-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor" aria-describedby="bp-editor-help"></textarea>
                   </div>

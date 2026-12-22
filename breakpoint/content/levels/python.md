@@ -2589,6 +2589,7 @@ title: Break it on purpose
 act: 4
 concepts: assert, testing, edge cases
 read: python-testing
+tail: secret
 
 ## brief
 

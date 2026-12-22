@@ -1,13 +1,15 @@
 // A small Python 3 interpreter: tree-walking, no eval, enough of the language
 // and standard library for the Breakpoint levels. Statements run as JS
 // generators so `yield` works; expressions are plain recursive functions.
-import { Budget, LimitError, Output, VFS, fromUtf8, utf8 } from "./common.js?v=bp6";
-import { PySyntax, parse } from "./python-parser.js?v=bp6";
+import { Budget, LimitError, Output, VFS, fromUtf8, utf8 } from "./common.js?v=bp8";
+import { PySyntax, parse } from "./python-parser.js?v=bp8";
+import { Trace } from "./python-trace.js?v=bp8";
+import { TraceFull } from "./trace.js?v=bp8";
 import {
   EXC, FROZEN, PyBound, PyByteArray, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PySlice, PyTuple,
   binary, callMethod, compare, dictGet, dictHas, dictSet, eq, format, host, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, sortValues, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp6";
-import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp6";
+} from "./python-types.js?v=bp8";
+import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp8";
 
 const BREAK = Symbol("break"); const CONTINUE = Symbol("continue");
 class Returned { constructor(value) { this.value = value; } }
@@ -499,7 +501,7 @@ function* execBlock(body, scope) {
   return undefined;
 }
 function* exec(node, scope) {
-  I.budget.tick();
+  I.budget.tick(); I.trace?.step(node, scope, I.output.size);
   try { return yield* run(node, scope); }
   catch (error) {
     if (error instanceof RangeError && /call stack|recursion/i.test(error.message)) { const e = new PyError(makeExc(EXC.RecursionError, "maximum recursion depth exceeded")); e.line = node.line; throw e; }
@@ -547,7 +549,7 @@ function* run(node, scope) {
       else write(binary(node.op, read, value));
       return undefined;
     }
-    case "If": return yield* execBlock(truthy(evaluate(node.test, scope)) ? node.body : node.orelse, scope);
+    case "If": { const met = truthy(evaluate(node.test, scope)); I.trace?.condition(node, scope, met); return yield* execBlock(met ? node.body : node.orelse, scope); }
     case "Match": {
       const subject = evaluate(node.subject, scope);
       for (const c of node.cases) {
@@ -558,7 +560,11 @@ function* run(node, scope) {
       return undefined;
     }
     case "While": {
-      while (truthy(evaluate(node.test, scope))) { const signal = yield* loopBody(node, scope); if (signal === BREAK) return undefined; if (signal) return signal; }
+      for (let met = truthy(evaluate(node.test, scope)); ; met = truthy(evaluate(node.test, scope))) {
+        I.trace?.condition(node, scope, met); if (!met) break;
+        const signal = yield* loopBody(node, scope); if (signal === BREAK) return undefined; if (signal) return signal;
+        I.trace?.step(node, scope, I.output.size);
+      }
       return yield* execBlock(node.orelse, scope);
     }
     case "For": {
@@ -566,13 +572,14 @@ function* run(node, scope) {
       for (let step = advance(iter); !step.done; step = advance(iter)) {
         assign(node.target, step.value, scope);
         const signal = yield* loopBody(node, scope); if (signal === BREAK) return undefined; if (signal) return signal;
+        I.trace?.step(node, scope, I.output.size);
       }
       return yield* execBlock(node.orelse, scope);
     }
     case "Break": return BREAK;
     case "Continue": return CONTINUE;
     case "Pass": return undefined;
-    case "Return": return new Returned(node.value ? evaluate(node.value, scope) : null);
+    case "Return": { const value = node.value ? evaluate(node.value, scope) : null; I.trace?.returned(node, scope, value); return new Returned(value); }
     case "Def": {
       let fn = makeFunc(node, scope); if (scope.kind === "class") fn.owner = scope.owner;
       for (const d of [...node.decorators].reverse()) fn = call(evaluate(d, scope), [fn]);
@@ -636,6 +643,7 @@ function* tryStatement(node, scope) {
       if (!(error instanceof PyError)) throw error;
       const handler = node.handlers.find((h) => !h.kind || isCaught(error.value, evaluate(h.kind, scope)));
       if (!handler) throw error;
+      I.trace?.caught(node, scope, error);
       if (handler.name) bindName(handler.name, error.value, scope);
       I.handling.push(error.value);
       try { signal = yield* execBlock(handler.body, scope); } finally { I.handling.pop(); if (handler.name) scope.vars.delete(handler.name); }
@@ -1018,7 +1026,8 @@ for (const name of ["globals", "locals"]) { BUILTINS[name] = new PyNative(name, 
 
 /* ---------- entry point ---------- */
 // Runs `code`, then `tail` (a level's hidden test harness) in the same globals.
-export function runPython({ code, files = {}, args = [], stdin = "", env = {}, tail = "", steps }) {
+// With `trace`, also records each step for the step-through view.
+export function runPython({ code, files = {}, args = [], stdin = "", env = {}, tail = "", steps, trace = false }) {
   const output = new Output();
   I = {
     budget: new Budget(steps), output, vfs: files instanceof VFS ? files : new VFS(files), modules: new Map(), handling: [], depth: 0, file: "main.py", args, env,
@@ -1029,11 +1038,13 @@ export function runPython({ code, files = {}, args = [], stdin = "", env = {}, t
   let exit = 0; let error = null;
   try {
     const body = parse(code);
+    if (trace) I.trace = new Trace(body);
     execBlock(body, I.globals).next();
-    if (tail) { I.file = "tests.py"; execBlock(parse(tail), I.globals).next(); }
+    if (tail) { I.trace?.testsStart(I.globals.vars.keys()); I.file = "tests.py"; execBlock(parse(tail), I.globals).next(); }
   } catch (e) {
     exit = 1;
-    if (e instanceof PyError) {
+    if (e instanceof TraceFull) exit = 0; // the recording stops there, and says so
+    else if (e instanceof PyError) {
       const { value } = e;
       if (value.cls.isSub(EXC.SystemExit)) {
         const arg = value.d.get("args").a[0] ?? null;
@@ -1048,6 +1059,6 @@ export function runPython({ code, files = {}, args = [], stdin = "", env = {}, t
       output.write(`  File "main.py", line ${e.line}\n${error.message}\n`, "err");
     } else if (e instanceof LimitError) { error = { line: 0, message: e.message, limit: true }; try { output.write(`${e.message}\n`, "err"); } catch { /* output is full */ } } else throw e;
   }
-  return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs: I.vfs };
+  return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs: I.vfs, trace: I.trace?.finish(I.globals, output.size, error?.file === "main.py" ? error.line : 0) };
 }
 setLiteralParser(parse);

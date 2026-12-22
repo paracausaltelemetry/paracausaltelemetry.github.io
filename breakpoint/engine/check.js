@@ -1,9 +1,9 @@
 // Runs a player's code against a level's cases and grades it. The same module
 // runs in the page's worker and in the Node tests, so a level passes in the
 // browser exactly when it passes in CI.
-import { runPython } from "./python.js?v=bp6";
-import { runBash } from "./bash.js?v=bp6";
-import { runPowerShell } from "./powershell.js?v=bp6";
+import { runPython } from "./python.js?v=bp8";
+import { runBash } from "./bash.js?v=bp8";
+import { runPowerShell } from "./powershell.js?v=bp8";
 
 export const RUNNERS = { python: runPython, bash: runBash, powershell: runPowerShell };
 
@@ -31,9 +31,9 @@ export function filesFor(level, testCase) {
   return files;
 }
 
-export function runCase(level, code, testCase, { steps } = {}) {
+export function runCase(level, code, testCase, { steps, trace } = {}) {
   const run = RUNNERS[level.lang];
-  return run({ code, files: filesFor(level, testCase), args: testCase.args || [], stdin: testCase.stdin || "", tail: testCase.tail ?? level.tail ?? "", steps });
+  return run({ code, files: filesFor(level, testCase), args: testCase.args || [], stdin: testCase.stdin || "", tail: testCase.tail ?? level.tail ?? "", steps, trace });
 }
 
 export function firstDifference(expected, got) {

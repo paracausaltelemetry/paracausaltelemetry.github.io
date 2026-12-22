@@ -8,6 +8,7 @@ import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
 import { highlightAllIn, highlightElement } from "../js/highlight.js?v=bp2";
+import { backup, caseReport, labCase, labFields, mergeBackup, nextOnLine, noteKey, solvedEntry, stepVariables, worthRevisiting } from "./study.js?v=bp9";
 
 const DATA_V = document.querySelector("script[data-data-version]")?.dataset.dataVersion || "1";
 const TRACK_OF = { py: "python", sh: "bash", ps: "powershell", bh: "hunts", iv: "cases" };
@@ -18,8 +19,9 @@ const $ = (id) => document.getElementById(id);
 /* ---------- saved state ---------- */
 const STORE = "breakpoint:v1";
 const state = (() => {
-  try { return { solved: {}, code: {}, hints: {}, assisted: {}, open: {}, unlocked: false, track: "python", ...JSON.parse(localStorage.getItem(STORE) || "{}") }; }
-  catch { return { solved: {}, code: {}, hints: {}, assisted: {}, open: {}, unlocked: false, track: "python" }; }
+  // practice: levels being done again, with the code they had before
+  const fresh = { solved: {}, code: {}, hints: {}, assisted: {}, open: {}, notes: {}, practice: {}, unlocked: false, track: "python" };
+  try { return { ...fresh, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch { return fresh; }
 })();
 let saveTimer = 0;
 const save = (now = false) => {
@@ -57,9 +59,10 @@ const loadManual = () => {
 const els = {
   workspace: $("bp-workspace"), sideTabs: $("bp-side-tabs"), sideBody: $("bp-side-body"), file: $("bp-file"),
   input: $("bp-input"), highlight: $("bp-highlight"), gutter: $("bp-gutter"), editor: $("bp-editor"),
-  run: $("bp-run"), check: $("bp-check"), reset: $("bp-reset"), hint: $("bp-hint"),
+  run: $("bp-run"), step: $("bp-step"), lineMark: $("bp-line-mark"), check: $("bp-check"), reset: $("bp-reset"), hint: $("bp-hint"),
   board: $("bp-board"), mapToggle: $("bp-map-toggle"), maps: $("bp-maps"), mapAt: $("bp-map-at"),
-  console: $("bp-console"), consoleTitle: $("bp-console-title"), status: $("bp-status"), langs: $("bp-langs"), unlock: $("bp-unlock")
+  console: $("bp-console"), consoleTitle: $("bp-console-title"), status: $("bp-status"), langs: $("bp-langs"), unlock: $("bp-unlock"),
+  find: $("bp-find"), show: $("bp-show"), findNone: $("bp-find-none"), backupStatus: $("bp-backup-status")
 };
 let current = null; // { track, level, index }
 
@@ -82,6 +85,8 @@ const setStatus = (text, kind = "") => { els.status.textContent = text; els.stat
 
 /* ---------- unlocking and the map ---------- */
 const isUnlocked = (track, index) => track.open || state.unlocked || index === 0 || (track.unit && track.levels[index].act !== track.levels[index - 1].act) || Boolean(state.solved[track.levels[index].id] || state.solved[track.levels[index - 1].id]);
+// Solved, unless the player is having another go at it: then the answers stay hidden.
+const finished = (id) => (state.practice[id] ? null : state.solved[id]);
 const solvedCount = (trackId) => Object.keys(state.solved).filter((id) => trackOfLevel(id) === trackId).length;
 
 const refreshProgress = () => {
@@ -105,7 +110,24 @@ const refreshMap = (track) => {
     link.setAttribute("aria-label", `${track.unit ? `Case ${track.levels[index].act}, step ${stepOf(track, index)}` : `Level ${index + 1}`}: ${link.querySelector(".bp-level-title").textContent}${solved ? ", solved" : open ? "" : ", locked"}`);
   }
   refreshProgress();
+  filterMap();
 };
+// The search box and the "Show" list work on the track that is open.
+const filterMap = () => {
+  const map = document.querySelector(".bp-map:not([hidden])"); if (!map) return;
+  const words = els.find.value.toLowerCase().split(/\s+/).filter(Boolean); let shown = 0;
+  for (const link of map.querySelectorAll("[data-level]")) {
+    const solved = state.solved[link.dataset.level];
+    const wanted = els.show.value === "todo" ? !solved : els.show.value === "revisit" ? worthRevisiting(solved) : true;
+    const hit = wanted && words.every((w) => link.dataset.find.includes(w));
+    link.parentElement.hidden = !hit; if (hit) shown += 1;
+  }
+  for (const act of map.querySelectorAll(".bp-act")) act.hidden = !act.querySelector("li:not([hidden])");
+  els.findNone.hidden = shown > 0;
+  els.findNone.textContent = els.show.value === "revisit" && !words.length ? "Nothing to revisit yet. Levels solved with help, or over three weeks ago, show up here." : "No levels match.";
+};
+els.find.addEventListener("input", filterMap);
+els.show.addEventListener("change", filterMap);
 
 const selectTrack = async (trackId, { openLevel: levelId = null, focus = false } = {}) => {
   if (!Object.values(TRACK_OF).includes(trackId)) return;
@@ -161,12 +183,14 @@ const sideTabsFor = (level) => {
   const tabs = [{ id: "brief", label: "Brief" }];
   for (const path of level.visibleFiles) tabs.push({ id: `file:${path}`, label: path });
   const main = level.cases[0];
-  if (main.stdin || main.args.length) tabs.push({ id: "input", label: "Input" });
+  if (labFields(level, main).length) tabs.push({ id: "lab", label: "Test input" });
   if (level.par) tabs.push({ id: "changes", label: "Changes" });
+  tabs.push({ id: "notes", label: "Notes" });
+  if (finished(level.id)) tabs.push({ id: "solution", label: "Solution" });
   tabs.push({ id: "readme", label: "README.md" });
   return tabs;
 };
-const renderSide = (tabId = "brief") => {
+const renderTabs = (tabId) => {
   const { level } = current;
   const tabs = sideTabsFor(level);
   if (!tabs.some((t) => t.id === tabId)) tabId = "brief";
@@ -177,9 +201,15 @@ const renderSide = (tabId = "brief") => {
   })));
   els.sideBody.setAttribute("role", "tabpanel");
   els.sideBody.setAttribute("aria-labelledby", `bp-tab-${tabs.findIndex((t) => t.id === tabId)}`);
+  return tabId;
+};
+const renderSide = (wanted = "brief") => {
+  const tabId = renderTabs(wanted); const { level } = current;
   els.sideBody.scrollTop = 0;
   if (tabId === "brief") renderBrief();
-  else if (tabId === "input") renderInput();
+  else if (tabId === "lab") renderLab();
+  else if (tabId === "notes") renderNotes();
+  else if (tabId === "solution") renderSolution();
   else if (tabId === "changes") renderChanges();
   else if (tabId === "readme") renderReadme(level.read[0]?.id);
   else renderFile(tabId.slice(5));
@@ -198,7 +228,7 @@ els.sideTabs.addEventListener("keydown", (event) => {
 const stepOf = (track, index) => track.levels.slice(0, index + 1).filter((l) => l.act === track.levels[index].act).length;
 const renderBrief = () => {
   const { track, level, index } = current;
-  const solved = state.solved[level.id];
+  const solved = finished(level.id); const practising = state.practice[level.id];
   const shown = Math.min(state.hints[level.id] || 0, level.hints.length);
   const head = make("header", { class: "bp-brief-head" },
     make("p", { class: "bp-brief-kicker", text: `${track.name}${track.open ? ` · ${level.langName}` : ""} · ${track.unit ? `Step ${stepOf(track, index)} of ${track.levels.filter((l) => l.act === level.act).length}` : `Level ${index + 1} of ${track.levels.length}`} · ${track.unit || "Act"} ${level.act}: ${track.acts[level.act] || ""}${level.difficulty === "boss" ? " · Boss" : ""}` }),
@@ -211,7 +241,9 @@ const renderBrief = () => {
     make("h3", { text: "Hints" }),
     make("ol", {}, level.hints.slice(0, shown).map((h, i) => make("li", { html: h, id: `bp-hint-${i}`, tabindex: "-1" })))) : null;
   const debrief = solved && level.debrief ? make("section", { class: "bp-debrief", "aria-label": "Debrief" }, make("h3", { text: solved.assisted ? "Solved with help" : "Solved" }), make("div", { class: "markdown-body", html: level.debrief })) : null;
-  fill(els.sideBody, head, notes, brief, hints, debrief);
+  const again = solved ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Practise again", onclick: practise }), make("span", { text: solved.assisted ? "Start from the original code. Pass without the solution to clear “with help”." : "Start from the original code. The level stays solved." })) : null;
+  const practice = practising ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Stop and restore my code", onclick: stopPractice }), make("span", { text: "You are doing this level again." })) : null;
+  fill(els.sideBody, head, practice, notes, brief, hints, debrief, again);
   highlightAllIn(els.sideBody);
 };
 const renderFile = (path) => {
@@ -243,13 +275,87 @@ const renderChanges = () => {
     make("p", { class: "bp-file-note", text: changed ? `You have changed ${lines(changed)}. The reference fix changes ${current.level.par}.` : `Nothing changed yet. The reference fix changes ${lines(current.level.par)}.` }),
     make("pre", { class: "bp-file-view bp-changes" }, rows.map(([mark, text]) => make("span", { class: names[mark], text: `${mark} ${text}\n` }))));
 };
-const renderInput = () => {
-  const main = current.level.cases[0];
-  const parts = [make("p", { class: "bp-file-note", text: "What the example run passes to your script. Hidden cases use different values." })];
-  if (main.args.length) parts.push(make("h3", { text: "Arguments" }), make("pre", { class: "bp-file-view" }, make("code", { text: main.args.map((a) => (/[\s'"$;|&<>()\\]/.test(a) || a === "" ? `'${a.replace(/'/g, "'\\''")}'` : a)).join(" ") })));
-  if (main.stdin) parts.push(make("h3", { text: "Standard input" }), make("pre", { class: "bp-file-view" }, make("code", { text: main.stdin.replace(/\n$/, "") })));
-  els.sideBody.replaceChildren(...parts);
+
+/* ---------- test input: the player's own case, compared with the reference ---------- */
+const labs = new Map(); // level key -> { from: case name, edits }, for this visit
+const labOf = (level) => { const key = codeKey(level); if (!labs.has(key)) labs.set(key, { from: level.cases[0].name, edits: {} }); return labs.get(key); };
+const labSource = (level) => level.cases.find((c) => c.name === labOf(level).from);
+const renderLab = () => {
+  const { level } = current; const lab = labOf(level); const source = labSource(level);
+  const fields = labFields(level, source).map((f, i) => {
+    const text = lab.edits[f.key] ?? f.text; const id = `bp-lab-${i}`;
+    return make("div", { class: "bp-field" }, make("label", { for: id, text: f.label }),
+      make("textarea", { id, class: "bp-textarea", spellcheck: "false", autocapitalize: "off", autocomplete: "off", rows: String(Math.min(12, Math.max(2, text.split("\n").length))), oninput: (event) => { lab.edits[f.key] = event.target.value; } }, text));
+  });
+  const load = (name) => { labs.set(codeKey(level), { from: name, edits: {} }); renderLab(); };
+  fill(els.sideBody,
+    make("p", { class: "bp-file-note", text: `${source.hidden ? `Loaded from the hidden case “${source.label}”. ` : ""}Change anything here, then test. Your script and the reference solution both run on it, so you can see where they differ. Check still uses the level's own cases.` }),
+    ...fields,
+    make("p", { class: "bp-lab-actions" },
+      make("button", { type: "button", class: "bp-button bp-run", text: "Test this input", onclick: () => testInput() }),
+      make("button", { type: "button", class: "bp-button", text: "Step through it", onclick: () => stepThrough(labCase(level, labSource(level), labOf(level).edits), "your test input") }),
+      make("button", { type: "button", class: "bp-button", text: "Back to the example", onclick: () => { load(level.cases[0].name); setStatus("Example input restored"); } })));
 };
+els.sideBody.addEventListener("keydown", (event) => {
+  if (activeTab === "lab" && event.key === "Enter" && (event.ctrlKey || event.metaKey) && event.target.closest("textarea")) { event.preventDefault(); event.stopPropagation(); testInput(); }
+});
+const showCase = (name) => {
+  const { level } = current;
+  state.assisted[level.id] = true; save();
+  labs.set(codeKey(level), { from: name, edits: {} });
+  renderSide("lab");
+  els.sideBody.scrollIntoView({ block: "nearest" });
+  setStatus("The hidden case is loaded in Test input");
+};
+
+/* ---------- notes, and the report an investigation ends with ---------- */
+const renderNotes = () => {
+  const { track, level } = current; const key = noteKey(track, level);
+  const saveText = () => { const name = `case-${level.act}-report.md`; download(name, caseReport(track, level.act, state), "text/markdown"); setStatus(`Saved ${name}`, "ok"); };
+  fill(els.sideBody,
+    make("div", { class: "bp-field" }, make("label", { for: "bp-notes", text: track.unit ? `Notes for case ${level.act}, shared by all its steps` : "Notes for this level" }),
+      make("textarea", { id: "bp-notes", class: "bp-textarea is-prose", rows: "12", oninput: (event) => { if (event.target.value) state.notes[key] = event.target.value; else delete state.notes[key]; save(); } }, state.notes[key] || "")),
+    make("p", { class: "bp-file-note", text: "Notes stay in this browser." }),
+    track.unit ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Download case report", onclick: saveText }), make("span", { text: "Your findings, notes and scripts so far, as Markdown." })) : null);
+};
+const download = (name, text, type) => {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const link = make("a", { href: url, download: name }); document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+/* ---------- the reference solution, once a level is solved ---------- */
+const renderSolution = (lang = current.level.lang) => {
+  const { level } = current;
+  const versions = level.variants ?? { [level.lang]: level };
+  const picker = level.variants ? make("p", { class: "bp-langs", role: "group", "aria-label": "Solution language" }, Object.entries(versions).map(([id, v]) => make("button", { type: "button", class: "bp-lang", "aria-pressed": String(id === lang), text: v.langName, onclick: () => { renderSolution(id); els.sideBody.querySelector('.bp-lang[aria-pressed="true"]')?.focus(); } }))) : null;
+  const code = make("code", { class: `language-${lang}`, text: versions[lang].solution.replace(/\n$/, "") });
+  fill(els.sideBody, make("p", { class: "bp-file-note", text: "One way to solve it. If yours passes every case, it is right too: compare the two and take what you like." }), picker, make("pre", { class: "bp-file-view" }, code));
+  highlightElement(code);
+};
+
+/* ---------- doing a solved level again ---------- */
+const draftsOf = (id) => Object.keys(state.code).filter((k) => k === id || k.startsWith(`${id}:`));
+function practise() {
+  const { track, level, index } = current;
+  state.practice[level.id] = Object.fromEntries(draftsOf(level.id).map((k) => [k, state.code[k]]));
+  for (const k of draftsOf(level.id)) delete state.code[k];
+  delete state.hints[level.id]; delete state.assisted[level.id];
+  labs.clear(); save(true);
+  openLevel(track, index, { focus: true });
+  setStatus("Back to the original code. Your last version is kept until you pass.");
+}
+function stopPractice() {
+  const { track, level, index } = current;
+  for (const k of draftsOf(level.id)) delete state.code[k];
+  Object.assign(state.code, state.practice[level.id]);
+  delete state.practice[level.id];
+  if (state.solved[level.id]?.assisted) state.assisted[level.id] = true; // that code still counts as helped
+  save(true);
+  openLevel(track, index);
+  setStatus("Your earlier code is back");
+}
+
 const renderReadme = async (sectionId) => {
   const { level } = current;
   els.sideBody.replaceChildren(make("p", { class: "bp-file-note", text: "Loading the field manual…" }));
@@ -288,6 +394,7 @@ const syncEditor = () => {
 };
 let paintQueued = false;
 const onEdit = () => {
+  if (stepping && els.input.value !== stepping.code) { clearConsole(); setStatus("The code changed. Press Step to start again."); }
   if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; syncEditor(); if (activeTab === "changes") renderChanges(); }); }
   if (current) { state.code[codeKey(current.level)] = els.input.value; save(); }
 };
@@ -346,6 +453,7 @@ els.input.addEventListener("keydown", (event) => {
 els.input.addEventListener("scroll", () => {
   els.highlight.parentElement.style.transform = `translate(${-els.input.scrollLeft}px, ${-els.input.scrollTop}px)`;
   els.gutter.style.transform = `translateY(${-els.input.scrollTop}px)`;
+  els.lineMark.style.transform = `translateY(${-els.input.scrollTop}px)`;
 }, { passive: true });
 document.addEventListener("keydown", (event) => {
   if (!current || els.workspace.hidden || event.target === els.input) return;
@@ -355,25 +463,26 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp6", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp9", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };
-const execute = (mode) => new Promise((resolve) => {
+const execute = (mode, testCase) => new Promise((resolve) => {
   if (!worker) startWorker();
   const id = nextId++;
   const timer = setTimeout(() => { pending.delete(id); worker.terminate(); worker = null; resolve({ id, ok: false, timeout: true }); }, RUN_TIMEOUT);
   pending.set(id, { resolve, timer });
-  worker.postMessage({ id, mode, level: current.level, code: els.input.value });
+  worker.postMessage({ id, mode, level: current.level, code: els.input.value, testCase });
 });
 
 let busy = false;
 const withBusy = async (label, fn) => {
   if (busy || !current) return;
-  busy = true; els.run.disabled = true; els.check.disabled = true; setStatus(label, "busy");
-  try { await fn(); } finally { busy = false; els.run.disabled = false; els.check.disabled = false; }
+  endStepping();
+  busy = true; els.run.disabled = true; els.check.disabled = true; els.step.disabled = true; setStatus(label, "busy");
+  try { await fn(); } finally { busy = false; els.run.disabled = false; els.check.disabled = false; els.step.disabled = false; }
 };
-const clearConsole = () => { els.consoleTitle.textContent = "Output"; els.console.replaceChildren(make("p", { class: "bp-console-empty", text: "Press Run to see what your script prints." })); };
+const clearConsole = () => { endStepping(); els.consoleTitle.textContent = "Output"; els.console.replaceChildren(make("p", { class: "bp-console-empty", text: "Press Run to see what your script prints." })); };
 const outputBlock = (c) => {
   const parts = [];
   if (c.stdout) parts.push(make("pre", { class: "bp-out" }, c.stdout.replace(/\n$/, "")));
@@ -392,6 +501,19 @@ const differenceBlock = (c) => {
     make("p", { text: d.got === null ? `Your output stops before line ${d.line}.` : d.expected === null ? `Your output has an extra line ${d.line}.` : `First difference, line ${d.line}:` }),
     make("dl", {}, make("dt", { text: "Expected" }), make("dd", {}, make("code", { text: show(d.expected) })), make("dt", { text: "Got" }), make("dd", {}, make("code", { text: show(d.got) }))));
 };
+// Files the script should have changed and did not.
+const fileBlocks = (c) => (c.fileDiffs || []).map((d) => make("div", { class: "bp-diff" },
+  make("p", {}, make("code", { text: d.path }), d.got === null ? " was not there at the end." : d.difference ? ` is not as expected, line ${d.difference.line}:` : " is not as expected."),
+  d.got !== null && d.difference ? make("dl", {}, make("dt", { text: "Expected" }), make("dd", {}, make("code", { text: show(d.difference.expected) })), make("dt", { text: "Got" }), make("dd", {}, make("code", { text: show(d.difference.got) }))) : null));
+const goToLine = (line) => {
+  const text = els.input.value; let start = 0;
+  for (let i = 1; i < line; i += 1) start = text.indexOf("\n", start) + 1;
+  const end = text.indexOf("\n", start);
+  els.input.focus();
+  els.input.setSelectionRange(start, end < 0 ? text.length : end);
+  els.input.scrollTop = Math.max(0, (line - 4) * parseFloat(getComputedStyle(els.input).lineHeight));
+};
+const errorLine = (c) => (c.error?.line >= 1 && c.error.line <= els.input.value.split("\n").length ? make("p", { class: "bp-goto" }, make("button", { type: "button", class: "bp-link-button", text: `Go to line ${c.error.line}`, onclick: () => goToLine(c.error.line) })) : null);
 const failure = (data) => {
   els.console.replaceChildren(make("p", { class: "bp-err-note", text: data.timeout ? `Your script was stopped after ${RUN_TIMEOUT / 1000} seconds. Look for a loop that never ends.` : `Something went wrong in the sandbox: ${data.message}` }));
   setStatus(data.timeout ? "Stopped: too slow" : "Sandbox error", "error");
@@ -405,8 +527,81 @@ const run = () => withBusy("Running…", async () => {
   const verdict = c.pass
     ? make("p", { class: "bp-verdict is-pass", text: data.result.problems.length ? "The output matches the example, but the checker has more to say: press Check." : "The output matches the example. Press Check to try the hidden cases." })
     : make("p", { class: "bp-verdict is-fail", text: c.error ? "Your script stopped with an error (shown in red above)." : "Not quite: the output does not match the example yet." });
-  fill(els.console, ...outputBlock(c), verdict, differenceBlock(c));
+  fill(els.console, ...outputBlock(c), errorLine(c), verdict, differenceBlock(c), ...fileBlocks(c));
   setStatus(c.pass ? "Example matches" : "Example differs", c.pass ? "ok" : "fail");
+});
+
+const testInput = () => withBusy("Testing…", async () => {
+  const { level } = current;
+  const data = await execute("lab", labCase(level, labSource(level), labOf(level).edits));
+  if (current.level !== level) return;
+  if (!data.ok) { failure(data); return; }
+  const { case: c, referenceFailed } = data.result;
+  els.consoleTitle.textContent = "Test input";
+  const same = c.pass && !referenceFailed;
+  const verdict = make("p", { class: `bp-verdict${referenceFailed ? "" : same ? " is-pass" : " is-fail"}`, text: referenceFailed ? "The reference solution stops with an error on this input too, so there is nothing to compare."
+    : same ? "Same result as the reference solution on this input."
+      : level.par && els.input.value === level.starter ? "Found one: on this input the script and the reference solution differ." : "Different from the reference solution on this input." });
+  fill(els.console, ...outputBlock(c), errorLine(c), verdict, ...(referenceFailed ? [] : [differenceBlock(c), ...fileBlocks(c)]));
+  setStatus(referenceFailed ? "Nothing to compare" : same ? "Same as the reference" : "Differs from the reference", referenceFailed ? "" : same ? "ok" : "fail");
+  if (matchMedia("(max-width: 1100px)").matches) els.console.scrollIntoView({ block: "nearest" });
+});
+
+/* ---------- stepping through a run ----------
+   The engine records the whole run; this walks back and forth through it. */
+let stepping = null; // { code, steps, text, at }
+function endStepping() { stepping = null; els.lineMark.hidden = true; }
+const lineHeight = () => parseFloat(getComputedStyle(els.input).lineHeight);
+const markLine = (line, isError) => {
+  els.lineMark.hidden = !line; if (!line) return;
+  els.lineMark.classList.toggle("is-error", isError);
+  els.lineMark.style.setProperty("--line", line - 1);
+  const top = (line - 1) * lineHeight();
+  if (top < els.input.scrollTop + lineHeight() || top > els.input.scrollTop + els.input.clientHeight - 3 * lineHeight()) els.input.scrollTop = Math.max(0, top - els.input.clientHeight / 3);
+};
+const stepThrough = (testCase = current.level.cases[0], source = "the example") => withBusy("Recording…", async () => {
+  const { level } = current; const code = els.input.value;
+  const data = await execute("trace", testCase);
+  if (current.level !== level || els.input.value !== code) { setStatus("The code changed. Press Step to start again."); return; }
+  if (!data.ok) { failure(data); return; }
+  const { steps, text, error, full, errorLine: failedAt } = data.result;
+  els.consoleTitle.textContent = "Step through";
+  if (!steps?.some((s) => s.line)) { // it never started: a syntax error, or no code
+    fill(els.console, text ? make("pre", { class: "bp-err" }, text.replace(/\n$/, "")) : make("p", { class: "bp-console-empty", text: "There are no lines to step through yet." }), errorLine({ error }));
+    setStatus(error ? "The script cannot start" : "", error ? "fail" : ""); return;
+  }
+  stepping = { code, steps, text, at: 0 };
+  const last = steps.length - 1;
+  const button = (label, name, onclick) => make("button", { type: "button", class: "bp-button", "aria-label": name, text: label, onclick });
+  const slider = make("input", { type: "range", class: "bp-step-range", min: "0", max: String(last), value: "0", "aria-label": "Step", oninput: () => go(Number(slider.value)) });
+  const back = button("← Back", "Back one step", () => go(stepping.at - 1)); const next = button("Next →", "Next step", () => go(stepping.at + 1));
+  const toCursor = button("Go to cursor line", "Next time the line with the cursor runs", () => {
+    const line = els.input.value.slice(0, els.input.selectionStart).split("\n").length; const at = nextOnLine(steps, stepping.at, line);
+    if (at < 0) setStatus(`Line ${line} never runs`, "fail"); else go(at);
+  });
+  const where = make("p", { class: "bp-step-where" }); const notes = make("ul", { class: "bp-step-notes" }); const variables = make("div", { class: "bp-step-vars" }); const printed = make("pre", { class: "bp-out" });
+  const go = (to) => {
+    const at = Math.max(0, Math.min(last, to)); stepping.at = at; const step = steps[at];
+    const stopped = at === last && error && !error.limit && level.lang !== "bash"; const errorAt = stopped ? failedAt : 0; // Bash reports an error and carries on
+    slider.value = String(at);
+    where.textContent = step.line ? `Line ${step.line} runs next.` : stopped ? `Stopped${errorAt ? ` on line ${errorAt}` : ""}: ${error.message.replace(/^Line \d+: /, "")}` : error?.limit ? error.message : "The script has finished.";
+    where.classList.toggle("is-error", Boolean(!step.line && (stopped || error?.limit)));
+    slider.setAttribute("aria-valuetext", `Step ${at + 1} of ${steps.length}. ${where.textContent}`);
+    notes.replaceChildren(...step.notes.map((text) => make("li", { text })), ...(full && at === last ? [make("li", { text: `Only the first ${steps.length} steps are recorded. Try a smaller input.` })] : []));
+    variables.replaceChildren(...stepVariables(steps, at).filter((s, i) => !i || s.vars.length).map((s) => make("section", {}, make("h3", { class: "bp-console-sub", text: s.name }),
+      s.vars.length ? make("dl", {}, s.vars.map((v) => make("div", { class: v.changed ? "is-changed" : "" }, make("dt", { text: v.name }), make("dd", {}, make("code", { text: v.value }), v.changed ? make("span", { class: "bp-step-new", text: "changed" }) : null)))) : make("p", { class: "bp-console-empty", text: "No variables yet." }))));
+    printed.textContent = text.slice(0, step.printed).replace(/\n$/, "") || "Nothing yet.";
+    markLine(step.line || errorAt, Boolean(errorAt && !step.line));
+    back.disabled = at === 0; next.disabled = at === last;
+    setStatus(`Step ${at + 1} of ${steps.length}`);
+  };
+  fill(els.console,
+    make("div", { class: "bp-step-bar" }, back, next, toCursor, slider),
+    where, notes, variables, make("h3", { class: "bp-console-sub", text: `Printed so far, using ${source}` }), printed);
+  go(0);
+  slider.focus({ preventScroll: true });
+  els.console.scrollTop = 0;
+  if (matchMedia("(max-width: 1100px)").matches) els.editor.scrollIntoView({ block: "start" });
 });
 
 const check = () => withBusy("Checking…", async () => {
@@ -417,26 +612,30 @@ const check = () => withBusy("Checking…", async () => {
   const items = cases.map((c) => make("li", { class: c.pass ? "is-pass" : "is-fail" },
     make("span", { class: "bp-case-mark", "aria-hidden": "true", text: c.pass ? "✓" : "✗" }),
     make("span", { class: "bp-case-label", text: `${c.hidden ? "Hidden" : "Example"}: ${c.label}${c.pass ? "" : c.hidden ? `. Failed: ${c.reason}.` : ". Failed."}` }),
-    make("span", { class: "bp-visually-hidden", text: c.pass ? " (passed)" : " (failed)" })));
+    make("span", { class: "bp-visually-hidden", text: c.pass ? " (passed)" : " (failed)" }),
+    c.hidden && !c.pass && labFields(current.level, current.level.cases[0]).length ? make("button", { type: "button", class: "bp-link-button", text: state.assisted[current.level.id] ? "Show this case" : "Show this case (counts as help)", "aria-label": `Show this case: ${c.label}${state.assisted[current.level.id] ? "" : " (counts as help)"}`, onclick: () => showCase(c.name) }) : null));
   const parts = [];
   if (problems.length) parts.push(make("div", { class: "bp-problems" }, make("p", { text: "The checker also looks at how you solved it:" }), make("ul", {}, problems.map((p) => make("li", { text: p })))));
   parts.push(make("ul", { class: "bp-cases" }, items));
   const visible = cases.find((c) => !c.hidden && !c.pass);
-  if (visible) parts.push(make("h3", { class: "bp-console-sub", text: "The example run" }), ...outputBlock(visible), differenceBlock(visible));
+  if (visible) parts.push(make("h3", { class: "bp-console-sub", text: "The example run" }), ...outputBlock(visible), errorLine(visible), differenceBlock(visible), ...fileBlocks(visible));
   if (pass) {
     const { level, track, index } = current;
     const assisted = Boolean(state.assisted[level.id]);
     const first = !state.solved[level.id];
-    state.solved[level.id] = { assisted: Boolean(state.solved[level.id]?.assisted || assisted) };
+    const again = Boolean(state.practice[level.id]);
+    state.solved[level.id] = solvedEntry(state.solved[level.id], { assisted, lang: level.lang });
+    delete state.practice[level.id];
     save(true);
     refreshMap(track);
     const next = track.levels[index + 1];
     const win = make("div", { class: "bp-win" },
-      make("p", { class: "bp-win-title", text: track.unit && track.levels[index + 1]?.act !== level.act ? "Case closed." : track.unit ? "Step complete." : index === track.levels.length - 1 ? `${track.name} track complete.` : first ? "Level complete." : "Still passing." }),
+      make("p", { class: "bp-win-title", text: track.unit && track.levels[index + 1]?.act !== level.act ? "Case closed." : track.unit ? "Step complete." : index === track.levels.length - 1 ? `${track.name} track complete.` : first ? "Level complete." : again ? "Solved again." : "Still passing." }),
       level.par ? make("p", { class: "bp-win-par", text: `You changed ${lines(diffLines(level.starter, els.input.value).changed)}. The reference fix changes ${level.par}.` }) : null,
       level.debrief ? make("div", { class: "bp-win-debrief markdown-body", html: level.debrief }) : null,
       next ? make("button", { type: "button", class: "bp-button bp-check", text: `Next: ${next.title}`, onclick: () => openLevel(track, index + 1, { focus: true }) }) : make("a", { class: "bp-button bp-check", href: "/breakpoint/manual/", text: "Browse the field manual" }));
     parts.unshift(win);
+    renderTabs(activeTab); // the Solution tab is there now
     if (activeTab === "brief") renderBrief();
     setStatus("All cases pass", "ok");
   } else setStatus(`${cases.filter((c) => c.pass).length} of ${cases.length} cases pass${problems.length ? ", plus a rule" : ""}`, "fail");
@@ -478,10 +677,23 @@ els.reset.addEventListener("click", () => {
   setStatus("Starter code restored. Ctrl+Z undoes this.", "");
 });
 els.run.addEventListener("click", run);
+els.step.addEventListener("click", () => stepThrough());
 els.check.addEventListener("click", check);
 els.langs.addEventListener("click", (event) => {
   const lang = event.target.closest("[data-lang]")?.dataset.lang; if (!lang || !current?.level.variants || busy) return;
   state.lang = lang; openLevel(current.track, current.index);
+});
+/* ---------- progress in a file ---------- */
+$("bp-save").addEventListener("click", () => { download("breakpoint-progress.json", JSON.stringify(backup(state), null, 2), "application/json"); els.backupStatus.textContent = "Saved breakpoint-progress.json."; });
+$("bp-load").addEventListener("click", () => $("bp-load-file").click());
+$("bp-load-file").addEventListener("change", async (event) => {
+  const [file] = event.target.files; event.target.value = ""; if (!file) return;
+  let added;
+  try { if (file.size > 5e6) throw new Error("too large"); added = mergeBackup(state, JSON.parse(await file.text())); }
+  catch { els.backupStatus.textContent = "That is not a Breakpoint progress file."; return; }
+  save(true); refreshMap(await loadTrack(state.track));
+  if (current) { renderSide(activeTab); updateHintButton(); }
+  els.backupStatus.textContent = `Loaded. ${added} newly solved level${added === 1 ? "" : "s"} added; your own code was kept.`;
 });
 els.unlock.addEventListener("click", async () => { state.unlocked = !state.unlocked; save(true); refreshMap(await loadTrack(state.track)); });
 
