@@ -8,7 +8,22 @@ fixtures behind mocked cmdlets such as Get-Service and Get-WinEvent; players nev
 title: Console check
 act: 1
 concepts: variables, expandable strings, Write-Output
-read: ps-basics
+read: start-here, ps-basics
+
+## learn
+
+A **script** is a list of commands. PowerShell runs them from top to bottom, one line at a time.
+
+A **variable** is a name for a value, and it always starts with `$`. Inside **double** quotes, the name is swapped for its value.
+
+```powershell run
+$name = "Sam"
+$cups = 2
+Write-Output "Hello $name"
+Write-Output "That is $cups cups of tea"
+```
+
+A line that starts with `#` is a comment: a note for people, which PowerShell skips.
 
 ## brief
 
@@ -58,11 +73,262 @@ Write-Output "Open alerts: $alerts"
 
 - case main: Prints the status lines
 
+@@@ level ps-39
+title: Too many
+act: 1
+concepts: if, else, -ge
+read: ps-if
+
+## learn
+
+`if` runs some lines only when a test is true. `else` runs other lines when it is not. The test goes in round brackets, and the lines go in curly ones.
+
+```powershell run
+$temperature = 31
+
+if ($temperature -ge 30) {
+    Write-Output "Too hot: $temperature degrees"
+} else {
+    Write-Output "Fine: $temperature degrees"
+}
+```
+
+PowerShell compares things with short words, not signs:
+
+| Write | Means |
+| --- | --- |
+| `-eq` and `-ne` | equal, not equal |
+| `-gt` and `-lt` | more than, less than |
+| `-ge` and `-le` | at least, at most |
+
+## brief
+
+`failed.txt` holds a number: how many logins failed in the last hour. The starter code reads it into `$failed`. **Five or more** is worth an alert:
+
+```text
+ALERT: 7 failed logins
+```
+
+For anything lower, print:
+
+```text
+OK: 2 failed logins
+```
+
+## files
+
+```file failed.txt
+7
+```
+
+```file failed.txt case=low
+2
+```
+
+```file failed.txt case=edge
+5
+```
+
+## starter
+
+```powershell starter
+$failed = [int](Get-Content failed.txt)
+
+# If there are 5 or more, print the ALERT line.
+# Otherwise, print the OK line.
+Write-Output "ALERT: $failed failed logins"
+```
+
+## solution
+
+```powershell solution
+$failed = [int](Get-Content failed.txt)
+
+if ($failed -ge 5) {
+    Write-Output "ALERT: $failed failed logins"
+} else {
+    Write-Output "OK: $failed failed logins"
+}
+```
+
+## hints
+
+- The test is `($failed -ge 5)`. `-ge` means "greater than or equal to".
+- Put the line you already have inside the first pair of curly brackets.
+- Add `else { }` with the OK line inside it.
+
+## debrief
+
+`Get-Content` reads a file as text, and `[int]` turns that text into a whole number. Without it, PowerShell might compare the values as text, where `10` comes before `5`.
+
+## check
+
+- case main: 7 failures
+- case low: 2 failures
+- case edge: Exactly 5
+
+@@@ level ps-40
+title: Roll call
+act: 1
+concepts: arrays, foreach, .Count
+read: ps-loops
+
+## learn
+
+An **array** holds several values in order, inside `@( )`. `foreach` runs the same lines once for each of them.
+
+```powershell run
+$fruits = @("apple", "pear", "plum")
+
+foreach ($fruit in $fruits) {
+    Write-Output "I like $fruit"
+}
+
+Write-Output "$($fruits.Count) fruits"
+```
+
+The first time round, `$fruit` is `apple`. The next time it is `pear`, and so on. You choose the name.
+
+`$fruits.Count` is how many there are. Inside quotes, a plain variable is fine, but anything longer needs `$( )` around it.
+
+Press **Step** to watch a loop go round, one line at a time.
+
+## brief
+
+Print one line for each computer in the array, then say how many there were:
+
+```text
+Checking WS-041
+Checking WS-042
+Checking SRV-01
+3 computers checked
+```
+
+## starter
+
+```powershell starter
+$computers = @("WS-041", "WS-042", "SRV-01")
+
+foreach ($computer in $computers) {
+    # Print the "Checking" line for this computer here.
+    Write-Output $computer
+}
+
+# After the loop, print how many computers were checked.
+```
+
+## solution
+
+```powershell solution
+$computers = @("WS-041", "WS-042", "SRV-01")
+
+foreach ($computer in $computers) {
+    Write-Output "Checking $computer"
+}
+
+Write-Output "$($computers.Count) computers checked"
+```
+
+## hints
+
+- Inside the loop, `$computer` is one name from the array: `"Checking $computer"`.
+- The number is `$computers.Count`. Inside quotes, write it as `$($computers.Count)`.
+- The last line goes after the closing `}`, so it runs once.
+
+## debrief
+
+`$computer` and `$computers` differ by one letter, and mixing them up is a common slip. If every line of your output shows all the names at once, that is why.
+
+## check
+
+- case main: Three computers
+- require /foreach/i: Use foreach, so it would work for a longer list too.
+
+@@@ level ps-41
+title: Keep the big ones
+act: 1
+concepts: pipeline, Where-Object, $_
+read: ps-pipeline
+
+## learn
+
+The `|` sign is a **pipe**. It sends the values on its left, one by one, to the command on its right.
+
+`Where-Object` keeps the values that pass a test and drops the rest. In the test, `$_` means "the one we are looking at now".
+
+```powershell run
+$ages = @(12, 30, 7, 45)
+
+$ages | Where-Object { $_ -ge 18 }
+```
+
+Read it as: "take the ages, and keep each one where it is at least 18". Values that reach the end of the pipe are printed.
+
+## brief
+
+Port numbers below 1024 are kept for well-known services. Print the open ports that are **1024 or higher**, one per line:
+
+```text
+3389
+8080
+50050
+```
+
+## starter
+
+```powershell starter
+$ports = @(22, 443, 3389, 80, 8080, 50050)
+
+# Send the ports through Where-Object, and keep the high ones.
+$ports
+```
+
+## solution
+
+```powershell solution
+$ports = @(22, 443, 3389, 80, 8080, 50050)
+
+$ports | Where-Object { $_ -ge 1024 }
+```
+
+## hints
+
+- Start with `$ports |`, then `Where-Object`, then the test in curly brackets.
+- `$_` is the port being looked at: `$_ -ge 1024`.
+- There is no need for `Write-Output`. What is left at the end of the pipe is printed.
+
+## debrief
+
+You will write `Where-Object { ... }` in nearly every PowerShell script. A port like 50050 deserves a closer look: it is the usual port for a well-known attack tool's control server.
+
+## check
+
+- case main: Six open ports
+- require /where-object|\?\s*\{|\bwhere\b/i: Use Where-Object to choose the ports.
+
 @@@ level ps-02
 title: Risky ports
 act: 1
 concepts: arrays, Where-Object, -in, .Count
-read: ps-basics, ps-pipeline
+read: ps-pipeline, ps-loops
+
+## learn
+
+`-in` asks "is this value in that array?". It works well inside `Where-Object`.
+
+```powershell run
+$basket = @("tea", "milk", "jam")
+$onSale = @("jam", "tea", "rice")
+
+$cheap = @($basket | Where-Object { $_ -in $onSale })
+
+foreach ($item in $cheap) {
+    Write-Output "SALE $item"
+}
+Write-Output "$($cheap.Count) of $($basket.Count) are on sale"
+```
+
+The result is saved in `$cheap`, so nothing is printed until the loop. Putting `@( )` around it makes sure it is an array, even when only one item is found.
 
 ## brief
 
@@ -80,7 +346,9 @@ RISKY 3389
 $open = @(22, 23, 80, 443, 3389, 8080)
 $risky = @(21, 23, 445, 3389, 5900)
 
-# Keep the ports that are in $risky, report them, then print the summary.
+# 1. Keep the ports that are in $risky. Save them in $found.
+# 2. Loop over $found and print a RISKY line for each.
+# 3. Print the summary.
 ```
 
 ## solution
@@ -110,11 +378,103 @@ Write-Output "$($found.Count) of $($open.Count) ports are risky"
 
 - case main: The scan results
 
+@@@ level ps-42
+title: Look inside
+act: 1
+concepts: objects, properties, ForEach-Object
+read: ps-pipeline, windows-services
+
+## learn
+
+PowerShell commands give you **objects**. An object is one thing with several named details, called **properties**. Use a dot to read one.
+
+```powershell run
+$pets = @(
+    [pscustomobject]@{ Name = "Rex"; Kind = "dog" }
+    [pscustomobject]@{ Name = "Tom"; Kind = "cat" }
+)
+
+$pets | ForEach-Object { "$($_.Name) is a $($_.Kind)" }
+```
+
+`ForEach-Object` runs the lines in curly brackets for each object that comes down the pipe. `$_` is the object, so `$_.Name` is its name. Inside quotes, wrap it in `$( )`.
+
+## brief
+
+`Get-Service` lists the programs that run in the background on a Windows machine. Press Run to see them. Each service has a `Name` and a `Status`.
+
+Print one line for each service:
+
+```text
+EventLog is Running
+Spooler is Stopped
+WinDefend is Running
+```
+
+## files
+
+```file /host/ps/Get-Service.json
+[
+  {"Name": "EventLog", "DisplayName": "Windows Event Log", "Status": "Running", "StartType": "Automatic"},
+  {"Name": "Spooler", "DisplayName": "Print Spooler", "Status": "Stopped", "StartType": "Manual"},
+  {"Name": "WinDefend", "DisplayName": "Microsoft Defender Antivirus Service", "Status": "Running", "StartType": "Automatic"}
+]
+```
+
+## starter
+
+```powershell starter
+# Send the services to ForEach-Object, and print a sentence for each.
+Get-Service
+```
+
+## solution
+
+```powershell solution
+Get-Service | ForEach-Object { "$($_.Name) is $($_.Status)" }
+```
+
+## hints
+
+- Add ` | ForEach-Object { }` after `Get-Service`.
+- Inside the curly brackets, write the sentence in double quotes.
+- The name is `$($_.Name)` and the status is `$($_.Status)`.
+
+## debrief
+
+Most Windows commands work this way: you get objects, and pick the properties you want. When you do not know what a command gives you, pipe it to `Get-Member` to see the list.
+
+## check
+
+- case main: Three services
+
 @@@ level ps-03
 title: Stopped services
 act: 1
 concepts: Get-Service, Where-Object, Sort-Object, -and
 read: ps-pipeline, windows-services
+
+## learn
+
+A test can ask two things at once. `-and` means both must be true. `-or` means either will do.
+
+```powershell run
+$pets = @(
+    [pscustomobject]@{ Name = "Tom"; Kind = "cat"; Age = 9 }
+    [pscustomobject]@{ Name = "Rex"; Kind = "dog"; Age = 12 }
+    [pscustomobject]@{ Name = "Kit"; Kind = "cat"; Age = 2 }
+    [pscustomobject]@{ Name = "Ash"; Kind = "cat"; Age = 11 }
+)
+
+$pets |
+    Where-Object { $_.Kind -eq "cat" -and $_.Age -gt 5 } |
+    Sort-Object Name |
+    ForEach-Object { "$($_.Name) is $($_.Age)" }
+```
+
+A long pipe is easier to read with each step on its own line. Put the `|` at the **end** of a line, so PowerShell knows there is more to come.
+
+Build it one step at a time: write the first line, press Run, then add the next.
 
 ## brief
 
@@ -174,6 +534,22 @@ title: Odd processes
 act: 1
 concepts: Get-Process, -like, wildcards, -or
 read: ps-pipeline, windows-processes
+
+## learn
+
+`-like` compares text with a pattern, where `*` means "anything at all".
+
+```powershell run
+$files = @("notes.txt", "photo.png", "todo.txt", "backup-notes.zip")
+
+$files | Where-Object { $_ -like "*.txt" -or $_ -like "backup*" }
+```
+
+- `"*.txt"` means "ends with .txt"
+- `"backup*"` means "starts with backup"
+- `"*notes*"` would mean "has notes in it somewhere"
+
+Without a `*`, the whole text has to match.
 
 ## brief
 
@@ -238,11 +614,121 @@ Get-Process |
 
 - case main: This machine's processes
 
+@@@ level ps-43
+title: Look it up
+act: 1
+concepts: hashtables, ContainsKey, Get-Content
+read: ps-collections
+
+## learn
+
+A **hashtable** pairs each **key** with a **value**, like a phone book pairs a name with a number.
+
+```powershell run
+$prices = @{ "tea" = 2; "coffee" = 3 }
+
+foreach ($drink in @("coffee", "juice")) {
+    if ($prices.ContainsKey($drink)) {
+        Write-Output "$drink costs $($prices[$drink])"
+    } else {
+        Write-Output "$drink is not on the menu"
+    }
+}
+```
+
+`$prices[$drink]` looks up the value for a key. `ContainsKey` checks that the key is there first.
+
+## brief
+
+Windows gives every kind of event a number. `events.txt` holds one number per line. Look each one up in `$names`:
+
+```text
+4624: logon
+4625: failed logon
+9999: unknown
+```
+
+If a number is not in the hashtable, print `unknown`.
+
+## files
+
+```file events.txt
+4624
+4625
+9999
+```
+
+```file events.txt case=other
+4720
+1234
+4624
+```
+
+## starter
+
+```powershell starter
+$names = @{ "4624" = "logon"; "4625" = "failed logon"; "4720" = "account created" }
+
+foreach ($id in Get-Content events.txt) {
+    # If $names has this id, print its name. If not, print unknown.
+    Write-Output "${id}: unknown"
+}
+```
+
+## solution
+
+```powershell solution
+$names = @{ "4624" = "logon"; "4625" = "failed logon"; "4720" = "account created" }
+
+foreach ($id in Get-Content events.txt) {
+    if ($names.ContainsKey($id)) {
+        Write-Output "${id}: $($names[$id])"
+    } else {
+        Write-Output "${id}: unknown"
+    }
+}
+```
+
+## hints
+
+- The test is `if ($names.ContainsKey($id)) { }`.
+- The name is `$names[$id]`. Inside quotes, write it as `$($names[$id])`.
+- Keep the curly brackets in `${id}:`. Without them, PowerShell reads the colon as part of the variable's name.
+
+## debrief
+
+Numbers 4624 and 4625 are the two to remember: a login that worked, and one that did not. Many 4625s followed by a 4624 can mean that somebody guessed a password.
+
+## check
+
+- case main: Three events
+- case other: Different events
+
 @@@ level ps-05
 title: Event tally
 act: 1
-concepts: hashtables, ++, GetEnumerator(), Sort-Object
+concepts: hashtables, counting, ++, continue
 read: ps-collections
+
+## learn
+
+A hashtable can count things: the key is the thing, and the value is how many times you have seen it. `++` adds one, and it works even the first time.
+
+```powershell run
+$counts = @{}
+
+foreach ($animal in @("cat", "dog", "", "cat")) {
+    if (-not $animal) { continue }
+    $counts[$animal]++
+}
+
+$counts["cat"]
+$counts["dog"]
+```
+
+Text with nothing in it counts as false, so `if (-not $animal)` means "if it is empty". `continue` skips to the next time round the loop.
+
+A hashtable has no order. To sort one, turn it into a list of `Name` and `Value` pairs with `.GetEnumerator()`. The starter code does that part for you.
 
 ## brief
 
@@ -287,10 +773,18 @@ $counts = @{}
 
 foreach ($line in Get-Content events.txt) {
     $id = $line.Trim()
-    # Skip blanks, then add one to $counts[$id].
+    # 1. If $id is empty, skip it with continue.
+    # 2. Add one to $counts[$id].
 }
 
-# Print the counts, most frequent first.
+# This goes through the counts, most frequent first. You do not need to change these two lines.
+$counts.GetEnumerator() |
+    Sort-Object @{ Expression = "Value"; Descending = $true }, Name |
+    ForEach-Object {
+        $name = "unknown"
+        # 3. $_.Name is the ID. If $names has it, put its name in $name.
+        "$($_.Name) ${name}: $($_.Value)"
+    }
 ```
 
 ## solution
@@ -316,8 +810,8 @@ $counts.GetEnumerator() |
 ## hints
 
 - `$counts[$id]++` works even the first time: a missing key starts as `$null`, which `++` treats as 0.
-- A hashtable has no order. `$counts.GetEnumerator()` gives `Name`/`Value` pairs you can sort.
-- `Sort-Object @{ Expression = "Value"; Descending = $true }, Name` sorts by count, highest first, then by ID.
+- To skip a blank line: `if (-not $id) { continue }`.
+- For the name: `if ($names.ContainsKey($_.Name)) { $name = $names[$_.Name] }`.
 - Write `${name}:` in a string: `$name:` would be read as a drive-qualified variable.
 
 ## debrief
@@ -329,11 +823,105 @@ Event 1102 (the audit log was cleared) in the hidden case should always page som
 - case main: A morning's events
 - case other: Account changes
 
+@@@ level ps-44
+title: Your first function
+act: 1
+concepts: function, param(), return
+read: ps-functions
+
+## learn
+
+A **function** is a set of lines with a name, so you can use them again. The names inside `param( )` are its **parameters**: they stand for whatever you hand over when you use it.
+
+```powershell run
+function Get-Double {
+    param([int]$Number)
+    return $Number * 2
+}
+
+$answer = Get-Double -Number 5
+Write-Output $answer
+Get-Double -Number 21
+```
+
+`return` hands the answer back. Writing the function does not run it: it runs when you use its name.
+
+PowerShell function names are a verb, a dash and a noun, like `Get-Double`. `[int]` says the value must be a whole number, and `[string]` says it is text.
+
+## brief
+
+Write the function `Test-ShortPassword`. It takes a `-Password`, and returns `$true` if the password has **fewer than 12** characters, or `$false` if not.
+
+You only need to write the function. When you press Run, the game calls it with a few passwords and prints what comes back.
+
+## starter
+
+```powershell starter
+function Test-ShortPassword {
+    param([string]$Password)
+    # $Password.Length is the number of characters.
+    # Return $true if that is fewer than 12, or $false if not.
+    return $false
+}
+```
+
+## solution
+
+```powershell solution
+function Test-ShortPassword {
+    param([string]$Password)
+    if ($Password.Length -lt 12) {
+        return $true
+    }
+    return $false
+}
+```
+
+```powershell tail
+foreach ($password in @("letmein", "correct horse battery", "elevenchars", "twelve chars")) {
+    "$password -> $(Test-ShortPassword -Password $password)"
+}
+```
+
+## hints
+
+- "Fewer than" is `-lt`, for "less than".
+- `if ($Password.Length -lt 12) { return $true }`.
+- `return` ends the function straight away, so a last line of `return $false` only runs when the test was not true.
+
+## debrief
+
+A comparison is already `$true` or `$false`, so `return $Password.Length -lt 12` does the same job in one line. Both are fine: use the one you find easier to read.
+
+## check
+
+- case main: Checks four passwords
+
 @@@ level ps-06
 title: Password rules
 act: 1
 concepts: functions, param(), -cmatch, return values
 read: ps-functions, ps-strings
+
+## learn
+
+A function can collect several answers in an array. Start with an empty one, `@()`, and add to it with `+=`.
+
+`-cmatch` looks for a pattern in some text, and notices capital letters. `-cnotmatch` is true when the pattern is **not** found.
+
+```powershell run
+function Test-Label {
+    param([string]$Text)
+    $problems = @()
+    if ($Text -cnotmatch "[A-Z]") { $problems += "no capital letter" }
+    if ($Text -notmatch "[0-9]") { $problems += "no number" }
+    return $problems
+}
+
+Test-Label -Text "box seven"
+```
+
+Square brackets mean "any one of these": `[0-9]` is any digit and `[A-Z]` is any capital letter. A `^` at the start turns it round, so `[^0-9]` is anything that is **not** a digit.
 
 ## brief
 
@@ -353,7 +941,8 @@ function Test-PasswordPolicy {
     param([string]$Password, [string[]]$Banned)
     $problems = @()
     if ($Password.Length -lt 12) { $problems += "too short" }
-    if ($Password -notmatch "[A-Z]") { $problems += "no uppercase" }
+    if ($Password -notmatch "[A-Z]") { $problems += "no uppercase" }   # this one has a bug: read the brief
+    # Add a line for each of the other rules, in the same order as the list.
     return $problems
 }
 ```

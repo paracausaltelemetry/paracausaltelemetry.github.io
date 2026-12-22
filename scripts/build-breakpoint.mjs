@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderMarkdown } from "../js/markdown.js?v=276fa973-th";
 import { carryEvidence, changedLines, parseTrack, solveLevel } from "./lib/breakpoint-levels.mjs";
+import { runExamples } from "./lib/breakpoint-examples.mjs";
 import { renderFooter, renderHeader } from "./lib/site-shell.mjs";
 import { SHARE_IMAGE } from "./lib/share-image.mjs";
 import { heatmapParts, launcherData, renderLauncher } from "./lib/launcher.mjs";
@@ -25,9 +26,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "bp7";
-const JS_V = "bp9";
-const DATA_V = "bp7";
+const CSS_V = "bp8";
+const JS_V = "bp10";
+const DATA_V = "bp8";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -50,7 +51,7 @@ const ACTS = { 1: "First shift", 2: "Core skills", 3: "Reading the logs", 4: "Bu
 const manualSource = readFileSync(resolve(CONTENT, "manual.md"), "utf8").replace(/\r\n/g, "\n");
 const manual = (() => {
   const parts = []; let part = null; let section = null;
-  const close = () => { if (section) { section.body = section.lines.join("\n").trim(); delete section.lines; } section = null; };
+  const close = () => { if (section) { section.body = runExamples(section.lines.join("\n").trim(), `manual #${section.id}`); delete section.lines; } section = null; };
   for (const line of manualSource.split("\n")) {
     const p = /^# (.+)$/.exec(line);
     const s = /^## (.+?)\s*\{#([a-z0-9-]+)\}\s*$/.exec(line);
@@ -89,7 +90,7 @@ const levelData = (track) => ({
   levels: track.levels.map((l) => ({
     id: l.id, title: l.title, act: l.act, difficulty: l.difficulty, concepts: l.concepts,
     read: l.read.map((id) => ({ id, title: sectionById.get(id).title })),
-    brief: l.brief, debrief: l.debrief, hints: l.hints,
+    ...(l.learn ? { learn: l.learn } : {}), brief: l.brief, debrief: l.debrief, hints: l.hints,
     starter: l.starter, ...(l.variants ? { variants: Object.fromEntries(Object.entries(l.variants).map(([id, v]) => [id, { ...v, langName: LANG[id].name, file: LANG[id].file }])), finding: l.finding } : {}),
     solution: l.solution, lang: l.lang, langName: LANG[l.lang].name, file: LANG[l.lang].file, ...(track.open ? { par: changedLines(l.starter, l.solution) } : {}),
     files: l.files, visibleFiles: l.visibleFiles, tail: l.tail, ...(l.secretTail ? { secretTail: true } : {}), require: l.require, forbid: l.forbid,

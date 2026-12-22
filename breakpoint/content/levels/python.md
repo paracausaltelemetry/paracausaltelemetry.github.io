@@ -7,7 +7,20 @@ scripts/lib/breakpoint-levels.mjs documents the format.
 title: Night shift
 act: 1
 concepts: print(), strings
-read: python-basics
+read: start-here, python-basics
+
+## learn
+
+A **script** is a list of instructions. The computer runs them from top to bottom, one line at a time.
+
+`print()` is the instruction that shows something on the screen. Text goes between quotes, so Python knows it is text and not an instruction.
+
+```python run
+print("Good evening.")
+print("The kettle is on.")
+```
+
+Two `print()` lines give two lines of output. A line that starts with `#` is a **comment**: a note for people, which Python skips.
 
 ## brief
 
@@ -50,11 +63,260 @@ print("Shift started. Watching 3 sensors.")
 
 - case main: Prints the banner
 
+@@@ level py-55
+title: Name the host
+act: 1
+concepts: variables, f-strings
+read: python-basics
+
+## learn
+
+A **variable** is a name for a value. Make one with `=`, then use the name wherever you want the value.
+
+To put a variable inside text, write an `f` before the opening quote and the name in curly brackets.
+
+```python run
+colour = "red"
+count = 4
+print(f"I have {count} {colour} pens")
+```
+
+Without the `f`, the brackets are printed as they are:
+
+```python run
+count = 4
+print("I have {count} pens")
+```
+
+## brief
+
+The starter code has two variables: the name of a server, and how many alerts it has. Use them to print:
+
+```text
+web01 has 3 open alerts
+```
+
+Use the variables, not the values. If tomorrow's server is `db02`, only the first line should need to change.
+
+## starter
+
+```python starter
+host = "web01"
+alerts = 3
+
+# Change this line so it also says how many alerts there are.
+print(f"{host}")
+```
+
+## solution
+
+```python solution
+host = "web01"
+alerts = 3
+
+print(f"{host} has {alerts} open alerts")
+```
+
+## hints
+
+- Everything goes inside the one pair of quotes: the words, the spaces and both pairs of curly brackets.
+- After `{host}`, type ` has `, then `{alerts}`, then the last two words.
+- If you see `{alerts}` in the output, the `f` before the quote is missing.
+
+## debrief
+
+Naming a value once and using it many times means there is only one place to change it. Almost every script starts with a few variables like these.
+
+## check
+
+- case main: Prints the sentence
+- require /\{\s*alerts\s*\}/: Use the variable with {alerts}, not the number 3.
+
+@@@ level py-56
+title: Minutes to seconds
+act: 1
+concepts: input(), int(), arithmetic
+read: python-input
+
+## learn
+
+`input()` reads one line that was typed in, and gives it to you as **text**, even when it looks like a number. `int()` turns that text into a whole number, so you can do sums with it.
+
+```python run stdin="4"
+boxes = int(input())
+pens = boxes * 12
+print(f"{boxes} boxes hold {pens} pens")
+```
+
+The sums are `+` add, `-` take away, `*` multiply and `/` divide.
+
+In this game nobody types anything. The level supplies the input, and the **Test input** tab lets you change it.
+
+## brief
+
+A scan reports how long it will take in **minutes**. Read the number, work out how many **seconds** that is, and print it. For an input of `2`:
+
+```text
+The scan takes 120 seconds
+```
+
+## files
+
+```stdin case=main
+2
+```
+
+```stdin case=longer
+15
+```
+
+## starter
+
+```python starter
+minutes = int(input())
+
+# Work out the seconds, then print the sentence.
+```
+
+## solution
+
+```python solution
+minutes = int(input())
+
+seconds = minutes * 60
+print(f"The scan takes {seconds} seconds")
+```
+
+## hints
+
+- A minute has 60 seconds, so multiply: `minutes * 60`.
+- Keep the answer in a variable of its own: `seconds = minutes * 60`.
+- Then use it in an f-string: `print(f"The scan takes {seconds} seconds")`.
+
+## debrief
+
+Forgetting `int()` is a mistake everyone makes. `"2" * 60` does not give 120: it repeats the text, and prints sixty 2s in a row.
+
+## check
+
+- case main: 2 minutes
+- case longer: 15 minutes
+
+@@@ level py-57
+title: Too many
+act: 1
+concepts: if, else, comparisons
+read: python-if
+
+## learn
+
+`if` runs some lines only when something is true. `else` runs other lines when it is not.
+
+```python run stdin="31"
+temperature = int(input())
+
+if temperature >= 30:
+    print("Too hot")
+else:
+    print("Fine")
+```
+
+Two things to copy exactly:
+
+- the colon `:` at the end of the `if` and `else` lines
+- the four spaces at the start of the lines inside. That is how Python knows what belongs to the `if`.
+
+| Compare with | Means |
+| --- | --- |
+| `==` | equal to (two signs: one `=` makes a variable) |
+| `!=` | not equal to |
+| `>` and `<` | more than, less than |
+| `>=` and `<=` | at least, at most |
+
+## brief
+
+Read the number of failed logins. **Five or more** is worth an alert. For an input of `7`:
+
+```text
+ALERT: 7 failed logins
+```
+
+For anything lower, such as `2`:
+
+```text
+OK: 2 failed logins
+```
+
+## files
+
+```stdin case=main
+7
+```
+
+```stdin case=low
+2
+```
+
+```stdin case=edge
+5
+```
+
+## starter
+
+```python starter
+failed = int(input())
+
+# If there are 5 or more, print the ALERT line.
+# Otherwise, print the OK line.
+print(f"ALERT: {failed} failed logins")
+```
+
+## solution
+
+```python solution
+failed = int(input())
+
+if failed >= 5:
+    print(f"ALERT: {failed} failed logins")
+else:
+    print(f"OK: {failed} failed logins")
+```
+
+## hints
+
+- Start with `if failed >= 5:` and put the `print()` you already have under it, moved in by four spaces.
+- `else:` goes on its own line, level with the `if`.
+- "Five or more" includes 5, so use `>=` and not `>`.
+
+## debrief
+
+A number that decides when to raise an alert is called a **threshold**. Picking it is a balance: too low and people ignore the noise, too high and you miss the attack.
+
+## check
+
+- case main: 7 failures
+- case low: 2 failures
+- case edge: Exactly 5
+
 @@@ level py-02
 title: Failure rate
 act: 1
 concepts: input(), int(), f-strings, if/else
-read: python-basics, python-strings
+read: python-if, python-strings
+
+## learn
+
+You have met everything here except rounding. In an f-string, `:.1f` after the name means "show one decimal place".
+
+```python run
+eaten = 2
+slices = 3
+share = eaten / slices * 100
+print(f"{share}")
+print(f"{share:.1f}%")
+```
+
+To turn two numbers into a percentage, divide the part by the total and multiply by 100.
 
 ## brief
 
@@ -128,11 +390,198 @@ Dividing by a number that can be zero is one of the most common crashes in monit
 - case third: 1 failure out of 3
 - case quiet: No logins at all
 
+@@@ level py-58
+title: Roll call
+act: 1
+concepts: lists, for loops, len()
+read: python-loops
+
+## learn
+
+A **list** holds several values in order, inside square brackets. A **for loop** runs the same lines once for each of them.
+
+```python run
+fruits = ["apple", "pear", "plum"]
+
+for fruit in fruits:
+    print(f"I like {fruit}")
+
+print(f"{len(fruits)} fruits")
+```
+
+The first time round, `fruit` is `"apple"`. The next time it is `"pear"`, and so on. You choose the name.
+
+The lines moved in by four spaces are repeated. The last `print()` is not moved in, so it runs once, after the loop. `len()` counts the items in the list.
+
+Press **Step** to watch a loop go round, one line at a time.
+
+## brief
+
+Print one line for each server in the list, then say how many there were:
+
+```text
+Checking web01
+Checking db02
+Checking mail01
+3 servers checked
+```
+
+## starter
+
+```python starter
+servers = ["web01", "db02", "mail01"]
+
+for server in servers:
+    # Print the "Checking" line for this server here.
+    print(server)
+
+# After the loop, print how many servers were checked.
+```
+
+## solution
+
+```python solution
+servers = ["web01", "db02", "mail01"]
+
+for server in servers:
+    print(f"Checking {server}")
+
+print(f"{len(servers)} servers checked")
+```
+
+## hints
+
+- Inside the loop, `server` is one name from the list: `print(f"Checking {server}")`.
+- `len(servers)` is 3. You can use it inside the curly brackets: `{len(servers)}`.
+- If the last line prints three times, it is inside the loop. Take away the spaces in front of it.
+
+## debrief
+
+The loop does not care whether the list has three servers or three thousand. That is the point of a script: the boring part takes the same effort either way.
+
+## check
+
+- case main: Three servers
+- require /\bfor\b/: Use a for loop, so it would work for a longer list too.
+
+@@@ level py-59
+title: What runs there?
+act: 1
+concepts: dictionaries, in, square brackets
+read: python-dictionaries
+
+## learn
+
+A **dictionary** pairs each **key** with a **value**, like a phone book pairs a name with a number. It uses curly brackets, with a colon between the key and its value.
+
+```python run
+prices = {"tea": 2, "coffee": 3}
+
+print(prices["coffee"])
+
+if "juice" in prices:
+    print("We sell juice")
+else:
+    print("No juice here")
+```
+
+`prices["coffee"]` looks up the value for that key. If the key is not there, Python stops with a `KeyError`, so check with `in` first.
+
+## brief
+
+A **port** is a numbered door into a computer, and most numbers have a usual service behind them. Read a port number and look it up in `SERVICES`. For `22`:
+
+```text
+Port 22 is SSH
+```
+
+If the number is not in the dictionary, such as `8081`:
+
+```text
+Port 8081 is unknown
+```
+
+## files
+
+```stdin case=main
+22
+```
+
+```stdin case=missing
+8081
+```
+
+```stdin case=web
+443
+```
+
+## starter
+
+```python starter
+SERVICES = {22: "SSH", 25: "SMTP", 53: "DNS", 80: "HTTP", 443: "HTTPS"}
+
+port = int(input())
+
+# If the port is in SERVICES, print its name.
+# Otherwise, print that it is unknown.
+```
+
+## solution
+
+```python solution
+SERVICES = {22: "SSH", 25: "SMTP", 53: "DNS", 80: "HTTP", 443: "HTTPS"}
+
+port = int(input())
+
+if port in SERVICES:
+    print(f"Port {port} is {SERVICES[port]}")
+else:
+    print(f"Port {port} is unknown")
+```
+
+## hints
+
+- `if port in SERVICES:` checks whether the number is one of the keys.
+- `SERVICES[port]` gives the name. You can put it straight into an f-string: `{SERVICES[port]}`.
+- The keys are numbers, not text, which is why the starter code uses `int()`.
+
+## debrief
+
+Knowing a few ports by heart is useful, but the number is only a hint. Anyone can run any program on any port, and attackers often hide on 443 because it looks normal.
+
+## check
+
+- case main: Port 22
+- case missing: A port that is not listed
+- case web: Port 443
+
 @@@ level py-03
 title: Risky ports
 act: 1
 concepts: lists, for loops, dictionaries, in
-read: python-collections
+read: python-loops, python-dictionaries
+
+## learn
+
+This level joins up things you know: a list, a loop, a dictionary and a counter. The new part is turning one line of text into a list.
+
+```python run stdin="4,10,7"
+line = input()
+parts = line.split(",")
+print(parts)
+
+big = 0
+for part in parts:
+    number = int(part)
+    if number > 5:
+        big = big + 1
+
+print(f"{big} of {len(parts)} are big")
+```
+
+`split(",")` cuts the text at each comma. The pieces are still text (see the quotes), so each one needs `int()`.
+
+`big` is a **counter**: it starts at 0 before the loop, and goes up by one when we find what we want. `big += 1` is a shorter way to write the same thing.
 
 ## brief
 
@@ -168,7 +617,14 @@ RISKY = {21: "FTP", 23: "Telnet", 445: "SMB", 3389: "RDP", 5900: "VNC"}
 line = input()
 ports = line.split(",")
 
-# Loop over the ports, report the risky ones, then print the summary.
+risky = 0
+
+for port in ports:
+    # 1. Turn port into a number with int().
+    # 2. If the number is in RISKY, print its line and add one to risky.
+    pass
+
+# 3. After the loop, print the summary.
 ```
 
 ## solution
@@ -205,11 +661,129 @@ Telnet, FTP, SMB, RDP and VNC turn up again and again in breach reports because 
 - case clean: Nothing risky
 - case spaces: Spaces around the numbers
 
+@@@ level py-60
+title: Keep count
+act: 1
+concepts: dictionaries, counting, .items()
+read: python-dictionaries
+
+## learn
+
+A dictionary can count things: the key is the thing, and the value is how many times you have seen it.
+
+```python run
+counts = {}
+
+for animal in ["cat", "dog", "cat"]:
+    if animal in counts:
+        counts[animal] = counts[animal] + 1
+    else:
+        counts[animal] = 1
+
+for animal, count in counts.items():
+    print(f"{animal} appears {count} times")
+```
+
+The first time we meet an animal it is not in the dictionary yet, so we put it in with a count of 1. After that, we add one.
+
+`.items()` gives each key together with its value, so the second loop has two names.
+
+## brief
+
+The input is one line of event names with spaces between them. Count each one, then print the totals in the order the events first appeared:
+
+```text
+login: 3
+logout: 1
+sudo: 1
+```
+
+The reading and the printing are done for you. Write the counting.
+
+## files
+
+```stdin case=main
+login login logout sudo login
+```
+
+```stdin case=other
+sudo sudo reboot
+```
+
+## starter
+
+```python starter
+events = input().split()
+counts = {}
+
+for event in events:
+    # If the event is already in counts, add one to it.
+    # Otherwise, start it at 1.
+    pass
+
+for event, count in counts.items():
+    print(f"{event}: {count}")
+```
+
+## solution
+
+```python solution
+events = input().split()
+counts = {}
+
+for event in events:
+    if event in counts:
+        counts[event] = counts[event] + 1
+    else:
+        counts[event] = 1
+
+for event, count in counts.items():
+    print(f"{event}: {count}")
+```
+
+## hints
+
+- `pass` means "do nothing". Replace it with your own lines.
+- Start with `if event in counts:`, and under it `counts[event] = counts[event] + 1`.
+- The `else:` part is `counts[event] = 1`.
+
+## debrief
+
+`split()` with nothing in the brackets cuts at spaces. Counting is the start of most detective work: once you know what normal looks like, the odd one out stands out.
+
+## check
+
+- case main: Five events
+- case other: Different events
+
 @@@ level py-04
 title: Tally
 act: 1
-concepts: dictionaries, sorted(), lambda, sys.stdin
-read: python-collections
+concepts: sys.stdin, .strip(), continue, .get()
+read: python-dictionaries, python-collections
+
+## learn
+
+Two small tools make counting tidier.
+
+`.strip()` removes spaces from both ends of some text. Text with nothing in it counts as false, so `if not word:` means "if it is empty". `continue` skips to the next time round the loop.
+
+`counts.get(word, 0)` looks up a key, but gives you `0` instead of an error when the key is missing.
+
+```python run stdin="tea,  tea,,milk"
+import sys
+
+counts = {}
+for line in sys.stdin:
+    word = line.strip()
+    if not word:
+        continue
+    counts[word] = counts.get(word, 0) + 1
+
+print(counts)
+```
+
+`for line in sys.stdin` reads the input one line at a time, however many lines there are. It needs `import sys` at the top.
 
 ## brief
 
@@ -223,6 +797,8 @@ sudo: 1
 ```
 
 The feed is messy: ignore blank lines and any spaces around a name.
+
+The sorting is written for you. A later level, Triage order, explains how that line works.
 
 ## files
 
@@ -255,9 +831,13 @@ import sys
 counts = {}
 for line in sys.stdin:
     event = line.strip()
-    # Skip blank lines, then add one to this event's count.
+    # 1. If event is empty, skip it with continue.
+    # 2. Add one to this event's count.
 
-# Print each event and its count, most common first.
+# This goes through the counts, most common first. You do not need to change this line.
+for event, count in sorted(counts.items(), key=lambda item: (-item[1], item[0])):
+    # 3. Print the event and its count.
+    pass
 ```
 
 ## solution
@@ -280,7 +860,7 @@ for event, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))
 
 - `if not event: continue` skips empty strings.
 - `counts.get(event, 0)` returns the current count, or `0` the first time an event is seen.
-- `sorted(counts.items(), key=...)` sorts the (event, count) pairs. A key of `(-count, event)` sorts by count, highest first, then by name.
+- In the last loop, replace `pass` with `print(f"{event}: {count}")`.
 
 ## debrief
 
@@ -291,11 +871,96 @@ Counting is the backbone of detection: most alerts start as "this happened more 
 - case main: A busy hour
 - case messy: Blank lines and stray spaces
 
+@@@ level py-61
+title: Your first function
+act: 1
+concepts: def, parameters, return
+read: python-functions
+
+## learn
+
+A **function** is a set of lines with a name, so you can use them again. `def` makes one. The name in the brackets is a **parameter**: it stands for whatever you hand over when you use the function.
+
+```python run
+def double(number):
+    return number * 2
+
+answer = double(5)
+print(answer)
+print(double(21))
+```
+
+`return` hands the answer back to the line that asked for it. Nothing is printed until we print it ourselves.
+
+Writing the function does not run it. It runs when it is **called**: `double(5)`.
+
+## brief
+
+Write the function `is_short(password)`. It should return `True` if the password has **fewer than 12** characters, and `False` if not.
+
+You only need to write the function. When you press Run, the game calls it with a few passwords and prints what comes back.
+
+## starter
+
+```python starter
+def is_short(password):
+    # len(password) is the number of characters.
+    # Return True if that is fewer than 12, or False if not.
+    return False
+```
+
+## solution
+
+```python solution
+def is_short(password):
+    if len(password) < 12:
+        return True
+    return False
+```
+
+```python tail
+for password in ["letmein", "correct horse battery", "elevenchars", "twelve chars"]:
+    print(password, "->", is_short(password))
+```
+
+## hints
+
+- `len("letmein")` is 7.
+- `if len(password) < 12:` and under it `return True`.
+- `return` ends the function straight away, so a last line of `return False` only runs when the `if` was not true.
+
+## debrief
+
+A comparison is already `True` or `False`, so `return len(password) < 12` does the same job in one line. Both are fine: use the one you find easier to read.
+
+## check
+
+- case main: Checks four passwords
+
 @@@ level py-05
 title: Port classes
 act: 1
 concepts: functions, return, comparison chains
 read: python-functions
+
+## learn
+
+A function can have several `if` lines. `return` ends the function, so as soon as one of them matches, the rest are skipped.
+
+```python run
+def size(litres):
+    if 0 <= litres <= 1:
+        return "small"
+    if 2 <= litres <= 5:
+        return "medium"
+    return "large"
+
+print(size(1))
+print(size(3))
+print(size(20))
+```
+
+`0 <= litres <= 1` reads as "litres is between 0 and 1", and includes both ends.
 
 ## brief
 
@@ -350,11 +1015,109 @@ Off-by-one mistakes at range boundaries are a classic source of security bugs: a
 
 - case main: Classifies every port
 
+@@@ level py-62
+title: Take it apart
+act: 1
+concepts: str.split(), indexes
+read: python-strings
+
+## learn
+
+`split()` cuts text at the spaces and gives you a list of the pieces. A number in square brackets picks one out. **Counting starts at 0**, so the first piece is `[0]`.
+
+```python run
+line = "Monday 9am Dentist"
+words = line.split()
+
+print(words)
+print(words[0])
+print(words[2])
+```
+
+## brief
+
+Each line of a log has a date, a server, an event and a user, with spaces between them:
+
+```text
+2025-03-14 web01 login_failed ana
+```
+
+Read one line and print it like this:
+
+```text
+ana on web01: login_failed
+```
+
+## files
+
+```stdin case=main
+2025-03-14 web01 login_failed ana
+```
+
+```stdin case=other
+2025-03-15 db02 sudo deploy
+```
+
+## starter
+
+```python starter
+line = input()
+words = line.split()
+
+# words[0] is the date. Find the user, the server and the event.
+print(words)
+```
+
+## solution
+
+```python solution
+line = input()
+words = line.split()
+
+server = words[1]
+event = words[2]
+user = words[3]
+print(f"{user} on {server}: {event}")
+```
+
+## hints
+
+- Press Run first. The starter code prints the list, so you can count along it.
+- The date is `words[0]`, so the server is `words[1]`.
+- Give each piece a name before you print it: `user = words[3]`.
+
+## debrief
+
+Giving the pieces names costs three lines and saves whoever reads the script next from counting along the list. Often that is you, a month later.
+
+## check
+
+- case main: A failed login
+- case other: Another line
+
 @@@ level py-06
 title: Read the line
 act: 1
 concepts: str.split(), str.startswith(), tuples, None
 read: python-strings
+
+## learn
+
+Sometimes the part you want comes straight after some words that never change. Split on those words, and take the piece after them.
+
+```python run
+line = "Order 7: Deliver to Sam at 12 Hill Street"
+
+after = line.split("Deliver to ")[1]
+print(after)
+
+name = after.split()[0]
+print(name)
+```
+
+Check that the words are there first, with `if "Deliver to " not in line:`. Without them there is no second piece, and `[1]` stops the script with an `IndexError`.
+
+A function can hand back two values at once as a **tuple**, written in round brackets: `return (name, street)`. To say "there is no answer", return `None`.
 
 ## brief
 
@@ -371,8 +1134,15 @@ Write `parse_failed(line)`. For a failed-password line it returns a tuple `(user
 
 ```python starter
 def parse_failed(line):
-    # Return (user, ip) for a "Failed password" line, otherwise None.
-    return None
+    marker = "Failed password for "
+    if marker not in line:
+        return None
+    rest = line.split(marker)[1]
+    # rest is now like "root from 203.0.113.9 port 52144 ssh2"
+    # 1. If rest starts with "invalid user ", cut that off.
+    # 2. The user is the first word of rest.
+    # 3. The IP is the first word after " from ".
+    return (rest, "")
 ```
 
 ## solution
@@ -404,9 +1174,10 @@ for line in lines:
 
 ## hints
 
-- `line.split("Failed password for ", 1)[1]` keeps everything after the marker.
-- Strip the `invalid user ` prefix when it is there, then the user is the first word.
-- The IP is the word straight after `" from "`.
+- To cut the start off: `if rest.startswith("invalid user "):`, then `rest = rest.replace("invalid user ", "")`.
+- The user is the first word: `user = rest.split()[0]`.
+- The IP comes after `" from "`: `ip = rest.split(" from ")[1].split()[0]`.
+- Finish with `return (user, ip)`.
 
 ## debrief
 

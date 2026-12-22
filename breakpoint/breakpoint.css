@@ -303,6 +303,16 @@
   color: var(--muted);
 }
 .bp-brief { font-size: 0.95rem; }
+.bp-learn { margin: 0 0 1.2rem; border: 1px solid var(--line); border-left: 2px solid var(--accent-blue); background: var(--surface); font-size: 0.92rem; }
+.bp-learn summary { padding: 0.6rem 0.9rem; font-weight: 600; cursor: pointer; }
+.bp-learn summary:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.bp-learn > .markdown-body { padding: 0 0.9rem 0.9rem; font-size: 0.95rem; line-height: 1.6; }
+/* Code stands apart from the words around it. */
+.bp-main .markdown-body pre, body.light-mode .bp-main .markdown-body pre { margin: 0 0 1rem; padding: 0; border: 1px solid var(--line); background: var(--bg-deep); }
+.bp-main .markdown-body pre code { display: block; padding: 0.7rem 0.9rem; line-height: 1.6; }
+.bp-learn > .markdown-body > :first-child { margin-top: 0; }
+.bp-learn > .markdown-body > :last-child { margin-bottom: 0; }
+.bp-side-body .bp-task-title { margin: 0 0 0.5rem; font-size: 1rem; }
 .bp-brief > :last-child { margin-bottom: 0; }
 .bp-hints, .bp-debrief {
   margin-top: 1.3rem;

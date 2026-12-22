@@ -132,7 +132,8 @@ def check_launcher(browser: Browser) -> None:
     page.goto(f"{BASE_URL}/", wait_until="networkidle")
     assert active.locator("h3").inner_text() == "Bash"
     assert active.locator("[data-go]").inner_text() == "Continue"
-    assert active.locator("[data-go]").get_attribute("href") == "/breakpoint/#sh-03"
+    # It carries on after sh-02, and does not go back to sh-39, which was added before it.
+    assert active.locator("[data-go]").get_attribute("href") == "/breakpoint/#sh-40"
     assert page.locator('[data-launch="heatmap"] .launch-count').inner_text() == f"1/{total}"
     page.locator('[data-launch="heatmap"]').click()
     assert active.locator("[data-go]").get_attribute("href") == "/activity/#part-1"

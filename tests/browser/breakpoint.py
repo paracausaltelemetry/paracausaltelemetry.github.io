@@ -172,6 +172,38 @@ def check_stepping(browser: Browser, size: dict, name: str) -> None:
     context.close()
 
 
+def check_learning(browser: Browser, size: dict, name: str) -> None:
+    """A beginner level teaches first, then folds the lesson away once solved."""
+    context = browser.new_context(viewport=size, reduced_motion="reduce")
+    page = context.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    open_level(page, "py-01")
+    learn = page.locator(".bp-learn")
+    expect(learn).to_have_attribute("open", "")
+    expect(learn).to_contain_text("It prints:")
+    expect(page.locator(".bp-task-title")).to_have_text("Your task")
+    fits(page)
+    shot(page, f"{name}-learn")
+    # The new levels sit between the old ones: py-01 leads to py-55.
+    page.locator("#bp-input").fill(level("python", "py-01")["solution"])
+    page.locator("#bp-check").click()
+    page.get_by_role("button", name="Next: Name the host").click()
+    expect(page.locator(".bp-brief-title")).to_have_text("Name the host")
+    open_level(page, "py-01")
+    expect(learn).not_to_have_attribute("open", "")
+    tab(page, "README.md").click()
+    expect(page.locator("#bp-side-body")).to_contain_text("New to coding?")
+    fits(page)
+    shot(page, f"{name}-start-here")
+    page.goto(f"{BASE_URL}/breakpoint/manual/#python-loops", wait_until="networkidle")
+    expect(page.locator("#python-loops")).to_contain_text("3 ports")
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+    shot(page, f"{name}-manual")
+    assert not errors, errors
+    context.close()
+
+
 def check_search_notes_and_backup(browser: Browser) -> None:
     context = browser.new_context(viewport={"width": 1600, "height": 1000}, reduced_motion="reduce")
     page = context.new_page()
@@ -231,7 +263,9 @@ def main() -> None:
         check_bug_hunt(browser, {"width": 1440, "height": 1000}, "desktop")
         check_bug_hunt(browser, {"width": 390, "height": 844}, "phone")
         check_stepping(browser, {"width": 1440, "height": 1000}, "desktop")
+        check_learning(browser, {"width": 1440, "height": 1000}, "desktop")
         check_stepping(browser, {"width": 390, "height": 844}, "phone")
+        check_learning(browser, {"width": 390, "height": 844}, "phone")
         check_search_notes_and_backup(browser)
         browser.close()
     print("Breakpoint journeys passed")

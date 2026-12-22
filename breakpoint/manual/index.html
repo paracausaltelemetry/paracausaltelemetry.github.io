@@ -23,7 +23,7 @@
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=276fa973-site9" />
-    <link rel="stylesheet" href="/breakpoint/breakpoint.css?v=bp7" />
+    <link rel="stylesheet" href="/breakpoint/breakpoint.css?v=bp8" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Breakpoint field manual","description":"Python, Bash and PowerShell references, Linux and Windows background, and common vulnerabilities with secure alternatives.","url":"https://paracausaltelemetry.com/breakpoint/manual/","isPartOf":{"@type":"WebApplication","name":"Breakpoint","url":"https://paracausaltelemetry.com/breakpoint/"}}</script>
   </head>
   <body class="bp-body">
@@ -49,16 +49,16 @@
             <p class="bp-manual-toc-title">Contents</p>
             <ol>
               <li><a href="#part-using-breakpoint">Using Breakpoint</a>
-                <ol><li><a href="#how-it-works">How the game works</a></li><li><a href="#what-runs-here">What runs here</a></li></ol>
+                <ol><li><a href="#start-here">Start here</a></li><li><a href="#words">Words you will meet</a></li><li><a href="#reading-errors">When it goes wrong</a></li><li><a href="#how-it-works">How the game works</a></li><li><a href="#what-runs-here">What runs here</a></li></ol>
               </li>
               <li><a href="#part-python">Python</a>
-                <ol><li><a href="#python-basics">Basics</a></li><li><a href="#python-strings">Strings</a></li><li><a href="#python-collections">Lists, dicts and sets</a></li><li><a href="#python-functions">Functions</a></li><li><a href="#python-files">Files</a></li><li><a href="#python-regex">Regular expressions</a></li><li><a href="#python-ipaddress">IP addresses</a></li><li><a href="#python-csv">CSV</a></li><li><a href="#python-datetime">Dates and times</a></li><li><a href="#python-json">JSON</a></li><li><a href="#python-encoding">Bytes and encodings</a></li><li><a href="#python-hashing">Hashing and HMAC</a></li><li><a href="#python-sqlite">sqlite3</a></li><li><a href="#python-paths">Paths</a></li><li><a href="#python-subprocess">Running programs</a></li><li><a href="#python-parsing">Parsing structured text</a></li><li><a href="#python-errors">Errors</a></li><li><a href="#python-classes">Classes</a></li><li><a href="#python-structures">Stacks, queues and searching</a></li><li><a href="#python-recursion">Recursion</a></li><li><a href="#python-generators">Generators</a></li><li><a href="#python-decorators">Decorators</a></li><li><a href="#python-testing">Testing</a></li><li><a href="#python-struct">struct and zlib</a></li></ol>
+                <ol><li><a href="#python-basics">Basics</a></li><li><a href="#python-input">Reading input</a></li><li><a href="#python-if">Choosing with if</a></li><li><a href="#python-loops">Lists and loops</a></li><li><a href="#python-dictionaries">Dictionaries</a></li><li><a href="#python-strings">Strings</a></li><li><a href="#python-collections">Sets, sorting and counting</a></li><li><a href="#python-functions">Functions</a></li><li><a href="#python-files">Files</a></li><li><a href="#python-regex">Regular expressions</a></li><li><a href="#python-ipaddress">IP addresses</a></li><li><a href="#python-csv">CSV</a></li><li><a href="#python-datetime">Dates and times</a></li><li><a href="#python-json">JSON</a></li><li><a href="#python-encoding">Bytes and encodings</a></li><li><a href="#python-hashing">Hashing and HMAC</a></li><li><a href="#python-sqlite">sqlite3</a></li><li><a href="#python-paths">Paths</a></li><li><a href="#python-subprocess">Running programs</a></li><li><a href="#python-parsing">Parsing structured text</a></li><li><a href="#python-errors">Errors</a></li><li><a href="#python-classes">Classes</a></li><li><a href="#python-structures">Stacks, queues and searching</a></li><li><a href="#python-recursion">Recursion</a></li><li><a href="#python-generators">Generators</a></li><li><a href="#python-decorators">Decorators</a></li><li><a href="#python-testing">Testing</a></li><li><a href="#python-struct">struct and zlib</a></li></ol>
               </li>
               <li><a href="#part-bash">Bash</a>
-                <ol><li><a href="#bash-basics">Basics</a></li><li><a href="#bash-tests">Tests and conditions</a></li><li><a href="#bash-grep">grep</a></li><li><a href="#bash-awk">awk</a></li><li><a href="#bash-pipes">Pipelines</a></li><li><a href="#bash-loops">Loops</a></li><li><a href="#bash-sed">sed</a></li><li><a href="#bash-find">find</a></li><li><a href="#bash-functions">Functions</a></li><li><a href="#bash-hashing">Hashes</a></li><li><a href="#bash-encoding">Encodings</a></li><li><a href="#bash-quoting">Quoting</a></li><li><a href="#bash-tempfiles">Temporary files</a></li><li><a href="#bash-arithmetic">Arithmetic</a></li><li><a href="#bash-arrays">Arrays</a></li><li><a href="#bash-strings">Cutting strings</a></li><li><a href="#bash-errors">Exit status</a></li><li><a href="#bash-getopts">Options</a></li><li><a href="#bash-recursion">Recursion</a></li><li><a href="#bash-testing">Testing</a></li></ol>
+                <ol><li><a href="#bash-basics">Basics</a></li><li><a href="#bash-if">Choosing with if</a></li><li><a href="#bash-tests">More tests</a></li><li><a href="#bash-case">Patterns with case</a></li><li><a href="#bash-grep">grep</a></li><li><a href="#bash-awk">awk</a></li><li><a href="#bash-pipes">Pipelines</a></li><li><a href="#bash-loops">Loops</a></li><li><a href="#bash-sed">sed</a></li><li><a href="#bash-find">find</a></li><li><a href="#bash-functions">Functions</a></li><li><a href="#bash-hashing">Hashes</a></li><li><a href="#bash-encoding">Encodings</a></li><li><a href="#bash-quoting">Quoting</a></li><li><a href="#bash-tempfiles">Temporary files</a></li><li><a href="#bash-arithmetic">Arithmetic</a></li><li><a href="#bash-arrays">Arrays</a></li><li><a href="#bash-strings">Cutting strings</a></li><li><a href="#bash-errors">Exit status</a></li><li><a href="#bash-getopts">Options</a></li><li><a href="#bash-recursion">Recursion</a></li><li><a href="#bash-testing">Testing</a></li></ol>
               </li>
               <li><a href="#part-powershell">PowerShell</a>
-                <ol><li><a href="#ps-basics">Basics</a></li><li><a href="#ps-pipeline">The pipeline</a></li><li><a href="#ps-collections">Hashtables and collections</a></li><li><a href="#ps-functions">Functions</a></li><li><a href="#ps-strings">Strings</a></li><li><a href="#ps-csv">CSV</a></li><li><a href="#ps-dates">Dates</a></li><li><a href="#ps-events">Event logs</a></li><li><a href="#ps-regex">Regular expressions</a></li><li><a href="#ps-json">JSON</a></li><li><a href="#ps-select-string">Select-String</a></li><li><a href="#ps-encoding">Encodings</a></li><li><a href="#ps-registry">The registry</a></li><li><a href="#ps-objects">Objects</a></li><li><a href="#ps-hashing">Hashing</a></li><li><a href="#ps-switch">switch</a></li><li><a href="#ps-errors">Errors</a></li><li><a href="#ps-classes">Classes and enums</a></li><li><a href="#ps-validation">Checking input</a></li><li><a href="#ps-recursion">Recursion</a></li><li><a href="#ps-structures">Stacks and queues</a></li><li><a href="#ps-testing">Testing</a></li><li><a href="#ps-bytes">Bytes</a></li></ol>
+                <ol><li><a href="#ps-basics">Basics</a></li><li><a href="#ps-if">Choosing with if</a></li><li><a href="#ps-loops">Arrays and loops</a></li><li><a href="#ps-pipeline">The pipeline</a></li><li><a href="#ps-collections">Hashtables</a></li><li><a href="#ps-functions">Functions</a></li><li><a href="#ps-strings">Strings</a></li><li><a href="#ps-csv">CSV</a></li><li><a href="#ps-dates">Dates</a></li><li><a href="#ps-events">Event logs</a></li><li><a href="#ps-regex">Regular expressions</a></li><li><a href="#ps-json">JSON</a></li><li><a href="#ps-select-string">Select-String</a></li><li><a href="#ps-encoding">Encodings</a></li><li><a href="#ps-registry">The registry</a></li><li><a href="#ps-objects">Objects</a></li><li><a href="#ps-hashing">Hashing</a></li><li><a href="#ps-switch">switch</a></li><li><a href="#ps-errors">Errors</a></li><li><a href="#ps-classes">Classes and enums</a></li><li><a href="#ps-validation">Checking input</a></li><li><a href="#ps-recursion">Recursion</a></li><li><a href="#ps-structures">Stacks and queues</a></li><li><a href="#ps-testing">Testing</a></li><li><a href="#ps-bytes">Bytes</a></li></ol>
               </li>
               <li><a href="#part-linux">Linux</a>
                 <ol><li><a href="#linux-accounts">Accounts</a></li><li><a href="#linux-permissions">Permissions</a></li><li><a href="#linux-persistence">Persistence</a></li><li><a href="#linux-ssh">SSH hardening</a></li><li><a href="#linux-processes">Process trees</a></li></ol>
@@ -80,9 +80,24 @@
           <article class="bp-manual-body markdown-body">
             <section class="bp-manual-part" id="part-using-breakpoint" aria-labelledby="part-using-breakpoint-title">
             <h2 id="part-using-breakpoint-title">Using Breakpoint</h2>
+            <section class="bp-manual-section" id="start-here">
+              <h3><a class="bp-anchor" href="#start-here">Start here</a></h3>
+              <p>New to coding? You do not need to know anything before you begin. Start with <strong>Python</strong> if you have no preference: it reads the most like English. Pick <strong>Bash</strong> if you use Linux or a Mac, or <strong>PowerShell</strong> if you use Windows.</p><p>Work through a level like this:</p><ol><li><strong>Read &quot;Learn it first&quot;.</strong> It explains one idea with a small example.</li><li><strong>Read &quot;Your task&quot;.</strong> The grey box shows exactly what your script should print.</li><li><strong>Press Run before you change anything.</strong> See what the starter code does.</li><li><strong>Change one thing, then press Run again.</strong> Small steps make mistakes easy to find.</li><li><strong>Press Check</strong> when the output looks right.</li></ol><p>If you are stuck:</p><ul><li>Press <strong>Step</strong> to run the script one line at a time and watch the variables change.</li><li>Open a <strong>Hint</strong>. They start gently, and using them costs nothing.</li><li>Read <a href="#reading-errors">When it goes wrong</a> if you see an error.</li><li>Look at the solution if you need to. Later, use <strong>Practise again</strong> to solve the level yourself.</li></ul><p>Everyone looks things up, however long they have been coding. You are not meant to remember it all.</p>
+            </section>
+            <section class="bp-manual-section" id="words">
+              <h3><a class="bp-anchor" href="#words">Words you will meet</a></h3>
+              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Using Breakpoint Words you will meet"><table><thead><tr><th scope="col">Word</th><th scope="col">Means</th></tr></thead><tbody><tr><td>Script</td><td>a list of instructions, run from top to bottom</td></tr><tr><td>Run</td><td>make the computer follow the instructions</td></tr><tr><td>Output</td><td>what the script prints</td></tr><tr><td>Input</td><td>what the script is given to work on</td></tr><tr><td>Variable</td><td>a name for a value</td></tr><tr><td>String</td><td>a piece of text</td></tr><tr><td>Integer</td><td>a whole number</td></tr><tr><td>List or array</td><td>several values, in order</td></tr><tr><td>Dictionary or hashtable</td><td>pairs of keys and values, for looking things up</td></tr><tr><td>Condition</td><td>a test that is either true or false</td></tr><tr><td>Loop</td><td>lines that run again and again</td></tr><tr><td>Function</td><td>lines with a name, so you can use them again</td></tr><tr><td>Argument or parameter</td><td>a value you hand to a function or a script</td></tr><tr><td>Return</td><td>hand a value back from a function</td></tr><tr><td>Comment</td><td>a note for people, starting with <code>#</code>, which the computer skips</td></tr><tr><td>Error</td><td>what you see when the computer cannot do what you asked</td></tr></tbody></table></div>
+            </section>
+            <section class="bp-manual-section" id="reading-errors">
+              <h3><a class="bp-anchor" href="#reading-errors">When it goes wrong</a></h3>
+              <p>Errors are normal. Read the message slowly: it nearly always tells you <strong>which line</strong> and <strong>what kind of problem</strong>. The mistake is on that line, or just above it.</p><p>Here is a Python error:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">name = &quot;web01&quot;
+print(nmae)</code></pre><p>It stops with:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 2
+NameError: name &#39;nmae&#39; is not defined</code></pre><p>It says line 2 uses a name that does not exist. <code>nmae</code> should be <code>name</code>.</p><h4>Python</h4><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Using Breakpoint When it goes wrong 1"><table><thead><tr><th scope="col">Message</th><th scope="col">Usual cause</th></tr></thead><tbody><tr><td><code>NameError</code></td><td>a spelling mistake, or text with no quotes round it</td></tr><tr><td><code>SyntaxError</code></td><td>a missing <code>:</code>, bracket or quote, often on the line above</td></tr><tr><td><code>IndentationError</code></td><td>the spaces at the start of the line are wrong</td></tr><tr><td><code>ValueError: invalid literal for int()</code></td><td>the text is not a number</td></tr><tr><td><code>TypeError</code></td><td>mixing types, such as adding text to a number</td></tr><tr><td><code>KeyError</code></td><td>the key is not in the dictionary</td></tr><tr><td><code>IndexError</code></td><td>the list is shorter than you thought</td></tr></tbody></table></div><h4>Bash</h4><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Using Breakpoint When it goes wrong 2"><table><thead><tr><th scope="col">Message</th><th scope="col">Usual cause</th></tr></thead><tbody><tr><td><code>command not found</code></td><td>a spelling mistake, or spaces around <code>=</code> in <code>NAME=value</code></td></tr><tr><td><code>No such file or directory</code></td><td>the wrong file name or folder</td></tr><tr><td><code>unexpected end of file</code></td><td>a missing <code>fi</code>, <code>done</code>, <code>esac</code> or closing quote</td></tr><tr><td><code>integer expression expected</code></td><td>a number test, such as <code>-eq</code>, was given text or nothing</td></tr></tbody></table></div><p>Bash carries on after most errors, so look at the <strong>first</strong> message, not the last.</p><h4>PowerShell</h4><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Using Breakpoint When it goes wrong 3"><table><thead><tr><th scope="col">Message</th><th scope="col">Usual cause</th></tr></thead><tbody><tr><td><code>is not recognized</code></td><td>a spelling mistake in a command&#39;s name</td></tr><tr><td><code>Missing &#39;}&#39;</code></td><td>a missing <code>}</code>, <code>)</code> or quote</td></tr><tr><td><code>null-valued expression</code></td><td>the variable is empty: check its spelling</td></tr><tr><td><code>Cannot convert value</code></td><td>the text is not a number</td></tr><tr><td><code>Cannot find path</code></td><td>the wrong file name or folder</td></tr></tbody></table></div><h4>No error, but the wrong answer</h4><ul><li>Compare your output with the task one character at a time. Look for capitals, spaces and full stops.</li><li>Print a variable just before the line you do not trust.</li><li>Press <strong>Step</strong> and check each value against what you expected.</li></ul>
+            </section>
             <section class="bp-manual-section" id="how-it-works">
               <h3><a class="bp-anchor" href="#how-it-works">How the game works</a></h3>
-              <ul><li><strong>Run</strong> (Ctrl+Enter) tries your script on the example.</li><li><strong>Check</strong> (Ctrl+Shift+Enter) adds hidden cases. Some levels also check how you solved them.</li><li><strong>Step</strong> runs your script on the example one line at a time. Move back and forth to see each variable change. The marked line is the one about to run. In Test input, you can step through your own input too.</li><li>In Bash, a whole pipeline is one step. Steps marked &quot;in a subshell&quot; change copies of your variables, and the copies are lost when it ends.</li><li>In PowerShell, each command in a pipeline finishes here before the next one starts. Real PowerShell passes items along one at a time.</li><li><strong>Test input</strong> lets you change the files, arguments or test code. Your script and the reference solution both run on it, and you see where they differ.</li><li><strong>Hints</strong> open one at a time, then the solution. Using the solution marks the level as solved with help. So does opening a hidden case that failed.</li><li><strong>Solution</strong> appears once a level is solved, so you can compare your answer with the reference.</li><li><strong>Practise again</strong> restarts a solved level from its original code. Pass without the solution to clear &quot;with help&quot;. The level list can show the ones worth another go.</li><li><strong>Notes</strong> are yours to write. An investigation shares one set across its steps, and can be downloaded as a case report.</li><li><strong>Bug hunts</strong> are all open from the start. The script looks right on the example, so press Check to see which hidden case fails, or use Test input to find an input that breaks it. The Changes tab compares your fix with the original.</li><li><strong>Investigations</strong> follow one incident over several steps. Use any of the three languages, and switch whenever you like. What you find in one step becomes a file under <code>evidence/</code> in the next.</li><li>In the other tracks, solving a level unlocks the next. Progress is saved in this browser only. Save it to a file below the level list to move it to another one.</li><li>Trailing spaces and blank lines at the start or end are ignored. Everything else must match.</li></ul>
+              <h4>The buttons</h4><ul><li><strong>Run</strong> (Ctrl+Enter) tries your script on the example.</li><li><strong>Check</strong> (Ctrl+Shift+Enter) also tries it on hidden cases, to make sure it works with other input. Some levels also check how you solved them.</li><li><strong>Step</strong> runs the example one line at a time. The marked line is the one about to run. Move back and forth to see each variable change.</li><li><strong>Hint</strong> opens one hint at a time, then the solution. Using the solution marks the level as solved with help. So does opening a hidden case that failed.</li><li><strong>Reset</strong> puts the starter code back.</li></ul><h4>The tabs</h4><ul><li><strong>Test input</strong> lets you change the files, arguments or test code. Your script and the reference solution both run on it, and you see where they differ. You can step through your own input too.</li><li><strong>Solution</strong> appears once a level is solved, so you can compare your answer with ours.</li><li><strong>Notes</strong> are yours to write. An investigation shares one set across its steps, and can be downloaded as a case report.</li><li><strong>README.md</strong> is this manual, open at the part the level needs.</li></ul><h4>The tracks</h4><ul><li><strong>Python</strong>, <strong>Bash</strong> and <strong>PowerShell</strong> start from nothing. Solving a level unlocks the next.</li><li><strong>Bug hunts</strong> are all open from the start. The script looks right on the example, so press Check to see which hidden case fails, or use Test input to find an input that breaks it. The Changes tab compares your fix with the original.</li><li><strong>Investigations</strong> follow one incident over several steps. Use any of the three languages, and switch whenever you like. What you find in one step becomes a file under <code>evidence/</code> in the next.</li></ul><h4>Good to know</h4><ul><li><strong>Practise again</strong> restarts a solved level from its original code. Pass without the solution to clear &quot;with help&quot;. The level list can show the ones worth another go.</li><li>Progress is saved in this browser only. Save it to a file below the level list to move it to another one.</li><li>Trailing spaces and blank lines at the start or end are ignored. Everything else must match.</li><li>In Bash, a whole pipeline is one step. Steps marked &quot;in a subshell&quot; change copies of your variables, and the copies are lost when it ends.</li><li>In PowerShell, each command in a pipeline finishes here before the next one starts. Real PowerShell passes items along one at a time.</li></ul>
             </section>
             <section class="bp-manual-section" id="what-runs-here">
               <h3><a class="bp-anchor" href="#what-runs-here">What runs here</a></h3>
@@ -93,44 +108,132 @@
             <h2 id="part-python-title">Python</h2>
             <section class="bp-manual-section" id="python-basics">
               <h3><a class="bp-anchor" href="#python-basics">Basics</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">name = &quot;web01&quot;            # a string
-alerts = 3                # an int
-rate = 37.5               # a float
-print(&quot;Host:&quot;, name)      # print() separates arguments with a space
-print(f&quot;Alerts: {alerts}&quot;)  # an f-string fills in {expressions}</code></pre><p><code>input()</code> reads one line of what was typed (in the game, the level&#39;s input) and always returns a string; convert with <code>int()</code> or <code>float()</code>.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">failed = int(input())
+              <p><code>print()</code> shows something on the screen. Text goes in quotes. A <strong>variable</strong> is a name for a value, made with <code>=</code>.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">name = &quot;web01&quot;      # text, called a string
+alerts = 3          # a whole number, called an int
+rate = 37.5         # a number with a decimal point, called a float
+
+print(&quot;Host:&quot;, name)
+print(f&quot;{name} has {alerts} alerts&quot;)</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Host: web01
+web01 has 3 alerts</code></pre><ul><li>Several things in one <code>print()</code>, with commas between them, are printed with a space between each.</li><li>An <strong>f-string</strong> has an <code>f</code> before the quote. Anything in curly brackets is swapped for its value.</li><li>Python skips everything after a <code>#</code>. That is a comment.</li></ul><p>You can change a variable at any time. The new value replaces the old one:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">count = 1
+count = count + 1
+count += 1          # a shorter way to write the same thing
+print(count)</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">3</code></pre>
+            </section>
+            <section class="bp-manual-section" id="python-input">
+              <h3><a class="bp-anchor" href="#python-input">Reading input</a></h3>
+              <p><code>input()</code> reads one line and gives it to you as <strong>text</strong>. Turn it into a number with <code>int()</code> before you do sums with it.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">failed = int(input())
 total = int(input())
-if total == 0:
-    print(&quot;n/a&quot;)
-elif failed &gt; total:
-    print(&quot;bad data&quot;)
+print(total - failed)</code></pre><p>With <code>27</code>, then <code>72</code> typed in, it prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">45</code></pre><p>Each <code>input()</code> reads the next line. For a number with a decimal point, use <code>float()</code>.</p><p>To read every line, however many there are, loop over <code>sys.stdin</code>:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">import sys
+
+for line in sys.stdin:
+    print(&quot;Hello&quot;, line.strip())</code></pre><p>With <code>alice</code>, then <code>bob</code> typed in, it prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Hello alice
+Hello bob</code></pre><p><code>.strip()</code> removes the line ending that comes with each line.</p>
+            </section>
+            <section class="bp-manual-section" id="python-if">
+              <h3><a class="bp-anchor" href="#python-if">Choosing with if</a></h3>
+              <p><code>if</code> runs some lines only when a test is true. Use <code>elif</code> (&quot;else if&quot;) to try another test, and <code>else</code> for everything that is left.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">failed = 7
+
+if failed == 0:
+    print(&quot;quiet&quot;)
+elif failed &lt; 5:
+    print(&quot;a few&quot;)
 else:
-    print(f&quot;{failed / total * 100:.1f}%&quot;)</code></pre><p>Indentation is the block structure: four spaces per level, never mixed with tabs.</p>
+    print(&quot;a lot&quot;)</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">a lot</code></pre><p>Python tries the tests from top to bottom, and stops at the first one that is true. Each test ends with a colon, and the lines that belong to it start with <strong>four spaces</strong>.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Python Choosing with if"><table><thead><tr><th scope="col">Test</th><th scope="col">True when</th></tr></thead><tbody><tr><td><code>a == b</code>, <code>a != b</code></td><td>they are equal, they are not</td></tr><tr><td><code>a &lt; b</code>, <code>a &lt;= b</code></td><td>a is less than b, a is at most b</td></tr><tr><td><code>0 &lt;= a &lt;= 10</code></td><td>a is between 0 and 10</td></tr><tr><td><code>a in items</code></td><td>the list, dictionary or text contains a</td></tr><tr><td><code>test1 and test2</code></td><td>both are true</td></tr><tr><td><code>test1 or test2</code></td><td>at least one is true</td></tr><tr><td><code>not test</code></td><td>the test is false</td></tr></tbody></table></div><p>Empty text, <code>0</code>, an empty list and <code>None</code> all count as false, so <code>if not line:</code> means &quot;if the line is empty&quot;.</p>
+            </section>
+            <section class="bp-manual-section" id="python-loops">
+              <h3><a class="bp-anchor" href="#python-loops">Lists and loops</a></h3>
+              <p>A <strong>list</strong> holds values in order. A <strong>for loop</strong> runs the same lines once for each value.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">ports = [22, 80, 443]
+
+for port in ports:
+    print(&quot;open:&quot;, port)
+
+print(len(ports), &quot;ports&quot;)</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">open: 22
+open: 80
+open: 443
+3 ports</code></pre><p>The lines with four spaces are inside the loop. The first line without them runs once, after the loop has finished.</p><p>A common pattern is to start a counter before the loop and add to it inside:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">ports = [22, 80, 443]
+low = 0
+
+for port in ports:
+    if port &lt; 100:
+        low += 1
+
+print(low, &quot;low ports&quot;)</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">2 low ports</code></pre><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Python Lists and loops"><table><thead><tr><th scope="col">Code</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>ports[0]</code>, <code>ports[-1]</code></td><td>the first item, the last item</td></tr><tr><td><code>ports.append(8080)</code></td><td>add to the end</td></tr><tr><td><code>for n in range(3):</code></td><td>loop with 0, 1, 2</td></tr><tr><td><code>for i, port in enumerate(ports, 1):</code></td><td>loop with a number for each item, from 1</td></tr><tr><td><code>while count &gt; 0:</code></td><td>loop for as long as the test is true</td></tr><tr><td><code>continue</code></td><td>skip to the next time round</td></tr><tr><td><code>break</code></td><td>leave the loop</td></tr></tbody></table></div>
+            </section>
+            <section class="bp-manual-section" id="python-dictionaries">
+              <h3><a class="bp-anchor" href="#python-dictionaries">Dictionaries</a></h3>
+              <p>A <strong>dictionary</strong> pairs keys with values, so you can look something up by its key.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">services = {22: &quot;SSH&quot;, 80: &quot;HTTP&quot;}
+
+print(services[22])
+print(services.get(23, &quot;unknown&quot;))
+
+services[443] = &quot;HTTPS&quot;
+for port, name in services.items():
+    print(port, name)</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">SSH
+unknown
+22 SSH
+80 HTTP
+443 HTTPS</code></pre><p><code>services[23]</code> would stop with a <code>KeyError</code>, because 23 is not there. <code>.get()</code> gives you a fallback value instead. You can also check first, with <code>if 23 in services:</code>.</p><p>Dictionaries are good at counting. Start each new key at 0, then add one:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">counts = {}
+for word in [&quot;ok&quot;, &quot;fail&quot;, &quot;ok&quot;]:
+    counts[word] = counts.get(word, 0) + 1
+print(counts)</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">{&#39;ok&#39;: 2, &#39;fail&#39;: 1}</code></pre>
             </section>
             <section class="bp-manual-section" id="python-strings">
               <h3><a class="bp-anchor" href="#python-strings">Strings</a></h3>
-              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Python Strings"><table><thead><tr><th scope="col">Task</th><th scope="col">Code</th></tr></thead><tbody><tr><td>Contains</td><td><code>&quot;Failed&quot; in line</code></td></tr><tr><td>Starts or ends with</td><td><code>line.startswith(&quot;Mar&quot;)</code>, <code>name.endswith(&quot;.php&quot;)</code></td></tr><tr><td>Split on whitespace</td><td><code>line.split()</code></td></tr><tr><td>Split once on a marker</td><td><code>line.split(&quot; from &quot;, 1)</code></td></tr><tr><td>Strip spaces</td><td><code>text.strip()</code>, <code>.lstrip()</code>, <code>.rstrip()</code></td></tr><tr><td>Change case</td><td><code>.lower()</code>, <code>.upper()</code></td></tr><tr><td>Replace</td><td><code>text.replace(&quot;http&quot;, &quot;hxxp&quot;)</code></td></tr><tr><td>Join</td><td><code>&quot;, &quot;.join(items)</code></td></tr><tr><td>Slice</td><td><code>text[:5]</code>, <code>text[-3:]</code>, <code>text[len(prefix):]</code></td></tr></tbody></table></div><p>Format specs go after a colon in an f-string: <code>{rate:.1f}</code> (one decimal), <code>{n:5d}</code> (width 5), <code>{key:02x}</code> (two hex digits), <code>{name:&lt;10}</code> (left-aligned in 10), <code>{value!r}</code> (the <code>repr</code>, with quotes).</p>
+              <p>A <strong>string</strong> is a piece of text. These tools give you a new string or a list: the original does not change.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">line = &quot;Failed password for root from 203.0.113.9&quot;
+
+print(&quot;Failed&quot; in line)
+print(line.split()[3])
+print(line.split(&quot; from &quot;)[1])</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">True
+root
+203.0.113.9</code></pre><p><code>split()</code> cuts text into a list. With nothing in the brackets it cuts at spaces. Otherwise it cuts at the text you give it. Counting starts at 0, so <code>[3]</code> is the fourth piece.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Python Strings"><table><thead><tr><th scope="col">Task</th><th scope="col">Code</th></tr></thead><tbody><tr><td>Contains</td><td><code>&quot;Failed&quot; in line</code></td></tr><tr><td>Starts or ends with</td><td><code>line.startswith(&quot;Mar&quot;)</code>, <code>name.endswith(&quot;.php&quot;)</code></td></tr><tr><td>Split at spaces</td><td><code>line.split()</code></td></tr><tr><td>Split once, at a marker</td><td><code>line.split(&quot; from &quot;, 1)</code></td></tr><tr><td>Remove spaces from the ends</td><td><code>text.strip()</code>, <code>.lstrip()</code>, <code>.rstrip()</code></td></tr><tr><td>Change case</td><td><code>.lower()</code>, <code>.upper()</code></td></tr><tr><td>Replace</td><td><code>text.replace(&quot;http&quot;, &quot;hxxp&quot;)</code></td></tr><tr><td>Join a list into text</td><td><code>&quot;, &quot;.join(items)</code></td></tr><tr><td>Length</td><td><code>len(text)</code></td></tr><tr><td>Take a part (a slice)</td><td><code>text[:5]</code> first five, <code>text[-3:]</code> last three</td></tr></tbody></table></div><p>To control how a value looks in an f-string, put a colon after it:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">rate = 37.456
+print(f&quot;{rate:.1f}&quot;)        # one decimal place
+print(f&quot;[{42:5d}]&quot;)         # padded to 5 characters
+print(f&quot;[{&#39;web01&#39;:&lt;8}]&quot;)    # padded on the right to 8
+print(f&quot;{255:02x}&quot;)         # hexadecimal
+print(f&quot;{&#39;web01&#39;!r}&quot;)       # with its quotes</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">37.5
+[   42]
+[web01   ]
+ff
+&#39;web01&#39;</code></pre>
             </section>
             <section class="bp-manual-section" id="python-collections">
-              <h3><a class="bp-anchor" href="#python-collections">Lists, dicts and sets</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">ports = [22, 23, 80]           # list: ordered, can repeat
-ports.append(443)
-risky = {23: &quot;Telnet&quot;}         # dict: key -&gt; value
-risky.get(80, &quot;unknown&quot;)       # a default instead of KeyError
-seen = set()                   # set: no repeats, fast &quot;in&quot;
-seen.add(&quot;203.0.113.9&quot;)</code></pre><p>Counting is common enough to have its own class:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">from collections import Counter, defaultdict
-hits = Counter()
-hits[&quot;203.0.113.9&quot;] += 1        # missing keys start at 0
-hits.most_common(3)              # [(key, count), ...] highest first
-by_ip = defaultdict(list)        # missing keys start as []
-by_ip[&quot;203.0.113.9&quot;].append(when)</code></pre><p>Sorting takes a <code>key</code> function; return a tuple to sort by several things, and negate a number to reverse just that part:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">sorted(counts.items(), key=lambda item: (-item[1], item[0]))</code></pre>
+              <h3><a class="bp-anchor" href="#python-collections">Sets, sorting and counting</a></h3>
+              <p>A <strong>set</strong> holds each value once. It is the quickest way to remove repeats, or to ask &quot;have I seen this before?&quot;</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">seen = set()
+for ip in [&quot;10.0.0.1&quot;, &quot;10.0.0.2&quot;, &quot;10.0.0.1&quot;]:
+    seen.add(ip)
+print(len(seen))</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">2</code></pre><p><code>sorted()</code> gives you a new list in order. Tell it <strong>what to sort by</strong> with <code>key</code>:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">counts = {&quot;sudo&quot;: 1, &quot;login&quot;: 4, &quot;logout&quot;: 1}
+
+print(sorted(counts))
+print(sorted(counts.items(), key=lambda item: item[1]))
+print(sorted(counts.items(), key=lambda item: (-item[1], item[0])))</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">[&#39;login&#39;, &#39;logout&#39;, &#39;sudo&#39;]
+[(&#39;sudo&#39;, 1), (&#39;logout&#39;, 1), (&#39;login&#39;, 4)]
+[(&#39;login&#39;, 4), (&#39;logout&#39;, 1), (&#39;sudo&#39;, 1)]</code></pre><p><code>lambda item: item[1]</code> is a tiny function with no name. Given a pair such as <code>(&quot;login&quot;, 4)</code>, it returns the count. In the last line it returns two things: the count with a minus sign, which puts the biggest first, then the name, which decides when the counts are equal.</p><p><code>Counter</code> does the counting for you, and <code>defaultdict</code> starts every missing key off:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">from collections import Counter, defaultdict
+
+hits = Counter([&quot;a&quot;, &quot;b&quot;, &quot;a&quot;])
+print(hits.most_common(1))      # the highest count first
+
+by_ip = defaultdict(list)       # a missing key starts as an empty list
+by_ip[&quot;10.0.0.1&quot;].append(&quot;02:13&quot;)
+print(by_ip[&quot;10.0.0.1&quot;])</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">[(&#39;a&#39;, 2)]
+[&#39;02:13&#39;]</code></pre>
             </section>
             <section class="bp-manual-section" id="python-functions">
               <h3><a class="bp-anchor" href="#python-functions">Functions</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">def classify_port(port):
-    &quot;&quot;&quot;Return the IANA range a port belongs to.&quot;&quot;&quot;
+              <p>A <strong>function</strong> is a set of lines with a name. You hand it values, and it hands one back with <code>return</code>.</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">def port_range(port):
     if 0 &lt;= port &lt;= 1023:
         return &quot;well-known&quot;
-    return &quot;other&quot;</code></pre><p><code>return</code> hands a value back; a function that ends without one returns <code>None</code>. Return a tuple for several values (<code>return user, ip</code>) and unpack it (<code>user, ip = parse(line)</code>). Raise an exception for input you refuse: <code>raise ValueError(&quot;outside the reports folder&quot;)</code>.</p>
+    return &quot;other&quot;
+
+print(port_range(22))
+print(port_range(8080))</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">well-known
+other</code></pre><ul><li><code>def</code> makes the function. The lines inside do not run until you <strong>call</strong> it, as in <code>port_range(22)</code>.</li><li><code>return</code> ends the function straight away.</li><li><code>return</code> and <code>print()</code> are different. <code>print()</code> shows a value to a person. <code>return</code> gives it back to your code, so you can use it.</li><li>A function that ends without a <code>return</code> gives back <code>None</code>, which means &quot;nothing&quot;.</li></ul><p>To hand back two values, separate them with a comma, and unpack them the same way:</p><pre><span class="bt-code-lang" aria-hidden="true">python</span><code class="language-python">def split_address(text):
+    host, port = text.split(&quot;:&quot;)
+    return host, int(port)
+
+host, port = split_address(&quot;web01:443&quot;)
+print(host)
+print(port)</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">web01
+443</code></pre><p>To refuse bad input, raise an error: <code>raise ValueError(&quot;not a port&quot;)</code>. See <a href="#python-errors">Errors</a>.</p>
             </section>
             <section class="bp-manual-section" id="python-files">
               <h3><a class="bp-anchor" href="#python-files">Files</a></h3>
@@ -344,56 +447,110 @@ zlib.decompress(blob)                                 # raises zlib.error if dam
             <h2 id="part-bash-title">Bash</h2>
             <section class="bp-manual-section" id="bash-basics">
               <h3><a class="bp-anchor" href="#bash-basics">Basics</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">#!/bin/bash
-HOST=web01                     # no spaces around =
-echo &quot;Host: $HOST&quot;             # double quotes expand variables
-echo &#39;Literal: $HOST&#39;          # single quotes do not
-count=$(grep -c Failed auth.log)   # capture a command&#39;s output
-echo &quot;$1 $2 ($# arguments)&quot;    # script arguments
-exit 1                         # exit status: 0 success, anything else failure</code></pre><p><code>$?</code> holds the last command&#39;s exit status. <code>cmd1 &amp;&amp; cmd2</code> runs <code>cmd2</code> only if <code>cmd1</code> succeeded; <code>cmd1 || cmd2</code> only if it failed. Starting scripts with <code>set -euo pipefail</code> stops them at the first failing command, unset variable or failed pipeline stage.</p>
+              <p><code>echo</code> prints text. A <strong>variable</strong> is a name for a value: make it with <code>=</code>, and read it with <code>$</code>.</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">#!/bin/bash
+HOST=web01
+OWNER=&quot;night shift&quot;
+
+echo &quot;Host: $HOST&quot;
+echo &quot;Owner: $OWNER&quot;
+echo &#39;Not swapped: $HOST&#39;</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Host: web01
+Owner: night shift
+Not swapped: $HOST</code></pre><ul><li>There are <strong>no spaces around <code>=</code></strong>. <code>HOST = web01</code> is an error.</li><li><strong>Double quotes</strong> swap <code>$HOST</code> for its value. <strong>Single quotes</strong> print it exactly as you typed it.</li><li>Put double quotes round every variable, as in <code>&quot;$HOST&quot;</code>. It keeps values with spaces in one piece.</li><li>Bash skips everything after a <code>#</code>. That is a comment.</li></ul><p>To keep what a command prints, wrap the command in <code>$( )</code>:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">today=$(date +%A)
+echo &quot;It is $today&quot;</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">It is Tuesday</code></pre><h4>Arguments</h4><p>Values handed to a script are called <strong>arguments</strong>:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">echo &quot;First: $1&quot;
+echo &quot;Second: $2&quot;
+echo &quot;How many: $#&quot;</code></pre><p>Run with the arguments <code>alice 30</code>, it prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">First: alice
+Second: 30
+How many: 2</code></pre><h4>Did it work?</h4><p>Every command ends with a number called its <strong>exit status</strong>. 0 means it worked, and anything else means it failed. <code>exit 1</code> ends your script and reports a failure.</p><p><code>$?</code> holds the last command&#39;s status. <code>cmd1 &amp;&amp; cmd2</code> runs the second command only if the first worked. <code>cmd1 || cmd2</code> runs it only if the first failed. See <a href="#bash-errors">Exit status</a>.</p><p>Many scripts start with <code>set -euo pipefail</code>. It stops the script at the first command that fails, or the first variable that was never set.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-if">
+              <h3><a class="bp-anchor" href="#bash-if">Choosing with if</a></h3>
+              <p><code>if</code> runs some lines only when a test is true. <code>fi</code> marks the end.</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">FAILED=7
+
+if [ &quot;$FAILED&quot; -eq 0 ]; then
+  echo &quot;quiet&quot;
+elif [ &quot;$FAILED&quot; -lt 5 ]; then
+  echo &quot;a few&quot;
+else
+  echo &quot;a lot&quot;
+fi</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">a lot</code></pre><p>Bash tries the tests from top to bottom, and stops at the first one that is true. The spaces just inside <code>[ </code> and <code> ]</code> must be there, and so must the <code>then</code>.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash Choosing with if"><table><thead><tr><th scope="col">Numbers</th><th scope="col">True when</th></tr></thead><tbody><tr><td><code>[ &quot;$a&quot; -eq &quot;$b&quot; ]</code>, <code>-ne</code></td><td>they are equal, they are not</td></tr><tr><td><code>[ &quot;$a&quot; -gt &quot;$b&quot; ]</code>, <code>-ge</code></td><td>a is more than b, a is at least b</td></tr><tr><td><code>[ &quot;$a&quot; -lt &quot;$b&quot; ]</code>, <code>-le</code></td><td>a is less than b, a is at most b</td></tr></tbody></table></div><p><code>if</code> can also run a command, and ask whether it worked. Then there are no square brackets:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">if grep -q &quot;Failed&quot; auth.log; then
+  echo &quot;found one&quot;
+fi</code></pre>
             </section>
             <section class="bp-manual-section" id="bash-tests">
-              <h3><a class="bp-anchor" href="#bash-tests">Tests and conditions</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">if [ &quot;$#&quot; -ne 2 ]; then echo &quot;usage: $0 USER DAYS&quot;; exit 1; fi
-[ -f &quot;$path&quot; ]       # a regular file exists      [ -d &quot;$dir&quot; ]  a directory
-[ -z &quot;$var&quot; ]        # empty                      [ -n &quot;$var&quot; ]  not empty
-[ &quot;$a&quot; = &quot;$b&quot; ]      # strings equal              [ &quot;$n&quot; -gt 5 ] numbers: -eq -ne -lt -le -gt -ge
-[[ $name == *.php ]]          # pattern match (bash only)
-[[ $line =~ from\ ([0-9.]+) ]] &amp;&amp; echo &quot;${BASH_REMATCH[1]}&quot;   # regex, captures in BASH_REMATCH</code></pre><p>Inside <code>[ ]</code> always quote variables; <code>[[ ]]</code> is safer but bash-only.</p>
+              <h3><a class="bp-anchor" href="#bash-tests">More tests</a></h3>
+              <p>Tests on text and files go in square brackets too.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash More tests"><table><thead><tr><th scope="col">Test</th><th scope="col">True when</th></tr></thead><tbody><tr><td><code>[ &quot;$a&quot; = &quot;$b&quot; ]</code>, <code>!=</code></td><td>the text is the same, it is different</td></tr><tr><td><code>[ -z &quot;$var&quot; ]</code></td><td>the variable is empty</td></tr><tr><td><code>[ -n &quot;$var&quot; ]</code></td><td>the variable is not empty</td></tr><tr><td><code>[ -f &quot;$path&quot; ]</code></td><td>it is a file</td></tr><tr><td><code>[ -d &quot;$path&quot; ]</code></td><td>it is a folder</td></tr></tbody></table></div><p>Double square brackets can do more, but only work in Bash:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">name=&quot;shell.php&quot;
+line=&quot;login from 203.0.113.9&quot;
+
+if [[ $name == *.php ]]; then
+  echo &quot;a PHP file&quot;
+fi
+
+if [[ $line =~ from\ ([0-9.]+) ]]; then
+  echo &quot;address: ${BASH_REMATCH[1]}&quot;
+fi</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">a PHP file
+address: 203.0.113.9</code></pre><p><code>==</code> compares with a pattern, where <code>*</code> means &quot;anything&quot;. <code>=~</code> uses a regular expression, and what the round brackets matched goes into <code>BASH_REMATCH</code>.</p><p>Always quote variables inside <code>[ ]</code>. An empty one with no quotes breaks the test.</p>
+            </section>
+            <section class="bp-manual-section" id="bash-case">
+              <h3><a class="bp-anchor" href="#bash-case">Patterns with case</a></h3>
+              <p><code>case</code> compares one value with several patterns, and runs the lines for the first that fits.</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">f=&quot;report.pdf&quot;
+
+case &quot;$f&quot; in
+  *.php|*.phtml)
+    echo &quot;a script&quot;
+    ;;
+  *.pdf)
+    echo &quot;a document&quot;
+    ;;
+  *)
+    echo &quot;something else&quot;
+    ;;
+esac</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">a document</code></pre><p><code>*</code> means &quot;anything&quot;, and <code>|</code> means &quot;or&quot;. Each pattern ends with <code>)</code>, and its lines end with <code>;;</code>. Put <code>*)</code> last, because it fits everything.</p>
             </section>
             <section class="bp-manual-section" id="bash-grep">
               <h3><a class="bp-anchor" href="#bash-grep">grep</a></h3>
-              <div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash grep"><table><thead><tr><th scope="col">Option</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>-c</code></td><td>count matching lines</td></tr><tr><td><code>-i</code></td><td>ignore case</td></tr><tr><td><code>-v</code></td><td>lines that do <strong>not</strong> match</td></tr><tr><td><code>-o</code></td><td>print only the matching part, one per line</td></tr><tr><td><code>-E</code></td><td>extended regex (<code>+</code>, <code>?</code>, <code>{n}</code>, `</td></tr><tr><td><code>-F</code></td><td>fixed string, no regex at all</td></tr><tr><td><code>-n</code></td><td>prefix line numbers</td></tr><tr><td><code>-r</code></td><td>search folders recursively</td></tr><tr><td><code>-q</code></td><td>print nothing; just set the exit status</td></tr><tr><td><code>-w</code></td><td>match whole words only</td></tr></tbody></table></div>
+              <p><code>grep</code> prints the lines of a file that contain some text.</p><p>The file <code>auth.log</code> holds:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">02:13 Failed password for root
+02:14 Accepted password for ana
+02:15 Failed password for ben</code></pre><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">grep &quot;Failed&quot; auth.log
+grep -c &quot;Failed&quot; auth.log</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">02:13 Failed password for root
+02:15 Failed password for ben
+2</code></pre><p>The text comes first, then the file. <code>-c</code> counts the lines instead of printing them. Letters like <code>-c</code> are called <strong>options</strong>, and they change what a command does:</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash grep"><table><thead><tr><th scope="col">Option</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>-c</code></td><td>count matching lines</td></tr><tr><td><code>-i</code></td><td>ignore case</td></tr><tr><td><code>-v</code></td><td>lines that do <strong>not</strong> match</td></tr><tr><td><code>-o</code></td><td>print only the matching part, one per line</td></tr><tr><td><code>-E</code></td><td>allow the full set of pattern signs (<code>+</code>, <code>?</code>, <code>{n}</code>, `</td></tr><tr><td><code>-F</code></td><td>treat the text as plain text, with no special signs</td></tr><tr><td><code>-n</code></td><td>show line numbers</td></tr><tr><td><code>-r</code></td><td>search folders and everything in them</td></tr><tr><td><code>-q</code></td><td>print nothing: just say whether it matched, for use with <code>if</code></td></tr><tr><td><code>-w</code></td><td>match whole words only</td></tr></tbody></table></div><p>In a pattern, some signs are special: <code>.</code> means &quot;any one character&quot;, and <code>[0-9]</code> means &quot;any digit&quot;. To find a real dot, write <code>\.</code> or use <code>-F</code>.</p>
             </section>
             <section class="bp-manual-section" id="bash-awk">
               <h3><a class="bp-anchor" href="#bash-awk">awk</a></h3>
-              <p>awk reads a line at a time and splits it into fields <code>$1</code>, <code>$2</code>... (<code>$0</code> is the whole line, <code>NF</code> the number of fields).</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">awk &#39;{print $1, $11}&#39; auth.log                     # selected fields
-awk -F: &#39;$3 == 0 {print $1}&#39; /etc/passwd           # a different separator; condition { action }
-awk &#39;{bytes[$1] += $10} END {for (ip in bytes) print ip, bytes[ip]}&#39; access.log
-awk &#39;NR &gt; 1&#39; file.csv                              # skip the header line</code></pre><p><code>for (key in array)</code> visits keys in no fixed order: pipe the output through <code>sort</code>.</p>
+              <p><code>awk</code> reads one line at a time and cuts it into <strong>fields</strong> at the spaces. <code>$1</code> is the first field, <code>$2</code> the second, and <code>$0</code> is the whole line.</p><p>The file <code>access.log</code> holds:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">10.0.0.1 login 200
+10.0.0.2 upload 950
+10.0.0.1 upload 300</code></pre><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">awk &#39;{print $2, $1}&#39; access.log</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">login 10.0.0.1
+upload 10.0.0.2
+upload 10.0.0.1</code></pre><p>Put the instruction in <strong>single quotes</strong>, so Bash does not swap <code>$1</code> for a script argument.</p><p>A test before the curly brackets chooses which lines to use:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">awk &#39;$3 &gt; 250 {print $1, $3}&#39; access.log</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">10.0.0.2 950
+10.0.0.1 300</code></pre><p><code>awk</code> can also add things up. <code>END</code> runs once, after the last line:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">awk &#39;{total[$1] += $3} END {for (ip in total) print ip, total[ip]}&#39; access.log | sort</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">10.0.0.1 500
+10.0.0.2 950</code></pre><p><code>total[$1] += $3</code> keeps a separate total for each address. They come out in no fixed order, so send them through <code>sort</code>.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash awk"><table><thead><tr><th scope="col">Code</th><th scope="col">Means</th></tr></thead><tbody><tr><td><code>-F:</code></td><td>cut at colons instead of spaces</td></tr><tr><td><code>NF</code></td><td>how many fields this line has, so <code>$NF</code> is the last one</td></tr><tr><td><code>NR</code></td><td>the line number, so <code>NR &gt; 1</code> skips a header line</td></tr></tbody></table></div>
             </section>
             <section class="bp-manual-section" id="bash-pipes">
               <h3><a class="bp-anchor" href="#bash-pipes">Pipelines</a></h3>
-              <p>Each command does one job, and <code>|</code> feeds one&#39;s output to the next:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">grep &quot;Failed password&quot; auth.log | grep -oE &quot;from [0-9.]+&quot; | awk &#39;{print $2}&#39; \
-  | sort | uniq -c | sort -k1,1nr -k2,2 | head -5</code></pre><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash Pipelines"><table><thead><tr><th scope="col">Tool</th><th scope="col">Common use</th></tr></thead><tbody><tr><td><code>sort</code></td><td><code>-n</code> numeric, <code>-r</code> reverse, <code>-u</code> unique, <code>-k2,2</code> by field 2, <code>-t:</code> field separator</td></tr><tr><td><code>uniq</code></td><td><code>-c</code> count runs of equal lines (sort first)</td></tr><tr><td><code>cut</code></td><td><code>-d: -f1,7</code> fields by separator</td></tr><tr><td><code>tr</code></td><td><code>tr &#39;a-z&#39; &#39;A-Z&#39;</code>, <code>tr -d &#39;\r&#39;</code></td></tr><tr><td><code>head</code> / <code>tail</code></td><td><code>-n 5</code>; <code>tail -n +2</code> from line 2 on</td></tr><tr><td><code>wc</code></td><td><code>-l</code> lines</td></tr><tr><td><code>comm</code></td><td><code>-13</code> only in file 2, <code>-23</code> only in file 1 (both sorted)</td></tr><tr><td><code>diff</code></td><td>line differences</td></tr><tr><td><code>xargs</code></td><td>turn lines into arguments (<code>-0</code> with <code>find -print0</code>)</td></tr></tbody></table></div><p><code>&lt;(command)</code> (process substitution) lets a command&#39;s output stand in for a file: <code>comm -13 &lt;(sort a) &lt;(sort b)</code>.</p>
+              <p>A <strong>pipe</strong>, <code>|</code>, sends what one command prints into the next command. Each one does a single job.</p><p>The file <code>auth.log</code> holds:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Failed password for root from 203.0.113.9
+Failed password for ana from 198.51.100.7
+Accepted password for ana from 10.0.0.5
+Failed password for root from 203.0.113.9</code></pre><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">grep &quot;Failed&quot; auth.log | awk &#39;{print $6}&#39; | sort | uniq -c</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">      1 198.51.100.7
+      2 203.0.113.9</code></pre><p>Read it from left to right:</p><ol><li><code>grep</code> keeps the failed lines</li><li><code>awk</code> prints the address from each</li><li><code>sort</code> puts equal addresses next to each other</li><li><code>uniq -c</code> joins equal lines and counts them</li></ol><p>To build a pipeline, run the first command alone and look at the output. Then add the next one.</p><p>To rank the results, sort by the number and keep the top few: <code>| sort -k1,1nr -k2,2 | head -5</code>. That means &quot;by field 1, as a number, biggest first, then by field 2&quot;.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: Bash Pipelines"><table><thead><tr><th scope="col">Tool</th><th scope="col">Does</th><th scope="col">Useful options</th></tr></thead><tbody><tr><td><code>sort</code></td><td>puts lines in order</td><td><code>-n</code> as numbers, <code>-r</code> reversed, <code>-u</code> no repeats, <code>-k2,2</code> by field 2, <code>-t:</code> fields end at <code>:</code></td></tr><tr><td><code>uniq</code></td><td>joins equal lines that are next to each other</td><td><code>-c</code> count them</td></tr><tr><td><code>cut</code></td><td>keeps some fields</td><td><code>-d: -f1,7</code></td></tr><tr><td><code>tr</code></td><td>swaps or deletes characters</td><td><code>tr &#39;a-z&#39; &#39;A-Z&#39;</code>, <code>tr -d &#39;\r&#39;</code></td></tr><tr><td><code>head</code>, <code>tail</code></td><td>the first or last lines</td><td><code>-n 5</code>, and <code>tail -n +2</code> starts from line 2</td></tr><tr><td><code>wc</code></td><td>counts</td><td><code>-l</code> lines</td></tr><tr><td><code>comm</code></td><td>compares two sorted files</td><td><code>-13</code> only in the second, <code>-23</code> only in the first</td></tr><tr><td><code>diff</code></td><td>shows what changed between two files</td><td><code>-u</code> with some lines around it</td></tr><tr><td><code>xargs</code></td><td>turns lines into arguments</td><td><code>-0</code> with <code>find -print0</code></td></tr></tbody></table></div><p>Some commands want a file, not a pipe. <code>&lt;(command)</code> stands in for one: <code>comm -13 &lt;(sort a) &lt;(sort b)</code>.</p>
             </section>
             <section class="bp-manual-section" id="bash-loops">
               <h3><a class="bp-anchor" href="#bash-loops">Loops</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">for f in uploads/*; do        # a glob: one word per file, spaces kept
-  [ -e &quot;$f&quot; ] || continue     # no matches leaves the literal pattern
-  echo &quot;$f&quot;
+              <p>A <strong>for loop</strong> runs the same lines once for each thing in a list. <code>done</code> marks the end.</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">count=0
+for host in web01 db02 mail01; do
+  echo &quot;Checking $host&quot;
+  count=$((count + 1))
 done
-
-while IFS= read -r line; do   # read a file line by line, exactly
-  echo &quot;$line&quot;
-done &lt; auth.log
-
-while IFS=: read -r name _ uid _; do ...; done &lt; /etc/passwd   # split fields as you read
-
-case &quot;$f&quot; in
-  *.php|*.phtml) echo php ;;
-  *) echo other ;;
-esac</code></pre><p><code>IFS=</code> keeps leading spaces and <code>-r</code> keeps backslashes. Never loop over <code>$(ls)</code> or <code>$(cat file)</code>: both split on spaces.</p>
+echo &quot;$count hosts&quot;</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Checking web01
+Checking db02
+Checking mail01
+3 hosts</code></pre><p>Sums go inside <code>$(( ))</code>. To loop over files, use <code>*</code>, which means &quot;every name here&quot;:</p><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">for f in uploads/*; do
+  [ -e &quot;$f&quot; ] || continue     # skip if the folder is empty
+  echo &quot;$f&quot;
+done</code></pre><p><code>continue</code> skips to the next time round, and <code>break</code> leaves the loop.</p><p>To go through a file <strong>line by line</strong>, use <code>while read</code>:</p><p>The file <code>users.txt</code> holds:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">ana admin
+ben guest</code></pre><pre><span class="bt-code-lang" aria-hidden="true">bash</span><code class="language-bash">while read -r name role; do
+  echo &quot;$name is a $role&quot;
+done &lt; users.txt</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">ana is a admin
+ben is a guest</code></pre><p><code>read</code> puts the first word in <code>name</code> and the rest in <code>role</code>. <code>&lt; users.txt</code> is where the lines come from.</p><ul><li>To keep each line exactly as it is, spaces and all: <code>while IFS= read -r line; do</code>.</li><li>To cut at another character: <code>while IFS=: read -r name rest; do</code>.</li><li>Do not loop over <code>$(cat file)</code> or <code>$(ls)</code>. They break names with spaces into pieces.</li></ul>
             </section>
             <section class="bp-manual-section" id="bash-sed">
               <h3><a class="bp-anchor" href="#bash-sed">sed</a></h3>
@@ -511,46 +668,104 @@ bash -x script.sh                 # show each command as it runs</code></pre><p>
             <h2 id="part-powershell-title">PowerShell</h2>
             <section class="bp-manual-section" id="ps-basics">
               <h3><a class="bp-anchor" href="#ps-basics">Basics</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$computer = &quot;WS-042&quot;
-&quot;Host: $computer&quot;                 # a bare value is written to the output
-Write-Output &quot;Alerts: $($alerts.Count)&quot;   # $( ) for anything more than a variable
-&#39;Literal: $computer&#39;              # single quotes do not expand
-$ports = @(22, 23, 80)            # an array
-$ports += 443                     # append
-if ($n -gt 5) { &quot;many&quot; } elseif ($n -eq 0) { &quot;none&quot; } else { &quot;some&quot; }</code></pre><p>Comparison operators are words: <code>-eq -ne -gt -ge -lt -le -like -notlike -match -notmatch -in -contains</code>. They <strong>ignore case</strong> by default; prefix <code>c</code> for case-sensitive (<code>-ceq</code>, <code>-cmatch</code>, <code>-clike</code>).</p><p><code>Write-Output</code> sends objects down the pipeline; <code>Write-Host</code> only paints the screen and cannot be captured.</p>
+              <p>A <strong>variable</strong> is a name for a value. It always starts with <code>$</code>. <code>Write-Output</code> prints something.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$computer = &quot;WS-042&quot;
+$alerts = 3
+
+Write-Output &quot;Host: $computer&quot;
+&quot;Alerts: $alerts&quot;
+&#39;Not swapped: $computer&#39;</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Host: WS-042
+Alerts: 3
+Not swapped: $computer</code></pre><ul><li><strong>Double quotes</strong> swap <code>$computer</code> for its value. <strong>Single quotes</strong> print it exactly as you typed it.</li><li>Text on a line of its own is printed too, so you can leave out <code>Write-Output</code>.</li><li>PowerShell skips everything after a <code>#</code>. That is a comment.</li><li>Capital letters do not matter in names: <code>$Alerts</code> and <code>$alerts</code> are the same variable.</li></ul><p>Inside quotes, anything longer than a plain variable needs <code>$( )</code> round it:</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$name = &quot;ana&quot;
+&quot;$name has $($name.Length) letters&quot;
+&quot;Next year is $(2025 + 1)&quot;</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">ana has 3 letters
+Next year is 2026</code></pre><p><code>Write-Host</code> only shows text on the screen. <code>Write-Output</code> sends it on, so another command can use it.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-if">
+              <h3><a class="bp-anchor" href="#ps-if">Choosing with if</a></h3>
+              <p><code>if</code> runs some lines only when a test is true. The test goes in round brackets, and the lines in curly ones.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$failed = 7
+
+if ($failed -eq 0) {
+    &quot;quiet&quot;
+} elseif ($failed -lt 5) {
+    &quot;a few&quot;
+} else {
+    &quot;a lot&quot;
+}</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">a lot</code></pre><p>PowerShell tries the tests from top to bottom, and stops at the first one that is true. The tests use words, not signs:</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: PowerShell Choosing with if"><table><thead><tr><th scope="col">Test</th><th scope="col">True when</th></tr></thead><tbody><tr><td><code>$a -eq $b</code>, <code>-ne</code></td><td>they are equal, they are not</td></tr><tr><td><code>$a -gt $b</code>, <code>-ge</code></td><td>a is more than b, a is at least b</td></tr><tr><td><code>$a -lt $b</code>, <code>-le</code></td><td>a is less than b, a is at most b</td></tr><tr><td><code>$a -in $list</code></td><td>the list contains a</td></tr><tr><td><code>$list -contains $a</code></td><td>the same, the other way round</td></tr><tr><td><code>$text -like &quot;web*&quot;</code></td><td>the text fits a pattern, where <code>*</code> means &quot;anything&quot;</td></tr><tr><td><code>$text -match &quot;[0-9]&quot;</code></td><td>the text fits a <a href="#ps-regex">regular expression</a></td></tr><tr><td><code>test1 -and test2</code>, <code>-or</code></td><td>both are true, at least one is</td></tr><tr><td><code>-not $a</code></td><td>a is false, empty or 0</td></tr></tbody></table></div><p>These <strong>ignore capital letters</strong>. Put a <code>c</code> in front when they matter: <code>-ceq</code>, <code>-clike</code>, <code>-cmatch</code>.</p>
+            </section>
+            <section class="bp-manual-section" id="ps-loops">
+              <h3><a class="bp-anchor" href="#ps-loops">Arrays and loops</a></h3>
+              <p>An <strong>array</strong> holds values in order. <code>foreach</code> runs the same lines once for each value.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$ports = @(22, 80, 443)
+
+foreach ($port in $ports) {
+    &quot;open: $port&quot;
+}
+
+&quot;$($ports.Count) ports&quot;</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">open: 22
+open: 80
+open: 443
+3 ports</code></pre><p>The lines inside the curly brackets are repeated. The last line is after them, so it runs once.</p><p>A common pattern is to start a counter before the loop and add to it inside:</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$ports = @(22, 80, 443)
+$low = 0
+
+foreach ($port in $ports) {
+    if ($port -lt 100) { $low++ }
+}
+
+&quot;$low low ports&quot;</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">2 low ports</code></pre><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: PowerShell Arrays and loops"><table><thead><tr><th scope="col">Code</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>$ports[0]</code>, <code>$ports[-1]</code></td><td>the first item, the last item</td></tr><tr><td><code>$ports += 8080</code></td><td>add to the end</td></tr><tr><td><code>for ($i = 1; $i -le 3; $i++) { }</code></td><td>loop with 1, 2, 3</td></tr><tr><td><code>while ($n -gt 0) { }</code></td><td>loop for as long as the test is true</td></tr><tr><td><code>continue</code></td><td>skip to the next time round</td></tr><tr><td><code>break</code></td><td>leave the loop</td></tr></tbody></table></div><p>Putting <code>@( )</code> round a command makes sure you get an array, even when it finds one thing or nothing.</p>
             </section>
             <section class="bp-manual-section" id="ps-pipeline">
               <h3><a class="bp-anchor" href="#ps-pipeline">The pipeline</a></h3>
-              <p>PowerShell pipes <strong>objects</strong>, not text. Each object keeps its properties all the way down.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">Get-Service |
-    Where-Object { $_.Status -eq &quot;Stopped&quot; } |   # $_ is the current object
+              <p>A <strong>pipe</strong>, <code>|</code>, sends the results of one command into the next. In PowerShell these are <strong>objects</strong>: things with named details, called <strong>properties</strong>. <code>$_</code> means &quot;the one we are looking at now&quot;.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$services = @(
+    [pscustomobject]@{ Name = &quot;Spooler&quot;; Status = &quot;Stopped&quot; }
+    [pscustomobject]@{ Name = &quot;EventLog&quot;; Status = &quot;Running&quot; }
+    [pscustomobject]@{ Name = &quot;Defender&quot;; Status = &quot;Stopped&quot; }
+)
+
+$services |
+    Where-Object { $_.Status -eq &quot;Stopped&quot; } |
     Sort-Object Name |
-    Select-Object Name, DisplayName -First 5
-Get-Process | Where-Object Path -like &quot;C:\Users\*&quot;   # short form for one comparison
-Get-Service | ForEach-Object { &quot;$($_.Name) is $($_.Status)&quot; }
-Get-Service | Get-Member                              # what properties are there?</code></pre><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: PowerShell The pipeline"><table><thead><tr><th scope="col">Cmdlet</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>Where-Object</code></td><td>keep matching objects</td></tr><tr><td><code>ForEach-Object</code></td><td>run a script block per object</td></tr><tr><td><code>Select-Object</code></td><td>pick properties, <code>-First</code>, <code>-Last</code>, <code>-Unique</code>, <code>-ExpandProperty</code></td></tr><tr><td><code>Sort-Object</code></td><td>sort; <code>-Descending</code>, several keys, <code>-Unique</code></td></tr><tr><td><code>Group-Object</code></td><td>group equal values: <code>Name</code>, <code>Count</code>, <code>Group</code></td></tr><tr><td><code>Measure-Object</code></td><td>count, sum, average</td></tr></tbody></table></div>
+    ForEach-Object { &quot;$($_.Name) is stopped&quot; }</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Defender is stopped
+Spooler is stopped</code></pre><p>Read it one line at a time:</p><ol><li><code>Where-Object</code> keeps the services that pass the test</li><li><code>Sort-Object</code> puts them in order of <code>Name</code></li><li><code>ForEach-Object</code> runs its lines for each one</li></ol><p>Put the <code>|</code> at the end of a line, so PowerShell knows there is more to come. To build a pipeline, run the first line alone, then add the next.</p><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: PowerShell The pipeline"><table><thead><tr><th scope="col">Cmdlet</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>Where-Object</code></td><td>keep the objects that pass a test</td></tr><tr><td><code>ForEach-Object</code></td><td>run some lines for each object</td></tr><tr><td><code>Select-Object</code></td><td>pick properties, or a few objects with <code>-First</code>, <code>-Last</code> and <code>-Unique</code></td></tr><tr><td><code>Sort-Object</code></td><td>put in order: <code>-Descending</code> for biggest first</td></tr><tr><td><code>Group-Object</code></td><td>put equal values together: gives <code>Name</code>, <code>Count</code> and <code>Group</code></td></tr><tr><td><code>Measure-Object</code></td><td>count, <code>-Sum</code>, <code>-Average</code></td></tr><tr><td><code>Get-Member</code></td><td>show which properties the objects have</td></tr></tbody></table></div><p>For one simple test there is a shorter form: <code>Where-Object Status -eq &quot;Stopped&quot;</code>.</p>
             </section>
             <section class="bp-manual-section" id="ps-collections">
-              <h3><a class="bp-anchor" href="#ps-collections">Hashtables and collections</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$counts = @{}                    # a hashtable: key -&gt; value
-$counts[&quot;4625&quot;]++                # missing keys start as $null, which ++ treats as 0
-$counts.ContainsKey(&quot;4625&quot;)
-$counts.GetEnumerator() | Sort-Object Value -Descending   # Name/Value pairs
-$ordered = [ordered]@{ a = 1; b = 2 }                    # keeps insertion order
-$list = [System.Collections.Generic.List[string]]::new() # fast appends
-$list.Add(&quot;x&quot;)</code></pre><p>Sort by several keys with hashtables: <code>Sort-Object @{ Expression = &quot;Count&quot;; Descending = $true }, Name</code>.</p><p><code>@( ... )</code> always gives an array, so <code>.Count</code> is right even for zero or one result.</p>
+              <h3><a class="bp-anchor" href="#ps-collections">Hashtables</a></h3>
+              <p>A <strong>hashtable</strong> pairs keys with values, so you can look something up by its key.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$names = @{ &quot;4624&quot; = &quot;logon&quot;; &quot;4625&quot; = &quot;failed logon&quot; }
+
+$names[&quot;4625&quot;]
+
+if ($names.ContainsKey(&quot;9999&quot;)) { &quot;found&quot; } else { &quot;not found&quot; }</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">failed logon
+not found</code></pre><p>Hashtables are good at counting. <code>++</code> adds one, and it works even the first time:</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">$counts = @{}
+foreach ($id in @(&quot;4625&quot;, &quot;4624&quot;, &quot;4625&quot;)) {
+    $counts[$id]++
+}
+
+$counts.GetEnumerator() |
+    Sort-Object Value -Descending |
+    ForEach-Object { &quot;$($_.Name) seen $($_.Value) times&quot; }</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">4625 seen 2 times
+4624 seen 1 times</code></pre><p>A hashtable has no order. <code>.GetEnumerator()</code> turns it into a list of <code>Name</code> and <code>Value</code> pairs, which you can sort.</p><p>To sort by two things, describe the first with a hashtable. This is &quot;highest <code>Value</code> first, then by <code>Name</code>&quot;:</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">Sort-Object @{ Expression = &quot;Value&quot;; Descending = $true }, Name</code></pre><div class="md-table-scroll" tabindex="0" role="region" aria-label="Table: PowerShell Hashtables"><table><thead><tr><th scope="col">Code</th><th scope="col">Does</th></tr></thead><tbody><tr><td><code>[ordered]@{ a = 1; b = 2 }</code></td><td>a hashtable that keeps its order</td></tr><tr><td><code>$h.Remove(&quot;a&quot;)</code></td><td>take a key out</td></tr><tr><td><code>$h.Keys</code>, <code>$h.Values</code></td><td>all the keys, all the values</td></tr><tr><td><code>$list = [System.Collections.Generic.List[string]]::new()</code></td><td>a list that is quick to add to</td></tr><tr><td><code>$list.Add(&quot;x&quot;)</code></td><td>add to that list</td></tr></tbody></table></div>
             </section>
             <section class="bp-manual-section" id="ps-functions">
               <h3><a class="bp-anchor" href="#ps-functions">Functions</a></h3>
-              <pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">function Test-PasswordPolicy {
-    param(
-        [Parameter(Mandatory)] [string]$Password,
-        [string[]]$Banned = @()
-    )
-    $problems = @()
-    if ($Password.Length -lt 12) { $problems += &quot;too short&quot; }
-    return $problems
+              <p>A <strong>function</strong> is a set of lines with a name. You hand it values through its <strong>parameters</strong>, and it hands something back.</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">function Get-PortRange {
+    param([int]$Port)
+    if ($Port -le 1023) {
+        return &quot;well-known&quot;
+    }
+    return &quot;other&quot;
 }
-Test-PasswordPolicy -Password &quot;abc&quot; -Banned &quot;letmein&quot;</code></pre><p>Name functions <code>Verb-Noun</code> with an approved verb (<code>Get-Verb</code> lists them). Everything a function outputs is returned, not just what follows <code>return</code>, so send stray output to <code>$null</code> (<code>$list.Add(1) | Out-Null</code>). Scripts take parameters the same way, with a <code>param()</code> block at the top.</p>
+
+Get-PortRange -Port 22
+Get-PortRange -Port 8080</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">well-known
+other</code></pre><ul><li>The lines inside do not run until you <strong>call</strong> the function, as in <code>Get-PortRange -Port 22</code>. There are no brackets or commas in the call.</li><li><code>return</code> ends the function straight away.</li><li>Name functions with a verb, a dash and a noun. <code>Get-Verb</code> lists the usual verbs.</li><li><code>[int]</code> and <code>[string]</code> say what type a parameter must be. <code>[string[]]</code> is an array of text.</li></ul><p>A parameter can be required, or have a value to use when none is given:</p><pre><span class="bt-code-lang" aria-hidden="true">powershell</span><code class="language-powershell">function Get-Greeting {
+    param(
+        [Parameter(Mandatory)] [string]$Name,
+        [string]$Word = &quot;Hello&quot;
+    )
+    return &quot;$Word $Name&quot;
+}
+
+Get-Greeting -Name &quot;ana&quot;
+Get-Greeting -Name &quot;ben&quot; -Word &quot;Welcome&quot;</code></pre><p>It prints:</p><pre><span class="bt-code-lang" aria-hidden="true">text</span><code class="language-text">Hello ana
+Welcome ben</code></pre><p><strong>Everything</strong> a function prints is part of what it returns, not only the <code>return</code> line. To throw something away, send it to <code>Out-Null</code>: <code>$list.Add(1) | Out-Null</code>.</p><p>Scripts take parameters the same way, with <code>param()</code> at the top.</p>
             </section>
             <section class="bp-manual-section" id="ps-strings">
               <h3><a class="bp-anchor" href="#ps-strings">Strings</a></h3>
@@ -866,6 +1081,6 @@ if os.path.commonpath([full, BASE]) != BASE:
       </main>
       <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
     </div>
-    <script type="module" src="/breakpoint/manual-page.js?v=bp9"></script>
+    <script type="module" src="/breakpoint/manual-page.js?v=bp10"></script>
   </body>
 </html>

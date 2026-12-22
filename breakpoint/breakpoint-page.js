@@ -144,7 +144,10 @@ const selectTrack = async (trackId, { openLevel: levelId = null, focus = false }
   if (index < 0 || !isUnlocked(track, index)) index = levelId ? -1 : firstOpenUnsolved(track);
   if (index >= 0) openLevel(track, index, { focus });
 };
+// Carry on from the furthest level solved, then go back for any that were skipped.
 const firstOpenUnsolved = (track) => {
+  const reached = track.levels.findLastIndex((l) => state.solved[l.id]);
+  if (reached >= 0 && reached + 1 < track.levels.length) return reached + 1;
   for (let i = 0; i < track.levels.length; i += 1) if (isUnlocked(track, i) && !state.solved[track.levels[i].id]) return i;
   return 0;
 };
@@ -237,13 +240,17 @@ const renderBrief = () => {
   const earlier = track.unit ? track.levels.slice(0, index).filter((l) => l.act === level.act && l.finding) : [];
   const notes = earlier.length ? make("section", { class: "bp-notes", "aria-label": "Case notes" }, make("h3", { text: "Case notes" }), make("ol", {}, earlier.map((l) => make("li", { text: l.finding })))) : null;
   const brief = make("div", { class: "bp-brief markdown-body", html: level.brief });
+  // Beginner levels teach the idea first. It folds away once the level is solved.
+  const learn = level.learn ? make("details", { class: "bp-learn" }, make("summary", { text: "Learn it first" }), make("div", { class: "markdown-body", html: level.learn })) : null;
+  if (learn) learn.open = !solved;
+  const task = learn ? make("h3", { class: "bp-task-title", text: "Your task" }) : null;
   const hints = shown ? make("section", { class: "bp-hints", "aria-label": "Hints" },
     make("h3", { text: "Hints" }),
     make("ol", {}, level.hints.slice(0, shown).map((h, i) => make("li", { html: h, id: `bp-hint-${i}`, tabindex: "-1" })))) : null;
   const debrief = solved && level.debrief ? make("section", { class: "bp-debrief", "aria-label": "Debrief" }, make("h3", { text: solved.assisted ? "Solved with help" : "Solved" }), make("div", { class: "markdown-body", html: level.debrief })) : null;
   const again = solved ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Practise again", onclick: practise }), make("span", { text: solved.assisted ? "Start from the original code. Pass without the solution to clear “with help”." : "Start from the original code. The level stays solved." })) : null;
   const practice = practising ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Stop and restore my code", onclick: stopPractice }), make("span", { text: "You are doing this level again." })) : null;
-  fill(els.sideBody, head, practice, notes, brief, hints, debrief, again);
+  fill(els.sideBody, head, practice, notes, learn, task, brief, hints, debrief, again);
   highlightAllIn(els.sideBody);
 };
 const renderFile = (path) => {

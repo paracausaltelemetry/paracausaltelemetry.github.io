@@ -37,6 +37,7 @@ for (const track of ["python", "bash", "powershell", "hunts", "cases"]) {
     for (const c of labs) { const r = gradeLab(level, level.solution, c); if (!r.pass || r.referenceFailed) fail(`${level.id}: the solution differs from itself in the test lab on ${c.name}`); }
     if (track === "hunts" && !labFields(level, level.cases[0]).length) fail(`${level.id}: a bug hunt needs input the player can change`);
     if (track === "hunts" && !labs.some((c) => !gradeLab(level, level.starter, c).pass)) fail(`${level.id}: the test lab cannot show the bug`);
+    if (level.act === 1 && ["python", "bash", "powershell"].includes(track) && !level.learn) fail(`${level.id}: a beginner level needs a "## learn" section`);
     if (ms > 4000) fail(`${level.id}: checking took ${ms}ms`);
     if (only.size) for (const c of level.cases) console.log(`--- ${level.id} ${c.name} (exit ${c.exit})\n${c.expect}`);
   }

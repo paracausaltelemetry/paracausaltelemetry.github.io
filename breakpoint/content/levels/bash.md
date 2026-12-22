@@ -7,7 +7,25 @@ scripts/lib/breakpoint-levels.mjs documents the format.
 title: First words
 act: 1
 concepts: echo, variables, "$quotes"
-read: bash-basics
+read: start-here, bash-basics
+
+## learn
+
+A **script** is a list of commands. Bash runs them from top to bottom, one line at a time.
+
+`echo` prints text. A **variable** is a name for a value: make one with `=`, and put `$` before the name to get the value back.
+
+```bash run
+NAME=Sam
+DRINK="iced tea"
+echo "Hello $NAME"
+echo "One $DRINK, please"
+```
+
+- No spaces around the `=`. `NAME = Sam` is an error.
+- A value with a space in it needs quotes, like `"iced tea"`.
+
+A line that starts with `#` is a comment: a note for people, which Bash skips. The first line, `#!/bin/bash`, says which program should run the script.
 
 ## brief
 
@@ -61,11 +79,128 @@ Quoting is the single most important Bash habit. `"$VAR"` keeps a value with spa
 
 - case main: Prints the status lines
 
+@@@ level sh-39
+title: Disk check
+act: 1
+concepts: $1, if, else, -ge
+read: bash-if
+
+## learn
+
+When you run a script, you can hand it values called **arguments**. Inside the script, the first one is `$1`.
+
+`if` runs some lines only when a test is true. `else` runs other lines when it is not. `fi` ("if" backwards) marks the end.
+
+```bash run args="31"
+TEMP=$1
+
+if [ "$TEMP" -ge 30 ]; then
+  echo "Too hot: $TEMP degrees"
+else
+  echo "Fine: $TEMP degrees"
+fi
+```
+
+Numbers are compared with short words, not signs:
+
+| Write | Means |
+| --- | --- |
+| `-eq` and `-ne` | equal, not equal |
+| `-gt` and `-lt` | more than, less than |
+| `-ge` and `-le` | at least, at most |
+
+The spaces just inside `[ ` and ` ]` must be there.
+
+## brief
+
+The script is given how full a disk is, as a percentage. If it is **90 or more**, print:
+
+```text
+ALERT: disk is 93% full
+```
+
+If it is lower, print:
+
+```text
+OK: disk is 40% full
+```
+
+## files
+
+```args case=main
+93
+```
+
+```args case=low
+40
+```
+
+```args case=edge
+90
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+DISK=$1
+
+# If DISK is 90 or more, print the ALERT line.
+# Otherwise, print the OK line.
+echo "ALERT: disk is $DISK% full"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+DISK=$1
+
+if [ "$DISK" -ge 90 ]; then
+  echo "ALERT: disk is $DISK% full"
+else
+  echo "OK: disk is $DISK% full"
+fi
+```
+
+## hints
+
+- The test is `[ "$DISK" -ge 90 ]`. `-ge` means "greater than or equal to".
+- Put `if` before the test and `; then` after it. The `echo` you already have goes on the next line.
+- Add `else`, the OK line, and `fi` at the end.
+
+## debrief
+
+A full disk stops logs from being written, so it can hide an attack as well as break a server. A check like this usually runs every few minutes.
+
+## check
+
+- case main: 93% full
+- case low: 40% full
+- case edge: Exactly 90%
+
 @@@ level sh-02
 title: Arguments
 act: 1
 concepts: $1 $2, $#, if [ ], exit codes
-read: bash-basics, bash-tests
+read: bash-if, bash-basics
+
+## learn
+
+Every script knows how many arguments it was given: the number is in `$#`. The arguments themselves are `$1`, `$2` and so on.
+
+A script can also stop early with `exit` and a number. **0 means it worked. Any other number means it failed.** Other programs read that number to see how it went.
+
+```bash run args="Sam"
+if [ "$#" -eq 0 ]; then
+  echo "Please give me a name"
+  exit 1
+fi
+
+echo "Hello $1"
+```
+
+There is one argument here, so the test is not true and the script carries on. With none, it would print the message and stop at `exit 1`.
 
 ## brief
 
@@ -125,11 +260,109 @@ Exit codes are how shell tools talk to each other: `if grep -q ...`, `cmd1 && cm
 - case none: No arguments
 - case one: Only one argument
 
+@@@ level sh-40
+title: Find the lines
+act: 1
+concepts: grep, reading files
+read: bash-grep
+
+## learn
+
+`grep` searches a file and prints every line that contains some text. Give it the text first, then the name of the file.
+
+```file shopping.txt
+milk 2
+bread 1
+oat milk 1
+```
+
+```bash run
+grep "milk" shopping.txt
+```
+
+It prints the whole line, not just the word that matched. Capital letters matter: `grep "Milk"` would find nothing here.
+
+## brief
+
+`door.log` records who used a door, and whether they were let in. Open its tab to read it.
+
+Print every line where somebody was **denied**:
+
+```text
+08:02 ben denied
+08:09 cat denied
+```
+
+## files
+
+```file door.log
+08:01 ana allowed
+08:02 ben denied
+08:04 ana allowed
+08:09 cat denied
+08:15 dan allowed
+```
+
+```file door.log case=evening
+18:30 dan denied
+18:31 dan denied
+18:32 dan allowed
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+# cat prints a whole file. Use grep to print only the denied lines.
+cat door.log
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+grep "denied" door.log
+```
+
+## hints
+
+- Press Run to see the whole file first.
+- Replace the `cat` line with `grep`.
+- The text comes first and the file second: `grep "denied" door.log`.
+
+## debrief
+
+`grep` is the tool you will use most. Logs are long, and nearly all of them are boring: the skill is in choosing text that finds the few lines that matter.
+
+## check
+
+- case main: The morning's log
+- case evening: The evening's log
+
 @@@ level sh-03
 title: Count with grep
 act: 1
 concepts: grep -c, command substitution $( )
 read: bash-grep
+
+## learn
+
+`grep -c` prints **how many** lines matched, instead of the lines.
+
+To keep what a command prints, wrap it in `$( )`. Then it can go into a variable.
+
+```file shopping.txt
+milk 2
+bread 1
+oat milk 1
+```
+
+```bash run
+found=$(grep -c "milk" shopping.txt)
+echo "Milk is on $found lines"
+```
+
+Bash runs the command inside the brackets first, then puts what it printed in their place.
 
 ## brief
 
@@ -193,11 +426,181 @@ echo "$count failed logins"
 - case main: The sample log
 - case quiet: Nothing failed
 
+@@@ level sh-41
+title: Pick the columns
+act: 1
+concepts: awk, fields
+read: bash-awk
+
+## learn
+
+`awk` cuts each line into **fields** at the spaces. `$1` is the first field, `$2` is the second, and so on.
+
+```file shopping.txt
+milk 2 dairy
+bread 1 bakery
+```
+
+```bash run
+awk '{print $3, $1}' shopping.txt
+```
+
+The instruction goes in **single quotes**, because in double quotes Bash would try to use `$1` itself. The comma puts a space between the two fields.
+
+## brief
+
+Each line of `door.log` has a time, a name and a result. Print just the **name**, then the **time**, for every line:
+
+```text
+ana 08:01
+ben 08:02
+ana 08:04
+```
+
+## files
+
+```file door.log
+08:01 ana allowed
+08:02 ben denied
+08:04 ana allowed
+```
+
+```file door.log case=evening
+18:30 dan denied
+18:32 eve allowed
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+# This prints the first field. Print the name, then the time.
+awk '{print $1}' door.log
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+awk '{print $2, $1}' door.log
+```
+
+## hints
+
+- Count along the line: the time is field 1 and the name is field 2.
+- To print two fields, put a comma between them.
+- The name comes first: `print $2, $1`.
+
+## debrief
+
+`awk` is a whole programming language, but most people only ever use `{print $2}`. That alone turns a messy log into a clean list.
+
+## check
+
+- case main: The morning's log
+- case evening: The evening's log
+
+@@@ level sh-42
+title: Join them up
+act: 1
+concepts: pipes, grep, awk
+read: bash-pipes
+
+## learn
+
+The `|` sign is called a **pipe**. It takes what one command prints and hands it to the next one, instead of showing it on the screen.
+
+```file shopping.txt
+milk 2 dairy
+bread 1 bakery
+cheese 1 dairy
+```
+
+```bash run
+grep "dairy" shopping.txt | awk '{print $1}'
+```
+
+`grep` keeps the two dairy lines. `awk` gets only those, and prints the first field of each. Notice that `awk` has no file name now: its lines come through the pipe.
+
+Build a pipe one piece at a time. Run the first command alone, look at the output, then add the next.
+
+## brief
+
+Print the **names** of the people who were denied, one per line:
+
+```text
+ben
+cat
+```
+
+You have used both halves of this in the last two levels. Join them with a pipe.
+
+## files
+
+```file door.log
+08:01 ana allowed
+08:02 ben denied
+08:04 ana allowed
+08:09 cat denied
+08:15 dan allowed
+```
+
+```file door.log case=evening
+18:30 dan denied
+18:31 eve denied
+18:32 dan allowed
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+# Send these lines through a pipe to awk, and print only the name.
+grep "denied" door.log
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+grep "denied" door.log | awk '{print $2}'
+```
+
+## hints
+
+- Keep the `grep` line, and add ` | awk '...'` to the end of it.
+- The name is the second field: `{print $2}`.
+- Do not give `awk` the file name, or it will read the whole file and ignore the pipe.
+
+## debrief
+
+Small tools joined with pipes is the big idea behind the command line. Each one does a single job, and you decide how to connect them.
+
+## check
+
+- case main: The morning's log
+- case evening: The evening's log
+
 @@@ level sh-04
 title: Root attempts
 act: 1
 concepts: grep, awk fields, pipes
 read: bash-grep, bash-awk
+
+## learn
+
+The more words you give `grep`, the fewer wrong lines it finds. Here, `"to Ann"` would match both of these lines. Adding the word that comes next fixes it.
+
+```file post.txt
+09:10 van2 Parcel for shop to Ann at desk 4
+09:15 van2 Parcel for shop to Annabel at desk 9
+```
+
+```bash run
+grep "to Ann at" post.txt | awk '{print $1, $9}'
+```
+
+To find a field's number, count the words along the line: `09:10` is 1, `van2` is 2, `Parcel` is 3, and so on until `4`, which is 9.
 
 ## brief
 
@@ -259,11 +662,119 @@ Matching `root` on its own would also catch `rootkit`, `root2` and every cron li
 - case main: The sample log
 - case more: Look-alike account names
 
+@@@ level sh-43
+title: Count the repeats
+act: 1
+concepts: sort, uniq -c, pipes
+read: bash-pipes
+
+## learn
+
+`uniq -c` joins lines that are the same, and counts them. It only looks at lines **next to each other**, so `sort` them first.
+
+```file votes.txt
+tea
+coffee
+tea
+tea
+```
+
+```bash run
+sort votes.txt | uniq -c
+```
+
+`uniq -c` puts spaces before each number to line them up. If you do not want them, send the result through `awk '{print $1, $2}'`:
+
+```bash run
+sort votes.txt | uniq -c | awk '{print $1, $2}'
+```
+
+## brief
+
+`names.txt` lists who tried to log in, one name per line. Count how many times each name appears, in alphabetical order:
+
+```text
+3 ana
+1 ben
+2 root
+```
+
+There should be no spaces before the numbers.
+
+## files
+
+```file names.txt
+root
+ana
+ben
+ana
+root
+ana
+```
+
+```file names.txt case=other
+guest
+admin
+guest
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+# Count the repeated names, then tidy the spaces.
+sort names.txt
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+sort names.txt | uniq -c | awk '{print $1, $2}'
+```
+
+## hints
+
+- Press Run. The same names are now next to each other, ready to be counted.
+- Add ` | uniq -c` to the end of the line, and run it again.
+- Then add ` | awk '{print $1, $2}'` to remove the spaces.
+
+## debrief
+
+If you leave out `sort`, `ana` would be counted three separate times, as 1 each. When a count looks too low, check the sorting first.
+
+## check
+
+- case main: Six logins
+- case other: Different names
+
 @@@ level sh-05
 title: Top talkers
 act: 1
 concepts: grep -o, sort, uniq -c, head
 read: bash-pipes
+
+## learn
+
+You can count repeats already. To rank them, sort again, this time by the number.
+
+```file votes.txt
+tea
+coffee
+tea
+water
+coffee
+tea
+juice
+```
+
+```bash run
+sort votes.txt | uniq -c | sort -k1,1nr -k2,2 | head -2
+```
+
+The second `sort` looks harder than it is. `-k1,1nr` means "by field 1, as a number (`n`), biggest first (`r`)". `-k2,2` means "and if those are equal, by field 2".
+
+`head -2` keeps the first two lines and drops the rest.
 
 ## brief
 
@@ -275,7 +786,14 @@ The classic Unix pipeline: count which IPs failed most often and show the **top 
 2 192.0.2.44
 ```
 
-Each tool does one job: `grep` finds the lines, `grep -oE` pulls out the IPs, `sort | uniq -c` counts repeats, `sort -rn` puts the biggest number first and `head -3` keeps three. `uniq -c` pads its numbers with spaces, so tidy the result with `awk '{print $1, $2}'`. Ties are listed with the smaller IP text first.
+The starter code already pulls out the IPs, one per line. Add the rest to the end of the pipe, one piece at a time:
+
+1. count the repeats
+2. sort by the count, biggest first. If two counts are equal, sort those by the IP
+3. keep the top three
+4. tidy the spaces with `awk '{print $1, $2}'`
+
+Press Run after each piece to see what it does.
 
 ## files
 
@@ -332,9 +850,10 @@ grep "Failed password" auth.log \
 
 ## hints
 
-- `uniq -c` only merges lines that are next to each other, so `sort` first.
-- `sort -rn` sorts by number, largest first. To break ties by IP text, use two keys: `sort -k1,1nr -k2,2`.
-- A backslash at the end of a line continues the command on the next line.
+- To count, add ` | sort | uniq -c`. The `sort` has to come first.
+- To rank them, add ` | sort -k1,1nr -k2,2`, just like the example.
+- `head -3` keeps the first three lines.
+- The pipe can stay on one long line. To split it, end each line with a backslash.
 
 ## debrief
 
@@ -345,11 +864,225 @@ grep "Failed password" auth.log \
 - case main: The sample log
 - case ties: Equal counts
 
+@@@ level sh-44
+title: Every file
+act: 1
+concepts: for loops, *, counting
+read: bash-loops
+
+## learn
+
+A **for loop** runs the same lines once for each thing in a list. `*` stands for "every file here", so `letters/*` is every file in the `letters` folder.
+
+```bash run
+mkdir letters
+touch letters/ann.txt letters/bob.txt
+
+count=0
+for file in letters/*; do
+  echo "Found $file"
+  count=$((count + 1))
+done
+echo "$count letters"
+```
+
+The lines between `do` and `done` are repeated. Each time round, `file` is the next name.
+
+Sums go inside `$(( ))`. So `count=$((count + 1))` means "make count one bigger". `count` starts at 0, before the loop.
+
+## brief
+
+Print a line for every file in the `reports` folder, then the total:
+
+```text
+Checking reports/april.txt
+Checking reports/march.txt
+2 files checked
+```
+
+Put double quotes round anything with a variable in it. Some file names have spaces.
+
+## files
+
+```file reports/march.txt
+all quiet
+```
+
+```file reports/april.txt
+one alert
+```
+
+```file "reports/may draft.txt" case=more
+not finished
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+count=0
+for file in reports/*; do
+  # Print the "Checking" line, then add one to count.
+  echo "$file"
+done
+echo "$count files checked"
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+count=0
+for file in reports/*; do
+  echo "Checking $file"
+  count=$((count + 1))
+done
+echo "$count files checked"
+```
+
+## hints
+
+- Change the `echo` inside the loop to `echo "Checking $file"`.
+- To add one: `count=$((count + 1))`. There are no spaces around the `=`.
+- The adding goes inside the loop, between `do` and `done`.
+
+## debrief
+
+Quotes matter here because of names like `may draft.txt`. Without them, many commands would see two files, `may` and `draft.txt`, and find neither.
+
+## check
+
+- case main: Two reports
+- case more: A name with a space
+
+@@@ level sh-45
+title: What kind of file?
+act: 1
+concepts: case, patterns
+read: bash-case
+
+## learn
+
+`case` compares a value with several patterns, and runs the lines for the first one that fits. In a pattern, `*` means "anything", and `|` means "or".
+
+```bash run args="holiday.jpg"
+case "$1" in
+  *.jpg|*.png)
+    echo "$1 is a picture"
+    ;;
+  *.mp3)
+    echo "$1 is music"
+    ;;
+  *)
+    echo "$1 is something else"
+    ;;
+esac
+```
+
+- Each pattern ends with `)`.
+- `;;` ends the lines that belong to it.
+- `*)` on its own fits everything, so it goes last.
+- `esac` ("case" backwards) marks the end.
+
+## brief
+
+The script is given a file name. Say what kind of file it is:
+
+- ends in `.sh` or `.py`: `setup.sh is a script`
+- ends in `.pdf` or `.docx`: `invoice.pdf is a document`
+- anything else: `photo.png is unknown`
+
+The first one is done for you.
+
+## files
+
+```args case=main
+setup.sh
+```
+
+```args case=doc
+invoice.pdf
+```
+
+```args case=word
+letter.docx
+```
+
+```args case=other
+photo.png
+```
+
+## starter
+
+```bash starter
+#!/bin/bash
+case "$1" in
+  *.sh|*.py)
+    echo "$1 is a script"
+    ;;
+  # Add a pattern for documents, then one for everything else.
+esac
+```
+
+## solution
+
+```bash solution
+#!/bin/bash
+case "$1" in
+  *.sh|*.py)
+    echo "$1 is a script"
+    ;;
+  *.pdf|*.docx)
+    echo "$1 is a document"
+    ;;
+  *)
+    echo "$1 is unknown"
+    ;;
+esac
+```
+
+## hints
+
+- Copy the three lines for scripts, and change the pattern to `*.pdf|*.docx)`.
+- The pattern for "everything else" is `*)`.
+- Every pattern needs its own `;;` at the end.
+
+## debrief
+
+A name only tells you what a file claims to be. Attackers send `invoice.pdf.sh` because people read the first ending and miss the last one. Your script does not fall for that: `*.sh` looks at the end of the name.
+
+## check
+
+- case main: A script
+- case doc: A PDF
+- case word: A Word document
+- case other: Something else
+
 @@@ level sh-06
 title: Webshell hunt
 act: 1
 concepts: for loops, globs, case, grep -q, "$f"
-read: bash-loops
+read: bash-loops, bash-case
+
+## learn
+
+You know loops and `case`. The new part is asking `grep` a yes or no question.
+
+`grep -q` prints nothing at all. It only tells `if` whether the text was found.
+
+```file note.txt
+Remember: buy milk
+```
+
+```bash run
+if grep -q "milk" note.txt; then
+  echo "note.txt mentions milk"
+fi
+```
+
+There are no square brackets this time, because `if` is running a command and not a test.
+
+Inside a loop, `continue` skips the rest of the lines and goes on to the next item. Use it once you have reported a file, so it is not reported twice.
 
 ## brief
 
@@ -401,7 +1134,15 @@ suspicious=0
 total=0
 for f in uploads/*; do
   total=$((total + 1))
-  # Check the extension with case, then the content with grep -q.
+  case "$f" in
+    *.php)
+      echo "SUSPICIOUS $f (php extension)"
+      suspicious=$((suspicious + 1))
+      continue
+      ;;
+  esac
+  # 1. Add the .phtml and .php5 endings to the pattern above.
+  # 2. Here, use grep -q to look for '<?php' inside the file.
 done
 echo "$suspicious suspicious of $total files"
 ```
@@ -431,10 +1172,10 @@ echo "$suspicious suspicious of $total files"
 
 ## hints
 
-- `case "$f" in *.php|*.phtml|*.php5) ... ;; esac` matches the end of the name.
+- Join patterns with `|`: `*.php|*.phtml|*.php5)`.
 - `grep -q pattern "$f"` prints nothing; it just succeeds when the pattern is found, so it fits straight into `if`.
 - Put the pattern `<?php` in single quotes so the shell leaves it alone.
-- Use `continue` after an extension match so a file is not reported twice.
+- When the text is found, print the `(php code inside)` line and add one to `suspicious`, just as the `case` part does.
 
 ## debrief
 

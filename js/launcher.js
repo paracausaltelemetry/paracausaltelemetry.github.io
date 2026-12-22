@@ -1,14 +1,16 @@
 // The homepage launcher: one panel at a time, with progress read from what
 // Breakpoint and Operation Heatmap already save in this browser. The markup
 // comes from scripts/lib/launcher.mjs and works as plain links without this.
-const DATA = "/breakpoint/launcher.json?v=bp5";
+const DATA = "/breakpoint/launcher.json?v=bp6";
 
 const read = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
 
 const trackProgress = (levels, solved) => {
-  const next = levels.find(([id]) => !solved[id]);
+  // Carry on from the furthest level solved: levels added earlier in a track do not send anyone back.
+  const reached = levels.findLastIndex(([id]) => solved[id]);
+  const next = levels.slice(reached + 1).find(([id]) => !solved[id]) ?? levels.find(([id]) => !solved[id]);
   return {
     done: levels.filter(([id]) => solved[id]).length,
     total: levels.length,

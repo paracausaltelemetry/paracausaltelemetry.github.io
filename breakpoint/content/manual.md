@@ -4,25 +4,134 @@ The reference for Breakpoint, the coding game on this site. Levels link here fro
 
 Sections open with "## Title {#anchor}" and belong to the part ("# Part") above them.
 Inside a section use "###" for sub-headings. scripts/build-breakpoint.mjs builds the page.
+An example opened with "```python run" is run by the builder, which adds what it prints (see scripts/lib/breakpoint-examples.mjs).
 
 # Using Breakpoint
 
+## Start here {#start-here}
+
+New to coding? You do not need to know anything before you begin. Start with **Python** if you have no preference: it reads the most like English. Pick **Bash** if you use Linux or a Mac, or **PowerShell** if you use Windows.
+
+Work through a level like this:
+
+1. **Read "Learn it first".** It explains one idea with a small example.
+2. **Read "Your task".** The grey box shows exactly what your script should print.
+3. **Press Run before you change anything.** See what the starter code does.
+4. **Change one thing, then press Run again.** Small steps make mistakes easy to find.
+5. **Press Check** when the output looks right.
+
+If you are stuck:
+
+- Press **Step** to run the script one line at a time and watch the variables change.
+- Open a **Hint**. They start gently, and using them costs nothing.
+- Read [When it goes wrong](#reading-errors) if you see an error.
+- Look at the solution if you need to. Later, use **Practise again** to solve the level yourself.
+
+Everyone looks things up, however long they have been coding. You are not meant to remember it all.
+
+## Words you will meet {#words}
+
+| Word | Means |
+| --- | --- |
+| Script | a list of instructions, run from top to bottom |
+| Run | make the computer follow the instructions |
+| Output | what the script prints |
+| Input | what the script is given to work on |
+| Variable | a name for a value |
+| String | a piece of text |
+| Integer | a whole number |
+| List or array | several values, in order |
+| Dictionary or hashtable | pairs of keys and values, for looking things up |
+| Condition | a test that is either true or false |
+| Loop | lines that run again and again |
+| Function | lines with a name, so you can use them again |
+| Argument or parameter | a value you hand to a function or a script |
+| Return | hand a value back from a function |
+| Comment | a note for people, starting with `#`, which the computer skips |
+| Error | what you see when the computer cannot do what you asked |
+
+## When it goes wrong {#reading-errors}
+
+Errors are normal. Read the message slowly: it nearly always tells you **which line** and **what kind of problem**. The mistake is on that line, or just above it.
+
+Here is a Python error:
+
+```python run fails
+name = "web01"
+print(nmae)
+```
+
+It says line 2 uses a name that does not exist. `nmae` should be `name`.
+
+### Python
+
+| Message | Usual cause |
+| --- | --- |
+| `NameError` | a spelling mistake, or text with no quotes round it |
+| `SyntaxError` | a missing `:`, bracket or quote, often on the line above |
+| `IndentationError` | the spaces at the start of the line are wrong |
+| `ValueError: invalid literal for int()` | the text is not a number |
+| `TypeError` | mixing types, such as adding text to a number |
+| `KeyError` | the key is not in the dictionary |
+| `IndexError` | the list is shorter than you thought |
+
+### Bash
+
+| Message | Usual cause |
+| --- | --- |
+| `command not found` | a spelling mistake, or spaces around `=` in `NAME=value` |
+| `No such file or directory` | the wrong file name or folder |
+| `unexpected end of file` | a missing `fi`, `done`, `esac` or closing quote |
+| `integer expression expected` | a number test, such as `-eq`, was given text or nothing |
+
+Bash carries on after most errors, so look at the **first** message, not the last.
+
+### PowerShell
+
+| Message | Usual cause |
+| --- | --- |
+| `is not recognized` | a spelling mistake in a command's name |
+| `Missing '}'` | a missing `}`, `)` or quote |
+| `null-valued expression` | the variable is empty: check its spelling |
+| `Cannot convert value` | the text is not a number |
+| `Cannot find path` | the wrong file name or folder |
+
+### No error, but the wrong answer
+
+- Compare your output with the task one character at a time. Look for capitals, spaces and full stops.
+- Print a variable just before the line you do not trust.
+- Press **Step** and check each value against what you expected.
+
 ## How the game works {#how-it-works}
 
+### The buttons
+
 - **Run** (Ctrl+Enter) tries your script on the example.
-- **Check** (Ctrl+Shift+Enter) adds hidden cases. Some levels also check how you solved them.
-- **Step** runs your script on the example one line at a time. Move back and forth to see each variable change. The marked line is the one about to run. In Test input, you can step through your own input too.
-- In Bash, a whole pipeline is one step. Steps marked "in a subshell" change copies of your variables, and the copies are lost when it ends.
-- In PowerShell, each command in a pipeline finishes here before the next one starts. Real PowerShell passes items along one at a time.
-- **Test input** lets you change the files, arguments or test code. Your script and the reference solution both run on it, and you see where they differ.
-- **Hints** open one at a time, then the solution. Using the solution marks the level as solved with help. So does opening a hidden case that failed.
-- **Solution** appears once a level is solved, so you can compare your answer with the reference.
-- **Practise again** restarts a solved level from its original code. Pass without the solution to clear "with help". The level list can show the ones worth another go.
+- **Check** (Ctrl+Shift+Enter) also tries it on hidden cases, to make sure it works with other input. Some levels also check how you solved them.
+- **Step** runs the example one line at a time. The marked line is the one about to run. Move back and forth to see each variable change.
+- **Hint** opens one hint at a time, then the solution. Using the solution marks the level as solved with help. So does opening a hidden case that failed.
+- **Reset** puts the starter code back.
+
+### The tabs
+
+- **Test input** lets you change the files, arguments or test code. Your script and the reference solution both run on it, and you see where they differ. You can step through your own input too.
+- **Solution** appears once a level is solved, so you can compare your answer with ours.
 - **Notes** are yours to write. An investigation shares one set across its steps, and can be downloaded as a case report.
+- **README.md** is this manual, open at the part the level needs.
+
+### The tracks
+
+- **Python**, **Bash** and **PowerShell** start from nothing. Solving a level unlocks the next.
 - **Bug hunts** are all open from the start. The script looks right on the example, so press Check to see which hidden case fails, or use Test input to find an input that breaks it. The Changes tab compares your fix with the original.
 - **Investigations** follow one incident over several steps. Use any of the three languages, and switch whenever you like. What you find in one step becomes a file under `evidence/` in the next.
-- In the other tracks, solving a level unlocks the next. Progress is saved in this browser only. Save it to a file below the level list to move it to another one.
+
+### Good to know
+
+- **Practise again** restarts a solved level from its original code. Pass without the solution to clear "with help". The level list can show the ones worth another go.
+- Progress is saved in this browser only. Save it to a file below the level list to move it to another one.
 - Trailing spaces and blank lines at the start or end are ignored. Everything else must match.
+- In Bash, a whole pipeline is one step. Steps marked "in a subshell" change copies of your variables, and the copies are lost when it ends.
+- In PowerShell, each command in a pipeline finishes here before the next one starts. Real PowerShell passes items along one at a time.
 
 ## What runs here {#what-runs-here}
 
@@ -46,84 +155,252 @@ The clock is fixed at **14 March 2025, 09:30 UTC** in every language, so date ar
 
 ## Basics {#python-basics}
 
-```python
-name = "web01"            # a string
-alerts = 3                # an int
-rate = 37.5               # a float
-print("Host:", name)      # print() separates arguments with a space
-print(f"Alerts: {alerts}")  # an f-string fills in {expressions}
+`print()` shows something on the screen. Text goes in quotes. A **variable** is a name for a value, made with `=`.
+
+```python run
+name = "web01"      # text, called a string
+alerts = 3          # a whole number, called an int
+rate = 37.5         # a number with a decimal point, called a float
+
+print("Host:", name)
+print(f"{name} has {alerts} alerts")
 ```
 
-`input()` reads one line of what was typed (in the game, the level's input) and always returns a string; convert with `int()` or `float()`.
+- Several things in one `print()`, with commas between them, are printed with a space between each.
+- An **f-string** has an `f` before the quote. Anything in curly brackets is swapped for its value.
+- Python skips everything after a `#`. That is a comment.
 
-```python
+You can change a variable at any time. The new value replaces the old one:
+
+```python run
+count = 1
+count = count + 1
+count += 1          # a shorter way to write the same thing
+print(count)
+```
+
+## Reading input {#python-input}
+
+`input()` reads one line and gives it to you as **text**. Turn it into a number with `int()` before you do sums with it.
+
+```python run stdin="27,72"
 failed = int(input())
 total = int(input())
-if total == 0:
-    print("n/a")
-elif failed > total:
-    print("bad data")
-else:
-    print(f"{failed / total * 100:.1f}%")
+print(total - failed)
 ```
 
-Indentation is the block structure: four spaces per level, never mixed with tabs.
+Each `input()` reads the next line. For a number with a decimal point, use `float()`.
+
+To read every line, however many there are, loop over `sys.stdin`:
+
+```python run stdin="alice,bob"
+import sys
+
+for line in sys.stdin:
+    print("Hello", line.strip())
+```
+
+`.strip()` removes the line ending that comes with each line.
+
+## Choosing with if {#python-if}
+
+`if` runs some lines only when a test is true. Use `elif` ("else if") to try another test, and `else` for everything that is left.
+
+```python run
+failed = 7
+
+if failed == 0:
+    print("quiet")
+elif failed < 5:
+    print("a few")
+else:
+    print("a lot")
+```
+
+Python tries the tests from top to bottom, and stops at the first one that is true. Each test ends with a colon, and the lines that belong to it start with **four spaces**.
+
+| Test | True when |
+| --- | --- |
+| `a == b`, `a != b` | they are equal, they are not |
+| `a < b`, `a <= b` | a is less than b, a is at most b |
+| `0 <= a <= 10` | a is between 0 and 10 |
+| `a in items` | the list, dictionary or text contains a |
+| `test1 and test2` | both are true |
+| `test1 or test2` | at least one is true |
+| `not test` | the test is false |
+
+Empty text, `0`, an empty list and `None` all count as false, so `if not line:` means "if the line is empty".
+
+## Lists and loops {#python-loops}
+
+A **list** holds values in order. A **for loop** runs the same lines once for each value.
+
+```python run
+ports = [22, 80, 443]
+
+for port in ports:
+    print("open:", port)
+
+print(len(ports), "ports")
+```
+
+The lines with four spaces are inside the loop. The first line without them runs once, after the loop has finished.
+
+A common pattern is to start a counter before the loop and add to it inside:
+
+```python run
+ports = [22, 80, 443]
+low = 0
+
+for port in ports:
+    if port < 100:
+        low += 1
+
+print(low, "low ports")
+```
+
+| Code | Does |
+| --- | --- |
+| `ports[0]`, `ports[-1]` | the first item, the last item |
+| `ports.append(8080)` | add to the end |
+| `for n in range(3):` | loop with 0, 1, 2 |
+| `for i, port in enumerate(ports, 1):` | loop with a number for each item, from 1 |
+| `while count > 0:` | loop for as long as the test is true |
+| `continue` | skip to the next time round |
+| `break` | leave the loop |
+
+## Dictionaries {#python-dictionaries}
+
+A **dictionary** pairs keys with values, so you can look something up by its key.
+
+```python run
+services = {22: "SSH", 80: "HTTP"}
+
+print(services[22])
+print(services.get(23, "unknown"))
+
+services[443] = "HTTPS"
+for port, name in services.items():
+    print(port, name)
+```
+
+`services[23]` would stop with a `KeyError`, because 23 is not there. `.get()` gives you a fallback value instead. You can also check first, with `if 23 in services:`.
+
+Dictionaries are good at counting. Start each new key at 0, then add one:
+
+```python run
+counts = {}
+for word in ["ok", "fail", "ok"]:
+    counts[word] = counts.get(word, 0) + 1
+print(counts)
+```
 
 ## Strings {#python-strings}
+
+A **string** is a piece of text. These tools give you a new string or a list: the original does not change.
+
+```python run
+line = "Failed password for root from 203.0.113.9"
+
+print("Failed" in line)
+print(line.split()[3])
+print(line.split(" from ")[1])
+```
+
+`split()` cuts text into a list. With nothing in the brackets it cuts at spaces. Otherwise it cuts at the text you give it. Counting starts at 0, so `[3]` is the fourth piece.
 
 | Task | Code |
 | --- | --- |
 | Contains | `"Failed" in line` |
 | Starts or ends with | `line.startswith("Mar")`, `name.endswith(".php")` |
-| Split on whitespace | `line.split()` |
-| Split once on a marker | `line.split(" from ", 1)` |
-| Strip spaces | `text.strip()`, `.lstrip()`, `.rstrip()` |
+| Split at spaces | `line.split()` |
+| Split once, at a marker | `line.split(" from ", 1)` |
+| Remove spaces from the ends | `text.strip()`, `.lstrip()`, `.rstrip()` |
 | Change case | `.lower()`, `.upper()` |
 | Replace | `text.replace("http", "hxxp")` |
-| Join | `", ".join(items)` |
-| Slice | `text[:5]`, `text[-3:]`, `text[len(prefix):]` |
+| Join a list into text | `", ".join(items)` |
+| Length | `len(text)` |
+| Take a part (a slice) | `text[:5]` first five, `text[-3:]` last three |
 
-Format specs go after a colon in an f-string: `{rate:.1f}` (one decimal), `{n:5d}` (width 5), `{key:02x}` (two hex digits), `{name:<10}` (left-aligned in 10), `{value!r}` (the `repr`, with quotes).
+To control how a value looks in an f-string, put a colon after it:
 
-## Lists, dicts and sets {#python-collections}
-
-```python
-ports = [22, 23, 80]           # list: ordered, can repeat
-ports.append(443)
-risky = {23: "Telnet"}         # dict: key -> value
-risky.get(80, "unknown")       # a default instead of KeyError
-seen = set()                   # set: no repeats, fast "in"
-seen.add("203.0.113.9")
+```python run
+rate = 37.456
+print(f"{rate:.1f}")        # one decimal place
+print(f"[{42:5d}]")         # padded to 5 characters
+print(f"[{'web01':<8}]")    # padded on the right to 8
+print(f"{255:02x}")         # hexadecimal
+print(f"{'web01'!r}")       # with its quotes
 ```
 
-Counting is common enough to have its own class:
+## Sets, sorting and counting {#python-collections}
 
-```python
+A **set** holds each value once. It is the quickest way to remove repeats, or to ask "have I seen this before?"
+
+```python run
+seen = set()
+for ip in ["10.0.0.1", "10.0.0.2", "10.0.0.1"]:
+    seen.add(ip)
+print(len(seen))
+```
+
+`sorted()` gives you a new list in order. Tell it **what to sort by** with `key`:
+
+```python run
+counts = {"sudo": 1, "login": 4, "logout": 1}
+
+print(sorted(counts))
+print(sorted(counts.items(), key=lambda item: item[1]))
+print(sorted(counts.items(), key=lambda item: (-item[1], item[0])))
+```
+
+`lambda item: item[1]` is a tiny function with no name. Given a pair such as `("login", 4)`, it returns the count. In the last line it returns two things: the count with a minus sign, which puts the biggest first, then the name, which decides when the counts are equal.
+
+`Counter` does the counting for you, and `defaultdict` starts every missing key off:
+
+```python run
 from collections import Counter, defaultdict
-hits = Counter()
-hits["203.0.113.9"] += 1        # missing keys start at 0
-hits.most_common(3)              # [(key, count), ...] highest first
-by_ip = defaultdict(list)        # missing keys start as []
-by_ip["203.0.113.9"].append(when)
-```
 
-Sorting takes a `key` function; return a tuple to sort by several things, and negate a number to reverse just that part:
+hits = Counter(["a", "b", "a"])
+print(hits.most_common(1))      # the highest count first
 
-```python
-sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+by_ip = defaultdict(list)       # a missing key starts as an empty list
+by_ip["10.0.0.1"].append("02:13")
+print(by_ip["10.0.0.1"])
 ```
 
 ## Functions {#python-functions}
 
-```python
-def classify_port(port):
-    """Return the IANA range a port belongs to."""
+A **function** is a set of lines with a name. You hand it values, and it hands one back with `return`.
+
+```python run
+def port_range(port):
     if 0 <= port <= 1023:
         return "well-known"
     return "other"
+
+print(port_range(22))
+print(port_range(8080))
 ```
 
-`return` hands a value back; a function that ends without one returns `None`. Return a tuple for several values (`return user, ip`) and unpack it (`user, ip = parse(line)`). Raise an exception for input you refuse: `raise ValueError("outside the reports folder")`.
+- `def` makes the function. The lines inside do not run until you **call** it, as in `port_range(22)`.
+- `return` ends the function straight away.
+- `return` and `print()` are different. `print()` shows a value to a person. `return` gives it back to your code, so you can use it.
+- A function that ends without a `return` gives back `None`, which means "nothing".
+
+To hand back two values, separate them with a comma, and unpack them the same way:
+
+```python run
+def split_address(text):
+    host, port = text.split(":")
+    return host, int(port)
+
+host, port = split_address("web01:443")
+print(host)
+print(port)
+```
+
+To refuse bad input, raise an error: `raise ValueError("not a port")`. See [Errors](#python-errors).
 
 ## Files {#python-files}
 
@@ -451,32 +728,149 @@ zlib.decompress(blob)                                 # raises zlib.error if dam
 
 ## Basics {#bash-basics}
 
-```bash
+`echo` prints text. A **variable** is a name for a value: make it with `=`, and read it with `$`.
+
+```bash run
 #!/bin/bash
-HOST=web01                     # no spaces around =
-echo "Host: $HOST"             # double quotes expand variables
-echo 'Literal: $HOST'          # single quotes do not
-count=$(grep -c Failed auth.log)   # capture a command's output
-echo "$1 $2 ($# arguments)"    # script arguments
-exit 1                         # exit status: 0 success, anything else failure
+HOST=web01
+OWNER="night shift"
+
+echo "Host: $HOST"
+echo "Owner: $OWNER"
+echo 'Not swapped: $HOST'
 ```
 
-`$?` holds the last command's exit status. `cmd1 && cmd2` runs `cmd2` only if `cmd1` succeeded; `cmd1 || cmd2` only if it failed. Starting scripts with `set -euo pipefail` stops them at the first failing command, unset variable or failed pipeline stage.
+- There are **no spaces around `=`**. `HOST = web01` is an error.
+- **Double quotes** swap `$HOST` for its value. **Single quotes** print it exactly as you typed it.
+- Put double quotes round every variable, as in `"$HOST"`. It keeps values with spaces in one piece.
+- Bash skips everything after a `#`. That is a comment.
 
-## Tests and conditions {#bash-tests}
+To keep what a command prints, wrap the command in `$( )`:
+
+```bash run
+today=$(date +%A)
+echo "It is $today"
+```
+
+### Arguments
+
+Values handed to a script are called **arguments**:
+
+```bash run args="alice,30"
+echo "First: $1"
+echo "Second: $2"
+echo "How many: $#"
+```
+
+### Did it work?
+
+Every command ends with a number called its **exit status**. 0 means it worked, and anything else means it failed. `exit 1` ends your script and reports a failure.
+
+`$?` holds the last command's status. `cmd1 && cmd2` runs the second command only if the first worked. `cmd1 || cmd2` runs it only if the first failed. See [Exit status](#bash-errors).
+
+Many scripts start with `set -euo pipefail`. It stops the script at the first command that fails, or the first variable that was never set.
+
+## Choosing with if {#bash-if}
+
+`if` runs some lines only when a test is true. `fi` marks the end.
+
+```bash run
+FAILED=7
+
+if [ "$FAILED" -eq 0 ]; then
+  echo "quiet"
+elif [ "$FAILED" -lt 5 ]; then
+  echo "a few"
+else
+  echo "a lot"
+fi
+```
+
+Bash tries the tests from top to bottom, and stops at the first one that is true. The spaces just inside `[ ` and ` ]` must be there, and so must the `then`.
+
+| Numbers | True when |
+| --- | --- |
+| `[ "$a" -eq "$b" ]`, `-ne` | they are equal, they are not |
+| `[ "$a" -gt "$b" ]`, `-ge` | a is more than b, a is at least b |
+| `[ "$a" -lt "$b" ]`, `-le` | a is less than b, a is at most b |
+
+`if` can also run a command, and ask whether it worked. Then there are no square brackets:
 
 ```bash
-if [ "$#" -ne 2 ]; then echo "usage: $0 USER DAYS"; exit 1; fi
-[ -f "$path" ]       # a regular file exists      [ -d "$dir" ]  a directory
-[ -z "$var" ]        # empty                      [ -n "$var" ]  not empty
-[ "$a" = "$b" ]      # strings equal              [ "$n" -gt 5 ] numbers: -eq -ne -lt -le -gt -ge
-[[ $name == *.php ]]          # pattern match (bash only)
-[[ $line =~ from\ ([0-9.]+) ]] && echo "${BASH_REMATCH[1]}"   # regex, captures in BASH_REMATCH
+if grep -q "Failed" auth.log; then
+  echo "found one"
+fi
 ```
 
-Inside `[ ]` always quote variables; `[[ ]]` is safer but bash-only.
+## More tests {#bash-tests}
+
+Tests on text and files go in square brackets too.
+
+| Test | True when |
+| --- | --- |
+| `[ "$a" = "$b" ]`, `!=` | the text is the same, it is different |
+| `[ -z "$var" ]` | the variable is empty |
+| `[ -n "$var" ]` | the variable is not empty |
+| `[ -f "$path" ]` | it is a file |
+| `[ -d "$path" ]` | it is a folder |
+
+Double square brackets can do more, but only work in Bash:
+
+```bash run
+name="shell.php"
+line="login from 203.0.113.9"
+
+if [[ $name == *.php ]]; then
+  echo "a PHP file"
+fi
+
+if [[ $line =~ from\ ([0-9.]+) ]]; then
+  echo "address: ${BASH_REMATCH[1]}"
+fi
+```
+
+`==` compares with a pattern, where `*` means "anything". `=~` uses a regular expression, and what the round brackets matched goes into `BASH_REMATCH`.
+
+Always quote variables inside `[ ]`. An empty one with no quotes breaks the test.
+
+## Patterns with case {#bash-case}
+
+`case` compares one value with several patterns, and runs the lines for the first that fits.
+
+```bash run
+f="report.pdf"
+
+case "$f" in
+  *.php|*.phtml)
+    echo "a script"
+    ;;
+  *.pdf)
+    echo "a document"
+    ;;
+  *)
+    echo "something else"
+    ;;
+esac
+```
+
+`*` means "anything", and `|` means "or". Each pattern ends with `)`, and its lines end with `;;`. Put `*)` last, because it fits everything.
 
 ## grep {#bash-grep}
+
+`grep` prints the lines of a file that contain some text.
+
+```file auth.log
+02:13 Failed password for root
+02:14 Accepted password for ana
+02:15 Failed password for ben
+```
+
+```bash run
+grep "Failed" auth.log
+grep -c "Failed" auth.log
+```
+
+The text comes first, then the file. `-c` counts the lines instead of printing them. Letters like `-c` are called **options**, and they change what a command does:
 
 | Option | Does |
 | --- | --- |
@@ -484,70 +878,133 @@ Inside `[ ]` always quote variables; `[[ ]]` is safer but bash-only.
 | `-i` | ignore case |
 | `-v` | lines that do **not** match |
 | `-o` | print only the matching part, one per line |
-| `-E` | extended regex (`+`, `?`, `{n}`, `|`, `( )` without backslashes) |
-| `-F` | fixed string, no regex at all |
-| `-n` | prefix line numbers |
-| `-r` | search folders recursively |
-| `-q` | print nothing; just set the exit status |
+| `-E` | allow the full set of pattern signs (`+`, `?`, `{n}`, `|`, `( )`) |
+| `-F` | treat the text as plain text, with no special signs |
+| `-n` | show line numbers |
+| `-r` | search folders and everything in them |
+| `-q` | print nothing: just say whether it matched, for use with `if` |
 | `-w` | match whole words only |
+
+In a pattern, some signs are special: `.` means "any one character", and `[0-9]` means "any digit". To find a real dot, write `\.` or use `-F`.
 
 ## awk {#bash-awk}
 
-awk reads a line at a time and splits it into fields `$1`, `$2`... (`$0` is the whole line, `NF` the number of fields).
+`awk` reads one line at a time and cuts it into **fields** at the spaces. `$1` is the first field, `$2` the second, and `$0` is the whole line.
 
-```bash
-awk '{print $1, $11}' auth.log                     # selected fields
-awk -F: '$3 == 0 {print $1}' /etc/passwd           # a different separator; condition { action }
-awk '{bytes[$1] += $10} END {for (ip in bytes) print ip, bytes[ip]}' access.log
-awk 'NR > 1' file.csv                              # skip the header line
+```file access.log
+10.0.0.1 login 200
+10.0.0.2 upload 950
+10.0.0.1 upload 300
 ```
 
-`for (key in array)` visits keys in no fixed order: pipe the output through `sort`.
+```bash run
+awk '{print $2, $1}' access.log
+```
+
+Put the instruction in **single quotes**, so Bash does not swap `$1` for a script argument.
+
+A test before the curly brackets chooses which lines to use:
+
+```bash run
+awk '$3 > 250 {print $1, $3}' access.log
+```
+
+`awk` can also add things up. `END` runs once, after the last line:
+
+```bash run
+awk '{total[$1] += $3} END {for (ip in total) print ip, total[ip]}' access.log | sort
+```
+
+`total[$1] += $3` keeps a separate total for each address. They come out in no fixed order, so send them through `sort`.
+
+| Code | Means |
+| --- | --- |
+| `-F:` | cut at colons instead of spaces |
+| `NF` | how many fields this line has, so `$NF` is the last one |
+| `NR` | the line number, so `NR > 1` skips a header line |
 
 ## Pipelines {#bash-pipes}
 
-Each command does one job, and `|` feeds one's output to the next:
+A **pipe**, `|`, sends what one command prints into the next command. Each one does a single job.
 
-```bash
-grep "Failed password" auth.log | grep -oE "from [0-9.]+" | awk '{print $2}' \
-  | sort | uniq -c | sort -k1,1nr -k2,2 | head -5
+```file auth.log
+Failed password for root from 203.0.113.9
+Failed password for ana from 198.51.100.7
+Accepted password for ana from 10.0.0.5
+Failed password for root from 203.0.113.9
 ```
 
-| Tool | Common use |
-| --- | --- |
-| `sort` | `-n` numeric, `-r` reverse, `-u` unique, `-k2,2` by field 2, `-t:` field separator |
-| `uniq` | `-c` count runs of equal lines (sort first) |
-| `cut` | `-d: -f1,7` fields by separator |
-| `tr` | `tr 'a-z' 'A-Z'`, `tr -d '\r'` |
-| `head` / `tail` | `-n 5`; `tail -n +2` from line 2 on |
-| `wc` | `-l` lines |
-| `comm` | `-13` only in file 2, `-23` only in file 1 (both sorted) |
-| `diff` | line differences |
-| `xargs` | turn lines into arguments (`-0` with `find -print0`) |
+```bash run
+grep "Failed" auth.log | awk '{print $6}' | sort | uniq -c
+```
 
-`<(command)` (process substitution) lets a command's output stand in for a file: `comm -13 <(sort a) <(sort b)`.
+Read it from left to right:
+
+1. `grep` keeps the failed lines
+2. `awk` prints the address from each
+3. `sort` puts equal addresses next to each other
+4. `uniq -c` joins equal lines and counts them
+
+To build a pipeline, run the first command alone and look at the output. Then add the next one.
+
+To rank the results, sort by the number and keep the top few: `| sort -k1,1nr -k2,2 | head -5`. That means "by field 1, as a number, biggest first, then by field 2".
+
+| Tool | Does | Useful options |
+| --- | --- | --- |
+| `sort` | puts lines in order | `-n` as numbers, `-r` reversed, `-u` no repeats, `-k2,2` by field 2, `-t:` fields end at `:` |
+| `uniq` | joins equal lines that are next to each other | `-c` count them |
+| `cut` | keeps some fields | `-d: -f1,7` |
+| `tr` | swaps or deletes characters | `tr 'a-z' 'A-Z'`, `tr -d '\r'` |
+| `head`, `tail` | the first or last lines | `-n 5`, and `tail -n +2` starts from line 2 |
+| `wc` | counts | `-l` lines |
+| `comm` | compares two sorted files | `-13` only in the second, `-23` only in the first |
+| `diff` | shows what changed between two files | `-u` with some lines around it |
+| `xargs` | turns lines into arguments | `-0` with `find -print0` |
+
+Some commands want a file, not a pipe. `<(command)` stands in for one: `comm -13 <(sort a) <(sort b)`.
 
 ## Loops {#bash-loops}
 
-```bash
-for f in uploads/*; do        # a glob: one word per file, spaces kept
-  [ -e "$f" ] || continue     # no matches leaves the literal pattern
-  echo "$f"
+A **for loop** runs the same lines once for each thing in a list. `done` marks the end.
+
+```bash run
+count=0
+for host in web01 db02 mail01; do
+  echo "Checking $host"
+  count=$((count + 1))
 done
-
-while IFS= read -r line; do   # read a file line by line, exactly
-  echo "$line"
-done < auth.log
-
-while IFS=: read -r name _ uid _; do ...; done < /etc/passwd   # split fields as you read
-
-case "$f" in
-  *.php|*.phtml) echo php ;;
-  *) echo other ;;
-esac
+echo "$count hosts"
 ```
 
-`IFS=` keeps leading spaces and `-r` keeps backslashes. Never loop over `$(ls)` or `$(cat file)`: both split on spaces.
+Sums go inside `$(( ))`. To loop over files, use `*`, which means "every name here":
+
+```bash
+for f in uploads/*; do
+  [ -e "$f" ] || continue     # skip if the folder is empty
+  echo "$f"
+done
+```
+
+`continue` skips to the next time round, and `break` leaves the loop.
+
+To go through a file **line by line**, use `while read`:
+
+```file users.txt
+ana admin
+ben guest
+```
+
+```bash run
+while read -r name role; do
+  echo "$name is a $role"
+done < users.txt
+```
+
+`read` puts the first word in `name` and the rest in `role`. `< users.txt` is where the lines come from.
+
+- To keep each line exactly as it is, spaces and all: `while IFS= read -r line; do`.
+- To cut at another character: `while IFS=: read -r name rest; do`.
+- Do not loop over `$(cat file)` or `$(ls)`. They break names with spaces into pieces.
 
 ## sed {#bash-sed}
 
@@ -725,75 +1182,222 @@ bash -x script.sh                 # show each command as it runs
 
 ## Basics {#ps-basics}
 
-```powershell
+A **variable** is a name for a value. It always starts with `$`. `Write-Output` prints something.
+
+```powershell run
 $computer = "WS-042"
-"Host: $computer"                 # a bare value is written to the output
-Write-Output "Alerts: $($alerts.Count)"   # $( ) for anything more than a variable
-'Literal: $computer'              # single quotes do not expand
-$ports = @(22, 23, 80)            # an array
-$ports += 443                     # append
-if ($n -gt 5) { "many" } elseif ($n -eq 0) { "none" } else { "some" }
+$alerts = 3
+
+Write-Output "Host: $computer"
+"Alerts: $alerts"
+'Not swapped: $computer'
 ```
 
-Comparison operators are words: `-eq -ne -gt -ge -lt -le -like -notlike -match -notmatch -in -contains`. They **ignore case** by default; prefix `c` for case-sensitive (`-ceq`, `-cmatch`, `-clike`).
+- **Double quotes** swap `$computer` for its value. **Single quotes** print it exactly as you typed it.
+- Text on a line of its own is printed too, so you can leave out `Write-Output`.
+- PowerShell skips everything after a `#`. That is a comment.
+- Capital letters do not matter in names: `$Alerts` and `$alerts` are the same variable.
 
-`Write-Output` sends objects down the pipeline; `Write-Host` only paints the screen and cannot be captured.
+Inside quotes, anything longer than a plain variable needs `$( )` round it:
+
+```powershell run
+$name = "ana"
+"$name has $($name.Length) letters"
+"Next year is $(2025 + 1)"
+```
+
+`Write-Host` only shows text on the screen. `Write-Output` sends it on, so another command can use it.
+
+## Choosing with if {#ps-if}
+
+`if` runs some lines only when a test is true. The test goes in round brackets, and the lines in curly ones.
+
+```powershell run
+$failed = 7
+
+if ($failed -eq 0) {
+    "quiet"
+} elseif ($failed -lt 5) {
+    "a few"
+} else {
+    "a lot"
+}
+```
+
+PowerShell tries the tests from top to bottom, and stops at the first one that is true. The tests use words, not signs:
+
+| Test | True when |
+| --- | --- |
+| `$a -eq $b`, `-ne` | they are equal, they are not |
+| `$a -gt $b`, `-ge` | a is more than b, a is at least b |
+| `$a -lt $b`, `-le` | a is less than b, a is at most b |
+| `$a -in $list` | the list contains a |
+| `$list -contains $a` | the same, the other way round |
+| `$text -like "web*"` | the text fits a pattern, where `*` means "anything" |
+| `$text -match "[0-9]"` | the text fits a [regular expression](#ps-regex) |
+| `test1 -and test2`, `-or` | both are true, at least one is |
+| `-not $a` | a is false, empty or 0 |
+
+These **ignore capital letters**. Put a `c` in front when they matter: `-ceq`, `-clike`, `-cmatch`.
+
+## Arrays and loops {#ps-loops}
+
+An **array** holds values in order. `foreach` runs the same lines once for each value.
+
+```powershell run
+$ports = @(22, 80, 443)
+
+foreach ($port in $ports) {
+    "open: $port"
+}
+
+"$($ports.Count) ports"
+```
+
+The lines inside the curly brackets are repeated. The last line is after them, so it runs once.
+
+A common pattern is to start a counter before the loop and add to it inside:
+
+```powershell run
+$ports = @(22, 80, 443)
+$low = 0
+
+foreach ($port in $ports) {
+    if ($port -lt 100) { $low++ }
+}
+
+"$low low ports"
+```
+
+| Code | Does |
+| --- | --- |
+| `$ports[0]`, `$ports[-1]` | the first item, the last item |
+| `$ports += 8080` | add to the end |
+| `for ($i = 1; $i -le 3; $i++) { }` | loop with 1, 2, 3 |
+| `while ($n -gt 0) { }` | loop for as long as the test is true |
+| `continue` | skip to the next time round |
+| `break` | leave the loop |
+
+Putting `@( )` round a command makes sure you get an array, even when it finds one thing or nothing.
 
 ## The pipeline {#ps-pipeline}
 
-PowerShell pipes **objects**, not text. Each object keeps its properties all the way down.
+A **pipe**, `|`, sends the results of one command into the next. In PowerShell these are **objects**: things with named details, called **properties**. `$_` means "the one we are looking at now".
 
-```powershell
-Get-Service |
-    Where-Object { $_.Status -eq "Stopped" } |   # $_ is the current object
+```powershell run
+$services = @(
+    [pscustomobject]@{ Name = "Spooler"; Status = "Stopped" }
+    [pscustomobject]@{ Name = "EventLog"; Status = "Running" }
+    [pscustomobject]@{ Name = "Defender"; Status = "Stopped" }
+)
+
+$services |
+    Where-Object { $_.Status -eq "Stopped" } |
     Sort-Object Name |
-    Select-Object Name, DisplayName -First 5
-Get-Process | Where-Object Path -like "C:\Users\*"   # short form for one comparison
-Get-Service | ForEach-Object { "$($_.Name) is $($_.Status)" }
-Get-Service | Get-Member                              # what properties are there?
+    ForEach-Object { "$($_.Name) is stopped" }
 ```
+
+Read it one line at a time:
+
+1. `Where-Object` keeps the services that pass the test
+2. `Sort-Object` puts them in order of `Name`
+3. `ForEach-Object` runs its lines for each one
+
+Put the `|` at the end of a line, so PowerShell knows there is more to come. To build a pipeline, run the first line alone, then add the next.
 
 | Cmdlet | Does |
 | --- | --- |
-| `Where-Object` | keep matching objects |
-| `ForEach-Object` | run a script block per object |
-| `Select-Object` | pick properties, `-First`, `-Last`, `-Unique`, `-ExpandProperty` |
-| `Sort-Object` | sort; `-Descending`, several keys, `-Unique` |
-| `Group-Object` | group equal values: `Name`, `Count`, `Group` |
-| `Measure-Object` | count, sum, average |
+| `Where-Object` | keep the objects that pass a test |
+| `ForEach-Object` | run some lines for each object |
+| `Select-Object` | pick properties, or a few objects with `-First`, `-Last` and `-Unique` |
+| `Sort-Object` | put in order: `-Descending` for biggest first |
+| `Group-Object` | put equal values together: gives `Name`, `Count` and `Group` |
+| `Measure-Object` | count, `-Sum`, `-Average` |
+| `Get-Member` | show which properties the objects have |
 
-## Hashtables and collections {#ps-collections}
+For one simple test there is a shorter form: `Where-Object Status -eq "Stopped"`.
 
-```powershell
-$counts = @{}                    # a hashtable: key -> value
-$counts["4625"]++                # missing keys start as $null, which ++ treats as 0
-$counts.ContainsKey("4625")
-$counts.GetEnumerator() | Sort-Object Value -Descending   # Name/Value pairs
-$ordered = [ordered]@{ a = 1; b = 2 }                    # keeps insertion order
-$list = [System.Collections.Generic.List[string]]::new() # fast appends
-$list.Add("x")
+## Hashtables {#ps-collections}
+
+A **hashtable** pairs keys with values, so you can look something up by its key.
+
+```powershell run
+$names = @{ "4624" = "logon"; "4625" = "failed logon" }
+
+$names["4625"]
+
+if ($names.ContainsKey("9999")) { "found" } else { "not found" }
 ```
 
-Sort by several keys with hashtables: `Sort-Object @{ Expression = "Count"; Descending = $true }, Name`.
+Hashtables are good at counting. `++` adds one, and it works even the first time:
 
-`@( ... )` always gives an array, so `.Count` is right even for zero or one result.
+```powershell run
+$counts = @{}
+foreach ($id in @("4625", "4624", "4625")) {
+    $counts[$id]++
+}
+
+$counts.GetEnumerator() |
+    Sort-Object Value -Descending |
+    ForEach-Object { "$($_.Name) seen $($_.Value) times" }
+```
+
+A hashtable has no order. `.GetEnumerator()` turns it into a list of `Name` and `Value` pairs, which you can sort.
+
+To sort by two things, describe the first with a hashtable. This is "highest `Value` first, then by `Name`":
+
+```powershell
+Sort-Object @{ Expression = "Value"; Descending = $true }, Name
+```
+
+| Code | Does |
+| --- | --- |
+| `[ordered]@{ a = 1; b = 2 }` | a hashtable that keeps its order |
+| `$h.Remove("a")` | take a key out |
+| `$h.Keys`, `$h.Values` | all the keys, all the values |
+| `$list = [System.Collections.Generic.List[string]]::new()` | a list that is quick to add to |
+| `$list.Add("x")` | add to that list |
 
 ## Functions {#ps-functions}
 
-```powershell
-function Test-PasswordPolicy {
-    param(
-        [Parameter(Mandatory)] [string]$Password,
-        [string[]]$Banned = @()
-    )
-    $problems = @()
-    if ($Password.Length -lt 12) { $problems += "too short" }
-    return $problems
+A **function** is a set of lines with a name. You hand it values through its **parameters**, and it hands something back.
+
+```powershell run
+function Get-PortRange {
+    param([int]$Port)
+    if ($Port -le 1023) {
+        return "well-known"
+    }
+    return "other"
 }
-Test-PasswordPolicy -Password "abc" -Banned "letmein"
+
+Get-PortRange -Port 22
+Get-PortRange -Port 8080
 ```
 
-Name functions `Verb-Noun` with an approved verb (`Get-Verb` lists them). Everything a function outputs is returned, not just what follows `return`, so send stray output to `$null` (`$list.Add(1) | Out-Null`). Scripts take parameters the same way, with a `param()` block at the top.
+- The lines inside do not run until you **call** the function, as in `Get-PortRange -Port 22`. There are no brackets or commas in the call.
+- `return` ends the function straight away.
+- Name functions with a verb, a dash and a noun. `Get-Verb` lists the usual verbs.
+- `[int]` and `[string]` say what type a parameter must be. `[string[]]` is an array of text.
+
+A parameter can be required, or have a value to use when none is given:
+
+```powershell run
+function Get-Greeting {
+    param(
+        [Parameter(Mandatory)] [string]$Name,
+        [string]$Word = "Hello"
+    )
+    return "$Word $Name"
+}
+
+Get-Greeting -Name "ana"
+Get-Greeting -Name "ben" -Word "Welcome"
+```
+
+**Everything** a function prints is part of what it returns, not only the `return` line. To throw something away, send it to `Out-Null`: `$list.Add(1) | Out-Null`.
+
+Scripts take parameters the same way, with `param()` at the top.
 
 ## Strings {#ps-strings}
 

@@ -15,6 +15,8 @@
 //   tail: secret                  (keep the test code out of the Test input tab: it gives the answer away)
 //   finding: what was learned     (cases: shown in the notes of later steps)
 //
+//   ## learn         optional: the idea and a worked example, shown above the brief (```python run``` fences
+//                    get their real output added: see breakpoint-examples.mjs). Never the level's own answer.
 //   ## brief         markdown shown beside the editor
 //   ## files         ```file auth.log``` fences (case=<name>, mode=, owner=, hidden; quote a path with spaces)
 //   ## starter       ```python starter```
@@ -24,17 +26,11 @@
 //   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
 import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp8";
+import { runExamples } from "./breakpoint-examples.mjs";
+import { FENCE, attrs } from "./breakpoint-fences.mjs";
 
 // A mixed track has no language of its own: each of its levels says `lang: bash`.
 const LANGS = { python: "python", bash: "bash", powershell: "powershell", hunts: "", cases: "" };
-const FENCE = /^(`{3,}|~{3,})([^\n]*)\n(?:([\s\S]*?)\n)?\1[ \t]*$/gm;
-
-const attrs = (info) => {
-  // Words split on spaces; a "quoted path" keeps its spaces.
-  const words = [...info.trim().matchAll(/(\w+=)?"([^"]*)"|\S+/g)].map((m) => (m[2] !== undefined ? (m[1] || "") + m[2] : m[0])); const out = { kind: words.shift() || "", name: "", opts: {} };
-  for (const w of words) { const m = /^(\w+)=(.*)$/.exec(w); if (m) out.opts[m[1]] = m[2]; else if (!out.name) out.name = w; else out.opts[w] = true; }
-  return out;
-};
 const fences = (text) => [...text.matchAll(FENCE)].map((m) => ({ ...attrs(m[2]), body: m[3] ?? "" }));
 const inline = (md) => renderMarkdown(md).trim().replace(/^<p>([\s\S]*)<\/p>$/, "$1");
 
@@ -89,6 +85,7 @@ function parseLevel(chunk, track, trackLang) {
   const level = {
     id, track, lang, title: meta.title || fail("missing title"), act: Number(meta.act || 1), concepts: (meta.concepts || "").split(",").map((s) => s.trim()).filter(Boolean),
     read: (meta.read || "").split(",").map((s) => s.trim()).filter(Boolean), difficulty: meta.difficulty || "",
+    ...(sections.learn ? { learn: renderMarkdown(runExamples(sections.learn, id)) } : {}),
     brief: renderMarkdown(sections.brief), debrief: sections.debrief ? renderMarkdown(sections.debrief) : "",
     hints: sections.hints.split(/^[-*] /m).map((h) => h.trim()).filter(Boolean).map(inline),
     ...(langs.length > 1 ? { variants: Object.fromEntries(langs.map((l) => [l, { starter: code("starter", l), solution: code("solution", l) }])) } : {}),
