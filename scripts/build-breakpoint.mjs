@@ -7,7 +7,7 @@ import { runExamples } from "./lib/breakpoint-examples.mjs";
 import { renderFooter, renderHeader } from "./lib/site-shell.mjs";
 import { SHARE_IMAGE } from "./lib/share-image.mjs";
 import { LEVELS as BINGO_LEVELS } from "../breakpoint/bingo/bingo.js";
-import { heatmapParts, launcherData, renderLauncher } from "./lib/launcher.mjs";
+import { heatmapParts, launcherData, outbreakList, renderLauncher } from "./lib/launcher.mjs";
 
 /*
  * Breakpoint: a small code-editor game that teaches Python, Bash and
@@ -30,9 +30,9 @@ const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "bp11";
-const JS_V = "bp14";
+const JS_V = "bp15";
 const DATA_V = "bp11";
-const BINGO_V = "bingo1"; // bingo-page.js names it too, for bingo.js and ports.json
+const BINGO_V = "bingo2"; // bingo-page.js names it too, for bingo.js and ports.json
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -404,11 +404,12 @@ const paletteEntries = () => {
 
 /* ---------- homepage launcher, between the markers in index.html ---------- */
 const heatmap = heatmapParts(ROOT);
+const outbreaks = outbreakList(ROOT);
 const homepage = () => {
   const current = readFileSync(resolve(ROOT, "index.html"), "utf8").replace(/\r\n/g, "\n");
   const marker = /(<!-- launcher:start -->)[\s\S]*?(\n *<!-- launcher:end -->)/;
   if (!marker.test(current)) throw new Error("index.html: launcher markers not found");
-  return current.replace(marker, (_, start, end) => `${start}\n          ${renderLauncher(tracks, heatmap)}${end}`);
+  return current.replace(marker, (_, start, end) => `${start}\n          ${renderLauncher(tracks, heatmap, outbreaks)}${end}`);
 };
 
 // What the level finder looks through besides titles, so that it can search
@@ -423,7 +424,7 @@ const outputs = [
   ["breakpoint/manual/index.html", manualPage()],
   ["breakpoint/bingo/index.html", bingoPage()],
   ["breakpoint/bingo/ports.json", `${JSON.stringify({ ports: bingoPorts })}\n`],
-  ["breakpoint/launcher.json", `${JSON.stringify(launcherData(tracks, heatmap))}\n`],
+  ["breakpoint/launcher.json", `${JSON.stringify(launcherData(tracks, heatmap, outbreaks))}\n`],
   ["breakpoint/index.json", `${JSON.stringify(paletteEntries())}\n`],
   ["breakpoint/find.json", `${JSON.stringify(findWords())}\n`],
   ...tracks.map((t) => [`breakpoint/levels/${t.id}.json`, `${JSON.stringify(levelData(t))}\n`])

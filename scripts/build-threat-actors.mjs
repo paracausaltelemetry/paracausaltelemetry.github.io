@@ -342,7 +342,7 @@ const actorPage = (actor) => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/threat-actors/threat-actors-page.js?v=search3"></script>
+    <script type="module" src="/threat-actors/threat-actors-page.js?v=search4"></script>
   </body>
 </html>\n`;
 };

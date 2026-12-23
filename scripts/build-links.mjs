@@ -258,7 +258,7 @@ const page = `<!DOCTYPE html>
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/links/links-page.js?v=links3"></script>
+    <script type="module" src="/links/links-page.js?v=links4"></script>
   </body>
 </html>
 `;

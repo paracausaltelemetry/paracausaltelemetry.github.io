@@ -35,6 +35,7 @@ const ROUTES = {
   "/breakpoint/bingo/": 500,
   // Watchfloor: most of it is the exploited list, about 180 KiB once compressed.
   "/watchfloor/": 1400,
+  "/outbreaks/": 500,
   // Talk slide viewer. Every slide image is counted although all but the
   // first are lazy, so this is the whole deck rather than first paint.
   "/talks/fake-people-real-consequences/": 3000

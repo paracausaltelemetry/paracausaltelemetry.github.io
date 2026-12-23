@@ -39,6 +39,7 @@ token and the field names.
 
 Needs Pillow; --browser also needs Playwright with Chromium.
 """
+import html
 import io
 import json
 import os
@@ -123,7 +124,7 @@ def thm_record(code, details, votes, icon):
         "code": d.get("code", code),
         "url": f"https://tryhackme.com/room/{d.get('code', code)}",
         "title": d.get("title"),
-        "description": d.get("description", ""),
+        "description": plain(d.get("description")),
         "difficulty": d.get("difficulty", ""),
         "type": d.get("type", ""),
         "released": (d.get("created") or "")[:10],
@@ -271,8 +272,17 @@ def radar(values):
     return values if any(values) else None
 
 
+def plain(text):
+    """Some machine descriptions arrive escaped, a few several times over
+    (&amp;amp;#039;). Undo it all: the page escapes the text itself."""
+    text = text or ""
+    while (once := html.unescape(text)) != text:
+        text = once
+    return text
+
+
 def clamp(text, limit=280):
-    text = re.sub(r"\s+", " ", (text or "").replace("`", "")).strip()
+    text = re.sub(r"\s+", " ", plain(text).replace("`", "")).strip()
     if len(text) <= limit:
         return text
     cut = text[: limit - 1]

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Outbreaks: a malware museum | Paracausal Telemetry</title>
+    <meta name="description" content="A malware museum. Set off twelve famous infections, from Cascade to NotPetya, watch what they did and stop each one the way it was really stopped." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://paracausaltelemetry.com/outbreaks/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="Outbreaks: a malware museum" />
+    <meta property="og:description" content="A malware museum. Set off twelve famous infections, from Cascade to NotPetya, watch what they did and stop each one the way it was really stopped." />
+    <meta property="og:url" content="https://paracausaltelemetry.com/outbreaks/" />
+    <meta property="og:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site16" />
+    <link rel="stylesheet" href="/outbreaks/outbreaks.css?v=ob1" />
+    <noscript><style>.ob-view{display:none!important}.ob-room{display:block!important}.ob-main .ob-exhibit{display:block!important;margin-bottom:3rem}</style></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Outbreaks","description":"A malware museum. Set off twelve famous infections, from Cascade to NotPetya, watch what they did and stop each one the way it was really stopped.","url":"https://paracausaltelemetry.com/outbreaks/","isAccessibleForFree":true,"image":"https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a","mainEntity":{"@type":"ItemList","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"name":"Cascade (1987)","url":"https://paracausaltelemetry.com/outbreaks/#cascade"},{"@type":"ListItem","position":2,"name":"AIDS disk (1989)","url":"https://paracausaltelemetry.com/outbreaks/#aids"},{"@type":"ListItem","position":3,"name":"Ambulance (1990)","url":"https://paracausaltelemetry.com/outbreaks/#ambulance"},{"@type":"ListItem","position":4,"name":"Casino (1991)","url":"https://paracausaltelemetry.com/outbreaks/#casino"},{"@type":"ListItem","position":5,"name":"Happy99 (1999)","url":"https://paracausaltelemetry.com/outbreaks/#happy99"},{"@type":"ListItem","position":6,"name":"ILOVEYOU (2000)","url":"https://paracausaltelemetry.com/outbreaks/#iloveyou"},{"@type":"ListItem","position":7,"name":"SQL Slammer (2003)","url":"https://paracausaltelemetry.com/outbreaks/#sql-slammer"},{"@type":"ListItem","position":8,"name":"Blaster (2003)","url":"https://paracausaltelemetry.com/outbreaks/#blaster"},{"@type":"ListItem","position":9,"name":"Stuxnet (2010)","url":"https://paracausaltelemetry.com/outbreaks/#stuxnet"},{"@type":"ListItem","position":10,"name":"Industroyer (2016)","url":"https://paracausaltelemetry.com/outbreaks/#industroyer"},{"@type":"ListItem","position":11,"name":"WannaCry (2017)","url":"https://paracausaltelemetry.com/outbreaks/#wannacry"},{"@type":"ListItem","position":12,"name":"NotPetya (2017)","url":"https://paracausaltelemetry.com/outbreaks/#notpetya"}]}}</script>
+  </head>
+  <body>
+    <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
+    <a class="skip-to-content" href="#outbreaks">Skip to the content</a>
+    <div class="page-shell">
+      <header class="site-header" data-site-header><a class="brand" href="/" aria-label="Back to home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="19" class="brand-radar-ring"></circle><circle cx="24" cy="24" r="11.5" class="brand-radar-ring brand-radar-ring-inner"></circle><path d="M24 5V43M5 24H43" class="brand-radar-grid"></path><g class="brand-radar-sweep"><rect class="brand-radar-trail" x="28" y="18.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="30.5" y="15.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="33" y="13.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="35.5" y="10.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="35.5" y="13.2" width="1.8" height="1.8" opacity="0.31"></rect><rect class="brand-radar-trail" x="33" y="15.7" width="1.8" height="1.8" opacity="0.21"></rect><rect class="brand-radar-trail" x="30.5" y="18.2" width="1.8" height="1.8" opacity="0.24"></rect><rect class="brand-radar-trail" x="38" y="13.2" width="1.8" height="1.8" opacity="0.33"></rect><rect class="brand-radar-trail" x="35.5" y="15.7" width="1.8" height="1.8" opacity="0.36"></rect><rect class="brand-radar-trail" x="33" y="18.2" width="1.8" height="1.8" opacity="0.22"></rect><rect class="brand-radar-trail" x="38" y="15.7" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="35.5" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="30.5" y="20.7" width="1.8" height="1.8" opacity="0.14"></rect><rect class="brand-radar-trail" x="38" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><path class="brand-radar-beam" d="M24 24L36.2 9.4"></path></g><circle cx="24" cy="24" r="2.6" class="brand-radar-core"></circle><circle cx="39" cy="20.5" r="2.8" class="brand-radar-blip"></circle></svg></span><span class="brand-copy"><strong id="brand-name">Paracausal Telemetry</strong><small id="brand-role">Outbreaks</small></span></a><a class="site-menu-toggle" href="#site-menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg></a><div class="header-actions" id="site-menu" data-site-menu><nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/talks/">Talks</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+      <main class="ob-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Outbreaks</span></nav>
+        <section class="page-hero ob-hero">
+          <div class="page-hero-card">
+            <canvas class="hero-dither" aria-hidden="true"></canvas>
+            <div class="page-hero-copy">
+              <p class="eyebrow">Malware museum</p>
+              <h1>Outbreaks<span class="signal-stop">.</span></h1>
+              <p>Twelve famous infections, redrawn. Set each one off, then stop it the way it was really stopped.</p>
+            </div>
+          </div>
+        </section>
+        <section class="ob" id="outbreaks" aria-label="Exhibits">
+          <nav class="ob-line" aria-label="Exhibits by year">
+            <ol><li><a href="#cascade" data-go="cascade" data-exhibit-link="cascade"><span class="ob-year">1987</span> <span class="ob-name">Cascade</span> <span class="ob-mark"></span></a></li><li><a href="#aids" data-go="aids" data-exhibit-link="aids"><span class="ob-year">1989</span> <span class="ob-name">AIDS disk</span> <span class="ob-mark"></span></a></li><li><a href="#ambulance" data-go="ambulance" data-exhibit-link="ambulance"><span class="ob-year">1990</span> <span class="ob-name">Ambulance</span> <span class="ob-mark"></span></a></li><li><a href="#casino" data-go="casino" data-exhibit-link="casino"><span class="ob-year">1991</span> <span class="ob-name">Casino</span> <span class="ob-mark"></span></a></li><li><a href="#happy99" data-go="happy99" data-exhibit-link="happy99"><span class="ob-year">1999</span> <span class="ob-name">Happy99</span> <span class="ob-mark"></span></a></li><li><a href="#iloveyou" data-go="iloveyou" data-exhibit-link="iloveyou"><span class="ob-year">2000</span> <span class="ob-name">ILOVEYOU</span> <span class="ob-mark"></span></a></li><li><a href="#sql-slammer" data-go="sql-slammer" data-exhibit-link="sql-slammer"><span class="ob-year">2003</span> <span class="ob-name">SQL Slammer</span> <span class="ob-mark"></span></a></li><li><a href="#blaster" data-go="blaster" data-exhibit-link="blaster"><span class="ob-year">2003</span> <span class="ob-name">Blaster</span> <span class="ob-mark"></span></a></li><li><a href="#stuxnet" data-go="stuxnet" data-exhibit-link="stuxnet"><span class="ob-year">2010</span> <span class="ob-name">Stuxnet</span> <span class="ob-mark"></span></a></li><li><a href="#industroyer" data-go="industroyer" data-exhibit-link="industroyer"><span class="ob-year">2016</span> <span class="ob-name">Industroyer</span> <span class="ob-mark"></span></a></li><li><a href="#wannacry" data-go="wannacry" data-exhibit-link="wannacry"><span class="ob-year">2017</span> <span class="ob-name">WannaCry</span> <span class="ob-mark"></span></a></li><li><a href="#notpetya" data-go="notpetya" data-exhibit-link="notpetya"><span class="ob-year">2017</span> <span class="ob-name">NotPetya</span> <span class="ob-mark"></span></a></li></ol>
+          </nav>
+          <div class="ob-room">
+            <div class="ob-view">
+              <p class="ob-said" id="ob-said" role="status"></p>
+              <div class="ob-buttons" id="ob-buttons" role="group" aria-label="This exhibit"></div>
+              <div class="ob-bezel"><canvas id="ob-screen" width="1280" height="1000" role="img" aria-label="A DOS screen full of text. When the virus wakes, letters fall one at a time and pile up along the bottom."></canvas></div>
+            </div>
+            <div class="ob-labels">
+            <article class="ob-exhibit" id="cascade" data-screen="A DOS screen full of text. When the virus wakes, letters fall one at a time and pile up along the bottom." aria-labelledby="cascade-name">
+              <p class="ob-when">DOS virus, 1987</p>
+              <h2 id="cascade-name">Cascade</h2>
+              <p class="ob-summary">It made the letters on your screen fall into a heap.</p>
+              <p>The falling letters were probably copied from a joke program. The clever part was underneath: Cascade scrambled its own code so that each copy looked different, one of the first viruses to hide that way. It added 1,701 or 1,704 bytes to every program it infected.</p>
+              <h3>How it spread</h3>
+              <p>On borrowed floppy disks, inside .COM programs. The author tried to make it skip real IBM computers, but the check had a mistake in it and it infected those too.</p>
+              <h3>What stopped it</h3>
+              <p>People noticed programs that had grown, and scanners learned to find the short part of the code that could not be scrambled. IBM wrote its own antivirus software in response.</p>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.f-secure.com/v-descs/cascade.shtml" target="_blank" rel="noopener noreferrer">F-Secure: Cascade</a></li><li><a href="https://en.wikipedia.org/wiki/Cascade_(computer_virus)" target="_blank" rel="noopener noreferrer">Wikipedia: Cascade</a></li><li><a href="https://www.virusbulletin.com/uploads/pdf/magazine/1991/199103.pdf" target="_blank" rel="noopener noreferrer">Virus Bulletin, March 1991</a></li></ul></details>
+              <a class="ob-next" href="#aids" data-go="aids"><span>Next</span> AIDS disk, 1989</a>
+            </article>
+            <article class="ob-exhibit" id="aids" data-screen="A list of files on a DOS computer beside a counter of restarts. At 90 the file names turn to nonsense and a red panel asks for money." aria-labelledby="aids-name">
+              <p class="ob-when">The first ransomware, 1989</p>
+              <h2 id="aids-name">AIDS disk</h2>
+              <p class="ob-summary">A free health program that locked your files and asked for money by post.</p>
+              <p>About 20,000 floppy disks went out by post, marked as information about AIDS. The program worked, and its small print said you had to pay for it. After about 90 restarts it scrambled every file name and asked for US$189, sent to a post office box in Panama.</p>
+              <h3>How it spread</h3>
+              <p>By post, to names on mailing lists. It could not copy itself, so every victim had put the disk in themselves.</p>
+              <h3>What stopped it</h3>
+              <p>The files were never encrypted, only their names, and always with the same table. A researcher took it apart and gave away a tool that put every name back. The man who sent the disks was arrested, then found unfit to stand trial.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/observer/?id=attack-ransomware">Ransomware in Observer</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.virusbulletin.com/uploads/pdf/magazine/1990/199001.pdf" target="_blank" rel="noopener noreferrer">Virus Bulletin, January 1990</a></li><li><a href="https://en.wikipedia.org/wiki/AIDS_(Trojan_horse)" target="_blank" rel="noopener noreferrer">Wikipedia: AIDS (Trojan horse)</a></li></ul></details>
+              <a class="ob-next" href="#ambulance" data-go="ambulance"><span>Next</span> Ambulance, 1990</a>
+            </article>
+            <article class="ob-exhibit" id="ambulance" data-screen="A DOS file list with a road underneath. Each time a program runs, an ambulance drives across and one more file grows by 796 bytes." aria-labelledby="ambulance-name">
+              <p class="ob-when">DOS virus, 1990</p>
+              <h2 id="ambulance-name">Ambulance</h2>
+              <p class="ob-summary">An ambulance drove across your screen with its siren on.</p>
+              <p>First found in Germany in June 1990. It did no damage on purpose. It copied itself, and now and then it showed off. Many early viruses were like this, written to be noticed rather than to steal.</p>
+              <h3>How it spread</h3>
+              <p>Inside .COM programs. It only worked while an infected program was starting, and it always left the first .COM file in a folder alone.</p>
+              <h3>What stopped it</h3>
+              <p>It was easy to spot: the files were bigger and it announced itself. Deleting them and copying clean ones from the original disks was enough.</p>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://en.wikipedia.org/wiki/Ambulance_(computer_virus)" target="_blank" rel="noopener noreferrer">Wikipedia: Ambulance</a></li></ul></details>
+              <a class="ob-next" href="#casino" data-go="casino"><span>Next</span> Casino, 1991</a>
+            </article>
+            <article class="ob-exhibit" id="casino" data-screen="A slot machine drawn in text, with three reels and five credits." aria-labelledby="casino-name">
+              <p class="ob-when">DOS virus, 1991</p>
+              <h2 id="casino-name">Casino</h2>
+              <p class="ob-summary">It wiped your disk&#39;s index, then let you gamble to get it back.</p>
+              <p>On the 15th of January, April or August it wiped the part of the disk that says where every file is, and kept the only copy in memory. Then it offered a game. Three pound signs put your disk back. Switching off lost everything. The odds on this page are ours.</p>
+              <h3>How it spread</h3>
+              <p>Inside .COM programs, while it stayed in memory. It also hid the extra size of the files it had infected.</p>
+              <h3>What stopped it</h3>
+              <p>Finding it before the date came round. Scanners learned its pattern, and infected files could be deleted and replaced. After the date, a backup was the only sure way back.</p>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.virusbulletin.com/uploads/pdf/magazine/1991/199103.pdf" target="_blank" rel="noopener noreferrer">Virus Bulletin, March 1991</a></li><li><a href="https://en.wikipedia.org/wiki/Casino_(computer_virus)" target="_blank" rel="noopener noreferrer">Wikipedia: Casino</a></li></ul></details>
+              <a class="ob-next" href="#happy99" data-go="happy99"><span>Next</span> Happy99, 1999</a>
+            </article>
+            <article class="ob-exhibit" id="happy99" data-screen="Fireworks in a window, above a list of sent emails. Each email you send is followed by one from the worm." aria-labelledby="happy99-name">
+              <p class="ob-when">Email worm, 1999</p>
+              <h2 id="happy99-name">Happy99</h2>
+              <p class="ob-summary">New year fireworks that followed every email you sent.</p>
+              <p>It arrived in January 1999, as an attachment from someone you knew. Opening it played fireworks. After that, each email you sent was followed by a second one, from you, holding only the worm. It has been called the first modern worm.</p>
+              <h3>How it spread</h3>
+              <p>By email and newsgroups. It changed WSOCK32.DLL, the file Windows used to go online, and watched for messages going out.</p>
+              <h3>What stopped it</h3>
+              <p>Antivirus updates and free fixes. One researcher&#39;s fix was downloaded about a million times. If WSOCK32.DLL was set to read-only, the worm could not change it at all.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/observer/?id=port-25">Port 25 in Observer</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.f-secure.com/v-descs/ska.shtml" target="_blank" rel="noopener noreferrer">F-Secure: Ska</a></li><li><a href="https://en.wikipedia.org/wiki/Happy99" target="_blank" rel="noopener noreferrer">Wikipedia: Happy99</a></li></ul></details>
+              <a class="ob-next" href="#iloveyou" data-go="iloveyou"><span>Next</span> ILOVEYOU, 2000</a>
+            </article>
+            <article class="ob-exhibit" id="iloveyou" data-screen="An email inbox with one love letter in it. Once opened, the inbox fills with copies and the pictures below are replaced." aria-labelledby="iloveyou-name">
+              <p class="ob-when">Email worm, 2000</p>
+              <h2 id="iloveyou-name">ILOVEYOU</h2>
+              <p class="ob-summary">A love letter that emailed itself to everyone you knew.</p>
+              <p>It spread around the world in a day. It wrote over pictures and scripts with copies of itself, and hid music files. One US health agency counted seven million copies in its email. Estimates of the damage ran from US$100 million to over US$10 billion.</p>
+              <h3>How it spread</h3>
+              <p>It emailed everyone in your address book, so it always came from someone you knew. Windows hid the end of the file name, so a script looked like a text file.</p>
+              <h3>What stopped it</h3>
+              <p>Antivirus updates, email filters and, in some places, turning email off. New versions with other subject lines got past the first filters. Its author was never convicted: the Philippines had no law against it until a month later.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/observer/?id=attack-phishing">Phishing in Observer</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-00-181/html/GAOREPORTS-T-AIMD-00-181.htm" target="_blank" rel="noopener noreferrer">US General Accounting Office, May 2000</a></li><li><a href="https://en.wikipedia.org/wiki/ILOVEYOU" target="_blank" rel="noopener noreferrer">Wikipedia: ILOVEYOU</a></li></ul></details>
+              <a class="ob-next" href="#sql-slammer" data-go="sql-slammer"><span>Next</span> SQL Slammer, 2003</a>
+            </article>
+            <article class="ob-exhibit" id="sql-slammer" data-screen="A field of 75,000 pixels, one for each server that was open to the worm. They light up as it spreads, doubling every 8.5 seconds." aria-labelledby="sql-slammer-name">
+              <p class="ob-when">Network worm, 2003</p>
+              <h2 id="sql-slammer-name">SQL Slammer</h2>
+              <p class="ob-summary">It reached most of the servers it could in ten minutes.</p>
+              <p>At least 75,000 servers caught it, and over nine in ten of those open to it fell within ten minutes. It did nothing but copy itself. That was enough to stop cash machines, cancel flights and slow the internet. The spread here is a model built from the measured speed.</p>
+              <h3>How it spread</h3>
+              <p>The whole worm was 376 bytes, small enough for one packet to UDP port 1434. It sent that packet to random addresses as fast as the network allowed.</p>
+              <h3>What stopped it</h3>
+              <p>Within an hour, many networks were blocking the port. It lived only in memory, so a restart cleared it, and Microsoft&#39;s patch kept it out. That patch was six months old.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/observer/?id=port-1434">Port 1434 in Observer</a></li><li><a href="/watchfloor/?cve=CVE-2002-0649">CVE-2002-0649 in Watchfloor</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.caida.org/catalog/papers/2003_sapphire/" target="_blank" rel="noopener noreferrer">CAIDA: The Spread of the Sapphire/Slammer Worm</a></li><li><a href="https://en.wikipedia.org/wiki/SQL_Slammer" target="_blank" rel="noopener noreferrer">Wikipedia: SQL Slammer</a></li></ul></details>
+              <a class="ob-next" href="#blaster" data-go="blaster"><span>Next</span> Blaster, 2003</a>
+            </article>
+            <article class="ob-exhibit" id="blaster" data-screen="A Windows desktop from 2003 with a shutdown window counting down from 60 seconds." aria-labelledby="blaster-name">
+              <p class="ob-when">Network worm, 2003</p>
+              <h2 id="blaster-name">Blaster</h2>
+              <p class="ob-summary">Windows gave you 60 seconds, then restarted.</p>
+              <p>In August 2003, home computers began restarting on their own. The worm crashed a part of Windows that everything else needs, and Windows answered with a 60-second countdown. A few minutes after starting again, it could do the same thing once more.</p>
+              <h3>How it spread</h3>
+              <p>Over the network, through TCP port 135. Nobody had to click anything. A Windows computer with no firewall only had to be online.</p>
+              <h3>What stopped it</h3>
+              <p>A firewall and the patch from July. Internet providers blocked the port. The worm was also meant to flood windowsupdate.com, but Microsoft did not need that address and took it down first.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/observer/?id=port-135">Port 135 in Observer</a></li><li><a href="/watchfloor/?cve=CVE-2003-0352">CVE-2003-0352 in Watchfloor</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://support.microsoft.com/kb/826955" target="_blank" rel="noopener noreferrer">Microsoft: Blaster virus alert</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/shutdown" target="_blank" rel="noopener noreferrer">Microsoft: the shutdown command</a></li><li><a href="https://en.wikipedia.org/wiki/Blaster_(computer_worm)" target="_blank" rel="noopener noreferrer">Wikipedia: Blaster</a></li></ul></details>
+              <a class="ob-next" href="#stuxnet" data-go="stuxnet"><span>Next</span> Stuxnet, 2010</a>
+            </article>
+            <article class="ob-exhibit" id="stuxnet" data-screen="A row of centrifuges above two graphs. The control room graph is flat. The graph of the real rotor speed is covered until you check it." aria-labelledby="stuxnet-name">
+              <p class="ob-when">Sabotage worm, 2010</p>
+              <h2 id="stuxnet-name">Stuxnet</h2>
+              <p class="ob-summary">It broke machines while the screens said all was well.</p>
+              <p>It was built for one target: the machines that enrich uranium at Natanz in Iran. It spun them at 1,410 Hz instead of 1,064 for 15 minutes, waited 27 days, then slowed them almost to a stop. Iran replaced about 1,000 of them around that time.</p>
+              <h3>How it spread</h3>
+              <p>On USB sticks, because the plant was not online. It used four flaws that nobody had fixed. On a computer without the right controllers it did no harm, and only looked for the next one.</p>
+              <h3>What stopped it</h3>
+              <p>It spread further than it was meant to, and an antivirus firm in Belarus found it in June 2010. Patches followed. It was also built to stop spreading on 24 June 2012.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/watchfloor/?cve=CVE-2010-2568">CVE-2010-2568 in Watchfloor</a></li><li><a href="/observer/?id=port-102">Port 102 in Observer</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.cs.umd.edu/class/fall2023/cmsc614/papers/stuxnet-dossier.pdf" target="_blank" rel="noopener noreferrer">Symantec: W32.Stuxnet Dossier</a></li><li><a href="https://isis-online.org/uploads/isis-reports/documents/stuxnet_FEP_22Dec2010.pdf" target="_blank" rel="noopener noreferrer">ISIS: Did Stuxnet take out 1,000 centrifuges?</a></li><li><a href="https://attack.mitre.org/software/S0603/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK: Stuxnet</a></li></ul></details>
+              <a class="ob-next" href="#industroyer" data-go="industroyer"><span>Next</span> Industroyer, 2016</a>
+            </article>
+            <article class="ob-exhibit" id="industroyer" data-screen="A city at night above a row of circuit breakers. As each breaker opens, the windows above it go dark." aria-labelledby="industroyer-name">
+              <p class="ob-when">Power grid malware, 2016</p>
+              <h2 id="industroyer-name">Industroyer</h2>
+              <p class="ob-summary">It switched off part of Kyiv, one breaker at a time.</p>
+              <p>Just before midnight on 17 December 2016, a substation north of Kyiv switched itself off. About a fifth of the city lost power. A year earlier, attackers had opened breakers by taking over the operators&#39; screens. This time the malware did it alone, in the grid&#39;s own languages.</p>
+              <h3>How it spread</h3>
+              <p>It did not. The attackers had been inside the network for months, and put it where they wanted it.</p>
+              <h3>What stopped it</h3>
+              <p>Engineers closed the breakers by hand, and power was back in just over an hour. The attackers seem to have wanted lasting damage, and did not get it.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/threat-actors/sandworm-team/">Sandworm, the group behind it</a></li><li><a href="/observer/?id=port-2404">Port 2404 in Observer</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/" target="_blank" rel="noopener noreferrer">ESET: Industroyer</a></li><li><a href="https://pylos.co/wp-content/uploads/2021/02/CRASHOVERRIDE.pdf" target="_blank" rel="noopener noreferrer">Dragos: CRASHOVERRIDE reassessed</a></li><li><a href="https://attack.mitre.org/campaigns/C0025/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK: 2016 Ukraine attack</a></li></ul></details>
+              <a class="ob-next" href="#wannacry" data-go="wannacry"><span>Next</span> WannaCry, 2017</a>
+            </article>
+            <article class="ob-exhibit" id="wannacry" data-screen="A red ransom window with two countdowns, above a grid of other computers that are locked one after another." aria-labelledby="wannacry-name">
+              <p class="ob-when">Ransomware worm, 2017</p>
+              <h2 id="wannacry-name">WannaCry</h2>
+              <p class="ob-summary">Ransomware that spread by itself, and shut hospitals out of their computers.</p>
+              <p>In one day it hit computers in about 150 countries. In England it disrupted at least 81 of 236 NHS trusts, and thousands of appointments and operations were cancelled. It asked for US$300, then US$600 after three days.</p>
+              <h3>How it spread</h3>
+              <p>Over the network, through a flaw in Windows file sharing on TCP port 445. The attack code had been stolen from the US National Security Agency and leaked. The patch was two months old.</p>
+              <h3>What stopped it</h3>
+              <p>Each copy looked for a certain web address, and quit if it answered. A British researcher saw that the address was free and registered it. The spreading stopped that afternoon.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/observer/?id=port-445">Port 445 in Observer</a></li><li><a href="/watchfloor/?cve=CVE-2017-0144">CVE-2017-0144 in Watchfloor</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/" target="_blank" rel="noopener noreferrer">National Audit Office: WannaCry and the NHS</a></li><li><a href="https://en.wikipedia.org/wiki/WannaCry_ransomware_attack" target="_blank" rel="noopener noreferrer">Wikipedia: WannaCry</a></li></ul></details>
+              <a class="ob-next" href="#notpetya" data-go="notpetya"><span>Next</span> NotPetya, 2017</a>
+            </article>
+            <article class="ob-exhibit" id="notpetya" data-screen="A fake disk check with a progress bar and a warning not to turn the computer off." aria-labelledby="notpetya-name">
+              <p class="ob-when">Wiper, 2017</p>
+              <h2 id="notpetya-name">NotPetya</h2>
+              <p class="ob-summary">It looked like ransomware, but there was no way to pay your way out.</p>
+              <p>It was aimed at Ukraine and spread around the world. The White House put the damage at more than US$10 billion. The shipping firm Maersk rebuilt 4,000 servers and 45,000 PCs in ten days, with help from one server in Ghana that a power cut had kept offline.</p>
+              <h3>How it spread</h3>
+              <p>In an update for the accounting software most Ukrainian firms use. Inside a network it used stolen passwords, Windows&#39; own admin tools and the same flaw as WannaCry.</p>
+              <h3>What stopped it</h3>
+              <p>Nothing stopped it everywhere at once. Firms pulled out network cables. The disk check was fake, and switching off while it was on screen could save files. Paying could not: the code it gave you matched no key.</p>
+              <ul class="ob-links" aria-label="On this site"><li><a href="/threat-actors/sandworm-team/">Sandworm, the group behind it</a></li><li><a href="/observer/?id=attack-supply-chain-compromise">Supply chain attacks in Observer</a></li></ul>
+              <details class="ob-sources"><summary>Sources</summary><ul><li><a href="https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware" target="_blank" rel="noopener noreferrer">CISA: Petya ransomware</a></li><li><a href="https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/" target="_blank" rel="noopener noreferrer">Wired: the untold story of NotPetya</a></li><li><a href="https://www.bleepingcomputer.com/news/security/petya-ransomware-outbreak-originated-in-ukraine-via-tainted-accounting-software/" target="_blank" rel="noopener noreferrer">BleepingComputer: the fake disk check</a></li></ul></details>
+              <a class="ob-next" href="#cascade" data-go="cascade"><span>Back to the start</span> Cascade, 1987</a>
+            </article>
+            </div>
+          </div>
+          <noscript><p>The exhibits need JavaScript to run. The stories do not.</p></noscript>
+        </section>
+        <section class="ob-about" aria-labelledby="ob-about-title">
+          <h2 id="ob-about-title">Nothing here is malware</h2>
+          <p>Every screen is a new drawing of what people saw. None of it holds any of the original code, and it cannot touch your files or your network. The wording on the screens is ours. Which ones you have stopped is saved in this browser: <span id="ob-count">0 of 12 stopped</span>.</p>
+          <p>To see the real thing, with the harmful parts taken out, visit the <a href="https://archive.org/details/malwaremuseum" target="_blank" rel="noopener noreferrer">Malware Museum</a> at the Internet Archive.</p>
+        </section>
+      </main>
+      <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
+    </div>
+    <script type="module" src="/outbreaks/outbreaks-page.js?v=ob1"></script>
+  </body>
+</html>

@@ -10,13 +10,14 @@ export const commandItems = [
   { label: "Operation Heatmap", detail: "OSINT exercise: find one person from what they post, then expose the crew behind them", href: "/activity/", terms: ["heatmap", "osint", "exercise", "geolocation", "investigation", "game"] },
   { label: "Observer", detail: "Multi-domain operational lookup for endpoint, identity, network, cloud and DFIR", href: "/observer/", terms: ["observer", "ports", "events", "techniques", "services"] },
   { label: "Watchfloor", detail: "Vulnerabilities under attack, new critical CVEs and threat reports, refreshed through the day. Looks up any CVE", href: "/watchfloor/", terms: ["watchfloor", "cve", "cves", "vulnerabilities", "kev", "exploited", "threat intel", "cti", "news", "epss", "cvss", "patch"] },
+  { label: "Outbreaks", detail: "A malware museum: set off twelve famous infections, then stop each one the way it was really stopped", href: "/outbreaks/", terms: ["outbreaks", "malware museum", "museum", "virus", "viruses", "worm", "ransomware", "history", "retro"] },
   { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
   { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" }
 ];
 
 // writeups and talk slides carry "words": the distinctive words of their
 // text, so a search for a tool or technique finds the page that uses it
-const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json"];
+const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json"];
 const LIMIT = 9;
 const PER_SECTION = 4;
 

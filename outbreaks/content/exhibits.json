@@ -1,0 +1,124 @@
+{
+  "exhibits": [
+    {
+      "id": "cascade", "name": "Cascade", "year": 1987, "kind": "DOS virus",
+      "summary": "It made the letters on your screen fall into a heap.",
+      "screen": "A DOS screen full of text. When the virus wakes, letters fall one at a time and pile up along the bottom.",
+      "story": ["The falling letters were probably copied from a joke program. The clever part was underneath: Cascade scrambled its own code so that each copy looked different, one of the first viruses to hide that way. It added 1,701 or 1,704 bytes to every program it infected."],
+      "spread": "On borrowed floppy disks, inside .COM programs. The author tried to make it skip real IBM computers, but the check had a mistake in it and it infected those too.",
+      "stopped": "People noticed programs that had grown, and scanners learned to find the short part of the code that could not be scrambled. IBM wrote its own antivirus software in response.",
+      "links": [],
+      "sources": [["F-Secure: Cascade", "https://www.f-secure.com/v-descs/cascade.shtml"], ["Wikipedia: Cascade", "https://en.wikipedia.org/wiki/Cascade_(computer_virus)"], ["Virus Bulletin, March 1991", "https://www.virusbulletin.com/uploads/pdf/magazine/1991/199103.pdf"]]
+    },
+    {
+      "id": "aids", "name": "AIDS disk", "year": 1989, "kind": "The first ransomware",
+      "summary": "A free health program that locked your files and asked for money by post.",
+      "screen": "A list of files on a DOS computer beside a counter of restarts. At 90 the file names turn to nonsense and a red panel asks for money.",
+      "story": ["About 20,000 floppy disks went out by post, marked as information about AIDS. The program worked, and its small print said you had to pay for it. After about 90 restarts it scrambled every file name and asked for US$189, sent to a post office box in Panama."],
+      "spread": "By post, to names on mailing lists. It could not copy itself, so every victim had put the disk in themselves.",
+      "stopped": "The files were never encrypted, only their names, and always with the same table. A researcher took it apart and gave away a tool that put every name back. The man who sent the disks was arrested, then found unfit to stand trial.",
+      "links": [["Ransomware in Observer", "/observer/?id=attack-ransomware"]],
+      "sources": [["Virus Bulletin, January 1990", "https://www.virusbulletin.com/uploads/pdf/magazine/1990/199001.pdf"], ["Wikipedia: AIDS (Trojan horse)", "https://en.wikipedia.org/wiki/AIDS_(Trojan_horse)"]]
+    },
+    {
+      "id": "ambulance", "name": "Ambulance", "year": 1990, "kind": "DOS virus",
+      "summary": "An ambulance drove across your screen with its siren on.",
+      "screen": "A DOS file list with a road underneath. Each time a program runs, an ambulance drives across and one more file grows by 796 bytes.",
+      "story": ["First found in Germany in June 1990. It did no damage on purpose. It copied itself, and now and then it showed off. Many early viruses were like this, written to be noticed rather than to steal."],
+      "spread": "Inside .COM programs. It only worked while an infected program was starting, and it always left the first .COM file in a folder alone.",
+      "stopped": "It was easy to spot: the files were bigger and it announced itself. Deleting them and copying clean ones from the original disks was enough.",
+      "links": [],
+      "sources": [["Wikipedia: Ambulance", "https://en.wikipedia.org/wiki/Ambulance_(computer_virus)"]]
+    },
+    {
+      "id": "casino", "name": "Casino", "year": 1991, "kind": "DOS virus",
+      "summary": "It wiped your disk's index, then let you gamble to get it back.",
+      "screen": "A slot machine drawn in text, with three reels and five credits.",
+      "story": ["On the 15th of January, April or August it wiped the part of the disk that says where every file is, and kept the only copy in memory. Then it offered a game. Three pound signs put your disk back. Switching off lost everything. The odds on this page are ours."],
+      "spread": "Inside .COM programs, while it stayed in memory. It also hid the extra size of the files it had infected.",
+      "stopped": "Finding it before the date came round. Scanners learned its pattern, and infected files could be deleted and replaced. After the date, a backup was the only sure way back.",
+      "links": [],
+      "sources": [["Virus Bulletin, March 1991", "https://www.virusbulletin.com/uploads/pdf/magazine/1991/199103.pdf"], ["Wikipedia: Casino", "https://en.wikipedia.org/wiki/Casino_(computer_virus)"]]
+    },
+    {
+      "id": "happy99", "name": "Happy99", "year": 1999, "kind": "Email worm",
+      "summary": "New year fireworks that followed every email you sent.",
+      "screen": "Fireworks in a window, above a list of sent emails. Each email you send is followed by one from the worm.",
+      "story": ["It arrived in January 1999, as an attachment from someone you knew. Opening it played fireworks. After that, each email you sent was followed by a second one, from you, holding only the worm. It has been called the first modern worm."],
+      "spread": "By email and newsgroups. It changed WSOCK32.DLL, the file Windows used to go online, and watched for messages going out.",
+      "stopped": "Antivirus updates and free fixes. One researcher's fix was downloaded about a million times. If WSOCK32.DLL was set to read-only, the worm could not change it at all.",
+      "links": [["Port 25 in Observer", "/observer/?id=port-25"]],
+      "sources": [["F-Secure: Ska", "https://www.f-secure.com/v-descs/ska.shtml"], ["Wikipedia: Happy99", "https://en.wikipedia.org/wiki/Happy99"]]
+    },
+    {
+      "id": "iloveyou", "name": "ILOVEYOU", "year": 2000, "kind": "Email worm",
+      "summary": "A love letter that emailed itself to everyone you knew.",
+      "screen": "An email inbox with one love letter in it. Once opened, the inbox fills with copies and the pictures below are replaced.",
+      "story": ["It spread around the world in a day. It wrote over pictures and scripts with copies of itself, and hid music files. One US health agency counted seven million copies in its email. Estimates of the damage ran from US$100 million to over US$10 billion."],
+      "spread": "It emailed everyone in your address book, so it always came from someone you knew. Windows hid the end of the file name, so a script looked like a text file.",
+      "stopped": "Antivirus updates, email filters and, in some places, turning email off. New versions with other subject lines got past the first filters. Its author was never convicted: the Philippines had no law against it until a month later.",
+      "links": [["Phishing in Observer", "/observer/?id=attack-phishing"]],
+      "sources": [["US General Accounting Office, May 2000", "https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-00-181/html/GAOREPORTS-T-AIMD-00-181.htm"], ["Wikipedia: ILOVEYOU", "https://en.wikipedia.org/wiki/ILOVEYOU"]]
+    },
+    {
+      "id": "sql-slammer", "name": "SQL Slammer", "year": 2003, "kind": "Network worm",
+      "summary": "It reached most of the servers it could in ten minutes.",
+      "screen": "A field of 75,000 pixels, one for each server that was open to the worm. They light up as it spreads, doubling every 8.5 seconds.",
+      "story": ["At least 75,000 servers caught it, and over nine in ten of those open to it fell within ten minutes. It did nothing but copy itself. That was enough to stop cash machines, cancel flights and slow the internet. The spread here is a model built from the measured speed."],
+      "spread": "The whole worm was 376 bytes, small enough for one packet to UDP port 1434. It sent that packet to random addresses as fast as the network allowed.",
+      "stopped": "Within an hour, many networks were blocking the port. It lived only in memory, so a restart cleared it, and Microsoft's patch kept it out. That patch was six months old.",
+      "links": [["Port 1434 in Observer", "/observer/?id=port-1434"], ["CVE-2002-0649 in Watchfloor", "/watchfloor/?cve=CVE-2002-0649"]],
+      "sources": [["CAIDA: The Spread of the Sapphire/Slammer Worm", "https://www.caida.org/catalog/papers/2003_sapphire/"], ["Wikipedia: SQL Slammer", "https://en.wikipedia.org/wiki/SQL_Slammer"]]
+    },
+    {
+      "id": "blaster", "name": "Blaster", "year": 2003, "kind": "Network worm",
+      "summary": "Windows gave you 60 seconds, then restarted.",
+      "screen": "A Windows desktop from 2003 with a shutdown window counting down from 60 seconds.",
+      "story": ["In August 2003, home computers began restarting on their own. The worm crashed a part of Windows that everything else needs, and Windows answered with a 60-second countdown. A few minutes after starting again, it could do the same thing once more."],
+      "spread": "Over the network, through TCP port 135. Nobody had to click anything. A Windows computer with no firewall only had to be online.",
+      "stopped": "A firewall and the patch from July. Internet providers blocked the port. The worm was also meant to flood windowsupdate.com, but Microsoft did not need that address and took it down first.",
+      "links": [["Port 135 in Observer", "/observer/?id=port-135"], ["CVE-2003-0352 in Watchfloor", "/watchfloor/?cve=CVE-2003-0352"]],
+      "sources": [["Microsoft: Blaster virus alert", "https://support.microsoft.com/kb/826955"], ["Microsoft: the shutdown command", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/shutdown"], ["Wikipedia: Blaster", "https://en.wikipedia.org/wiki/Blaster_(computer_worm)"]]
+    },
+    {
+      "id": "stuxnet", "name": "Stuxnet", "year": 2010, "kind": "Sabotage worm",
+      "summary": "It broke machines while the screens said all was well.",
+      "screen": "A row of centrifuges above two graphs. The control room graph is flat. The graph of the real rotor speed is covered until you check it.",
+      "story": ["It was built for one target: the machines that enrich uranium at Natanz in Iran. It spun them at 1,410 Hz instead of 1,064 for 15 minutes, waited 27 days, then slowed them almost to a stop. Iran replaced about 1,000 of them around that time."],
+      "spread": "On USB sticks, because the plant was not online. It used four flaws that nobody had fixed. On a computer without the right controllers it did no harm, and only looked for the next one.",
+      "stopped": "It spread further than it was meant to, and an antivirus firm in Belarus found it in June 2010. Patches followed. It was also built to stop spreading on 24 June 2012.",
+      "links": [["CVE-2010-2568 in Watchfloor", "/watchfloor/?cve=CVE-2010-2568"], ["Port 102 in Observer", "/observer/?id=port-102"]],
+      "sources": [["Symantec: W32.Stuxnet Dossier", "https://www.cs.umd.edu/class/fall2023/cmsc614/papers/stuxnet-dossier.pdf"], ["ISIS: Did Stuxnet take out 1,000 centrifuges?", "https://isis-online.org/uploads/isis-reports/documents/stuxnet_FEP_22Dec2010.pdf"], ["MITRE ATT&CK: Stuxnet", "https://attack.mitre.org/software/S0603/"]]
+    },
+    {
+      "id": "industroyer", "name": "Industroyer", "year": 2016, "kind": "Power grid malware",
+      "summary": "It switched off part of Kyiv, one breaker at a time.",
+      "screen": "A city at night above a row of circuit breakers. As each breaker opens, the windows above it go dark.",
+      "story": ["Just before midnight on 17 December 2016, a substation north of Kyiv switched itself off. About a fifth of the city lost power. A year earlier, attackers had opened breakers by taking over the operators' screens. This time the malware did it alone, in the grid's own languages."],
+      "spread": "It did not. The attackers had been inside the network for months, and put it where they wanted it.",
+      "stopped": "Engineers closed the breakers by hand, and power was back in just over an hour. The attackers seem to have wanted lasting damage, and did not get it.",
+      "links": [["Sandworm, the group behind it", "/threat-actors/sandworm-team/"], ["Port 2404 in Observer", "/observer/?id=port-2404"]],
+      "sources": [["ESET: Industroyer", "https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/"], ["Dragos: CRASHOVERRIDE reassessed", "https://pylos.co/wp-content/uploads/2021/02/CRASHOVERRIDE.pdf"], ["MITRE ATT&CK: 2016 Ukraine attack", "https://attack.mitre.org/campaigns/C0025/"]]
+    },
+    {
+      "id": "wannacry", "name": "WannaCry", "year": 2017, "kind": "Ransomware worm",
+      "summary": "Ransomware that spread by itself, and shut hospitals out of their computers.",
+      "screen": "A red ransom window with two countdowns, above a grid of other computers that are locked one after another.",
+      "story": ["In one day it hit computers in about 150 countries. In England it disrupted at least 81 of 236 NHS trusts, and thousands of appointments and operations were cancelled. It asked for US$300, then US$600 after three days."],
+      "spread": "Over the network, through a flaw in Windows file sharing on TCP port 445. The attack code had been stolen from the US National Security Agency and leaked. The patch was two months old.",
+      "stopped": "Each copy looked for a certain web address, and quit if it answered. A British researcher saw that the address was free and registered it. The spreading stopped that afternoon.",
+      "links": [["Port 445 in Observer", "/observer/?id=port-445"], ["CVE-2017-0144 in Watchfloor", "/watchfloor/?cve=CVE-2017-0144"]],
+      "sources": [["National Audit Office: WannaCry and the NHS", "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/"], ["Wikipedia: WannaCry", "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack"]]
+    },
+    {
+      "id": "notpetya", "name": "NotPetya", "year": 2017, "kind": "Wiper",
+      "summary": "It looked like ransomware, but there was no way to pay your way out.",
+      "screen": "A fake disk check with a progress bar and a warning not to turn the computer off.",
+      "story": ["It was aimed at Ukraine and spread around the world. The White House put the damage at more than US$10 billion. The shipping firm Maersk rebuilt 4,000 servers and 45,000 PCs in ten days, with help from one server in Ghana that a power cut had kept offline."],
+      "spread": "In an update for the accounting software most Ukrainian firms use. Inside a network it used stolen passwords, Windows' own admin tools and the same flaw as WannaCry.",
+      "stopped": "Nothing stopped it everywhere at once. Firms pulled out network cables. The disk check was fake, and switching off while it was on screen could save files. Paying could not: the code it gave you matched no key.",
+      "links": [["Sandworm, the group behind it", "/threat-actors/sandworm-team/"], ["Supply chain attacks in Observer", "/observer/?id=attack-supply-chain-compromise"]],
+      "sources": [["CISA: Petya ransomware", "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware"], ["Wired: the untold story of NotPetya", "https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/"], ["BleepingComputer: the fake disk check", "https://www.bleepingcomputer.com/news/security/petya-ransomware-outbreak-originated-in-ukraine-via-tainted-accounting-software/"]]
+    }
+  ]
+}

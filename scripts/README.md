@@ -13,6 +13,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-cpts.mjs`: CPTS page and homepage stage cards
 - `build-breakpoint.mjs`: Breakpoint game, manual, levels and ports bingo (then run `node tests/breakpoint/run.mjs`)
 - `build-observer-index.mjs`: what Ctrl+K searches of Observer (after changing `observer/data/catalog.json`)
+- `build-outbreaks.mjs`: Outbreaks, the malware museum (then run `node tests/outbreaks/run.mjs`)
 - `build-watchfloor.mjs`: which pages mention each CVE, for Watchfloor (after changing a writeup, guide or dossier)
 - `build-content-index.mjs`: writeups, `feed.xml` and `sitemap.xml` (also every 6 hours)
 - `update-profiles.mjs`: profile cards on the Writeups page (`--fetch` runs daily)

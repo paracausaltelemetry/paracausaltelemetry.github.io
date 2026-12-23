@@ -1,7 +1,7 @@
 // The homepage launcher: one panel at a time, with progress read from what
-// Breakpoint and Operation Heatmap already save in this browser. The markup
+// Breakpoint, Operation Heatmap and Outbreaks already save in this browser. The markup
 // comes from scripts/lib/launcher.mjs and works as plain links without this.
-const DATA = "/breakpoint/launcher.json?v=bp8";
+const DATA = "/breakpoint/launcher.json?v=bp9";
 
 const read = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -40,6 +40,12 @@ const BINGO = [["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["exper
 const bingoProgress = (won) => {
   const next = BINGO.find(([id]) => !won[id]);
   return { done: BINGO.filter(([id]) => won[id]).length, total: BINGO.length, next: next && { title: next[1], href: `/breakpoint/bingo/#${next[0]}` } };
+};
+
+// The next outbreak is the first, by year, that has not been stopped.
+const outbreakProgress = (exhibits, stopped) => {
+  const next = exhibits.find(([id]) => !stopped.includes(id));
+  return { done: exhibits.filter(([id]) => stopped.includes(id)).length, total: exhibits.length, next: next && { title: next[1], href: `/outbreaks/#${next[0]}` } };
 };
 
 export function initLauncher() {
@@ -100,12 +106,15 @@ export function initLauncher() {
     const solved = saved.solved ?? {};
     const started = Object.keys(solved).length > 0;
     const heatmap = ["pt_heatmap_q", "pt_heatmap_q2", "pt_heatmap_q3", "pt_heatmap_matrix"].some((key) => read(key, null));
-    if (!data && !started && !heatmap) return null;
+    const saw = read("outbreaks:v1", {}).stopped;
+    const stopped = Array.isArray(saw) ? saw : [];
+    if (!data && !started && !heatmap && !stopped.length) return null;
     try { data ??= await (await fetch(DATA)).json(); } catch { return null; }
     for (const [id, levels] of Object.entries(data.tracks)) paint(id, trackProgress(levels, solved));
     const exercise = heatmapProgress(data.heatmap);
     paint("heatmap", exercise);
-    return started ? saved.track : exercise.done ? "heatmap" : null;
+    paint("outbreaks", outbreakProgress(data.outbreaks, stopped));
+    return started ? saved.track : exercise.done ? "heatmap" : stopped.length ? "outbreaks" : null;
   };
 
   select(tabs[0]);

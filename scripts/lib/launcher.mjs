@@ -1,5 +1,5 @@
 // The homepage launcher: Breakpoint's tracks, ports bingo, Operation Heatmap,
-// Watchfloor and Observer in one panel. build-breakpoint.mjs writes the markup into index.html and the
+// Outbreaks, Watchfloor and Observer in one panel. build-breakpoint.mjs writes the markup into index.html and the
 // level names js/launcher.js needs into breakpoint/launcher.json.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -15,15 +15,18 @@ export const heatmapParts = (root) => {
   return [...parts, { key: "pt_heatmap_matrix", title: "Assess", total: 1 }];
 };
 
-export const launcherData = (tracks, heatmap) => ({
+export const outbreakList = (root) => JSON.parse(readFileSync(resolve(root, "outbreaks/content/exhibits.json"), "utf8")).exhibits.map((e) => [e.id, e.name]);
+
+export const launcherData = (tracks, heatmap, outbreaks) => ({
   tracks: Object.fromEntries(tracks.map((t) => [t.id, t.levels.map((l) => [l.id, l.title])])),
-  heatmap
+  heatmap,
+  outbreaks
 });
 
 const progress = (total, unit) => `<div class="launch-bar" style="--n:${total}" aria-hidden="true"></div>
                 <p class="launch-status">${total} ${unit}</p>`;
 
-export const renderLauncher = (tracks, heatmap) => {
+export const renderLauncher = (tracks, heatmap, outbreaks) => {
   const items = ORDER.map((id) => {
     const t = tracks.find((track) => track.id === id);
     const unit = t.unit ? "steps" : "levels";
@@ -51,6 +54,11 @@ export const renderLauncher = (tracks, heatmap) => {
     blurb: "Find one person from what they post, then expose the crew behind them. Everyone in it is fictional.",
     body: `${progress(total, "tasks")}
                 <div class="launch-actions"><a class="action primary" data-go href="/activity/">Start</a></div>`
+  }, {
+    id: "outbreaks", name: "Outbreaks", unit: "outbreaks", count: `${outbreaks.length} outbreaks`, kicker: "Malware museum",
+    blurb: "Set off famous infections, from Cascade's falling letters to WannaCry, then stop each one the way it was really stopped.",
+    body: `${progress(outbreaks.length, "outbreaks")}
+                <div class="launch-actions"><a class="action primary" data-go href="/outbreaks/">Start</a></div>`
   }, {
     id: "watchfloor", name: "Watchfloor", unit: "", count: "live", kicker: "Threat intelligence",
     blurb: "Vulnerabilities under attack, new critical CVEs and the latest threat research, refreshed through the day.",
