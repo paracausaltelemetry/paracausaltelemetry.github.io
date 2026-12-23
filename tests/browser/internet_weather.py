@@ -389,7 +389,6 @@ def check_ways_in(browser: Browser) -> None:
     context = browser.new_context(viewport=DESKTOP)
     page = context.new_page()
     page.goto(f"{BASE}/")
-    page.locator("#launch-tab-internet-weather").click()
     panel = page.locator("#launch-internet-weather")
     expect(panel).to_be_visible()
     assert panel.locator("a").evaluate_all("all => all.map(a => a.getAttribute('href'))") == ["/internet-weather/", "/internet-weather/#scans"]

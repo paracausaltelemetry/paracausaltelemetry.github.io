@@ -252,7 +252,6 @@ def check_live(browser: Browser) -> None:
 
 def check_ways_in(browser: Browser) -> None:
     page = open_page(browser, path="/")
-    page.click("#launch-tab-watchfloor")
     page.fill("#watchfloor-q", "cve-2025-1001")
     page.press("#watchfloor-q", "Enter")
     expect(page.locator(".wf-record-facts")).to_be_visible()
@@ -360,10 +359,9 @@ def check_bingo(browser: Browser) -> None:
 
     # The homepage shows how far you are, and carries on at the next level.
     page = open_page(browser, path="/", before="localStorage.setItem('breakpoint:bingo:v1', JSON.stringify({ won: { easy: 2 } }))")
-    expect(page.locator("#launch-tab-bingo .launch-count")).to_have_text("1/4")
-    page.click("#launch-tab-bingo")
-    expect(page.locator("#launch-bingo .launch-status")).to_have_text("1 of 4 levels done. Next: Medium")
-    page.locator("#launch-bingo [data-go]").click()
+    expect(page.locator("#launch-bingo .launch-count")).to_have_text("1 of 4")
+    expect(page.locator("#launch-resume strong")).to_have_text("Ports bingo: Medium")
+    page.locator("#launch-bingo .launch-open").click()
     expect(page.locator('[data-level="medium"]')).to_have_attribute("aria-pressed", "true")
     finish(page, "bingo from the homepage")
 

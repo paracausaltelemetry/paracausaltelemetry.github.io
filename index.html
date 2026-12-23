@@ -79,7 +79,8 @@
     </script>
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
-    <link rel="stylesheet" href="./styles.css?v=276fa973-site17" />
+    <link rel="stylesheet" href="./styles.css?v=276fa973-site17b" />
+    <link rel="stylesheet" href="./launcher.css?v=1" />
   </head>
   <body>
     <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
@@ -98,9 +99,9 @@
           </div>
         </section>
 
-        <!-- The launcher: games and activities, then utilities. Everything between
-             the markers comes from scripts/lib/launcher.mjs (scripts/build-breakpoint.mjs);
-             js/launcher.js adds progress. The searches are real <form>s. -->
+        <!-- The launcher: a board of small windows, one per app. Everything between
+             the markers comes from scripts/lib/launcher.mjs (scripts/build-breakpoint.mjs).
+             js/launcher.js adds progress and js/launcher-views.js draws the windows. -->
         <section class="section launch-section" id="launch" data-reveal aria-labelledby="launch-title">
           <div class="section-intro">
             <h2 id="launch-title">Launch</h2>
@@ -108,138 +109,101 @@
           </div>
           <!-- launcher:start -->
           <div class="launch" id="launcher">
-            <div class="launch-list">
-              <p class="launch-group-name" id="launch-group-play">Games and activities</p>
-              <div class="launch-group" aria-labelledby="launch-group-play">
-                <a id="launch-tab-cases" href="#launch-cases" data-launch="cases" data-unit="steps"><span>Investigations</span> <span class="launch-count">30 steps</span></a>
-                <a id="launch-tab-hunts" href="#launch-hunts" data-launch="hunts" data-unit="levels"><span>Bug hunts</span> <span class="launch-count">42 levels</span></a>
-                <a id="launch-tab-warmups" href="#launch-warmups" data-launch="warmups" data-unit="levels"><span>Warm-ups</span> <span class="launch-count">45 levels</span></a>
-                <a id="launch-tab-python" href="#launch-python" data-launch="python" data-unit="levels"><span>Python</span> <span class="launch-count">89 levels</span></a>
-                <a id="launch-tab-bash" href="#launch-bash" data-launch="bash" data-unit="levels"><span>Bash</span> <span class="launch-count">69 levels</span></a>
-                <a id="launch-tab-powershell" href="#launch-powershell" data-launch="powershell" data-unit="levels"><span>PowerShell</span> <span class="launch-count">65 levels</span></a>
-                <a id="launch-tab-bingo" href="#launch-bingo" data-launch="bingo" data-unit="levels"><span>Ports bingo</span> <span class="launch-count">4 levels</span></a>
-                <a id="launch-tab-heatmap" href="#launch-heatmap" data-launch="heatmap" data-unit="tasks"><span>Operation Heatmap</span> <span class="launch-count">36 tasks</span></a>
-                <a id="launch-tab-outbreaks" href="#launch-outbreaks" data-launch="outbreaks" data-unit="outbreaks"><span>Outbreaks</span> <span class="launch-count">12 outbreaks</span></a>
-              </div>
-              <p class="launch-group-name" id="launch-group-use">Utilities</p>
-              <div class="launch-group" aria-labelledby="launch-group-use">
-                <a id="launch-tab-internet-weather" href="#launch-internet-weather" data-launch="internet-weather" data-unit=""><span>Internet weather</span> <span class="launch-count">live</span></a>
-                <a id="launch-tab-space-desk" href="#launch-space-desk" data-launch="space-desk" data-unit=""><span>Space desk</span> <span class="launch-count">live</span></a>
-                <a id="launch-tab-watchfloor" href="#launch-watchfloor" data-launch="watchfloor" data-unit=""><span>Watchfloor</span> <span class="launch-count">live</span></a>
-                <a id="launch-tab-observer" href="#launch-observer" data-launch="observer" data-unit=""><span>Observer</span> <span class="launch-count">search</span></a>
-              </div>
-            </div>
-            <div class="launch-panels">
-              <div class="launch-panel" id="launch-cases" aria-labelledby="launch-tab-cases">
-                <p class="launch-kicker">Breakpoint, the coding game</p>
-                <h3>Investigations</h3>
-                <p class="launch-blurb">Work an incident step by step, from the first clue to the final report, in any language.</p>
-                <div class="launch-bar" style="--n:30" aria-hidden="true"></div>
-                <p class="launch-status">30 steps</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#cases">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
-              </div>
-              <div class="launch-panel" id="launch-hunts" aria-labelledby="launch-tab-hunts">
-                <p class="launch-kicker">Breakpoint, the coding game</p>
-                <h3>Bug hunts</h3>
-                <p class="launch-blurb">Scripts that look right and are not. Find the bug or the security hole and fix it.</p>
-                <div class="launch-bar" style="--n:42" aria-hidden="true"></div>
-                <p class="launch-status">42 levels</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#hunts">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
-              </div>
-              <div class="launch-panel" id="launch-warmups" aria-labelledby="launch-tab-warmups">
-                <p class="launch-kicker">Breakpoint, the coding game</p>
-                <h3>Warm-ups</h3>
-                <p class="launch-blurb">Two-minute puzzles. Work out what a script prints, put its lines in order or fill a gap.</p>
-                <div class="launch-bar" style="--n:45" aria-hidden="true"></div>
-                <p class="launch-status">45 levels</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#warmups">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
-              </div>
-              <div class="launch-panel" id="launch-python" aria-labelledby="launch-tab-python">
-                <p class="launch-kicker">Breakpoint, the coding game</p>
-                <h3>Python</h3>
-                <p class="launch-blurb">From first script to classes, log hunting and a malware lab.</p>
-                <div class="launch-bar" style="--n:89" aria-hidden="true"></div>
-                <p class="launch-status">89 levels</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#python">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
-              </div>
-              <div class="launch-panel" id="launch-bash" aria-labelledby="launch-tab-bash">
-                <p class="launch-kicker">Breakpoint, the coding game</p>
-                <h3>Bash</h3>
-                <p class="launch-blurb">From first command to real tools, persistence hunts and safe scripts.</p>
-                <div class="launch-bar" style="--n:69" aria-hidden="true"></div>
-                <p class="launch-status">69 levels</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#bash">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
-              </div>
-              <div class="launch-panel" id="launch-powershell" aria-labelledby="launch-tab-powershell">
-                <p class="launch-kicker">Breakpoint, the coding game</p>
-                <h3>PowerShell</h3>
-                <p class="launch-blurb">From the console to classes, event logs, malware and containment.</p>
-                <div class="launch-bar" style="--n:65" aria-hidden="true"></div>
-                <p class="launch-status">65 levels</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#powershell">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
-              </div>
-              <div class="launch-panel" id="launch-bingo" aria-labelledby="launch-tab-bingo">
-                <p class="launch-kicker">Breakpoint, the coding game</p>
-                <h3>Ports bingo</h3>
-                <p class="launch-blurb">Hear the port, mark the service. Four levels, from nine easy squares to control systems against the clock.</p>
-                <div class="launch-bar" style="--n:4" aria-hidden="true"></div>
-                <p class="launch-status">4 levels</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/bingo/">Start</a></div>
-              </div>
-              <div class="launch-panel" id="launch-heatmap" aria-labelledby="launch-tab-heatmap">
-                <p class="launch-kicker">OSINT exercise</p>
-                <h3>Operation Heatmap</h3>
-                <p class="launch-blurb">Find one person from what they post, then expose the crew behind them. Everyone in it is fictional.</p>
-                <div class="launch-bar" style="--n:36" aria-hidden="true"></div>
-                <p class="launch-status">36 tasks</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/activity/">Start</a></div>
-              </div>
-              <div class="launch-panel" id="launch-outbreaks" aria-labelledby="launch-tab-outbreaks">
-                <p class="launch-kicker">Malware museum</p>
-                <h3>Outbreaks</h3>
-                <p class="launch-blurb">Set off famous infections, from Cascade's falling letters to WannaCry, then stop each one the way it was really stopped.</p>
-                <div class="launch-bar" style="--n:12" aria-hidden="true"></div>
-                <p class="launch-status">12 outbreaks</p>
-                <div class="launch-actions"><a class="action primary" data-go href="/outbreaks/">Start</a></div>
-              </div>
-              <div class="launch-panel" id="launch-internet-weather" aria-labelledby="launch-tab-internet-weather">
-                <p class="launch-kicker">Outages and attacks</p>
-                <h3>Internet weather</h3>
-                <p class="launch-blurb">What is offline, what is under attack and what is being scanned today, on one live map.</p>
-                <div class="launch-actions"><a class="action primary" href="/internet-weather/">Open the map</a><a class="action secondary" href="/internet-weather/#scans">See the scans</a></div>
-              </div>
-              <div class="launch-panel" id="launch-space-desk" aria-labelledby="launch-tab-space-desk">
-                <p class="launch-kicker">Satellites</p>
-                <h3>Space desk</h3>
-                <p class="launch-blurb">Every working satellite, where it is now, and twelve with a security story. See which ones are above your city.</p>
-                <div class="launch-actions"><a class="action primary" href="/space-desk/">Open the globe</a><a class="action secondary" href="/space-desk/#sky">See your sky</a></div>
-              </div>
-              <div class="launch-panel" id="launch-watchfloor" aria-labelledby="launch-tab-watchfloor">
-                <p class="launch-kicker">Threat intelligence</p>
-                <h3>Watchfloor</h3>
-                <p class="launch-blurb">Vulnerabilities under attack, new critical CVEs and the latest threat research, refreshed through the day.</p>
-                <form class="observer-launch" action="/watchfloor/" method="get" role="search">
-                  <label class="observer-launch-label" for="watchfloor-q">Look up a CVE or a product</label>
-                  <div class="observer-launch-row">
-                    <input class="observer-launch-input" id="watchfloor-q" name="q" type="search" autocomplete="off" placeholder="CVE-2024-3400, Fortinet&hellip;" />
-                    <button class="action primary" type="submit">Look up</button>
-                  </div>
-                </form>
-                <div class="launch-actions"><a class="action secondary" href="/watchfloor/wall/">Open the wall screen</a></div>
-              </div>
-              <div class="launch-panel" id="launch-observer" aria-labelledby="launch-tab-observer">
-                <p class="launch-kicker">Reference search</p>
-                <h3>Observer</h3>
-                <p class="launch-blurb">Look up ports, services, Windows events, ATT&amp;CK techniques and artefacts.</p>
-                <form class="observer-launch" action="/observer/" method="get" role="search">
-                  <label class="observer-launch-label" for="observer-q">Search Observer</label>
-                  <div class="observer-launch-row">
-                    <input class="observer-launch-input" id="observer-q" name="q" type="search" autocomplete="off" placeholder="Port 445, T1110, event 4625&hellip;" />
-                    <button class="action primary" type="submit">Search</button>
-                  </div>
-                </form>
-              </div>
-            </div>
+            <a class="launch-resume" id="launch-resume" href="/breakpoint/" hidden><span class="launch-resume-words">Where you left off <strong></strong></span><span class="launch-verb" aria-hidden="true">Continue</span></a>
+            <h3 id="launch-play">Games and activities</h3>
+            <ul class="launch-board launch-board-play" aria-labelledby="launch-play">
+              <li class="launch-tile launch-tile-wide" id="launch-breakpoint">
+                <div class="launch-view launch-code" data-view="code" aria-hidden="true">
+                  <ol><li><code>fails = {}</code></li><li><code><b>for</b> line <b>in</b> log:</code></li><li><code>    <b>if</b> <i>&quot;Failed&quot;</i> <b>in</b> line:</code></li><li><code>        ip = line.split()[-1]</code></li><li class="is-stop is-here"><code>        fails[ip] = fails.get(ip, 0) + 1</code></li><li><code><b>print</b>(max(fails, key=fails.get))</code></li></ol>
+                  <p class="launch-value">fails = {"203.0.113.9": 1}</p>
+                </div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/breakpoint/">Breakpoint</a></h4>
+                  <p class="launch-note">340 security puzzles in Python, Bash and PowerShell. Your code runs in the browser.</p>
+                  <ul class="launch-tracks">
+                    <li><a href="/breakpoint/#python" data-launch="python" data-unit="levels"><span class="launch-track">Python</span> <span class="launch-hint">from your first script</span> <span class="launch-count">89 levels</span><span class="launch-meter" aria-hidden="true"></span></a></li>
+                    <li><a href="/breakpoint/#warmups" data-launch="warmups" data-unit="levels"><span class="launch-track">Warm-ups</span> <span class="launch-hint">two-minute puzzles</span> <span class="launch-count">45 levels</span><span class="launch-meter" aria-hidden="true"></span></a></li>
+                    <li><a href="/breakpoint/#bash" data-launch="bash" data-unit="levels"><span class="launch-track">Bash</span> <span class="launch-hint">from your first command</span> <span class="launch-count">69 levels</span><span class="launch-meter" aria-hidden="true"></span></a></li>
+                    <li><a href="/breakpoint/#hunts" data-launch="hunts" data-unit="levels"><span class="launch-track">Bug hunts</span> <span class="launch-hint">find the flaw</span> <span class="launch-count">42 levels</span><span class="launch-meter" aria-hidden="true"></span></a></li>
+                    <li><a href="/breakpoint/#powershell" data-launch="powershell" data-unit="levels"><span class="launch-track">PowerShell</span> <span class="launch-hint">from your first cmdlet</span> <span class="launch-count">65 levels</span><span class="launch-meter" aria-hidden="true"></span></a></li>
+                    <li><a href="/breakpoint/#cases" data-launch="cases" data-unit="steps"><span class="launch-track">Investigations</span> <span class="launch-hint">work an incident</span> <span class="launch-count">30 steps</span><span class="launch-meter" aria-hidden="true"></span></a></li>
+                  </ul>
+                  <p class="launch-foot"><a class="launch-more" href="/breakpoint/manual/">Field manual</a><a class="launch-more" href="/breakpoint/#play">Playground</a><span class="launch-verb" aria-hidden="true">Play</span></p>
+                </div>
+              </li>
+              <li class="launch-tile" id="launch-bingo">
+                <div class="launch-view launch-bingo" data-view="bingo" aria-hidden="true"><p>Port <strong>3389</strong></p><ol><li data-port="443">HTTPS</li><li data-port="22" class="is-marked">SSH</li><li data-port="53">DNS</li><li data-port="445" class="is-marked">SMB</li><li data-port="25">SMTP</li><li data-port="80" class="is-marked">HTTP</li><li data-port="21">FTP</li><li data-port="3389">RDP</li><li data-port="23">Telnet</li></ol></div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/breakpoint/bingo/" data-launch="bingo" data-unit="levels">Ports bingo</a></h4>
+                  <p class="launch-note">Hear the port, mark the service. Everyone gets the same new card each day.</p>
+                  <p class="launch-foot"><span class="launch-count">4 levels</span><span class="launch-verb" aria-hidden="true">Play</span></p>
+                  <span class="launch-meter" aria-hidden="true"></span>
+                </div>
+              </li>
+              <li class="launch-tile" id="launch-heatmap">
+                <div class="launch-view" data-view="heatmap" aria-hidden="true"><canvas></canvas></div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/activity/" data-launch="heatmap" data-unit="tasks">Operation Heatmap</a></h4>
+                  <p class="launch-note">Find one person from what they post, then expose the crew behind them. All of it is fictional.</p>
+                  <p class="launch-foot"><span class="launch-count">36 tasks</span><span class="launch-verb" aria-hidden="true">Play</span></p>
+                  <span class="launch-meter" aria-hidden="true"></span>
+                </div>
+              </li>
+              <li class="launch-tile" id="launch-outbreaks">
+                <div class="launch-view" data-view="outbreaks" aria-hidden="true"><canvas></canvas></div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/outbreaks/" data-launch="outbreaks" data-unit="outbreaks">Outbreaks</a></h4>
+                  <p class="launch-note">A malware museum. Set off famous infections, then stop each one the way it was really stopped.</p>
+                  <p class="launch-foot"><span class="launch-count">12 outbreaks</span><span class="launch-verb" aria-hidden="true">Play</span></p>
+                  <span class="launch-meter" aria-hidden="true"></span>
+                </div>
+              </li>
+            </ul>
+            <h3 id="launch-use">Utilities</h3>
+            <ul class="launch-board launch-board-use" aria-labelledby="launch-use">
+              <li class="launch-tile" id="launch-internet-weather">
+                <div class="launch-view" data-view="internet-weather" aria-hidden="true"><canvas></canvas></div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/internet-weather/">Internet weather</a></h4>
+                  <p class="launch-note">What is offline, under attack and being scanned today, on one live map.</p>
+                  <p class="launch-foot"><a class="launch-more" href="/internet-weather/#scans">See the scans</a><span class="launch-verb" aria-hidden="true">Open the map</span></p>
+                </div>
+              </li>
+              <li class="launch-tile" id="launch-space-desk">
+                <div class="launch-view" data-view="space-desk" aria-hidden="true"><canvas></canvas></div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/space-desk/">Space desk</a></h4>
+                  <p class="launch-note">Every working satellite, where it is now, and twelve with a security story.</p>
+                  <p class="launch-foot"><a class="launch-more" href="/space-desk/#sky">See your sky</a><span class="launch-verb" aria-hidden="true">Open the globe</span></p>
+                </div>
+              </li>
+              <li class="launch-tile" id="launch-watchfloor">
+                <div class="launch-view" data-view="watchfloor" aria-hidden="true"><canvas></canvas></div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/watchfloor/">Watchfloor</a></h4>
+                  <p class="launch-note">Flaws under attack, new critical CVEs and the latest threat research.</p>
+                  <form class="launch-find" action="/watchfloor/" method="get" role="search">
+                    <label class="visually-hidden" for="watchfloor-q">Look up a CVE or a product</label>
+                    <input id="watchfloor-q" name="q" type="search" autocomplete="off" placeholder="CVE or product" />
+                    <button type="submit">Look up</button>
+                  </form>
+                  <p class="launch-foot"><a class="launch-more" href="/watchfloor/wall/">Wall screen</a><span class="launch-verb" aria-hidden="true">Open</span></p>
+                </div>
+              </li>
+              <li class="launch-tile" id="launch-observer">
+                <div class="launch-view" data-view="observer" aria-hidden="true"><canvas></canvas></div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/observer/">Observer</a></h4>
+                  <p class="launch-note">Look up ports, Windows events, ATT&amp;CK techniques and artefacts.</p>
+                  <form class="launch-find" action="/observer/" method="get" role="search">
+                    <label class="visually-hidden" for="observer-q">Search Observer</label>
+                    <input id="observer-q" name="q" type="search" autocomplete="off" placeholder="Port or event" />
+                    <button type="submit">Search</button>
+                  </form>
+                  <p class="launch-foot"><span class="launch-verb" aria-hidden="true">Open</span></p>
+                </div>
+              </li>
+            </ul>
           </div>
           <!-- launcher:end -->
         </section>
@@ -371,6 +335,6 @@
       <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
     </div>
 
-    <script type="module" src="./main.js?v=site27"></script>
+    <script type="module" src="./main.js?v=site28"></script>
   </body>
 </html>

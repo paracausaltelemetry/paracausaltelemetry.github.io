@@ -91,7 +91,7 @@ def check_stopping(browser: Browser) -> None:
     page.reload()
     expect(page.locator("#ob-count")).to_have_text("All 12 stopped")
     page.goto(f"{BASE}/")
-    expect(page.locator('[data-launch="outbreaks"] .launch-count')).to_have_text("12/12")
+    expect(page.locator("#launch-outbreaks .launch-count")).to_have_text("All 12 done")
     finish(page, "stopping")
 
 
@@ -218,10 +218,10 @@ def check_phone(browser: Browser) -> None:
 def check_ways_in(browser: Browser) -> None:
     """The homepage launcher, search and other pages lead here."""
     page = open_page(browser, "/", saved='{"stopped":["cascade","aids"]}')
-    expect(page.locator("#launcher [role=tabpanel].is-active h3")).to_have_text("Outbreaks")
+    expect(page.locator("#launch-resume")).to_have_attribute("href", "/outbreaks/#ambulance")
     panel = page.locator("#launch-outbreaks")
-    expect(panel.locator(".launch-status")).to_contain_text("2 of 12")
-    expect(panel.locator("[data-go]")).to_have_attribute("href", "/outbreaks/#ambulance")
+    expect(panel.locator(".launch-count")).to_have_text("2 of 12")
+    expect(panel.locator(".launch-open")).to_have_attribute("href", "/outbreaks/#ambulance")
     page.keyboard.press("Control+k")
     page.keyboard.type("iloveyou")
     page.wait_for_timeout(400)

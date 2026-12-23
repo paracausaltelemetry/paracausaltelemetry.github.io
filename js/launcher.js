@@ -1,11 +1,16 @@
-// The homepage launcher: one panel at a time, with progress read from what
-// Breakpoint, Operation Heatmap and Outbreaks already save in this browser. The markup
-// comes from scripts/lib/launcher.mjs and works as plain links without this.
-const DATA = "/breakpoint/launcher.json?v=bp9";
+// The homepage launcher: adds progress to the board, read from what Breakpoint,
+// Ports bingo, Operation Heatmap and Outbreaks already save in this browser, and
+// loads the drawings as the board comes near. The markup comes from
+// scripts/lib/launcher.mjs and works as plain links without this.
+const DATA = "/breakpoint/launcher.json?v=bp10";
+const VIEWS = "./launcher-views.js?v=1";
 
 const read = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
+
+let asked;
+const getData = () => asked ??= fetch(DATA).then((answer) => answer.json()).catch(() => { asked = undefined; return null; });
 
 const trackProgress = (levels, solved) => {
   // Carry on from the furthest level solved: levels added earlier in a track do not send anyone back.
@@ -51,81 +56,61 @@ const outbreakProgress = (exhibits, stopped) => {
 export function initLauncher() {
   const root = document.getElementById("launcher");
   if (!root) return;
-  const list = root.querySelector(".launch-list");
-  const tabs = [...list.querySelectorAll("a")]; // both groups: the arrow keys run from one into the other
-  const panelOf = (tab) => document.getElementById(tab.hash.slice(1));
+  const resume = document.getElementById("launch-resume");
 
-  const select = (tab, focus = false) => {
-    for (const other of tabs) {
-      const on = other === tab;
-      other.setAttribute("aria-selected", String(on));
-      other.tabIndex = on ? 0 : -1;
-      panelOf(other).classList.toggle("is-active", on);
-    }
-    if (focus) tab.focus();
-  };
-
-  for (const group of list.querySelectorAll(".launch-group")) {
-    group.setAttribute("role", "tablist");
-    group.setAttribute("aria-orientation", "vertical");
-  }
-  for (const tab of tabs) {
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", tab.hash.slice(1));
-    panelOf(tab).setAttribute("role", "tabpanel");
-    tab.addEventListener("click", (event) => { event.preventDefault(); select(tab); });
-  }
-  list.addEventListener("keydown", (event) => {
-    const at = tabs.indexOf(document.activeElement);
-    if (at < 0) return;
-    const to = {
-      ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1,
-      Home: 0, End: tabs.length - 1, " ": at
-    }[event.key];
-    if (to === undefined) return;
-    event.preventDefault();
-    select(tabs[(to + tabs.length) % tabs.length], true);
-  });
-
+  // One link, and the tile or track it stands for.
   const paint = (id, { done, total, next }) => {
-    const tab = tabs.find((t) => t.dataset.launch === id);
-    if (!tab) return;
-    const panel = panelOf(tab);
-    const { unit } = tab.dataset;
-    const go = panel.querySelector("[data-go]");
-    go.dataset.start ??= go.getAttribute("href");
-    tab.querySelector(".launch-count").textContent = done ? `${done}/${total}` : `${total} ${unit}`;
-    panel.querySelector(".launch-bar").style.setProperty("--done", done / total);
-    panel.querySelector(".launch-status").textContent = !done ? `${total} ${unit}` : next ? `${done} of ${total} ${unit} done. Next: ${next.title}` : `All ${total} ${unit} done.`;
-    go.textContent = !done ? "Start" : next ? "Continue" : "Open";
-    go.href = done && next ? next.href : go.dataset.start;
+    const link = root.querySelector(`[data-launch="${id}"]`);
+    if (!link) return;
+    const box = link.closest(".launch-tracks li, .launch-tile");
+    link.dataset.start ??= link.getAttribute("href");
+    link.setAttribute("href", done && next ? next.href : link.dataset.start);
+    box.classList.toggle("is-started", done > 0);
+    box.querySelector(".launch-count").textContent = !done ? `${total} ${link.dataset.unit}` : next ? `${done} of ${total}` : `All ${total} done`;
+    box.querySelector(".launch-meter").style.setProperty("--done", done / total);
+    const verb = box.matches(".launch-tile") && box.querySelector(".launch-verb");
+    if (verb) verb.textContent = !done ? "Play" : next ? "Continue" : "Play again";
   };
 
-  let data;
+  // The first thing on the board, once there is something to go back to.
+  const carryOn = (found) => {
+    resume.hidden = !found;
+    if (!found) return;
+    const [id, { next }] = found;
+    const link = root.querySelector(`[data-launch="${id}"]`);
+    resume.href = next.href;
+    resume.querySelector("strong").textContent = `${(link.querySelector(".launch-track") ?? link).textContent}: ${next.title}`;
+  };
+
   const refresh = async () => {
-    paint("bingo", bingoProgress(read("breakpoint:bingo:v1", {}).won ?? {}));
     const saved = read("breakpoint:v1", {});
     const solved = saved.solved ?? {};
-    const started = Object.keys(solved).length > 0;
-    const heatmap = ["pt_heatmap_q", "pt_heatmap_q2", "pt_heatmap_q3", "pt_heatmap_matrix"].some((key) => read(key, null));
+    const won = read("breakpoint:bingo:v1", {}).won ?? {};
     const saw = read("outbreaks:v1", {}).stopped;
     const stopped = Array.isArray(saw) ? saw : [];
-    if (!data && !started && !heatmap && !stopped.length) return null;
-    try { data ??= await (await fetch(DATA)).json(); } catch { return null; }
-    for (const [id, levels] of Object.entries(data.tracks)) paint(id, trackProgress(levels, solved));
-    const exercise = heatmapProgress(data.heatmap);
-    paint("heatmap", exercise);
-    paint("outbreaks", outbreakProgress(data.outbreaks, stopped));
-    return started ? saved.track : exercise.done ? "heatmap" : stopped.length ? "outbreaks" : null;
+    const heatmap = ["pt_heatmap_q", "pt_heatmap_q2", "pt_heatmap_q3", "pt_heatmap_matrix"].some((key) => read(key, null));
+    const started = Object.keys(solved).length || Object.keys(won).length || stopped.length || heatmap;
+    if (!started && !root.querySelector(".is-started")) return;
+    const data = await getData();
+    if (!data) return;
+    const all = new Map([
+      ...Object.entries(data.tracks).map(([id, levels]) => [id, trackProgress(levels, solved)]),
+      ["heatmap", heatmapProgress(data.heatmap)], ["outbreaks", outbreakProgress(data.outbreaks, stopped)], ["bingo", bingoProgress(won)]
+    ]);
+    for (const [id, progress] of all) paint(id, progress);
+    // The track played last, then anything else that was left half done.
+    const order = [saved.track, ...all.keys()].filter((id) => all.has(id));
+    carryOn(order.map((id) => [id, all.get(id)]).find(([, { done, next }]) => done && next));
   };
 
-  select(tabs[0]);
-  root.dataset.ready = "";
-  // Open on whatever was played last, unless the visitor has already chosen.
-  void refresh().then((last) => {
-    const tab = tabs.find((t) => t.dataset.launch === last);
-    if (tab && tabs[0].getAttribute("aria-selected") === "true" && !root.contains(document.activeElement)) select(tab);
-  });
+  void refresh();
   window.addEventListener("storage", () => void refresh());
   window.addEventListener("pageshow", (event) => { if (event.persisted) void refresh(); });
+
+  const near = new IntersectionObserver((seen) => {
+    if (!seen.some((s) => s.isIntersecting)) return;
+    near.disconnect();
+    import(VIEWS).then(({ initViews }) => initViews(root, getData)).catch(() => {}); // the board works without its drawings
+  }, { rootMargin: "500px" });
+  near.observe(root);
 }

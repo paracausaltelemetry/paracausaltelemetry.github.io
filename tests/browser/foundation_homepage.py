@@ -74,7 +74,7 @@ def check_protected_home_hero_and_sequence(browser: Browser) -> None:
 
     # Observer and Watchfloor are plain forms that hand a query to their page:
     # nothing of either is fetched here, so the homepage stays light.
-    forms = page.locator("#launch form.observer-launch")
+    forms = page.locator("#launch form.launch-find")
     assert forms.evaluate_all("all => all.map((f) => [f.getAttribute('action'), f.method, f.querySelectorAll('input[name=q]').length])") == [["/watchfloor/", "get", 1], ["/observer/", "get", 1]]
     assert page.locator("#observer-results, #observer-suggestions").count() == 0
 
@@ -122,27 +122,41 @@ def check_home_hero_with_reduced_motion(browser: Browser) -> None:
 
 
 def check_launcher(browser: Browser) -> None:
-    """One panel for the games, exercises and tools, with saved progress."""
+    """A board of tiles for the games, exercises and tools, with saved progress."""
     context = browser.new_context(viewport={"width": 1280, "height": 900})
     page = context.new_page()
+    problems = []
+    page.on("pageerror", lambda error: problems.append(str(error)))
     page.goto(f"{BASE_URL}/", wait_until="networkidle")
-    tabs = page.locator("#launcher [role=tab]")
-    assert tabs.locator("span:first-child").all_text_contents() == [
-        "Investigations", "Bug hunts", "Warm-ups", "Python", "Bash", "PowerShell", "Ports bingo", "Operation Heatmap", "Outbreaks", "Internet weather", "Space desk", "Watchfloor", "Observer",
-    ]
     # Things to play, then things to use, each under its own name.
-    groups = page.locator("#launcher [role=tablist]")
-    assert groups.evaluate_all("all => all.map((g) => [document.getElementById(g.getAttribute('aria-labelledby')).textContent, g.querySelectorAll('[role=tab]').length])") == [["Games and activities", 9], ["Utilities", 4]]
-    assert groups.nth(1).locator("[role=tab] span:first-child").all_text_contents() == ["Internet weather", "Space desk", "Watchfloor", "Observer"]
-    active = page.locator("#launcher [role=tabpanel].is-active")
-    assert active.locator("h3").inner_text() == "Investigations"
-    height = page.locator("#launcher").bounding_box()["height"]
-    tabs.first.focus()
-    page.keyboard.press("ArrowUp")
-    assert active.locator("h3").inner_text() == "Observer"
-    assert page.locator("#launcher").bounding_box()["height"] == height
-    page.keyboard.press("Home")
-    assert active.locator("h3").inner_text() == "Investigations"
+    boards = page.locator("#launcher .launch-board")
+    assert boards.evaluate_all("all => all.map((b) => [document.getElementById(b.getAttribute('aria-labelledby')).textContent, ...[...b.querySelectorAll('h4')].map((h) => h.textContent)])") == [
+        ["Games and activities", "Breakpoint", "Ports bingo", "Operation Heatmap", "Outbreaks"],
+        ["Utilities", "Internet weather", "Space desk", "Watchfloor", "Observer"],
+    ]
+    assert page.locator(".launch-tracks .launch-track").all_text_contents() == ["Python", "Warm-ups", "Bash", "Bug hunts", "PowerShell", "Investigations"]
+    resume = page.locator("#launch-resume")
+    assert not resume.is_visible() and page.locator("#launcher .is-started").count() == 0
+
+    # Every window is drawn, and stands still once its few seconds are up.
+    page.locator("#launch-internet-weather").scroll_into_view_if_needed()
+    blank = """() => [...document.querySelectorAll('#launcher canvas')].filter((c) => !c.width || !c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v)).map((c) => c.parentElement.dataset.view)"""
+    page.wait_for_function(f"!({blank})().length")
+    page.mouse.move(0, 0)
+    page.wait_for_timeout(5000)
+    picture = "() => document.querySelector('#launch-space-desk canvas').toDataURL()"
+    still = page.evaluate(picture)
+    page.wait_for_timeout(300)
+    assert page.evaluate(picture) == still
+    # Pointing at a tile sets it moving again.
+    page.locator("#launch-space-desk h4").hover()
+    page.wait_for_timeout(300)
+    assert page.evaluate(picture) != still
+
+    # Anywhere on a tile opens it, except where it has another link of its own.
+    box = page.locator("#launch-space-desk .launch-view").bounding_box()
+    page.mouse.click(box["x"] + 40, box["y"] + 40)
+    page.wait_for_url("**/space-desk/")
 
     # The launcher and the exercise must agree on the number of tasks.
     page.goto(f"{BASE_URL}/activity/", wait_until="networkidle")
@@ -153,13 +167,30 @@ def check_launcher(browser: Browser) -> None:
         localStorage.setItem("pt_heatmap_q3", JSON.stringify({ state: { bonus: "a" }, done: { bonus: "a" } }));
     }""")
     page.goto(f"{BASE_URL}/", wait_until="networkidle")
-    assert active.locator("h3").inner_text() == "Bash"
-    assert active.locator("[data-go]").inner_text() == "Continue"
     # It carries on after sh-02, and does not go back to sh-39, which was added before it.
-    assert active.locator("[data-go]").get_attribute("href") == "/breakpoint/#sh-50"
-    assert page.locator('[data-launch="heatmap"] .launch-count').inner_text() == f"1/{total}"
-    page.locator('[data-launch="heatmap"]').click()
-    assert active.locator("[data-go]").get_attribute("href") == "/activity/#part-1"
+    assert resume.get_attribute("href") == "/breakpoint/#sh-50"
+    assert resume.locator("strong").inner_text().startswith("Bash: ")
+    bash = page.locator('.launch-tracks [data-launch="bash"]')
+    assert bash.get_attribute("href") == "/breakpoint/#sh-50"
+    assert re.fullmatch(r"2 of \d+", bash.locator(".launch-count").inner_text())
+    assert page.locator('.launch-tracks [data-launch="python"]').get_attribute("href") == "/breakpoint/#python"
+    heatmap = page.locator("#launch-heatmap")
+    assert heatmap.locator(".launch-count").inner_text() == f"1 of {total}"
+    assert heatmap.locator(".launch-verb").inner_text() == "Continue"
+    assert heatmap.locator(".launch-open").get_attribute("href") == "/activity/#part-1"
+    assert not problems, problems
+    context.close()
+
+    # Asked to keep still, it does, pointed at or not.
+    context = browser.new_context(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
+    page = context.new_page()
+    page.goto(f"{BASE_URL}/", wait_until="networkidle")
+    page.locator("#launch-space-desk").scroll_into_view_if_needed()
+    page.wait_for_function(f"!({blank})().length")
+    still = page.evaluate(picture)
+    page.locator("#launch-space-desk h4").hover()
+    page.wait_for_timeout(300)
+    assert page.evaluate(picture) == still
     context.close()
 
     # On a phone the hero's Launch button lands clear of the sticky header.
@@ -404,6 +435,8 @@ def check_no_javascript_navigation(browser: Browser) -> None:
 
     # The Observer form is plain HTML, so it still reaches the results page.
     page.goto(f"{BASE_URL}/#launch", wait_until="networkidle")
+    # No drawings without scripting, so no empty windows either.
+    assert page.locator("#launcher .launch-view:visible").evaluate_all("all => all.map((v) => v.dataset.view)") == ["code", "bingo"]
     page.locator("#observer-q").fill("4625")
     page.locator("#launch form[action='/observer/'] button[type=submit]").click()
     page.wait_for_url("**/observer/?q=4625")

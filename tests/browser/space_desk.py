@@ -359,7 +359,6 @@ def check_ways_in(browser: Browser) -> None:
     page.problems = []
     page.on("pageerror", lambda error: page.problems.append(str(error)))
     page.goto(f"{BASE}/", wait_until="load")
-    page.locator("#launch-tab-space-desk").click()
     page.locator("#launch-space-desk a", has_text="See your sky").click()
     expect(page).to_have_url(re.compile(r"/space-desk/#sky$"))
     expect(page.locator("[data-view=sky]")).to_have_attribute("aria-pressed", "true")

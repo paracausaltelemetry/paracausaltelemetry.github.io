@@ -409,7 +409,7 @@ const homepage = () => {
   const current = readFileSync(resolve(ROOT, "index.html"), "utf8").replace(/\r\n/g, "\n");
   const marker = /(<!-- launcher:start -->)[\s\S]*?(\n *<!-- launcher:end -->)/;
   if (!marker.test(current)) throw new Error("index.html: launcher markers not found");
-  return current.replace(marker, (_, start, end) => `${start}\n          ${renderLauncher(tracks, heatmap, outbreaks)}${end}`);
+  return current.replace(marker, (_, start, end) => `${start}\n          ${renderLauncher(tracks, heatmap, outbreaks, bingoPorts)}${end}`);
 };
 
 // What the level finder looks through besides titles, so that it can search
@@ -424,7 +424,7 @@ const outputs = [
   ["breakpoint/manual/index.html", manualPage()],
   ["breakpoint/bingo/index.html", bingoPage()],
   ["breakpoint/bingo/ports.json", `${JSON.stringify({ ports: bingoPorts })}\n`],
-  ["breakpoint/launcher.json", `${JSON.stringify(launcherData(tracks, heatmap, outbreaks))}\n`],
+  ["breakpoint/launcher.json", `${JSON.stringify(launcherData(ROOT, tracks, heatmap, outbreaks))}\n`],
   ["breakpoint/index.json", `${JSON.stringify(paletteEntries())}\n`],
   ["breakpoint/find.json", `${JSON.stringify(findWords())}\n`],
   ...tracks.map((t) => [`breakpoint/levels/${t.id}.json`, `${JSON.stringify(levelData(t))}\n`])

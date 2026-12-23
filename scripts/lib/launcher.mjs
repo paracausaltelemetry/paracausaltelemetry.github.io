@@ -1,14 +1,12 @@
-// The homepage launcher: Breakpoint's tracks, ports bingo, Operation Heatmap,
-// Outbreaks, Internet weather, Space desk, Watchfloor and Observer in one
-// panel, in two groups: things to play and things to use. build-breakpoint.mjs
-// writes the markup into index.html and the level names js/launcher.js needs into
-// breakpoint/launcher.json.
+// The homepage launcher: a board of small windows, one per app, in two groups:
+// things to play and things to use. Breakpoint's six tracks share one wide tile.
+// build-breakpoint.mjs writes the markup into index.html, and what the scripts
+// need (level names, a small world map) into
+// breakpoint/launcher.json. js/launcher.js adds progress, js/launcher-views.js
+// draws the windows, and launcher.css has the looks. It all works as plain links.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-// The first of the utilities. Everything before it is a game or an activity.
-const USE_FROM = "internet-weather";
-const ORDER = ["cases", "hunts", "warmups", "python", "bash", "powershell"];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Heatmap's questions live in activity/quiz.js, so the totals are counted there.
@@ -21,83 +19,106 @@ export const heatmapParts = (root) => {
 
 export const outbreakList = (root) => JSON.parse(readFileSync(resolve(root, "outbreaks/content/exhibits.json"), "utf8")).exhibits.map((e) => [e.id, e.name]);
 
-export const launcherData = (tracks, heatmap, outbreaks) => ({
+// Space desk's land outline at one cell for every three degrees, a string of
+// 0s and 1s per row from 84 north to 57 south: enough for a map this small.
+export const LAND = { cols: 120, north: 84, south: -57 };
+const smallLand = (root) => {
+  const { cols, rows } = JSON.parse(readFileSync(resolve(root, "space-desk/land.json"), "utf8"));
+  const out = [];
+  for (let lat = LAND.north - 1.5; lat > LAND.south; lat -= 3) {
+    const runs = rows[Math.floor((90 - lat) / 180 * rows.length)];
+    out.push(Array.from({ length: LAND.cols }, (_, c) => { const at = (c + 0.5) / LAND.cols * cols; return runs.some((start, i) => i % 2 === 0 && at >= start && at < runs[i + 1]) ? 1 : 0; }).join(""));
+  }
+  return { ...LAND, rows: out };
+};
+
+export const launcherData = (root, tracks, heatmap, outbreaks) => ({
   tracks: Object.fromEntries(tracks.map((t) => [t.id, t.levels.map((l) => [l.id, l.title])])),
   heatmap,
-  outbreaks
+  outbreaks,
+  land: smallLand(root)
 });
 
-const progress = (total, unit) => `<div class="launch-bar" style="--n:${total}" aria-hidden="true"></div>
-                <p class="launch-status">${total} ${unit}</p>`;
+// Languages on the left, everything else on the right.
+const TRACKS = [["python", "from your first script"], ["warmups", "two-minute puzzles"], ["bash", "from your first command"], ["hunts", "find the flaw"], ["powershell", "from your first cmdlet"], ["cases", "work an incident"]];
 
-export const renderLauncher = (tracks, heatmap, outbreaks) => {
-  const items = ORDER.map((id) => {
-    const t = tracks.find((track) => track.id === id);
-    const unit = t.unit ? "steps" : "levels";
-    return {
-      id, name: t.name, unit, count: `${t.levels.length} ${unit}`, kicker: "Breakpoint, the coding game", blurb: t.blurb,
-      body: `${progress(t.levels.length, unit)}
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#${id}">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>`
-    };
-  });
-  const total = heatmap.reduce((sum, part) => sum + part.total, 0);
-  const searchForm = ({ action, id, label, placeholder, button }) => `<form class="observer-launch" action="${action}" method="get" role="search">
-                  <label class="observer-launch-label" for="${id}">${label}</label>
-                  <div class="observer-launch-row">
-                    <input class="observer-launch-input" id="${id}" name="q" type="search" autocomplete="off" placeholder="${placeholder}&hellip;" />
-                    <button class="action primary" type="submit">${button}</button>
-                  </div>
-                </form>`;
-  items.push({
-    id: "bingo", name: "Ports bingo", unit: "levels", count: "4 levels", kicker: "Breakpoint, the coding game",
-    blurb: "Hear the port, mark the service. Four levels, from nine easy squares to control systems against the clock.",
-    body: `${progress(4, "levels")}
-                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/bingo/">Start</a></div>`
-  }, {
-    id: "heatmap", name: "Operation Heatmap", unit: "tasks", count: `${total} tasks`, kicker: "OSINT exercise",
-    blurb: "Find one person from what they post, then expose the crew behind them. Everyone in it is fictional.",
-    body: `${progress(total, "tasks")}
-                <div class="launch-actions"><a class="action primary" data-go href="/activity/">Start</a></div>`
-  }, {
-    id: "outbreaks", name: "Outbreaks", unit: "outbreaks", count: `${outbreaks.length} outbreaks`, kicker: "Malware museum",
-    blurb: "Set off famous infections, from Cascade's falling letters to WannaCry, then stop each one the way it was really stopped.",
-    body: `${progress(outbreaks.length, "outbreaks")}
-                <div class="launch-actions"><a class="action primary" data-go href="/outbreaks/">Start</a></div>`
-  }, {
-    id: "internet-weather", name: "Internet weather", unit: "", count: "live", kicker: "Outages and attacks",
-    blurb: "What is offline, what is under attack and what is being scanned today, on one live map.",
-    body: `<div class="launch-actions"><a class="action primary" href="/internet-weather/">Open the map</a><a class="action secondary" href="/internet-weather/#scans">See the scans</a></div>`
-  }, {
-    id: "space-desk", name: "Space desk", unit: "", count: "live", kicker: "Satellites",
-    blurb: "Every working satellite, where it is now, and twelve with a security story. See which ones are above your city.",
-    body: `<div class="launch-actions"><a class="action primary" href="/space-desk/">Open the globe</a><a class="action secondary" href="/space-desk/#sky">See your sky</a></div>`
-  }, {
-    id: "watchfloor", name: "Watchfloor", unit: "", count: "live", kicker: "Threat intelligence",
-    blurb: "Vulnerabilities under attack, new critical CVEs and the latest threat research, refreshed through the day.",
-    body: searchForm({ action: "/watchfloor/", id: "watchfloor-q", label: "Look up a CVE or a product", placeholder: "CVE-2024-3400, Fortinet", button: "Look up" }) + `
-                <div class="launch-actions"><a class="action secondary" href="/watchfloor/wall/">Open the wall screen</a></div>`
-  }, {
-    id: "observer", name: "Observer", unit: "", count: "search", kicker: "Reference search",
-    blurb: "Look up ports, services, Windows events, ATT&CK techniques and artefacts.",
-    body: searchForm({ action: "/observer/", id: "observer-q", label: "Search Observer", placeholder: "Port 445, T1110, event 4625", button: "Search" })
-  });
+// The script in Breakpoint's window. js/launcher-views.js steps through it.
+const CODE = ["fails = {}", "for line in log:", "    if \"Failed\" in line:", "        ip = line.split()[-1]", "        fails[ip] = fails.get(ip, 0) + 1", "print(max(fails, key=fails.get))"];
+const colour = (line) => esc(line).replace(/&quot;.*?&quot;/g, "<i>$&</i>").replace(/\b(for|in|if|print)\b(?![^<]*<\/i>)/g, "<b>$1</b>");
 
-  const use = items.findIndex((i) => i.id === USE_FROM);
-  const groups = [["play", "Games and activities", items.slice(0, use)], ["use", "Utilities", items.slice(use)]];
+// The bingo window's card: not the day's own, so it gives nothing away. The
+// first three are marked and the fourth is being called.
+const CARD = [[443], [22, "is-marked"], [53], [445, "is-marked"], [25], [80, "is-marked"], [21], [3389], [23]];
+
+const meter = `<span class="launch-meter" aria-hidden="true"></span>`;
+const canvas = (view) => `<div class="launch-view" data-view="${view}" aria-hidden="true"><canvas></canvas></div>`;
+
+export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
+  const levels = tracks.reduce((sum, t) => sum + t.levels.length, 0);
+  const tasks = heatmap.reduce((sum, part) => sum + part.total, 0);
+
+  const game = ({ id, name, href, note, total, unit, view }) => `<li class="launch-tile" id="launch-${id}">
+                ${view}
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="${href}" data-launch="${id}" data-unit="${unit}">${esc(name)}</a></h4>
+                  <p class="launch-note">${esc(note)}</p>
+                  <p class="launch-foot"><span class="launch-count">${total} ${unit}</span><span class="launch-verb" aria-hidden="true">Play</span></p>
+                  ${meter}
+                </div>
+              </li>`;
+
+  const search = ({ action, id, label, placeholder, button }) => `<form class="launch-find" action="${action}" method="get" role="search">
+                    <label class="visually-hidden" for="${id}">${label}</label>
+                    <input id="${id}" name="q" type="search" autocomplete="off" placeholder="${placeholder}" />
+                    <button type="submit">${button}</button>
+                  </form>`;
+
+  const tool = ({ id, name, href, note, verb, more, form = "" }) => `<li class="launch-tile" id="launch-${id}">
+                ${canvas(id)}
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="${href}">${esc(name)}</a></h4>
+                  <p class="launch-note">${esc(note)}</p>${form ? `
+                  ${form}` : ""}
+                  <p class="launch-foot">${more ? `<a class="launch-more" href="${more[0]}">${more[1]}</a>` : ""}<span class="launch-verb" aria-hidden="true">${verb}</span></p>
+                </div>
+              </li>`;
+
   return `<div class="launch" id="launcher">
-            <div class="launch-list">
-              ${groups.map(([key, name, list]) => `<p class="launch-group-name" id="launch-group-${key}">${name}</p>
-              <div class="launch-group" aria-labelledby="launch-group-${key}">
-                ${list.map((i) => `<a id="launch-tab-${i.id}" href="#launch-${i.id}" data-launch="${i.id}" data-unit="${i.unit}"><span>${esc(i.name)}</span> <span class="launch-count">${i.count}</span></a>`).join("\n                ")}
-              </div>`).join("\n              ")}
-            </div>
-            <div class="launch-panels">
-              ${items.map((i) => `<div class="launch-panel" id="launch-${i.id}" aria-labelledby="launch-tab-${i.id}">
-                <p class="launch-kicker">${esc(i.kicker)}</p>
-                <h3>${esc(i.name)}</h3>
-                <p class="launch-blurb">${esc(i.blurb)}</p>
-                ${i.body}
-              </div>`).join("\n              ")}
-            </div>
+            <a class="launch-resume" id="launch-resume" href="/breakpoint/" hidden><span class="launch-resume-words">Where you left off <strong></strong></span><span class="launch-verb" aria-hidden="true">Continue</span></a>
+            <h3 id="launch-play">Games and activities</h3>
+            <ul class="launch-board launch-board-play" aria-labelledby="launch-play">
+              <li class="launch-tile launch-tile-wide" id="launch-breakpoint">
+                <div class="launch-view launch-code" data-view="code" aria-hidden="true">
+                  <ol>${CODE.map((line, i) => `<li${i === 4 ? ' class="is-stop is-here"' : ""}><code>${colour(line)}</code></li>`).join("")}</ol>
+                  <p class="launch-value">fails = {"203.0.113.9": 1}</p>
+                </div>
+                <div class="launch-words">
+                  <h4><a class="launch-open" href="/breakpoint/">Breakpoint</a></h4>
+                  <p class="launch-note">${levels} security puzzles in Python, Bash and PowerShell. Your code runs in the browser.</p>
+                  <ul class="launch-tracks">
+                    ${TRACKS.map(([id, hint]) => {
+                      const t = tracks.find((track) => track.id === id);
+                      const unit = t.unit ? "steps" : "levels";
+                      return `<li><a href="/breakpoint/#${id}" data-launch="${id}" data-unit="${unit}"><span class="launch-track">${esc(t.name)}</span> <span class="launch-hint">${hint}</span> <span class="launch-count">${t.levels.length} ${unit}</span>${meter}</a></li>`;
+                    }).join("\n                    ")}
+                  </ul>
+                  <p class="launch-foot"><a class="launch-more" href="/breakpoint/manual/">Field manual</a><a class="launch-more" href="/breakpoint/#play">Playground</a><span class="launch-verb" aria-hidden="true">Play</span></p>
+                </div>
+              </li>
+              ${[
+                { id: "bingo", name: "Ports bingo", href: "/breakpoint/bingo/", note: "Hear the port, mark the service. Everyone gets the same new card each day.", total: 4, unit: "levels", view: `<div class="launch-view launch-bingo" data-view="bingo" aria-hidden="true"><p>Port <strong>3389</strong></p><ol>${CARD.map(([port, marked]) => `<li data-port="${port}"${marked ? ` class="${marked}"` : ""}>${esc(bingo.find((p) => p.port === port).name)}</li>`).join("")}</ol></div>` },
+                { id: "heatmap", name: "Operation Heatmap", href: "/activity/", note: "Find one person from what they post, then expose the crew behind them. All of it is fictional.", total: tasks, unit: "tasks", view: canvas("heatmap") },
+                { id: "outbreaks", name: "Outbreaks", href: "/outbreaks/", note: "A malware museum. Set off famous infections, then stop each one the way it was really stopped.", total: outbreaks.length, unit: "outbreaks", view: canvas("outbreaks") }
+              ].map(game).join("\n              ")}
+            </ul>
+            <h3 id="launch-use">Utilities</h3>
+            <ul class="launch-board launch-board-use" aria-labelledby="launch-use">
+              ${[
+                { id: "internet-weather", name: "Internet weather", href: "/internet-weather/", note: "What is offline, under attack and being scanned today, on one live map.", verb: "Open the map", more: ["/internet-weather/#scans", "See the scans"] },
+                { id: "space-desk", name: "Space desk", href: "/space-desk/", note: "Every working satellite, where it is now, and twelve with a security story.", verb: "Open the globe", more: ["/space-desk/#sky", "See your sky"] },
+                { id: "watchfloor", name: "Watchfloor", href: "/watchfloor/", note: "Flaws under attack, new critical CVEs and the latest threat research.", verb: "Open", more: ["/watchfloor/wall/", "Wall screen"], form: search({ action: "/watchfloor/", id: "watchfloor-q", label: "Look up a CVE or a product", placeholder: "CVE or product", button: "Look up" }) },
+                { id: "observer", name: "Observer", href: "/observer/", note: "Look up ports, Windows events, ATT&CK techniques and artefacts.", verb: "Open", form: search({ action: "/observer/", id: "observer-q", label: "Search Observer", placeholder: "Port or event", button: "Search" }) }
+              ].map(tool).join("\n              ")}
+            </ul>
           </div>`;
 };

@@ -1,0 +1,550 @@
+/* The homepage launcher: a board of small windows, one per app, in two groups.
+   Markup from scripts/lib/launcher.mjs, progress from js/launcher.js, drawings
+   from js/launcher-views.js. The whole of a tile is its first link. */
+.launch {
+  --launch-heat: #ff5a4f; /* Operation Heatmap's own red */
+  --launch-square: var(--accent-blue);
+  --launch-dim: 0.32;
+}
+
+body.light-mode .launch {
+  --launch-heat: #c42b2b;
+  --launch-square: var(--text); /* on the wall screen, red means the reader's own stack */
+  --launch-dim: 0.2;
+}
+
+.launch h3 {
+  margin: 2.25rem 0 0.9rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.launch .launch-resume[hidden] + h3 {
+  margin-top: 0;
+}
+
+.launch-board,
+.launch-tracks,
+.launch-view ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One frame, and one line between neighbours. */
+.launch-board {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--line-strong);
+  background: var(--line-strong) padding-box;
+}
+
+.launch-board-play {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.launch-board-use {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.launch-tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(9.5rem, 1fr) auto; /* a tile with less to say has a taller window */
+  min-width: 0;
+  background: var(--bg);
+}
+
+.launch-tile-wide {
+  grid-column: 1 / -1;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2fr);
+}
+
+/* ---------- the windows ---------- */
+.launch-view {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+.launch-tile-wide .launch-view {
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 0;
+}
+
+.launch-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.launch-code {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  font: 0.82rem/1.85 var(--font-mono);
+}
+
+.launch-code li {
+  position: relative;
+  padding: 0 1rem 0 2.25rem;
+  white-space: pre;
+}
+
+.launch-code code {
+  font: inherit;
+}
+
+.launch-code b {
+  color: var(--syntax-keyword);
+  font-weight: 400;
+}
+
+.launch-code i {
+  color: var(--syntax-string);
+  font-style: normal;
+}
+
+.launch-code .is-here {
+  background: color-mix(in srgb, var(--accent-blue) 22%, transparent);
+}
+
+/* The breakpoint itself. */
+.launch-code .is-stop::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.3rem);
+  left: 0.9rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.launch-value {
+  margin: 0;
+  overflow: hidden;
+  padding: 0 1rem 0 2.25rem;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.launch-bingo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.launch-bingo p {
+  display: grid;
+  align-content: center;
+  min-width: 6.4rem;
+  margin: 0;
+  padding: 0 1.25rem;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.launch-bingo strong {
+  color: var(--text);
+  font: 600 1.9rem/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.launch-bingo ol {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+
+.launch-bingo li {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: var(--bg-deep);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.launch-bingo .is-marked {
+  background: var(--accent-blue);
+  color: var(--accent-blue-ink);
+  font-weight: 600;
+}
+
+/* ---------- the words ---------- */
+.launch-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.1rem 1.25rem 1.15rem;
+}
+
+.launch-tile-wide .launch-words {
+  padding: 1.5rem 1.5rem 1.15rem;
+}
+
+.launch-tile h4 {
+  margin: 0;
+  font: 600 1.25rem/1.2 var(--font-display);
+}
+
+.launch-tile-wide h4 {
+  font-size: 1.9rem;
+}
+
+.launch-open {
+  color: var(--text);
+}
+
+.launch-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.launch-open:focus-visible {
+  outline: none;
+}
+
+.launch-tile:has(.launch-open:focus-visible) {
+  z-index: 1;
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.launch-note {
+  margin: 0.45rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.launch-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin: auto 0 0;
+  font-size: 0.95rem;
+}
+
+.launch-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* What a click does. It is part of the tile's link, so it is not a button. */
+.launch-verb {
+  margin-left: auto;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.launch-tile:hover .launch-verb,
+.launch-tile:has(.launch-open:focus-visible) .launch-verb,
+.launch-resume:hover .launch-verb,
+.launch-resume:focus-visible .launch-verb {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Pointing at another link in the tile leaves the main one alone. */
+.launch-tile:has(.launch-more:hover, .launch-tracks a:hover, .launch-find:hover) .launch-verb {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.launch-more {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+
+.launch-more:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- progress ---------- */
+.launch-meter {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(var(--accent-blue) 0 0) 0 0 / calc(var(--done, 0) * 100%) 100% no-repeat var(--line-strong);
+  visibility: hidden;
+}
+
+.is-started > .launch-words > .launch-meter,
+.is-started > a > .launch-meter {
+  visibility: visible;
+}
+
+.launch-resume {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem 0.85rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent-blue);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.launch-resume[hidden] {
+  display: none;
+}
+
+.launch-resume strong {
+  display: block;
+  color: var(--text);
+  font: 600 1.15rem/1.3 var(--font-display);
+}
+
+/* ---------- Breakpoint's six tracks ---------- */
+.launch-tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.launch-tracks a {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.launch-tracks a:hover {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.launch-tracks a:focus-visible,
+.launch-more:focus-visible,
+.launch-resume:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.launch-track {
+  font-weight: 600;
+}
+
+.launch-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.launch-tracks .launch-count {
+  margin-left: auto;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* ---------- searches ---------- */
+.launch-find {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  margin: auto 0 0.85rem;
+}
+
+.launch-find + .launch-foot {
+  margin-top: 0;
+}
+
+.launch-find input,
+.launch-find button {
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.launch-find input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.4rem 0.75rem;
+}
+
+.launch-find input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.launch-find button {
+  padding: 0.4rem 0.8rem;
+  border-left: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.launch-find button:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.launch-find input:focus-visible,
+.launch-find button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* ---------- narrower ---------- */
+@media (max-width: 1080px) {
+  .launch-board-use {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .launch-hint {
+    display: none;
+  }
+
+  .launch-tile-wide {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .launch-code {
+    font-size: 0.75rem;
+  }
+}
+
+/* On a phone the window sits beside the words, so the list stays short. */
+@media (max-width: 760px) {
+  .launch-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .launch-tile {
+    grid-template: minmax(0, 1fr) / 6.5rem minmax(0, 1fr);
+  }
+
+  .launch-view {
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .launch-words {
+    padding: 0.8rem 1rem 0.85rem;
+  }
+
+  .launch-note {
+    margin: 0.3rem 0 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  /* The whole row opens the app, as in any list on a phone. */
+  .launch-foot .launch-verb {
+    display: none;
+  }
+
+  .launch-foot:not(:has(.launch-more, .launch-count)) {
+    display: none;
+  }
+
+  .launch-find {
+    margin-bottom: 0.25rem;
+  }
+
+  .launch-find input,
+  .launch-find button {
+    padding-inline: 0.6rem;
+  }
+
+  .launch-tile-wide {
+    grid-template: auto auto / minmax(0, 1fr);
+  }
+
+  .launch-tile-wide .launch-view {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .launch-tile-wide .launch-words {
+    padding: 1.15rem 1rem 1rem;
+  }
+
+  .launch-code {
+    padding: 0.75rem 0;
+    font-size: 0.76rem;
+  }
+
+  .launch-value {
+    display: none;
+  }
+
+  .launch-tracks {
+    gap: 0 1rem;
+  }
+
+  .launch-tracks a {
+    flex-direction: column;
+    gap: 0;
+    min-height: 3.4rem;
+    padding-inline: 0;
+  }
+
+  .launch-tracks .launch-count {
+    margin-left: 0;
+  }
+
+  .launch-bingo {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .launch-bingo p {
+    min-width: 0;
+    padding: 0.4rem 0.5rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.75rem;
+  }
+
+  .launch-bingo strong {
+    font-size: 1.35rem;
+  }
+
+  .launch-bingo li {
+    font-size: 0;
+  }
+}
+
+/* Without scripting nothing is drawn, so there is no window. */
+@media (scripting: none) {
+  .launch-view:has(canvas) {
+    display: none;
+  }
+
+  .launch-tile:has(canvas) {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+}
