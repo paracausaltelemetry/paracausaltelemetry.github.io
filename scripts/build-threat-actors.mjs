@@ -301,7 +301,7 @@ const actorPage = (actor) => {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Threat actors", item: `${SITE}/threat-actors/` },
+          { "@type": "ListItem", position: 2, name: "Threat actors", item: `${SITE}/#threat-actors` },
           { "@type": "ListItem", position: 3, name: actor.name, item: `${SITE}/threat-actors/${actor.slug}/` }
         ]
       }

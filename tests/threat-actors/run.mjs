@@ -138,6 +138,10 @@ test("site integration includes global search and sitemap routes", () => {
   const sitemap = read("sitemap.xml");
   // The hub is gone, so only the per-actor dossier routes are published.
   assert(!sitemap.includes("<loc>https://paracausaltelemetry.com/threat-actors/</loc>"));
+  // Its old address must not be served as index.json: it sends people home and tells search engines to drop it.
+  const old = read("threat-actors/index.html");
+  assert(old.includes('content="noindex,follow"') && old.includes("url=https://paracausaltelemetry.com/#threat-actors"));
+  expectedSlugs.forEach((slug) => assert(!read(`threat-actors/${slug}/index.html`).includes('"https://paracausaltelemetry.com/threat-actors/"')));
   expectedSlugs.forEach((slug) => assert(sitemap.includes(`https://paracausaltelemetry.com/threat-actors/${slug}/`)));
 });
 

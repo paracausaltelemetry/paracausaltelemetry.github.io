@@ -597,11 +597,22 @@ const STATIC_PAGES = [
 const STATIC_LASTMOD = "2026-08-17";
 // Per-page lastmod for static pages that changed after the baseline date.
 const STATIC_LASTMOD_OVERRIDES = {
-  "/talks/": "2026-11-08",
-  "/talks/fake-people-real-consequences/": "2026-10-17",
-  "/cpts/": "2026-11-23",
-  "/breakpoint/": "2026-12-20",
-  "/breakpoint/manual/": "2026-12-20",
+  "/": "2026-12-22",
+  "/links/": "2026-12-21",
+  "/talks/": "2026-12-21",
+  "/talks/fake-people-real-consequences/": "2026-11-06",
+  "/cpts/": "2026-12-21",
+  "/breakpoint/": "2026-12-23",
+  "/breakpoint/manual/": "2026-12-23",
+  "/writeups/": "2026-11-06",
+};
+
+// Only pages the site serves now go in: the file is here and is not noindex.
+const isLive = (path) => {
+  const file = resolve(ROOT, `.${decodeURI(path)}`, "index.html");
+  const live = existsSync(file) && !readFileSync(file, "utf8").includes('<meta name="robots" content="noindex');
+  if (!live) console.warn(`sitemap: ${path} left out, it is not a live page`);
+  return live;
 };
 
 const isoDate = (value) => {
@@ -612,7 +623,7 @@ const isoDate = (value) => {
 const buildSitemap = (threatActors, writeupsIndex) => {
   const urls = [];
 
-  // Newest writeup date drives the /writeups/ hub lastmod; other pages are static.
+  // The /writeups/ hub changes with its newest writeup, or when an older one is added.
   const writeupRecords = writeupsIndex
     ? Object.values(writeupsIndex.folders).flat()
     : [];
@@ -623,9 +634,8 @@ const buildSitemap = (threatActors, writeupsIndex) => {
     .pop();
 
   for (const page of STATIC_PAGES) {
-    const lastmod = page === "/writeups/" && newestDate
-      ? newestDate
-      : STATIC_LASTMOD_OVERRIDES[page] || STATIC_LASTMOD;
+    const changed = STATIC_LASTMOD_OVERRIDES[page] || STATIC_LASTMOD;
+    const lastmod = page === "/writeups/" && newestDate > changed ? newestDate : changed;
     urls.push({ loc: `${SITE}${page}`, lastmod });
   }
 
@@ -647,6 +657,7 @@ const buildSitemap = (threatActors, writeupsIndex) => {
   }
 
   const body = urls
+    .filter(({ loc }) => isLive(loc.slice(SITE.length)))
     .map(({ loc, lastmod }) =>
       ["  <url>", `    <loc>${escapeXml(loc)}</loc>`, lastmod ? `    <lastmod>${lastmod}</lastmod>` : "", "  </url>"]
         .filter(Boolean)
@@ -681,7 +692,9 @@ const main = async () => {
     writeFileSync(IMAGE_MANIFEST, JSON.stringify(images, null, 2) + "\n");
     console.log(`writeups/meta/writeup-images.json written (${images.length} images)`);
   } catch (error) {
-    console.warn(`writeups index skipped (${error.message}): site falls back to the live GitHub API`);
+    // Keep the saved list, or the feed and sitemap would lose every writeup.
+    console.warn(`writeups index skipped (${error.message}): using the last saved one`);
+    writeupsIndex = JSON.parse(readFileSync(resolve(ROOT, "writeups/index.json"), "utf8"));
   }
 
   writeFileSync(resolve(ROOT, "feed.xml"), buildFeed(writeupsIndex));
