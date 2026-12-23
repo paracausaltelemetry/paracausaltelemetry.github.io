@@ -87,3 +87,10 @@ https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/securit
 ^https://help\.ui\.com/hc/en-us/articles/218506997-Required-Ports-Reference$
 ^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/smart_install/
 ^https://www\.manualslib\.com/manual/2557459/
+
+# Observer's attack pages (Dec 2026): examples of what a log holds, not links. Reserved
+# addresses, the cloud metadata address, a Graph API call and a file on a made-up Mac.
+^http://(203\.0\.113|198\.51\.100)\.\d+/
+^http://169\.254\.169\.254/
+^https://graph\.microsoft\.com/v1\.0/
+^file:///Users/jo/
