@@ -20,7 +20,7 @@
   "latest": {
     "title": "Certificate",
     "date": "2026-11-03",
-    "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Enumerationm, SMB (445), HTTP (80).",
+    "summary": "Two zips joined together slip a PHP shell past an upload filter. A Kerberos hash in a packet capture and a certificate flaw (ESC3) then lead to a golden certificate.",
     "path": "HTB/ethan-bauer/htb-certificate.md",
     "url": "/writeups/htb/ethan-bauer/htb-certificate/",
     "href": "https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-certificate/"
@@ -118,7 +118,8 @@
           "description": "Reconstruct a sigrok/PulseView logic-analyzer capture of an embedded display device to recover the image it painted, and the token drawn with it.",
           "challenge": "The Signet shattered, the great houses fell to arguing with steel, and Alyss, Queen of Quiet Marches, began sending her dead to watch the living. One of her crows fell over our winter line, a maker's device bound beneath its wing, an eye she threaded through dead flesh to count our banners. Fed a current, it still wakes: it checks its roost, marks the hour it last saw us, and paints what it saw onto its pane. Reconstruct it, and learn what her eye found of us before the Hollow Host moves.",
           "iconSrc": "/writeups/meta/events/cyber-apocalypse-2026.webp"
-        }
+        },
+        "imageSizes": "768x384 768x384 768x384"
       },
       {
         "name": "ash-vault-interlock.md",
@@ -220,7 +221,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-absolute.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-absolute.md",
         "title": "Absolute",
-        "summary": "Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), AS-REP roasting leads to user compromise.",
+        "summary": "Names hidden in the website's images give an AS-REP roastable user. A password sniffed from a custom program and a Kerberos relay lead to the domain controller.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -281,7 +282,8 @@
             "time": "1D 1H 4M"
           },
           "iconSrc": "/writeups/meta/htb/machine-absolute.webp"
-        }
+        },
+        "imageSizes": "1060x141 678x228 973x577 1027x250 1434x387"
       },
       {
         "name": "htb-acute.md",
@@ -290,7 +292,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-acute.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-acute.md",
         "title": "Acute",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTPS (443), Access to PSWA, PWSA Enumeration.",
+        "summary": "A default password opens PowerShell in the browser. Watching a logged-in user's screen gives up the next account, and a script that runs every batch file does the rest.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -351,7 +353,8 @@
             "time": "4H 29M 58S"
           },
           "iconSrc": "/writeups/meta/htb/machine-acute.webp"
-        }
+        },
+        "imageSizes": "1403x734 671x620 580x48 699x199 607x106 976x539 502x680 925x250 331x172 1173x728 393x142 535x272 494x266 506x227 619x87 846x143 1205x349"
       },
       {
         "name": "htb-authority.md",
@@ -360,7 +363,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-authority.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-authority.md",
         "title": "Authority",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), SMB (445), Access to configuration manager and editor.",
+        "summary": "Cracked Ansible vaults on an open share unlock a password manager's settings page, which hands over a service account. A weak certificate template (ESC1) gives the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -422,7 +425,8 @@
             "time": "0H 45M 56S"
           },
           "iconSrc": "/writeups/meta/htb/machine-authority.webp"
-        }
+        },
+        "imageSizes": "878x479 251x149"
       },
       {
         "name": "htb-bruno.md",
@@ -431,14 +435,14 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-bruno.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-bruno.md",
         "title": "Bruno",
-        "summary": "Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80,443), FTP (21).",
+        "summary": "A roasted service account can drop off a zip that unpacks outside its folder (Zip Slip), which gives a shell. KrbRelayUp then turns that shell into the administrator.",
         "tags": [
           "Hack The Box",
           "Active Directory",
           "Windows"
         ],
         "date": "2026-03-27",
-        "difficulty": "",
+        "difficulty": "medium",
         "os": "Windows",
         "roomUrl": "https://app.hackthebox.com/machines/Bruno",
         "readingTimeMin": 14,
@@ -501,7 +505,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-cascade.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-cascade.md",
         "title": "Cascade",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), LDAP (389).",
+        "summary": "A password left in an LDAP field opens the first account. Two unintended routes, noPac and ZeroLogon, then each take the whole domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -571,7 +575,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-certificate.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-certificate.md",
         "title": "Certificate",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Enumerationm, SMB (445), HTTP (80).",
+        "summary": "Two zips joined together slip a PHP shell past an upload filter. A Kerberos hash in a packet capture and a certificate flaw (ESC3) then lead to a golden certificate.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -632,7 +636,39 @@
             "time": "1H 55M 53S"
           },
           "iconSrc": "/writeups/meta/htb/machine-certificate.webp"
-        }
+        },
+        "imageSizes": "1280x745 1157x496 1196x500 530x48 1266x888 1204x432 1530x446 1222x545 790x42 1194x483 742x137 678x303 1142x240 1454x307 611x448",
+        "attackPath": [
+          {
+            "steps": [
+              {
+                "who": "xamppuser",
+                "how": "PHP shell hidden in a joined zip",
+                "id": "reverse-shell"
+              },
+              {
+                "who": "sara.b",
+                "how": "Cracked hash from the site's database",
+                "id": "compromising-sara-b"
+              },
+              {
+                "who": "lion.sk",
+                "how": "Kerberos hash in a packet capture",
+                "id": "wireshark-analysis"
+              },
+              {
+                "who": "ryan.k",
+                "how": "Certificate issued in their name (ESC3)",
+                "id": "adcs"
+              },
+              {
+                "who": "Administrator",
+                "how": "Golden certificate",
+                "id": "golden-certificate-attack"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "htb-checkpoint.md",
@@ -641,14 +677,14 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-checkpoint.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-checkpoint.md",
         "title": "Checkpoint",
-        "summary": "Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Writable objects as alex.turner, Restoring mark.davies to Employees OU.",
+        "summary": "Restoring a deleted user opens a share of VS Code extensions, where a malicious one gives a shell. BadSuccessor and a memory snapshot then give the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
           "Windows"
         ],
         "date": "2026-10-28",
-        "difficulty": "",
+        "difficulty": "medium",
         "os": "Windows",
         "roomUrl": "https://app.hackthebox.com/machines/Checkpoint",
         "readingTimeMin": 13,
@@ -702,7 +738,39 @@
             "time": "0H 36M 33S"
           },
           "iconSrc": "/writeups/meta/htb/machine-checkpoint.webp"
-        }
+        },
+        "imageSizes": "1198x180 660x524 922x202",
+        "attackPath": [
+          {
+            "steps": [
+              {
+                "who": "alex.turner",
+                "how": "Login given at the start",
+                "id": "smb-445"
+              },
+              {
+                "who": "mark.davies",
+                "how": "Restored from deleted users",
+                "id": "restoring-mark-davies-to-employees-ou"
+              },
+              {
+                "who": "ryan.brooks",
+                "how": "Malicious VS Code extension",
+                "id": "malicious-vsix-file-upload"
+              },
+              {
+                "who": "svc_deploy",
+                "how": "BadSuccessor",
+                "id": "bettersuccessor"
+              },
+              {
+                "who": "Administrator",
+                "how": "Hash in a memory snapshot",
+                "id": "domain-admin"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "htb-darkcorp.md",
@@ -711,7 +779,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-darkcorp.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-darkcorp.md",
         "title": "DarkCorp",
-        "summary": "Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), CVE-2024-42009.",
+        "summary": "A Roundcube flaw leaks a password reset, and SQL injection then gives a shell on a Linux host. Relays, shadow credentials and a borrowed name lead from there to the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -732,7 +800,7 @@
           "kind": "machine",
           "name": "DarkCorp",
           "url": "https://app.hackthebox.com/machines/DarkCorp",
-          "description": "DarkCorp is an Insane-difficulty Windows machine with several computers joined. The initial foothold involves exploiting [CVE-2024-42009](https://nvd.nist.gov/vuln/detail/CVE-2024-42009), an XXS vulnerability and IDOR in RoundCube, via the Contact Page to read emails from a…",
+          "description": "DarkCorp is an Insane-difficulty Windows machine with several computers joined. The initial foothold involves exploiting CVE-2024-42009, an XXS vulnerability and IDOR in RoundCube, via the Contact Page to read emails from a…",
           "os": "Windows",
           "difficulty": "Insane",
           "released": "2025-02-08",
@@ -773,7 +841,80 @@
             "time": "11H 23M 13S"
           },
           "iconSrc": "/writeups/meta/htb/machine-darkcorp.webp"
-        }
+        },
+        "imageSizes": "1336x837 1097x559 1384x771 1560x377 602x511 965x243 966x449 1065x713 1189x706 896x479 1600x574 1574x122 977x386 510x346 690x834 602x691 864x246 457x371 431x357 1187x255 905x230 749x290 1444x684 1144x830 707x565 379x541 1035x268 865x447",
+        "attackPath": [
+          {
+            "on": "drip, a Linux web server",
+            "steps": [
+              {
+                "who": "bcase",
+                "how": "Webmail flaw leaks a password reset",
+                "id": "cve-2024-42009"
+              },
+              {
+                "who": "postgres",
+                "how": "SQL injection in the dashboard",
+                "id": "sql-injection-on-analytics-subdomain"
+              },
+              {
+                "who": "ebelford",
+                "how": "Cracked hash in an old backup",
+                "id": "privilege-escalation"
+              }
+            ]
+          },
+          {
+            "on": "WEB-01, a Windows server",
+            "steps": [
+              {
+                "who": "victor.r",
+                "how": "Cracked hash from the same backup",
+                "id": "initial-access-on-internal-network"
+              },
+              {
+                "who": "WEB-01$",
+                "how": "Relayed login gets a certificate",
+                "id": "certificate-retrieval-for-web-01"
+              },
+              {
+                "who": "Administrator",
+                "how": "Silver ticket",
+                "id": "administrator-on-web-01"
+              }
+            ]
+          },
+          {
+            "on": "The domain",
+            "steps": [
+              {
+                "who": "john.w",
+                "how": "Password saved on WEB-01",
+                "id": "extraciting-dpapi-secrets"
+              },
+              {
+                "who": "angela.w",
+                "how": "Shadow credentials",
+                "id": "compromising-angela-w"
+              },
+              {
+                "who": "angela.w.adm",
+                "how": "Borrowed name (UPN spoofing)",
+                "id": "upn-spoofing-leads-to-compromised-of-angela-w-adm"
+              },
+              {
+                "who": "taylor.b.adm",
+                "how": "Login cached on drip",
+                "id": "cached-credentials"
+              },
+              {
+                "who": "Domain admin",
+                "how": "Group policy task",
+                "id": "domain-admin"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "htb-darkzero.md",
@@ -782,7 +923,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-darkzero.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-darkzero.md",
         "title": "DarkZero",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), MSSQL (1433), RCE on dc02.",
+        "summary": "A linked SQL Server crosses a domain trust to a second domain controller. SYSTEM there is enough to capture the first one's Kerberos ticket.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -843,7 +984,8 @@
             "time": "1H 10M 35S"
           },
           "iconSrc": "/writeups/meta/htb/machine-darkzero.webp"
-        }
+        },
+        "imageSizes": "1188x216 1264x100 1187x128 1266x124 499x340"
       },
       {
         "name": "htb-delegate.md",
@@ -852,7 +994,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-delegate.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-delegate.md",
         "title": "Delegate",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray, Targeted kerberoast.",
+        "summary": "A password in a logon script and a targeted Kerberoast reach a user who can set up delegation, which is used to catch the domain controller's own ticket.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -913,7 +1055,8 @@
             "time": "0H 0M 26S"
           },
           "iconSrc": "/writeups/meta/htb/machine-delegate.webp"
-        }
+        },
+        "imageSizes": "1099x199 1214x470"
       },
       {
         "name": "htb-dump.md",
@@ -922,7 +1065,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-dump.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-dump.md",
         "title": "Dump",
-        "summary": "Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), RCE.",
+        "summary": "File names are passed straight to zip, which gives a shell. A loose sudo rule for tcpdump then lets a crafted capture file write a new sudo rule.",
         "tags": [
           "Hack The Box",
           "Linux"
@@ -982,7 +1125,8 @@
             "time": "0H 0M 24S"
           },
           "iconSrc": "/writeups/meta/htb/machine-dump.webp"
-        }
+        },
+        "imageSizes": "659x183 627x324 1295x335 1289x565 872x403 1280x345 1600x664 1140x665 1182x895 1491x421 1564x593 901x435 525x95 851x392 920x649 898x308"
       },
       {
         "name": "htb-escape.md",
@@ -991,7 +1135,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-escape.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-escape.md",
         "title": "Escape",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), MS-SQL (1433), Compromising sql_svc.",
+        "summary": "A PDF on a public share holds a SQL Server login, and the server is made to leak its own hash. A log file and a weak certificate template (ESC1) finish the job.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1061,7 +1205,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-escapetwo.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-escapetwo.md",
         "title": "EscapeTwo",
-        "summary": "Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password Spray leads to user compromise, Access to mssql.",
+        "summary": "Passwords inside a broken spreadsheet open SQL Server's admin account and a shell. Rights over the certificate service account then lead through ESC4 to domain admin.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1123,7 +1267,8 @@
             "time": "0H 24M 57S"
           },
           "iconSrc": "/writeups/meta/htb/machine-escapetwo.webp"
-        }
+        },
+        "imageSizes": "817x396 1008x214"
       },
       {
         "name": "htb-fireflow.md",
@@ -1132,7 +1277,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-fireflow.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-fireflow.md",
         "title": "Fireflow",
-        "summary": "Medium Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (443), flow subdomain.",
+        "summary": "A public Langflow chatbot is taken over through CVE-2026-33017. A token forged with no signature and loose Kubernetes permissions then lead to root.",
         "tags": [
           "Hack The Box",
           "Linux"
@@ -1192,7 +1337,8 @@
             "time": "0H 0M 3S"
           },
           "iconSrc": "/writeups/meta/htb/machine-fireflow.webp"
-        }
+        },
+        "imageSizes": "1542x928 1483x242 758x243 665x350 902x168 416x312 907x547"
       },
       {
         "name": "htb-flight.md",
@@ -1201,7 +1347,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-flight.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-flight.md",
         "title": "Flight",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), LFI in school subdomain, RFI in school subdomain.",
+        "summary": "A file inclusion bug leaks a service account's hash, and files planted on a share catch the next one. An internal website then gives SYSTEM with GodPotato.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1263,7 +1409,8 @@
             "time": "0H 51M 5S"
           },
           "iconSrc": "/writeups/meta/htb/machine-flight.webp"
-        }
+        },
+        "imageSizes": "1205x780 1099x460 1357x275 1264x802 669x366 744x237"
       },
       {
         "name": "htb-fluffy.md",
@@ -1272,7 +1419,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-fluffy.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-fluffy.md",
         "title": "Fluffy",
-        "summary": "Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Watering hole attack, Kerberoasting.",
+        "summary": "Files planted on a writable share catch a user's hash. Group rights lead to the certificate service account, and ESC16 turns that into the administrator.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1293,7 +1440,7 @@
           "kind": "machine",
           "name": "Fluffy",
           "url": "https://app.hackthebox.com/machines/Fluffy",
-          "description": "Fluffy is an easy-difficulty Windows machine designed around an assumed breach scenario, where credentials for a low-privileged user are provided. By exploiting [CVE-2025-24071](https://nvd.nist.gov/vuln/detail/CVE-2025-24071), the credentials of another low-privileged user can…",
+          "description": "Fluffy is an easy-difficulty Windows machine designed around an assumed breach scenario, where credentials for a low-privileged user are provided. By exploiting CVE-2025-24071, the credentials of another low-privileged user can…",
           "os": "Windows",
           "difficulty": "Easy",
           "released": "2025-05-24",
@@ -1334,7 +1481,8 @@
             "time": "0H 51M 6S"
           },
           "iconSrc": "/writeups/meta/htb/machine-fluffy.webp"
-        }
+        },
+        "imageSizes": "966x302 868x306"
       },
       {
         "name": "htb-freelancer.md",
@@ -1343,7 +1491,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-freelancer.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-freelancer.md",
         "title": "Freelancer",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Logging in as employer.",
+        "summary": "A sign-in QR code can be rewritten to log in as the site's admin. SQL Server then gives a shell, and a password in a memory dump leads to domain admin.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1404,7 +1552,8 @@
             "time": "2H 50M 3S"
           },
           "iconSrc": "/writeups/meta/htb/machine-freelancer.webp"
-        }
+        },
+        "imageSizes": "958x597 1079x725 1308x817 1348x796 815x177 903x421 1294x715 437x63 1566x438 1543x508 1350x846 806x752 1600x467 393x607 458x471 961x396 437x479 1600x580 892x467 478x552 897x215 909x279 392x605 1519x192"
       },
       {
         "name": "htb-fries.md",
@@ -1413,7 +1562,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-fries.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-fries.md",
         "title": "Fries",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), SSH (22), HTTP (80).",
+        "summary": "Passwords in a Gitea repository open a vulnerable pgAdmin. The containers behind it, a password reset tool and the certificate authority then lead to the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1475,7 +1624,8 @@
             "time": "3H 13M 9S"
           },
           "iconSrc": "/writeups/meta/htb/machine-fries.webp"
-        }
+        },
+        "imageSizes": "1351x655 1353x761 1344x325 1600x396 1092x454 691x143 1600x620 1298x274 626x271 845x650 736x155 966x334 967x685 695x194 207x98 790x123 971x206 971x403"
       },
       {
         "name": "htb-ghost.md",
@@ -1484,7 +1634,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-ghost.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-ghost.md",
         "title": "Ghost",
-        "summary": "Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), HTTP (443).",
+        "summary": "LDAP injection and a file read in a blog give a shell inside a container. A forged SAML sign-in and a linked SQL Server then lead across two domains.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1545,7 +1695,8 @@
             "time": "5H 2M 28S"
           },
           "iconSrc": "/writeups/meta/htb/machine-ghost.webp"
-        }
+        },
+        "imageSizes": "606x207 1400x860 492x540 657x590 1600x517 1477x798 1600x575 1600x492 406x45 1600x413 1259x324 873x455 818x433 1600x606 1380x478 1331x692 835x143 903x146 906x247 1035x427 1004x231 987x508 534x580 515x526 566x528 551x489 1269x91"
       },
       {
         "name": "htb-haze.md",
@@ -1554,7 +1705,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-haze.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-haze.md",
         "title": "Haze",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (8000), CVE-2024-36991.",
+        "summary": "A Splunk file read leaks a password. Group rights and shadow credentials lead to a Splunk backup, whose admin login gives a shell and then SYSTEM.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1615,7 +1766,8 @@
             "time": "2H 47M 1S"
           },
           "iconSrc": "/writeups/meta/htb/machine-haze.webp"
-        }
+        },
+        "imageSizes": "1600x196 1313x95 909x507 852x402 1013x269 946x499 1057x481"
       },
       {
         "name": "htb-hercules.md",
@@ -1624,7 +1776,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-hercules.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-hercules.md",
         "title": "Hercules",
-        "summary": "Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Kerberos (88), SMB (445), HTTP (80).",
+        "summary": "LDAP injection, a forged web session and a malicious document give the first accounts. A long chain of directory rights then ends in delegation to the domain controller.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1685,7 +1837,8 @@
             "time": "17H 50M 59S"
           },
           "iconSrc": "/writeups/meta/htb/machine-hercules.webp"
-        }
+        },
+        "imageSizes": "450x536 480x179 430x532 964x562 1453x615 1456x611 1581x602 1600x635 928x303 919x279 736x100 1600x582 1600x634 918x505 920x190 208x69 251x74 864x484 963x713 389x606 858x350 668x455 903x576"
       },
       {
         "name": "htb-infiltrator.md",
@@ -1694,7 +1847,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-infiltrator.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-infiltrator.md",
         "title": "Infiltrator",
-        "summary": "Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), ASREP roasting leads to user compromise.",
+        "summary": "Staff names on a website lead to an AS-REP roastable user. Directory rights and secrets kept in a chat app then open more accounts. The writeup stops part way.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1755,7 +1908,8 @@
             "time": "3H 5M 51S"
           },
           "iconSrc": "/writeups/meta/htb/machine-infiltrator.webp"
-        }
+        },
+        "imageSizes": "1181x712 1183x654 1149x639 937x219 1041x210 1008x177 1024x208 701x595 1330x588 1600x537 1224x573 765x212 670x212 1446x607 270x447 257x552 1558x453 1139x685 946x753 892x541 1333x214 1557x298 1562x325 1561x471 809x250"
       },
       {
         "name": "htb-intelligence.md",
@@ -1764,7 +1918,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-intelligence.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-intelligence.md",
         "title": "Intelligence",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), User enumeration via PDF files.",
+        "summary": "Guessing the names of PDFs on a website turns up a default password. A fake DNS record catches the next user's hash, and delegation gives the administrator.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -1825,7 +1979,8 @@
             "time": "0H 56M 44S"
           },
           "iconSrc": "/writeups/meta/htb/machine-intelligence.webp"
-        }
+        },
+        "imageSizes": "897x306 943x508 871x262 1103x202"
       },
       {
         "name": "htb-jobtwo.md",
@@ -1834,7 +1989,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-jobtwo.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-jobtwo.md",
         "title": "JobTwo",
-        "summary": "Hard Hack The Box Windows machine, written up by Ethan Bauer. Covers SSH (22), SMTP (25), HTTP (80).",
+        "summary": "A Word document with a macro, sent by email, gives a shell. The mail server's own database holds the next password, and a Veeam flaw (CVE-2023-27532) gives SYSTEM.",
         "tags": [
           "Hack The Box",
           "Windows"
@@ -1894,7 +2049,29 @@
             "time": "0H 0M 2S"
           },
           "iconSrc": "/writeups/meta/htb/machine-jobtwo.webp"
-        }
+        },
+        "imageSizes": "663x183 1299x733 526x98 852x152 1202x249 536x240",
+        "attackPath": [
+          {
+            "steps": [
+              {
+                "who": "First shell",
+                "how": "Word macro sent by email",
+                "id": "docm-macro-phishing-leads-to-meterpreter-session"
+              },
+              {
+                "who": "ferdinand",
+                "how": "Cracked hash in the mail server's database",
+                "id": "credential-hunting"
+              },
+              {
+                "who": "SYSTEM",
+                "how": "Veeam flaw, CVE-2023-27532",
+                "id": "cve-2023-27532"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "htb-logging.md",
@@ -1903,14 +2080,14 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-logging.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-logging.md",
         "title": "Logging",
-        "summary": "Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Logs share contains overly verbose output, Attempting auth on svc_recovery.",
+        "summary": "A password found in a log file only needs its year changing. A planted DLL gives the next user, then a fake update server with a real certificate runs commands as SYSTEM.",
         "tags": [
           "Hack The Box",
           "Active Directory",
           "Windows"
         ],
         "date": "2026-10-06",
-        "difficulty": "",
+        "difficulty": "medium",
         "os": "Windows",
         "roomUrl": "https://app.hackthebox.com/machines/Logging",
         "readingTimeMin": 23,
@@ -1964,7 +2141,8 @@
             "time": "1H 44M 48S"
           },
           "iconSrc": "/writeups/meta/htb/machine-logging.webp"
-        }
+        },
+        "imageSizes": "992x230 1019x464 471x506 914x520 1520x402"
       },
       {
         "name": "htb-lustroustwo.md",
@@ -1973,7 +2151,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-lustroustwo.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-lustroustwo.md",
         "title": "LustrousTwo",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), Weak password leads to user compromise, Access to the web service.",
+        "summary": "A guessed password opens a website that leaks its service account's hash. The site's hidden debug page then gives a shell, and Velociraptor gives SYSTEM.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2034,7 +2212,8 @@
             "time": "0H 0M 27S"
           },
           "iconSrc": "/writeups/meta/htb/machine-lustroustwo.webp"
-        }
+        },
+        "imageSizes": "1364x419 1600x321 286x459 794x587 967x630 1068x452 1366x145 1542x796"
       },
       {
         "name": "htb-mantis.md",
@@ -2043,7 +2222,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-mantis.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-mantis.md",
         "title": "Mantis",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (139,445), HTTP (8080), HTTP (1337).",
+        "summary": "Notes left on a web server hide an encoded SQL Server password, and the database holds a domain user's login. ZeroLogon then takes the domain controller.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2104,7 +2283,8 @@
             "time": "14H 6M 48S"
           },
           "iconSrc": "/writeups/meta/htb/machine-mantis.webp"
-        }
+        },
+        "imageSizes": "795x249 962x602"
       },
       {
         "name": "htb-mirage.md",
@@ -2113,7 +2293,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-mirage.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-mirage.md",
         "title": "Mirage",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Setting up kerberos realm, SMB (445), NFS (2049).",
+        "summary": "A missing DNS record lets you pose as the NATS server and catch its login. A cracked ticket, a relayed hash and a certificate flaw (ESC10) lead to the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2175,7 +2355,8 @@
             "time": "3H 37M 34S"
           },
           "iconSrc": "/writeups/meta/htb/machine-mirage.webp"
-        }
+        },
+        "imageSizes": "677x765 743x726 736x394 742x590 359x137 401x601 1039x419 876x407 578x315 982x293 848x185"
       },
       {
         "name": "htb-monteverde.md",
@@ -2184,7 +2365,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-monteverde.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-monteverde.md",
         "title": "Monteverde",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray leads to user compromise, Access as SABatchJobs.",
+        "summary": "A service account uses its own name as a password. A file on a share opens the next account, and Azure AD Connect gives up the administrator's password.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2245,7 +2426,8 @@
             "time": "1H 45M 14S"
           },
           "iconSrc": "/writeups/meta/htb/machine-monteverde.webp"
-        }
+        },
+        "imageSizes": "625x384"
       },
       {
         "name": "htb-object.md",
@@ -2254,7 +2436,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-object.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-object.md",
         "title": "Object",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), HTTP (8080), Executing malicious project.",
+        "summary": "Anyone can sign up to a Jenkins server and run code, but nothing can connect out, so its stored password is decrypted instead. Directory rights then lead to domain admin.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2315,7 +2497,8 @@
             "time": "10H 0M 0S"
           },
           "iconSrc": "/writeups/meta/htb/machine-object.webp"
-        }
+        },
+        "imageSizes": "1294x788 277x37 893x692 223x65 1165x384 511x240 346x265 750x284 798x238 1176x730 810x752 703x446 885x415 862x582 252x688 690x176"
       },
       {
         "name": "htb-office.md",
@@ -2324,7 +2507,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-office.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-office.md",
         "title": "Office",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), CVE-2023-23752, Finding valid usernames.",
+        "summary": "A Joomla flaw leaks a password, and a packet capture on a share holds the next hash. A malicious document, saved credentials and a group policy then give the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2385,7 +2568,8 @@
             "time": "2H 47M 35S"
           },
           "iconSrc": "/writeups/meta/htb/machine-office.webp"
-        }
+        },
+        "imageSizes": "858x124 1284x346 1123x389 1456x765 1267x829 409x144 1464x373 796x525 1425x655 1138x858 1200x293"
       },
       {
         "name": "htb-overwatch.md",
@@ -2394,14 +2578,14 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-overwatch.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-overwatch.md",
         "title": "Overwatch",
-        "summary": "Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), software$ smb share, Compromising sqlsvc.",
+        "summary": "A monitoring program on an open share holds a SQL Server login. A fake linked server catches the next password, and command injection in the same program gives SYSTEM.",
         "tags": [
           "Hack The Box",
           "Active Directory",
           "Windows"
         ],
         "date": "2026-08-10",
-        "difficulty": "",
+        "difficulty": "medium",
         "os": "Windows",
         "roomUrl": "https://app.hackthebox.com/machines/Overwatch",
         "readingTimeMin": 14,
@@ -2455,7 +2639,8 @@
             "time": "0H 54M 15S"
           },
           "iconSrc": "/writeups/meta/htb/machine-overwatch.webp"
-        }
+        },
+        "imageSizes": "1519x660 507x239 651x412 555x550 773x430 510x146"
       },
       {
         "name": "htb-phantom.md",
@@ -2464,7 +2649,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-phantom.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-phantom.md",
         "title": "Phantom",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Public share, Password spray leads to user compromise!.",
+        "summary": "A password in an email opens a share with an encrypted backup. Cracking that leads to a user who can act as anyone on the domain controller.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2525,7 +2710,8 @@
             "time": "0H 0M 27S"
           },
           "iconSrc": "/writeups/meta/htb/machine-phantom.webp"
-        }
+        },
+        "imageSizes": "943x532 677x93 1265x340 685x327 755x471 1026x627 860x412"
       },
       {
         "name": "htb-pirate.md",
@@ -2534,7 +2720,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-pirate.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-pirate.md",
         "title": "Pirate",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Pre 2000 computer accounts, Compromising gMSA_ADCS_prod$ and gMSA_ADFS_prod$.",
+        "summary": "Old computer accounts still use their default passwords, which opens the way to a second server. A relayed login and a moved service name then reach the domain controller.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2595,7 +2781,8 @@
             "time": "0H 41M 30S"
           },
           "iconSrc": "/writeups/meta/htb/machine-pirate.webp"
-        }
+        },
+        "imageSizes": "977x226"
       },
       {
         "name": "htb-rebound.md",
@@ -2604,7 +2791,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-rebound.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-rebound.md",
         "title": "Rebound",
-        "summary": "Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), AS-REP roasting, Kerberoasting via AS-REP roasting.",
+        "summary": "A hash that won't crack can still be used to Kerberoast another account. Group rights, a relayed hash and chained delegation then lead to the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2665,7 +2852,8 @@
             "time": "23H 22M 14S"
           },
           "iconSrc": "/writeups/meta/htb/machine-rebound.webp"
-        }
+        },
+        "imageSizes": "1091x191 881x141 497x510 1079x256 1075x344"
       },
       {
         "name": "htb-redelegate.md",
@@ -2674,7 +2862,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-redelegate.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-redelegate.md",
         "title": "Redelegate",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), HTTP (80), SMB (445).",
+        "summary": "A KeePass file on an open FTP server holds a SQL Server login, which lists every domain user. A password reset and constrained delegation then give the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2735,7 +2923,8 @@
             "time": "0H 0M 30S"
           },
           "iconSrc": "/writeups/meta/htb/machine-redelegate.webp"
-        }
+        },
+        "imageSizes": "1295x500 896x269"
       },
       {
         "name": "htb-reel.md",
@@ -2744,7 +2933,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-reel.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-reel.md",
         "title": "Reel",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), SMB (139,445), Phishing leads to user compromise.",
+        "summary": "A malicious RTF sent by email gives a shell. A saved login and rights over other accounts then lead to a backup script holding the administrator's password.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2814,13 +3003,13 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-reset.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-reset.md",
         "title": "Reset",
-        "summary": "Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), Setting new password for the admin user.",
+        "summary": "A password reset that replies with the new password opens the admin panel. A poisoned log gives a shell, then rlogin and an old tmux session lead to root.",
         "tags": [
           "Hack The Box",
           "Linux"
         ],
         "date": "2026-04-20",
-        "difficulty": "",
+        "difficulty": "easy",
         "os": "Linux",
         "roomUrl": "https://app.hackthebox.com/machines/Reset",
         "readingTimeMin": 9,
@@ -2874,7 +3063,8 @@
             "time": "0H 0M 28S"
           },
           "iconSrc": "/writeups/meta/htb/machine-reset.webp"
-        }
+        },
+        "imageSizes": "919x471 1018x302 1283x474 1298x326 657x375 650x417 761x302 541x294"
       },
       {
         "name": "htb-resolute.md",
@@ -2883,7 +3073,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-resolute.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-resolute.md",
         "title": "Resolute",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Compromising melanie via password spray, Compromising ryan.",
+        "summary": "A default password in one account's description still works on another. A text file holds the next login, and a DNS admin can load a DLL that runs as SYSTEM.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -2953,7 +3143,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-retro.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-retro.md",
         "title": "Retro",
-        "summary": "Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Trainees share, Compromising trainee.",
+        "summary": "A trainee account and an old computer account both use their names as passwords. A weak certificate template (ESC1) then gives the administrator.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3023,7 +3213,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-retrotwo.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-retrotwo.md",
         "title": "RetroTwo",
-        "summary": "Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB, Compromising FS01$ and FS02$, Compromising admws01$.",
+        "summary": "Old computer accounts with default passwords and a cracked Access database lead to remote desktop. noPac then takes the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3084,7 +3274,8 @@
             "time": "0H 0M 26S"
           },
           "iconSrc": "/writeups/meta/htb/machine-retrotwo.webp"
-        }
+        },
+        "imageSizes": "902x361 876x391 1026x769"
       },
       {
         "name": "htb-rustykey.md",
@@ -3093,7 +3284,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-rustykey.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-rustykey.md",
         "title": "RustyKey",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Kerberos environment setup, SMB (445), Timeroasting leads to account compromise.",
+        "summary": "Timeroasting cracks a computer account's password. A hijacked 7-Zip menu extension runs code as another user, and delegation then gives a backup administrator.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3154,7 +3345,8 @@
             "time": "1H 14M 24S"
           },
           "iconSrc": "/writeups/meta/htb/machine-rustykey.webp"
-        }
+        },
+        "imageSizes": "979x227 822x697 904x241 1215x482 637x820 1182x193 397x801 395x540 1512x261 752x455"
       },
       {
         "name": "htb-sauna.md",
@@ -3163,7 +3355,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-sauna.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-sauna.md",
         "title": "Sauna",
-        "summary": "Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), AS-REP roasting.",
+        "summary": "Staff names on a website give an AS-REP roastable user. A login saved on the server then belongs to an account that can copy every password hash in the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3224,7 +3416,8 @@
             "time": "1H 3M 28S"
           },
           "iconSrc": "/writeups/meta/htb/machine-sauna.webp"
-        }
+        },
+        "imageSizes": "1397x818 1225x237"
       },
       {
         "name": "htb-scrambled.md",
@@ -3233,7 +3426,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-scrambled.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-scrambled.md",
         "title": "Scrambled",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Compromising ksimpson.",
+        "summary": "A user whose password is their own name leads to a cracked service account. A forged silver ticket opens SQL Server, which gives a shell and then SYSTEM.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3294,7 +3487,8 @@
             "time": "1H 5M 1S"
           },
           "iconSrc": "/writeups/meta/htb/machine-scrambled.webp"
-        }
+        },
+        "imageSizes": "1309x837 1081x446 1210x237 691x723"
       },
       {
         "name": "htb-search.md",
@@ -3303,7 +3497,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-search.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-search.md",
         "title": "Search",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Using username anarchy to generate AD usernames.",
+        "summary": "A password shown in a website image gives the first user. A cracked service account and a protected spreadsheet then lead to full rights over a domain admin.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3364,7 +3558,8 @@
             "time": "1H 24M 47S"
           },
           "iconSrc": "/writeups/meta/htb/machine-search.webp"
-        }
+        },
+        "imageSizes": "1173x724 246x183 414x401 624x371 1164x132 1068x275"
       },
       {
         "name": "htb-sendai.md",
@@ -3373,7 +3568,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-sendai.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-sendai.md",
         "title": "Sendai",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray leads to user compromise, Kerberoasting.",
+        "summary": "Two accounts are waiting for a new password, so you set it yourself. Group rights and a forged silver ticket open an internal SQL Server, and GodPotato gives SYSTEM.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3434,7 +3629,8 @@
             "time": "0H 0M 25S"
           },
           "iconSrc": "/writeups/meta/htb/machine-sendai.webp"
-        }
+        },
+        "imageSizes": "1219x196"
       },
       {
         "name": "htb-shibuya.md",
@@ -3443,7 +3639,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-shibuya.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-shibuya.md",
         "title": "Shibuya",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Hostname setup, Enuumeration, SMB (445).",
+        "summary": "An account named red has red as its password. Hashes inside a Windows image file, a relayed login and a weak certificate template (ESC1) then give the domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3513,7 +3709,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-sizzle.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-sizzle.md",
         "title": "Sizzle",
-        "summary": "Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Department Shares, Watering hole attack.",
+        "summary": "Files planted in a writable shared folder catch a user's hash. ZeroLogon then takes the whole domain in one step.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3584,7 +3780,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-snapped.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-snapped.md",
         "title": "Snapped",
-        "summary": "Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), CVE-2026-27944.",
+        "summary": "Nginx UI hands its backup to anyone who asks (CVE-2026-27944), and a cracked hash inside opens SSH. Root comes two ways: Copy Fail and a snap-confine flaw.",
         "tags": [
           "Hack The Box",
           "Linux"
@@ -3604,7 +3800,7 @@
           "kind": "machine",
           "name": "Snapped",
           "url": "https://app.hackthebox.com/machines/Snapped",
-          "description": "Snapped is a hard-difficulty machine that features two recent CVEs. The foothold showcases [CVE-2026-27944](https://nvd.nist.gov/vuln/detail/CVE-2026-27944) in Nginx-UI, which exposes the /api/backup endpoint without authentication. The endpoint will produce a full backup of…",
+          "description": "Snapped is a hard-difficulty machine that features two recent CVEs. The foothold showcases CVE-2026-27944 in Nginx-UI, which exposes the /api/backup endpoint without authentication. The endpoint will produce a full backup of…",
           "os": "Linux",
           "difficulty": "Hard",
           "released": "2026-03-23",
@@ -3645,7 +3841,8 @@
             "time": "0H 0M 3S"
           },
           "iconSrc": "/writeups/meta/htb/machine-snapped.webp"
-        }
+        },
+        "imageSizes": "809x514 837x341"
       },
       {
         "name": "htb-store.md",
@@ -3654,7 +3851,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-store.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-store.md",
         "title": "Store",
-        "summary": "Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (5000), Full file read.",
+        "summary": "Uploads share one repeating key, so guessing a file's first line lets you read any file. A Node debugger then gives a shell, and ChromeDriver gives root.",
         "tags": [
           "Hack The Box",
           "Linux"
@@ -3714,7 +3911,8 @@
             "time": "0H 0M 26S"
           },
           "iconSrc": "/writeups/meta/htb/machine-store.webp"
-        }
+        },
+        "imageSizes": "1311x502 1310x894 1600x200 842x451 537x262"
       },
       {
         "name": "htb-support.md",
@@ -3723,7 +3921,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-support.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-support.md",
         "title": "Support",
-        "summary": "Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), support-tools share, UserInfo.exe analysis.",
+        "summary": "A custom program on an open share hides a password that can be worked back out. It leads to a user with rights over the domain controller's own account.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3784,7 +3982,8 @@
             "time": "0H 30M 37S"
           },
           "iconSrc": "/writeups/meta/htb/machine-support.webp"
-        }
+        },
+        "imageSizes": "697x459 592x414"
       },
       {
         "name": "htb-sweep.md",
@@ -3793,14 +3992,14 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-sweep.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-sweep.md",
         "title": "Sweep",
-        "summary": "Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (81), SMB (445), Compromising intern.",
+        "summary": "An intern's guessable password opens Lansweeper, which scans a fake SSH server and gives up its login. Its saved passwords then include an administrator's.",
         "tags": [
           "Hack The Box",
           "Active Directory",
           "Windows"
         ],
         "date": "2026-04-06",
-        "difficulty": "",
+        "difficulty": "medium",
         "os": "Windows",
         "roomUrl": "https://app.hackthebox.com/machines/Sweep",
         "readingTimeMin": 11,
@@ -3854,7 +4053,8 @@
             "time": "0H 0M 23S"
           },
           "iconSrc": "/writeups/meta/htb/machine-sweep.webp"
-        }
+        },
+        "imageSizes": "393x554 547x667 908x545 960x365 1251x219"
       },
       {
         "name": "htb-timelapse.md",
@@ -3863,7 +4063,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-timelapse.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-timelapse.md",
         "title": "Timelapse",
-        "summary": "Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Shares share, Access over winrm as legacyy.",
+        "summary": "A cracked zip on an open share holds a certificate that logs in remotely. PowerShell history gives the next password, and that user can read the administrator's.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3924,7 +4124,8 @@
             "time": "0H 26M 31S"
           },
           "iconSrc": "/writeups/meta/htb/machine-timelapse.webp"
-        }
+        },
+        "imageSizes": "755x541"
       },
       {
         "name": "htb-vintage.md",
@@ -3933,7 +4134,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-vintage.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-vintage.md",
         "title": "Vintage",
-        "summary": "Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Pre-created computer account, Dumping gMSA password of GMSA01$.",
+        "summary": "An old computer account can read a service account's secret. Group rights, a reused password and a saved login then lead to delegation on the domain controller.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -3994,7 +4195,8 @@
             "time": "3H 16M 52S"
           },
           "iconSrc": "/writeups/meta/htb/machine-vintage.webp"
-        }
+        },
+        "imageSizes": "817x276 889x178 1031x335 727x704"
       },
       {
         "name": "htb-voleur.md",
@@ -4003,7 +4205,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-voleur.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-voleur.md",
         "title": "Voleur",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), IT SMB share, Hunting credentials.",
+        "summary": "A cracked spreadsheet lists passwords, including one for a deleted user. Restoring that user leads to a saved login, an SSH key and a backup of the whole domain.",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -4064,7 +4266,8 @@
             "time": "1H 5M 25S"
           },
           "iconSrc": "/writeups/meta/htb/machine-voleur.webp"
-        }
+        },
+        "imageSizes": "1374x321 1087x440"
       },
       {
         "name": "htb-vulncicada.md",
@@ -4073,7 +4276,7 @@
         "download_url": "https://raw.githubusercontent.com/paracausaltelemetry/CTF-Writeups/main/HTB/ethan-bauer/htb-vulncicada.md",
         "html_url": "https://github.com/paracausaltelemetry/CTF-Writeups/blob/main/HTB/ethan-bauer/htb-vulncicada.md",
         "title": "VulnCicada",
-        "summary": "Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), RPC (111).",
+        "summary": "A password in a picture on an open NFS share gives the first user. The domain controller's own login is then relayed to its certificate server (ESC8).",
         "tags": [
           "Hack The Box",
           "Active Directory",
@@ -4134,7 +4337,8 @@
             "time": "0H 0M 30S"
           },
           "iconSrc": "/writeups/meta/htb/machine-vulncicada.webp"
-        }
+        },
+        "imageSizes": "606x434"
       },
       {
         "name": "htb-bank.md",
@@ -4580,7 +4784,7 @@
           "PrivEsc"
         ],
         "date": "2026-10-20",
-        "difficulty": "medium",
+        "difficulty": "easy",
         "os": "Linux",
         "roomUrl": "https://app.hackthebox.com/machines/Reactor",
         "readingTimeMin": 9,
@@ -4629,7 +4833,28 @@
             "time": "0H 7M 58S"
           },
           "iconSrc": "/writeups/meta/htb/machine-reactor.webp"
-        }
+        },
+        "attackPath": [
+          {
+            "steps": [
+              {
+                "who": "node",
+                "how": "React2Shell, CVE-2025-55182",
+                "id": "4-foothold-react2shell-cve-2025-55182"
+              },
+              {
+                "who": "engineer",
+                "how": "Cracked hash in an unused database",
+                "id": "the-stray-database"
+              },
+              {
+                "who": "root",
+                "how": "Node debugger left running as root",
+                "id": "6-privilege-escalation-node-js-inspector-as-root"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "htb-titanic.md",
@@ -5128,7 +5353,7 @@
           "Threat Modelling"
         ],
         "date": "2026-07-02",
-        "difficulty": "easy",
+        "difficulty": "medium",
         "os": "N/A",
         "roomUrl": "https://tryhackme.com/room/lockdownai",
         "readingTimeMin": 4,
@@ -5240,7 +5465,7 @@
           "Incident Response"
         ],
         "date": "2026-07-02",
-        "difficulty": "easy",
+        "difficulty": "medium",
         "os": "Windows",
         "roomUrl": "https://tryhackme.com/room/mondaymonitor",
         "readingTimeMin": 3,
@@ -5315,7 +5540,7 @@
           "Forensics"
         ],
         "date": "2026-07-01",
-        "difficulty": "medium",
+        "difficulty": "easy",
         "os": "Linux",
         "roomUrl": "https://tryhackme.com/room/payload",
         "readingTimeMin": 3,

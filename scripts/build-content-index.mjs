@@ -14,6 +14,8 @@
  * - writeups/meta/writeup-images.json: every image the writeups embed, which
  *   scripts/fetch-writeup-images.py copies beside each page (the served CSP
  *   only allows same-origin images).
+ * - writeups/meta/notes.json (written by hand) gives a writeup a better summary
+ *   than its own, and a machine its attack path.
  * - Guest writeups (front-matter `author:`) are credited to their author; see
  *   isHeldGuestWriteup for the Hack The Box rule.
  *
@@ -31,7 +33,10 @@ import { roomCardHtml } from "../js/room-card.js?v=rc8";
 import { stripWriteupHeader, takeChallengePrompt } from "../js/writeup-header.js?v=wh2";
 import { osIcon, isBlankOs } from "../js/os-icons.js?v=os1";
 import { writeupCreditHtml } from "../js/writeup-credit.js?v=wc2";
-import { localiseImages } from "../js/writeup-images.js?v=wi1";
+import { localiseImages, sizeImages } from "../js/writeup-images.js?v=wi2";
+import { attackPathHtml } from "../js/attack-path.js?v=ap1";
+import { withHeadingIds, contentsHtml } from "./lib/writeup-contents.mjs";
+import { webpSize } from "./lib/webp-size.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://paracausaltelemetry.com";
@@ -157,6 +162,16 @@ const fetchText = async (url) => {
   return response.text();
 };
 
+// Eight at a time: quick, and light on GitHub
+const fetchTexts = async (urls) => {
+  const texts = new Map();
+  const queue = [...urls];
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let url = queue.shift(); url; url = queue.shift()) texts.set(url, await fetchText(url));
+  }));
+  return texts;
+};
+
 const encodeRepoPath = (path) => path.split("/").map(encodeURIComponent).join("/");
 
 const getTreeApiUrl = (repo = REPO) =>
@@ -256,6 +271,8 @@ const loadRoomMeta = (url) => {
   try {
     // "fetched" only drives the refresh schedule; leave it out of the index
     const { fetched, icon, ...meta } = JSON.parse(readFileSync(resolve(ROOT, `.${dir}${file}`), "utf8"));
+    // Hack The Box writes some descriptions in markdown: keep a link's text
+    if (meta.description) meta.description = meta.description.replace(/\[([^\]]+)\]\([^)\s]*\)?/g, "$1");
     return { ...meta, iconSrc: icon ? `${dir}${icon}` : null };
   } catch {
     return null;
@@ -306,10 +323,36 @@ const pagerLink = (target, direction) =>
     ? `<a class="action secondary writeup-nav-button" href="${esc(target.url)}" rel="${direction === "Previous" ? "prev" : "next"}"><span class="writeup-nav-direction">${direction}</span><span class="writeup-nav-title">${esc(target.title)}</span></a>`
     : "<span></span>";
 
-const writeupPageHtml = (record, folderLabel, body, neighbours = {}) => {
+// ---------- notes: summaries and attack paths ----------
+// Keyed by the writeup's path in CTF-Writeups. A step is [who you are now, how
+// you got there, the id of the heading that explains it].
+const NOTES = JSON.parse(readFileSync(resolve(ROOT, "writeups/meta/notes.json"), "utf8"));
+
+const attackPathFor = (path, headings) => {
+  const ids = new Set(headings.map((heading) => heading.id));
+  return NOTES[path]?.path?.map(({ on, steps }) => ({
+    ...(on ? { on } : {}),
+    steps: steps.map(([who, how, id]) => {
+      if (!ids.has(id)) console.warn(`  ${path}: no heading "${id}" for the attack path's "${who}"`);
+      return { who, how, ...(ids.has(id) ? { id } : {}) };
+    })
+  }));
+};
+
+// The article as its page shows it, with the headings the contents list and
+// attack path link to. The page header carries the title, so it goes, along
+// with the hand-written facts the info card and chips now show. An event card
+// carries the challenge prompt, so that leaves the body too.
+const renderArticle = (record, body, images) => {
+  const text = record.room?.challenge ? takeChallengePrompt(body).body : body;
+  return withHeadingIds(sizeImages(renderMarkdown(stripWriteupHeader(text, { dropTitle: true })), images, record.imageSizes));
+};
+
+const writeupPageHtml = (record, folderLabel, article, neighbours = {}) => {
   const pager = neighbours.prev || neighbours.next
     ? `<nav class="writeup-viewer-pagination writeup-page-pager" aria-label="More writeups">${pagerLink(neighbours.prev, "Previous")}${pagerLink(neighbours.next, "Next")}</nav>`
     : "";
+  const contents = contentsHtml(article.headings);
   const image = SHARE_IMAGE;
   const description = clampDescription(record.summary || record.title);
   const readTime = `${record.readingTimeMin} min read`;
@@ -349,16 +392,9 @@ const writeupPageHtml = (record, folderLabel, body, neighbours = {}) => {
   };
   // Only what is genuinely page-specific: the container, breadcrumbs and
   // fluid type all live in styles.css now.
-  const style = ".writeup-article{max-width:var(--container-narrow,52rem);margin:0 auto}.writeup-article-head{margin:0 0 2rem}.writeup-meta{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1.2rem 0 0}.writeup-chip{border:1px solid var(--line-strong);color:var(--muted);font:600 0.72rem/1 var(--font-mono,ui-monospace,monospace);letter-spacing:0.06em;padding:0.35rem 0.55rem;text-transform:uppercase}.writeup-chip-tag{text-transform:none;letter-spacing:0}.writeup-sources{display:flex;flex-wrap:wrap;gap:1.2rem;margin:1rem 0 0;font-size:0.82rem}.writeup-sources a,.writeup-article-footer a{display:inline-flex;align-items:center;min-height:24px}.writeup-article-footer{border-top:1px solid var(--line);margin:2.5rem 0 0;padding:1.2rem 0 0}.writeup-page-pager{margin:0 0 1.2rem}";
-  // The article header already prints the title, and most source files open
-  // with the same "# Title": keeping both gives the page two visible h1s.
-  // the page header carries the title, so drop it along with the
-  // hand-written facts list the info card and chips now show
-  // an event card carries the challenge prompt, so it leaves the body
-  const text = record.room?.challenge ? takeChallengePrompt(body).body : body;
-  const article = renderMarkdown(stripWriteupHeader(text, { dropTitle: true }));
+  const style = ".writeup-article-head{margin:0 0 2rem}.writeup-meta{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1.2rem 0 0}.writeup-chip{border:1px solid var(--line-strong);color:var(--muted);font:600 0.72rem/1 var(--font-mono,ui-monospace,monospace);letter-spacing:0.06em;padding:0.35rem 0.55rem;text-transform:uppercase}.writeup-chip-tag{text-transform:none;letter-spacing:0}.writeup-sources{display:flex;flex-wrap:wrap;gap:1.2rem;margin:1rem 0 0;font-size:0.82rem}.writeup-sources a,.writeup-article-footer a{display:inline-flex;align-items:center;min-height:24px}.writeup-article-footer{border-top:1px solid var(--line);margin:2.5rem 0 0;padding:1.2rem 0 0}.writeup-page-pager{margin:0 0 1.2rem}";
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${esc(record.title)} | Paracausal Telemetry</title><meta name="description" content="${esc(description)}" />${record.author ? `<meta name="author" content="${esc(record.author.name)}" />` : ""}<meta name="robots" content="index,follow" /><meta name="theme-color" content="#0a0b0c" /><meta name="referrer" content="strict-origin-when-cross-origin" /><link rel="canonical" href="${SITE}${record.url}" /><meta property="og:type" content="article" /><meta property="og:site_name" content="Paracausal Telemetry" /><meta property="og:title" content="${esc(record.title)}" /><meta property="og:description" content="${esc(description)}" /><meta property="og:url" content="${SITE}${record.url}" /><meta property="og:image" content="${image}" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="${esc(record.title)}" /><meta name="twitter:description" content="${esc(description)}" /><meta name="twitter:image" content="${image}" /><link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" /><link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin /><link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin /><link rel="stylesheet" href="/styles.css?v=276fa973-site17" /><style>${style}</style><script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("</", "<\\/")}</script></head><body><script>${themeScript}</script><a class="skip-to-content" href="#writeup">Skip to writeup</a><div class="page-shell">${renderHeader({ label: "Writeups", current: "writeups" })}<main id="writeup" class="learn-library-main"><nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/writeups/">Writeups</a><span>/</span><span aria-current="page">${esc(record.title)}</span></nav><article class="writeup-article"><header class="writeup-article-head"><p class="eyebrow">${metaBits}</p><h1>${esc(record.title)}</h1>${writeupCreditHtml(record.author)}<p>${esc(record.summary)}</p><div class="writeup-meta">${chips}</div><p class="writeup-sources">${sourceLinks}</p></header>${roomCardHtml(record.room, { os: record.os })}<div class="markdown-body">${article}</div><footer class="writeup-article-footer">${pager}<a href="/writeups/">← All writeups</a></footer></article></main>${renderFooter()}</div><script type="module" src="/js/writeup-page.js?v=search8"></script></body></html>\n`;
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${esc(record.title)} | Paracausal Telemetry</title><meta name="description" content="${esc(description)}" />${record.author ? `<meta name="author" content="${esc(record.author.name)}" />` : ""}<meta name="robots" content="index,follow" /><meta name="theme-color" content="#0a0b0c" /><meta name="referrer" content="strict-origin-when-cross-origin" /><link rel="canonical" href="${SITE}${record.url}" /><meta property="og:type" content="article" /><meta property="og:site_name" content="Paracausal Telemetry" /><meta property="og:title" content="${esc(record.title)}" /><meta property="og:description" content="${esc(description)}" /><meta property="og:url" content="${SITE}${record.url}" /><meta property="og:image" content="${image}" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="${esc(record.title)}" /><meta name="twitter:description" content="${esc(description)}" /><meta name="twitter:image" content="${image}" /><link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" /><link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin /><link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin /><link rel="stylesheet" href="/styles.css?v=276fa973-site17" /><link rel="stylesheet" href="/writeups.css?v=w1" /><style>${style}</style><script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("</", "<\\/")}</script></head><body><script>${themeScript}</script><a class="skip-to-content" href="#writeup">Skip to writeup</a><div class="page-shell">${renderHeader({ label: "Writeups", current: "writeups" })}<main id="writeup" class="learn-library-main"><nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/writeups/">Writeups</a><span>/</span><span aria-current="page">${esc(record.title)}</span></nav><article class="writeup-article${contents ? " has-contents" : ""}"><header class="writeup-article-head"><p class="eyebrow">${metaBits}</p><h1>${esc(record.title)}</h1>${writeupCreditHtml(record.author)}<p>${esc(record.summary)}</p><div class="writeup-meta">${chips}</div><p class="writeup-sources">${sourceLinks}</p></header>${contents}${attackPathHtml(record.attackPath)}${roomCardHtml(record.room, { os: record.os })}<div class="markdown-body">${article.html}</div><footer class="writeup-article-footer">${pager}<a href="/writeups/">← All writeups</a></footer></article></main>${renderFooter()}</div><script type="module" src="/js/writeup-page.js?v=toc1"></script></body></html>\n`;
 };
 
 const titleizeSegment = (segment) =>
@@ -401,10 +437,11 @@ const buildWriteupsIndex = async () => {
 
   for (const folder of foldersMeta) {
     const files = filesForFolder(tree, folder);
+    const markdowns = await fetchTexts(files.map((file) => file.download_url));
     const records = [];
     for (const file of files) {
       const rawUrl = file.download_url;
-      const markdown = await fetchText(rawUrl);
+      const markdown = markdowns.get(rawUrl);
       const { metadata, body } = parseFrontMatter(markdown);
       // Bake everything the tree + Box Info need so the frontend renders the
       // listing from index.json alone and only fetches a body when opened.
@@ -415,7 +452,7 @@ const buildWriteupsIndex = async () => {
         download_url: rawUrl,
         html_url: file.html_url,
         title: metadata.title || titleFromBody(body, file.name),
-        summary: metadata.summary || summaryFromBody(body),
+        summary: NOTES[file.path]?.summary || metadata.summary || summaryFromBody(body),
         tags: normalizeTags(metadata.tags),
         date: metadata.date || "",
         difficulty: (metadata.difficulty || "").trim().toLowerCase(),
@@ -435,6 +472,10 @@ const buildWriteupsIndex = async () => {
         const basic = basicRoomCard(record);
         if (basic) record.room = basic;
       }
+      // the platform's own rating, so the page, its card and the filters agree;
+      // the saved details also fill in an OS the front-matter leaves out
+      record.difficulty = (record.room?.difficulty || record.difficulty).toLowerCase();
+      record.os ||= record.room?.os || "";
       if (isHeldGuestWriteup(record)) {
         held.push(record.roomUrl);
         // take down a page an earlier build published (and its share card and images)
@@ -448,7 +489,18 @@ const buildWriteupsIndex = async () => {
       // images are served from beside the page, not from GitHub
       const local = localiseImages(body, { path: file.path, url: record.url });
       for (const image of local.images) images.push({ src: getRawUrl(image.path), dest: image.dest.slice(1) });
+      if (local.images.length) record.imageSizes = local.images.map((image) => webpSize(resolve(ROOT, `.${image.dest}`))).join(" ");
+      const article = renderArticle(record, stripProfileLinks(local.body), local.images);
+      const attackPath = attackPathFor(file.path, article.headings);
+      if (attackPath) record.attackPath = attackPath;
       records.push(record);
+      // the summary, the path and the headings say what a writeup is about, so
+      // their words count for more than the body's
+      const gist = [
+        record.summary,
+        ...(attackPath || []).flatMap(({ on, steps }) => [on || "", ...steps.flatMap(({ who, how }) => [who, how])]),
+        ...article.headings.map(({ text }) => text)
+      ].join("\n");
       search.push({
         label: record.title,
         detail: `Writeup · ${folder.label}${author ? ` · by ${author.name}` : ""} · ${record.summary}`,
@@ -456,9 +508,9 @@ const buildWriteupsIndex = async () => {
         type: "Writeup",
         category: folder.label,
         terms: [...record.tags, record.difficulty, record.os, author?.name].filter(Boolean),
-        words: searchWords(`${record.summary}\n${body}`)
+        words: searchWords(`${`${gist}\n`.repeat(5)}${body}`)
       });
-      jobs.push({ record, folderLabel: folder.label, body: stripProfileLinks(local.body) });
+      jobs.push({ record, folderLabel: folder.label, article });
     }
     folders[folder.path] = records;
   }
@@ -469,10 +521,10 @@ const buildWriteupsIndex = async () => {
   // (by name).
   const order = foldersMeta.flatMap((folder) => readerOrder(folders[folder.path] || []));
   const position = new Map(order.map((record, index) => [record.path, index]));
-  for (const { record, folderLabel, body } of jobs) {
+  for (const { record, folderLabel, article } of jobs) {
     const index = position.get(record.path);
     const neighbours = { prev: order[index - 1] || null, next: order[index + 1] || null };
-    pages.push({ file: resolve(ROOT, `.${record.url}index.html`), html: writeupPageHtml(record, folderLabel, body, neighbours) });
+    pages.push({ file: resolve(ROOT, `.${record.url}index.html`), html: writeupPageHtml(record, folderLabel, article, neighbours) });
   }
 
   const all = Object.entries(folders).flatMap(([path, records]) =>
@@ -615,7 +667,7 @@ const STATIC_LASTMOD_OVERRIDES = {
   "/space-desk/": "2026-12-23",
   "/internet-weather/": "2026-12-23",
   "/observer/": "2026-12-23",
-  "/writeups/": "2026-11-06",
+  "/writeups/": "2026-12-23",
 };
 
 // Only pages the site serves now go in: the file is here and is not noindex.

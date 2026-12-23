@@ -18,7 +18,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-space-desk.mjs`: Space desk, the live satellites (then run `node tests/space-desk/run.mjs`)
 - `build-internet-weather.mjs`: Internet weather, the live map (then run `node tests/internet-weather/run.mjs`)
 - `build-watchfloor.mjs`: which pages mention each CVE, for Watchfloor (after changing a writeup, guide or dossier)
-- `build-content-index.mjs`: writeups, `feed.xml` and `sitemap.xml` (also every 6 hours)
+- `build-content-index.mjs`: writeups, `feed.xml` and `sitemap.xml` (also every 6 hours). Summaries and attack paths come from `writeups/meta/notes.json`
 - `update-profiles.mjs`: profile cards on the Writeups page (`--fetch` runs daily)
 - `sync-public-shell.mjs`: header and footer on hand-written pages
 

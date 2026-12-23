@@ -1,0 +1,362 @@
+/* The writeups only: /writeups/ and each writeup's own page. The attack path
+   (js/attack-path.js), the contents list (scripts/lib/writeup-contents.mjs)
+   and the search and filters (js/writeups.js). */
+
+/* ── Attack path ─────────────────────────────────────────────────────────────
+   Drawn as stairs: each step up is another account, so the height is how much
+   access you have. Narrow columns get the same steps as a plain line. The
+   reader draws it among the writeup's own headings and lists, so every rule
+   here names .attack-path first to win over theirs. */
+.attack-path {
+  --path-line: var(--line-strong);
+  --path-dot: var(--muted);
+  container-type: inline-size;
+  margin: 0 0 2.25rem;
+}
+
+.attack-path .attack-path-title {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.12rem;
+}
+
+.attack-path .attack-path-leg + .attack-path-leg {
+  margin-top: 1.5rem;
+}
+
+.attack-path .attack-path-on {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.attack-path .attack-path-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attack-path .attack-path-steps li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1rem 1.6rem;
+}
+
+.attack-path .attack-path-steps li:last-child {
+  padding-bottom: 0;
+}
+
+/* the line on to the next step */
+.attack-path .attack-path-steps li:not(:last-child)::before {
+  position: absolute;
+  top: 0.7rem;
+  bottom: -0.7rem;
+  left: 5px;
+  width: 2px;
+  background: var(--path-line);
+  content: "";
+}
+
+.attack-path .attack-path-steps li::after {
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--path-dot);
+  border-radius: 50%;
+  background: var(--bg);
+  box-sizing: border-box;
+  content: "";
+}
+
+.attack-path .attack-path-steps :is(a, div) {
+  display: block;
+  min-height: 24px;
+  color: inherit;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.attack-path .attack-path-steps strong,
+.attack-path .attack-path-steps span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.attack-path .attack-path-steps span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* The top of the stairs. */
+.attack-path .attack-path-leg:last-child li:last-child {
+  --path-dot: var(--accent-blue);
+}
+
+.attack-path .attack-path-leg:last-child li:last-child::after {
+  background: var(--accent-blue);
+}
+
+/* Pointing at a step lights the way up to it. */
+.attack-path .attack-path-steps li:is(:has(a:hover), :has(a:focus-visible), :has(~ li a:hover), :has(~ li a:focus-visible)),
+.attack-path .attack-path-leg:has(~ .attack-path-leg :is(a:hover, a:focus-visible)) li {
+  --path-dot: var(--accent-blue);
+  --path-lit: var(--accent-blue);
+}
+
+.attack-path .attack-path-steps li:is(:has(~ li a:hover), :has(~ li a:focus-visible)),
+.attack-path .attack-path-leg:has(~ .attack-path-leg :is(a:hover, a:focus-visible)) li {
+  --path-line: var(--accent-blue);
+}
+
+.attack-path .attack-path-steps a:hover strong,
+.attack-path .attack-path-steps a:focus-visible strong {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-blue);
+  text-underline-offset: 0.2em;
+}
+
+@container (min-width: 38rem) {
+  .attack-path .attack-path-steps {
+    --rise: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    align-items: start;
+  }
+
+  /* the tread */
+  .attack-path .attack-path-steps li {
+    margin-top: calc((var(--steps) - 1 - var(--step)) * var(--rise));
+    padding: 0.55rem 0.6rem 0 0.9rem;
+    border-top: 2px solid var(--path-lit, var(--line-strong));
+  }
+
+  /* the riser up from the step before */
+  .attack-path .attack-path-steps li:first-child::before {
+    content: none;
+  }
+
+  .attack-path .attack-path-steps li:not(:first-child)::before {
+    position: absolute;
+    top: -2px;
+    bottom: auto;
+    left: -1px;
+    width: 2px;
+    height: calc(var(--rise) + 2px);
+    background: var(--path-lit, var(--line-strong));
+    content: "";
+  }
+
+  .attack-path .attack-path-steps li::after {
+    top: -7px;
+    left: -6px;
+  }
+
+  .attack-path .attack-path-steps li:first-child::after {
+    left: 0;
+  }
+
+  .attack-path .attack-path-steps li:first-child {
+    padding-left: 0;
+  }
+
+  .attack-path .attack-path-leg:last-child li:last-child {
+    border-top-color: var(--accent-blue);
+  }
+
+  /* The stairs leave the space above their first steps empty: names go there. */
+  .attack-path .attack-path-on {
+    margin-bottom: -0.35rem;
+  }
+}
+
+/* ── A writeup's own page ────────────────────────────────────────────────────
+   The article keeps to the middle. Where there is room beside it, the contents
+   list sits there and follows the reader down. */
+.writeup-article {
+  max-width: var(--container-narrow, 52rem);
+  margin: 0 auto;
+}
+
+.writeup-contents {
+  margin: 0 0 2rem;
+}
+
+.writeup-contents summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.writeup-contents summary::-webkit-details-marker {
+  display: none;
+}
+
+.writeup-contents summary::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0.15rem 0 auto;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.writeup-contents [open] > summary::after {
+  margin-top: 0.25rem;
+  transform: rotate(-135deg);
+}
+
+.writeup-contents nav {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-top: 0;
+}
+
+.writeup-contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.writeup-contents ol ol {
+  padding-left: 0.9rem;
+}
+
+.writeup-contents a {
+  display: block;
+  min-height: 24px;
+  padding: 0.25rem 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.writeup-contents a:hover,
+.writeup-contents a:focus-visible {
+  color: var(--text);
+}
+
+.writeup-contents a[aria-current] {
+  color: var(--accent-blue);
+}
+
+@media (min-width: 1180px) {
+  .writeup-article.has-contents {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--container-narrow, 52rem)) minmax(15.5rem, 1fr);
+    max-width: none;
+  }
+
+  .writeup-article.has-contents > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .writeup-article.has-contents > .writeup-contents {
+    grid-row: 1 / span 20;
+    grid-column: 3;
+    margin: 0;
+    padding-left: 2.5rem;
+  }
+
+  .writeup-contents details {
+    position: sticky;
+    top: calc(var(--header-offset, var(--header-height)) + 1.5rem);
+  }
+
+  .writeup-contents summary {
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+  }
+
+  .writeup-contents nav {
+    max-height: calc(100vh - var(--header-height) - 7rem);
+    margin-top: 0.5rem;
+    padding: 0 0.5rem 0 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* only the section being read shows its parts */
+  .writeup-contents li:not(.is-reading) > ol {
+    display: none;
+  }
+}
+
+@media print {
+  .writeup-contents {
+    display: none;
+  }
+}
+
+/* ── Search and filters on /writeups/ ────────────────────────────────────── */
+.writeup-gallery-toolbar .writeup-gallery-search {
+  flex: 1 1 100%;
+}
+
+.writeup-gallery-toolbar #writeup-filter-sort {
+  margin-left: auto;
+}
+
+.writeup-gallery-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 24px;
+  margin: 1.1rem 0 1.2rem;
+}
+
+.writeup-gallery-status .writeup-gallery-count {
+  margin: 0;
+}
+
+.writeup-gallery-clear {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  cursor: pointer;
+}
+
+/* room for a whole summary */
+.writeup-gallery-grid .writeup-card p {
+  -webkit-line-clamp: 7;
+}
+
+.writeup-gallery-divider {
+  grid-column: 1 / -1;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.writeup-gallery-divider:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .writeup-gallery-toolbar #writeup-filter-sort {
+    margin-left: 0;
+  }
+}

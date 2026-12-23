@@ -54,3 +54,16 @@ export const localiseImages = (markdown, { path, url }) => {
     .join("\n");
   return { body, images };
 };
+
+/**
+ * Tells each image in rendered markdown how big it is, so the page keeps its
+ * shape while they load. `sizes` is one "1280x720" per image, in the order
+ * localiseImages found them, with "-" for one not known.
+ */
+export const sizeImages = (html, images, sizes = "") => {
+  const known = new Map(sizes.split(" ").map((size, index) => [images[index]?.dest, size.match(/^(\d+)x(\d+)$/)]));
+  return html.replace(/<img src="([^"]+)"/g, (tag, src) => {
+    const size = known.get(src);
+    return size ? `${tag} width="${size[1]}" height="${size[2]}"` : tag;
+  });
+};

@@ -30,13 +30,16 @@ title: Confidential
 summary: One or two sentences shown in the tree and the RSS feed.
 date: 2026-06-30            # ISO YYYY-MM-DD; drives sort order + "Published"
 tags: [Forensics, PDF, QR]  # list, or a comma-separated string
-difficulty: easy            # easy | medium | hard  -> difficulty chip
+difficulty: easy            # easy | medium | hard | insane; the room's own rating wins
 os: Linux                   # optional, shown in Box Info
 url: https://tryhackme.com/room/... # or `room:` / `link:` -> "Open on ..." button
 ---
 ```
 
 Missing `title`/`summary` fall back to the first `#` heading and first paragraph.
+A summary in this site's `writeups/meta/notes.json` replaces the one here, and
+the same file holds the attack path drawn at the top of a machine writeup. Its
+steps link to headings, so renaming a heading there means updating the step.
 
 ### Guest writeups
 

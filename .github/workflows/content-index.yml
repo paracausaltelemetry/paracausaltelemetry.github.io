@@ -18,6 +18,8 @@ on:
       - "scripts/fetch-writeup-images.py"
       # TryHackMe details pushed from a PC (scripts/refresh-thm-meta.ps1)
       - "writeups/meta/thm/**"
+      # summaries and attack paths, written by hand
+      - "writeups/meta/notes.json"
       - "scripts/lib/site-shell.mjs"
 
 permissions:
@@ -74,6 +76,12 @@ jobs:
       - name: Fetch writeup images
         continue-on-error: true
         run: python scripts/fetch-writeup-images.py
+
+      # A page says how big its images are, so it needs the files first.
+      - name: Give new images their size
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-content-index.mjs
 
       # A new writeup can name a CVE that Watchfloor should link to.
       - name: Link CVEs to the writeups

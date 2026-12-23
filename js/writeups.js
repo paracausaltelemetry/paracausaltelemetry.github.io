@@ -5,7 +5,9 @@ import { stripWriteupHeader, takeChallengePrompt } from "./writeup-header.js?v=w
 import { osIcon, isBlankOs } from "./os-icons.js?v=os1";
 import { categoryIcon } from "./challenge-icons.js?v=ci1";
 import { writeupCreditHtml } from "./writeup-credit.js?v=wc2";
-import { localiseImages } from "./writeup-images.js?v=wi1";
+import { localiseImages, sizeImages } from "./writeup-images.js?v=wi2";
+import { attackPathHtml } from "./attack-path.js?v=ap1";
+import { DIFFICULTIES, SYSTEMS, systemOf, matchWriteup, filtersFrom, filtersInto } from "./writeup-filters.js?v=wf1";
 
 const state = {
   activeWriteupPath: "",
@@ -16,11 +18,14 @@ const state = {
   filteredWriteups: [],
   writeupSources: [],
   query: "",
+  // each writeup's words (writeups/search.json), by its page's address
+  searchWords: new Map(),
   // Landing view state: the page opens on a filterable card gallery; opening
   // a card swaps to the docs-shell reader (see the view-switching section).
   view: "gallery",
   galleryPlatform: "all",
   galleryDifficulty: "all",
+  gallerySystem: "all",
   gallerySort: "newest"
 };
 
@@ -404,11 +409,23 @@ const createPickerTile = (writeup) => {
   return item;
 };
 
-const writeupMatchesQuery = (writeup) => {
-  const query = state.query.trim().toLowerCase();
-  if (!query) return true;
-  const haystack = [writeup.title, writeup.summary, writeup.path, writeup.folderLabel, ...writeup.tags].join(" ").toLowerCase();
-  return haystack.includes(query);
+// "direct", "mentioned" or "" (see js/writeup-filters.js)
+const queryMatch = (writeup) => matchWriteup(writeup, state.query, state.searchWords.get(writeup.url));
+
+const writeupMatchesQuery = (writeup) => Boolean(queryMatch(writeup));
+
+// Searching looks inside the writeups too, with the words Ctrl+K uses. They
+// are fetched the first time a search box is used; until then, or if they do
+// not load, a search covers each writeup's details.
+let searchWordsLoading = null;
+const loadSearchWords = () => {
+  searchWordsLoading ??= fetch("/writeups/search.json")
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+    .then(({ entries }) => {
+      state.searchWords = new Map(entries.map((entry) => [entry.href, entry.words]));
+      if (state.query && state.allWriteups.length) applyWriteupFilters();
+    })
+    .catch(() => { searchWordsLoading = null; });
 };
 
 const updateWriteupFilterCount = () => {
@@ -616,24 +633,24 @@ const showWriteupBodyError = (body, retry) => {
 };
 
 const renderWriteupBody = (body, writeup, tocPanel, toc) => {
+  // images are served from beside the writeup's page (js/writeup-images.js)
+  const local = localiseImages(writeup.body, { path: writeup.path, url: writeup.url });
+  // an event card carries the challenge prompt, so it leaves the body
+  const text = writeup.room?.challenge ? takeChallengePrompt(local.body).body : local.body;
+  // with an info card, its name stands in for the writeup's own title
+  const html = renderMarkdown(stripWriteupHeader(text, { dropTitle: Boolean(writeup.room) }), {
+    resolveLink: (href) =>
+      href.startsWith("/writeups/") ? href : resolveMarkdownLink(href, { path: writeup.path, githubConfig: state.githubConfig }),
+    headingOffset: 1
+  });
   // Rendered markdown is assembled from controlled templates + escapeHtml()-sanitised user text
-  body.replaceChildren(
-    htmlToFragment(
-      // with an info card, its name stands in for the writeup's own title
-      // an event card carries the challenge prompt, so it leaves the body
-      // images are served from beside the writeup's page (js/writeup-images.js)
-      renderMarkdown(localiseImages(stripWriteupHeader(writeup.room?.challenge ? takeChallengePrompt(writeup.body).body : writeup.body, { dropTitle: Boolean(writeup.room) }), { path: writeup.path, url: writeup.url }).body, {
-        resolveLink: (href) =>
-          href.startsWith("/writeups/") ? href : resolveMarkdownLink(href, { path: writeup.path, githubConfig: state.githubConfig }),
-        headingOffset: 1
-      })
-    )
-  );
+  body.replaceChildren(htmlToFragment(sizeImages(html, local.images, writeup.imageSizes)));
   enhanceMarkdownBody(body, { tocPanel, toc });
   // Room/machine info card (baked into index.json from writeups/meta/), added
   // after the markdown is enhanced so its heading stays out of the contents.
   // roomCardHtml escapes every value it takes from the data.
   if (writeup.room) body.prepend(htmlToFragment(roomCardHtml(writeup.room, { os: writeup.os })));
+  if (writeup.attackPath) body.prepend(htmlToFragment(attackPathHtml(writeup.attackPath)));
   // a guest writeup opens with its author's credit (escaped by writeupCreditHtml)
   if (writeup.author) body.prepend(htmlToFragment(writeupCreditHtml(writeup.author)));
 };
@@ -727,7 +744,7 @@ const buildMetaPanel = (writeup) => {
 
   const list = document.createElement("dl");
   list.className = "meta-list";
-  if (["easy", "medium", "hard"].includes(writeup.difficulty)) {
+  if (DIFFICULTIES.includes(writeup.difficulty)) {
     const chip = document.createElement("span");
     chip.className = `tree-chip difficulty-chip difficulty-${writeup.difficulty}`;
     chip.textContent = writeup.difficulty;
@@ -785,7 +802,7 @@ const buildMetaPanel = (writeup) => {
   permalink.className = "meta-permalink";
   permalink.textContent = "Copy link";
   permalink.addEventListener("click", () => {
-    const url = new URL(window.location.href);
+    const url = new URL("/writeups/", window.location.href);
     url.searchParams.set("path", writeup.path);
     void copyTextToClipboard(url.toString(), permalink, "Copy link");
   });
@@ -983,10 +1000,9 @@ const renderWriteup = (writeup, options = {}) => {
 
 // --- Card gallery (landing view) ---
 // Built from the same records as the tree; the text query (state.query) is
-// shared between both views, while platform/difficulty/sort apply to the
-// gallery only. Opening a card pushes ?path= and swaps to the reader.
-
-const GALLERY_DIFFICULTIES = ["easy", "medium", "hard"];
+// shared between both views, while platform/difficulty/system/sort apply to the
+// gallery only. The choices go in the address, so a filtered list can be
+// shared. Opening a card pushes ?path= and swaps to the reader.
 
 const gallerySortComparators = {
   // Delegate lazily: sortWriteups is declared further down the module.
@@ -1005,7 +1021,8 @@ const gallerySortComparators = {
 const writeupMatchesGalleryFilters = (writeup) =>
   writeupMatchesQuery(writeup) &&
   (state.galleryPlatform === "all" || writeup.folderKey === state.galleryPlatform) &&
-  (state.galleryDifficulty === "all" || writeup.difficulty === state.galleryDifficulty);
+  (state.galleryDifficulty === "all" || writeup.difficulty === state.galleryDifficulty) &&
+  (state.gallerySystem === "all" || systemOf(writeup.os) === state.gallerySystem);
 
 const galleryWriteups = () =>
   state.allWriteups
@@ -1018,7 +1035,12 @@ const updateGalleryCount = (visible) => {
   const total = state.allWriteups.length;
   if (!total) { count.textContent = "No writeups loaded"; return; }
   count.textContent = visible === total ? `${total} writeups` : `${visible} of ${total} writeups`;
+  const clear = document.getElementById("writeup-gallery-clear");
+  if (clear) clear.hidden = !visible || !isFiltered();
 };
+
+const isFiltered = () =>
+  Boolean(state.query.trim()) || [state.galleryPlatform, state.galleryDifficulty, state.gallerySystem].some((value) => value !== "all");
 
 const createWriteupCard = (writeup) => {
   const card = document.createElement("a");
@@ -1039,7 +1061,7 @@ const createWriteupCard = (writeup) => {
   kicker.className = "writeup-card-kicker";
   kicker.textContent = writeup.folderLabel;
   head.append(kicker);
-  if (GALLERY_DIFFICULTIES.includes(writeup.difficulty)) {
+  if (DIFFICULTIES.includes(writeup.difficulty)) {
     const chip = document.createElement("span");
     chip.className = `tree-chip difficulty-chip difficulty-${writeup.difficulty}`;
     chip.textContent = writeup.difficulty;
@@ -1077,9 +1099,39 @@ const clearGalleryFilters = () => {
   state.query = "";
   state.galleryPlatform = "all";
   state.galleryDifficulty = "all";
+  state.gallerySystem = "all";
   syncSearchInputs();
   updateGalleryFilterButtons();
   applyWriteupFilters();
+  saveGalleryFilters();
+};
+
+const saveGalleryFilters = () => {
+  try {
+    const url = new URL(window.location.href);
+    filtersInto(url.searchParams, {
+      query: state.query,
+      platform: state.galleryPlatform,
+      difficulty: state.galleryDifficulty,
+      system: state.gallerySystem,
+      sort: state.gallerySort
+    });
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  } catch {
+    // history API unavailable: the filters still work, the address stays put
+  }
+};
+
+const readGalleryFilters = () => {
+  const filters = filtersFrom(new URLSearchParams(window.location.search), state.writeupSources.map((source) => source.folder.key));
+  state.query = filters.query;
+  state.galleryPlatform = filters.platform;
+  state.galleryDifficulty = filters.difficulty;
+  state.gallerySystem = filters.system;
+  state.gallerySort = filters.sort;
+  syncSearchInputs();
+  updateGalleryFilterButtons();
+  if (state.query) loadSearchWords();
 };
 
 const renderGallery = () => {
@@ -1109,7 +1161,17 @@ const renderGallery = () => {
     return;
   }
 
-  grid.replaceChildren(...writeups.map(createWriteupCard));
+  // a search shows the writeups about it first, then those that mention it
+  const direct = writeups.filter((writeup) => queryMatch(writeup) === "direct");
+  const mentioned = writeups.filter((writeup) => queryMatch(writeup) === "mentioned");
+  const cards = direct.map(createWriteupCard);
+  if (mentioned.length) {
+    const divider = document.createElement("h2");
+    divider.className = "writeup-gallery-divider";
+    divider.textContent = `${direct.length ? "Also mentioned" : "Mentioned"} in ${mentioned.length} ${mentioned.length === 1 ? "writeup" : "writeups"}`;
+    cards.push(divider, ...mentioned.map(createWriteupCard));
+  }
+  grid.replaceChildren(...cards);
 };
 
 const renderGallerySkeleton = () => {
@@ -1127,6 +1189,7 @@ const renderGallerySkeleton = () => {
 const GALLERY_FILTER_GROUPS = [
   { id: "writeup-filter-platform", stateKey: "galleryPlatform" },
   { id: "writeup-filter-difficulty", stateKey: "galleryDifficulty" },
+  { id: "writeup-filter-system", stateKey: "gallerySystem" },
   { id: "writeup-filter-sort", stateKey: "gallerySort" }
 ];
 
@@ -1154,6 +1217,7 @@ const buildGalleryFilterGroup = (id, stateKey, options) => {
         state[stateKey] = value;
         updateGalleryFilterButtons();
         renderGallery();
+        saveGalleryFilters();
       });
       return button;
     })
@@ -1166,8 +1230,12 @@ const buildGalleryControls = (folders) => {
     ...folders.map((folder) => ({ value: folder.key, label: folder.label }))
   ]);
   buildGalleryFilterGroup("writeup-filter-difficulty", "galleryDifficulty", [
-    { value: "all", label: "Any difficulty" },
-    ...GALLERY_DIFFICULTIES.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))
+    { value: "all", label: "Any" },
+    ...DIFFICULTIES.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))
+  ]);
+  buildGalleryFilterGroup("writeup-filter-system", "gallerySystem", [
+    { value: "all", label: "Any" },
+    ...SYSTEMS.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))
   ]);
   buildGalleryFilterGroup("writeup-filter-sort", "gallerySort", [
     { value: "newest", label: "Newest" },
@@ -1232,7 +1300,8 @@ const syncViewFromLocation = () => {
     return;
   }
   setView("gallery");
-  renderGallery();
+  readGalleryFilters();
+  applyWriteupFilters();
 };
 
 const applyWriteupFilters = () => {
@@ -1294,7 +1363,9 @@ const buildBakedWriteupRecord = (file, folder) => ({
   os: String(file.os || "").trim(),
   roomUrl: String(file.roomUrl || "").trim(),
   room: file.room && typeof file.room === "object" ? file.room : null,
-  author: file.author && typeof file.author === "object" ? file.author : null
+  author: file.author && typeof file.author === "object" ? file.author : null,
+  imageSizes: String(file.imageSizes || ""),
+  attackPath: Array.isArray(file.attackPath) ? file.attackPath : null
 });
 
 // Live-API fallback (baked index absent/stale): the recursive tree lists files
@@ -1432,6 +1503,8 @@ export const loadRepositoryWriteups = async (portfolio) => {
 
   updateMetric("Writeups Ready", String(state.allWriteups.length).padStart(2, "0"));
 
+  readGalleryFilters();
+
   // A ?path= deep link opens the reader directly; without one the page
   // stays on the gallery.
   const initial = pickDeepLinkedWriteup();
@@ -1451,11 +1524,20 @@ export function initWriteups(portfolio) {
   const handleSearchInput = (event) => {
     if (!(event.target instanceof HTMLInputElement)) return;
     state.query = event.target.value;
+    loadSearchWords();
     syncSearchInputs();
     applyWriteupFilters();
+    saveGalleryFilters();
   };
-  document.getElementById("writeup-search")?.addEventListener("input", handleSearchInput);
-  document.getElementById("writeup-gallery-search")?.addEventListener("input", handleSearchInput);
+  ["writeup-search", "writeup-gallery-search"].forEach((id) => {
+    const input = document.getElementById(id);
+    input?.addEventListener("input", handleSearchInput);
+    input?.addEventListener("focus", loadSearchWords, { once: true });
+  });
+  document.getElementById("writeup-gallery-clear")?.addEventListener("click", () => {
+    clearGalleryFilters();
+    document.getElementById("writeup-gallery-search")?.focus();
+  });
 
   document.getElementById("writeup-back-link")?.addEventListener("click", (event) => {
     event.preventDefault();

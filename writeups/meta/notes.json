@@ -1,0 +1,119 @@
+{
+  "HTB/ethan-bauer/htb-absolute.md": { "summary": "Names hidden in the website's images give an AS-REP roastable user. A password sniffed from a custom program and a Kerberos relay lead to the domain controller." },
+  "HTB/ethan-bauer/htb-acute.md": { "summary": "A default password opens PowerShell in the browser. Watching a logged-in user's screen gives up the next account, and a script that runs every batch file does the rest." },
+  "HTB/ethan-bauer/htb-authority.md": { "summary": "Cracked Ansible vaults on an open share unlock a password manager's settings page, which hands over a service account. A weak certificate template (ESC1) gives the domain." },
+  "HTB/ethan-bauer/htb-bruno.md": { "summary": "A roasted service account can drop off a zip that unpacks outside its folder (Zip Slip), which gives a shell. KrbRelayUp then turns that shell into the administrator." },
+  "HTB/ethan-bauer/htb-cascade.md": { "summary": "A password left in an LDAP field opens the first account. Two unintended routes, noPac and ZeroLogon, then each take the whole domain." },
+  "HTB/ethan-bauer/htb-certificate.md": {
+    "summary": "Two zips joined together slip a PHP shell past an upload filter. A Kerberos hash in a packet capture and a certificate flaw (ESC3) then lead to a golden certificate.",
+    "path": [
+      { "steps": [
+        ["xamppuser", "PHP shell hidden in a joined zip", "reverse-shell"],
+        ["sara.b", "Cracked hash from the site's database", "compromising-sara-b"],
+        ["lion.sk", "Kerberos hash in a packet capture", "wireshark-analysis"],
+        ["ryan.k", "Certificate issued in their name (ESC3)", "adcs"],
+        ["Administrator", "Golden certificate", "golden-certificate-attack"]
+      ] }
+    ]
+  },
+  "HTB/ethan-bauer/htb-checkpoint.md": {
+    "summary": "Restoring a deleted user opens a share of VS Code extensions, where a malicious one gives a shell. BadSuccessor and a memory snapshot then give the domain.",
+    "path": [
+      { "steps": [
+        ["alex.turner", "Login given at the start", "smb-445"],
+        ["mark.davies", "Restored from deleted users", "restoring-mark-davies-to-employees-ou"],
+        ["ryan.brooks", "Malicious VS Code extension", "malicious-vsix-file-upload"],
+        ["svc_deploy", "BadSuccessor", "bettersuccessor"],
+        ["Administrator", "Hash in a memory snapshot", "domain-admin"]
+      ] }
+    ]
+  },
+  "HTB/ethan-bauer/htb-darkcorp.md": {
+    "summary": "A Roundcube flaw leaks a password reset, and SQL injection then gives a shell on a Linux host. Relays, shadow credentials and a borrowed name lead from there to the domain.",
+    "path": [
+      { "on": "drip, a Linux web server", "steps": [
+        ["bcase", "Webmail flaw leaks a password reset", "cve-2024-42009"],
+        ["postgres", "SQL injection in the dashboard", "sql-injection-on-analytics-subdomain"],
+        ["ebelford", "Cracked hash in an old backup", "privilege-escalation"]
+      ] },
+      { "on": "WEB-01, a Windows server", "steps": [
+        ["victor.r", "Cracked hash from the same backup", "initial-access-on-internal-network"],
+        ["WEB-01$", "Relayed login gets a certificate", "certificate-retrieval-for-web-01"],
+        ["Administrator", "Silver ticket", "administrator-on-web-01"]
+      ] },
+      { "on": "The domain", "steps": [
+        ["john.w", "Password saved on WEB-01", "extraciting-dpapi-secrets"],
+        ["angela.w", "Shadow credentials", "compromising-angela-w"],
+        ["angela.w.adm", "Borrowed name (UPN spoofing)", "upn-spoofing-leads-to-compromised-of-angela-w-adm"],
+        ["taylor.b.adm", "Login cached on drip", "cached-credentials"],
+        ["Domain admin", "Group policy task", "domain-admin"]
+      ] }
+    ]
+  },
+  "HTB/ethan-bauer/htb-darkzero.md": { "summary": "A linked SQL Server crosses a domain trust to a second domain controller. SYSTEM there is enough to capture the first one's Kerberos ticket." },
+  "HTB/ethan-bauer/htb-delegate.md": { "summary": "A password in a logon script and a targeted Kerberoast reach a user who can set up delegation, which is used to catch the domain controller's own ticket." },
+  "HTB/ethan-bauer/htb-dump.md": { "summary": "File names are passed straight to zip, which gives a shell. A loose sudo rule for tcpdump then lets a crafted capture file write a new sudo rule." },
+  "HTB/ethan-bauer/htb-escape.md": { "summary": "A PDF on a public share holds a SQL Server login, and the server is made to leak its own hash. A log file and a weak certificate template (ESC1) finish the job." },
+  "HTB/ethan-bauer/htb-escapetwo.md": { "summary": "Passwords inside a broken spreadsheet open SQL Server's admin account and a shell. Rights over the certificate service account then lead through ESC4 to domain admin." },
+  "HTB/ethan-bauer/htb-fireflow.md": { "summary": "A public Langflow chatbot is taken over through CVE-2026-33017. A token forged with no signature and loose Kubernetes permissions then lead to root." },
+  "HTB/ethan-bauer/htb-flight.md": { "summary": "A file inclusion bug leaks a service account's hash, and files planted on a share catch the next one. An internal website then gives SYSTEM with GodPotato." },
+  "HTB/ethan-bauer/htb-fluffy.md": { "summary": "Files planted on a writable share catch a user's hash. Group rights lead to the certificate service account, and ESC16 turns that into the administrator." },
+  "HTB/ethan-bauer/htb-freelancer.md": { "summary": "A sign-in QR code can be rewritten to log in as the site's admin. SQL Server then gives a shell, and a password in a memory dump leads to domain admin." },
+  "HTB/ethan-bauer/htb-fries.md": { "summary": "Passwords in a Gitea repository open a vulnerable pgAdmin. The containers behind it, a password reset tool and the certificate authority then lead to the domain." },
+  "HTB/ethan-bauer/htb-ghost.md": { "summary": "LDAP injection and a file read in a blog give a shell inside a container. A forged SAML sign-in and a linked SQL Server then lead across two domains." },
+  "HTB/ethan-bauer/htb-haze.md": { "summary": "A Splunk file read leaks a password. Group rights and shadow credentials lead to a Splunk backup, whose admin login gives a shell and then SYSTEM." },
+  "HTB/ethan-bauer/htb-hercules.md": { "summary": "LDAP injection, a forged web session and a malicious document give the first accounts. A long chain of directory rights then ends in delegation to the domain controller." },
+  "HTB/ethan-bauer/htb-infiltrator.md": { "summary": "Staff names on a website lead to an AS-REP roastable user. Directory rights and secrets kept in a chat app then open more accounts. The writeup stops part way." },
+  "HTB/ethan-bauer/htb-intelligence.md": { "summary": "Guessing the names of PDFs on a website turns up a default password. A fake DNS record catches the next user's hash, and delegation gives the administrator." },
+  "HTB/ethan-bauer/htb-jobtwo.md": {
+    "summary": "A Word document with a macro, sent by email, gives a shell. The mail server's own database holds the next password, and a Veeam flaw (CVE-2023-27532) gives SYSTEM.",
+    "path": [
+      { "steps": [
+        ["First shell", "Word macro sent by email", "docm-macro-phishing-leads-to-meterpreter-session"],
+        ["ferdinand", "Cracked hash in the mail server's database", "credential-hunting"],
+        ["SYSTEM", "Veeam flaw, CVE-2023-27532", "cve-2023-27532"]
+      ] }
+    ]
+  },
+  "HTB/ethan-bauer/htb-logging.md": { "summary": "A password found in a log file only needs its year changing. A planted DLL gives the next user, then a fake update server with a real certificate runs commands as SYSTEM." },
+  "HTB/ethan-bauer/htb-lustroustwo.md": { "summary": "A guessed password opens a website that leaks its service account's hash. The site's hidden debug page then gives a shell, and Velociraptor gives SYSTEM." },
+  "HTB/ethan-bauer/htb-mantis.md": { "summary": "Notes left on a web server hide an encoded SQL Server password, and the database holds a domain user's login. ZeroLogon then takes the domain controller." },
+  "HTB/ethan-bauer/htb-mirage.md": { "summary": "A missing DNS record lets you pose as the NATS server and catch its login. A cracked ticket, a relayed hash and a certificate flaw (ESC10) lead to the domain." },
+  "HTB/ethan-bauer/htb-monteverde.md": { "summary": "A service account uses its own name as a password. A file on a share opens the next account, and Azure AD Connect gives up the administrator's password." },
+  "HTB/ethan-bauer/htb-object.md": { "summary": "Anyone can sign up to a Jenkins server and run code, but nothing can connect out, so its stored password is decrypted instead. Directory rights then lead to domain admin." },
+  "HTB/ethan-bauer/htb-office.md": { "summary": "A Joomla flaw leaks a password, and a packet capture on a share holds the next hash. A malicious document, saved credentials and a group policy then give the domain." },
+  "HTB/ethan-bauer/htb-overwatch.md": { "summary": "A monitoring program on an open share holds a SQL Server login. A fake linked server catches the next password, and command injection in the same program gives SYSTEM." },
+  "HTB/ethan-bauer/htb-phantom.md": { "summary": "A password in an email opens a share with an encrypted backup. Cracking that leads to a user who can act as anyone on the domain controller." },
+  "HTB/ethan-bauer/htb-pirate.md": { "summary": "Old computer accounts still use their default passwords, which opens the way to a second server. A relayed login and a moved service name then reach the domain controller." },
+  "HTB/ethan-bauer/htb-rebound.md": { "summary": "A hash that won't crack can still be used to Kerberoast another account. Group rights, a relayed hash and chained delegation then lead to the domain." },
+  "HTB/ethan-bauer/htb-redelegate.md": { "summary": "A KeePass file on an open FTP server holds a SQL Server login, which lists every domain user. A password reset and constrained delegation then give the domain." },
+  "HTB/ethan-bauer/htb-reel.md": { "summary": "A malicious RTF sent by email gives a shell. A saved login and rights over other accounts then lead to a backup script holding the administrator's password." },
+  "HTB/ethan-bauer/htb-reset.md": { "summary": "A password reset that replies with the new password opens the admin panel. A poisoned log gives a shell, then rlogin and an old tmux session lead to root." },
+  "HTB/ethan-bauer/htb-resolute.md": { "summary": "A default password in one account's description still works on another. A text file holds the next login, and a DNS admin can load a DLL that runs as SYSTEM." },
+  "HTB/ethan-bauer/htb-retro.md": { "summary": "A trainee account and an old computer account both use their names as passwords. A weak certificate template (ESC1) then gives the administrator." },
+  "HTB/ethan-bauer/htb-retrotwo.md": { "summary": "Old computer accounts with default passwords and a cracked Access database lead to remote desktop. noPac then takes the domain." },
+  "HTB/ethan-bauer/htb-rustykey.md": { "summary": "Timeroasting cracks a computer account's password. A hijacked 7-Zip menu extension runs code as another user, and delegation then gives a backup administrator." },
+  "HTB/ethan-bauer/htb-sauna.md": { "summary": "Staff names on a website give an AS-REP roastable user. A login saved on the server then belongs to an account that can copy every password hash in the domain." },
+  "HTB/ethan-bauer/htb-scrambled.md": { "summary": "A user whose password is their own name leads to a cracked service account. A forged silver ticket opens SQL Server, which gives a shell and then SYSTEM." },
+  "HTB/ethan-bauer/htb-search.md": { "summary": "A password shown in a website image gives the first user. A cracked service account and a protected spreadsheet then lead to full rights over a domain admin." },
+  "HTB/ethan-bauer/htb-sendai.md": { "summary": "Two accounts are waiting for a new password, so you set it yourself. Group rights and a forged silver ticket open an internal SQL Server, and GodPotato gives SYSTEM." },
+  "HTB/ethan-bauer/htb-shibuya.md": { "summary": "An account named red has red as its password. Hashes inside a Windows image file, a relayed login and a weak certificate template (ESC1) then give the domain." },
+  "HTB/ethan-bauer/htb-sizzle.md": { "summary": "Files planted in a writable shared folder catch a user's hash. ZeroLogon then takes the whole domain in one step." },
+  "HTB/ethan-bauer/htb-snapped.md": { "summary": "Nginx UI hands its backup to anyone who asks (CVE-2026-27944), and a cracked hash inside opens SSH. Root comes two ways: Copy Fail and a snap-confine flaw." },
+  "HTB/ethan-bauer/htb-store.md": { "summary": "Uploads share one repeating key, so guessing a file's first line lets you read any file. A Node debugger then gives a shell, and ChromeDriver gives root." },
+  "HTB/ethan-bauer/htb-support.md": { "summary": "A custom program on an open share hides a password that can be worked back out. It leads to a user with rights over the domain controller's own account." },
+  "HTB/ethan-bauer/htb-sweep.md": { "summary": "An intern's guessable password opens Lansweeper, which scans a fake SSH server and gives up its login. Its saved passwords then include an administrator's." },
+  "HTB/ethan-bauer/htb-timelapse.md": { "summary": "A cracked zip on an open share holds a certificate that logs in remotely. PowerShell history gives the next password, and that user can read the administrator's." },
+  "HTB/ethan-bauer/htb-vintage.md": { "summary": "An old computer account can read a service account's secret. Group rights, a reused password and a saved login then lead to delegation on the domain controller." },
+  "HTB/ethan-bauer/htb-voleur.md": { "summary": "A cracked spreadsheet lists passwords, including one for a deleted user. Restoring that user leads to a saved login, an SSH key and a backup of the whole domain." },
+  "HTB/ethan-bauer/htb-vulncicada.md": { "summary": "A password in a picture on an open NFS share gives the first user. The domain controller's own login is then relayed to its certificate server (ESC8)." },
+  "HTB/htb-reactor.md": {
+    "path": [
+      { "steps": [
+        ["node", "React2Shell, CVE-2025-55182", "4-foothold-react2shell-cve-2025-55182"],
+        ["engineer", "Cracked hash in an unused database", "the-stray-database"],
+        ["root", "Node debugger left running as root", "6-privilege-escalation-node-js-inspector-as-root"]
+      ] }
+    ]
+  }
+}

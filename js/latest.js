@@ -24,6 +24,7 @@ const labelForPath = (index, path) => {
 const formatMeta = (writeup) => {
   const difficulty = String(writeup.difficulty || "");
   return [
+    writeup.author ? `by ${writeup.author.name}` : "",
     formatDate(writeup.date),
     difficulty && difficulty[0].toUpperCase() + difficulty.slice(1),
     writeup.readingTimeMin ? `${writeup.readingTimeMin} min read` : ""

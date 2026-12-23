@@ -11,21 +11,21 @@
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-certificate/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-certificate/#Writeup: Certificate (by Ethan Bauer)</guid>
       <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Enumerationm, SMB (445), HTTP (80).</description>
+      <description>Two zips joined together slip a PHP shell past an upload filter. A Kerberos hash in a packet capture and a certificate flaw (ESC3) then lead to a golden certificate.</description>
     </item>
     <item>
       <title>Writeup: JobTwo (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-jobtwo/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-jobtwo/#Writeup: JobTwo (by Ethan Bauer)</guid>
       <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Windows machine, written up by Ethan Bauer. Covers SSH (22), SMTP (25), HTTP (80).</description>
+      <description>A Word document with a macro, sent by email, gives a shell. The mail server's own database holds the next password, and a Veeam flaw (CVE-2023-27532) gives SYSTEM.</description>
     </item>
     <item>
       <title>Writeup: Checkpoint (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-checkpoint/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-checkpoint/#Writeup: Checkpoint (by Ethan Bauer)</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Writable objects as alex.turner, Restoring mark.davies to Employees OU.</description>
+      <description>Restoring a deleted user opens a share of VS Code extensions, where a malicious one gives a shell. BadSuccessor and a memory snapshot then give the domain.</description>
     </item>
     <item>
       <title>Writeup: DarkMatter</title>
@@ -81,7 +81,7 @@
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-acute/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-acute/#Writeup: Acute (by Ethan Bauer)</guid>
       <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTPS (443), Access to PSWA, PWSA Enumeration.</description>
+      <description>A default password opens PowerShell in the browser. Watching a logged-in user's screen gives up the next account, and a script that runs every batch file does the rest.</description>
     </item>
     <item>
       <title>Writeup: Bashed</title>
@@ -123,7 +123,7 @@
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rustykey/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rustykey/#Writeup: RustyKey (by Ethan Bauer)</guid>
       <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Kerberos environment setup, SMB (445), Timeroasting leads to account compromise.</description>
+      <description>Timeroasting cracks a computer account's password. A hijacked 7-Zip menu extension runs code as another user, and delegation then gives a backup administrator.</description>
     </item>
     <item>
       <title>Talk: Fake People, Real Consequences</title>
@@ -137,126 +137,126 @@
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-dump/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-dump/#Writeup: Dump (by Ethan Bauer)</guid>
       <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), RCE.</description>
+      <description>File names are passed straight to zip, which gives a shell. A loose sudo rule for tcpdump then lets a crafted capture file write a new sudo rule.</description>
     </item>
     <item>
       <title>Writeup: Mirage (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mirage/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mirage/#Writeup: Mirage (by Ethan Bauer)</guid>
       <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Setting up kerberos realm, SMB (445), NFS (2049).</description>
+      <description>A missing DNS record lets you pose as the NATS server and catch its login. A cracked ticket, a relayed hash and a certificate flaw (ESC10) lead to the domain.</description>
     </item>
     <item>
       <title>Writeup: Logging (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-logging/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-logging/#Writeup: Logging (by Ethan Bauer)</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Logs share contains overly verbose output, Attempting auth on svc_recovery.</description>
+      <description>A password found in a log file only needs its year changing. A planted DLL gives the next user, then a fake update server with a real certificate runs commands as SYSTEM.</description>
     </item>
     <item>
       <title>Writeup: Infiltrator (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-infiltrator/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-infiltrator/#Writeup: Infiltrator (by Ethan Bauer)</guid>
       <pubDate>Sun, 04 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), ASREP roasting leads to user compromise.</description>
+      <description>Staff names on a website lead to an AS-REP roastable user. Directory rights and secrets kept in a chat app then open more accounts. The writeup stops part way.</description>
     </item>
     <item>
       <title>Writeup: Freelancer (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-freelancer/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-freelancer/#Writeup: Freelancer (by Ethan Bauer)</guid>
       <pubDate>Fri, 02 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Logging in as employer.</description>
+      <description>A sign-in QR code can be rewritten to log in as the site's admin. SQL Server then gives a shell, and a password in a memory dump leads to domain admin.</description>
     </item>
     <item>
       <title>Writeup: Object (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-object/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-object/#Writeup: Object (by Ethan Bauer)</guid>
       <pubDate>Fri, 25 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), HTTP (8080), Executing malicious project.</description>
+      <description>Anyone can sign up to a Jenkins server and run code, but nothing can connect out, so its stored password is decrypted instead. Directory rights then lead to domain admin.</description>
     </item>
     <item>
       <title>Writeup: Pirate (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-pirate/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-pirate/#Writeup: Pirate (by Ethan Bauer)</guid>
       <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Pre 2000 computer accounts, Compromising gMSA_ADCS_prod$ and gMSA_ADFS_prod$.</description>
+      <description>Old computer accounts still use their default passwords, which opens the way to a second server. A relayed login and a moved service name then reach the domain controller.</description>
     </item>
     <item>
       <title>Writeup: Hercules (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-hercules/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-hercules/#Writeup: Hercules (by Ethan Bauer)</guid>
       <pubDate>Fri, 11 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Kerberos (88), SMB (445), HTTP (80).</description>
+      <description>LDAP injection, a forged web session and a malicious document give the first accounts. A long chain of directory rights then ends in delegation to the domain controller.</description>
     </item>
     <item>
       <title>Writeup: DarkCorp (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkcorp/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkcorp/#Writeup: DarkCorp (by Ethan Bauer)</guid>
       <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), CVE-2024-42009.</description>
+      <description>A Roundcube flaw leaks a password reset, and SQL injection then gives a shell on a Linux host. Relays, shadow credentials and a borrowed name lead from there to the domain.</description>
     </item>
     <item>
       <title>Writeup: Ghost (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-ghost/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-ghost/#Writeup: Ghost (by Ethan Bauer)</guid>
       <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), HTTP (443).</description>
+      <description>LDAP injection and a file read in a blog give a shell inside a container. A forged SAML sign-in and a linked SQL Server then lead across two domains.</description>
     </item>
     <item>
       <title>Writeup: Fireflow (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fireflow/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fireflow/#Writeup: Fireflow (by Ethan Bauer)</guid>
       <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (443), flow subdomain.</description>
+      <description>A public Langflow chatbot is taken over through CVE-2026-33017. A token forged with no signature and loose Kubernetes permissions then lead to root.</description>
     </item>
     <item>
       <title>Writeup: DarkZero (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkzero/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-darkzero/#Writeup: DarkZero (by Ethan Bauer)</guid>
       <pubDate>Thu, 20 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), MSSQL (1433), RCE on dc02.</description>
+      <description>A linked SQL Server crosses a domain trust to a second domain controller. SYSTEM there is enough to capture the first one's Kerberos ticket.</description>
     </item>
     <item>
       <title>Writeup: Fries (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fries/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fries/#Writeup: Fries (by Ethan Bauer)</guid>
       <pubDate>Mon, 17 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), SSH (22), HTTP (80).</description>
+      <description>Passwords in a Gitea repository open a vulnerable pgAdmin. The containers behind it, a password reset tool and the certificate authority then lead to the domain.</description>
     </item>
     <item>
       <title>Writeup: Absolute (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-absolute/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-absolute/#Writeup: Absolute (by Ethan Bauer)</guid>
       <pubDate>Sun, 16 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), AS-REP roasting leads to user compromise.</description>
+      <description>Names hidden in the website's images give an AS-REP roastable user. A password sniffed from a custom program and a Kerberos relay lead to the domain controller.</description>
     </item>
     <item>
       <title>Writeup: Phantom (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-phantom/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-phantom/#Writeup: Phantom (by Ethan Bauer)</guid>
       <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Public share, Password spray leads to user compromise!.</description>
+      <description>A password in an email opens a share with an encrypted backup. Cracking that leads to a user who can act as anyone on the domain controller.</description>
     </item>
     <item>
       <title>Writeup: LustrousTwo (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-lustroustwo/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-lustroustwo/#Writeup: LustrousTwo (by Ethan Bauer)</guid>
       <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), Weak password leads to user compromise, Access to the web service.</description>
+      <description>A guessed password opens a website that leaks its service account's hash. The site's hidden debug page then gives a shell, and Velociraptor gives SYSTEM.</description>
     </item>
     <item>
       <title>Writeup: Support (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-support/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-support/#Writeup: Support (by Ethan Bauer)</guid>
       <pubDate>Tue, 11 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), support-tools share, UserInfo.exe analysis.</description>
+      <description>A custom program on an open share hides a password that can be worked back out. It leads to a user with rights over the domain controller's own account.</description>
     </item>
     <item>
       <title>Writeup: Overwatch (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-overwatch/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-overwatch/#Writeup: Overwatch (by Ethan Bauer)</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), software$ smb share, Compromising sqlsvc.</description>
+      <description>A monitoring program on an open share holds a SQL Server login. A fake linked server catches the next password, and command injection in the same program gives SYSTEM.</description>
     </item>
     <item>
       <title>Writeup: Mement0</title>
@@ -305,14 +305,14 @@
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-store/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-store/#Writeup: Store (by Ethan Bauer)</guid>
       <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (5000), Full file read.</description>
+      <description>Uploads share one repeating key, so guessing a file's first line lets you read any file. A Node debugger then gives a shell, and ChromeDriver gives root.</description>
     </item>
     <item>
       <title>Writeup: EscapeTwo (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escapetwo/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escapetwo/#Writeup: EscapeTwo (by Ethan Bauer)</guid>
       <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password Spray leads to user compromise, Access to mssql.</description>
+      <description>Passwords inside a broken spreadsheet open SQL Server's admin account and a shell. Rights over the certificate service account then lead through ESC4 to domain admin.</description>
     </item>
     <item>
       <title>Writeup: h4cked</title>
@@ -571,98 +571,98 @@
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-timelapse/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-timelapse/#Writeup: Timelapse (by Ethan Bauer)</guid>
       <pubDate>Sat, 13 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Shares share, Access over winrm as legacyy.</description>
+      <description>A cracked zip on an open share holds a certificate that logs in remotely. PowerShell history gives the next password, and that user can read the administrator's.</description>
     </item>
     <item>
       <title>Writeup: Snapped (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-snapped/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-snapped/#Writeup: Snapped (by Ethan Bauer)</guid>
       <pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), CVE-2026-27944.</description>
+      <description>Nginx UI hands its backup to anyone who asks (CVE-2026-27944), and a cracked hash inside opens SSH. Root comes two ways: Copy Fail and a snap-confine flaw.</description>
     </item>
     <item>
       <title>Writeup: Haze (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-haze/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-haze/#Writeup: Haze (by Ethan Bauer)</guid>
       <pubDate>Sun, 07 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (8000), CVE-2024-36991.</description>
+      <description>A Splunk file read leaks a password. Group rights and shadow credentials lead to a Splunk backup, whose admin login gives a shell and then SYSTEM.</description>
     </item>
     <item>
       <title>Writeup: VulnCicada (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vulncicada/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vulncicada/#Writeup: VulnCicada (by Ethan Bauer)</guid>
       <pubDate>Mon, 01 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), RPC (111).</description>
+      <description>A password in a picture on an open NFS share gives the first user. The domain controller's own login is then relayed to its certificate server (ESC8).</description>
     </item>
     <item>
       <title>Writeup: Search (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-search/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-search/#Writeup: Search (by Ethan Bauer)</guid>
       <pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Using username anarchy to generate AD usernames.</description>
+      <description>A password shown in a website image gives the first user. A cracked service account and a protected spreadsheet then lead to full rights over a domain admin.</description>
     </item>
     <item>
       <title>Writeup: Monteverde (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-monteverde/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-monteverde/#Writeup: Monteverde (by Ethan Bauer)</guid>
       <pubDate>Mon, 18 May 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray leads to user compromise, Access as SABatchJobs.</description>
+      <description>A service account uses its own name as a password. A file on a share opens the next account, and Azure AD Connect gives up the administrator's password.</description>
     </item>
     <item>
       <title>Writeup: Office (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-office/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-office/#Writeup: Office (by Ethan Bauer)</guid>
       <pubDate>Tue, 12 May 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), CVE-2023-23752, Finding valid usernames.</description>
+      <description>A Joomla flaw leaks a password, and a packet capture on a share holds the next hash. A malicious document, saved credentials and a group policy then give the domain.</description>
     </item>
     <item>
       <title>Writeup: Reset (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reset/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reset/#Writeup: Reset (by Ethan Bauer)</guid>
       <pubDate>Mon, 20 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Linux machine, written up by Ethan Bauer. Covers SSH (22), HTTP (80), Setting new password for the admin user.</description>
+      <description>A password reset that replies with the new password opens the admin panel. A poisoned log gives a shell, then rlogin and an old tmux session lead to root.</description>
     </item>
     <item>
       <title>Writeup: Scrambled (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-scrambled/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-scrambled/#Writeup: Scrambled (by Ethan Bauer)</guid>
       <pubDate>Thu, 16 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), Compromising ksimpson.</description>
+      <description>A user whose password is their own name leads to a cracked service account. A forged silver ticket opens SQL Server, which gives a shell and then SYSTEM.</description>
     </item>
     <item>
       <title>Writeup: Resolute (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-resolute/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-resolute/#Writeup: Resolute (by Ethan Bauer)</guid>
       <pubDate>Wed, 15 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Compromising melanie via password spray, Compromising ryan.</description>
+      <description>A default password in one account's description still works on another. A text file holds the next login, and a DNS admin can load a DLL that runs as SYSTEM.</description>
     </item>
     <item>
       <title>Writeup: Intelligence (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-intelligence/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-intelligence/#Writeup: Intelligence (by Ethan Bauer)</guid>
       <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), User enumeration via PDF files.</description>
+      <description>Guessing the names of PDFs on a website turns up a default password. A fake DNS record catches the next user's hash, and delegation gives the administrator.</description>
     </item>
     <item>
       <title>Writeup: Cascade (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-cascade/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-cascade/#Writeup: Cascade (by Ethan Bauer)</guid>
       <pubDate>Sun, 12 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), LDAP (389).</description>
+      <description>A password left in an LDAP field opens the first account. Two unintended routes, noPac and ZeroLogon, then each take the whole domain.</description>
     </item>
     <item>
       <title>Writeup: Mantis (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mantis/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-mantis/#Writeup: Mantis (by Ethan Bauer)</guid>
       <pubDate>Fri, 10 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (139,445), HTTP (8080), HTTP (1337).</description>
+      <description>Notes left on a web server hide an encoded SQL Server password, and the database holds a domain user's login. ZeroLogon then takes the domain controller.</description>
     </item>
     <item>
       <title>Writeup: Reel (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reel/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-reel/#Writeup: Reel (by Ethan Bauer)</guid>
       <pubDate>Thu, 09 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), SMB (139,445), Phishing leads to user compromise.</description>
+      <description>A malicious RTF sent by email gives a shell. A saved login and rights over other accounts then lead to a backup script holding the administrator's password.</description>
     </item>
     <item>
       <title>Writeup: Chill Hack</title>
@@ -676,91 +676,91 @@
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-authority/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-authority/#Writeup: Authority (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), SMB (445), Access to configuration manager and editor.</description>
+      <description>Cracked Ansible vaults on an open share unlock a password manager's settings page, which hands over a service account. A weak certificate template (ESC1) gives the domain.</description>
     </item>
     <item>
       <title>Writeup: Delegate (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-delegate/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-delegate/#Writeup: Delegate (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray, Targeted kerberoast.</description>
+      <description>A password in a logon script and a targeted Kerberoast reach a user who can set up delegation, which is used to catch the domain controller's own ticket.</description>
     </item>
     <item>
       <title>Writeup: Flight (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-flight/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-flight/#Writeup: Flight (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (80), LFI in school subdomain, RFI in school subdomain.</description>
+      <description>A file inclusion bug leaks a service account's hash, and files planted on a share catch the next one. An internal website then gives SYSTEM with GodPotato.</description>
     </item>
     <item>
       <title>Writeup: Fluffy (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fluffy/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-fluffy/#Writeup: Fluffy (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Watering hole attack, Kerberoasting.</description>
+      <description>Files planted on a writable share catch a user's hash. Group rights lead to the certificate service account, and ESC16 turns that into the administrator.</description>
     </item>
     <item>
       <title>Writeup: Rebound (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rebound/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-rebound/#Writeup: Rebound (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), AS-REP roasting, Kerberoasting via AS-REP roasting.</description>
+      <description>A hash that won't crack can still be used to Kerberoast another account. Group rights, a relayed hash and chained delegation then lead to the domain.</description>
     </item>
     <item>
       <title>Writeup: Redelegate (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-redelegate/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-redelegate/#Writeup: Redelegate (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers FTP (21), HTTP (80), SMB (445).</description>
+      <description>A KeePass file on an open FTP server holds a SQL Server login, which lists every domain user. A password reset and constrained delegation then give the domain.</description>
     </item>
     <item>
       <title>Writeup: RetroTwo (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retrotwo/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retrotwo/#Writeup: RetroTwo (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB, Compromising FS01$ and FS02$, Compromising admws01$.</description>
+      <description>Old computer accounts with default passwords and a cracked Access database lead to remote desktop. noPac then takes the domain.</description>
     </item>
     <item>
       <title>Writeup: Sauna (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sauna/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sauna/#Writeup: Sauna (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80), AS-REP roasting.</description>
+      <description>Staff names on a website give an AS-REP roastable user. A login saved on the server then belongs to an account that can copy every password hash in the domain.</description>
     </item>
     <item>
       <title>Writeup: Sendai (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sendai/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sendai/#Writeup: Sendai (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Password spray leads to user compromise, Kerberoasting.</description>
+      <description>Two accounts are waiting for a new password, so you set it yourself. Group rights and a forged silver ticket open an internal SQL Server, and GodPotato gives SYSTEM.</description>
     </item>
     <item>
       <title>Writeup: Sizzle (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sizzle/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sizzle/#Writeup: Sizzle (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Insane Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Department Shares, Watering hole attack.</description>
+      <description>Files planted in a writable shared folder catch a user's hash. ZeroLogon then takes the whole domain in one step.</description>
     </item>
     <item>
       <title>Writeup: Sweep (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sweep/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-sweep/#Writeup: Sweep (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers HTTP (81), SMB (445), Compromising intern.</description>
+      <description>An intern's guessable password opens Lansweeper, which scans a fake SSH server and gives up its login. Its saved passwords then include an administrator's.</description>
     </item>
     <item>
       <title>Writeup: Vintage (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vintage/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-vintage/#Writeup: Vintage (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Pre-created computer account, Dumping gMSA password of GMSA01$.</description>
+      <description>An old computer account can read a service account's secret. Group rights, a reused password and a saved login then lead to delegation on the domain controller.</description>
     </item>
     <item>
       <title>Writeup: Voleur (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-voleur/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-voleur/#Writeup: Voleur (by Ethan Bauer)</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), IT SMB share, Hunting credentials.</description>
+      <description>A cracked spreadsheet lists passwords, including one for a deleted user. Restoring that user leads to a saved login, an SSH key and a backup of the whole domain.</description>
     </item>
     <item>
       <title>Writeup: Blue</title>
@@ -788,28 +788,28 @@
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-shibuya/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-shibuya/#Writeup: Shibuya (by Ethan Bauer)</guid>
       <pubDate>Tue, 31 Mar 2026 00:00:00 GMT</pubDate>
-      <description>Hard Hack The Box Active Directory machine, written up by Ethan Bauer. Covers Hostname setup, Enuumeration, SMB (445).</description>
+      <description>An account named red has red as its password. Hashes inside a Windows image file, a relayed login and a weak certificate template (ESC1) then give the domain.</description>
     </item>
     <item>
       <title>Writeup: Bruno (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-bruno/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-bruno/#Writeup: Bruno (by Ethan Bauer)</guid>
       <pubDate>Fri, 27 Mar 2026 00:00:00 GMT</pubDate>
-      <description>Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), HTTP (80,443), FTP (21).</description>
+      <description>A roasted service account can drop off a zip that unpacks outside its folder (Zip Slip), which gives a shell. KrbRelayUp then turns that shell into the administrator.</description>
     </item>
     <item>
       <title>Writeup: Escape (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escape/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-escape/#Writeup: Escape (by Ethan Bauer)</guid>
       <pubDate>Fri, 20 Mar 2026 00:00:00 GMT</pubDate>
-      <description>Medium Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), MS-SQL (1433), Compromising sql_svc.</description>
+      <description>A PDF on a public share holds a SQL Server login, and the server is made to leak its own hash. A log file and a weak certificate template (ESC1) finish the job.</description>
     </item>
     <item>
       <title>Writeup: Retro (by Ethan Bauer)</title>
       <link>https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retro/</link>
       <guid isPermaLink="false">https://paracausaltelemetry.com/writeups/htb/ethan-bauer/htb-retro/#Writeup: Retro (by Ethan Bauer)</guid>
       <pubDate>Tue, 17 Mar 2026 00:00:00 GMT</pubDate>
-      <description>Easy Hack The Box Active Directory machine, written up by Ethan Bauer. Covers SMB (445), Trainees share, Compromising trainee.</description>
+      <description>A trainee account and an old computer account both use their names as passwords. A weak certificate template (ESC1) then gives the administrator.</description>
     </item>
   </channel>
 </rss>

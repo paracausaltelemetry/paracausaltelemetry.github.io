@@ -17,6 +17,8 @@ ROUTES = (
     # A generated writeup article: the main product, and the surface where a
     # missing gutter or an oversized tap target actually costs a reader.
     "/writeups/thm/blue/thm-juicydetails/",
+    # A machine writeup: the attack path, and a contents list.
+    "/writeups/htb/ethan-bauer/htb-darkcorp/",
     "/observer/",
     # Breakpoint: level map, editor, console, and the long field manual.
     "/breakpoint/",

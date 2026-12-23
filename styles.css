@@ -3493,7 +3493,7 @@ main#top[tabindex="-1"]:focus-visible {
 }
 
 /* Latest writeups: the three newest posts as cards in the shared card
-   language. Summaries clamp to three lines so the row keeps an even height;
+   language. Summaries clamp to --lines so the row keeps an even height;
    the meta line (date, difficulty, reading time) sits at the bottom. */
 .latest-card {
   transition: border-color 180ms ease;
@@ -3506,14 +3506,21 @@ main#top[tabindex="-1"]:focus-visible {
 }
 
 .latest-card p {
+  --lines: 4;
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  /* always three lines tall, so the placeholder cards (whose text may wrap
-     to two at some widths) and the real ones match: no layout shift */
-  min-height: calc(1.7em * 3);
+  -webkit-line-clamp: var(--lines);
+  /* always as tall as that, so the placeholder cards (whose text wraps to
+     fewer) and the real ones match: no layout shift */
+  min-height: calc(1.7em * var(--lines));
+}
+
+@media (max-width: 1279px) {
+  .latest-card p {
+    --lines: 6;
+  }
 }
 
 .latest-kicker {
