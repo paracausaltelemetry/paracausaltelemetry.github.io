@@ -18,7 +18,7 @@ import { DAY, readOutages, readPaths, readPorts, readRoutes, readShares, rowsOf 
  * A part that fails keeps what it had. The job fails only if nothing worked.
  */
 const folder = process.argv[2]; if (!folder) { console.error("Say which folder to write to."); process.exit(2); }
-const RADAR = "https://api.cloudflare.com/client/v4/radar", STORM = "https://isc.sans.edu/api"; const KEEP = 15, PORTS = 100;
+const RADAR = "https://api.cloudflare.com/client/v4/radar", STORM = "https://isc.sans.edu/api"; const KEEP = 15, PORTS = 100, PAGE = 100, PAGES = 5;
 const now = new Date(); const day = (ms) => new Date(ms).toISOString().slice(0, 10); const rest = (ms) => new Promise((done) => setTimeout(done, Number(process.env.PAUSE ?? ms)));
 mkdirSync(folder, { recursive: true });
 const read = (name) => { const file = resolve(folder, name); return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null; };
@@ -41,7 +41,15 @@ else {
     const top = "attacks/layer7/top"; const last = { dateRange: "1d" }; const [from, to, paths] = [await radar(`${top}/locations/origin`, { ...last, limit: 100 }), await radar(`${top}/locations/target`, { ...last, limit: 100 }), await radar(`${top}/attacks`, { ...last, limit: 60, limitPerLocation: 10 })];
     const next = { at, from: readShares(from, "origin"), to: readShares(to, "target"), paths: readPaths(paths) }; if (!next.from.length || !next.to.length || !next.paths.length) throw new Error("an empty list"); weather.attacks = next;
   });
-  await attempt("routes", async () => { weather.routes = { at, list: readRoutes(await radar("bgp/hijacks/events", { dateRange: "7d", minConfidence: 8, per_page: 100, sortBy: "TIME", sortOrder: "DESC" })) }; });
+  // There are about fifty a day, but a bad day has many more: ask until a page comes back short.
+  await attempt("routes", async () => {
+    const all = { events: new Map(), asn_info: [] }; let more = true;
+    for (let page = 1; more && page <= PAGES; page += 1) {
+      const { result } = await radar("bgp/hijacks/events", { dateRange: "1d", minConfidence: 8, page, per_page: PAGE, sortBy: "TIME", sortOrder: "DESC" });
+      if (!Array.isArray(result?.events)) throw new Error("no list of route events"); for (const event of result.events) all.events.set(event.id, event); all.asn_info.push(...(result.asn_info ?? [])); more = result.events.length >= PAGE;
+    }
+    weather.routes = { at, list: readRoutes({ result: { events: [...all.events.values()], asn_info: all.asn_info } }), more };
+  });
   if (worked) save("weather.json", weather);
 }
 

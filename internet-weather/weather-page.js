@@ -1,11 +1,11 @@
 // Internet weather (/internet-weather/): the page around the map. The rules
 // and the words are in model.js, the drawing in map.js. Names and descriptions
 // come from outside, so they only ever go on the page as text.
-import { initCommandPalette } from "../js/command-palette.js?v=search10";
+import { initCommandPalette } from "../js/command-palette.js?v=search11";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { TYPES, VIEWS, age, because, count, countryOf, dayName, forecast, hereFrom, inText, join, nameOf, number, percent, reach, readMap, readScans, reportOn, sortOutages, span, versus } from "./model.js?v=iw1";
-import { WeatherMap } from "./map.js?v=iw1";
+import { TYPES, VIEWS, age, because, big, count, countryOf, dayName, forecast, hereFrom, inText, join, nameOf, number, percent, reach, readMap, readScans, reportOn, sortOutages, span, versus } from "./model.js?v=iw2";
+import { WeatherMap } from "./map.js?v=iw2";
 
 const $ = (id) => document.getElementById(id); const make = (tag, text = "", props = {}) => Object.assign(document.createElement(tag), { textContent: text, ...props });
 const BRANCH = "https://raw.githubusercontent.com/paracausaltelemetry/paracausaltelemetry.github.io/internet-weather-data/", SAVED = "/internet-weather/data/";
@@ -55,10 +55,10 @@ function setStage(next, seconds = calm.matches ? 0 : 0.9) {
 const got = (part) => Boolean(weather?.[part]); const NEEDS = { today: ["outages", "attacks"], outages: ["outages"], attacks: ["attacks"], routes: ["routes"], scans: [], country: ["outages", "attacks"] };
 function tellStage() {
   const { on, found } = outNow(); const events = weather?.routes?.list ?? []; const about = {
-    today: ["Flickering countries have an internet outage. The streams are web attacks, from where they came to who they were aimed at.", "A map of the world. Countries with an outage flicker, and streams show web attacks between countries."],
+    today: [`${found.size ? "Flickering countries have an internet outage. " : ""}The streams are web attacks, from where they came to who they were aimed at.`, "A map of the world. Countries with an outage flicker, and streams show web attacks between countries."],
     outages: [on.length ? `${found.size ? "Flickering countries have a wide outage now. " : ""}A square with no flicker is an outage on one network.` : "Nobody has an outage reported right now.", "A map of the world with the countries that have an outage flickering."],
     attacks: [`The fuller the dots, the more web attacks ${side === "from" ? "come from" : "land on"} a country. Each stream is one of the busiest paths of the last day.`, `A map of the world, darker where more web attacks ${side === "from" ? "come from" : "land"}.`],
-    routes: [events.length ? "Each line runs from the network that lost its addresses to the one that announced them, marked with a full square." : "No suspected hijacks this week.", "A map of the world with a dashed line for each suspected route hijack."],
+    routes: [events.length ? "Each line runs from the network that lost its addresses to the one that announced them, marked with a full square." : "No suspected hijacks in the last day.", "A map of the world with a dashed line for each suspected route hijack."],
     scans: ["How many addresses knocked on each port. The bar across each gauge marks a normal day.", "A row of rain gauges, one for each port, filled by how many addresses tried it."],
     country: [streams(60).some((p) => [p.a.code, p.b.code].includes(picked)) ? "Streams arriving and leaving are among the busiest attack paths of the last day." : "None of the busiest attack paths of the last day start or end here.", `A map of ${nameOf(map ?? { countries: [], byCode: new Map() }, picked)}.`]
   }[staged];
@@ -83,7 +83,7 @@ function tellAttacks() {
   $("iw-top").replaceChildren(...(top.length ? top.slice(0, 15).map(([code, share]) => { const row = jump(code, make("b", nameOf(map, code)), make("span", percent(share))); row.className = "iw-bar"; row.style.setProperty("--share", `${share / most * 100}%`); return item(row); }) : [none("The attacks could not be loaded.")]));
 }
 const routeRow = (e) => { const p = make("p"); p.append(make("b", net(e.by)), " announced addresses that belong to ", make("b", net(e.of[0])), e.of.length > 1 ? ` and ${count(e.of.length - 1)} more.` : "."); return item(p, make("p", `${dayName(e.at)}. ${e.ranges === 1 ? e.first : `${number(e.ranges)} blocks of addresses`}`, { className: "iw-dim" })); };
-function tellRoutes() { const events = weather?.routes?.list ?? []; $("iw-events").replaceChildren(...(events.length ? events.slice(0, 25).map(routeRow) : [none(got("routes") ? "None in the last week." : "The hijacks could not be loaded.")])); }
+function tellRoutes() { const events = weather?.routes?.list ?? []; $("iw-events").replaceChildren(...(events.length ? events.slice(0, 25).map(routeRow) : [none(got("routes") ? "None in the last day." : "The hijacks could not be loaded.")])); }
 function tellScans() {
   $("iw-ports").replaceChildren(...(read ? read.ports.map((p) => {
     const [name, after, known] = ports[p.port] ?? []; const head = make("b", `${p.port}${name ? ` ${name}` : ""}`); const li = item(known ? Object.assign(make("a"), { href: `/observer/?q=port+${p.port}` }) : make("p")); li.firstChild.append(head);
@@ -96,9 +96,9 @@ function tellCountry() {
   head("Outages"); if (!told.on.length && !told.over.length) para(got("outages") ? "None reported in the last 30 days." : "The outages could not be loaded.");
   for (const o of [...told.on, ...told.over].slice(0, 6)) { para(`${reach(o)}, ${because(o.cause)}. ${span(o, now())}.`, { className: o.to ? "" : "iw-up" }); if (o.text) para(o.text, { className: "iw-dim" }); if (o.link) { const p = make("p"); p.append(make("a", `Read more at ${new URL(o.link).hostname.replace(/^www\./, "")}`, { href: o.link, target: "_blank", rel: "noopener noreferrer" })); parts.push(p); } }
   head("Web attacks in the last day"); const place = (n) => n ? ` (number ${n} in the world)` : "";
-  if (!got("attacks")) para("The attacks could not be loaded."); else { para(told.to ? `${percent(told.to)} land here${place(told.toRank)}.` : "Too few land here to be counted."); para(told.from ? `${percent(told.from)} come from here${place(told.fromRank)}.` : "Too few come from here to be counted."); }
-  const flow = (list, words) => { if (!list.length) return; const p = make("p", `${words} `); list.forEach(([code], k) => p.append(k ? ", " : "", jump(code, nameOf(map, code)))); p.append("."); parts.push(p); }; flow(told.gets, "Most of what lands comes from"); flow(told.sends, "Most of what leaves goes to");
-  if (told.routes.length) { head("Suspected route hijacks this week"); const ul = make("ul"); ul.append(...told.routes.slice(0, 6).map(routeRow)); parts.push(ul); }
+  if (!got("attacks")) para("The attacks could not be loaded."); else { para(told.to ? `${big(percent(told.to))} land here${place(told.toRank)}.` : "Too few land here to be counted."); para(told.from ? `${big(percent(told.from))} come from here${place(told.fromRank)}.` : "Too few come from here to be counted."); }
+  const flow = (list, words) => { if (!list.length) return; const p = make("p", `${words}: `); list.forEach(([code], k) => { const one = make("span", "", { className: "iw-one" }); one.append(jump(code, nameOf(map, code)), k === list.length - 1 ? "." : ","); p.append(one, " "); }); parts.push(p); }; flow(told.gets, "The busiest paths in from abroad"); flow(told.sends, "The busiest paths out");
+  if (told.routes.length) { head("Suspected route hijacks in the last day"); const ul = make("ul"); ul.append(...told.routes.slice(0, 6).map(routeRow)); parts.push(ul); }
   box.replaceChildren(...parts);
 }
 for (const button of document.querySelectorAll("[data-side]")) button.addEventListener("click", () => { side = button.dataset.side; tellAttacks(); setStage("attacks"); });
@@ -160,6 +160,6 @@ async function load() {
   tellToday(); tellOutages(); tellAttacks(); tellRoutes(); tellScans(); if (view === "country") tellCountry(); if (!reading) setStage(staged, 0);
 }
 sky.recolour(); route(); document.fonts?.ready.then(wake);
-Promise.all([getJson("/internet-weather/map.json?v=iw1", 30_000), getJson("/internet-weather/ports.json?v=iw1", 30_000)]).then(async ([land, names]) => { map = readMap(land); ports = names; sky.setMap(map); findHere(); await load(); $("iw-wait").hidden = true; route(); })
+Promise.all([getJson("/internet-weather/map.json?v=iw2", 30_000), getJson("/internet-weather/ports.json?v=iw2", 30_000)]).then(async ([land, names]) => { map = readMap(land); ports = names; sky.setMap(map); findHere(); await load(); $("iw-wait").hidden = true; route(); })
   .catch(() => { $("iw-wait").textContent = "The map could not be loaded. Try again in a minute."; });
 setInterval(() => { if (!document.hidden) load(); }, 30 * 60_000); // left open, it keeps up

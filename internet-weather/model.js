@@ -77,7 +77,7 @@ export const number = (n) => Math.round(n).toLocaleString("en-GB");
 export const percent = (share) => share >= 10 ? `${Math.round(share)}%` : share >= 0.1 ? `${Math.round(share * 10) / 10}%` : "under 0.1%";
 const SMALL = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]; export const count = (n) => SMALL[n] ?? number(n);
 export const join = (items) => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
-const big = (text) => text.charAt(0).toUpperCase() + text.slice(1); const many = (n, one, more = `${one}s`) => `${count(n)} ${n === 1 ? one : more}`;
+export const big = (text) => text.charAt(0).toUpperCase() + text.slice(1); const many = (n, one, more = `${one}s`) => `${count(n)} ${n === 1 ? one : more}`;
 export const dayName = (at, zone) => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: zone });
 export const long = (ms) => ms < 90 * 60_000 ? many(Math.max(1, Math.round(ms / 60_000 / 10) * 10), "minute") : ms < 36 * HOUR ? many(Math.round(ms / HOUR), "hour") : many(Math.round(ms / DAY), "day");
 export const times = (x) => x >= 9.5 ? `${Math.round(x)} times` : x >= 2.75 ? `${count(Math.round(x))} times` : x >= 1.85 ? "twice" : `${Math.round((x - 1) * 100)}% above`;
@@ -105,7 +105,7 @@ export function forecast({ weather, scans, map, ports = {}, here = "", now }) {
     const [a, b] = weather.attacks.from, [c, d] = weather.attacks.to; const pair = (x, y) => join([x, y].filter(Boolean).map(([code]) => inText(map, code)));
     if (a && c) say("attacks", "Attacks", `Strongest out of ${pair(a, b)}. Landing hardest on ${pair(c, d)}.`);
   }
-  if (weather?.routes) { const { list: all } = weather.routes; const last = all[0]; say("routes", "Routes", last ? `${big(many(all.length, "suspected hijack"))} in the past week. The latest took addresses from ${last.of[0][2] ? `a network in ${inText(map, last.of[0][2])}` : `AS${last.of[0][0]}`}.` : "No suspected hijacks in the past week. Settled."); }
+  if (weather?.routes) { const { list: all, more } = weather.routes; const last = all[0]; say("routes", "Routes", last ? `${more ? "Over " : ""}${more ? many(all.length, "suspected hijack") : big(many(all.length, "suspected hijack"))} in the past day. The latest took addresses from ${last.of[0][2] ? `a network in ${inText(map, last.of[0][2])}` : `AS${last.of[0][0]}`}.` : "No suspected hijacks in the past day. Settled."); }
   const read = readScans(scans);
   if (read) {
     const name = (p) => `port ${p.port}${ports[p.port]?.[0] ? ` (${ports[p.port][0]})` : ""}`; const up = read.rising[0];

@@ -2,7 +2,7 @@
 // attacks stream from one country to another, and a row of rain gauges for the
 // ports being knocked on. Colours come from the --iw-* values in
 // internet-weather.css. The still parts are drawn once and kept.
-import { NARROW, along, curve, landAt, number } from "./model.js?v=iw1";
+import { NARROW, along, curve, landAt, number } from "./model.js?v=iw2";
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16);
 const WIDE = 360 * NARROW; const mix = (a, b, t) => a + (b - a) * t; const ease = (t) => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;

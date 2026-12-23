@@ -1,13 +1,13 @@
 // Space desk (/space-desk/): the page around the globe. The maths is in
 // orbit.js, the words in desk-model.js and the drawing in globe.js. Names come
 // from outside, so they only ever go on the page as text.
-import { initCommandPalette } from "../js/command-palette.js?v=search10";
+import { initCommandPalette } from "../js/command-palette.js?v=search11";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { DAY, RAD, above, locate, locateAll, over, spot, sun, unpack } from "./orbit.js?v=sd3";
-import { FAMILIES, age, clock, day, describe, find, fromHere, guess, inRing, members, nice, now as nowLine, number, ring, scaleFor, sortFamilies } from "./desk-model.js?v=sd3";
-import { Globe } from "./globe.js?v=sd3";
-import { FLAG_SIZE, flagUrl, ownerOf } from "./owners.js?v=sd3";
+import { DAY, RAD, above, locate, locateAll, over, spot, sun, unpack } from "./orbit.js?v=sd4";
+import { FAMILIES, age, clock, day, describe, find, fromHere, guess, inRing, members, nice, now as nowLine, number, ring, scaleFor, sortFamilies } from "./desk-model.js?v=sd4";
+import { Globe } from "./globe.js?v=sd4";
+import { FLAG_SIZE, flagUrl, ownerOf } from "./owners.js?v=sd4";
 
 const $ = (id) => document.getElementById(id);
 const FILE = "satellites.json", SAVED = `/space-desk/data/${FILE}`, BRANCH = `https://raw.githubusercontent.com/paracausaltelemetry/paracausaltelemetry.github.io/space-desk-data/${FILE}`;
@@ -209,7 +209,7 @@ $("sd-find").addEventListener("keydown", (event) => {
 const getJson = async (url, wait) => { const answer = await fetch(url, { signal: AbortSignal.timeout(wait) }); if (!answer.ok) throw new Error(`HTTP ${answer.status}`); return answer.json(); };
 const getList = async () => { if (IS_LIVE) try { return await getJson(BRANCH, 9000); } catch { /* blocked or down: the copy on this site will do */ } return getJson(SAVED, 30_000); };
 globe.nice = (k) => nice(sky.names[k]); globe.recolour(); route(); globe.go({ lon: place.lon, lat: TILT * Math.sign(place.lat || 1), scale: scaleFor("low", globe.w, globe.h) }); tell(); wake();
-getJson("/space-desk/land.json?v=sd3", 30_000).then((land) => { globe.setLand(land); wake(); }).catch(() => { /* a globe without land still turns */ });
+getJson("/space-desk/land.json?v=sd4", 30_000).then((land) => { globe.setLand(land); wake(); }).catch(() => { /* a globe without land still turns */ });
 document.fonts?.ready.then(wake);
 getList().then((list) => {
   sky = unpack(list); checked = list.checked; families = sortFamilies(sky); globe.setSky(sky); $("sd-wait").hidden = true; put($("sd-age"), `${age(checked, Date.now()).text}.`);

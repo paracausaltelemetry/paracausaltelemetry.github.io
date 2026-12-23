@@ -228,7 +228,7 @@ export function initCommandPalette() {
     document.body.classList.add("command-open");
     input.value = "";
     render("");
-    window.requestAnimationFrame(() => input.focus());
+    input.focus(); // at once: waiting a frame loses the first letters on a busy machine
     // The search indexes (a few hundred KB) are only fetched on first open, not at page
     // load: the static commandItems above cover the palette until they land.
     void loadEntries().then(() => {
@@ -325,10 +325,16 @@ export function initCommandPalette() {
         if (options.length) { event.preventDefault(); setActive(activeIndex < 0 ? options.length - 1 : activeIndex - 1); }
         break;
       case "Enter":
-        if (options.length) {
-          event.preventDefault();
-          options[activeIndex >= 0 ? activeIndex : 0].click();
+        if (!options.length) break;
+        event.preventDefault();
+        if (activeIndex < 0 && !vocabulary && normalizeQuery(input.value)) {
+          // The lists are still coming, and the best match may be in them.
+          const sent = input.value;
+          note.textContent = "Still loading the search.";
+          void loadEntries().then(() => { if (!palette.hidden && input.value === sent) options[0]?.click(); });
+          break;
         }
+        options[Math.max(activeIndex, 0)].click();
         break;
       case "Tab":
         // Focus trap: the input is the only focusable control in the modal

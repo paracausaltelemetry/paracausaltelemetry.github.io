@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 
 from playwright.sync_api import Browser, Page, expect, sync_playwright
 
@@ -276,6 +277,25 @@ def check_search(browser: Browser) -> None:
         context.close()
 
 
+def check_search_when_slow(browser: Browser) -> None:
+    """Letters typed straight after Ctrl+K all count, and Enter waits for the lists."""
+    for what, slow, wait in (
+        ("frame", "const f = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (c) => setTimeout(() => f(c), 400);", 600),
+        ("lists", "const f = window.fetch.bind(window); window.fetch = async (...a) => { if (String(a[0]).endsWith('index.json')) await new Promise((d) => setTimeout(d, 1500)); return f(...a); };", 0),
+    ):
+        context = browser.new_context(viewport={"width": 1366, "height": 768})
+        page = context.new_page()
+        page.add_init_script(slow)
+        page.goto(f"{BASE_URL}/links/", wait_until="load")
+        page.keyboard.press("Control+k")
+        page.keyboard.type("luch")
+        assert page.locator(".command-input").input_value() == "luch", what
+        page.wait_for_timeout(wait)
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(re.compile(r"/space-desk/#luch-5x$"))
+        context.close()
+
+
 def click_outside_open_menu(page: Page) -> None:
     """Press the pointer on the article, just below the open header.
 
@@ -400,6 +420,7 @@ def main() -> None:
         check_writeup_article_reading(browser)
         check_writeup_article_theme_toggle(browser)
         check_search(browser)
+        check_search_when_slow(browser)
         check_mobile_menu(browser)
         check_no_javascript_navigation(browser)
         browser.close()

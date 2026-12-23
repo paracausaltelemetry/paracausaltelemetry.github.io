@@ -135,7 +135,7 @@ def check_country(browser: Browser) -> None:
     page.locator("#iw-top a").nth(5).click()
     expect(name).to_have_text("United Kingdom")
     expect(page.locator("#iw-country")).to_contain_text("4.3% land here (number 6 in the world)")
-    expect(page.locator("#iw-country")).to_contain_text("Most of what lands comes from Netherlands, India, United States.")
+    expect(page.locator("#iw-country")).to_contain_text("The busiest paths in from abroad: Netherlands, India, United States.")
     expect(page.locator("#iw-caption")).to_contain_text("Streams arriving and leaving")
     expect(page.locator(".iw-tabs [aria-current]")).to_have_text("Attacks")
     back = page.get_by_role("link", name="Back to attacks")
@@ -275,6 +275,8 @@ def check_outside(browser: Browser) -> None:
     expect(page.locator("#iw-on")).to_have_text("None reported.")
     expect(page.locator("#iw-caption")).to_have_text("Nobody has an outage reported right now.")
     assert page.evaluate(PICTURE)["coral"] < 60
+    tab(page, "Today")
+    expect(page.locator("#iw-caption")).to_have_text("The streams are web attacks, from where they came to who they were aimed at.")
     finish(page, "fair")
     # Old lists say how old they are.
     page = open_page(browser, "#attacks", weather={**WEATHER, "attacks": {**WEATHER["attacks"], "at": "2026-01-02T10:00:00Z"}})

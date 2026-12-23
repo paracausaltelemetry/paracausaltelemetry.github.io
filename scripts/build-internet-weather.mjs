@@ -12,7 +12,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
  * CI runs it with --check.
  */
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), ".."); const CHECK = process.argv.includes("--check");
-const SITE = "https://paracausaltelemetry.com"; const V = "iw1"; // the page's scripts name it too
+const SITE = "https://paracausaltelemetry.com"; const V = "iw2"; // the page's scripts name it too
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
 /* ---------- the port names ---------- */
@@ -129,7 +129,7 @@ const entry = (label, detail, hash, terms) => ({ label, type: "Internet weather"
 const entries = [
   entry("Internet outages", "Which countries and networks are offline now, and why", "outages", ["outage", "offline", "shutdown", "internet down", "cable cut"]),
   entry("Web attacks by country", "Where the last day's web attacks came from and landed", "attacks", ["ddos", "attack map", "live attack map", "threat map"]),
-  entry("Route hijacks", "Suspected BGP hijacks of the last week", "routes", ["bgp", "bgp hijack", "hijack", "routing"]),
+  entry("Route hijacks", "Suspected BGP hijacks of the last day", "routes", ["bgp", "bgp hijack", "hijack", "routing"]),
   entry("Ports being scanned", "The ports most knocked on, against a normal day", "scans", ["port scans", "scanning", "dshield", "internet storm center", "honeypot"])
 ];
 

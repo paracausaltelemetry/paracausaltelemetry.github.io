@@ -82,6 +82,8 @@ body.light-mode .iw-main { --iw-land: 40 44 48; --iw-attack: 194 40 38; --iw-out
 :is(.iw-back, .iw-country a, .iw-about a) { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.18em; }
 :is(.iw-back, .iw-country a, .iw-about a, #iw-ports a):hover { text-decoration-color: currentColor; }
 .iw-country a { display: inline-block; min-height: 24px; }
+.iw-one { white-space: nowrap; } /* a comma stays with its name */
+.iw-one a { white-space: normal; }
 .iw-country li { margin-top: 0.8rem; }
 
 .iw-about { max-width: 78ch; margin-top: 2.4rem; color: var(--muted); font-size: 0.97rem; line-height: 1.6; }
