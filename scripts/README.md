@@ -45,6 +45,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-heatmap-photos.py`: Operation Heatmap photos
 - `build-flags.py <folder of SVGs>`: Space desk's flags
 - `build-land.mjs <geojson>`: the land on Space desk's globe
+- `build-launcher-town.mjs`: the made-up street map on the launcher's Operation Heatmap tile
 - `build-weather-map.mjs <geojson>`: the countries on Internet weather's map
 - `build-talk-slides.py`: slide images and PDF from a deck
 - `fetch-writeup-meta.py`: room and machine details (`--browser` for TryHackMe)

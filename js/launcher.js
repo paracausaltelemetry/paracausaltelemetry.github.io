@@ -3,7 +3,7 @@
 // loads the drawings as the board comes near. The markup comes from
 // scripts/lib/launcher.mjs and works as plain links without this.
 const DATA = "/breakpoint/launcher.json?v=bp10";
-const VIEWS = "./launcher-views.js?v=1";
+const VIEWS = "./launcher-views.js?v=2";
 
 const read = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }

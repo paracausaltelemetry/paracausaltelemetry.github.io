@@ -2,13 +2,13 @@
    Markup from scripts/lib/launcher.mjs, progress from js/launcher.js, drawings
    from js/launcher-views.js. The whole of a tile is its first link. */
 .launch {
-  --launch-heat: #ff5a4f; /* Operation Heatmap's own red */
+  --launch-heat: #ff5638; /* Operation Heatmap's own red */
   --launch-square: var(--accent-blue);
   --launch-dim: 0.32;
 }
 
 body.light-mode .launch {
-  --launch-heat: #c42b2b;
+  --launch-heat: #f0643f;
   --launch-square: var(--text); /* on the wall screen, red means the reader's own stack */
   --launch-dim: 0.2;
 }

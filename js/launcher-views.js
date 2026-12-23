@@ -3,6 +3,7 @@
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
 import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob5";
+import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
 const clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
@@ -11,31 +12,53 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; // the sam
 
 /* ---------- on a canvas: (pen, width, height, seconds, colours, data) ---------- */
 
-// A town plan with one runner's routes on it. Streets run often glow brightest,
-// which is what gives the runner away.
-const LOOP = [[0.36, 0.3], [0.6, 0.18], [0.83, 0.36], [0.76, 0.72], [0.47, 0.8], [0.36, 0.3]];
-const ROUTE = [[0.1, 0.86], [0.2, 0.62], [0.36, 0.58], ...LOOP.slice(0, -1), [0.36, 0.58], [0.2, 0.62], [0.1, 0.86]];
-const STREETS = [[[0, 0.62], [0.36, 0.58], [0.6, 0.5], [1, 0.52]], [[0.2, 0], [0.2, 0.62], [0.1, 0.86], [0.06, 1]], [[0.6, 0], [0.6, 0.18], [0.6, 0.5], [0.62, 1]], [[0, 0.24], [0.36, 0.3]], [[0.83, 0.36], [1, 0.3]], [[0.76, 0.72], [0.9, 1]], [[0.47, 0.8], [0.4, 1]], [[0.83, 0.36], [0.86, 0]]];
-const walk = (points, w, h, step) => {
-  const out = [];
-  for (let i = 1; i < points.length; i++) {
-    const [x0, y0, x1, y1] = [points[i - 1][0] * w, points[i - 1][1] * h, points[i][0] * w, points[i][1] * h];
-    const steps = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / step));
-    for (let k = 0; k < steps; k++) out.push([x0 + (x1 - x0) * k / steps, y0 + (y1 - y0) * k / steps]);
-  }
-  return out;
+// Operation Heatmap: a street map with one person's past runs on it, brightest
+// where they run most, and a GPS dot out on the next one. The dot and the trail
+// behind it are drawn from the same points, so the trail is always exactly where
+// the dot has been. The town is made up (scripts/build-launcher-town.mjs).
+const drawRun = (flat, seed) => {
+  const random = seeded(seed + 21); const [a, b, c, d] = [random() * TAU, random() * TAU, 0.05 + random() * 0.05, 0.05 + random() * 0.05]; const steps = [];
+  for (let k = 2; k < flat.length; k += 2) { const [x0, y0, x1, y1] = [flat[k - 2], flat[k - 1], flat[k], flat[k + 1]]; const many = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 2)); for (let s = 0; s < many; s++) steps.push([x0 + (x1 - x0) * s / many, y0 + (y1 - y0) * s / many]); }
+  // Corners are cut a little, and every run wanders to either side, except at home where one run ends and the next begins.
+  const points = steps.map((_, n) => { const loose = 0.45 * Math.min(1, n / 12, (steps.length - 1 - n) / 12); let x = 0, y = 0, many = 0; for (let k = Math.max(0, n - 1); k <= Math.min(steps.length - 1, n + 1); k++) { x += steps[k][0]; y += steps[k][1]; many++; } return [x / many + loose * Math.sin(n * c + a), y / many + loose * Math.sin(n * d + b)]; });
+  const line = new Path2D(); points.forEach(([x, y], n) => line[n ? "lineTo" : "moveTo"](x, y)); return { points, line };
 };
-const heatmap = (pen, w, h, t, ink) => {
-  pen.lineWidth = 1; pen.strokeStyle = ink.muted; pen.globalAlpha = 0.45;
-  for (const street of STREETS) { pen.beginPath(); street.forEach(([x, y], i) => pen[i ? "lineTo" : "moveTo"](x * w, y * h)); pen.stroke(); }
-  const dots = walk(ROUTE, w, h, 5); const at = Math.floor(t / 7 * dots.length); const lap = Math.floor(at / dots.length); const here = at % dots.length;
-  pen.fillStyle = ink.heat;
-  dots.forEach(([x, y], i) => {
-    const runs = 3 + lap % 3 + (i <= here ? 1 : 0); const behind = i <= here ? clamp(1 - (here - i) / 26) : 0;
-    pen.globalAlpha = clamp(0.34 + runs * 0.08 + behind * 0.3); const r = 1.5 + behind * 1.3;
-    pen.beginPath(); pen.arc(x, y, r, 0, TAU); pen.fill();
-  });
-  const [x, y] = dots[here]; pen.globalAlpha = 1; pen.fillStyle = ink.text; pen.beginPath(); pen.arc(x, y, 3.4, 0, TAU); pen.fill();
+
+const PACE = 42, LIVE = 3; // points a second, and how many of the routes the dot takes in turn
+const heatmap = () => {
+  const land = Object.fromEntries(["river", "park", "main", "side", "path"].map((k) => [k, new Path2D(TOWN[k])]));
+  const past = TOWN.routes.flatMap(([often, flat]) => Array(often).fill(flat)).map(drawRun), live = TOWN.routes.slice(0, LIVE).map(([, flat], k) => drawRun(flat, k + 90).points); const round = live.reduce((sum, run) => sum + run.length, 0);
+
+  const town = (pen, ink) => {
+    const stroke = (path, colour, alpha, wide) => { pen.strokeStyle = colour; pen.globalAlpha = alpha; pen.lineWidth = wide; pen.stroke(path); };
+    pen.fillStyle = ink.park; pen.globalAlpha = 0.09; pen.fill(land.park); stroke(land.river, ink.water, ink.light ? 0.2 : 0.22, 11);
+    stroke(land.side, ink.muted, ink.light ? 0.26 : 0.24, 0.8); stroke(land.main, ink.muted, ink.light ? 0.42 : 0.4, 1.9); pen.setLineDash([1.5, 2.5]); stroke(land.path, ink.muted, 0.5, 0.7); pen.setLineDash([]);
+  };
+  // Light adds up on the dark map, ink adds up on the light one.
+  const warm = (pen, ink, path, strength, wide = 1.2) => { pen.globalCompositeOperation = ink.light ? "multiply" : "lighter"; pen.strokeStyle = ink.heat; pen.globalAlpha = strength * 0.12; pen.lineWidth = wide * 5; pen.stroke(path); pen.globalAlpha = strength; pen.lineWidth = wide; pen.stroke(path); pen.globalCompositeOperation = "source-over"; };
+  const trail = (points, from, to, head) => { const path = new Path2D(); for (let n = from; n <= to; n++) path[n === from ? "moveTo" : "lineTo"](...points[n]); if (head) path.lineTo(...head); return path; };
+
+  // The town and the past runs do not change, so they are drawn once and kept
+  // until the size or the theme does.
+  let kept = null, keptFor = [];
+  const sheet = (now, place) => {
+    if (now.every((v, i) => v === keptFor[i])) return kept;
+    const [w, h, ink, ratio] = keptFor = now; kept = document.createElement("canvas"); kept.width = Math.round(w * ratio); kept.height = Math.round(h * ratio); const pen = kept.getContext("2d");
+    pen.scale(ratio, ratio); pen.fillStyle = ink.back; pen.fillRect(0, 0, w, h); pen.lineJoin = pen.lineCap = "round"; place(pen); town(pen, ink); for (const { line } of past) warm(pen, ink, line, 0.065); return kept;
+  };
+
+  return (pen, w, h, t, ink) => {
+    const small = w < 170; const scale = Math.max(w / 440, h / 300, small ? 0.75 : Math.min(w / 230, h / 135));
+    const place = (to) => { to.translate(w / 2, h / 2); to.scale(scale, scale); to.translate(small ? -175 : -205, small ? -125 : -110); };
+    let gone = t * PACE % round, k = 0; while (gone >= live[k].length) { gone -= live[k].length; k = (k + 1) % LIVE; }
+    const points = live[k], at = Math.floor(gone); const [a, b] = [points[at], points[at + 1] ?? points[at]]; const dot = [a[0] + (b[0] - a[0]) * (gone - at), a[1] + (b[1] - a[1]) * (gone - at)];
+    pen.drawImage(sheet([w, h, ink, Math.min(2, window.devicePixelRatio || 1)], place), 0, 0, w, h);
+    pen.save(); place(pen); pen.lineJoin = pen.lineCap = "round";
+    // The last run cools as the next one starts; this one is hottest right behind the dot.
+    const cooling = 1 - gone / (PACE * 1.5); if (cooling > 0 && t * PACE > gone) { const last = live[(k + LIVE - 1) % LIVE]; warm(pen, ink, trail(last, 0, last.length - 1), cooling * 0.75); }
+    warm(pen, ink, trail(points, 0, at, dot), 0.75); for (const back of [44, 26, 12]) warm(pen, ink, trail(points, Math.max(0, at - back), at, dot), 0.3, 1.5);
+    pen.globalAlpha = 0.25; pen.fillStyle = ink.text; pen.beginPath(); pen.arc(...dot, 5, 0, TAU); pen.fill(); pen.globalAlpha = 1; pen.beginPath(); pen.arc(...dot, 2.5, 0, TAU); pen.fill(); pen.restore();
+  };
 };
 
 // Cascade, the first exhibit: a file listing whose letters fall into a heap.
@@ -118,7 +141,7 @@ const observer = (pen, w, h, t, ink) => {
   }
 };
 
-const DRAWINGS = { heatmap: [heatmap, 4.6], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2] };
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2] };
 
 /* ---------- in the page itself ---------- */
 
@@ -145,7 +168,7 @@ const bingo = (view) => {
 const paper = (canvas, draw, from, data) => {
   const pen = canvas.getContext("2d"); let ink, w = 0, h = 0, t = 0;
   const show = (now = t) => { t = now; if (!w || !h) return; pen.globalAlpha = 1; pen.clearRect(0, 0, w, h); draw(pen, w, h, from + t, ink, data); };
-  const colour = () => { const style = getComputedStyle(canvas); const get = (name) => style.getPropertyValue(name).trim(); ink = { text: get("--text"), muted: get("--muted"), accent: get("--accent-blue"), heat: get("--launch-heat"), square: get("--launch-square"), dim: Number(get("--launch-dim")), font: style.fontFamily }; show(); };
+  const colour = () => { const style = getComputedStyle(canvas); const get = (name) => style.getPropertyValue(name).trim(); ink = { text: get("--text"), muted: get("--muted"), accent: get("--accent-blue"), heat: get("--launch-heat"), square: get("--launch-square"), dim: Number(get("--launch-dim")), font: style.fontFamily, back: get("--bg-deep"), water: get("--series-5"), park: get("--ok"), light: document.body.classList.contains("light-mode") }; show(); };
   const size = () => { const ratio = Math.min(2, window.devicePixelRatio || 1); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); pen.setTransform(ratio, 0, 0, ratio, 0, 0); show(); };
   colour(); size(); new ResizeObserver(size).observe(canvas);
   new MutationObserver(colour).observe(document.body, { attributes: true, attributeFilter: ["class"] });
