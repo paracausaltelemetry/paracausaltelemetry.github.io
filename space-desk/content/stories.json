@@ -1,7 +1,7 @@
 {
   "stories": [
     {
-      "id": "iss", "year": 2008, "name": "Space Station", "sat": 25544, "view": "low",
+      "id": "iss", "owner": "ISS", "year": 2008, "name": "Space Station", "sat": 25544, "view": "low",
       "hook": "A worm made it into orbit",
       "text": ["In July 2008, antivirus software found a worm on laptops aboard the International Space Station. Reports named it as Gammima, which steals passwords for online games and copies itself onto memory cards and USB drives.", "NASA said it never threatened the computers that run the station. It also said this was not the first time."],
       "lesson": "Being 400 km from the nearest office does not help if people carry files in. The next memory cards were scanned before launch.",
@@ -9,7 +9,7 @@
       "sources": [["Space.com: space station computers catch a virus", "https://www.space.com/5778-space-station-computers-catch-virus-orbit.html"], ["The Register: worm infects station laptops", "https://www.theregister.com/2008/08/26/nasa_laptops_infected/"], ["CSO: not the first time, says NASA", "https://www.csoonline.com/article/522344"]]
     },
     {
-      "id": "fltsatcom-8", "year": 2009, "name": "FLTSATCOM 8", "sat": 20253, "view": "near",
+      "id": "fltsatcom-8", "owner": "US", "year": 2009, "name": "FLTSATCOM 8", "sat": 20253, "view": "near",
       "hook": "Truckers chatting on a US Navy satellite",
       "text": ["This old US Navy satellite passes on whatever it hears. In the 1990s, radio technicians in Brazil found they could reach the Navy's satellites with home-made gear costing less than US$500. They called them Bolinha, little ball.", "Truckers used them to talk across the Amazon, and illegal loggers to warn each other of raids. In March 2009 one satellite filled up with people cheering a football goal. Ten days later, police moved in on 39 suspects in six states."],
       "lesson": "Nobody can patch a satellite this old, so all that was left was police work. In 2024 people were reported to be still at it.",
@@ -17,7 +17,7 @@
       "sources": [["Wired: the great Brazilian sat-hack crackdown", "https://www.wired.com/2009/04/fleetcom/"], ["ICQ Podcast: loggers take over retired satellite, 2024", "https://www.icqpodcast.com/news/2024/12/15/brazilian-loggers-take-over-retired-uhf-milsat"]]
     },
     {
-      "id": "iridium", "year": 2014, "name": "Iridium", "set": "iridium", "view": "low",
+      "id": "iridium", "owner": "US", "year": 2014, "name": "Iridium", "set": "iridium", "view": "low",
       "hook": "Pager messages anyone could read",
       "text": ["At a hacker congress in Germany in 2014, two people known as Sec and Schneider showed that pager messages sent through Iridium could be picked out of the air and read. They were not encrypted, and a cheap software radio was enough.", "Newer satellites went up from 2017 to 2019. In December 2024 the same two showed that many devices still use the old, open protocol. One message they caught was between two people at the German Foreign Office."],
       "lesson": "New satellites do not fix old handsets. Iridium says customers can add their own encryption, as the US military does.",
@@ -25,7 +25,7 @@
       "sources": [["IEEE Spectrum: Iridium's security flaws, 2025", "https://spectrum.ieee.org/iridium-satellite"], ["31C3: Iridium pager hacking, 2014", "https://infocondb.org/con/ccc/31c3/iridium-pager-hacking"], ["Security Affairs: hacking the Iridium network", "https://securityaffairs.com/wordpress/39510/hacking/hacking-iridium-network.html"]]
     },
     {
-      "id": "gps", "year": 2017, "name": "GPS", "set": "gps", "view": "middle",
+      "id": "gps", "owner": "US", "year": 2017, "name": "GPS", "set": "gps", "view": "middle",
       "hook": "Twenty ships at an airport",
       "text": ["In June 2017, more than 20 ships in the Black Sea were told by their own GPS that they were at an airport, about 32 km inland.", "The satellites were fine. Their signals are very faint by the time they reach the ground, so a stronger fake can take over, and an ordinary receiver cannot tell. Logs from the ships show it was deliberate. The evidence points to Russia, but nobody has proved it."],
       "lesson": "Never trust one source for where you are, or for the time. Check it against something that does not come from the same signal.",
@@ -33,7 +33,7 @@
       "sources": [["Maritime Executive: mass GPS spoofing in the Black Sea", "https://maritime-executive.com/editorials/mass-gps-spoofing-attack-in-black-sea"], ["University of Texas: Black Sea spoofing, strong evidence", "https://radionavlab.ae.utexas.edu/?p=1559"]]
     },
     {
-      "id": "les-5", "year": 2020, "name": "LES-5", "sat": 2866, "view": "ring",
+      "id": "les-5", "owner": "US", "year": 2020, "name": "LES-5", "sat": 2866, "view": "ring",
       "hook": "Switched off in 1971, still talking",
       "text": ["LES-5 is an experimental US military radio satellite, launched in 1967 and switched off in 1971. Then everyone forgot about it.", "In March 2020 Scott Tilley, a radio amateur in Canada, heard it again near 237 MHz. It runs straight from its solar panels, so it needs sunlight to talk. Nobody has said whether it would still take orders."],
       "lesson": "Switched off is not the same as gone. Old kit that still has power belongs on your list of what you own.",
@@ -41,7 +41,7 @@
       "sources": [["ARRL: radio amateur finds another zombie satellite", "https://www.arrl.org/news/radio-amateur-finds-another-zombie-satellite"], ["SatNews: a Cold War zombie satellite", "https://satnews.com/2020/04/29/amateur-radio-sleuth-rediscovers-a-cold-war-era-zombie-satellite/"], ["NPR: long-lost US military satellite found", "https://www.npr.org/2020/04/24/843493304/long-lost-u-s-military-satellite-found-by-amateur-radio-operator"]]
     },
     {
-      "id": "anik-f1r", "year": 2021, "name": "Anik F1R", "sat": 28868, "view": "near",
+      "id": "anik-f1r", "owner": "CA", "year": 2021, "name": "Anik F1R", "sat": 28868, "view": "near",
       "hook": "Film night on a dead satellite",
       "text": ["Anik F1R, a Canadian TV satellite, reached the end of its life in 2020. Before it could be moved out of the way, a hacker group called Shadytel got a licence for an old uplink station and a lease on the satellite.", "With a US$300 radio they sent up talks from a hacking conference by day, and films like WarGames by night, to all of North America. They told the story at DEF CON in 2022."],
       "lesson": "It was all legal, and that was the point. A satellite like this repeats any signal strong enough to reach it. It never asks who is speaking.",
@@ -49,7 +49,7 @@
       "sources": [["Vice: hackers took over a satellite to show hacker movies", "https://www.vice.com/en/article/hackers-took-over-a-commercial-satellite-to-broadcast-hacker-movies/"], ["Popular Science: it doesn't take much to hijack a dead satellite", "https://www.popsci.com/technology/hackers-dead-satellite/"], ["Freethink: decommissioned satellite hacking", "https://www.freethink.com/space/decommissioned-satellite-hacking"]]
     },
     {
-      "id": "ka-sat", "year": 2022, "name": "KA-SAT 9A", "sat": 37258, "view": "near",
+      "id": "ka-sat", "owner": "IM", "year": 2022, "name": "KA-SAT 9A", "sat": 37258, "view": "near",
       "hook": "Its modems were wiped an hour before the invasion",
       "text": ["On 24 February 2022, about an hour before Russia invaded Ukraine, tens of thousands of satellite modems across Europe went dead. In Germany, 5,800 wind turbines lost their remote monitoring. The satellite itself was never touched.", "The attackers came in through a badly set up VPN, reached the network that manages the modems, and sent commands that wiped part of their memory. The UK, the EU and the US blamed Russia."],
       "lesson": "The weak point was on the ground: one VPN, and one network that could reach every modem. Viasat shipped nearly 30,000 new ones.",
@@ -57,7 +57,7 @@
       "sources": [["Viasat: what happened to KA-SAT", "https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/"], ["GOV.UK: Russia behind the attack", "https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion"], ["SentinelOne: AcidRain, the modem wiper", "https://www.sentinelone.com/labs/acidrain-a-modem-wiper-rains-down-on-europe/"]]
     },
     {
-      "id": "starlink", "year": 2022, "name": "Starlink", "set": "starlink", "view": "low",
+      "id": "starlink", "owner": "US", "year": 2022, "name": "Starlink", "set": "starlink", "view": "low",
       "hook": "A dish opened up with US$25 of parts",
       "text": ["In August 2022 Lennert Wouters, a researcher at KU Leuven in Belgium, showed how to take over a Starlink dish with a home-made board. It shorts the chip's power for a split second, just as the chip checks that its software is genuine.", "You need the dish in your hands, and it gets you that one dish, not the satellites. He told SpaceX first, through its bug bounty."],
       "lesson": "The check sits in a part of the chip that cannot be updated, so the hole stays in those dishes. If someone else has your hardware, assume they can own it.",
@@ -65,7 +65,7 @@
       "sources": [["The Register: Starlink dish cracked on stage", "https://www.theregister.com/2022/08/12/starlink_hack_black_hat/"], ["KU Leuven: the board and the talk", "https://github.com/KULeuven-COSIC/Starlink-FI"], ["Infosecurity: hacking Starlink for US$25", "https://infosecurity-magazine.com/slackspace/hacking-starlink-only-25-dollars"]]
     },
     {
-      "id": "luch-5x", "year": 2023, "name": "Luch-5X", "sat": 55841, "view": "near",
+      "id": "luch-5x", "owner": "CIS", "year": 2023, "name": "Luch-5X", "sat": 55841, "view": "near",
       "hook": "The Russian satellite that parks beside other people's",
       "text": ["Most satellites in the high ring stay where they are put. Luch-5X, also called Olymp-K 2, does not. Since its launch in March 2023 it has moved from one Western satellite to the next, staying beside each for a month or more. An older one did the same from 2014.", "Trackers say they usually stop about 70 km away, close enough to hear what the ground sends up to the neighbour. Analysts believe that is what it is for. Russia calls it a communications satellite."],
       "lesson": "You cannot choose who parks next to your satellite. Encrypt everything that goes up to it, commands included.",
@@ -73,7 +73,7 @@
       "sources": [["Meduza: how Russia came to park spy satellites, 2026", "https://meduza.io/en/feature/2026/02/23/from-cold-war-interceptors-to-ukraine-how-russia-came-to-park-spy-satellites-next-to-the-west-s-most-sensitive-tech-in-orbit"], ["Breaking Defense: second Luch trailing Western systems", "https://breakingdefense.com/2023/10/second-russian-luch-olymp-satellite-now-trailing-western-systems-in-orbit/"], ["KeepTrack: a decade of parking", "https://keeptrack.space/deep-dive/luch-olymp-geo-prowlers"]]
     },
     {
-      "id": "hotbird", "year": 2024, "name": "Hotbird 13G", "sat": 54225, "view": "near",
+      "id": "hotbird", "owner": "EUTE", "year": 2024, "name": "Hotbird 13G", "sat": 54225, "view": "near",
       "hook": "Children's TV replaced by war films",
       "text": ["On 28 March 2024, and again on 17 April, families in the Netherlands and nearby countries saw BabyTV cut out and Russian war propaganda take its place.", "Nobody had broken into the channel or the satellite. Someone sent up a stronger signal, and the satellite passed that on instead. The target was probably Ukrainian channels carried by the same satellite. Five countries complained to the UN's telecoms agency. Russia denied it."],
       "lesson": "A TV satellite passes on the loudest voice. Signing or encrypting the signal is what lets the far end notice a stranger.",
@@ -81,7 +81,7 @@
       "sources": [["NOS: sources and evidence (in Dutch)", "https://nos.nl/l/2544558"], ["NL Times: a side effect of a bigger attack", "https://nltimes.nl/node/76455"], ["Swissinfo: war scenes on a kids' channel", "https://www.swissinfo.ch/eng/russian-spoofing-sends-war-scenes-to-kids-channel-in-europe/79942178"]]
     },
     {
-      "id": "galileo", "year": 2025, "name": "Galileo", "set": "galileo", "view": "middle",
+      "id": "galileo", "owner": "EU", "year": 2025, "name": "Galileo", "set": "galileo", "view": "middle",
       "hook": "Satnav that can prove it is real",
       "text": ["Since 24 July 2025, Galileo, Europe's satnav, has signed its messages for everyone. A receiver that knows how can check that they came from Galileo and that nobody changed them on the way.", "New lorries and buses registered in the EU have had to carry a tachograph that does this check since December 2025."],
       "lesson": "A signature shows who sent the message. It cannot stop someone drowning the signal out, so jamming still works.",

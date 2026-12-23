@@ -23,7 +23,7 @@ Run after editing the source. CI runs them with `--check`.
 ## Outside data
 
 - `fetch-watchfloor.mjs [folder] [--scores]`: Watchfloor's lists (every three hours, by `watchfloor.yml`)
-- `fetch-space-desk.mjs <folder>`: Space desk's satellites (twice a day, by `space-desk.yml`). Asks CelesTrak once and never retries: do not run it in a loop.
+- `fetch-space-desk.mjs <folder>`: Space desk's satellites (twice a day, by `space-desk.yml`), and with `--owners` who owns them (once a week). Asks CelesTrak once and never retries: do not run it in a loop.
 
 ## Checks
 
@@ -40,6 +40,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-hero-signal.py`: homepage emblem
 - `build-webfonts.py`, `build-observer-wordmark-font.py`: fonts
 - `build-heatmap-photos.py`: Operation Heatmap photos
+- `build-flags.py <folder of SVGs>`: Space desk's flags
 - `build-land.mjs <geojson>`: the land on Space desk's globe
 - `build-talk-slides.py`: slide images and PDF from a deck
 - `fetch-writeup-meta.py`: room and machine details (`--browser` for TryHackMe)

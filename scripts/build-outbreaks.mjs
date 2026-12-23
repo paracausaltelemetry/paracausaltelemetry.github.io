@@ -87,7 +87,7 @@ const page = `<!DOCTYPE html>
     <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=276fa973-site16" />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
     <link rel="stylesheet" href="/outbreaks/outbreaks.css?v=${V}" />
     <noscript><style>.ob-view{display:none!important}.ob-room{display:block!important}.ob-main .ob-exhibit{display:block!important;margin-bottom:3rem}</style></noscript>
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>

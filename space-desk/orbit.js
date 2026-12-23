@@ -34,6 +34,7 @@ export function unpack(data) {
   const names = data.names.split("\n"); const count = names.length; const at = Date.parse(data.at);
   const column = () => new Float64Array(count);
   const sky = { count, at, checked: data.checked, names, ids: new Int32Array(count), n: column(), slow: column(), e: column(), i: column(), node: column(), peri: column(), mean: column(), a: column(), nodeBy: column(), periBy: column(), index: new Map(), place: new Float32Array(count * 3) };
+  const codes = data.owners?.split(" "); if (codes) sky.owner = data.owner.map((n) => codes[n]); // a list from before owners were added has none
   let id = 0;
   for (let k = 0; k < count; k += 1) {
     id += data.id[k]; sky.ids[k] = id; sky.index.set(id, k);

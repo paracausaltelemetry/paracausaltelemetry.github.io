@@ -1,6 +1,6 @@
 // What Space desk says about the satellites: which group each belongs to, what
 // is true of each story right now, and how to find one by name. No page here.
-import { DAY, EARTH, GEO, RAD, above, lit, locate, look, nextPass, over, speed, sun } from "./orbit.js?v=sd1";
+import { DAY, EARTH, GEO, RAD, above, lit, locate, look, nextPass, over, speed, sun } from "./orbit.js?v=sd2";
 
 export const FAMILIES = [
   ["starlink", "Starlink"], ["net", "Other networks"], ["nav", "Navigation"], ["watch", "Watching the Earth"], ["ring", "The high ring"], ["rest", "Everything else"]

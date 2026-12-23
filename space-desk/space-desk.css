@@ -69,6 +69,11 @@ body.light-mode .sd-main { --sd-earth: 194 40 38; --sd-speck: 40 44 48; --sd-lit
 .sd-story h2:focus-visible { outline: 0; }
 .sd-story > p { margin-top: 0.75rem; color: var(--muted); line-height: 1.58; }
 .sd-story > .sd-which { margin-top: 0.4rem; }
+.sd-story > .sd-owner { margin-top: 0.55rem; color: var(--text); line-height: 1.45; }
+.sd-owner[hidden] { display: none; }
+.sd-label { margin-right: 0.35rem; color: var(--muted); }
+.sd-flags { white-space: nowrap; }
+.sd-flags img { width: 20px; height: 15px; margin-right: 0.45rem; outline: 1px solid color-mix(in srgb, var(--text) 28%, transparent); vertical-align: -2px; }
 .sd-story > .sd-now { padding: 0.65rem 0.8rem; border: 1px solid var(--line-strong); color: var(--text); line-height: 1.45; }
 .sd-story > .sd-lesson { color: var(--text); font: 500 1.04rem/1.5 var(--font-display); }
 .sd-back, .sd-links a, .sd-sources a, .sd-about a, #sd-one-story a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.18em; }

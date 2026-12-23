@@ -4,9 +4,10 @@
 import { initCommandPalette } from "../js/command-palette.js?v=search9";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { DAY, RAD, above, locate, locateAll, over, spot, sun, unpack } from "./orbit.js?v=sd1";
-import { FAMILIES, age, clock, day, describe, find, fromHere, guess, inRing, members, nice, now as nowLine, number, ring, scaleFor, sortFamilies } from "./desk-model.js?v=sd1";
-import { Globe } from "./globe.js?v=sd1";
+import { DAY, RAD, above, locate, locateAll, over, spot, sun, unpack } from "./orbit.js?v=sd2";
+import { FAMILIES, age, clock, day, describe, find, fromHere, guess, inRing, members, nice, now as nowLine, number, ring, scaleFor, sortFamilies } from "./desk-model.js?v=sd2";
+import { Globe } from "./globe.js?v=sd2";
+import { FLAG_SIZE, flagUrl, ownerOf } from "./owners.js?v=sd2";
 
 const $ = (id) => document.getElementById(id);
 const FILE = "satellites.json", SAVED = `/space-desk/data/${FILE}`, BRANCH = `https://raw.githubusercontent.com/paracausaltelemetry/paracausaltelemetry.github.io/space-desk-data/${FILE}`;
@@ -113,10 +114,17 @@ document.querySelector(".sd-side").addEventListener("click", (event) => {
 
 /* ---------- one satellite, picked by the reader ---------- */
 const make = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text, ...props });
+function drawOwner(k) {
+  const el = $("sd-one-owner"); el.hidden = !sky.owner; if (!sky.owner) return;
+  const { name, flags } = ownerOf(sky.names[k], sky.owner[k]); const row = make("span", "", { className: "sd-flags" });
+  row.append(...flags.map((flag) => make("img", "", { src: flagUrl(flag), alt: "", width: FLAG_SIZE[0], height: FLAG_SIZE[1] })));
+  el.replaceChildren(make("span", "Owner", { className: "sd-label" }), " ", row, name);
+}
 function drawOne(k) {
   $("sd-one-name").textContent = nice(sky.names[k]); $("sd-one-kind").textContent = `${FAMILIES[families.of[k]][0] === "rest" ? "" : `${FAMILIES[families.of[k]][1]}. `}Catalogue number ${sky.ids[k]}.`;
   $("sd-one-facts").replaceChildren(...["Height", "Speed", "Over", "One lap takes", `From ${place.name}`].flatMap((name) => [make("dt", name), make("dd", "")]));
   const told = [...stories.values()].find((s) => s.sat === sky.ids[k] || (s.set && s.set !== "ring" && members(sky, s.set).includes(k)));
+  drawOwner(k);
   $("sd-one-story").replaceChildren(...(told ? [make("a", `Read the story of ${told.name}`, { href: `#${told.id}` })] : []));
 }
 
@@ -201,7 +209,7 @@ $("sd-find").addEventListener("keydown", (event) => {
 const getJson = async (url, wait) => { const answer = await fetch(url, { signal: AbortSignal.timeout(wait) }); if (!answer.ok) throw new Error(`HTTP ${answer.status}`); return answer.json(); };
 const getList = async () => { if (IS_LIVE) try { return await getJson(BRANCH, 9000); } catch { /* blocked or down: the copy on this site will do */ } return getJson(SAVED, 30_000); };
 globe.nice = (k) => nice(sky.names[k]); globe.recolour(); route(); globe.go({ lon: place.lon, lat: TILT * Math.sign(place.lat || 1), scale: scaleFor("low", globe.w, globe.h) }); tell(); wake();
-getJson("/space-desk/land.json?v=sd1", 30_000).then((land) => { globe.setLand(land); wake(); }).catch(() => { /* a globe without land still turns */ });
+getJson("/space-desk/land.json?v=sd2", 30_000).then((land) => { globe.setLand(land); wake(); }).catch(() => { /* a globe without land still turns */ });
 document.fonts?.ready.then(wake);
 getList().then((list) => {
   sky = unpack(list); checked = list.checked; families = sortFamilies(sky); globe.setSky(sky); $("sd-wait").hidden = true; put($("sd-age"), `${age(checked, Date.now()).text}.`);

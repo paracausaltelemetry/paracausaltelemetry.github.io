@@ -36,3 +36,24 @@ export function pack(list, when) {
   out.names = out.names.join("\n");
   return out;
 }
+
+/* ---------- who owns each one ---------- */
+// CelesTrak's catalogue: number -> owner's code.
+export function readOwners(csv) {
+  const [head, ...lines] = csv.replace(/^\uFEFF/, "").trim().split(/\r?\n/); const at = cells(head); const id = at.indexOf("NORAD_CAT_ID"), owner = at.indexOf("OWNER");
+  if (id < 0 || owner < 0) throw new Error("the catalogue has no owners in it");
+  const found = new Map();
+  for (const line of lines) { const row = cells(line); if (/^\d{1,9}$/.test(row[id]) && /^[A-Z0-9]{1,6}$/.test(row[owner])) found.set(Number(row[id]), row[owner]); }
+  return found;
+}
+// Adds them to a packed list: the codes once, and one small number per satellite.
+export function addOwners(list, owners, asked) {
+  const codes = ["UNK"]; let id = 0;
+  list.owner = list.id.map((step) => { id += step; const code = owners.get(id) ?? "UNK"; if (!codes.includes(code)) codes.push(code); return codes.indexOf(code); });
+  list.owners = codes.join(" "); list.ownersAsked = asked; return list;
+}
+export function ownersIn(list) {
+  const codes = list?.owners?.split(" ") ?? []; const found = new Map(); let id = 0;
+  if (codes.length) list.id.forEach((step, k) => { id += step; const code = codes[list.owner[k]]; if (code && code !== "UNK") found.set(id, code); });
+  return found;
+}

@@ -1,3 +1,4 @@
+import { FLAG_SIZE, flagUrl, ownerOf } from "../space-desk/owners.js";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
  * `node scripts/build-space-desk.mjs`; CI runs it with --check.
  */
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), ".."); const CHECK = process.argv.includes("--check");
-const SITE = "https://paracausaltelemetry.com"; const V = "sd1"; // the page's scripts name it too
+const SITE = "https://paracausaltelemetry.com"; const V = "sd2"; // the page's scripts name it too
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const read = (file) => JSON.parse(readFileSync(resolve(ROOT, "space-desk", file), "utf8"));
 const { stories } = read("content/stories.json"); const { places } = read("content/places.json");
@@ -38,11 +39,13 @@ const jsonLd = {
 const FAMILIES = [["starlink", "Starlink"], ["net", "Other networks"], ["nav", "Navigation"], ["watch", "Watching the Earth"], ["ring", "The high ring"], ["rest", "Everything else"]];
 
 const row = (s) => `<li><a href="#${s.id}"><span class="sd-year">${s.year}</span><span class="sd-hook"><b>${esc(s.name)}</b> ${esc(s.hook)}</span></a></li>`;
+const owned = (s) => { const { name, flags } = ownerOf(s.name, s.owner); return `<p class="sd-owner"><span class="sd-label">Owner</span> <span class="sd-flags">${flags.map((flag) => `<img src="${flagUrl(flag)}" alt="" width="${FLAG_SIZE[0]}" height="${FLAG_SIZE[1]}" loading="lazy" decoding="async" />`).join("")}</span>${esc(name)}</p>`; };
 const article = (s, i) => {
   const next = stories[(i + 1) % stories.length];
   return `<article class="sd-story" id="${s.id}" data-year="${s.year}" ${s.sat ? `data-sat="${s.sat}"` : `data-set="${s.set}"`} data-view="${s.view}" aria-labelledby="${s.id}-name">
                 <h2 id="${s.id}-name" tabindex="-1">${esc(s.hook)}</h2>
                 <p class="sd-which">${esc(s.name)}, ${s.year}</p>
+                ${s.owner ? owned(s) : ""}
                 <p class="sd-now" hidden></p>
                 ${s.text.map((p) => `<p>${esc(p)}</p>`).join("\n                ")}
                 <p class="sd-lesson">${esc(s.lesson)}</p>
@@ -76,7 +79,7 @@ const page = `<!DOCTYPE html>
     <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=276fa973-site16" />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
     <link rel="stylesheet" href="/space-desk/space-desk.css?v=${V}" />
     <noscript><style>.sd-view,.sd-tools,.sd-list{display:none!important}.sd-desk{display:block!important;height:auto!important;border:0!important}.sd-story[data-view]{display:block!important;margin-bottom:3rem}</style></noscript>
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
@@ -119,6 +122,7 @@ const page = `<!DOCTYPE html>
             <article class="sd-story sd-one" id="sd-one" aria-labelledby="sd-one-name" hidden>
               <h2 id="sd-one-name" tabindex="-1">A satellite</h2>
               <p class="sd-which" id="sd-one-kind"></p>
+              <p class="sd-owner" id="sd-one-owner"></p>
               <dl id="sd-one-facts"></dl>
               <p id="sd-one-story"></p>
             </article>
@@ -127,8 +131,8 @@ const page = `<!DOCTYPE html>
         </div>
         <section class="sd-about" aria-labelledby="sd-about-title">
           <h2 id="sd-about-title">How close is this to the truth?</h2>
-          <p>The orbits come from <a href="https://celestrak.org/" target="_blank" rel="noopener noreferrer">CelesTrak</a>, twice a day, and your browser works out the rest. A low satellite is usually within about 15 km of its dot. Groups are sorted by name and height, so a few will be in the wrong one. Spy satellites with secret orbits are missing. Times are by your own clock. <span id="sd-age"></span></p>
-          <p>Your city is guessed from your clock setting, kept in this browser and sent nowhere. The land comes from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>. For satellite links on real networks, see the <a href="/field-guides/satcom/">SatComs field guide</a>.</p>
+          <p>The orbits come from <a href="https://celestrak.org/" target="_blank" rel="noopener noreferrer">CelesTrak</a>, twice a day, and your browser works out the rest. Owners come from its catalogue. A company has the flag of the country it is run from. A low satellite is usually within about 15 km of its dot. Groups are sorted by name and height, so a few will be in the wrong one. Spy satellites with secret orbits are missing. Times are by your own clock. <span id="sd-age"></span></p>
+          <p>Your city is guessed from your clock setting, kept in this browser and sent nowhere. The land comes from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>, and the flags from <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener noreferrer">flag-icons</a>. For satellite links on real networks, see the <a href="/field-guides/satcom/">SatComs field guide</a>.</p>
           <noscript><p>The globe needs JavaScript to run. The stories do not.</p></noscript>
         </section>
       </main>

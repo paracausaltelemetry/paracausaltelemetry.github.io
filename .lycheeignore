@@ -76,3 +76,5 @@ https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/securit
 # CPTS wget and Bash scripting pages (Dec 2026): live in a browser, but gnu.org refuses CI (timeouts, 403, 429).
 ^https://www\.gnu\.org/software/wget/manual/wget\.html$
 ^https://www\.gnu\.org/software/bash/manual/bash\.html$
+# Space desk (Dec 2026): NPR is live in a browser, 403 to CI's link checker.
+^https://www\.npr\.org/2020/04/24/843493304/

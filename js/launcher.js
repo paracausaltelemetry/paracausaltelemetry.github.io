@@ -52,7 +52,7 @@ export function initLauncher() {
   const root = document.getElementById("launcher");
   if (!root) return;
   const list = root.querySelector(".launch-list");
-  const tabs = [...list.querySelectorAll("a")];
+  const tabs = [...list.querySelectorAll("a")]; // both groups: the arrow keys run from one into the other
   const panelOf = (tab) => document.getElementById(tab.hash.slice(1));
 
   const select = (tab, focus = false) => {
@@ -65,8 +65,10 @@ export function initLauncher() {
     if (focus) tab.focus();
   };
 
-  list.setAttribute("role", "tablist");
-  list.setAttribute("aria-orientation", "vertical");
+  for (const group of list.querySelectorAll(".launch-group")) {
+    group.setAttribute("role", "tablist");
+    group.setAttribute("aria-orientation", "vertical");
+  }
   for (const tab of tabs) {
     tab.setAttribute("role", "tab");
     tab.setAttribute("aria-controls", tab.hash.slice(1));

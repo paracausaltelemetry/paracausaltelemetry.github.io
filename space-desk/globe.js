@@ -2,8 +2,8 @@
 // speck, and the same specks again as the sky over one place. The specks go
 // straight into the picture's pixels, which is what makes thousands of them
 // cheap. Colours come from the --sd-* values in space-desk.css.
-import { EARTH, GEO, above, locate, look, spot, track } from "./orbit.js?v=sd1";
-import { axes, onDome } from "./desk-model.js?v=sd1";
+import { EARTH, GEO, above, locate, look, spot, track } from "./orbit.js?v=sd2";
+import { axes, onDome } from "./desk-model.js?v=sd2";
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16);
 const MOST = 2_600_000; // pixels: a bigger screen is drawn a little softer

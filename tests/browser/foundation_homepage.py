@@ -129,6 +129,10 @@ def check_launcher(browser: Browser) -> None:
     assert tabs.locator("span:first-child").all_text_contents() == [
         "Investigations", "Bug hunts", "Warm-ups", "Python", "Bash", "PowerShell", "Ports bingo", "Operation Heatmap", "Outbreaks", "Space desk", "Watchfloor", "Observer",
     ]
+    # Things to play, then things to use, each under its own name.
+    groups = page.locator("#launcher [role=tablist]")
+    assert groups.evaluate_all("all => all.map((g) => [document.getElementById(g.getAttribute('aria-labelledby')).textContent, g.querySelectorAll('[role=tab]').length])") == [["Games and activities", 9], ["Utilities", 3]]
+    assert groups.nth(1).locator("[role=tab] span:first-child").all_text_contents() == ["Space desk", "Watchfloor", "Observer"]
     active = page.locator("#launcher [role=tabpanel].is-active")
     assert active.locator("h3").inner_text() == "Investigations"
     height = page.locator("#launcher").bounding_box()["height"]

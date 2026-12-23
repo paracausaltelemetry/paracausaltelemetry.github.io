@@ -4,13 +4,14 @@
 // faster one. sample.csv is a few real rows of CelesTrak's list.
 // Run: node tests/space-desk/run.mjs
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DAY, EARTH, GEO, RAD, above, lit, locate, locateAll, look, nextPass, over, spin, spot, sun, track, unpack } from "../../space-desk/orbit.js";
 import * as desk from "../../space-desk/desk-model.js";
-import { OLDEST, pack, readList } from "../../scripts/lib/space-list.mjs";
+import { FLAG_SIZE, OWNERS, flagUrl, ownerOf } from "../../space-desk/owners.js";
+import { OLDEST, addOwners, ownersIn, pack, readList, readOwners } from "../../scripts/lib/space-list.mjs";
 import { sgp4 } from "./sgp4.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, "../..");
@@ -99,6 +100,25 @@ for (const story of stories) {
 { const luch = real.index.get(stories.find((s) => s.id === "luch-5x").sat); const [[, km], [, next]] = desk.neighbours(real, luch, then, 2); expect("neighbours come nearest first", km > 0 && km <= next && km < 5000); }
 for (const link of stories.flatMap((s) => (s.links ?? []).map((l) => l.url ?? l.href ?? l[1]))) { const [path, id] = link.split("#"); const target = text(`${path.replace(/^\//, "")}index.html`); expect(`${link} is there`, !id || target.includes(`id="${id}"`)); }
 
+/* ---------- owners and flags ---------- */
+{
+  const codes = saved.owners.split(" "); same("every owner in the saved list has a name", codes.filter((code) => !OWNERS[code]), []); expect("every satellite in it has an owner's code", real.owner.length === real.count && real.owner.every(Boolean));
+  const flags = new Set(Object.values(OWNERS).flatMap(([, ...list]) => list)); same("every flag has a picture", [...flags].filter((flag) => !existsSync(resolve(ROOT, `.${flagUrl(flag)}`))), []);
+  same("and no picture is left over", readdirSync(resolve(ROOT, "space-desk/flags")).filter((file) => file.endsWith(".webp") && !flags.has(file.slice(0, -5))), []); expect("the pictures keep their licence", /MIT License/.test(text("space-desk/flags/LICENSE.txt")));
+  expect("names are clean, and none is shown twice with two flags", Object.values(OWNERS).every(([name, ...list]) => name === name.trim() && name.length > 3 && list.length < 6) && FLAG_SIZE.join() === "20,15");
+  const whose = (name) => { const k = real.names.findIndex((one) => one.startsWith(name)); const { name: owner, flags: shown } = ownerOf(real.names[k], real.owner[k]); return [owner, ...shown].join("|"); };
+  same("owners that are easy to check", ["HST", "CSS (TIANHE)", "LUCH-5X", "ONEWEB-0012", "ANIK F1R", "ISS (ZARYA)", "METEOSAT-11", "INTELSAT 10-02", "INMARSAT 4-F1", "ST-2"].map(whose), ["United States|us", "China|cn", "Russia|ru", "United Kingdom|gb", "Canada|ca", "United States, Russia, Europe, Japan and Canada|us|ru|eu|jp|ca", "EUMETSAT, Europe's weather satellite agency|eu", "SES, Luxembourg|lu", "Viasat, United States|us", "Singapore and Taiwan|sg|tw"]);
+  same("owners the catalogue has wrong", ["EUTELSAT KA-SAT 9A", "GSAT0101", "ES'HAIL 1"].map(whose), ["Viasat, United States|us", "European Union|eu", "Qatar|qa"]);
+  same("an owner nobody has heard of", ownerOf("X", "ZZZ"), { name: "Not known yet", flags: [] });
+  for (const story of stories.filter((one) => one.id !== "ring")) {
+    const list = story.sat ? [real.index.get(story.sat)] : desk.members(real, story.set); const wants = ownerOf(story.name, story.owner);
+    expect(`${story.id}: the owner on the page is the owner in the list`, OWNERS[story.owner] && list.filter((k) => JSON.stringify(ownerOf(real.names[k], real.owner[k])) === JSON.stringify(wants)).length > list.length * 0.9); expect(`${story.id}: with a flag`, wants.flags.length > 0 && page.includes(`${wants.name}</p>`));
+  }
+  same("the high ring has no one owner", stories.find((one) => one.id === "ring").owner, undefined);
+  const three = readOwners("OBJECT_NAME,NORAD_CAT_ID,OWNER\nA,5,US\n\"B, C\",7,PRC\nD,x,US\nE,9,<b>\n"); same("reading owners", [...three], [[5, "US"], [7, "PRC"]]);
+  const tiny = addOwners({ id: [5, 2, 2] }, three, "then"); same("adding them", [tiny.owners, tiny.owner, tiny.ownersAsked], ["UNK US PRC", [1, 2, 0], "then"]); same("and getting them back", [...ownersIn(tiny)], [[5, "US"], [7, "PRC"]]); same("a list without owners", [ownersIn({ id: [1] }).size, ownersIn(null).size, unpack({ ...saved, owners: undefined }).owner], [0, 0, undefined]);
+}
+
 /* ---------- places and age ---------- */
 const places = read("space-desk/content/places.json").places.map(([name, lat, lon, zones]) => ({ name, lat, lon, zones: (zones ?? "").split(" ").filter(Boolean) }));
 expect("every city is on the globe, once", places.every((p) => Math.abs(p.lat) < 90 && Math.abs(p.lon) <= 180) && new Set(places.map((p) => p.name)).size === places.length); const zones = places.flatMap((p) => p.zones); expect("no time zone belongs to two cities", new Set(zones).size === zones.length);
@@ -113,9 +133,9 @@ same("land where there is land", [[52.5, -1.5], [40, -100], [-25, 135], [0, 25],
 /* ---------- the fetcher: one request, and the last list is kept if it goes wrong ---------- */
 {
   const folder = mkdtempSync(join(tmpdir(), "space-desk-")); const file = join(folder, "satellites.json"); const hook = join(folder, "hook.mjs"); copyFileSync(resolve(ROOT, "space-desk/data/satellites.json"), file); const before = { ...saved, checked: "2026-01-01T00:00:00.000Z" };
-  const run = (answer, old = before) => {
+  const run = (answer, old = before, more = []) => {
     writeFileSync(file, JSON.stringify(old)); writeFileSync(hook, `let asked = 0; globalThis.fetch = async () => { asked += 1; ${answer} }; process.on("exit", () => console.log("asked", asked));`);
-    const done = spawnSync(process.execPath, ["--import", `file://${hook.replaceAll("\\", "/").replace(/^(?=\w:)/, "/")}`, resolve(ROOT, "scripts/fetch-space-desk.mjs"), folder], { encoding: "utf8" });
+    const done = spawnSync(process.execPath, ["--import", `file://${hook.replaceAll("\\", "/").replace(/^(?=\w:)/, "/")}`, resolve(ROOT, "scripts/fetch-space-desk.mjs"), folder, ...more], { encoding: "utf8" });
     return { code: done.status, asked: Number(/asked (\d+)/.exec(done.stdout)?.[1]), kept: readFileSync(file, "utf8") === JSON.stringify(old), say: done.stderr + done.stdout, left: readdirSync(folder).length };
   };
   for (const [what, answer] of [["a 403", "return new Response('no', { status: 403 });"], ["a 500", "return new Response('', { status: 500 });"], ["a web page", "return new Response('<html>busy</html>');"], ["a list cut short", `return new Response(${JSON.stringify(csv)});`], ["no answer", "throw new Error('timed out');"]]) {
@@ -124,6 +144,15 @@ same("land where there is land", [[52.5, -1.5], [40, -100], [-25, 135], [0, 25],
   const soon = run("return new Response('');", { ...saved, checked: new Date(Date.now() - 3_600_000).toISOString() }); same("within two hours it does not ask at all", [soon.code, soon.asked, soon.kept], [0, 0, true]);
   const many = `const row = ${JSON.stringify(csv.split("\n")[1])}.split(","); row[2] = new Date().toISOString().slice(0, -1); const rows = [${JSON.stringify(csv.split("\n")[0])}]; for (let k = 1; k <= 10500; k += 1) { row[11] = String(k); rows.push(row.join(",")); } return new Response(rows.join("\\n"));`;
   const good = run(many); same("a good answer replaces the list", [good.code, good.asked, good.kept, JSON.parse(readFileSync(file, "utf8")).id.length], [0, 1, false, 10500]);
+  { const now = JSON.parse(readFileSync(file, "utf8")); const by = ownersIn(now); same("and the owners already known stay", [by.get(900), now.ownersAsked], [ownersIn(saved).get(900), saved.ownersAsked]); }
+  // Owners: once a week, and a refusal is not met with another request.
+  const last = () => JSON.parse(readFileSync(file, "utf8")); const long = { ...saved, ownersAsked: "2026-01-01T00:00:00.000Z" };
+  const week = run("return new Response('');", { ...saved, ownersAsked: new Date(Date.now() - 6 * DAY).toISOString() }, ["--owners"]); same("owners are not asked for twice in a week", [week.code, week.asked, week.kept], [0, 0, true]);
+  for (const [what, answer] of [["refused", "return new Response('no', { status: 403 });"], ["a web page", "return new Response('<html>busy</html>');"], ["cut short", "return new Response('NORAD_CAT_ID,OWNER\\n5,US');"]]) {
+    const { code, asked } = run(answer, long, ["--owners"]); same(`owners ${what}: asked once, failed, and kept what it had`, [code, asked, last().owners === saved.owners, last().names === saved.names], [1, 1, true, true]); expect(`owners ${what}: not asked for again until next week`, Date.now() - Date.parse(last().ownersAsked) < 60_000);
+  }
+  const fresh = run(`const rows = ["NORAD_CAT_ID,OWNER"]; for (let k = 1; k <= 20000; k += 1) rows.push(k + ",NOR"); rows.push("25544,QQQ"); return new Response(rows.join("\\n"));`, long, ["--owners"]); const got = ownersIn(last());
+  same("new owners replace the old ones, and the rest stay", [fresh.code, fresh.asked, got.get(900), got.get(20580), last().names === saved.names], [0, 1, "NOR", "US", true]); expect("a code without a name is pointed out", /::warning::.*QQQ/.test(fresh.say));
   rmSync(folder, { recursive: true, force: true });
 }
 expect("GEO is where a lap takes a day", Math.abs(GEO - (EARTH + 35786)) < 5);

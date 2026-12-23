@@ -1,10 +1,13 @@
 // The homepage launcher: Breakpoint's tracks, ports bingo, Operation Heatmap,
-// Outbreaks, Space desk, Watchfloor and Observer in one panel. build-breakpoint.mjs writes
+// Outbreaks, Space desk, Watchfloor and Observer in one panel, in two groups:
+// things to play and things to use. build-breakpoint.mjs writes
 // the markup into index.html and the level names js/launcher.js needs into
 // breakpoint/launcher.json.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+// The first of the utilities. Everything before it is a game or an activity.
+const USE_FROM = "space-desk";
 const ORDER = ["cases", "hunts", "warmups", "python", "bash", "powershell"];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -75,9 +78,14 @@ export const renderLauncher = (tracks, heatmap, outbreaks) => {
     body: searchForm({ action: "/observer/", id: "observer-q", label: "Search Observer", placeholder: "Port 445, T1110, event 4625", button: "Search" })
   });
 
+  const use = items.findIndex((i) => i.id === USE_FROM);
+  const groups = [["play", "Games and activities", items.slice(0, use)], ["use", "Utilities", items.slice(use)]];
   return `<div class="launch" id="launcher">
-            <div class="launch-list" aria-label="Choose what to launch">
-              ${items.map((i) => `<a id="launch-tab-${i.id}" href="#launch-${i.id}" data-launch="${i.id}" data-unit="${i.unit}"><span>${esc(i.name)}</span> <span class="launch-count">${i.count}</span></a>`).join("\n              ")}
+            <div class="launch-list">
+              ${groups.map(([key, name, list]) => `<p class="launch-group-name" id="launch-group-${key}">${name}</p>
+              <div class="launch-group" aria-labelledby="launch-group-${key}">
+                ${list.map((i) => `<a id="launch-tab-${i.id}" href="#launch-${i.id}" data-launch="${i.id}" data-unit="${i.unit}"><span>${esc(i.name)}</span> <span class="launch-count">${i.count}</span></a>`).join("\n                ")}
+              </div>`).join("\n              ")}
             </div>
             <div class="launch-panels">
               ${items.map((i) => `<div class="launch-panel" id="launch-${i.id}" aria-labelledby="launch-tab-${i.id}">

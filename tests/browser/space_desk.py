@@ -109,6 +109,8 @@ def check_stories(browser: Browser) -> None:
         expect(live).to_be_visible()
         assert len(live.inner_text()) > 20 and not re.search("NaN|undefined|null|no longer", live.inner_text()), (name, live.inner_text())
         assert page.evaluate("document.activeElement.closest('.sd-story')?.id") == name, name
+        flags = story.locator(".sd-owner img").evaluate_all("all => Promise.all(all.map(async (img) => { await img.decode(); return img.naturalWidth; }))")
+        assert (name == "ring" and not flags) or (flags and set(flags) == {80}), (name, flags)
         page.wait_for_timeout(150)
         if k < 11:
             story.locator(".sd-next").click()
@@ -151,12 +153,18 @@ def check_find(browser: Browser) -> None:
     facts = page.locator("#sd-one-facts dd").all_inner_texts()
     assert len(facts) == 5 and all(facts) and re.match(r"4\d\d km", facts[0]) and re.search("km/h", facts[1]), facts
     expect(page.locator("#sd-found button")).to_have_count(0)
+    # Its owner, with a flag that has loaded.
+    owner = page.locator("#sd-one-owner")
+    expect(owner).to_have_text(re.compile(r"Owner\s+United States$"))
+    assert owner.locator("img").evaluate_all("all => Promise.all(all.map(async (img) => { await img.decode(); return [new URL(img.src).pathname, img.naturalWidth, img.width, img.alt]; }))") == [["/space-desk/flags/us.webp", 80, 20, ""]]
     # Enter takes the best match. One with a story leads to it.
     box.fill("iss")
     page.keyboard.press("Enter")
     expect(page).to_have_url(re.compile("#sat-25544$"))
+    expect(owner.locator("img")).to_have_count(5)
     page.locator("#sd-one-story a").click()
     expect(page.locator("#iss")).to_be_visible()
+    expect(page.locator("#iss .sd-owner img")).to_have_count(5)
     box.fill("zzzz")
     expect(page.locator("#sd-found")).to_contain_text("Nothing by that name")
     page.keyboard.press("Escape")
@@ -235,7 +243,7 @@ def check_outside(browser: Browser) -> None:
     expect(button).to_contain_text("<img src=x")
     button.click()
     expect(page.locator("#sd-one-name")).to_contain_text("<img src=x")
-    assert page.locator(".sd-desk img").count() == 0
+    assert page.locator(".sd-desk img:not([src^='/space-desk/flags/'])").count() == 0
     finish(page, "names are text")
 
     page = open_page(browser, "#iss", ready=False, before=lambda page: page.route(LIST, lambda route: route.fulfill(status=503, body="")))
@@ -261,6 +269,14 @@ def check_outside(browser: Browser) -> None:
     page = open_page(browser, "#iss", before=gone)
     expect(page.locator("#iss .sd-now")).to_contain_text("no longer on the list")
     finish(page, "gone")
+
+    # A list from before owners were added still works, and says nothing about them.
+    def plain(page: Page) -> None:
+        page.route(LIST, lambda route: route.fulfill(json={key: value for key, value in json.loads(route.fetch().text()).items() if not key.startswith("owner")}))
+    page = open_page(browser, "#sat-20580", before=plain)
+    expect(page.locator("#sd-one-name")).to_have_text("Hubble Space Telescope")
+    expect(page.locator("#sd-one-owner")).to_be_hidden()
+    finish(page, "no owners")
 
     old = "2020-01-01T00:00:00.000Z"
     page = open_page(browser, before=lambda page: page.route(LIST, lambda route: route.fulfill(json={**json.loads(route.fetch().text()), "checked": old})))

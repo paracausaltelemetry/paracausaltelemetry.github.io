@@ -1,7 +1,7 @@
 name: Refresh Space desk
 
 # Twice a day: CelesTrak's list of working satellites for /space-desk/, packed
-# small. The result goes to the space-desk-data branch, which only ever holds
+# small, and once a week who owns each one. The result goes to the space-desk-data branch, which only ever holds
 # one commit. The page reads it from raw.githubusercontent.com, which the CSP
 # already allows. On the 1st of the month the copy in main, which the page
 # falls back to, is refreshed too. No third-party actions.
@@ -54,6 +54,13 @@ jobs:
       - name: Fetch
         run: node scripts/fetch-space-desk.mjs "$RUNNER_TEMP/data"
 
+      # The script asks once a week and says nothing in between. If it is turned
+      # down, the new orbits still go out and the job fails at the end.
+      - name: Fetch the owners
+        id: owners
+        continue-on-error: true
+        run: node scripts/fetch-space-desk.mjs "$RUNNER_TEMP/data" --owners
+
       - name: Replace the data branch
         # One commit with no parent, made beside the checkout: its own index, and
         # the data folder as its files.
@@ -81,3 +88,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Say so if the owners could not be fetched
+        if: steps.owners.outcome == 'failure'
+        run: |
+          echo "::error::CelesTrak did not give the owners. See the Fetch the owners step. It is not asked again for a week."
+          exit 1
