@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 
-from playwright.sync_api import Browser, Page, sync_playwright
+from playwright.sync_api import Browser, Page, expect, sync_playwright
 
 
 BASE_URL = os.environ.get("FOUNDATION_BASE_URL", "http://127.0.0.1:8765").rstrip("/")
@@ -71,12 +71,10 @@ def check_protected_home_hero_and_sequence(browser: Browser) -> None:
     )
     assert section_ids == ["launch", "latest", "threat-actors", "talks", "field-guides", "cpts"]
 
-    # Observer is a plain form that hands a query to /observer/: nothing of the
-    # catalogue is fetched here, so the homepage stays light.
-    launch = page.locator("#launch form.observer-launch")
-    assert launch.get_attribute("action") == "/observer/"
-    assert launch.get_attribute("method") == "get"
-    assert launch.locator("input[name='q']").count() == 1
+    # Observer and Watchfloor are plain forms that hand a query to their page:
+    # nothing of either is fetched here, so the homepage stays light.
+    forms = page.locator("#launch form.observer-launch")
+    assert forms.evaluate_all("all => all.map((f) => [f.getAttribute('action'), f.method, f.querySelectorAll('input[name=q]').length])") == [["/watchfloor/", "get", 1], ["/observer/", "get", 1]]
     assert page.locator("#observer-results, #observer-suggestions").count() == 0
 
     # Threat actors: one card per published dossier, straight into the dossier.
@@ -123,13 +121,13 @@ def check_home_hero_with_reduced_motion(browser: Browser) -> None:
 
 
 def check_launcher(browser: Browser) -> None:
-    """One panel for Breakpoint, Heatmap and Observer, with saved progress."""
+    """One panel for the games, exercises and tools, with saved progress."""
     context = browser.new_context(viewport={"width": 1280, "height": 900})
     page = context.new_page()
     page.goto(f"{BASE_URL}/", wait_until="networkidle")
     tabs = page.locator("#launcher [role=tab]")
     assert tabs.locator("span:first-child").all_text_contents() == [
-        "Investigations", "Bug hunts", "Warm-ups", "Python", "Bash", "PowerShell", "Operation Heatmap", "Observer",
+        "Investigations", "Bug hunts", "Warm-ups", "Python", "Bash", "PowerShell", "Ports bingo", "Operation Heatmap", "Watchfloor", "Observer",
     ]
     active = page.locator("#launcher [role=tabpanel].is-active")
     assert active.locator("h3").inner_text() == "Investigations"
@@ -235,6 +233,43 @@ def check_writeup_article_theme_toggle(browser: Browser) -> None:
     assert page.evaluate(scroll_bar) == ("dark" if before else "light"), "the scroll bar did not change with the theme"
     assert page.evaluate("document.cookie.includes('pt_theme=')")
     context.close()
+
+
+def check_search(browser: Browser) -> None:
+    """Ctrl+K reaches Observer and Breakpoint, puts typing mistakes right, and keeps its results on screen."""
+    for size in ({"width": 1366, "height": 768}, {"width": 390, "height": 844}):
+        context = browser.new_context(viewport=size)
+        page = context.new_page()
+        page.goto(f"{BASE_URL}{ARTICLE}", wait_until="networkidle")
+        page.keyboard.press("Control+k")
+        box = page.get_by_role("combobox", name="Search site")
+        options = page.get_by_role("option")
+        assert options.first.inner_text().startswith("Home")
+
+        box.fill("smb")
+        expect(options).to_have_count(10)
+        assert page.locator(".command-panel").evaluate("e => e.getBoundingClientRect().bottom <= innerHeight")
+        box.press("ArrowUp")  # round to the last result, which scrolls into view
+        last = page.locator(".command-item.is-active")
+        expect(last).to_contain_text("Search the links")
+        expect(last).to_be_in_viewport(ratio=0.95)
+        expect(page.locator(".command-note")).to_be_empty()
+
+        box.fill("nmpa")
+        expect(page.locator(".command-note")).to_have_text("Nothing for “nmpa”. Showing “nmap”.")
+        expect(options.first).to_contain_text("Nmap")
+        assert_no_overflow(page)
+
+        box.fill("T1059")
+        expect(options.first).to_contain_text("Command and Scripting Interpreter")
+        box.press("Enter")
+        page.wait_for_url("**/observer/?id=tech-t1059")
+        page.keyboard.press("Control+k")
+        page.get_by_role("combobox", name="Search site").fill("night shift")
+        expect(page.get_by_role("option").first).to_contain_text("Breakpoint level")
+        page.get_by_role("option").first.click()
+        page.wait_for_url("**/breakpoint/#py-01")
+        context.close()
 
 
 def click_outside_open_menu(page: Page) -> None:
@@ -346,7 +381,7 @@ def check_no_javascript_navigation(browser: Browser) -> None:
     # The Observer form is plain HTML, so it still reaches the results page.
     page.goto(f"{BASE_URL}/#launch", wait_until="networkidle")
     page.locator("#observer-q").fill("4625")
-    page.locator("#launch form.observer-launch button[type=submit]").click()
+    page.locator("#launch form[action='/observer/'] button[type=submit]").click()
     page.wait_for_url("**/observer/?q=4625")
     context.close()
 
@@ -360,6 +395,7 @@ def main() -> None:
         check_navigation_states(browser)
         check_writeup_article_reading(browser)
         check_writeup_article_theme_toggle(browser)
+        check_search(browser)
         check_mobile_menu(browser)
         check_no_javascript_navigation(browser)
         browser.close()

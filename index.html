@@ -79,7 +79,7 @@
     </script>
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
-    <link rel="stylesheet" href="./styles.css?v=276fa973-site15" />
+    <link rel="stylesheet" href="./styles.css?v=276fa973-site16" />
   </head>
   <body>
     <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
@@ -98,10 +98,10 @@
           </div>
         </section>
 
-        <!-- The launcher: Breakpoint, Operation Heatmap and Observer. Everything between
-             the markers comes from scripts/lib/launcher.mjs (scripts/build-breakpoint.mjs);
-             js/launcher.js adds progress. Observer is a real <form>, so it works with
-             scripting off. -->
+        <!-- The launcher: Breakpoint, ports bingo, Operation Heatmap, Watchfloor and
+             Observer. Everything between the markers comes from scripts/lib/launcher.mjs
+             (scripts/build-breakpoint.mjs); js/launcher.js adds progress. The searches
+             are real <form>s. -->
         <section class="section launch-section" id="launch" data-reveal aria-labelledby="launch-title">
           <div class="section-intro">
             <h2 id="launch-title">Launch</h2>
@@ -116,7 +116,9 @@
               <a id="launch-tab-python" href="#launch-python" data-launch="python" data-unit="levels"><span>Python</span> <span class="launch-count">89 levels</span></a>
               <a id="launch-tab-bash" href="#launch-bash" data-launch="bash" data-unit="levels"><span>Bash</span> <span class="launch-count">69 levels</span></a>
               <a id="launch-tab-powershell" href="#launch-powershell" data-launch="powershell" data-unit="levels"><span>PowerShell</span> <span class="launch-count">65 levels</span></a>
+              <a id="launch-tab-bingo" href="#launch-bingo" data-launch="bingo" data-unit="levels"><span>Ports bingo</span> <span class="launch-count">4 levels</span></a>
               <a id="launch-tab-heatmap" href="#launch-heatmap" data-launch="heatmap" data-unit="tasks"><span>Operation Heatmap</span> <span class="launch-count">36 tasks</span></a>
+              <a id="launch-tab-watchfloor" href="#launch-watchfloor" data-launch="watchfloor" data-unit=""><span>Watchfloor</span> <span class="launch-count">live</span></a>
               <a id="launch-tab-observer" href="#launch-observer" data-launch="observer" data-unit=""><span>Observer</span> <span class="launch-count">search</span></a>
             </div>
             <div class="launch-panels">
@@ -168,6 +170,14 @@
                 <p class="launch-status">65 levels</p>
                 <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/#powershell">Start</a><a class="action secondary" href="/breakpoint/manual/">Field manual</a></div>
               </div>
+              <div class="launch-panel" id="launch-bingo" aria-labelledby="launch-tab-bingo">
+                <p class="launch-kicker">Breakpoint, the coding game</p>
+                <h3>Ports bingo</h3>
+                <p class="launch-blurb">Hear the port, mark the service. Four levels, from nine easy squares to control systems against the clock.</p>
+                <div class="launch-bar" style="--n:4" aria-hidden="true"></div>
+                <p class="launch-status">4 levels</p>
+                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/bingo/">Start</a></div>
+              </div>
               <div class="launch-panel" id="launch-heatmap" aria-labelledby="launch-tab-heatmap">
                 <p class="launch-kicker">OSINT exercise</p>
                 <h3>Operation Heatmap</h3>
@@ -175,6 +185,18 @@
                 <div class="launch-bar" style="--n:36" aria-hidden="true"></div>
                 <p class="launch-status">36 tasks</p>
                 <div class="launch-actions"><a class="action primary" data-go href="/activity/">Start</a></div>
+              </div>
+              <div class="launch-panel" id="launch-watchfloor" aria-labelledby="launch-tab-watchfloor">
+                <p class="launch-kicker">Threat intelligence</p>
+                <h3>Watchfloor</h3>
+                <p class="launch-blurb">Vulnerabilities under attack, new critical CVEs and the latest threat research, refreshed through the day.</p>
+                <form class="observer-launch" action="/watchfloor/" method="get" role="search">
+                  <label class="observer-launch-label" for="watchfloor-q">Look up a CVE or a product</label>
+                  <div class="observer-launch-row">
+                    <input class="observer-launch-input" id="watchfloor-q" name="q" type="search" autocomplete="off" placeholder="CVE-2024-3400, Fortinet&hellip;" />
+                    <button class="action primary" type="submit">Look up</button>
+                  </div>
+                </form>
               </div>
               <div class="launch-panel" id="launch-observer" aria-labelledby="launch-tab-observer">
                 <p class="launch-kicker">Reference search</p>
@@ -320,6 +342,6 @@
       <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
     </div>
 
-    <script type="module" src="./main.js?v=site20"></script>
+    <script type="module" src="./main.js?v=site21"></script>
   </body>
 </html>

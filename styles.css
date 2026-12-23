@@ -1146,8 +1146,13 @@ body.light-mode .writeup-viewer {
   display: none;
 }
 
+/* The results scroll inside the panel, so the last one is never off the screen. */
 .command-panel {
+  display: flex;
+  flex-direction: column;
   width: min(44rem, 100%);
+  max-height: calc(100vh - min(16vh, 8rem) - 1rem);
+  max-height: calc(100dvh - min(16vh, 8rem) - 1rem);
   border: 1px solid var(--line-strong);
   background: rgba(13, 14, 16, 0.98);
 }
@@ -1157,6 +1162,7 @@ body.light-mode .command-panel {
 }
 
 .command-input {
+  flex: none;
   width: 100%;
   min-height: 4rem;
   padding: 0 1.2rem;
@@ -1168,10 +1174,24 @@ body.light-mode .command-panel {
   outline: none;
 }
 
+.command-note {
+  flex: none;
+  margin: 0;
+  padding: 0.75rem 1.7rem 0;
+  color: var(--muted);
+}
+
+.command-note:empty {
+  display: none;
+}
+
 .command-results {
   display: grid;
   gap: 0.35rem;
+  min-height: 0;
   padding: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .command-item {

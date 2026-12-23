@@ -1,6 +1,6 @@
 """Breakpoint journeys: test input, practise again, warm-ups, the playground, progress, level search, notes and
 backup, results staying on screen, locked links, explained errors, the editor's options, suggestions, marked
-mistakes, breakpoints, review sessions, and moving between tracks on a slow or broken connection."""
+mistakes, breakpoints, review sessions, moving between tracks on a slow or broken connection, and two tabs."""
 
 from __future__ import annotations
 
@@ -733,6 +733,58 @@ def check_moving(browser: Browser) -> None:
     context.close()
 
 
+def check_two_tabs(browser: Browser) -> None:
+    """Two tabs share one save: neither may undo the other's, and what one does shows in the other."""
+    context = browser.new_context(viewport=SIZES["desktop"], reduced_motion="reduce")
+    old, new = context.new_page(), context.new_page()
+    errors: list[str] = []
+    for page in (old, new):
+        page.on("pageerror", lambda error: errors.append(str(error)))
+    open_level(old, "py-01")
+    open_level(new, "py-01")
+    solution = level("python", "py-01")["solution"]
+
+    # Solved in one tab: the other shows it, with the code, and typing there does not take it away.
+    new.locator("#bp-input").fill(solution)
+    new.locator("#bp-check").click()
+    expect(new.locator(".bp-win-title")).to_have_text("Level complete.")
+    expect(old.locator('[data-progress="python"]')).to_have_text(re.compile(r"^1 of"))
+    expect(old.locator("#bp-input")).to_have_value(solution)
+    expect(old.locator(".bp-debrief")).to_be_visible()
+    expect(tab(old, "Solution")).to_be_visible()
+    old.locator("#bp-input").press("Control+End")
+    old.locator("#bp-input").type("# mine")
+    assert list(saved(old)["solved"]) == ["py-01"]
+    expect(new.locator("#bp-input")).to_have_value(re.compile(r"# mine$"))
+    expect(new.locator(".bp-win-title")).to_be_visible()  # its results are left alone
+
+    # A solve in each, on different tracks: both are saved, and each tab stays where it was.
+    open_level(old, "wu-01")
+    old.get_by_label("What does it print?").fill(level("warmups", "wu-01")["cases"][0]["expect"])
+    old.locator("#bp-check").click()
+    expect(old.locator(".bp-win-title")).to_be_visible()
+    open_level(new, "sh-01")
+    new.locator("#bp-input").fill(level("bash", "sh-01")["solution"])
+    new.locator("#bp-check").click()
+    expect(new.locator(".bp-win-title")).to_be_visible()
+    state = saved(new)
+    assert sorted(state["solved"]) == ["py-01", "sh-01", "wu-01"] and list(state["days"].values()) == [3], state
+    expect(old.locator(".bp-brief-title")).to_have_text(level("warmups", "wu-01")["title"])
+    expect(old.locator('[data-progress="bash"]')).to_have_text(re.compile(r"^1 of"))
+
+    # The playground's files are not emptied by a tab that only looked at them.
+    open_level(old, "play")
+    open_level(new, "play")
+    for page in (old, new):
+        tab(page, "Files and input").click()
+    new.get_by_label("Arguments, one per line").fill("kept")
+    expect(old.get_by_label("Arguments, one per line")).to_have_value("kept")
+    old.locator("#bp-input").fill("print(1)")
+    assert saved(old)["play"]["args"] == "kept"
+    assert not errors, errors
+    context.close()
+
+
 JOURNEYS = {
     "practice": lambda b: [check_bug_hunt(b, s, n) for n, s in SIZES.items()] + [check_learning(b, s, n) for n, s in SIZES.items()],
     "stepping": lambda b: [check_stepping(b, s, n) for n, s in SIZES.items()],
@@ -741,6 +793,7 @@ JOURNEYS = {
     "typing": lambda b: [check_typing(b, s, n) for n, s in SIZES.items()],
     "review": lambda b: [check_review(b, s, n) for n, s in SIZES.items()],
     "moving": lambda b: [check_moving(b)],
+    "tabs": lambda b: [check_two_tabs(b)],
 }
 
 

@@ -1,0 +1,80 @@
+name: Refresh Watchfloor
+
+# Every three hours: CISA's exploited vulnerabilities, new critical CVEs, EPSS
+# scores and threat report headlines for /watchfloor/. The result goes to the
+# watchfloor-data branch, which only ever holds one commit, so main and its
+# history stay quiet. The page reads it from raw.githubusercontent.com, which
+# the CSP already allows.
+#
+# Once a week the copy in main is refreshed too. The page falls back to it when
+# GitHub's raw host is blocked or down. No third-party actions.
+
+on:
+  schedule:
+    - cron: "23 */3 * * *" # every three hours, 23 minutes past
+    - cron: "53 4 * * 1" # Mondays, 04:53 UTC: the copy in main
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the data branch, and the weekly copy
+  pages: write # ask Pages to rebuild after the weekly copy
+
+concurrency:
+  group: watchfloor
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Name the committer
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Starting from the last data means a source that is down keeps its entries.
+      - name: Get the last data
+        run: |
+          mkdir -p "$RUNNER_TEMP/data"
+          if git fetch --depth 1 origin watchfloor-data; then
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/data"
+          else
+            cp watchfloor/data/*.json "$RUNNER_TEMP/data/"
+          fi
+
+      - name: Fetch
+        run: node scripts/fetch-watchfloor.mjs "$RUNNER_TEMP/data" --scores
+
+      - name: Replace the data branch
+        # One commit with no parent, made beside the checkout: its own index, and
+        # the data folder as its files.
+        run: |
+          export GIT_DIR="$GITHUB_WORKSPACE/.git" GIT_WORK_TREE="$RUNNER_TEMP/data" GIT_INDEX_FILE="$RUNNER_TEMP/data-index"
+          cd "$RUNNER_TEMP/data"
+          git add -A
+          commit=$(git commit-tree "$(git write-tree)" -m "Refresh")
+          git push --quiet --force origin "$commit:refs/heads/watchfloor-data"
+
+      - name: Refresh the copy in main
+        id: copy
+        if: github.event.schedule == '53 4 * * 1'
+        run: |
+          cp "$RUNNER_TEMP/data/kev.json" "$RUNNER_TEMP/data/latest.json" watchfloor/data/
+          git add watchfloor/data
+          git commit -m "Refresh"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN may not start a Pages build on their own.
+      - name: Request a Pages build
+        if: steps.copy.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

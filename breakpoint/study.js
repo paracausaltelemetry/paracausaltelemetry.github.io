@@ -228,6 +228,36 @@ export function mergeBackup(state, data) {
   return added;
 }
 
+/* ---------- one save, open in two tabs ---------- */
+const KEYED = ["solved", "days", "code", "notes", "hints", "assisted", "open", "practice", "breaks"];
+const OF_THE_TAB = ["track", "lang"]; // where this tab is, not progress
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// The latest solve counts, and passing without help in either tab clears "with help".
+const solvedInBoth = (a, b) => ({ ...((a.at || 0) >= (b.at || 0) ? a : b), assisted: Boolean(a.assisted && b.assisted) });
+// Adds to this tab's state what another tab has saved. "before" is the save this
+// tab last read or wrote, so that something deleted can be told from something
+// new. If both tabs changed the same thing, this one's version is kept, and
+// levels solved and days played are never taken away. Returns what is different
+// here now, as "solved:py-01", "code:iv-01:bash" or "unlocked".
+export function mergeSaved(before, mine, theirs) {
+  const changed = [];
+  const settle = (into, key, was, now, name, inBoth = null) => {
+    const here = into[key]; if (same(now, was) || (inBoth ? now === undefined : same(now, here))) return;
+    const touched = !same(here, was); if (touched && !inBoth) return;
+    const value = touched ? inBoth(here, now, was) : now; if (same(value, here)) return;
+    if (value === undefined) delete into[key]; else into[key] = value;
+    changed.push(name);
+  };
+  const IN_BOTH = { solved: solvedInBoth, days: (a, b, was = 0) => a + b - was };
+  for (const part of KEYED) {
+    const into = (mine[part] ??= {}); const was = before[part] ?? {}; const now = theirs[part] ?? {};
+    for (const key of new Set([...Object.keys(was), ...Object.keys(now)])) settle(into, key, was[key], now[key], `${part}:${key}`, IN_BOTH[part]);
+  }
+  for (const key of new Set([...Object.keys(before), ...Object.keys(theirs)])) if (![...KEYED, ...OF_THE_TAB].includes(key)) settle(mine, key, before[key], theirs[key], key);
+  for (const key of OF_THE_TAB) mine[key] ??= theirs[key];
+  return changed;
+}
+
 /* ---------- notes and the case report ---------- */
 // The steps of a case share one set of notes; every other level has its own.
 export const noteKey = (track, level) => (track.unit ? `case-${level.act}` : level.id);

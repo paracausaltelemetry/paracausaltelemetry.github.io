@@ -45,6 +45,14 @@ jobs:
         run: node tests/breakpoint/run.mjs
       - name: Profile cards match data/profiles.json
         run: node scripts/update-profiles.mjs --check
+      - name: Observer search index is current
+        run: node scripts/build-observer-index.mjs --check
+      - name: Watchfloor's list of pages is current
+        run: node scripts/build-watchfloor.mjs --check
+      - name: Watchfloor reads its sources correctly
+        run: node tests/watchfloor/run.mjs
+      - name: Site search finds the right pages
+        run: node tests/search/run.mjs
       - name: Observer schema, relationships, and ranking fixtures
         run: node tests/observer/run.mjs
 
@@ -120,6 +128,7 @@ jobs:
           THREAT_ACTOR_BASE_URL=http://127.0.0.1:8765 python tests/browser/threat_actors.py
           FOUNDATION_BASE_URL=http://127.0.0.1:8765 python tests/browser/foundation_homepage.py
           BREAKPOINT_BASE_URL=http://127.0.0.1:8765 python tests/browser/breakpoint.py
+          WATCHFLOOR_BASE_URL=http://127.0.0.1:8765 python tests/browser/watchfloor.py
           SITE_SWEEP_BASE_URL=http://127.0.0.1:8765 python tests/browser/site_quality_sweep.py
       - name: Accessibility smoke checks
         run: |
@@ -127,7 +136,7 @@ jobs:
           server=$!
           trap 'kill $server' EXIT
           export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
-          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /observer/ /threat-actors/bauxite/ /field-guides/google-secops/; do
+          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /observer/ /watchfloor/ /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
             npx --yes pa11y "http://127.0.0.1:8765$url"
           done
 

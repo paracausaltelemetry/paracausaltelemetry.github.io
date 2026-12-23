@@ -1,5 +1,5 @@
-// The homepage launcher: Breakpoint's tracks, Operation Heatmap and Observer in
-// one panel. build-breakpoint.mjs writes the markup into index.html and the
+// The homepage launcher: Breakpoint's tracks, ports bingo, Operation Heatmap,
+// Watchfloor and Observer in one panel. build-breakpoint.mjs writes the markup into index.html and the
 // level names js/launcher.js needs into breakpoint/launcher.json.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -34,21 +34,31 @@ export const renderLauncher = (tracks, heatmap) => {
     };
   });
   const total = heatmap.reduce((sum, part) => sum + part.total, 0);
+  const searchForm = ({ action, id, label, placeholder, button }) => `<form class="observer-launch" action="${action}" method="get" role="search">
+                  <label class="observer-launch-label" for="${id}">${label}</label>
+                  <div class="observer-launch-row">
+                    <input class="observer-launch-input" id="${id}" name="q" type="search" autocomplete="off" placeholder="${placeholder}&hellip;" />
+                    <button class="action primary" type="submit">${button}</button>
+                  </div>
+                </form>`;
   items.push({
+    id: "bingo", name: "Ports bingo", unit: "levels", count: "4 levels", kicker: "Breakpoint, the coding game",
+    blurb: "Hear the port, mark the service. Four levels, from nine easy squares to control systems against the clock.",
+    body: `${progress(4, "levels")}
+                <div class="launch-actions"><a class="action primary" data-go href="/breakpoint/bingo/">Start</a></div>`
+  }, {
     id: "heatmap", name: "Operation Heatmap", unit: "tasks", count: `${total} tasks`, kicker: "OSINT exercise",
     blurb: "Find one person from what they post, then expose the crew behind them. Everyone in it is fictional.",
     body: `${progress(total, "tasks")}
                 <div class="launch-actions"><a class="action primary" data-go href="/activity/">Start</a></div>`
   }, {
+    id: "watchfloor", name: "Watchfloor", unit: "", count: "live", kicker: "Threat intelligence",
+    blurb: "Vulnerabilities under attack, new critical CVEs and the latest threat research, refreshed through the day.",
+    body: searchForm({ action: "/watchfloor/", id: "watchfloor-q", label: "Look up a CVE or a product", placeholder: "CVE-2024-3400, Fortinet", button: "Look up" })
+  }, {
     id: "observer", name: "Observer", unit: "", count: "search", kicker: "Reference search",
     blurb: "Look up ports, services, Windows events, ATT&CK techniques and artefacts.",
-    body: `<form class="observer-launch" action="/observer/" method="get" role="search">
-                  <label class="observer-launch-label" for="observer-q">Search Observer</label>
-                  <div class="observer-launch-row">
-                    <input class="observer-launch-input" id="observer-q" name="q" type="search" autocomplete="off" placeholder="Port 445, T1110, event 4625&hellip;" />
-                    <button class="action primary" type="submit">Search</button>
-                  </div>
-                </form>`
+    body: searchForm({ action: "/observer/", id: "observer-q", label: "Search Observer", placeholder: "Port 445, T1110, event 4625", button: "Search" })
   });
 
   return `<div class="launch" id="launcher">

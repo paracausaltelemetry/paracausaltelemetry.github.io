@@ -3,12 +3,12 @@
 // player's script in a worker (breakpoint/engine/worker.js) and keeps progress
 // and code in localStorage. The level map is in the page already; this script
 // locks, unlocks and opens levels, drives the editor and renders results.
-import { initCommandPalette } from "../js/command-palette.js?v=search5";
+import { initCommandPalette } from "../js/command-palette.js?v=search6";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
 import { highlightAllIn, highlightElement } from "../js/highlight.js?v=bp2";
-import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, lineToStop, lineValues, longestStreak, mergeBackup, milestones, moveBreaks, nextBreak, nextOnLine, noteKey, pickFor, playCase, pairEdit, reviewPicks, reviewSummary, sameLines, solvedEntry, stepVariables, streak, tidy, worthMarking, worthRevisiting } from "./study.js?v=bp12";
+import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, lineToStop, lineValues, longestStreak, mergeBackup, mergeSaved, milestones, moveBreaks, nextBreak, nextOnLine, noteKey, pickFor, playCase, pairEdit, reviewPicks, reviewSummary, sameLines, solvedEntry, stepVariables, streak, tidy, worthMarking, worthRevisiting } from "./study.js?v=bp13";
 
 const DATA_V = document.querySelector("script[data-data-version]")?.dataset.dataVersion || "1";
 const TRACK_OF = { wu: "warmups", pl: "play", py: "python", sh: "bash", ps: "powershell", bh: "hunts", iv: "cases" };
@@ -18,25 +18,37 @@ const $ = (id) => document.getElementById(id);
 
 /* ---------- saved state ---------- */
 const STORE = "breakpoint:v1";
-const state = (() => {
+const readStore = () => { try { return localStorage.getItem(STORE); } catch { return null; } };
+const unpack = (text) => {
   // practice: levels being done again, with the code they had before
   // breaks: the lines with a breakpoint, for each script
   // review: { ids, done, from }, the review session that is open
   const fresh = { solved: {}, code: {}, hints: {}, assisted: {}, open: {}, notes: {}, practice: {}, breaks: {}, review: null, unlocked: false, track: "python" };
-  let saved = fresh;
-  try { saved = { ...fresh, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch { /* start afresh */ }
+  let saved;
+  try { saved = { ...fresh, ...JSON.parse(text || "{}") }; } catch { return null; }
   // Progress from before days were counted: use the day each level was last solved.
   if (!saved.days) { saved.days = {}; for (const { at } of Object.values(saved.solved)) if (at) saved.days[dayKey(at)] = (saved.days[dayKey(at)] || 0) + 1; }
   return saved;
-})();
+};
+let seen = readStore(); // the save as this tab last read or wrote it
+const state = unpack(seen) ?? unpack("");
+// Another tab may have saved since. Take that in before writing, or whichever
+// tab saves last would undo the other's progress.
+const takeIn = () => {
+  const text = readStore(); if (text === null || text === seen) return;
+  const theirs = unpack(text); const changed = theirs ? mergeSaved(unpack(seen) ?? unpack(""), state, theirs) : [];
+  seen = text; if (changed.length) setTimeout(showChanges, 0, changed);
+};
 let saveTimer = 0;
 const save = (now = false) => {
   clearTimeout(saveTimer); saveTimer = 0;
-  const write = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* private mode or full: progress lasts the visit */ } };
+  const write = () => { takeIn(); const text = JSON.stringify(state); try { localStorage.setItem(STORE, text); seen = text; } catch { /* private mode or full: progress lasts the visit */ } };
   if (now) write(); else saveTimer = setTimeout(() => { saveTimer = 0; write(); }, 300);
 };
 // Leaving straight after typing should not lose it.
 window.addEventListener("pagehide", () => { if (saveTimer) save(true); });
+window.addEventListener("storage", (event) => { if (event.key === STORE) takeIn(); });
+window.addEventListener("pageshow", (event) => { if (event.persisted) takeIn(); }); // back from another page: it heard nothing while it was away
 
 /* ---------- level data ---------- */
 const tracks = new Map();
@@ -230,6 +242,14 @@ const firstOpenUnsolved = (track) => {
 /* ---------- opening a level ---------- */
 // Each language keeps its own draft.
 const codeKey = (level) => (level.variants ? `${level.id}:${level.lang}` : level.id);
+const showCode = (level) => {
+  breaks = null;
+  if (level.kind === "predict") setCode(level.solution, { keepUndo: false });
+  else if (level.kind === "order") setCode(state.code[level.id] && sameLines(state.code[level.id], level.starter) ? state.code[level.id] : level.starter, { keepUndo: false });
+  else setCode(state.code[codeKey(level)] ?? level.starter, { keepUndo: false });
+  closeSuggest(); hideMistake(); loadBreaks(); if (els.input.value !== level.starter) readSoon();
+  renderPuzzle();
+};
 let visit = 0; // goes up each time a level opens, so a late result is never shown on another level
 const openLevel = (track, index, { focus = false } = {}) => {
   choice += 1; visit += 1; stopScript();
@@ -241,17 +261,13 @@ const openLevel = (track, index, { focus = false } = {}) => {
   }
   els.langs.hidden = !level.variants;
   for (const b of els.langs.children) b.setAttribute("aria-pressed", String(b.dataset.lang === level.lang));
-  current = { track, level, index }; breaks = null;
+  current = { track, level, index };
   state.open[track.track] = level.id; save();
   els.loading.hidden = true; els.workspace.hidden = false; els.notice.hidden = true;
   els.file.textContent = level.file;
   els.highlight.className = `language-${level.lang}`;
   showControls(level);
-  if (level.kind === "predict") setCode(level.solution, { keepUndo: false });
-  else if (level.kind === "order") setCode(state.code[level.id] && sameLines(state.code[level.id], level.starter) ? state.code[level.id] : level.starter, { keepUndo: false });
-  else setCode(state.code[codeKey(level)] ?? level.starter, { keepUndo: false });
-  closeSuggest(); hideMistake(); loadBreaks(); if (els.input.value !== level.starter) readSoon();
-  renderPuzzle();
+  showCode(level);
   renderSide();
   clearConsole();
   updateHintButton();
@@ -371,16 +387,16 @@ const renderAbout = () => fill(els.sideBody,
       make("li", { text: "Files and input gives your script files to read, arguments and typed input." })),
     make("p", { html: 'Stuck for an idea? Try a line from the <a href="/breakpoint/manual/">field manual</a> and change it.' })));
 const renderPlay = () => {
-  const play = (state.play = cleanPlay(state.play));
+  const play = cleanPlay(state.play); const keep = () => { state.play = play; save(); };
   const area = (id, label, text, rows, onInput) => make("div", { class: "bp-field" }, make("label", { for: id, text: label }),
-    make("textarea", { id, class: "bp-textarea", spellcheck: "false", autocapitalize: "off", autocomplete: "off", rows: String(rows), oninput: (event) => { onInput(event.target.value); save(); } }, text));
+    make("textarea", { id, class: "bp-textarea", spellcheck: "false", autocapitalize: "off", autocomplete: "off", rows: String(rows), oninput: (event) => { onInput(event.target.value); keep(); } }, text));
   fill(els.sideBody,
     make("p", { class: "bp-file-note", text: "Your script opens a file by the name you give it here. Each run starts with these files, so nothing it changes is kept." }),
     ...play.files.map((file, i) => make("section", { class: "bp-play-file", "aria-label": `File ${i + 1}` },
-      make("div", { class: "bp-field" }, make("label", { for: `bp-play-name-${i}`, text: "File name" }), make("input", { id: `bp-play-name-${i}`, class: "bp-textarea", type: "text", autocomplete: "off", spellcheck: "false", value: file.name, oninput: (event) => { file.name = event.target.value; save(); } })),
+      make("div", { class: "bp-field" }, make("label", { for: `bp-play-name-${i}`, text: "File name" }), make("input", { id: `bp-play-name-${i}`, class: "bp-textarea", type: "text", autocomplete: "off", spellcheck: "false", value: file.name, oninput: (event) => { file.name = event.target.value; keep(); } })),
       area(`bp-play-text-${i}`, "What is in it", file.text, Math.min(12, Math.max(4, file.text.split("\n").length)), (text) => { file.text = text; }),
-      make("p", { class: "bp-lab-actions" }, make("button", { type: "button", class: "bp-button", text: "Remove this file", onclick: () => { play.files.splice(i, 1); save(); renderPlay(); $("bp-play-add").focus(); } })))),
-    make("p", { class: "bp-lab-actions" }, make("button", { type: "button", class: "bp-button", id: "bp-play-add", text: "Add a file", onclick: () => { play.files.push({ name: play.files.length ? "" : "notes.txt", text: "" }); save(); renderPlay(); $(`bp-play-name-${play.files.length - 1}`).focus(); } })),
+      make("p", { class: "bp-lab-actions" }, make("button", { type: "button", class: "bp-button", text: "Remove this file", onclick: () => { play.files.splice(i, 1); keep(); renderPlay(); $("bp-play-add").focus(); } })))),
+    make("p", { class: "bp-lab-actions" }, make("button", { type: "button", class: "bp-button", id: "bp-play-add", text: "Add a file", onclick: () => { play.files.push({ name: play.files.length ? "" : "notes.txt", text: "" }); keep(); renderPlay(); $(`bp-play-name-${play.files.length - 1}`).focus(); } })),
     make("h3", { text: "Input" }),
     area("bp-play-args", "Arguments, one per line", play.args, 2, (text) => { play.args = text; }),
     area("bp-play-stdin", "Typed input, read by input() or read", play.stdin, 3, (text) => { play.stdin = text; }));
@@ -632,7 +648,7 @@ const onEdit = () => {
   if (stepping && els.input.value !== stepping.code) { clearConsole(); setStatus("The code changed. Press Step to start again."); }
   else if (!stepping && !els.lineMark.hidden) els.lineMark.hidden = true;
   if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; syncEditor(); if (activeTab === "changes") renderChanges(); }); }
-  if (current && current.level.kind !== "predict") { state.code[codeKey(current.level)] = els.input.value; save(); }
+  if (current && current.level.kind !== "predict" && state.code[codeKey(current.level)] !== els.input.value) { state.code[codeKey(current.level)] = els.input.value; save(); }
 };
 const setCode = (text, { keepUndo = true } = {}) => {
   if (keepUndo && document.activeElement === els.input) replaceRange(0, els.input.value.length, text);
@@ -1266,6 +1282,21 @@ const route = () => {
   return false;
 };
 window.addEventListener("hashchange", route);
+
+/* ---------- the same game in another tab ----------
+   Shows what takeIn() brought over: only the parts that are different, so a
+   window beside the one being used does not jump about. */
+const showChanges = (changed) => {
+  const any = (...parts) => changed.some((key) => parts.includes(key) || parts.includes(key.split(":")[0]));
+  if (any("solved", "unlocked", "practice")) repaintMap();
+  paintToday(); if (!current) return;
+  const { track, level } = current; const key = codeKey(level);
+  if (changed.includes(`code:${key}`)) showCode(level); else if (changed.includes(`breaks:${key}`)) loadBreaks();
+  if (["solved", "practice", "hints", "assisted"].some((part) => changed.includes(`${part}:${level.id}`))) { renderTabs(activeTab); if (activeTab === "brief") renderBrief(); updateHintButton(); }
+  if (activeTab === "notes" && changed.includes(`notes:${noteKey(track, level)}`)) renderNotes();
+  if (activeTab === "play" && changed.includes("play")) renderPlay();
+  paintStart();
+};
 
 const start = () => {
   initCommandPalette();

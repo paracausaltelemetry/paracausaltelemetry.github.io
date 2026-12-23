@@ -12,7 +12,7 @@ import { gradeLab } from "../../breakpoint/engine/lab.js?v=bp12";
 import { WORDS, suggest } from "../../breakpoint/complete.js";
 import { TOOLS } from "../../breakpoint/engine/bash-tools.js?v=bp12";
 import { CMDLETS, resolveCmdlet } from "../../breakpoint/engine/powershell-cmdlets.js?v=bp12";
-import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, lineToStop, lineValues, longestStreak, mergeBackup, milestones, moveBreaks, nextBreak, nextOnLine, pairEdit, pickFor, playCase, reviewPicks, reviewSummary, sameLines, solvedEntry, stepVariables, streak, worthMarking, worthRevisiting } from "../../breakpoint/study.js?v=bp12";
+import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, lineToStop, lineValues, longestStreak, mergeBackup, mergeSaved, milestones, moveBreaks, nextBreak, nextOnLine, pairEdit, pickFor, playCase, reviewPicks, reviewSummary, sameLines, solvedEntry, stepVariables, streak, worthMarking, worthRevisiting } from "../../breakpoint/study.js?v=bp12";
 import { explain, sections } from "../../breakpoint/explain.js?v=bp2";
 import { runExamples } from "../../scripts/lib/breakpoint-examples.mjs";
 import { RUNNERS, firstDifference, grade, normalise, readThrough, runCase } from "../../breakpoint/engine/check.js?v=bp12";
@@ -286,10 +286,56 @@ if (!only.size) {
   for (const [before, key, after] of [["print|", "(", "print(|)"], ["print(|)", ")", "print()|"], ["f((a)|", ")", "as typed"], ["f((a|)", ")", "as typed"], ["x = |", "'", "x = '|'"], ["x = 'a|'", "'", "x = 'a'|"], ["don|", "'", "as typed"], ["f|", '"', 'f"|"'], ["# it|", "'", "as typed"], ["|name", "(", "as typed"], ["a |b c| d", '"', 'a "|b c|" d'], ["(|)", "Backspace", "|"], ["(a|)", "Backspace", "as typed"], ["a\n[|]\nb", "]", "a\n[]|\nb"], ["", "x", "as typed"]]) {
     const got = press(before || "|", key); if (got !== after) fail(`brackets: ${key} in ${JSON.stringify(before)} gave ${JSON.stringify(got)}, not ${JSON.stringify(after)}`);
   }
+  // Two tabs share one save. each() starts both from the same one, then merges the other tab's into this one.
+  const each = (start, here, there) => { const copy = () => structuredClone({ ...blank(), days: {}, practice: {}, open: {}, breaks: {}, review: null, unlocked: false, track: "python", ...start }); const mine = copy(); const theirs = copy(); here(mine); there(theirs); const changed = mergeSaved(copy(), mine, theirs); return { mine, changed: changed.sort().join() }; };
+  const solves = (id, day, entry = {}) => (s) => { s.solved[id] = { assisted: false, at: 5, ...entry }; s.days[day] = (s.days[day] || 0) + 1; };
+  let tabs = each({ days: { "2025-03-30": 1 } }, solves("py-01", "2025-03-30"), solves("wu-01", "2025-03-30"));
+  expect("levels solved in two tabs are both kept, and both count for the day", tabs.mine.solved["py-01"] && tabs.mine.solved["wu-01"] && tabs.mine.days["2025-03-30"] === 3 && tabs.changed === "days:2025-03-30,solved:wu-01");
+  tabs = each({ solved: { "py-01": { assisted: true, at: 1 } }, code: { "py-01": "old", "py-02": "x" } }, (s) => { s.code["py-01"] = "mine"; }, (s) => { s.code["py-01"] = "theirs"; delete s.code["py-02"]; s.code["iv-01:bash"] = "echo"; s.solved = {}; });
+  expect("this tab's edit wins, a draft deleted elsewhere goes, and a solve never does", tabs.mine.code["py-01"] === "mine" && !("py-02" in tabs.mine.code) && tabs.mine.code["iv-01:bash"] === "echo" && tabs.mine.solved["py-01"] && tabs.changed === "code:iv-01:bash,code:py-02");
+  tabs = each({ solved: { "py-01": { assisted: true, at: 1 } } }, solves("py-01", "2025-03-30", { at: 9 }), solves("py-01", "2025-03-30", { at: 12, assisted: true, lang: "bash" }));
+  expect("solving without help in either tab counts", tabs.mine.solved["py-01"].assisted === false && tabs.mine.solved["py-01"].at === 12);
+  tabs = each({ practice: { "py-01": { "py-01": "kept" } }, review: { ids: ["py-01"], done: {} } }, (s) => { s.track = "bash"; s.unlocked = true; }, (s) => { delete s.practice["py-01"]; s.review = null; s.track = "hunts"; s.lang = "bash"; s.play = { files: [], args: "a", stdin: "" }; });
+  expect("what only the other tab changed is taken in, and where each tab is stays put", !tabs.mine.practice["py-01"] && tabs.mine.review === null && tabs.mine.track === "bash" && tabs.mine.unlocked && tabs.mine.lang === "bash" && tabs.mine.play.args === "a" && tabs.changed === "play,practice:py-01,review");
+  expect("nothing new changes nothing", each({}, solves("py-01", "2025-03-30"), () => {}).changed === "" && each({ code: { "py-01": "a" } }, () => {}, () => {}).changed === "");
   let refused = false; try { mergeBackup(blank(), { solved: {} }); } catch { refused = true; }
   expect("other files are refused", refused);
   const report = caseReport({ acts: { 1: "Demo" }, levels: [{ id: "iv-01", act: 1, title: "One", finding: "Found it." }, { id: "iv-02", act: 1, title: "Two", finding: "Later." }] }, 1, { solved: { "iv-01": { lang: "bash" } }, code: { "iv-01:bash": "echo hi" }, notes: { "case-1": "My note" } });
   expect("the case report has findings, notes and scripts, and no spoilers", ["1 of 2", "Found it.", "My note", "echo hi"].every((t) => report.includes(t)) && !report.includes("Later."));
+}
+// Ports bingo: whole games at every level, from many cards.
+{
+  const expect = (name, ok) => { if (!ok) fail(name); };
+  const { FREE, LEVELS, NOT_HERE, TOO_LATE, answer, current, deal, keep, lineCells, shareText, tidy } = await import("../../breakpoint/bingo/bingo.js");
+  const { ports } = JSON.parse(readFileSync(new URL("../../breakpoint/bingo/ports.json", import.meta.url), "utf8")); const tier = Object.fromEntries(ports.map((p) => [p.port, p.tier]));
+  const right = (game) => (game.card.includes(current(game)) ? current(game) : NOT_HERE); const wrong = (game) => (right(game) === NOT_HERE ? game.card.find((p) => p !== FREE && !game.marked.includes(p)) : NOT_HERE);
+  for (const [level, rules] of Object.entries(LEVELS)) {
+    const squares = rules.size ** 2; const allowed = new Set(ports.filter((p) => rules.tiers.includes(p.tier)).map((p) => p.port)); let absent = 0; let newest = squares;
+    for (let i = 0; i < 60; i += 1) {
+      const game = deal(ports, level, `card ${i}`); const own = game.card.filter((p) => p !== FREE);
+      if (game.card.length !== squares || new Set(game.card).size !== squares || !own.every((p) => allowed.has(p) && game.calls.includes(p)) || new Set(game.calls).size !== game.calls.length) { fail(`bingo: ${level} card ${i} is dealt wrong`); break; }
+      absent += game.calls.length - own.length; newest = Math.min(newest, own.filter((p) => tier[p] === rules.tiers.at(-1)).length);
+      while (!game.over) answer(game, right(game), 1);
+      if (!game.won || game.lines !== lineCells(rules.size).length || game.missed.length || game.lives !== rules.lives) fail(`bingo: ${level} card ${i} cannot be filled`);
+      const lost = deal(ports, level, `card ${i}`); while (!lost.over) answer(lost, wrong(lost));
+      if (lost.won || lost.score !== 0 || lost.at !== rules.lives) fail(`bingo: ${level} card ${i} does not end when the lives run out`);
+      const late = deal(ports, level, `card ${i}`); for (let n = 1; n < rules.lives; n += 1) answer(late, TOO_LATE); while (!late.over) answer(late, right(late));
+      if (!late.won) fail(`bingo: ${level} card ${i}, missed calls do not come round again`);
+    }
+    expect(`bingo: ${level} has calls that are not on the card, and enough of its newest ports`, absent >= 60 * rules.extra && newest >= Math.ceil((squares - (squares === 25 ? 1 : 0)) / 3));
+  }
+  const card = (seed, weak) => deal(ports, "medium", seed, weak).card.join();
+  expect("bingo: a day has one card, and days differ", card("2025-03-30") === card("2025-03-30") && card("2025-03-30") !== card("2025-03-31"));
+  expect("bingo: ports got wrong before come back", [1, 2, 3, 4, 5].every((n) => { const c = deal(ports, "medium", `x${n}`, { 69: 4, 2049: 2 }).card; return c.includes(69) && c.includes(2049); }));
+  const quick = deal(ports, "easy", "a"); const slow = deal(ports, "easy", "a"); const fast = answer(quick, right(quick), 1); const late = answer(slow, right(slow), 0);
+  expect("bingo: a quick answer is worth more", fast.earned === 150 && late.earned === 100);
+  const lostOne = deal(ports, "easy", "b"); const port = current(lostOne); answer(lostOne, wrong(lostOne)); lostOne.over = true;
+  const first = keep({}, lostOne, "2025-03-30").saved; expect("bingo: a missed port is remembered", first.weak[port] === 2 && first.today.easy === 0 && first.today.day === "2025-03-30");
+  const full = deal(ports, "easy", "b"); while (!full.over) answer(full, right(full)); const second = keep(first, full, "2025-03-30");
+  expect("bingo: only the first go at a day's card counts, and the best score is kept", second.newBest && second.saved.today.easy === 0 && second.saved.best.easy === full.score && second.saved.won.easy === 1 && second.saved.weak[port] === 1 && !keep(second.saved, lostOne).newBest);
+  expect("bingo: a new day starts afresh, and the save passed in is not changed", keep(second.saved, full, "2025-03-31").saved.today.easy === full.score && second.saved.today.day === "2025-03-30");
+  expect("bingo: a damaged save is put right", [null, 5, "x", { best: [], won: 3, level: "nope", relaxed: 1 }].every((s) => JSON.stringify(tidy(s)) === JSON.stringify(tidy(null))));
+  expect("bingo: a shared result shows no ports", shareText(full, "30 March").includes("Full house") && !ports.some((p) => new RegExp(`\\b${p.name.replace(/\W/g, ".")}\\b`).test(shareText(full))));
 }
 console.log(`${count} levels and ${fixtures} engine fixtures checked, ${failures} failure(s)`);
 process.exit(failures ? 1 : 0);

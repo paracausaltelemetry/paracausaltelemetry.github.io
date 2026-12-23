@@ -1,56 +1,142 @@
-const commandItems = [
+// What an empty search shows, and what a search has until the indexes arrive.
+export const commandItems = [
   { label: "Home", detail: "Writeups, Observer, and threat-actor dossiers", href: "/" },
   { label: "Writeups", detail: "Hack The Box and TryHackMe archive", href: "/writeups/" },
+  { label: "CPTS", detail: "Pentest commands by stage, searchable by port, service or tool", href: "/cpts/", terms: ["cpts", "arsenal", "pentest", "commands", "tools"] },
   { label: "Links", detail: "OSINT toolkit, red-team references and utilities: paste an IP, domain, hash or coordinates to look it up", href: "/links/", terms: ["links", "osint", "tools", "lookup", "red team", "pentest", "cheat sheet"] },
-  { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" },
-  { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
-  { label: "Breakpoint", detail: "A coding game: security scripting challenges in Python, Bash and PowerShell, with a field manual", href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "learn", "python", "bash", "powershell"] },
   { label: "Talks", detail: "Talks with an in-browser slide viewer and PDF download", href: "/talks/", terms: ["talks", "slides", "presentation"] },
-  { label: "Observer", detail: "Multi-domain operational lookup for endpoint, identity, network, cloud and DFIR", href: "/observer/" },
-  { label: "Windows Event 4672", detail: "Privileged logon: special privileges assigned to new logon", href: "/observer/?id=evt-4672" },
-  { label: "Windows Event 4625", detail: "Failed logon: brute force and password spraying signal", href: "/observer/?id=evt-4625" },
-  { label: "Brute Force (T1110)", detail: "ATT&CK brute force and sub-techniques in Observer", href: "/observer/?q=brute+force" },
-  { label: "Windows Persistence", detail: "Run keys, services, tasks, WMI and start-up references", href: "/observer/?q=persistence" }
+  { label: "Breakpoint", detail: "A coding game: security scripting challenges in Python, Bash and PowerShell, with a field manual", href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "learn", "python", "bash", "powershell"] },
+  { label: "Ports bingo", detail: "Learn network ports by playing bingo, with four levels and a new card every day", href: "/breakpoint/bingo/", terms: ["bingo", "ports", "game", "quiz"] },
+  { label: "Operation Heatmap", detail: "OSINT exercise: find one person from what they post, then expose the crew behind them", href: "/activity/", terms: ["heatmap", "osint", "exercise", "geolocation", "investigation", "game"] },
+  { label: "Observer", detail: "Multi-domain operational lookup for endpoint, identity, network, cloud and DFIR", href: "/observer/", terms: ["observer", "ports", "events", "techniques", "services"] },
+  { label: "Watchfloor", detail: "Vulnerabilities under attack, new critical CVEs and threat reports, refreshed through the day. Looks up any CVE", href: "/watchfloor/", terms: ["watchfloor", "cve", "cves", "vulnerabilities", "kev", "exploited", "threat intel", "cti", "news", "epss", "cvss", "patch"] },
+  { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
+  { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" }
 ];
 
-let dynamicItems = [];
-let dynamicItemsPromise = null;
+// writeups and talk slides carry "words": the distinctive words of their
+// text, so a search for a tool or technique finds the page that uses it
+const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json"];
+const LIMIT = 9;
+const PER_SECTION = 4;
 
-const loadDynamicItems = () => {
-  if (!dynamicItemsPromise) {
-    // writeups and talk slides carry "words": the distinctive words of their
-    // text, so a search for a tool or technique finds the page that uses it
-    const indexes = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/breakpoint/index.json"];
-    dynamicItemsPromise = Promise.all(indexes.map((url) => fetch(url, { cache: "default" })
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
-      .catch(() => ({ entries: [] }))))
-      .then((documents) => {
-        dynamicItems = documents.flatMap((doc) => Array.isArray(doc.entries) ? doc.entries : []);
-        return dynamicItems;
-      })
-      .catch(() => []);
-  }
-  return dynamicItemsPromise;
-};
+const plainWords = (text) => text.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-const normalizeQuery = (value) => value.trim().toLowerCase();
-
-// Every word of the query must appear somewhere in the item: its label,
-// detail, terms, category or body words. Ranking: a label that starts with the
-// query, then one containing it, then items whose own text holds more of the
-// words (a match only in the category or the body words counts for less).
-const matchesItem = (item, query) => {
-  if (!query) return true;
-  const text = `${item.label} ${item.detail} ${(item.terms || []).join(" ")} ${item.type || ""} ${item.category || ""} ${item.words || ""}`.toLowerCase();
-  return query.split(/\s+/).every((word) => text.includes(word));
-};
-
-const rankItem = (item, query) => {
+// Lower-case text is worked out once, not on every key press: there are over
+// two thousand entries. section is the index an entry came from.
+export const prepare = (items, section) => items.map((item) => {
   const label = item.label.toLowerCase();
-  if (label.startsWith(query)) return 0;
-  if (label.includes(query)) return 1;
-  const own = `${label} ${item.detail} ${(item.terms || []).join(" ")}`.toLowerCase();
-  return 2 + query.split(/\s+/).filter((word) => !own.includes(word)).length;
+  const terms = (item.terms || []).map((term) => term.toLowerCase());
+  const own = `${label} ${item.detail} ${terms.join(" ")}`.toLowerCase();
+  return { item, section, label, terms, own, plain: ` ${plainWords(label)}`, all: `${own} ${item.type || ""} ${item.category || ""} ${item.words || ""}`.toLowerCase() };
+});
+
+let entries = prepare(commandItems, 0);
+let entriesPromise = null;
+let vocabulary = null; // set once every index has been tried
+
+const loadEntries = () => {
+  entriesPromise ??= Promise.all(INDEXES.map((url) => fetch(url, { cache: "default" })
+    .then((response) => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
+    .catch(() => ({ entries: [] }))))
+    .then((documents) => {
+      entries = [...entries, ...documents.flatMap((doc, i) => prepare(Array.isArray(doc.entries) ? doc.entries : [], i + 1))];
+      vocabulary = vocabularyOf(entries);
+    });
+  return entriesPromise;
+};
+
+const normalizeQuery = (value) => value.trim().toLowerCase().replace(/\s+/g, " ");
+
+// Best first: the label itself, a label that starts with the query, one with it
+// at the start of a word, a term that is the query, then any label holding it.
+// After those, entries whose own text holds more of the words: a match only in
+// the category or the body words counts for less.
+const rank = (entry, query, words) => {
+  if (entry.label === query) return 0;
+  if (entry.label.startsWith(query)) return 1;
+  if (entry.plain.includes(` ${plainWords(query)}`)) return 2;
+  if (entry.terms.includes(query)) return 3;
+  if (entry.label.includes(query)) return 4;
+  if (words.every((word) => entry.label.includes(word))) return 5;
+  return 6 + words.filter((word) => !entry.own.includes(word)).length;
+};
+
+// Every word of the query must appear somewhere in an entry. No section takes
+// more than a few places unless the others leave room, so 300 levels or 500
+// references cannot crowd out a writeup.
+const find = (from, query) => {
+  const words = query.split(" ");
+  const ranked = from.map((entry, index) => ({ entry, index }))
+    .filter(({ entry }) => words.every((word) => entry.all.includes(word)))
+    .map((found) => ({ ...found, rank: rank(found.entry, query, words) }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index);
+  const pages = new Set(); const taken = {}; const first = []; const spare = [];
+  for (const found of ranked) {
+    const { item, section } = found.entry;
+    if (pages.has(item.href)) continue; // a page can be in the list above and in its own index
+    pages.add(item.href);
+    taken[section] = (taken[section] || 0) + 1;
+    (taken[section] <= PER_SECTION ? first : spare).push(found);
+  }
+  return [...first.slice(0, LIMIT), ...spare.slice(0, Math.max(0, LIMIT - first.length))]
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map(({ entry }) => entry.item);
+};
+
+/* ---------- typing mistakes ---------- */
+// The words of every label and term, with how often each is used.
+export const vocabularyOf = (from) => {
+  const words = new Map();
+  for (const { plain, terms } of from) for (const word of `${plain} ${plainWords(terms.join(" "))}`.split(" ")) if (word.length > 2 && !/\d/.test(word)) words.set(word, (words.get(word) || 0) + 1);
+  return words;
+};
+
+// How many letters are wrong, missing, extra or swapped with the next one.
+const mistakes = (a, b, most) => {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let above = []; let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], above[j - 2] + 1);
+    }
+    if (Math.min(...next) > most) return most + 1;
+    above = row; row = next;
+  }
+  return row[b.length];
+};
+
+// The query with its unknown words put right, or null. Numbers are left alone:
+// event 4624 and event 4634 are one digit apart and nothing alike.
+const corrected = (from, words, known) => {
+  const fixed = words.map((word) => {
+    if (word.length < 4 || /[^\p{L}]/u.test(word) || from.some((entry) => entry.all.includes(word))) return word;
+    let best = null;
+    for (const [candidate, uses] of known) {
+      const off = mistakes(word, candidate, word.length > 7 ? 2 : 1); if (off > (word.length > 7 ? 2 : 1)) continue;
+      const score = off * 10 + (candidate[0] === word[0] ? 0 : 5) - Math.min(uses, 40) / 10;
+      if (!best || score < best.score) best = { candidate, score };
+    }
+    return best ? best.candidate : word;
+  });
+  return fixed.some((word, i) => word !== words[i]) ? fixed.join(" ") : null;
+};
+
+// A whole CVE number can always be looked up, whether or not a page mentions it.
+const cveLookup = (query) => {
+  const [, year, number] = /^cve[\s-]*((?:19|20)\d\d)[\s-]+(\d{4,7})$/.exec(query) ?? []; if (!year) return [];
+  return [{ label: `Look up CVE-${year}-${number}`, detail: "Watchfloor · Score, chance of attack and what is affected", href: `/watchfloor/?cve=CVE-${year}-${number}` }];
+};
+
+// { items, instead }: instead is the query that was used, if the one typed found nothing.
+export const searchEntries = (from, typed, known = null) => {
+  const query = normalizeQuery(typed);
+  if (!query) return { items: from.filter((entry) => entry.section === 0).map((entry) => entry.item), instead: null };
+  const items = [...cveLookup(query), ...find(from, query)].slice(0, LIMIT); if (items.length || !known) return { items, instead: null };
+  const instead = corrected(from, query.split(" "), known); const others = instead ? find(from, instead) : [];
+  return { items: others, instead: others.length ? instead : null };
 };
 
 export function initCommandPalette() {
@@ -91,7 +177,7 @@ export function initCommandPalette() {
   const input = document.createElement("input");
   input.className = "command-input";
   input.type = "search";
-  input.placeholder = "Search writeups, slides, tools and dossiers...";
+  input.placeholder = "Search writeups, tools, ports, events and levels...";
   input.setAttribute("aria-label", "Search site");
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
@@ -106,7 +192,13 @@ export function initCommandPalette() {
   list.role = "listbox";
   list.setAttribute("aria-label", "Search results");
 
-  panel.append(input, list);
+  // Says when the results are for a different spelling. Outside the listbox,
+  // which may only hold options.
+  const note = document.createElement("p");
+  note.className = "command-note";
+  note.setAttribute("role", "status");
+
+  panel.append(input, note, list);
   palette.append(panel);
   document.body.append(palette);
 
@@ -135,7 +227,7 @@ export function initCommandPalette() {
     window.requestAnimationFrame(() => input.focus());
     // The search indexes (a few hundred KB) are only fetched on first open, not at page
     // load: the static commandItems above cover the palette until they land.
-    void loadDynamicItems().then(() => {
+    void loadEntries().then(() => {
       if (!palette.hidden) render(normalizeQuery(input.value));
     });
   };
@@ -163,12 +255,8 @@ export function initCommandPalette() {
   };
 
   const render = (query) => {
-    const filtered = [...commandItems, ...dynamicItems]
-      .map((item, index) => ({ item, index }))
-      .filter(({ item }) => matchesItem(item, query))
-      .sort((a, b) => (query ? rankItem(a.item, query) - rankItem(b.item, query) : 0) || a.index - b.index)
-      .map(({ item }) => item)
-      .slice(0, 9);
+    const { items: filtered, instead } = searchEntries(entries, query, vocabulary);
+    note.textContent = instead ? `Nothing for “${query}”. Showing “${instead}”.` : "";
     // Always offer the Links page's own search, which also recognises
     // pasted IPs, domains, hashes and coordinates.
     if (query) {
@@ -209,6 +297,7 @@ export function initCommandPalette() {
     });
 
     list.replaceChildren(...options);
+    list.scrollTop = 0;
     setExpanded(true);
   };
 
@@ -229,7 +318,7 @@ export function initCommandPalette() {
         if (options.length) { event.preventDefault(); setActive(activeIndex + 1); }
         break;
       case "ArrowUp":
-        if (options.length) { event.preventDefault(); setActive(activeIndex - 1); }
+        if (options.length) { event.preventDefault(); setActive(activeIndex < 0 ? options.length - 1 : activeIndex - 1); }
         break;
       case "Enter":
         if (options.length) {

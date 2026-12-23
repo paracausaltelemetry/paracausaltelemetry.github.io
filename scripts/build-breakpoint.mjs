@@ -6,6 +6,7 @@ import { carryEvidence, changedLines, parseTrack, solveLevel } from "./lib/break
 import { runExamples } from "./lib/breakpoint-examples.mjs";
 import { renderFooter, renderHeader } from "./lib/site-shell.mjs";
 import { SHARE_IMAGE } from "./lib/share-image.mjs";
+import { LEVELS as BINGO_LEVELS } from "../breakpoint/bingo/bingo.js";
 import { heatmapParts, launcherData, renderLauncher } from "./lib/launcher.mjs";
 
 /*
@@ -13,8 +14,10 @@ import { heatmapParts, launcherData, renderLauncher } from "./lib/launcher.mjs";
  * PowerShell through security tasks, plus its field manual. Sources:
  *   breakpoint/content/levels/<track>.md   the levels (format in scripts/lib/breakpoint-levels.mjs)
  *   breakpoint/content/manual.md           the manual ("# Part", "## Title {#anchor}")
+ *   breakpoint/content/bingo.json          ports bingo's ports and clues
  * Writes the game page breakpoint/index.html, the manual page
- * breakpoint/manual/index.html, one breakpoint/levels/<track>.json per track
+ * breakpoint/manual/index.html, ports bingo (breakpoint/bingo/index.html and
+ * ports.json), one breakpoint/levels/<track>.json per track
  * (every level with its expected outputs, worked out here by running each
  * reference solution through the same engine the page uses), the Ctrl+K
  * entries breakpoint/index.json and the homepage cards between the
@@ -27,8 +30,9 @@ const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "bp11";
-const JS_V = "bp13";
+const JS_V = "bp14";
 const DATA_V = "bp11";
+const BINGO_V = "bingo1"; // bingo-page.js names it too, for bingo.js and ports.json
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -100,10 +104,25 @@ const levelData = (track) => ({
   }))
 });
 
+/* ---------- ports bingo ---------- */
+// Every port on the call sheet must be in Observer, where the game sends
+// players to read about the ones they missed.
+const bingoPorts = (() => {
+  const { ports } = JSON.parse(readFileSync(resolve(CONTENT, "bingo.json"), "utf8"));
+  const known = new Set(JSON.parse(readFileSync(resolve(ROOT, "observer/data/catalog.json"), "utf8")).entries.map((e) => e.id));
+  for (const p of ports) {
+    if (!known.has(`port-${p.port}`)) throw new Error(`bingo: port ${p.port} is not in Observer`);
+    if (!["TCP", "UDP"].includes(p.proto) || ![1, 2, 3, 4].includes(p.tier) || !p.name || !p.clue) throw new Error(`bingo: port ${p.port} is incomplete`);
+    if (new RegExp(`\\b${p.port}\\b`).test(p.clue)) throw new Error(`bingo: the clue for port ${p.port} gives its number away`);
+  }
+  for (const key of ["port", "name", "clue"]) if (new Set(ports.map((p) => p[key])).size !== ports.length) throw new Error(`bingo: two ports share a ${key}`);
+  return ports;
+})();
+
 /* ---------- shared page parts ---------- */
 const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();`;
 
-const head = ({ title, description, url, jsonLd }) => `<!DOCTYPE html>
+const head = ({ title, description, url, jsonLd, css = "" }) => `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -127,12 +146,12 @@ const head = ({ title, description, url, jsonLd }) => `<!DOCTYPE html>
     <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=276fa973-site14" />
-    <link rel="stylesheet" href="/breakpoint/breakpoint.css?v=${CSS_V}" />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site16" />
+    <link rel="stylesheet" href="/breakpoint/breakpoint.css?v=${CSS_V}" />${css}
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
   </head>`;
 
-const hero = ({ eyebrow, title, copy, actions = "" }) => `<section class="page-hero bp-hero">
+const hero = ({ eyebrow, title, copy, actions = "", compact = false }) => `<section class="page-hero bp-hero"${compact ? " data-compact" : ""}>
           <div class="page-hero-card">
             <canvas class="hero-dither" aria-hidden="true"></canvas>
             <div class="page-hero-copy">
@@ -177,7 +196,7 @@ const gamePage = () => {
           eyebrow: "Coding game",
           title: "Breakpoint",
           copy: `${totalLevels} security scripting challenges in Python, Bash and PowerShell. Everything runs in your browser.`,
-          actions: `<p class="bp-hero-actions"><a class="action primary" id="bp-start" href="#bp-game">Start playing</a> <a class="action secondary" href="/breakpoint/manual/">Field manual</a></p>`
+          actions: `<p class="bp-hero-actions"><a class="action primary" id="bp-start" href="#bp-game">Start playing</a> <a class="action secondary" href="/breakpoint/manual/">Field manual</a> <a class="action secondary" href="/breakpoint/bingo/">Ports bingo</a></p>`
         })}
         <section class="bp-game" id="bp-game" aria-label="Breakpoint game">
           <div class="bp-tracks" role="group" aria-label="Choose a track">
@@ -324,16 +343,61 @@ const manualPage = () => {
 `;
 };
 
+/* ---------- ports bingo's page ---------- */
+const bingoPage = () => {
+  const url = `${SITE}/breakpoint/bingo/`;
+  const description = `Bingo for network ports: ${bingoPorts.length} ports, four levels and a new card every day. Hear the port, mark the service.`;
+  const jsonLd = { "@context": "https://schema.org", "@type": "WebApplication", name: "Ports bingo", applicationCategory: "EducationalApplication", operatingSystem: "Any (runs in the browser)", description, url, isAccessibleForFree: true, isPartOf: { "@type": "WebApplication", name: "Breakpoint", url: `${SITE}/breakpoint/` } };
+  return `${head({ title: "Ports bingo", description, url, jsonLd, css: `\n    <link rel="stylesheet" href="/breakpoint/bingo/bingo.css?v=${BINGO_V}" />` })}
+  <body class="bp-body">
+    <script>${themeScript}</script>
+    <a class="skip-to-content" href="#bingo-game">Skip to the content</a>
+    <div class="page-shell">
+      ${renderHeader({ label: "Breakpoint", current: "" })}
+      <main id="bingo" class="bp-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/breakpoint/">Breakpoint</a><span>/</span><span aria-current="page">Ports bingo</span></nav>
+        ${hero({
+          eyebrow: "Breakpoint",
+          title: "Ports bingo",
+          copy: "Hear the port, mark the service.",
+          compact: true,
+          actions: `<p class="bp-hero-actions"><a class="action secondary" href="/breakpoint/">Breakpoint</a> <a class="action secondary" href="/observer/?q=port">Look up a port</a></p>`
+        })}
+        <section class="bp-game" id="bingo-game" aria-label="Ports bingo">
+          <div class="bp-tracks bingo-levels" role="group" aria-label="Choose a level">
+            ${Object.entries(BINGO_LEVELS).map(([id, l]) => `<button type="button" class="bp-track" data-level="${id}" aria-pressed="${id === "easy"}"><span class="bp-track-name">${esc(l.name)}</span><span class="bp-track-progress" data-best>${l.size} by ${l.size}</span></button>`).join("\n            ")}
+          </div>
+          <div class="bingo-table">
+            <div class="bingo-caller" id="bingo-caller"><p>Shuffling the ports</p></div>
+            <div class="bingo-card" id="bingo-card" role="group" aria-label="Your card" style="--size:3"></div>
+          </div>
+          <p class="bp-visually-hidden" id="bingo-said" role="status"></p>
+          <noscript><p class="bp-noscript">Ports bingo needs JavaScript. The <a href="/observer/">Observer</a> lists every port it uses.</p></noscript>
+        </section>
+      </main>
+      ${renderFooter()}
+    </div>
+    <script type="module" src="/breakpoint/bingo/bingo-page.js?v=${BINGO_V}"></script>
+  </body>
+</html>
+`;
+};
+
 /* ---------- Ctrl+K palette entries ---------- */
 const paletteEntries = () => {
   const entries = [
     { label: "Breakpoint", type: "Game", detail: `A coding game: ${totalLevels} security scripting challenges in Python, Bash and PowerShell`, href: "/breakpoint/", terms: ["breakpoint", "game", "coding", "challenges", "python", "bash", "powershell", "learn", "scripting", "ctf", "bug hunt", "debugging", "code review", "investigation", "incident response", "dfir"] },
     { label: "Breakpoint playground", type: "Game", detail: "Run your own Python, Bash or PowerShell script in the browser, with your own files", href: "/breakpoint/#play", terms: ["breakpoint", "playground", "sandbox", "repl", "try", "run code", "python", "bash", "powershell"] },
-    { label: "Breakpoint field manual", type: "Game", detail: "Language references, Linux and Windows background, vulnerabilities and secure alternatives", href: "/breakpoint/manual/", terms: ["breakpoint", "manual", "readme", "reference", "docs", "libraries", "secure alternatives"] }
+    { label: "Breakpoint field manual", type: "Game", detail: "Language references, Linux and Windows background, vulnerabilities and secure alternatives", href: "/breakpoint/manual/", terms: ["breakpoint", "manual", "readme", "reference", "docs", "libraries", "secure alternatives"] },
+    { label: "Ports bingo", type: "Game", detail: `Learn ${bingoPorts.length} network ports by playing bingo, with four levels and a new card every day`, href: "/breakpoint/bingo/", terms: ["breakpoint", "bingo", "ports", "port numbers", "network", "game", "quiz", "tcp", "udp", "learn"] }
   ];
   for (const t of tracks) entries.push({ label: `Breakpoint: ${t.name}`, type: "Game track", detail: `${t.levels.length} levels. ${t.blurb}`, href: `/breakpoint/#${t.id}`, terms: ["breakpoint", t.id, t.name.toLowerCase()] });
   for (const part of manual.parts) for (const s of part.sections) {
-    entries.push({ label: `Manual: ${s.title}`, type: `Breakpoint · ${part.title}`, detail: s.body.split("\n").find((l) => l.trim() && !l.startsWith("```") && !l.startsWith("|") && !l.startsWith("#"))?.replace(/[*`[\]]/g, "").replace(/\(#[a-z0-9-]+\)/g, "").slice(0, 160) || part.title, href: `/breakpoint/manual/#${s.id}`, terms: ["breakpoint", "manual", part.title.toLowerCase(), s.title.toLowerCase()] });
+    entries.push({ label: `Manual: ${s.title}`, type: `Breakpoint · ${part.title}`, detail: s.body.split("\n").find((l) => l.trim() && !l.startsWith("```") && !l.startsWith("|") && !l.startsWith("#"))?.replace(/`([^`]*)`|[*[\]]/g, (_, code = "") => code).replace(/\(#[a-z0-9-]+\)/g, "").slice(0, 160) || part.title, href: `/breakpoint/manual/#${s.id}`, terms: ["breakpoint", "manual", part.title.toLowerCase(), s.title.toLowerCase()] });
+  }
+  // The levels come last, so that on equal terms the manual is listed first.
+  for (const t of tracks) for (const l of t.levels) {
+    entries.push({ label: l.title, type: "Breakpoint level", detail: `Breakpoint level · ${t.name} · ${l.kind ? "" : `${t.unit || "Act"} ${l.act}: `}${(t.acts || ACTS)[l.act] || ""}${l.concepts.length ? ` · ${l.concepts.join(", ")}` : ""}`, href: `/breakpoint/#${l.id}` });
   }
   return { schemaVersion: 1, entries };
 };
@@ -357,6 +421,8 @@ const outputs = [
   ["index.html", homepage()],
   ["breakpoint/index.html", gamePage()],
   ["breakpoint/manual/index.html", manualPage()],
+  ["breakpoint/bingo/index.html", bingoPage()],
+  ["breakpoint/bingo/ports.json", `${JSON.stringify({ ports: bingoPorts })}\n`],
   ["breakpoint/launcher.json", `${JSON.stringify(launcherData(tracks, heatmap))}\n`],
   ["breakpoint/index.json", `${JSON.stringify(paletteEntries())}\n`],
   ["breakpoint/find.json", `${JSON.stringify(findWords())}\n`],

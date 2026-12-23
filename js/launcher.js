@@ -35,6 +35,13 @@ const heatmapProgress = (parts) => {
   };
 };
 
+// A level of ports bingo is done once its card has been filled.
+const BINGO = [["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["expert", "Expert"]];
+const bingoProgress = (won) => {
+  const next = BINGO.find(([id]) => !won[id]);
+  return { done: BINGO.filter(([id]) => won[id]).length, total: BINGO.length, next: next && { title: next[1], href: `/breakpoint/bingo/#${next[0]}` } };
+};
+
 export function initLauncher() {
   const root = document.getElementById("launcher");
   if (!root) return;
@@ -88,6 +95,7 @@ export function initLauncher() {
 
   let data;
   const refresh = async () => {
+    paint("bingo", bingoProgress(read("breakpoint:bingo:v1", {}).won ?? {}));
     const saved = read("breakpoint:v1", {});
     const solved = saved.solved ?? {};
     const started = Object.keys(solved).length > 0;

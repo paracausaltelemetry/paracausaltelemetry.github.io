@@ -58,6 +58,10 @@ updated, or theming breaks site-wide.
 `api.github.com` and `raw.githubusercontent.com`: the writeups reader's live
 fallback and raw markdown bodies.
 
+`raw.githubusercontent.com` also serves Watchfloor: its `watchfloor-data` branch,
+CISA's exploited list and the CVE Program's records. NVD, EPSS and the report
+feeds are read by a GitHub Action, never by the browser, so they need no entry.
+
 ## DNS checklist
 
 - Confirm SPF, DKIM, and DMARC (`p=reject` once aligned) for
