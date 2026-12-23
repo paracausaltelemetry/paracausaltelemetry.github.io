@@ -8,8 +8,8 @@
 //   stage.say(text)         the line beside them, also read out
 //   stage.stopped()         marks the outbreak as stopped
 //   stage.wide, stage.random, stage.sound
-import { AQUA, BLACK, BLUE, BROWN, CORAL, CYAN, DARK, GREEN, GREY, LIME, PINK, RED, SKY, WHITE, YELLOW, wrap } from "./pixels.js?v=ob2";
-import { CREDITS, NORMAL_HZ, RESTARTS, SERVERS, SYMBOLS, casino, clock, landing, loose, ransom, rotorsAt, scramble, shuffled, slammer, spin, toColumns } from "./model.js?v=ob2";
+import { AQUA, BLACK, BLUE, BROWN, CORAL, CYAN, DARK, GREEN, GREY, LIME, PINK, RED, SKY, WHITE, YELLOW, wrap } from "./pixels.js?v=ob3";
+import { CREDITS, NORMAL_HZ, RESTARTS, SERVERS, SYMBOLS, casino, clock, landing, loose, ransom, rotorsAt, scramble, shuffled, slammer, spin, toColumns } from "./model.js?v=ob3";
 
 const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
 const thousands = (n) => n.toLocaleString("en-GB");

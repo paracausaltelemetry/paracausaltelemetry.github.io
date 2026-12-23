@@ -1,0 +1,83 @@
+name: Refresh Space desk
+
+# Twice a day: CelesTrak's list of working satellites for /space-desk/, packed
+# small. The result goes to the space-desk-data branch, which only ever holds
+# one commit. The page reads it from raw.githubusercontent.com, which the CSP
+# already allows. On the 1st of the month the copy in main, which the page
+# falls back to, is refreshed too. No third-party actions.
+#
+# CelesTrak's usage policy: one request per update, never within two hours, and
+# stop at any answer that is not a 200. The script asks once and does not try
+# again. If this job fails, read the reason before running it by hand:
+# repeating a refused request can get GitHub's address blocked.
+
+on:
+  schedule:
+    - cron: "41 5,17 * * *" # 05:41 and 17:41 UTC
+    - cron: "11 6 1 * *" # the 1st, 06:11 UTC: the copy in main, from the 05:41 list
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the data branch, and the monthly copy
+  pages: write # ask Pages to rebuild after the monthly copy
+
+concurrency:
+  group: space-desk
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Name the committer
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # The last list says when CelesTrak was last asked.
+      - name: Get the last list
+        run: |
+          mkdir -p "$RUNNER_TEMP/data"
+          if git fetch --depth 1 origin space-desk-data; then
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/data"
+          else
+            cp space-desk/data/satellites.json "$RUNNER_TEMP/data/"
+          fi
+
+      - name: Fetch
+        run: node scripts/fetch-space-desk.mjs "$RUNNER_TEMP/data"
+
+      - name: Replace the data branch
+        # One commit with no parent, made beside the checkout: its own index, and
+        # the data folder as its files.
+        run: |
+          export GIT_DIR="$GITHUB_WORKSPACE/.git" GIT_WORK_TREE="$RUNNER_TEMP/data" GIT_INDEX_FILE="$RUNNER_TEMP/data-index"
+          cd "$RUNNER_TEMP/data"
+          git add -A
+          commit=$(git commit-tree "$(git write-tree)" -m "Refresh")
+          git push --quiet --force origin "$commit:refs/heads/space-desk-data"
+
+      - name: Refresh the copy in main
+        id: copy
+        if: github.event.schedule == '11 6 1 * *'
+        run: |
+          cp "$RUNNER_TEMP/data/satellites.json" space-desk/data/
+          git add space-desk/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN may not start a Pages build on their own.
+      - name: Request a Pages build
+        if: steps.copy.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

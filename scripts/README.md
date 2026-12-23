@@ -14,14 +14,16 @@ Run after editing the source. CI runs them with `--check`.
 - `build-breakpoint.mjs`: Breakpoint game, manual, levels and ports bingo (then run `node tests/breakpoint/run.mjs`)
 - `build-observer-index.mjs`: what Ctrl+K searches of Observer (after changing `observer/data/catalog.json`)
 - `build-outbreaks.mjs`: Outbreaks, the malware museum (then run `node tests/outbreaks/run.mjs`)
+- `build-space-desk.mjs`: Space desk, the live satellites (then run `node tests/space-desk/run.mjs`)
 - `build-watchfloor.mjs`: which pages mention each CVE, for Watchfloor (after changing a writeup, guide or dossier)
 - `build-content-index.mjs`: writeups, `feed.xml` and `sitemap.xml` (also every 6 hours)
 - `update-profiles.mjs`: profile cards on the Writeups page (`--fetch` runs daily)
 - `sync-public-shell.mjs`: header and footer on hand-written pages
 
-## Threat data
+## Outside data
 
 - `fetch-watchfloor.mjs [folder] [--scores]`: Watchfloor's lists (every three hours, by `watchfloor.yml`)
+- `fetch-space-desk.mjs <folder>`: Space desk's satellites (twice a day, by `space-desk.yml`). Asks CelesTrak once and never retries: do not run it in a loop.
 
 ## Checks
 
@@ -38,6 +40,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-hero-signal.py`: homepage emblem
 - `build-webfonts.py`, `build-observer-wordmark-font.py`: fonts
 - `build-heatmap-photos.py`: Operation Heatmap photos
+- `build-land.mjs <geojson>`: the land on Space desk's globe
 - `build-talk-slides.py`: slide images and PDF from a deck
 - `fetch-writeup-meta.py`: room and machine details (`--browser` for TryHackMe)
 - `fetch-writeup-images.py`: writeup images as WebP

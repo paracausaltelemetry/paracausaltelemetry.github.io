@@ -27,6 +27,10 @@ ROUTES = (
     "/watchfloor/",
     "/watchfloor/wall/",
     "/outbreaks/",
+    # Space desk: the globe, one story, and the sky.
+    "/space-desk/",
+    "/space-desk/#ka-sat",
+    "/space-desk/#sky",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

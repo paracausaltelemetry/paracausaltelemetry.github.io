@@ -11,7 +11,7 @@ import { commandItems, prepare, searchEntries, vocabularyOf } from "../../js/com
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (path) => JSON.parse(readFileSync(resolve(ROOT, path), "utf8"));
-const INDEXES = ["writeups/search.json", "talks/index.json", "threat-actors/index.json", "links/index.json", "field-guides/index.json", "cpts/index.json", "observer/index.json", "breakpoint/index.json", "outbreaks/index.json"];
+const INDEXES = ["writeups/search.json", "talks/index.json", "threat-actors/index.json", "links/index.json", "field-guides/index.json", "cpts/index.json", "observer/index.json", "breakpoint/index.json", "outbreaks/index.json", "space-desk/index.json"];
 
 let failures = 0;
 let checks = 0;
@@ -26,7 +26,8 @@ const top = (query) => search(query).items[0]?.href;
 for (const [query, href] of [
   ["T1059", "/observer/?id=tech-t1059"], ["4688", "/observer/?id=evt-4688"], ["event 7045", "/observer/?id=evt-7045"], ["port 445", "/observer/?id=port-445"],
   ["Night shift", "/breakpoint/#py-01"], ["operation heatmap", "/activity/"], ["cpts", "/cpts/"], ["  Blue ", "/writeups/thm/red/thm-blue/"], ["bauxite", "/threat-actors/bauxite/"], ["splunk", "/field-guides/splunk/"],
-  ["iloveyou", "/outbreaks/#iloveyou"], ["malware museum", "/outbreaks/"], ["outbreaks", "/outbreaks/"]
+  ["iloveyou", "/outbreaks/#iloveyou"], ["malware museum", "/outbreaks/"], ["outbreaks", "/outbreaks/"],
+  ["space desk", "/space-desk/"], ["satellites", "/space-desk/"], ["luch", "/space-desk/#luch-5x"], ["ka-sat", "/space-desk/#ka-sat"]
 ]) expect(`"${query}" finds ${href}, not ${top(query)}`, top(query) === href);
 
 // Everything Observer and Breakpoint hold can be reached by its own name.

@@ -3,7 +3,7 @@
 // player's script in a worker (breakpoint/engine/worker.js) and keeps progress
 // and code in localStorage. The level map is in the page already; this script
 // locks, unlocks and opens levels, drives the editor and renders results.
-import { initCommandPalette } from "../js/command-palette.js?v=search8";
+import { initCommandPalette } from "../js/command-palette.js?v=search9";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";

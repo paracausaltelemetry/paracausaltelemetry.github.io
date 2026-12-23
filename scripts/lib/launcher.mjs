@@ -1,5 +1,5 @@
 // The homepage launcher: Breakpoint's tracks, ports bingo, Operation Heatmap,
-// Outbreaks, Watchfloor and Observer in one panel. build-breakpoint.mjs writes
+// Outbreaks, Space desk, Watchfloor and Observer in one panel. build-breakpoint.mjs writes
 // the markup into index.html and the level names js/launcher.js needs into
 // breakpoint/launcher.json.
 import { readFileSync } from "node:fs";
@@ -60,6 +60,10 @@ export const renderLauncher = (tracks, heatmap, outbreaks) => {
     blurb: "Set off famous infections, from Cascade's falling letters to WannaCry, then stop each one the way it was really stopped.",
     body: `${progress(outbreaks.length, "outbreaks")}
                 <div class="launch-actions"><a class="action primary" data-go href="/outbreaks/">Start</a></div>`
+  }, {
+    id: "space-desk", name: "Space desk", unit: "", count: "live", kicker: "Satellites",
+    blurb: "Every working satellite, where it is now, and twelve with a security story. See which ones are above your city.",
+    body: `<div class="launch-actions"><a class="action primary" href="/space-desk/">Open the globe</a><a class="action secondary" href="/space-desk/#sky">See your sky</a></div>`
   }, {
     id: "watchfloor", name: "Watchfloor", unit: "", count: "live", kicker: "Threat intelligence",
     blurb: "Vulnerabilities under attack, new critical CVEs and the latest threat research, refreshed through the day.",

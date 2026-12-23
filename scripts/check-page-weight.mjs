@@ -37,6 +37,8 @@ const ROUTES = {
   "/watchfloor/": 1400,
   "/watchfloor/wall/": 1300,
   "/outbreaks/": 500,
+  // Space desk: most of it is the satellite list, about 310 KiB once compressed.
+  "/space-desk/": 1500,
   // Talk slide viewer. Every slide image is counted although all but the
   // first are lazy, so this is the whole deck rather than first paint.
   "/talks/fake-people-real-consequences/": 3000
@@ -51,6 +53,7 @@ const FETCH_PAYLOADS = {
   "/breakpoint/": ["breakpoint/levels/python.json"],
   "/breakpoint/bingo/": ["breakpoint/bingo/ports.json"],
   "/watchfloor/": ["watchfloor/data/kev.json", "watchfloor/data/latest.json", "watchfloor/on-site.json", "threat-actors/index.json"],
+  "/space-desk/": ["space-desk/data/satellites.json", "space-desk/land.json"],
   "/watchfloor/wall/": ["watchfloor/data/kev.json", "watchfloor/data/latest.json"],
   "/": ["writeups/index.json", "threat-actors/index.json"]
 };

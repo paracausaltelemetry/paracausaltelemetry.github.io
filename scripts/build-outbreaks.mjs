@@ -17,7 +17,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const V = "ob2"; // the page's scripts name it too
+const V = "ob3"; // the page's scripts name it too
 
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const { exhibits } = JSON.parse(readFileSync(resolve(ROOT, "outbreaks/content/exhibits.json"), "utf8"));

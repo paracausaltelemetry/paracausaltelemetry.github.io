@@ -12,13 +12,14 @@ export const commandItems = [
   { label: "Watchfloor", detail: "Vulnerabilities under attack, new critical CVEs and threat reports, refreshed through the day. Looks up any CVE", href: "/watchfloor/", terms: ["watchfloor", "cve", "cves", "vulnerabilities", "kev", "exploited", "threat intel", "cti", "news", "epss", "cvss", "patch"] },
   { label: "Watchfloor wall screen", detail: "Watchfloor for a second monitor: new exploited flaws, headlines and charts in turn, and a red bar when your stack is hit", href: "/watchfloor/wall/", terms: ["wall", "wall screen", "wallboard", "dashboard", "second monitor", "full screen", "kiosk", "soc"] },
   { label: "Outbreaks", detail: "A malware museum: set off twelve famous infections, then stop each one the way it was really stopped", href: "/outbreaks/", terms: ["outbreaks", "malware museum", "museum", "virus", "viruses", "worm", "ransomware", "history", "retro"] },
+  { label: "Space desk", detail: "Every working satellite, live on a globe, and the security stories of twelve of them", href: "/space-desk/", terms: ["space desk", "satellites", "satellite tracker", "orbit", "globe", "space", "starlink", "satcom", "sky"] },
   { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
   { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" }
 ];
 
 // writeups and talk slides carry "words": the distinctive words of their
 // text, so a search for a tool or technique finds the page that uses it
-const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json"];
+const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json"];
 const LIMIT = 9;
 const PER_SECTION = 4;
 

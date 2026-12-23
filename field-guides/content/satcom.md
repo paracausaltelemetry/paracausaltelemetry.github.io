@@ -10,6 +10,8 @@ Visual reference for satellite internet on cases and in network design: how Star
 | MEO | ~8,000 km | ~150 ms | SES O3b mPOWER | Fibre-like throughput for remote sites and ships |
 | GEO | 35,786 km | 600 ms or more | Viasat (incl. Inmarsat), HughesNet, VSAT | Fixed dish, slow round trip, TCP accelerators in the path |
 
+See them all moving on [Space desk](/space-desk/), a live globe with the security stories of twelve satellites.
+
 ```bars
 LEO: Starlink :: 40 :: ms round trip
 MEO: O3b mPOWER :: 150 :: ms round trip
