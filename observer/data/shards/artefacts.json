@@ -40,9 +40,7 @@
       "caveats": "Do not assume that finding AD CS CA private keys and certificates proves theft. Confirm the reader, access type, destination, subsequent use and whether the operation matches a documented administrative task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-ad-cs-certificate-abuse"
-        ],
+        "attackIds": [],
         "filenames": [
           "AD CS CA private keys and certificates",
           "ad cs ca private keys and certificates"
@@ -84,13 +82,7 @@
         "service-ldap",
         "attack-ad-cs-certificate-abuse"
       ],
-      "attack": [
-        {
-          "id": "attack-ad-cs-certificate-abuse",
-          "name": "AD CS CA private keys and certificates",
-          "url": "https://attack.mitre.org/techniques/attack-ad-cs-certificate-abuse/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "MITRE ATT&CK",
@@ -141,10 +133,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-application-token-theft",
-          "attack-conditional-access-policy-tampering",
-          "attack-jwt-forgery-and-algorithm-confusion",
-          "attack-mfa-method-registration-abuse"
+          "T1098.005"
         ],
         "filenames": [
           "Application access and refresh tokens",
@@ -198,24 +187,9 @@
       ],
       "attack": [
         {
-          "id": "attack-application-token-theft",
-          "name": "Application access and refresh tokens",
-          "url": "https://attack.mitre.org/techniques/attack-application-token-theft/"
-        },
-        {
-          "id": "attack-conditional-access-policy-tampering",
-          "name": "Application access and refresh tokens",
-          "url": "https://attack.mitre.org/techniques/attack-conditional-access-policy-tampering/"
-        },
-        {
-          "id": "attack-jwt-forgery-and-algorithm-confusion",
-          "name": "Application access and refresh tokens",
-          "url": "https://attack.mitre.org/techniques/attack-jwt-forgery-and-algorithm-confusion/"
-        },
-        {
-          "id": "attack-mfa-method-registration-abuse",
-          "name": "Application access and refresh tokens",
-          "url": "https://attack.mitre.org/techniques/attack-mfa-method-registration-abuse/"
+          "id": "T1098.005",
+          "name": "Account Manipulation: Device Registration",
+          "url": "https://attack.mitre.org/techniques/T1098/005/"
         }
       ],
       "sources": [
@@ -270,8 +244,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-cloud-access-key-theft",
-          "attack-workload-identity-abuse"
+          "T1552.005"
         ],
         "filenames": [
           "AWS EC2 instance-profile credentials",
@@ -331,14 +304,9 @@
       ],
       "attack": [
         {
-          "id": "attack-cloud-access-key-theft",
-          "name": "AWS EC2 instance-profile credentials",
-          "url": "https://attack.mitre.org/techniques/attack-cloud-access-key-theft/"
-        },
-        {
-          "id": "attack-workload-identity-abuse",
-          "name": "AWS EC2 instance-profile credentials",
-          "url": "https://attack.mitre.org/techniques/attack-workload-identity-abuse/"
+          "id": "T1552.005",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
+          "url": "https://attack.mitre.org/techniques/T1552/005/"
         }
       ],
       "sources": [
@@ -395,8 +363,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-application-token-theft",
-          "attack-workload-identity-abuse"
+          "T1552.005"
         ],
         "filenames": [
           "Azure managed-identity access tokens",
@@ -464,14 +431,9 @@
       ],
       "attack": [
         {
-          "id": "attack-application-token-theft",
-          "name": "Azure managed-identity access tokens",
-          "url": "https://attack.mitre.org/techniques/attack-application-token-theft/"
-        },
-        {
-          "id": "attack-workload-identity-abuse",
-          "name": "Azure managed-identity access tokens",
-          "url": "https://attack.mitre.org/techniques/attack-workload-identity-abuse/"
+          "id": "T1552.005",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
+          "url": "https://attack.mitre.org/techniques/T1552/005/"
         }
       ],
       "sources": [
@@ -526,9 +488,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-adversary-in-the-middle-phishing-and-cookie-theft",
-          "attack-browser-credential-and-session-theft",
-          "attack-session-hijacking"
+          "T1557"
         ],
         "filenames": [
           "Browser cookies and session stores",
@@ -611,19 +571,9 @@
       ],
       "attack": [
         {
-          "id": "attack-adversary-in-the-middle-phishing-and-cookie-theft",
-          "name": "Browser cookies and session stores",
-          "url": "https://attack.mitre.org/techniques/attack-adversary-in-the-middle-phishing-and-cookie-theft/"
-        },
-        {
-          "id": "attack-browser-credential-and-session-theft",
-          "name": "Browser cookies and session stores",
-          "url": "https://attack.mitre.org/techniques/attack-browser-credential-and-session-theft/"
-        },
-        {
-          "id": "attack-session-hijacking",
-          "name": "Browser cookies and session stores",
-          "url": "https://attack.mitre.org/techniques/attack-session-hijacking/"
+          "id": "T1557",
+          "name": "Adversary-in-the-Middle",
+          "url": "https://attack.mitre.org/techniques/T1557/"
         }
       ],
       "sources": [
@@ -677,9 +627,7 @@
       "caveats": "Do not assume that finding Browser password databases proves theft. Confirm the reader, access type, destination, subsequent use and whether the operation matches a documented administrative task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-browser-credential-and-session-theft"
-        ],
+        "attackIds": [],
         "filenames": [
           "Browser password databases",
           "browser password databases"
@@ -738,13 +686,7 @@
         "attack-browser-credential-and-session-theft",
         "fundamentals-browser-state-policy"
       ],
-      "attack": [
-        {
-          "id": "attack-browser-credential-and-session-theft",
-          "name": "Browser password databases",
-          "url": "https://attack.mitre.org/techniques/attack-browser-credential-and-session-theft/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "MITRE ATT&CK",
@@ -797,7 +739,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "Cached domain credentials",
@@ -836,9 +778,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "Cached domain credentials",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -890,10 +832,7 @@
       "caveats": "Do not assume that finding CI/CD runner and pipeline secrets proves theft. Confirm the reader, access type, destination, subsequent use and whether the operation matches a documented administrative task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-ci-cd-secret-leakage",
-          "attack-supply-chain-compromise"
-        ],
+        "attackIds": [],
         "filenames": [
           "CI/CD runner and pipeline secrets",
           "ci/cd runner and pipeline secrets"
@@ -934,18 +873,7 @@
         "attack-ci-cd-secret-leakage",
         "attack-supply-chain-compromise"
       ],
-      "attack": [
-        {
-          "id": "attack-ci-cd-secret-leakage",
-          "name": "CI/CD runner and pipeline secrets",
-          "url": "https://attack.mitre.org/techniques/attack-ci-cd-secret-leakage/"
-        },
-        {
-          "id": "attack-supply-chain-compromise",
-          "name": "CI/CD runner and pipeline secrets",
-          "url": "https://attack.mitre.org/techniques/attack-supply-chain-compromise/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "MITRE ATT&CK",
@@ -996,11 +924,9 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-cloud-access-key-theft",
-          "attack-cloud-account-takeover",
-          "attack-cloud-audit-log-tampering",
-          "attack-cloud-iam-policy-abuse",
-          "attack-instance-metadata-credential-theft"
+          "T1552.005",
+          "T1685.002",
+          "T1098.003"
         ],
         "filenames": [
           "Cloud CLI credential caches and files",
@@ -1075,29 +1001,19 @@
       ],
       "attack": [
         {
-          "id": "attack-cloud-access-key-theft",
-          "name": "Cloud CLI credential caches and files",
-          "url": "https://attack.mitre.org/techniques/attack-cloud-access-key-theft/"
+          "id": "T1552.005",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
+          "url": "https://attack.mitre.org/techniques/T1552/005/"
         },
         {
-          "id": "attack-cloud-account-takeover",
-          "name": "Cloud CLI credential caches and files",
-          "url": "https://attack.mitre.org/techniques/attack-cloud-account-takeover/"
+          "id": "T1685.002",
+          "name": "Disable or Modify Tools: Disable or Modify Cloud Log",
+          "url": "https://attack.mitre.org/techniques/T1685/002/"
         },
         {
-          "id": "attack-cloud-audit-log-tampering",
-          "name": "Cloud CLI credential caches and files",
-          "url": "https://attack.mitre.org/techniques/attack-cloud-audit-log-tampering/"
-        },
-        {
-          "id": "attack-cloud-iam-policy-abuse",
-          "name": "Cloud CLI credential caches and files",
-          "url": "https://attack.mitre.org/techniques/attack-cloud-iam-policy-abuse/"
-        },
-        {
-          "id": "attack-instance-metadata-credential-theft",
-          "name": "Cloud CLI credential caches and files",
-          "url": "https://attack.mitre.org/techniques/attack-instance-metadata-credential-theft/"
+          "id": "T1098.003",
+          "name": "Account Manipulation: Additional Cloud Roles",
+          "url": "https://attack.mitre.org/techniques/T1098/003/"
         }
       ],
       "sources": [
@@ -1157,8 +1073,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-poisoned-container-images",
-          "attack-supply-chain-compromise"
+          "T1525"
         ],
         "filenames": [
           "Code-signing certificates and private keys",
@@ -1236,14 +1151,9 @@
       ],
       "attack": [
         {
-          "id": "attack-poisoned-container-images",
-          "name": "Code-signing certificates and private keys",
-          "url": "https://attack.mitre.org/techniques/attack-poisoned-container-images/"
-        },
-        {
-          "id": "attack-supply-chain-compromise",
-          "name": "Code-signing certificates and private keys",
-          "url": "https://attack.mitre.org/techniques/attack-supply-chain-compromise/"
+          "id": "T1525",
+          "name": "Implant Internal Image",
+          "url": "https://attack.mitre.org/techniques/T1525/"
         }
       ],
       "sources": [
@@ -1298,8 +1208,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-container-escape",
-          "attack-container-runtime-socket-abuse"
+          "T1611"
         ],
         "filenames": [
           "Container-mounted secrets and environment values",
@@ -1343,14 +1252,9 @@
       ],
       "attack": [
         {
-          "id": "attack-container-escape",
-          "name": "Container-mounted secrets and environment values",
-          "url": "https://attack.mitre.org/techniques/attack-container-escape/"
-        },
-        {
-          "id": "attack-container-runtime-socket-abuse",
-          "name": "Container-mounted secrets and environment values",
-          "url": "https://attack.mitre.org/techniques/attack-container-runtime-socket-abuse/"
+          "id": "T1611",
+          "name": "Escape to Host",
+          "url": "https://attack.mitre.org/techniques/T1611/"
         }
       ],
       "sources": [
@@ -1405,7 +1309,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "Database backups and dumps",
@@ -1444,9 +1348,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "Database backups and dumps",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -1501,7 +1405,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-exposed-container-registries"
+          "T1525"
         ],
         "filenames": [
           "Docker config.json and registry credentials",
@@ -1554,9 +1458,9 @@
       ],
       "attack": [
         {
-          "id": "attack-exposed-container-registries",
-          "name": "Docker config.json and registry credentials",
-          "url": "https://attack.mitre.org/techniques/attack-exposed-container-registries/"
+          "id": "T1525",
+          "name": "Implant Internal Image",
+          "url": "https://attack.mitre.org/techniques/T1525/"
         }
       ],
       "sources": [
@@ -1611,7 +1515,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "DPAPI master keys and credential blobs",
@@ -1658,9 +1562,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "DPAPI master keys and credential blobs",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -1715,9 +1619,8 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-secrets-manager-theft",
-          "attack-serverless-function-abuse",
-          "attack-xml-external-entity-injection"
+          "T1555",
+          "T1648"
         ],
         "filenames": [
           "Environment files and application configuration secrets",
@@ -1766,19 +1669,14 @@
       ],
       "attack": [
         {
-          "id": "attack-secrets-manager-theft",
-          "name": "Environment files and application configuration secrets",
-          "url": "https://attack.mitre.org/techniques/attack-secrets-manager-theft/"
+          "id": "T1555",
+          "name": "Credentials from Password Stores",
+          "url": "https://attack.mitre.org/techniques/T1555/"
         },
         {
-          "id": "attack-serverless-function-abuse",
-          "name": "Environment files and application configuration secrets",
-          "url": "https://attack.mitre.org/techniques/attack-serverless-function-abuse/"
-        },
-        {
-          "id": "attack-xml-external-entity-injection",
-          "name": "Environment files and application configuration secrets",
-          "url": "https://attack.mitre.org/techniques/attack-xml-external-entity-injection/"
+          "id": "T1648",
+          "name": "Serverless Execution",
+          "url": "https://attack.mitre.org/techniques/T1648/"
         }
       ],
       "sources": [
@@ -1831,7 +1729,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-pam-backdoors-and-credential-interception"
+          "T1556.003"
         ],
         "filenames": [
           "/etc/shadow",
@@ -1878,9 +1776,9 @@
       ],
       "attack": [
         {
-          "id": "attack-pam-backdoors-and-credential-interception",
-          "name": "/etc/shadow",
-          "url": "https://attack.mitre.org/techniques/attack-pam-backdoors-and-credential-interception/"
+          "id": "T1556.003",
+          "name": "Modify Authentication Process: Pluggable Authentication Modules",
+          "url": "https://attack.mitre.org/techniques/T1556/003/"
         }
       ],
       "sources": [
@@ -1935,7 +1833,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "Git credential stores and personal access tokens",
@@ -1982,9 +1880,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "Git credential stores and personal access tokens",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -2041,8 +1939,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-application-token-theft",
-          "attack-workload-identity-abuse"
+          "T1552.005"
         ],
         "filenames": [
           "Google Cloud service-account keys and workload tokens",
@@ -2110,14 +2007,9 @@
       ],
       "attack": [
         {
-          "id": "attack-application-token-theft",
-          "name": "Google Cloud service-account keys and workload tokens",
-          "url": "https://attack.mitre.org/techniques/attack-application-token-theft/"
-        },
-        {
-          "id": "attack-workload-identity-abuse",
-          "name": "Google Cloud service-account keys and workload tokens",
-          "url": "https://attack.mitre.org/techniques/attack-workload-identity-abuse/"
+          "id": "T1552.005",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
+          "url": "https://attack.mitre.org/techniques/T1552/005/"
         }
       ],
       "sources": [
@@ -2172,7 +2064,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-group-policy-abuse"
+          "T1484.001"
         ],
         "filenames": [
           "Group Policy Preferences cpassword",
@@ -2211,9 +2103,9 @@
       ],
       "attack": [
         {
-          "id": "attack-group-policy-abuse",
-          "name": "Group Policy Preferences cpassword",
-          "url": "https://attack.mitre.org/techniques/attack-group-policy-abuse/"
+          "id": "T1484.001",
+          "name": "Domain or Tenant Policy Modification: Group Policy Modification",
+          "url": "https://attack.mitre.org/techniques/T1484/001/"
         }
       ],
       "sources": [
@@ -2268,13 +2160,12 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-domain-trust-abuse",
-          "attack-golden-ticket",
-          "attack-kerberoasting",
-          "attack-kerberos-delegation-abuse",
-          "attack-pass-the-ticket",
-          "attack-shadow-credentials",
-          "attack-silver-ticket"
+          "T1558.001",
+          "T1558.003",
+          "T1558",
+          "T1550.003",
+          "T1098",
+          "T1558.002"
         ],
         "filenames": [
           "Kerberos ticket cache",
@@ -2434,39 +2325,34 @@
       ],
       "attack": [
         {
-          "id": "attack-domain-trust-abuse",
-          "name": "Kerberos ticket cache",
-          "url": "https://attack.mitre.org/techniques/attack-domain-trust-abuse/"
+          "id": "T1558.001",
+          "name": "Steal or Forge Kerberos Tickets: Golden Ticket",
+          "url": "https://attack.mitre.org/techniques/T1558/001/"
         },
         {
-          "id": "attack-golden-ticket",
-          "name": "Kerberos ticket cache",
-          "url": "https://attack.mitre.org/techniques/attack-golden-ticket/"
+          "id": "T1558.003",
+          "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+          "url": "https://attack.mitre.org/techniques/T1558/003/"
         },
         {
-          "id": "attack-kerberoasting",
-          "name": "Kerberos ticket cache",
-          "url": "https://attack.mitre.org/techniques/attack-kerberoasting/"
+          "id": "T1558",
+          "name": "Steal or Forge Kerberos Tickets",
+          "url": "https://attack.mitre.org/techniques/T1558/"
         },
         {
-          "id": "attack-kerberos-delegation-abuse",
-          "name": "Kerberos ticket cache",
-          "url": "https://attack.mitre.org/techniques/attack-kerberos-delegation-abuse/"
+          "id": "T1550.003",
+          "name": "Use Alternate Authentication Material: Pass the Ticket",
+          "url": "https://attack.mitre.org/techniques/T1550/003/"
         },
         {
-          "id": "attack-pass-the-ticket",
-          "name": "Kerberos ticket cache",
-          "url": "https://attack.mitre.org/techniques/attack-pass-the-ticket/"
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1098/"
         },
         {
-          "id": "attack-shadow-credentials",
-          "name": "Kerberos ticket cache",
-          "url": "https://attack.mitre.org/techniques/attack-shadow-credentials/"
-        },
-        {
-          "id": "attack-silver-ticket",
-          "name": "Kerberos ticket cache",
-          "url": "https://attack.mitre.org/techniques/attack-silver-ticket/"
+          "id": "T1558.002",
+          "name": "Steal or Forge Kerberos Tickets: Silver Ticket",
+          "url": "https://attack.mitre.org/techniques/T1558/002/"
         }
       ],
       "sources": [
@@ -2525,8 +2411,8 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-kubernetes-admission-controller-and-webhook-abuse",
-          "attack-kubernetes-rbac-privilege-escalation"
+          "T1610",
+          "T1098.006"
         ],
         "filenames": [
           "Kubernetes client certificates and private keys",
@@ -2586,14 +2472,14 @@
       ],
       "attack": [
         {
-          "id": "attack-kubernetes-admission-controller-and-webhook-abuse",
-          "name": "Kubernetes client certificates and private keys",
-          "url": "https://attack.mitre.org/techniques/attack-kubernetes-admission-controller-and-webhook-abuse/"
+          "id": "T1610",
+          "name": "Deploy Container",
+          "url": "https://attack.mitre.org/techniques/T1610/"
         },
         {
-          "id": "attack-kubernetes-rbac-privilege-escalation",
-          "name": "Kubernetes client certificates and private keys",
-          "url": "https://attack.mitre.org/techniques/attack-kubernetes-rbac-privilege-escalation/"
+          "id": "T1098.006",
+          "name": "Account Manipulation: Additional Container Cluster Roles",
+          "url": "https://attack.mitre.org/techniques/T1098/006/"
         }
       ],
       "sources": [
@@ -2648,8 +2534,8 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-kubernetes-rbac-privilege-escalation",
-          "attack-kubernetes-service-account-token-theft"
+          "T1098.006",
+          "T1528"
         ],
         "filenames": [
           "Kubernetes kubeconfig",
@@ -2707,14 +2593,14 @@
       ],
       "attack": [
         {
-          "id": "attack-kubernetes-rbac-privilege-escalation",
-          "name": "Kubernetes kubeconfig",
-          "url": "https://attack.mitre.org/techniques/attack-kubernetes-rbac-privilege-escalation/"
+          "id": "T1098.006",
+          "name": "Account Manipulation: Additional Container Cluster Roles",
+          "url": "https://attack.mitre.org/techniques/T1098/006/"
         },
         {
-          "id": "attack-kubernetes-service-account-token-theft",
-          "name": "Kubernetes kubeconfig",
-          "url": "https://attack.mitre.org/techniques/attack-kubernetes-service-account-token-theft/"
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "url": "https://attack.mitre.org/techniques/T1528/"
         }
       ],
       "sources": [
@@ -2772,7 +2658,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-kubernetes-secrets-theft"
+          "T1552.007"
         ],
         "filenames": [
           "Kubernetes Secrets objects",
@@ -2841,9 +2727,9 @@
       ],
       "attack": [
         {
-          "id": "attack-kubernetes-secrets-theft",
-          "name": "Kubernetes Secrets objects",
-          "url": "https://attack.mitre.org/techniques/attack-kubernetes-secrets-theft/"
+          "id": "T1552.007",
+          "name": "Unsecured Credentials: Container API",
+          "url": "https://attack.mitre.org/techniques/T1552/007/"
         }
       ],
       "sources": [
@@ -2898,7 +2784,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-kubernetes-service-account-token-theft"
+          "T1528"
         ],
         "filenames": [
           "Kubernetes service account tokens",
@@ -2951,9 +2837,9 @@
       ],
       "attack": [
         {
-          "id": "attack-kubernetes-service-account-token-theft",
-          "name": "Kubernetes service account tokens",
-          "url": "https://attack.mitre.org/techniques/attack-kubernetes-service-account-token-theft/"
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "url": "https://attack.mitre.org/techniques/T1528/"
         }
       ],
       "sources": [
@@ -3008,10 +2894,10 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping",
-          "attack-pass-the-hash",
-          "attack-pass-the-ticket",
-          "attack-skeleton-key"
+          "T1003.001",
+          "T1550.002",
+          "T1550.003",
+          "T1556.001"
         ],
         "filenames": [
           "LSASS memory",
@@ -3065,24 +2951,24 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "LSASS memory",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         },
         {
-          "id": "attack-pass-the-hash",
-          "name": "LSASS memory",
-          "url": "https://attack.mitre.org/techniques/attack-pass-the-hash/"
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "url": "https://attack.mitre.org/techniques/T1550/002/"
         },
         {
-          "id": "attack-pass-the-ticket",
-          "name": "LSASS memory",
-          "url": "https://attack.mitre.org/techniques/attack-pass-the-ticket/"
+          "id": "T1550.003",
+          "name": "Use Alternate Authentication Material: Pass the Ticket",
+          "url": "https://attack.mitre.org/techniques/T1550/003/"
         },
         {
-          "id": "attack-skeleton-key",
-          "name": "LSASS memory",
-          "url": "https://attack.mitre.org/techniques/attack-skeleton-key/"
+          "id": "T1556.001",
+          "name": "Modify Authentication Process: Domain Controller Authentication",
+          "url": "https://attack.mitre.org/techniques/T1556/001/"
         }
       ],
       "sources": [
@@ -3135,7 +3021,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-launchagent-and-launchdaemon-persistence"
+          "T1543.001"
         ],
         "filenames": [
           "macOS Keychain",
@@ -3182,9 +3068,9 @@
       ],
       "attack": [
         {
-          "id": "attack-launchagent-and-launchdaemon-persistence",
-          "name": "macOS Keychain",
-          "url": "https://attack.mitre.org/techniques/attack-launchagent-and-launchdaemon-persistence/"
+          "id": "T1543.001",
+          "name": "Create or Modify System Process: Launch Agent",
+          "url": "https://attack.mitre.org/techniques/T1543/001/"
         }
       ],
       "sources": [
@@ -3240,10 +3126,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-bgp-route-hijacking",
-          "attack-ipmi-and-bmc-abuse",
-          "attack-ospf-route-manipulation",
-          "attack-snmp-abuse"
+          "T1046"
         ],
         "filenames": [
           "Network-device configuration backups",
@@ -3340,24 +3223,9 @@
       ],
       "attack": [
         {
-          "id": "attack-bgp-route-hijacking",
-          "name": "Network-device configuration backups",
-          "url": "https://attack.mitre.org/techniques/attack-bgp-route-hijacking/"
-        },
-        {
-          "id": "attack-ipmi-and-bmc-abuse",
-          "name": "Network-device configuration backups",
-          "url": "https://attack.mitre.org/techniques/attack-ipmi-and-bmc-abuse/"
-        },
-        {
-          "id": "attack-ospf-route-manipulation",
-          "name": "Network-device configuration backups",
-          "url": "https://attack.mitre.org/techniques/attack-ospf-route-manipulation/"
-        },
-        {
-          "id": "attack-snmp-abuse",
-          "name": "Network-device configuration backups",
-          "url": "https://attack.mitre.org/techniques/attack-snmp-abuse/"
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
         }
       ],
       "sources": [
@@ -3414,10 +3282,10 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-adminsdholder-and-sdprop-persistence",
-          "attack-dcsync",
-          "attack-golden-ticket",
-          "attack-ntdsdit-theft"
+          "T1098",
+          "T1003.006",
+          "T1558.001",
+          "T1003.003"
         ],
         "filenames": [
           "NTDS.dit",
@@ -3497,24 +3365,24 @@
       ],
       "attack": [
         {
-          "id": "attack-adminsdholder-and-sdprop-persistence",
-          "name": "NTDS.dit",
-          "url": "https://attack.mitre.org/techniques/attack-adminsdholder-and-sdprop-persistence/"
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1098/"
         },
         {
-          "id": "attack-dcsync",
-          "name": "NTDS.dit",
-          "url": "https://attack.mitre.org/techniques/attack-dcsync/"
+          "id": "T1003.006",
+          "name": "OS Credential Dumping: DCSync",
+          "url": "https://attack.mitre.org/techniques/T1003/006/"
         },
         {
-          "id": "attack-golden-ticket",
-          "name": "NTDS.dit",
-          "url": "https://attack.mitre.org/techniques/attack-golden-ticket/"
+          "id": "T1558.001",
+          "name": "Steal or Forge Kerberos Tickets: Golden Ticket",
+          "url": "https://attack.mitre.org/techniques/T1558/001/"
         },
         {
-          "id": "attack-ntdsdit-theft",
-          "name": "NTDS.dit",
-          "url": "https://attack.mitre.org/techniques/attack-ntdsdit-theft/"
+          "id": "T1003.003",
+          "name": "OS Credential Dumping: NTDS",
+          "url": "https://attack.mitre.org/techniques/T1003/003/"
         }
       ],
       "sources": [
@@ -3572,8 +3440,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-engineering-workstation-compromise",
-          "attack-plc-logic-modification"
+          "T0889"
         ],
         "filenames": [
           "OT engineering-workstation project archives",
@@ -3652,14 +3519,9 @@
       ],
       "attack": [
         {
-          "id": "attack-engineering-workstation-compromise",
-          "name": "OT engineering-workstation project archives",
-          "url": "https://attack.mitre.org/techniques/attack-engineering-workstation-compromise/"
-        },
-        {
-          "id": "attack-plc-logic-modification",
-          "name": "OT engineering-workstation project archives",
-          "url": "https://attack.mitre.org/techniques/attack-plc-logic-modification/"
+          "id": "T0889",
+          "name": "Modify Program",
+          "url": "https://attack.mitre.org/techniques/T0889/"
         }
       ],
       "sources": [
@@ -3718,10 +3580,7 @@
       "caveats": "Do not assume that discovering Package registry credentials proves theft. Confirm the reader, access type, destination, subsequent use and whether the complete operation matches a documented task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-ci-cd-secret-leakage",
-          "attack-supply-chain-compromise"
-        ],
+        "attackIds": [],
         "filenames": [
           "Package registry credentials",
           "Package registry credentials",
@@ -3782,18 +3641,7 @@
         "attack-ci-cd-secret-leakage",
         "attack-supply-chain-compromise"
       ],
-      "attack": [
-        {
-          "id": "attack-ci-cd-secret-leakage",
-          "name": "Package registry credentials",
-          "url": "https://attack.mitre.org/techniques/attack-ci-cd-secret-leakage/"
-        },
-        {
-          "id": "attack-supply-chain-compromise",
-          "name": "Package registry credentials",
-          "url": "https://attack.mitre.org/techniques/attack-supply-chain-compromise/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "docs.npmjs.com",
@@ -3846,7 +3694,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "Password manager vaults",
@@ -3885,9 +3733,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "Password manager vaults",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -3943,8 +3791,8 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-plc-logic-modification",
-          "attack-unauthorised-control-commands-and-safety-system-manipulation"
+          "T0889",
+          "T1692.001"
         ],
         "filenames": [
           "PLC programs and logic backups",
@@ -4023,14 +3871,14 @@
       ],
       "attack": [
         {
-          "id": "attack-plc-logic-modification",
-          "name": "PLC programs and logic backups",
-          "url": "https://attack.mitre.org/techniques/attack-plc-logic-modification/"
+          "id": "T0889",
+          "name": "Modify Program",
+          "url": "https://attack.mitre.org/techniques/T0889/"
         },
         {
-          "id": "attack-unauthorised-control-commands-and-safety-system-manipulation",
-          "name": "PLC programs and logic backups",
-          "url": "https://attack.mitre.org/techniques/attack-unauthorised-control-commands-and-safety-system-manipulation/"
+          "id": "T1692.001",
+          "name": "Unauthorized Message: Command Message",
+          "url": "https://attack.mitre.org/techniques/T1692/001/"
         }
       ],
       "sources": [
@@ -4082,9 +3930,7 @@
       "caveats": "Do not assume that finding Process memory and /proc environment data proves theft. Confirm the reader, access type, destination, subsequent use and whether the operation matches a documented administrative task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-cold-boot-attack"
-        ],
+        "attackIds": [],
         "filenames": [
           "Process memory and /proc environment data",
           "process memory and /proc environment data"
@@ -4128,13 +3974,7 @@
       "related": [
         "attack-cold-boot-attack"
       ],
-      "attack": [
-        {
-          "id": "attack-cold-boot-attack",
-          "name": "Process memory and /proc environment data",
-          "url": "https://attack.mitre.org/techniques/attack-cold-boot-attack/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "MITRE ATT&CK",
@@ -4190,10 +4030,7 @@
       "caveats": "Do not assume that discovering PST, OST and MBOX email stores proves theft. Confirm the reader, access type, destination, subsequent use and whether the complete operation matches a documented task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-business-email-compromise",
-          "attack-data-exfiltration"
-        ],
+        "attackIds": [],
         "filenames": [
           "PST, OST and MBOX email stores",
           "PST, OST and MBOX email stores",
@@ -4265,18 +4102,7 @@
         "attack-business-email-compromise",
         "attack-data-exfiltration"
       ],
-      "attack": [
-        {
-          "id": "attack-business-email-compromise",
-          "name": "PST, OST and MBOX email stores",
-          "url": "https://attack.mitre.org/techniques/attack-business-email-compromise/"
-        },
-        {
-          "id": "attack-data-exfiltration",
-          "name": "PST, OST and MBOX email stores",
-          "url": "https://attack.mitre.org/techniques/attack-data-exfiltration/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "Microsoft Learn",
@@ -4329,8 +4155,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-pass-the-hash",
-          "attack-sam-and-lsa-secrets-dumping"
+          "T1550.002"
         ],
         "filenames": [
           "SAM hive",
@@ -4375,14 +4200,9 @@
       ],
       "attack": [
         {
-          "id": "attack-pass-the-hash",
-          "name": "SAM hive",
-          "url": "https://attack.mitre.org/techniques/attack-pass-the-hash/"
-        },
-        {
-          "id": "attack-sam-and-lsa-secrets-dumping",
-          "name": "SAM hive",
-          "url": "https://attack.mitre.org/techniques/attack-sam-and-lsa-secrets-dumping/"
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "url": "https://attack.mitre.org/techniques/T1550/002/"
         }
       ],
       "sources": [
@@ -4434,9 +4254,7 @@
       "caveats": "Do not assume that finding SAML/OIDC signing keys and federation certificates proves theft. Confirm the reader, access type, destination, subsequent use and whether the operation matches a documented administrative task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-golden-saml"
-        ],
+        "attackIds": [],
         "filenames": [
           "SAML/OIDC signing keys and federation certificates",
           "saml/oidc signing keys and federation certificates"
@@ -4472,13 +4290,7 @@
       "related": [
         "attack-golden-saml"
       ],
-      "attack": [
-        {
-          "id": "attack-golden-saml",
-          "name": "SAML/OIDC signing keys and federation certificates",
-          "url": "https://attack.mitre.org/techniques/attack-golden-saml/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "MITRE ATT&CK",
@@ -4531,7 +4343,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "Saved RDP credentials",
@@ -4586,9 +4398,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "Saved RDP credentials",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -4642,9 +4454,7 @@
       "caveats": "Do not assume that finding SECURITY hive and LSA secrets proves theft. Confirm the reader, access type, destination, subsequent use and whether the operation matches a documented administrative task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-sam-and-lsa-secrets-dumping"
-        ],
+        "attackIds": [],
         "filenames": [
           "SECURITY hive and LSA secrets",
           "security hive and lsa secrets"
@@ -4681,13 +4491,7 @@
       "related": [
         "attack-sam-and-lsa-secrets-dumping"
       ],
-      "attack": [
-        {
-          "id": "attack-sam-and-lsa-secrets-dumping",
-          "name": "SECURITY hive and LSA secrets",
-          "url": "https://attack.mitre.org/techniques/attack-sam-and-lsa-secrets-dumping/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "MITRE ATT&CK",
@@ -4738,7 +4542,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-cron-and-systemd-timer-persistence"
+          "T1053.003"
         ],
         "filenames": [
           "Shell history",
@@ -4793,9 +4597,9 @@
       ],
       "attack": [
         {
-          "id": "attack-cron-and-systemd-timer-persistence",
-          "name": "Shell history",
-          "url": "https://attack.mitre.org/techniques/attack-cron-and-systemd-timer-persistence/"
+          "id": "T1053.003",
+          "name": "Scheduled Task/Job: Cron",
+          "url": "https://attack.mitre.org/techniques/T1053/003/"
         }
       ],
       "sources": [
@@ -4848,9 +4652,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-ci-cd-secret-leakage",
-          "attack-poisoned-container-images",
-          "attack-supply-chain-compromise"
+          "T1525"
         ],
         "filenames": [
           "Source repositories containing secrets",
@@ -4899,19 +4701,9 @@
       ],
       "attack": [
         {
-          "id": "attack-ci-cd-secret-leakage",
-          "name": "Source repositories containing secrets",
-          "url": "https://attack.mitre.org/techniques/attack-ci-cd-secret-leakage/"
-        },
-        {
-          "id": "attack-poisoned-container-images",
-          "name": "Source repositories containing secrets",
-          "url": "https://attack.mitre.org/techniques/attack-poisoned-container-images/"
-        },
-        {
-          "id": "attack-supply-chain-compromise",
-          "name": "Source repositories containing secrets",
-          "url": "https://attack.mitre.org/techniques/attack-supply-chain-compromise/"
+          "id": "T1525",
+          "name": "Implant Internal Image",
+          "url": "https://attack.mitre.org/techniques/T1525/"
         }
       ],
       "sources": [
@@ -4968,8 +4760,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-ssh-abuse",
-          "attack-ssh-authorized-keys-persistence"
+          "T1098.004"
         ],
         "filenames": [
           "SSH agent sockets and forwarded identities",
@@ -5030,14 +4821,9 @@
       ],
       "attack": [
         {
-          "id": "attack-ssh-abuse",
-          "name": "SSH agent sockets and forwarded identities",
-          "url": "https://attack.mitre.org/techniques/attack-ssh-abuse/"
-        },
-        {
-          "id": "attack-ssh-authorized-keys-persistence",
-          "name": "SSH agent sockets and forwarded identities",
-          "url": "https://attack.mitre.org/techniques/attack-ssh-authorized-keys-persistence/"
+          "id": "T1098.004",
+          "name": "Account Manipulation: SSH Authorized Keys",
+          "url": "https://attack.mitre.org/techniques/T1098/004/"
         }
       ],
       "sources": [
@@ -5090,8 +4876,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-ssh-abuse",
-          "attack-ssh-authorized-keys-persistence"
+          "T1098.004"
         ],
         "filenames": [
           "SSH private keys",
@@ -5157,14 +4942,9 @@
       ],
       "attack": [
         {
-          "id": "attack-ssh-abuse",
-          "name": "SSH private keys",
-          "url": "https://attack.mitre.org/techniques/attack-ssh-abuse/"
-        },
-        {
-          "id": "attack-ssh-authorized-keys-persistence",
-          "name": "SSH private keys",
-          "url": "https://attack.mitre.org/techniques/attack-ssh-authorized-keys-persistence/"
+          "id": "T1098.004",
+          "name": "Account Manipulation: SSH Authorized Keys",
+          "url": "https://attack.mitre.org/techniques/T1098/004/"
         }
       ],
       "sources": [
@@ -5219,8 +4999,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-ntdsdit-theft",
-          "attack-sam-and-lsa-secrets-dumping"
+          "T1003.003"
         ],
         "filenames": [
           "SYSTEM hive and boot key material",
@@ -5265,14 +5044,9 @@
       ],
       "attack": [
         {
-          "id": "attack-ntdsdit-theft",
-          "name": "SYSTEM hive and boot key material",
-          "url": "https://attack.mitre.org/techniques/attack-ntdsdit-theft/"
-        },
-        {
-          "id": "attack-sam-and-lsa-secrets-dumping",
-          "name": "SYSTEM hive and boot key material",
-          "url": "https://attack.mitre.org/techniques/attack-sam-and-lsa-secrets-dumping/"
+          "id": "T1003.003",
+          "name": "OS Credential Dumping: NTDS",
+          "url": "https://attack.mitre.org/techniques/T1003/003/"
         }
       ],
       "sources": [
@@ -5327,7 +5101,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "System-state and directory backups",
@@ -5366,9 +5140,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "System-state and directory backups",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -5425,8 +5199,8 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-cloud-access-key-theft",
-          "attack-public-cloud-snapshot-sharing"
+          "T1552.005",
+          "T1530"
         ],
         "filenames": [
           "Terraform state files",
@@ -5488,14 +5262,14 @@
       ],
       "attack": [
         {
-          "id": "attack-cloud-access-key-theft",
-          "name": "Terraform state files",
-          "url": "https://attack.mitre.org/techniques/attack-cloud-access-key-theft/"
+          "id": "T1552.005",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
+          "url": "https://attack.mitre.org/techniques/T1552/005/"
         },
         {
-          "id": "attack-public-cloud-snapshot-sharing",
-          "name": "Terraform state files",
-          "url": "https://attack.mitre.org/techniques/attack-public-cloud-snapshot-sharing/"
+          "id": "T1530",
+          "name": "Data from Cloud Storage",
+          "url": "https://attack.mitre.org/techniques/T1530/"
         }
       ],
       "sources": [
@@ -5550,7 +5324,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "Unattended installation and Sysprep files",
@@ -5605,9 +5379,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "Unattended installation and Sysprep files",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -5667,7 +5441,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-secrets-manager-theft"
+          "T1555"
         ],
         "filenames": [
           "Vault tokens and response-wrapping tokens",
@@ -5731,9 +5505,9 @@
       ],
       "attack": [
         {
-          "id": "attack-secrets-manager-theft",
-          "name": "Vault tokens and response-wrapping tokens",
-          "url": "https://attack.mitre.org/techniques/attack-secrets-manager-theft/"
+          "id": "T1555",
+          "name": "Credentials from Password Stores",
+          "url": "https://attack.mitre.org/techniques/T1555/"
         }
       ],
       "sources": [
@@ -5788,8 +5562,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-evil-maid",
-          "attack-public-cloud-snapshot-sharing"
+          "T1530"
         ],
         "filenames": [
           "VM snapshots and disk images",
@@ -5833,14 +5606,9 @@
       ],
       "attack": [
         {
-          "id": "attack-evil-maid",
-          "name": "VM snapshots and disk images",
-          "url": "https://attack.mitre.org/techniques/attack-evil-maid/"
-        },
-        {
-          "id": "attack-public-cloud-snapshot-sharing",
-          "name": "VM snapshots and disk images",
-          "url": "https://attack.mitre.org/techniques/attack-public-cloud-snapshot-sharing/"
+          "id": "T1530",
+          "name": "Data from Cloud Storage",
+          "url": "https://attack.mitre.org/techniques/T1530/"
         }
       ],
       "sources": [
@@ -5899,9 +5667,7 @@
       "caveats": "Do not assume that discovering VPN profiles, client certificates and recovery material proves theft. Confirm the reader, access type, destination, subsequent use and whether the complete operation matches a documented task.",
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "attack-vpn-account-abuse"
-        ],
+        "attackIds": [],
         "filenames": [
           "VPN profiles, client certificates and recovery material",
           "VPN profiles, client certificates and recovery material",
@@ -5980,13 +5746,7 @@
         "service-wireguard",
         "attack-vpn-account-abuse"
       ],
-      "attack": [
-        {
-          "id": "attack-vpn-account-abuse",
-          "name": "VPN profiles, client certificates and recovery material",
-          "url": "https://attack.mitre.org/techniques/attack-vpn-account-abuse/"
-        }
-      ],
+      "attack": [],
       "sources": [
         {
           "label": "openvpn.net",
@@ -6039,7 +5799,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "Wi-Fi profiles",
@@ -6086,9 +5846,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "Wi-Fi profiles",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [
@@ -6143,7 +5903,7 @@
       "identifiers": {
         "ports": [],
         "attackIds": [
-          "attack-lsass-credential-dumping"
+          "T1003.001"
         ],
         "filenames": [
           "Windows Credential Manager and Vault",
@@ -6198,9 +5958,9 @@
       ],
       "attack": [
         {
-          "id": "attack-lsass-credential-dumping",
-          "name": "Windows Credential Manager and Vault",
-          "url": "https://attack.mitre.org/techniques/attack-lsass-credential-dumping/"
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
       "sources": [

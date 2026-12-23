@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "ics-attack",
-  "description": "Review-dated ics ATT&CK layer for CyberAv3ngers. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-07-16.",
+  "description": "Review-dated ics ATT&CK layer for CyberAv3ngers. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-23.",
   "filters": {
     "platforms": []
   },
@@ -37,7 +37,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -57,7 +57,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -77,7 +77,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -97,7 +97,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -117,7 +117,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -137,7 +137,187 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0885",
+      "color": "#dcbb50",
+      "comment": "Traffic used the controllers' usual ports: 44818, 2222, 102 and 502, with SSH on 22 for modems. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0845",
+      "color": "#dcbb50",
+      "comment": "Project files were copied out of victims' controllers. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0843",
+      "color": "#dcbb50",
+      "comment": "Changed project files were pushed to controllers with the makers' own software. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0889",
+      "color": "#dcbb50",
+      "comment": "Control logic, including add-on instructions, was altered inside project files. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0838",
+      "color": "#dcbb50",
+      "comment": "Alarm and shutdown logic was changed so that operators would not be warned. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0892",
+      "color": "#dcbb50",
+      "comment": "Controller passwords were changed to lock operators out. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1692.001",
+      "color": "#dcbb50",
+      "comment": "Commands were sent to controllers through legitimate programming and maintenance software. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0827",
+      "color": "#dcbb50",
+      "comment": "Operators lost control when logic, displays and passwords were changed. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0880",
+      "color": "#dcbb50",
+      "comment": "Changes to shutdown and alarm logic could let a process become unsafe without warning. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "2026 campaign, as MITRE attributes it"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
         }
       ]
     }
@@ -194,6 +374,18 @@
     {
       "label": "Claroty Team82",
       "url": "https://web-assets.claroty.com/resource-downloads/team82_iocontrol.pdf"
+    },
+    {
+      "label": "CISA and partner agencies",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a"
+    },
+    {
+      "label": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
     }
   ],
   "showTacticRowBackground": false,

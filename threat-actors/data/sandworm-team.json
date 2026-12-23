@@ -8,7 +8,7 @@
   "status": "active",
   "actorType": "State-sponsored destructive threat group",
   "primaryFocus": "Espionage, disruption, destructive operations and cyber-physical effects",
-  "lastReviewed": "2026-07-19",
+  "lastReviewed": "2026-12-23",
   "overallConfidence": "high",
   "stateAffiliation": {
     "state": "Russia",
@@ -195,6 +195,14 @@
         ]
       },
       {
+        "name": "Poland (attribution disputed)",
+        "sourceIds": [
+          "eset-poland-2026",
+          "dragos-poland-2026",
+          "certpl-2026"
+        ]
+      },
+      {
         "name": "Global organisations tied to Russian strategic interests",
         "sourceIds": [
           "mandiant-apt44",
@@ -369,6 +377,20 @@
         "microsoft-badpilot",
         "mitre-g0034"
       ]
+    },
+    {
+      "id": "poland-energy-2025",
+      "name": "Attack on Polish energy sites",
+      "period": "29 December 2025",
+      "scope": "Attribution disputed",
+      "summary": "Attackers damaged controller firmware and ran wipers at more than 30 wind and solar farms in Poland. The same day they hit a manufacturer and tried to wipe a power plant that heats almost half a million customers. ESET credits Sandworm with medium confidence, and Dragos names ELECTRUM with moderate confidence. CERT Polska instead found a strong overlap with another cluster, known as Static Tundra or Berserk Bear.",
+      "impact": "The farms lost contact with the grid operator and could not be controlled remotely. Power kept flowing, and security software stopped the wiper at the heating plant.",
+      "confidence": "medium",
+      "sourceIds": [
+        "certpl-2026",
+        "eset-poland-2026",
+        "dragos-poland-2026"
+      ]
     }
   ],
   "capabilities": [
@@ -443,6 +465,15 @@
     }
   ],
   "malware": [
+    {
+      "name": "DynoWiper",
+      "description": "The wiper ESET found in the December 2025 attack on Polish energy sites. ESET links it to Sandworm because it overlaps strongly with the group's earlier wiper attacks.",
+      "scope": "Poland, December 2025; attribution disputed",
+      "confidence": "medium",
+      "sourceIds": [
+        "eset-poland-2026"
+      ]
+    },
     {
       "name": "BlackEnergy 3 and KillDisk",
       "description": "Enterprise intrusion and destructive components used around the 2015 Ukraine power operation.",
@@ -542,7 +573,7 @@
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "tactic": "Lateral Movement",
+        "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth",
         "behaviour": "Harvested credentials were reused for months of low-signal movement through the enterprise estate and for reaching systems bridging IT and OT.",
         "scope": "Ukraine electric-power campaigns",
         "confidence": "high",
@@ -644,8 +675,8 @@
         ]
       },
       {
-        "id": "T0805",
-        "name": "Block Serial COM",
+        "id": "T1695.001",
+        "name": "Block Communications: Serial COM",
         "tactic": "Inhibit Response Function",
         "behaviour": "Firmware on serial-to-Ethernet converters was overwritten to sever downstream communications.",
         "scope": "2015 Ukraine campaign",
@@ -655,9 +686,9 @@
         ]
       },
       {
-        "id": "T0853",
-        "name": "Scripting",
-        "tactic": "Execution",
+        "id": "T0894",
+        "name": "System Binary Proxy Execution",
+        "tactic": "Evasion",
         "behaviour": "A native MicroSCADA utility ran attacker-supplied SCIL commands from an ISO mounted on the hosting hypervisor, achieving process impact without custom ICS malware.",
         "scope": "October 2022 Ukraine campaign",
         "confidence": "high",
@@ -666,8 +697,8 @@
         ]
       },
       {
-        "id": "T0812",
-        "name": "Default Credentials",
+        "id": "T0859",
+        "name": "Valid Accounts",
         "tactic": "Lateral Movement",
         "behaviour": "Weak boundaries between enterprise and control identity, including shared domain accounts and flat segmentation, eased the pivot into process networks.",
         "scope": "Ukraine electric-power campaigns",
@@ -690,9 +721,9 @@
         ]
       },
       {
-        "id": "T0855",
-        "name": "Unauthorized Command Message",
-        "tactic": "Impair Process Control",
+        "id": "T1692.001",
+        "name": "Unauthorized Message: Command Message",
+        "tactic": "Impair Process Control / Evasion",
         "behaviour": "Protocol-valid commands were issued to electric substation equipment.",
         "scope": "Ukraine electric-power campaigns",
         "confidence": "high",
@@ -815,6 +846,31 @@
     }
   ],
   "sources": [
+    {
+      "id": "certpl-2026",
+      "publisher": "CERT Polska",
+      "title": "Energy Sector Incident Report, 29 December 2025",
+      "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/",
+      "published": "2026-01-30",
+      "type": "national CERT report"
+    },
+    {
+      "id": "eset-poland-2026",
+      "publisher": "ESET Research",
+      "title": "Sandworm behind cyberattack on Poland's power grid in late 2025",
+      "url": "https://eset.com/blog/en/research/eset-research-sandworm-cyberattack-poland-power-grid-late-2025/",
+      "published": "2026-01-23",
+      "updated": "2026-01-30",
+      "type": "incident and malware research"
+    },
+    {
+      "id": "dragos-poland-2026",
+      "publisher": "Dragos",
+      "title": "Poland Power Grid Attack Targets Distributed Energy Facilities",
+      "url": "https://www.dragos.com/blog/poland-power-grid-attack-electrum-targets-distributed-energy-2025",
+      "published": "2026-01-28",
+      "type": "incident analysis"
+    },
     {
       "id": "mitre-g0034",
       "publisher": "MITRE ATT&CK",

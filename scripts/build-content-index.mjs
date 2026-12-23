@@ -614,6 +614,7 @@ const STATIC_LASTMOD_OVERRIDES = {
   "/outbreaks/": "2026-12-23",
   "/space-desk/": "2026-12-23",
   "/internet-weather/": "2026-12-23",
+  "/observer/": "2026-12-23",
   "/writeups/": "2026-11-06",
 };
 

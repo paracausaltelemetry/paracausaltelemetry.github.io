@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Review-dated enterprise ATT&CK layer for BAUXITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-07-16.",
+  "description": "Review-dated enterprise ATT&CK layer for BAUXITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-23.",
   "filters": {
     "platforms": []
   },
@@ -37,7 +37,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -57,7 +57,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -77,7 +77,27 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1485",
+      "color": "#09bac9",
+      "comment": "Two wipers, for Windows and Linux, were used against Israeli organisations in 2025. Scope: BAUXITE. Sources: Dragos, Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-23"
         }
       ]
     }
@@ -115,6 +135,18 @@
     }
   ],
   "links": [
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://hub.dragos.com/hubfs/2026_YIR_ExecutiveBriefingManufacturing_v0.2.pdf"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://hub.dragos.com/hubfs/117-Webinar-Slides/2026/Dragos_Middle_East_Escalation_Assessing_Spillover_Threats_to_OT.pdf"
+    },
     {
       "label": "Dragos",
       "url": "https://www.dragos.com/threat/bauxite"

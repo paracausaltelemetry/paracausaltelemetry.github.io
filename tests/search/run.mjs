@@ -41,7 +41,7 @@ expect("every Observer entry is in the index", read("observer/index.json").entri
 for (const [typed, meant] of [["nmpa", "nmap"], ["mimkatz", "mimikatz"], ["kerberosting", "kerberoasting"], ["wireshrak", "wireshark"], ["pasword spraying", "password spraying"]]) {
   const { items, instead } = search(typed); expect(`"${typed}" shows "${meant}", not "${instead}"`, instead === meant && items.length > 0);
 }
-for (const query of ["9999", "t9999", "10.10.10.5", "zzzzqqqq"]) expect(`"${query}" finds nothing and is not changed`, !search(query).items.length && search(query).instead === null);
+for (const query of ["99999", "t9999", "10.10.10.5", "zzzzqqqq"]) expect(`"${query}" finds nothing and is not changed`, !search(query).items.length && search(query).instead === null);
 expect("a search that works is left as typed", ["nmap", "t1059", "persistence"].every((query) => search(query).instead === null));
 expect("nothing is corrected before the indexes arrive", searchEntries(prepare(commandItems, 0), "nmpa").instead === null);
 

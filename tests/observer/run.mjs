@@ -19,12 +19,12 @@ const assert = (condition, message = "assertion failed") => { if (!condition) th
 const results = (query, options = {}) => search(index, query, { limit: 12, ...options }).results.map((hit) => hit.entry);
 const ids = (query) => results(query).map((entry) => entry.id);
 
-test("catalogue publishes schema v5 with contextual implementations and unchanged record counts", () => {
+test("catalogue publishes schema v5 with contextual implementations and the expected record counts", () => {
   assert(catalogDocument.schemaVersion === 5, `expected schema v5, got ${catalogDocument.schemaVersion}`);
-  assert(catalogue.length === 574, `expected 574 entries, got ${catalogue.length}`);
+  assert(catalogue.length === 703, `expected 703 entries, got ${catalogue.length}`);
   assert(new Set(catalogue.map((entry) => entry.id)).size === catalogue.length, "duplicate catalogue id");
   assert(catalogue.every((entry) => entry.section && Array.isArray(entry.platforms) && entry.identifiers), "structured fields missing");
-  const expected = { fundamentals: 63, services: 83, ports: 118, attacks: 125, artefacts: 51, "tool-hunting": 1, operational: 133 };
+  const expected = { fundamentals: 63, services: 83, ports: 247, attacks: 125, artefacts: 51, "tool-hunting": 1, operational: 133 };
   for (const [section, count] of Object.entries(expected)) {
     assert(catalogue.filter((entry) => entry.section === section).length === count, `${section} count mismatch`);
   }
@@ -152,6 +152,71 @@ test("PsExec exposes its related attack articles", () => {
   for (const id of ["attack-windows-service-execution", "attack-smb-and-admin-share-lateral-movement", "attack-pass-the-hash"]) {
     assert(related.has(id), `PsExec missing ${id}`);
   }
+});
+
+const portEntries = full.filter((entry) => entry.kind === "port");
+
+test("every port page says something of its own", () => {
+  const seen = new Map();
+  for (const entry of portEntries) {
+    for (const line of [entry.summary, entry.significance, entry.caveats, ...entry.triage]) {
+      assert(line?.length > 20, `${entry.id}: a line is missing or too short`);
+      const owner = seen.get(line);
+      assert(!owner || owner === entry.id, `${entry.id} and ${owner} share "${line}"`);
+      seen.set(line, entry.id);
+    }
+    assert(entry.triage.length === 3, `${entry.id}: needs three checks`);
+    assert(!/[\u2013\u2014]/.test(JSON.stringify(entry)), `${entry.id}: has a long dash`);
+  }
+});
+
+test("every port page names a source and a current technique", () => {
+  for (const entry of portEntries) {
+    assert(entry.sources.length && entry.sources.every((source) => source.label && source.url.startsWith("https://")), `${entry.id}: needs a source`);
+    assert(entry.attack.length, `${entry.id}: needs an ATT&CK technique`);
+  }
+});
+
+test("a port is found by its number, inside a short range too", () => {
+  for (const port of ["23", "9100", "11434", "20256", "34980", "54321"]) assert(ids(port)[0] === `port-${port}`, `${port} gave ${ids(port)[0]}`);
+  assert(ids("5007")[0] === "port-5006-5007", `5007 gave ${ids("5007")[0]}`);
+  assert(ids("1090")[0] === "port-1089-1091", `1090 gave ${ids("1090")[0]}`);
+});
+
+test("every port Internet weather can name has a page", () => {
+  const { ports } = JSON.parse(readFileSync(resolve(ROOT, "internet-weather", "content", "ports.json"), "utf8"));
+  const known = new Set(portEntries.flatMap((entry) => entry.identifiers.ports));
+  const missing = Object.keys(ports).filter((port) => !known.has(port));
+  assert(!missing.length, `no page for ${missing.join(", ")}`);
+});
+
+test("a link to a port uses the port's own title", () => {
+  const titles = new Map(portEntries.map((entry) => [entry.id, entry.title]));
+  for (const entry of full) for (const link of Object.values(entry.relationships || {}).flat()) {
+    if (titles.has(link.id)) assert(link.title === titles.get(link.id), `${entry.id} calls ${link.id} "${link.title}"`);
+  }
+});
+
+const { techniques } = JSON.parse(readFileSync(resolve(ROOT, "data", "attack.json"), "utf8"));
+
+test("ATT&CK techniques in Observer are current and carry MITRE's name", () => {
+  for (const entry of full) for (const { id, name, url } of entry.attack || []) {
+    assert(techniques[id], `${entry.id}: ${id} is not a current ATT&CK number`);
+    const parent = id.includes(".") ? `${techniques[id.split(".")[0]][0]}: ` : "";
+    assert(name === parent + techniques[id][0], `${entry.id}: ${id} should be "${parent}${techniques[id][0]}", not "${name}"`);
+    assert(url === `https://attack.mitre.org/techniques/${id.replace(".", "/")}/`, `${entry.id}: ${id} has the wrong address`);
+  }
+});
+
+test("ATT&CK numbers elsewhere on the site are current", () => {
+  const files = (folder) => readdirSync(resolve(ROOT, folder), { withFileTypes: true }).flatMap((item) => item.isDirectory() ? files(`${folder}/${item.name}`) : [`${folder}/${item.name}`]);
+  for (const file of ["threat-actors/content", "cpts/content", "field-guides/content", "breakpoint/content"].flatMap(files).filter((name) => /\.(json|md)$/.test(name))) {
+    for (const id of readFileSync(resolve(ROOT, file), "utf8").match(/\bT[01]\d{3}(?:\.\d{3})?\b/g) || []) assert(techniques[id], `${file}: ${id} is not a current ATT&CK number`);
+  }
+});
+
+test("a replaced ATT&CK number still finds its page", () => {
+  for (const [old, page] of [["T1562.001", "tech-t1562-001"], ["T1070.001", "tech-t1070-001"]]) assert(ids(old)[0] === page, `${old} gave ${ids(old)[0]}`);
 });
 
 console.log(`\nObserver platform tests: ${passed} passed, ${failures.length} failed`);

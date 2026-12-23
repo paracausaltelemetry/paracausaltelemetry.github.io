@@ -1082,7 +1082,7 @@
       "attack": [
         {
           "id": "T1558.003",
-          "name": "Kerberoasting",
+          "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
           "url": "https://attack.mitre.org/techniques/T1558/003/"
         }
       ],
@@ -1463,7 +1463,7 @@
       "attack": [
         {
           "id": "T1059.001",
-          "name": "PowerShell",
+          "name": "Command and Scripting Interpreter: PowerShell",
           "url": "https://attack.mitre.org/techniques/T1059/001/"
         }
       ],
@@ -1563,7 +1563,7 @@
       "attack": [
         {
           "id": "T1543.003",
-          "name": "Windows Service",
+          "name": "Create or Modify System Process: Windows Service",
           "url": "https://attack.mitre.org/techniques/T1543/003/"
         }
       ],
@@ -1645,7 +1645,7 @@
       "attack": [
         {
           "id": "T1543.003",
-          "name": "Windows Service",
+          "name": "Create or Modify System Process: Windows Service",
           "url": "https://attack.mitre.org/techniques/T1543/003/"
         }
       ],
@@ -1743,7 +1743,7 @@
       "attack": [
         {
           "id": "T1053.005",
-          "name": "Scheduled Task",
+          "name": "Scheduled Task/Job: Scheduled Task",
           "url": "https://attack.mitre.org/techniques/T1053/005/"
         }
       ],
@@ -1836,7 +1836,7 @@
       "attack": [
         {
           "id": "T1546.003",
-          "name": "Windows Management Instrumentation Event Subscription",
+          "name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
           "url": "https://attack.mitre.org/techniques/T1546/003/"
         }
       ],
@@ -1924,7 +1924,7 @@
       "attack": [
         {
           "id": "T1021.001",
-          "name": "Remote Desktop Protocol",
+          "name": "Remote Services: Remote Desktop Protocol",
           "url": "https://attack.mitre.org/techniques/T1021/001/"
         }
       ],
@@ -2007,7 +2007,7 @@
       "attack": [
         {
           "id": "T1021.001",
-          "name": "Remote Desktop Protocol",
+          "name": "Remote Services: Remote Desktop Protocol",
           "url": "https://attack.mitre.org/techniques/T1021/001/"
         }
       ],
@@ -2110,7 +2110,7 @@
       "attack": [
         {
           "id": "T1547.001",
-          "name": "Registry Run Keys / Startup Folder",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
           "url": "https://attack.mitre.org/techniques/T1547/001/"
         }
       ],
@@ -2197,7 +2197,7 @@
       "attack": [
         {
           "id": "T1547.004",
-          "name": "Winlogon Helper DLL",
+          "name": "Boot or Logon Autostart Execution: Winlogon Helper DLL",
           "url": "https://attack.mitre.org/techniques/T1547/004/"
         }
       ],
@@ -2290,7 +2290,7 @@
       "attack": [
         {
           "id": "T1543.003",
-          "name": "Windows Service",
+          "name": "Create or Modify System Process: Windows Service",
           "url": "https://attack.mitre.org/techniques/T1543/003/"
         }
       ],
@@ -2379,7 +2379,7 @@
       "attack": [
         {
           "id": "T1546.008",
-          "name": "Accessibility Features",
+          "name": "Event Triggered Execution: Accessibility Features",
           "url": "https://attack.mitre.org/techniques/T1546/008/"
         }
       ],
@@ -2479,7 +2479,7 @@
       "attack": [
         {
           "id": "T1546.003",
-          "name": "WMI Event Subscription",
+          "name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
           "url": "https://attack.mitre.org/techniques/T1546/003/"
         }
       ],
@@ -2608,7 +2608,8 @@
         "Security Log Cleared",
         "Cleared Logs",
         "Audit Log Cleared",
-        "Log Wipe"
+        "Log Wipe",
+        "T1070.001"
       ],
       "keywords": [
         "cleared logs",
@@ -2641,7 +2642,7 @@
       ],
       "severity": "high",
       "summary": "The Security event log was cleared. Because Windows always logs this action (even as the log is wiped), 1102 is a near-guaranteed anti-forensics indicator.",
-      "significance": "T1070.001. Clearing the Security log is a deliberate, high-signal act, very few legitimate operations do it. Treat an unexplained 1102 as active adversary behaviour.",
+      "significance": "T1685.005. Clearing the Security log is a deliberate, high-signal act, very few legitimate operations do it. Treat an unexplained 1102 as active adversary behaviour.",
       "triage": [
         "Identify who cleared it (SubjectUserName) and pivot on SubjectLogonId to the source session.",
         "Establish a legitimate reason, otherwise treat as adversary anti-forensics.",
@@ -2664,9 +2665,9 @@
       ],
       "attack": [
         {
-          "id": "T1070.001",
-          "name": "Clear Windows Event Logs",
-          "url": "https://attack.mitre.org/techniques/T1070/001/"
+          "id": "T1685.005",
+          "name": "Disable or Modify Tools: Clear Windows Event Logs",
+          "url": "https://attack.mitre.org/techniques/T1685/005/"
         }
       ],
       "sources": [
@@ -2689,7 +2690,7 @@
           "1102"
         ],
         "attackIds": [
-          "T1070.001"
+          "T1685.005"
         ],
         "ports": [],
         "filenames": []
@@ -2703,7 +2704,8 @@
       "aliases": [
         "Log Cleared 104",
         "System Log Cleared",
-        "Application Log Cleared"
+        "Application Log Cleared",
+        "T1070.001"
       ],
       "keywords": [
         "cleared logs",
@@ -2735,7 +2737,7 @@
       ],
       "severity": "high",
       "summary": "The 104 counterpart to 1102 for logs other than Security. Attackers clear System, PowerShell, and Sysmon logs to erase execution and service-install evidence.",
-      "significance": "T1070.001. Same anti-forensics weight as 1102 but for the logs that hold execution detail. Clearing the PowerShell/Operational or Sysmon logs is especially telling.",
+      "significance": "T1685.005. Same anti-forensics weight as 1102 but for the logs that hold execution detail. Clearing the PowerShell/Operational or Sysmon logs is especially telling.",
       "triage": [
         "Note which Channel was cleared, it tells you what the attacker wanted to hide.",
         "Attribute via SubjectUserName and correlate to a session.",
@@ -2749,15 +2751,15 @@
       ],
       "attack": [
         {
-          "id": "T1070.001",
-          "name": "Clear Windows Event Logs",
-          "url": "https://attack.mitre.org/techniques/T1070/001/"
+          "id": "T1685.005",
+          "name": "Disable or Modify Tools: Clear Windows Event Logs",
+          "url": "https://attack.mitre.org/techniques/T1685/005/"
         }
       ],
       "sources": [
         {
           "label": "MITRE ATT&CK, Clear Windows Event Logs",
-          "url": "https://attack.mitre.org/techniques/T1070/001/"
+          "url": "https://attack.mitre.org/techniques/T1685/005/"
         }
       ],
       "lastReviewed": "2026-07-12",
@@ -2774,7 +2776,7 @@
           "104"
         ],
         "attackIds": [
-          "T1070.001"
+          "T1685.005"
         ],
         "ports": [],
         "filenames": []
@@ -2787,7 +2789,8 @@
       "title": "4719: System audit policy was changed",
       "aliases": [
         "Audit Policy Changed",
-        "Audit Policy Tampering"
+        "Audit Policy Tampering",
+        "T1562.002"
       ],
       "keywords": [
         "audit policy",
@@ -2822,7 +2825,7 @@
       ],
       "severity": "high",
       "summary": "The audit policy was modified. Attackers disable specific auditing subcategories to go dark before acting, and the disable itself is logged here.",
-      "significance": "T1562.002. A 4719 that removes auditing from a sensitive subcategory, followed by a gap in those events, is a strong evasion sequence.",
+      "significance": "T1685.001. A 4719 that removes auditing from a sensitive subcategory, followed by a gap in those events, is a strong evasion sequence.",
       "triage": [
         "Check which subcategory changed and whether auditing was turned off.",
         "Correlate a disable with a subsequent absence of the expected events.",
@@ -2837,9 +2840,9 @@
       ],
       "attack": [
         {
-          "id": "T1562.002",
-          "name": "Disable Windows Event Logging",
-          "url": "https://attack.mitre.org/techniques/T1562/002/"
+          "id": "T1685.001",
+          "name": "Disable or Modify Tools: Disable or Modify Windows Event Log",
+          "url": "https://attack.mitre.org/techniques/T1685/001/"
         }
       ],
       "sources": [
@@ -2862,7 +2865,7 @@
           "4719"
         ],
         "attackIds": [
-          "T1562.002"
+          "T1685.001"
         ],
         "ports": [],
         "filenames": []
@@ -2967,7 +2970,8 @@
         "Defender Disabled",
         "Antivirus Disabled",
         "Defender Detection",
-        "Windows Defender Events"
+        "Windows Defender Events",
+        "T1562.001"
       ],
       "keywords": [
         "defender",
@@ -3006,7 +3010,7 @@
       ],
       "severity": "high",
       "summary": "The Defender operational events that reveal both real detections (1116/1117) and tampering (5001 disable, 5007 config/exclusion changes).",
-      "significance": "T1562.001. Attackers disable real-time protection (5001) or add path/process exclusions (5007) before dropping tools. A 1116 detection also tells you something already tried to run.",
+      "significance": "T1685. Attackers disable real-time protection (5001) or add path/process exclusions (5007) before dropping tools. A 1116 detection also tells you something already tried to run.",
       "triage": [
         "Alert on 5001 (real-time protection off) and 5007 changes that add exclusions.",
         "Treat new Defender exclusions as suspicious, a favourite way to whitelist a payload directory.",
@@ -3021,9 +3025,9 @@
       ],
       "attack": [
         {
-          "id": "T1562.001",
+          "id": "T1685",
           "name": "Disable or Modify Tools",
-          "url": "https://attack.mitre.org/techniques/T1562/001/"
+          "url": "https://attack.mitre.org/techniques/T1685/"
         }
       ],
       "sources": [
@@ -3046,7 +3050,7 @@
           "5001 / 5007 / 1116 / 1117"
         ],
         "attackIds": [
-          "T1562.001"
+          "T1685"
         ],
         "ports": [],
         "filenames": []
@@ -3308,7 +3312,7 @@
       "attack": [
         {
           "id": "T1003.001",
-          "name": "LSASS Memory",
+          "name": "OS Credential Dumping: LSASS Memory",
           "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
@@ -3404,7 +3408,7 @@
       "attack": [
         {
           "id": "T1547.001",
-          "name": "Registry Run Keys / Startup Folder",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
           "url": "https://attack.mitre.org/techniques/T1547/001/"
         }
       ],
@@ -3496,7 +3500,7 @@
       "attack": [
         {
           "id": "T1071.004",
-          "name": "DNS",
+          "name": "Application Layer Protocol: DNS",
           "url": "https://attack.mitre.org/techniques/T1071/004/"
         }
       ],
@@ -3588,7 +3592,7 @@
       "attack": [
         {
           "id": "T1546.003",
-          "name": "WMI Event Subscription",
+          "name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
           "url": "https://attack.mitre.org/techniques/T1546/003/"
         }
       ],
@@ -4214,7 +4218,7 @@
       "attack": [
         {
           "id": "T1053.005",
-          "name": "Scheduled Task",
+          "name": "Scheduled Task/Job: Scheduled Task",
           "url": "https://attack.mitre.org/techniques/T1053/005/"
         }
       ],
@@ -4296,7 +4300,7 @@
       "attack": [
         {
           "id": "T1547.001",
-          "name": "Registry Run Keys / Startup Folder",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
           "url": "https://attack.mitre.org/techniques/T1547/001/"
         }
       ],
@@ -4402,7 +4406,8 @@
       "title": "1100: The event logging service was shut down",
       "aliases": [
         "Event Log Service Shutdown",
-        "Logging Stopped"
+        "Logging Stopped",
+        "T1562.002"
       ],
       "keywords": [
         "1100",
@@ -4429,7 +4434,7 @@
       ],
       "severity": "medium",
       "summary": "The Windows Event Log service stopped. Expected during a clean shutdown, but a 1100 with no corresponding reboot can mean an attacker stopped logging to go dark.",
-      "significance": "T1562.002. A mid-session 1100 (no shutdown) is an evasion signal, often paired with a subsequent gap in events and, later, a 1102/104 clear.",
+      "significance": "T1685.001. A mid-session 1100 (no shutdown) is an evasion signal, often paired with a subsequent gap in events and, later, a 1102/104 clear.",
       "triage": [
         "Correlate 1100 with actual shutdown/reboot events (6006/6008, System log).",
         "A 1100 without a reboot is suspicious, look for the activity it was meant to hide.",
@@ -4444,9 +4449,9 @@
       ],
       "attack": [
         {
-          "id": "T1562.002",
-          "name": "Disable Windows Event Logging",
-          "url": "https://attack.mitre.org/techniques/T1562/002/"
+          "id": "T1685.001",
+          "name": "Disable or Modify Tools: Disable or Modify Windows Event Log",
+          "url": "https://attack.mitre.org/techniques/T1685/001/"
         }
       ],
       "sources": [
@@ -4469,7 +4474,7 @@
           "1100"
         ],
         "attackIds": [
-          "T1562.002"
+          "T1685.001"
         ],
         "ports": [],
         "filenames": []
@@ -4538,7 +4543,7 @@
       "attack": [
         {
           "id": "T1003.001",
-          "name": "LSASS Memory",
+          "name": "OS Credential Dumping: LSASS Memory",
           "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
@@ -4707,7 +4712,7 @@
       "attack": [
         {
           "id": "T1110.001",
-          "name": "Password Guessing",
+          "name": "Brute Force: Password Guessing",
           "url": "https://attack.mitre.org/techniques/T1110/001/"
         }
       ],
@@ -4790,7 +4795,7 @@
       "attack": [
         {
           "id": "T1110.003",
-          "name": "Password Spraying",
+          "name": "Brute Force: Password Spraying",
           "url": "https://attack.mitre.org/techniques/T1110/003/"
         }
       ],
@@ -4863,7 +4868,7 @@
       "attack": [
         {
           "id": "T1110.004",
-          "name": "Credential Stuffing",
+          "name": "Brute Force: Credential Stuffing",
           "url": "https://attack.mitre.org/techniques/T1110/004/"
         }
       ],
@@ -5101,7 +5106,7 @@
       "attack": [
         {
           "id": "T1059.001",
-          "name": "PowerShell",
+          "name": "Command and Scripting Interpreter: PowerShell",
           "url": "https://attack.mitre.org/techniques/T1059/001/"
         }
       ],
@@ -5252,7 +5257,7 @@
       "attack": [
         {
           "id": "T1053.005",
-          "name": "Scheduled Task",
+          "name": "Scheduled Task/Job: Scheduled Task",
           "url": "https://attack.mitre.org/techniques/T1053/005/"
         }
       ],
@@ -5328,7 +5333,7 @@
       "attack": [
         {
           "id": "T1547.001",
-          "name": "Registry Run Keys / Startup Folder",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
           "url": "https://attack.mitre.org/techniques/T1547/001/"
         }
       ],
@@ -5405,7 +5410,7 @@
       "attack": [
         {
           "id": "T1543.003",
-          "name": "Windows Service",
+          "name": "Create or Modify System Process: Windows Service",
           "url": "https://attack.mitre.org/techniques/T1543/003/"
         }
       ],
@@ -5481,7 +5486,7 @@
       "attack": [
         {
           "id": "T1569.002",
-          "name": "Service Execution",
+          "name": "System Services: Service Execution",
           "url": "https://attack.mitre.org/techniques/T1569/002/"
         }
       ],
@@ -5557,7 +5562,7 @@
       "attack": [
         {
           "id": "T1021.001",
-          "name": "Remote Desktop Protocol",
+          "name": "Remote Services: Remote Desktop Protocol",
           "url": "https://attack.mitre.org/techniques/T1021/001/"
         }
       ],
@@ -5635,7 +5640,7 @@
       "attack": [
         {
           "id": "T1021.002",
-          "name": "SMB/Windows Admin Shares",
+          "name": "Remote Services: SMB/Windows Admin Shares",
           "url": "https://attack.mitre.org/techniques/T1021/002/"
         }
       ],
@@ -5711,7 +5716,7 @@
       "attack": [
         {
           "id": "T1546.003",
-          "name": "WMI Event Subscription",
+          "name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
           "url": "https://attack.mitre.org/techniques/T1546/003/"
         }
       ],
@@ -5788,7 +5793,7 @@
       "attack": [
         {
           "id": "T1546.008",
-          "name": "Accessibility Features",
+          "name": "Event Triggered Execution: Accessibility Features",
           "url": "https://attack.mitre.org/techniques/T1546/008/"
         }
       ],
@@ -5974,11 +5979,12 @@
       "id": "tech-t1070-001",
       "kind": "technique",
       "platform": "windows",
-      "title": "T1070.001: Clear Windows Event Logs",
+      "title": "T1685.005: Clear Windows Event Logs",
       "aliases": [
         "Clear Event Logs",
         "Log Clearing",
-        "Indicator Removal"
+        "Indicator Removal",
+        "T1070.001"
       ],
       "keywords": [
         "clear event logs",
@@ -5987,7 +5993,8 @@
         "1102",
         "104",
         "wevtutil cl",
-        "anti-forensics"
+        "anti-forensics",
+        "t1685.005"
       ],
       "categories": [
         "defense-evasion"
@@ -6018,15 +6025,15 @@
       ],
       "attack": [
         {
-          "id": "T1070.001",
-          "name": "Clear Windows Event Logs",
-          "url": "https://attack.mitre.org/techniques/T1070/001/"
+          "id": "T1685.005",
+          "name": "Disable or Modify Tools: Clear Windows Event Logs",
+          "url": "https://attack.mitre.org/techniques/T1685/005/"
         }
       ],
       "sources": [
         {
-          "label": "MITRE ATT&CK, T1070.001",
-          "url": "https://attack.mitre.org/techniques/T1070/001/"
+          "label": "MITRE ATT&CK, T1685.005",
+          "url": "https://attack.mitre.org/techniques/T1685/005/"
         }
       ],
       "lastReviewed": "2026-07-12",
@@ -6041,7 +6048,7 @@
       "identifiers": {
         "eventIds": [],
         "attackIds": [
-          "T1070.001"
+          "T1685.005"
         ],
         "ports": [],
         "filenames": []
@@ -6051,11 +6058,12 @@
       "id": "tech-t1562-001",
       "kind": "technique",
       "platform": "windows",
-      "title": "T1562.001: Disable or Modify Tools",
+      "title": "T1685: Disable or Modify Tools",
       "aliases": [
         "Disable Security Tools",
         "Impair Defenses",
-        "Disable Defender"
+        "Disable Defender",
+        "T1562.001"
       ],
       "keywords": [
         "disable defender",
@@ -6063,7 +6071,8 @@
         "impair defenses",
         "antivirus disabled",
         "exclusions",
-        "tamper protection"
+        "tamper protection",
+        "t1685"
       ],
       "categories": [
         "defense-evasion"
@@ -6093,15 +6102,15 @@
       ],
       "attack": [
         {
-          "id": "T1562.001",
+          "id": "T1685",
           "name": "Disable or Modify Tools",
-          "url": "https://attack.mitre.org/techniques/T1562/001/"
+          "url": "https://attack.mitre.org/techniques/T1685/"
         }
       ],
       "sources": [
         {
-          "label": "MITRE ATT&CK, T1562.001",
-          "url": "https://attack.mitre.org/techniques/T1562/001/"
+          "label": "MITRE ATT&CK, T1685",
+          "url": "https://attack.mitre.org/techniques/T1685/"
         }
       ],
       "lastReviewed": "2026-07-12",
@@ -6116,7 +6125,7 @@
       "identifiers": {
         "eventIds": [],
         "attackIds": [
-          "T1562.001"
+          "T1685"
         ],
         "ports": [],
         "filenames": []
@@ -6126,11 +6135,12 @@
       "id": "tech-t1562-002",
       "kind": "technique",
       "platform": "windows",
-      "title": "T1562.002: Disable Windows Event Logging",
+      "title": "T1685.001: Disable or Modify Windows Event Log",
       "aliases": [
         "Disable Event Logging",
         "Stop Logging",
-        "Impair Defenses Logging"
+        "Impair Defenses Logging",
+        "T1562.002"
       ],
       "keywords": [
         "disable event logging",
@@ -6139,7 +6149,8 @@
         "stop event log",
         "1100",
         "4719",
-        "defense evasion"
+        "defense evasion",
+        "t1685.001"
       ],
       "categories": [
         "defense-evasion"
@@ -6170,15 +6181,15 @@
       ],
       "attack": [
         {
-          "id": "T1562.002",
-          "name": "Disable Windows Event Logging",
-          "url": "https://attack.mitre.org/techniques/T1562/002/"
+          "id": "T1685.001",
+          "name": "Disable or Modify Tools: Disable or Modify Windows Event Log",
+          "url": "https://attack.mitre.org/techniques/T1685/001/"
         }
       ],
       "sources": [
         {
-          "label": "MITRE ATT&CK, T1562.002",
-          "url": "https://attack.mitre.org/techniques/T1562/002/"
+          "label": "MITRE ATT&CK, T1685.001",
+          "url": "https://attack.mitre.org/techniques/T1685/001/"
         }
       ],
       "lastReviewed": "2026-07-12",
@@ -6193,7 +6204,7 @@
       "identifiers": {
         "eventIds": [],
         "attackIds": [
-          "T1562.002"
+          "T1685.001"
         ],
         "ports": [],
         "filenames": []
@@ -6245,7 +6256,7 @@
       "attack": [
         {
           "id": "T1558.003",
-          "name": "Kerberoasting",
+          "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
           "url": "https://attack.mitre.org/techniques/T1558/003/"
         }
       ],
@@ -6474,7 +6485,7 @@
       "attack": [
         {
           "id": "T1071.004",
-          "name": "DNS",
+          "name": "Application Layer Protocol: DNS",
           "url": "https://attack.mitre.org/techniques/T1071/004/"
         }
       ],
@@ -6710,7 +6721,7 @@
       "attack": [
         {
           "id": "T1059.001",
-          "name": "PowerShell",
+          "name": "Command and Scripting Interpreter: PowerShell",
           "url": "https://attack.mitre.org/techniques/T1059/001/"
         }
       ],
@@ -6837,7 +6848,8 @@
         "Sysmon Image Loaded",
         "Sysmon EventID 7",
         "DLL Load",
-        "Unsigned DLL"
+        "Unsigned DLL",
+        "T1574.002"
       ],
       "keywords": [
         "sysmon",
@@ -6871,7 +6883,7 @@
         }
       ],
       "severity": "medium",
-      "summary": "Records DLLs and modules loaded by processes. Scoped well, it catches DLL search-order hijacking and side-loading (T1574.002).",
+      "summary": "Records DLLs and modules loaded by processes. Scoped well, it catches DLL search-order hijacking and side-loading (T1574.001).",
       "significance": "Attackers drop a malicious DLL next to a signed executable so the trusted process loads it (side-loading). Unsigned modules from temp/user paths loaded by trusted binaries are the tell.",
       "triage": [
         "Flag unsigned ImageLoaded modules loaded by signed, trusted processes.",
@@ -6886,9 +6898,9 @@
       ],
       "attack": [
         {
-          "id": "T1574.002",
-          "name": "DLL Side-Loading",
-          "url": "https://attack.mitre.org/techniques/T1574/002/"
+          "id": "T1574.001",
+          "name": "Hijack Execution Flow: DLL",
+          "url": "https://attack.mitre.org/techniques/T1574/001/"
         }
       ],
       "sources": [
@@ -6911,7 +6923,7 @@
           "7"
         ],
         "attackIds": [
-          "T1574.002"
+          "T1574.001"
         ],
         "ports": [],
         "filenames": []
@@ -6977,7 +6989,7 @@
       "attack": [
         {
           "id": "T1564.004",
-          "name": "NTFS File Attributes",
+          "name": "Hide Artifacts: NTFS File Attributes",
           "url": "https://attack.mitre.org/techniques/T1564/004/"
         }
       ],
@@ -7159,7 +7171,7 @@
       "attack": [
         {
           "id": "T1021.002",
-          "name": "SMB/Windows Admin Shares",
+          "name": "Remote Services: SMB/Windows Admin Shares",
           "url": "https://attack.mitre.org/techniques/T1021/002/"
         }
       ],
@@ -7245,7 +7257,7 @@
       "attack": [
         {
           "id": "T1003.006",
-          "name": "DCSync",
+          "name": "OS Credential Dumping: DCSync",
           "url": "https://attack.mitre.org/techniques/T1003/006/"
         }
       ],
@@ -7331,7 +7343,7 @@
       "attack": [
         {
           "id": "T1546.010",
-          "name": "AppInit DLLs",
+          "name": "Event Triggered Execution: AppInit DLLs",
           "url": "https://attack.mitre.org/techniques/T1546/010/"
         }
       ],
@@ -7416,7 +7428,7 @@
       "attack": [
         {
           "id": "T1546.015",
-          "name": "Component Object Model Hijacking",
+          "name": "Event Triggered Execution: Component Object Model Hijacking",
           "url": "https://attack.mitre.org/techniques/T1546/015/"
         }
       ],
@@ -7501,7 +7513,7 @@
       "attack": [
         {
           "id": "T1547.005",
-          "name": "Security Support Provider",
+          "name": "Boot or Logon Autostart Execution: Security Support Provider",
           "url": "https://attack.mitre.org/techniques/T1547/005/"
         }
       ],
@@ -8060,7 +8072,7 @@
       "attack": [
         {
           "id": "T1558.001",
-          "name": "Golden Ticket",
+          "name": "Steal or Forge Kerberos Tickets: Golden Ticket",
           "url": "https://attack.mitre.org/techniques/T1558/001/"
         }
       ],

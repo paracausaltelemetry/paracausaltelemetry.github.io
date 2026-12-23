@@ -3,12 +3,12 @@
   "id": "actor-cyberav3ngers",
   "slug": "cyberav3ngers",
   "name": "CyberAv3ngers",
-  "summary": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, most visibly the 2023 Unitronics PLC/HMI campaign.",
+  "summary": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, best known for the 2023 Unitronics campaign. MITRE now links it to the 2026 attacks on US water systems, although other sources disagree.",
   "distribution": "TLP:CLEAR",
   "status": "active",
   "actorType": "State-sponsored OT threat group",
   "primaryFocus": "Internet-exposed operational technology and critical infrastructure",
-  "lastReviewed": "2026-07-16",
+  "lastReviewed": "2026-12-23",
   "overallConfidence": "high",
   "stateAffiliation": {
     "state": "Iran",
@@ -36,6 +36,14 @@
       "sourceIds": [
         "cisa-aa23-335a",
         "mitre-g1027"
+      ]
+    },
+    {
+      "label": "Latest reported activity",
+      "value": "2026",
+      "qualification": "Unit 42 follows the group's servers from February 2025 to August 2026.",
+      "sourceIds": [
+        "unit42-2026"
       ]
     }
   ],
@@ -85,6 +93,29 @@
         "mitre-g1027",
         "cisa-aa23-335a"
       ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Storm-0784",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "One of the other names CISA and Unit 42 give for the group.",
+      "confidence": "high",
+      "sourceIds": [
+        "cisa-aa26-097a",
+        "unit42-2026"
+      ]
+    },
+    {
+      "provider": "Palo Alto Networks Unit 42",
+      "name": "TGR-STA-1128",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Unit 42's name for the group in its November 2026 report on water and energy targets.",
+      "confidence": "high",
+      "sourceIds": [
+        "unit42-2026"
+      ]
     }
   ],
   "assessment": [
@@ -110,6 +141,24 @@
       "sourceIds": [
         "claroty-iocontrol",
         "dragos-bauxite"
+      ]
+    },
+    {
+      "text": "The method has moved from defacing screens to changing how a plant runs. In 2026, actors used the makers' own programming software to alter control and safety logic, with no custom malware needed.",
+      "confidence": "high",
+      "sourceIds": [
+        "cisa-aa26-097a",
+        "unit42-2026"
+      ]
+    },
+    {
+      "text": "Who is behind the 2026 attacks is not settled. MITRE and Unit 42 name CyberAv3ngers. CISA says only that the actors are Iranian-affiliated. Dragos tracks the July attacks on water utilities as STRUVITE and has found no confirmed link.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mitre-g1027",
+        "unit42-2026",
+        "cisa-aa26-097a",
+        "dragos-struvite"
       ]
     }
   ],
@@ -171,6 +220,12 @@
         "sourceIds": [
           "dragos-bauxite"
         ]
+      },
+      {
+        "name": "Government services and facilities",
+        "sourceIds": [
+          "cisa-aa26-097a"
+        ]
       }
     ],
     "technologies": [
@@ -192,6 +247,18 @@
         "sourceIds": [
           "claroty-iocontrol",
           "dragos-bauxite"
+        ]
+      },
+      {
+        "name": "Rockwell Automation CompactLogix and Micro850 PLCs",
+        "sourceIds": [
+          "cisa-aa26-097a"
+        ]
+      },
+      {
+        "name": "Schneider Electric Modicon M340 and Siemens S7-1200 PLCs",
+        "sourceIds": [
+          "cisa-aa26-097a"
         ]
       }
     ]
@@ -236,6 +303,32 @@
         "claroty-iocontrol",
         "dragos-bauxite"
       ]
+    },
+    {
+      "id": "exposed-plcs-2026",
+      "name": "Exposed controllers across US infrastructure",
+      "period": "February 2025 - August 2026",
+      "scope": "Iranian-affiliated actors; Unit 42 names CyberAv3ngers",
+      "summary": "Actors reached internet-facing Rockwell Automation, Schneider Electric and Siemens controllers with the makers' own software. They copied project files, then changed control logic and operator displays. Unit 42 traces about 18 months of preparation, scanning and attacks.",
+      "impact": "Disruption at government, water and energy sites, with financial loss in a few cases. At one victim the changes switched off shutdown and alarm logic.",
+      "confidence": "high",
+      "sourceIds": [
+        "cisa-aa26-097a",
+        "unit42-2026"
+      ]
+    },
+    {
+      "id": "water-lockouts-2026",
+      "name": "Water utility lockouts",
+      "period": "July 2026",
+      "scope": "Attribution disputed",
+      "summary": "Attackers changed the addresses and passwords of exposed controllers, so operators could not reach them. MITRE credits CyberAv3ngers. Dragos calls the group STRUVITE and has found no confirmed link to CyberAv3ngers.",
+      "impact": "MITRE records incidents in at least seven US states, with lost water pressure and flooding. Dragos counts nearly 2,000 locked controllers at more than 100 US water utilities, then a second wave that used malware named TURNTAG.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mitre-g1027",
+        "dragos-struvite"
+      ]
     }
   ],
   "capabilities": [
@@ -257,6 +350,16 @@
       "sourceIds": [
         "cisa-aa23-335a",
         "mitre-g1027"
+      ]
+    },
+    {
+      "name": "Change control and safety logic with legitimate tools",
+      "description": "Use the makers' own engineering software to upload project files, alter them and download them again, including the logic that shuts a process down or raises an alarm.",
+      "scope": "2026 activity",
+      "confidence": "high",
+      "sourceIds": [
+        "cisa-aa26-097a",
+        "unit42-2026"
       ]
     },
     {
@@ -297,7 +400,7 @@
       {
         "id": "T1078.001",
         "name": "Valid Accounts: Default Accounts",
-        "tactic": "Defense Evasion / Persistence / Initial Access",
+        "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth",
         "behaviour": "Default Unitronics password 1111 and absent authentication enabled access.",
         "scope": "Government-attributed Unitronics activity",
         "confidence": "high",
@@ -384,12 +487,131 @@
         "sourceIds": [
           "mitre-g1027"
         ]
+      },
+      {
+        "id": "T0885",
+        "name": "Commonly Used Port",
+        "tactic": "Command and Control",
+        "behaviour": "Traffic used the controllers' usual ports: 44818, 2222, 102 and 502, with SSH on 22 for modems.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027",
+          "cisa-aa26-097a"
+        ]
+      },
+      {
+        "id": "T0845",
+        "name": "Program Upload",
+        "tactic": "Collection",
+        "behaviour": "Project files were copied out of victims' controllers.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027",
+          "cisa-aa26-097a"
+        ]
+      },
+      {
+        "id": "T0843",
+        "name": "Program Download",
+        "tactic": "Lateral Movement",
+        "behaviour": "Changed project files were pushed to controllers with the makers' own software.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027",
+          "cisa-aa26-097a"
+        ]
+      },
+      {
+        "id": "T0889",
+        "name": "Modify Program",
+        "tactic": "Persistence",
+        "behaviour": "Control logic, including add-on instructions, was altered inside project files.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027",
+          "cisa-aa26-097a"
+        ]
+      },
+      {
+        "id": "T0838",
+        "name": "Modify Alarm Settings",
+        "tactic": "Inhibit Response Function",
+        "behaviour": "Alarm and shutdown logic was changed so that operators would not be warned.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027",
+          "cisa-aa26-097a"
+        ]
+      },
+      {
+        "id": "T0892",
+        "name": "Change Credential",
+        "tactic": "Inhibit Response Function",
+        "behaviour": "Controller passwords were changed to lock operators out.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027"
+        ]
+      },
+      {
+        "id": "T1692.001",
+        "name": "Unauthorized Message: Command Message",
+        "tactic": "Impair Process Control / Evasion",
+        "behaviour": "Commands were sent to controllers through legitimate programming and maintenance software.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027"
+        ]
+      },
+      {
+        "id": "T0827",
+        "name": "Loss of Control",
+        "tactic": "Impact",
+        "behaviour": "Operators lost control when logic, displays and passwords were changed.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027"
+        ]
+      },
+      {
+        "id": "T0880",
+        "name": "Loss of Safety",
+        "tactic": "Impact",
+        "behaviour": "Changes to shutdown and alarm logic could let a process become unsafe without warning.",
+        "scope": "2026 campaign, as MITRE attributes it",
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-g1027"
+        ]
       }
     ]
   },
   "indicatorNotice": "Indicators associated with the 2024 IOCONTROL reporting are historical and may now be reassigned, sinkholed or benign. Use them only with source date, enrichment and behavioural context.",
   "indicators": [],
   "defensivePriorities": [
+    {
+      "name": "Close controller ports to the internet",
+      "description": "Block Unitronics PCOM on 20256, EtherNet/IP on 44818 and 2222, S7 on 102 and Modbus on 502 at the edge. Then check cellular modems, which often sit outside the firewall.",
+      "sourceIds": [
+        "cisa-aa23-335a",
+        "cisa-aa26-097a"
+      ]
+    },
+    {
+      "name": "Compare running logic with a trusted copy",
+      "description": "Keep project files offline, set mode switches to run, and check add-on instructions, alarms and shutdown logic for changes nobody planned.",
+      "sourceIds": [
+        "cisa-aa26-097a"
+      ]
+    },
     {
       "name": "Remove direct internet exposure",
       "description": "Inventory and isolate internet-reachable PLCs, HMIs, cellular gateways and embedded management interfaces.",
@@ -428,7 +650,7 @@
       "title": "CyberAv3ngers, Group G1027",
       "url": "https://attack.mitre.org/groups/G1027/",
       "published": "2024-03-25",
-      "updated": "2024-04-10",
+      "updated": "2026-10-07",
       "type": "knowledge base"
     },
     {
@@ -462,6 +684,31 @@
       "title": "Inside a New OT/IoT Cyberweapon: IOCONTROL",
       "url": "https://web-assets.claroty.com/resource-downloads/team82_iocontrol.pdf",
       "published": "2024-12-11",
+      "type": "malware research"
+    },
+    {
+      "id": "cisa-aa26-097a",
+      "publisher": "CISA and partner agencies",
+      "title": "Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
+      "published": "2026-04-07",
+      "updated": "2026-07-22",
+      "type": "government advisory"
+    },
+    {
+      "id": "unit42-2026",
+      "publisher": "Palo Alto Networks Unit 42",
+      "title": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
+      "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
+      "published": "2026-11-30",
+      "type": "threat research"
+    },
+    {
+      "id": "dragos-struvite",
+      "publisher": "Dragos",
+      "title": "TURNTAG ICS malware and the STRUVITE threat group",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite",
+      "published": "2026-12-09",
       "type": "malware research"
     }
   ],

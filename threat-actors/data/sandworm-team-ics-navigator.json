@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "ics-attack",
-  "description": "Review-dated ics ATT&CK layer for Sandworm Team. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-07-19.",
+  "description": "Review-dated ics ATT&CK layer for Sandworm Team. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-23.",
   "filters": {
     "platforms": []
   },
@@ -37,7 +37,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -57,12 +57,12 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
     {
-      "techniqueID": "T0805",
+      "techniqueID": "T1695.001",
       "color": "#09bac9",
       "comment": "Firmware on serial-to-Ethernet converters was overwritten to sever downstream communications. Scope: 2015 Ukraine campaign. Sources: MITRE ATT&CK.",
       "enabled": true,
@@ -77,12 +77,12 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
     {
-      "techniqueID": "T0853",
+      "techniqueID": "T0894",
       "color": "#09bac9",
       "comment": "A native MicroSCADA utility ran attacker-supplied SCIL commands from an ISO mounted on the hosting hypervisor, achieving process impact without custom ICS malware. Scope: October 2022 Ukraine campaign. Sources: Mandiant / Google Cloud.",
       "enabled": true,
@@ -97,12 +97,12 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
     {
-      "techniqueID": "T0812",
+      "techniqueID": "T0859",
       "color": "#dcbb50",
       "comment": "Weak boundaries between enterprise and control identity, including shared domain accounts and flat segmentation, eased the pivot into process networks. Scope: Ukraine electric-power campaigns. Sources: Joe Slowik, Dragos (VB2018), CISA and partner agencies.",
       "enabled": true,
@@ -117,7 +117,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -137,12 +137,12 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
     {
-      "techniqueID": "T0855",
+      "techniqueID": "T1692.001",
       "color": "#09bac9",
       "comment": "Protocol-valid commands were issued to electric substation equipment. Scope: Ukraine electric-power campaigns. Sources: MITRE ATT&CK, ESET Research.",
       "enabled": true,
@@ -157,7 +157,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -177,7 +177,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -197,7 +197,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -217,7 +217,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     },
@@ -237,7 +237,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-19"
+          "value": "2026-12-23"
         }
       ]
     }
@@ -275,6 +275,18 @@
     }
   ],
   "links": [
+    {
+      "label": "CERT Polska",
+      "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/"
+    },
+    {
+      "label": "ESET Research",
+      "url": "https://eset.com/blog/en/research/eset-research-sandworm-cyberattack-poland-power-grid-late-2025/"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/blog/poland-power-grid-attack-electrum-targets-distributed-energy-2025"
+    },
     {
       "label": "MITRE ATT&CK",
       "url": "https://attack.mitre.org/groups/G0034/"

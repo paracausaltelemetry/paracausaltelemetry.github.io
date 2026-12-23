@@ -77,11 +77,11 @@
         "ports": [
           {
             "id": "port-135",
-            "title": "Port 135: RPC/DCOM Endpoint Mapper"
+            "title": "Port 135: RPC endpoint mapper"
           },
           {
             "id": "port-443",
-            "title": "Port 443: HTTPS/TLS, Encrypted DNS"
+            "title": "Port 443: HTTPS"
           },
           {
             "id": "port-445",
@@ -89,7 +89,7 @@
           },
           {
             "id": "port-49152-65535",
-            "title": "Port 49152-65535: RPC/DCOM Endpoint Mapper"
+            "title": "Port 49152-65535: Windows dynamic RPC"
           },
           {
             "id": "port-80",
@@ -200,7 +200,7 @@
         "ports": [
           {
             "id": "port-443",
-            "title": "Port 443: HTTPS/TLS, Encrypted DNS"
+            "title": "Port 443: HTTPS"
           }
         ],
         "attacks": [
@@ -382,15 +382,15 @@
         "ports": [
           {
             "id": "port-15672",
-            "title": "Port 15672: AMQP/RabbitMQ"
+            "title": "Port 15672: RabbitMQ management"
           },
           {
             "id": "port-5671",
-            "title": "Port 5671: AMQP/RabbitMQ"
+            "title": "Port 5671: RabbitMQ over TLS"
           },
           {
             "id": "port-5672",
-            "title": "Port 5672: AMQP/RabbitMQ"
+            "title": "Port 5672: RabbitMQ"
           }
         ],
         "attacks": [],
@@ -483,7 +483,7 @@
         "ports": [
           {
             "id": "port-9042",
-            "title": "Port 9042: Apache Cassandra CQL"
+            "title": "Port 9042: Cassandra"
           }
         ],
         "attacks": [],
@@ -582,7 +582,7 @@
         "ports": [
           {
             "id": "port-9092",
-            "title": "Port 9092: Apache Kafka broker"
+            "title": "Port 9092: Apache Kafka"
           }
         ],
         "attacks": [],
@@ -685,15 +685,15 @@
         "ports": [
           {
             "id": "port-2181",
-            "title": "Port 2181: Apache ZooKeeper client"
+            "title": "Port 2181: Apache ZooKeeper"
           },
           {
             "id": "port-2888",
-            "title": "Port 2888: Apache ZooKeeper quorum"
+            "title": "Port 2888: ZooKeeper followers"
           },
           {
             "id": "port-3888",
-            "title": "Port 3888: Apache ZooKeeper leader election"
+            "title": "Port 3888: ZooKeeper elections"
           }
         ],
         "attacks": [],
@@ -997,7 +997,7 @@
         "ports": [
           {
             "id": "port-47808",
-            "title": "Port 47808: BACnet/IP"
+            "title": "Port 47808: BACnet"
           }
         ],
         "attacks": [],
@@ -1202,19 +1202,19 @@
         "ports": [
           {
             "id": "port-8300",
-            "title": "Port 8300: Consul server RPC"
+            "title": "Port 8300: Consul servers"
           },
           {
             "id": "port-8301",
-            "title": "Port 8301: Consul LAN gossip"
+            "title": "Port 8301: Consul gossip, local"
           },
           {
             "id": "port-8302",
-            "title": "Port 8302: Consul WAN gossip"
+            "title": "Port 8302: Consul gossip between sites"
           },
           {
             "id": "port-8500",
-            "title": "Port 8500: Consul HTTP API"
+            "title": "Port 8500: Consul API and page"
           },
           {
             "id": "port-8600",
@@ -1433,19 +1433,19 @@
         "ports": [
           {
             "id": "port-546",
-            "title": "Port 546: DHCP"
+            "title": "Port 546: DHCPv6 client"
           },
           {
             "id": "port-547",
-            "title": "Port 547: DHCP"
+            "title": "Port 547: DHCPv6 server"
           },
           {
             "id": "port-67",
-            "title": "Port 67: DHCP"
+            "title": "Port 67: DHCP server"
           },
           {
             "id": "port-68",
-            "title": "Port 68: DHCP"
+            "title": "Port 68: DHCP client"
           }
         ],
         "attacks": [
@@ -2102,11 +2102,11 @@
         "ports": [
           {
             "id": "port-2375",
-            "title": "Port 2375: Docker Engine API"
+            "title": "Port 2375: Docker without a password"
           },
           {
             "id": "port-2376",
-            "title": "Port 2376: Docker Engine API"
+            "title": "Port 2376: Docker with TLS"
           }
         ],
         "attacks": [
@@ -2231,11 +2231,11 @@
         "ports": [
           {
             "id": "port-443",
-            "title": "Port 443: HTTPS/TLS, Encrypted DNS"
+            "title": "Port 443: HTTPS"
           },
           {
             "id": "port-5000",
-            "title": "Port 5000: Docker Registry"
+            "title": "Port 5000: Web apps and Docker registry"
           }
         ],
         "attacks": [
@@ -2346,11 +2346,11 @@
           },
           {
             "id": "port-4789",
-            "title": "Port 4789: VXLAN and Docker overlay traffic"
+            "title": "Port 4789: VXLAN"
           },
           {
             "id": "port-7946",
-            "title": "Port 7946: Docker Swarm node communication"
+            "title": "Port 7946: Docker Swarm gossip"
           }
         ],
         "attacks": [
@@ -2467,7 +2467,7 @@
           },
           {
             "id": "port-9300",
-            "title": "Port 9300: Elasticsearch"
+            "title": "Port 9300: Elasticsearch nodes"
           }
         ],
         "attacks": [],
@@ -2555,11 +2555,11 @@
         "ports": [
           {
             "id": "port-443",
-            "title": "Port 443: HTTPS/TLS, Encrypted DNS"
+            "title": "Port 443: HTTPS"
           },
           {
             "id": "port-853",
-            "title": "Port 853: Encrypted DNS"
+            "title": "Port 853: DNS over TLS"
           }
         ],
         "attacks": [],
@@ -2668,7 +2668,7 @@
           },
           {
             "id": "port-2380",
-            "title": "Port 2380: etcd"
+            "title": "Port 2380: etcd members"
           }
         ],
         "attacks": [
@@ -2769,7 +2769,7 @@
         "ports": [
           {
             "id": "port-2222",
-            "title": "Port 2222: EtherNet/IP"
+            "title": "Port 2222: EtherNet/IP and second SSH"
           },
           {
             "id": "port-44818",
@@ -2861,7 +2861,7 @@
         "ports": [
           {
             "id": "port-20",
-            "title": "Port 20: FTP"
+            "title": "Port 20: FTP data"
           },
           {
             "id": "port-21",
@@ -2953,7 +2953,7 @@
         "ports": [
           {
             "id": "port-989",
-            "title": "Port 989: FTPS"
+            "title": "Port 989: FTPS data"
           },
           {
             "id": "port-990",
@@ -3045,7 +3045,7 @@
         "ports": [
           {
             "id": "port-9418",
-            "title": "Port 9418: Git protocol"
+            "title": "Port 9418: Git"
           }
         ],
         "attacks": [],
@@ -3134,11 +3134,11 @@
         "ports": [
           {
             "id": "port-3268",
-            "title": "Port 3268: Global Catalog"
+            "title": "Port 3268: Global catalogue"
           },
           {
             "id": "port-3269",
-            "title": "Port 3269: Global Catalog"
+            "title": "Port 3269: Global catalogue over TLS"
           }
         ],
         "attacks": [
@@ -3357,11 +3357,11 @@
         "ports": [
           {
             "id": "port-8200",
-            "title": "Port 8200: HashiCorp Vault API"
+            "title": "Port 8200: HashiCorp Vault"
           },
           {
             "id": "port-8201",
-            "title": "Port 8201: HashiCorp Vault cluster"
+            "title": "Port 8201: Vault cluster traffic"
           }
         ],
         "attacks": [
@@ -3463,11 +3463,11 @@
         "ports": [
           {
             "id": "port-3128",
-            "title": "Port 3128: HTTP proxy"
+            "title": "Port 3128: Web proxy (Squid)"
           },
           {
             "id": "port-8080",
-            "title": "Port 8080: HTTP, HTTP proxy"
+            "title": "Port 8080: Web apps and proxies"
           }
         ],
         "attacks": [
@@ -3616,7 +3616,7 @@
           },
           {
             "id": "port-8080",
-            "title": "Port 8080: HTTP, HTTP proxy"
+            "title": "Port 8080: Web apps and proxies"
           }
         ],
         "attacks": [
@@ -3793,7 +3793,7 @@
         "ports": [
           {
             "id": "port-443",
-            "title": "Port 443: HTTPS/TLS, Encrypted DNS"
+            "title": "Port 443: HTTPS"
           }
         ],
         "attacks": [
@@ -4076,7 +4076,7 @@
         "ports": [
           {
             "id": "port-4500",
-            "title": "Port 4500: IKE/IPsec"
+            "title": "Port 4500: IPsec behind NAT"
           },
           {
             "id": "port-500",
@@ -4186,7 +4186,7 @@
           },
           {
             "id": "port-993",
-            "title": "Port 993: IMAP"
+            "title": "Port 993: IMAPS"
           }
         ],
         "attacks": [
@@ -4486,7 +4486,7 @@
         "ports": [
           {
             "id": "port-464",
-            "title": "Port 464: Kerberos"
+            "title": "Port 464: Kerberos password change"
           },
           {
             "id": "port-88",
@@ -4783,7 +4783,7 @@
         "ports": [
           {
             "id": "port-10250",
-            "title": "Port 10250: kubelet"
+            "title": "Port 10250: Kubelet"
           }
         ],
         "attacks": [
@@ -4897,7 +4897,7 @@
         "ports": [
           {
             "id": "port-10256",
-            "title": "Port 10256: Kubernetes kube-proxy"
+            "title": "Port 10256: Kubernetes kube-proxy health"
           },
           {
             "id": "port-10257",
@@ -4909,7 +4909,7 @@
           },
           {
             "id": "port-30000-32767",
-            "title": "Port 30000-32767: Kubernetes NodePort services"
+            "title": "Port 30000-32767: Kubernetes NodePort"
           },
           {
             "id": "port-6443",
@@ -5131,7 +5131,7 @@
           },
           {
             "id": "port-636",
-            "title": "Port 636: LDAP"
+            "title": "Port 636: LDAPS"
           }
         ],
         "attacks": [
@@ -5564,7 +5564,7 @@
           },
           {
             "id": "port-1434",
-            "title": "Port 1434: Microsoft SQL Server"
+            "title": "Port 1434: SQL Server Browser"
           }
         ],
         "attacks": [
@@ -5869,7 +5869,7 @@
           },
           {
             "id": "port-8883",
-            "title": "Port 8883: MQTT"
+            "title": "Port 8883: MQTT over TLS"
           }
         ],
         "attacks": [],
@@ -5973,7 +5973,7 @@
         "ports": [
           {
             "id": "port-3306",
-            "title": "Port 3306: MySQL/MariaDB"
+            "title": "Port 3306: MySQL and MariaDB"
           }
         ],
         "attacks": [
@@ -6070,7 +6070,7 @@
         "ports": [
           {
             "id": "port-4222",
-            "title": "Port 4222: NATS client"
+            "title": "Port 4222: NATS"
           }
         ],
         "attacks": [],
@@ -6161,15 +6161,15 @@
         "ports": [
           {
             "id": "port-137",
-            "title": "Port 137: NetBIOS"
+            "title": "Port 137: NetBIOS names"
           },
           {
             "id": "port-138",
-            "title": "Port 138: NetBIOS"
+            "title": "Port 138: NetBIOS datagrams"
           },
           {
             "id": "port-139",
-            "title": "Port 139: NetBIOS"
+            "title": "Port 139: NetBIOS sessions"
           }
         ],
         "attacks": [
@@ -6450,7 +6450,7 @@
         "ports": [
           {
             "id": "port-443",
-            "title": "Port 443: HTTPS/TLS, Encrypted DNS"
+            "title": "Port 443: HTTPS"
           }
         ],
         "attacks": [
@@ -6925,7 +6925,7 @@
         "ports": [
           {
             "id": "port-1521",
-            "title": "Port 1521: Oracle Net"
+            "title": "Port 1521: Oracle database listener"
           }
         ],
         "attacks": [],
@@ -7100,7 +7100,7 @@
           },
           {
             "id": "port-995",
-            "title": "Port 995: POP3"
+            "title": "Port 995: POP3S"
           }
         ],
         "attacks": [],
@@ -7430,7 +7430,7 @@
         "ports": [
           {
             "id": "port-9090",
-            "title": "Port 9090: Prometheus"
+            "title": "Port 9090: Prometheus and admin pages"
           }
         ],
         "attacks": [],
@@ -7523,19 +7523,19 @@
         "ports": [
           {
             "id": "port-1645",
-            "title": "Port 1645: RADIUS"
+            "title": "Port 1645: RADIUS logins, old port"
           },
           {
             "id": "port-1646",
-            "title": "Port 1646: RADIUS"
+            "title": "Port 1646: RADIUS accounting, old port"
           },
           {
             "id": "port-1812",
-            "title": "Port 1812: RADIUS"
+            "title": "Port 1812: RADIUS logins"
           },
           {
             "id": "port-1813",
-            "title": "Port 1813: RADIUS"
+            "title": "Port 1813: RADIUS accounting"
           }
         ],
         "attacks": [
@@ -7709,7 +7709,7 @@
         "ports": [
           {
             "id": "port-3389",
-            "title": "Port 3389: RDP"
+            "title": "Port 3389: Remote desktop (RDP)"
           }
         ],
         "attacks": [
@@ -7909,11 +7909,11 @@
         "ports": [
           {
             "id": "port-135",
-            "title": "Port 135: RPC/DCOM Endpoint Mapper"
+            "title": "Port 135: RPC endpoint mapper"
           },
           {
             "id": "port-49152-65535",
-            "title": "Port 49152-65535: RPC/DCOM Endpoint Mapper"
+            "title": "Port 49152-65535: Windows dynamic RPC"
           }
         ],
         "attacks": [
@@ -8273,7 +8273,7 @@
         "ports": [
           {
             "id": "port-443",
-            "title": "Port 443: HTTPS/TLS, Encrypted DNS"
+            "title": "Port 443: HTTPS"
           }
         ],
         "attacks": [
@@ -8474,11 +8474,11 @@
         "ports": [
           {
             "id": "port-5060",
-            "title": "Port 5060: SIP"
+            "title": "Port 5060: SIP phone calls"
           },
           {
             "id": "port-5061",
-            "title": "Port 5061: SIP"
+            "title": "Port 5061: SIP over TLS"
           }
         ],
         "attacks": [
@@ -8776,11 +8776,11 @@
           },
           {
             "id": "port-465",
-            "title": "Port 465: SMTP"
+            "title": "Port 465: Mail submission over TLS"
           },
           {
             "id": "port-587",
-            "title": "Port 587: SMTP"
+            "title": "Port 587: Mail submission"
           }
         ],
         "attacks": [
@@ -8941,7 +8941,7 @@
           },
           {
             "id": "port-162",
-            "title": "Port 162: SNMP"
+            "title": "Port 162: SNMP traps"
           }
         ],
         "attacks": [
@@ -9303,7 +9303,7 @@
           },
           {
             "id": "port-6514",
-            "title": "Port 6514: Syslog"
+            "title": "Port 6514: Syslog over TLS"
           }
         ],
         "attacks": [],
@@ -9741,11 +9741,11 @@
         "ports": [
           {
             "id": "port-5985",
-            "title": "Port 5985: WinRM/WS-Man"
+            "title": "Port 5985: WinRM"
           },
           {
             "id": "port-5986",
-            "title": "Port 5986: WinRM/WS-Man"
+            "title": "Port 5986: WinRM over HTTPS"
           }
         ],
         "attacks": [

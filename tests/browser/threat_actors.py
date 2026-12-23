@@ -41,7 +41,7 @@ with sync_playwright() as playwright:
 
     # Every expansion profile renders its own identity scope and paired Navigator layers.
     profile_expectations = {
-        "cyberav3ngers": ("CyberAv3ngers", 4, 3, 6),
+        "cyberav3ngers": ("CyberAv3ngers", 6, 3, 15),
         "graphite": ("GRAPHITE", 4, 4, 3),
         "kamacite": ("KAMACITE", 4, 4, 5),
         "sandworm-team": ("Sandworm Team", 5, 9, 11),
@@ -65,7 +65,7 @@ with sync_playwright() as playwright:
     expect(page.get_by_text("not treated as an alias for BAUXITE", exact=False)).to_be_visible()
     expect(page.locator("#ttp-enterprise-title")).to_be_visible()
     expect(page.locator("#ttp-ics-title")).to_be_visible()
-    expect(page.locator(".actor-ttp-domain").nth(0).locator(".actor-ttp-card")).to_have_count(3)
+    expect(page.locator(".actor-ttp-domain").nth(0).locator(".actor-ttp-card")).to_have_count(4)
     expect(page.locator(".actor-ttp-domain").nth(1).locator(".actor-ttp-card")).to_have_count(6)
     expect(page.locator(".actor-indicator-card")).to_have_count(6)
     expect(page.get_by_text("159[.]100[.]6[.]69", exact=True)).to_be_visible()

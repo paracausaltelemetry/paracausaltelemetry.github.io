@@ -45,6 +45,8 @@ jobs:
         run: node tests/breakpoint/run.mjs
       - name: Profile cards match data/profiles.json
         run: node scripts/update-profiles.mjs --check
+      - name: Observer's port pages are current
+        run: node scripts/build-ports.mjs --check
       - name: Observer search index is current
         run: node scripts/build-observer-index.mjs --check
       - name: Watchfloor's list of pages is current

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-19",
+  "generatedAt": "2026-12-23",
   "actors": [
     {
       "id": "actor-bauxite",
@@ -43,14 +43,14 @@
           "relationship": "associated"
         }
       ],
-      "lastReviewed": "2026-07-16",
+      "lastReviewed": "2026-12-23",
       "url": "/threat-actors/bauxite/"
     },
     {
       "id": "actor-cyberav3ngers",
       "slug": "cyberav3ngers",
       "name": "CyberAv3ngers",
-      "summary": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, most visibly the 2023 Unitronics PLC/HMI campaign.",
+      "summary": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, best known for the 2023 Unitronics campaign. MITRE now links it to the 2026 attacks on US water systems, although other sources disagree.",
       "status": "active",
       "actorType": "State-sponsored OT threat group",
       "state": "Iran",
@@ -59,7 +59,8 @@
         "Energy and fuel distribution",
         "Food and beverage manufacturing",
         "Healthcare",
-        "Industrial manufacturing"
+        "Industrial manufacturing",
+        "Government services and facilities"
       ],
       "designations": [
         {
@@ -85,9 +86,21 @@
           "name": "Soldiers of Solomon",
           "externalId": "",
           "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Storm-0784",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Palo Alto Networks Unit 42",
+          "name": "TGR-STA-1128",
+          "externalId": "",
+          "relationship": "overlap"
         }
       ],
-      "lastReviewed": "2026-07-16",
+      "lastReviewed": "2026-12-23",
       "url": "/threat-actors/cyberav3ngers/"
     },
     {
@@ -223,7 +236,7 @@
           "relationship": "overlap"
         }
       ],
-      "lastReviewed": "2026-07-19",
+      "lastReviewed": "2026-12-23",
       "url": "/threat-actors/sandworm-team/"
     }
   ],
@@ -255,7 +268,7 @@
     },
     {
       "label": "CyberAv3ngers",
-      "detail": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, most visibly the 2023 Unitronics PLC/HMI campaign.",
+      "detail": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, best known for the 2023 Unitronics campaign. MITRE now links it to the 2026 attacks on US water systems, although other sources disagree.",
       "href": "/threat-actors/cyberav3ngers/",
       "type": "Threat Actor",
       "terms": [
@@ -266,6 +279,7 @@
         "Food and beverage manufacturing",
         "Healthcare",
         "Industrial manufacturing",
+        "Government services and facilities",
         "MITRE ATT&CK",
         "CyberAv3ngers",
         "G1027",
@@ -275,7 +289,11 @@
         "Dragos",
         "BAUXITE",
         "MITRE ATT&CK",
-        "Soldiers of Solomon"
+        "Soldiers of Solomon",
+        "Microsoft",
+        "Storm-0784",
+        "Palo Alto Networks Unit 42",
+        "TGR-STA-1128"
       ]
     },
     {

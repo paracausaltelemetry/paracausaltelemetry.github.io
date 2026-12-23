@@ -69,7 +69,7 @@
   "ttps": {
     "enterprise": [
       { "id": "T1566.001", "name": "Phishing: Spearphishing Attachment", "tactic": "Initial Access", "behaviour": "Malicious attachments and conference-themed lures delivered custom and commodity malware.", "scope": "KAMACITE", "confidence": "high", "sourceIds": ["dragos-kamacite-blog", "dragos-2025-yir"] },
-      { "id": "T1078", "name": "Valid Accounts", "tactic": "Defense Evasion / Persistence / Initial Access", "behaviour": "Captured credentials were replayed through legitimate external services and remote access paths.", "scope": "KAMACITE", "confidence": "high", "sourceIds": ["dragos-kamacite-blog"] },
+      { "id": "T1078", "name": "Valid Accounts", "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth", "behaviour": "Captured credentials were replayed through legitimate external services and remote access paths.", "scope": "KAMACITE", "confidence": "high", "sourceIds": ["dragos-kamacite-blog"] },
       { "id": "T1003", "name": "OS Credential Dumping", "tactic": "Credential Access", "behaviour": "Dragos assesses with moderate confidence that KAMACITE uses tools such as Mimikatz to capture credentials.", "scope": "KAMACITE", "confidence": "medium", "sourceIds": ["dragos-kamacite-blog"] },
       { "id": "T1021.002", "name": "Remote Services: SMB/Windows Admin Shares", "tactic": "Lateral Movement", "behaviour": "Administrative frameworks such as PsExec supported remote execution and movement.", "scope": "KAMACITE", "confidence": "medium", "sourceIds": ["dragos-kamacite-blog"] }
     ],

@@ -8,7 +8,7 @@
   "status": "active",
   "actorType": "State-aligned OT threat group",
   "primaryFocus": "Operational technology and industrial control systems",
-  "lastReviewed": "2026-07-16",
+  "lastReviewed": "2026-12-23",
   "overallConfidence": "high",
   "stateAffiliation": {
     "state": "Iran",
@@ -252,9 +252,45 @@
         "dragos-2025-yir",
         "claroty-iocontrol"
       ]
+    },
+    {
+      "id": "israel-wipers-2025",
+      "name": "Wipers used against Israeli organisations",
+      "period": "2025",
+      "scope": "BAUXITE",
+      "summary": "Dragos reports that BAUXITE used two wipers, covering Windows and Linux, against targets in Israel during the Iran-Israel conflict. Earlier public reporting covered defaced controllers and a backdoor.",
+      "impact": "A move from defacement to destroying data. Dragos names neither the wipers nor the victims.",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-2026-yir",
+        "dragos-2026-briefing"
+      ]
+    },
+    {
+      "id": "jordan-silo-2026",
+      "name": "Claimed attack on a Jordanian wheat silo",
+      "period": "After 28 February 2026",
+      "scope": "BAUXITE",
+      "summary": "Dragos lists a wheat silo in Jordan among BAUXITE's activity during the 2026 Middle East conflict, and says the group claimed the compromise. It has published no technical detail.",
+      "impact": "Not confirmed publicly.",
+      "confidence": "low",
+      "sourceIds": [
+        "dragos-2026-briefing",
+        "dragos-2026-escalation"
+      ]
     }
   ],
   "capabilities": [
+    {
+      "name": "Destroy data with custom wipers",
+      "description": "Dragos saw two wipers used against Israeli targets in 2025, alongside threatening emails to security vendors, researchers and the press.",
+      "scope": "BAUXITE",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-2026-yir",
+        "dragos-2026-briefing"
+      ]
+    },
     {
       "name": "Compromise exposed PLCs and modify ladder logic",
       "description": "Public reporting documents authentication to exposed Unitronics devices, erasure of original ladder logic and download of actor-controlled logic.",
@@ -325,7 +361,7 @@
       {
         "id": "T1078.001",
         "name": "Valid Accounts: Default Accounts",
-        "tactic": "Initial Access / Persistence / Privilege Escalation / Defence Evasion",
+        "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth",
         "behaviour": "Actors authenticated to internet-connected PLC/HMI devices that retained default credentials or had no password configured.",
         "scope": "CyberAv3ngers overlap activity",
         "confidence": "high",
@@ -342,6 +378,18 @@
         "confidence": "high",
         "sourceIds": [
           "cisa-aa23-335a"
+        ]
+      },
+      {
+        "id": "T1485",
+        "name": "Data Destruction",
+        "tactic": "Impact",
+        "behaviour": "Two wipers, for Windows and Linux, were used against Israeli organisations in 2025.",
+        "scope": "BAUXITE",
+        "confidence": "high",
+        "sourceIds": [
+          "dragos-2026-yir",
+          "dragos-2026-briefing"
         ]
       }
     ],
@@ -361,7 +409,7 @@
       {
         "id": "T1694.001",
         "name": "Insecure Credentials: Default Credentials",
-        "tactic": "Initial Access",
+        "tactic": "Lateral Movement / Persistence",
         "behaviour": "Affected devices used the Unitronics default password or no password, allowing remote authentication.",
         "scope": "CyberAv3ngers overlap activity",
         "confidence": "high",
@@ -482,6 +530,14 @@
   ],
   "defensivePriorities": [
     {
+      "title": "Plan for wipers as well as defacement",
+      "description": "Keep tested offline backups of engineering workstations, HMIs and project files, so a wiped Windows or Linux host can be rebuilt without the network.",
+      "sourceIds": [
+        "dragos-2026-yir",
+        "dragos-2026-briefing"
+      ]
+    },
+    {
       "title": "Remove direct internet exposure",
       "description": "Place PLCs, HMIs and embedded management interfaces behind controlled remote-access paths and verify that default service ports are not publicly reachable.",
       "sourceIds": [
@@ -522,6 +578,33 @@
   ],
   "sources": [
     {
+      "id": "dragos-2026-yir",
+      "publisher": "Dragos",
+      "title": "Dragos 2026 OT Cybersecurity Year in Review",
+      "url": "https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review",
+      "published": "2026-03-09",
+      "updated": "",
+      "type": "Annual threat report"
+    },
+    {
+      "id": "dragos-2026-briefing",
+      "publisher": "Dragos",
+      "title": "2026 OT Cybersecurity Report, manufacturing briefing (PDF)",
+      "url": "https://hub.dragos.com/hubfs/2026_YIR_ExecutiveBriefingManufacturing_v0.2.pdf",
+      "published": "2026-04-08",
+      "updated": "",
+      "type": "Vendor briefing"
+    },
+    {
+      "id": "dragos-2026-escalation",
+      "publisher": "Dragos",
+      "title": "Middle East Escalation: Assessing Spillover Threats to OT/ICS (PDF)",
+      "url": "https://hub.dragos.com/hubfs/117-Webinar-Slides/2026/Dragos_Middle_East_Escalation_Assessing_Spillover_Threats_to_OT.pdf",
+      "published": "2026-03-12",
+      "updated": "",
+      "type": "Vendor briefing"
+    },
+    {
       "id": "dragos-bauxite",
       "publisher": "Dragos",
       "title": "BAUXITE threat group profile",
@@ -545,7 +628,7 @@
       "title": "CyberAv3ngers, Group G1027",
       "url": "https://attack.mitre.org/groups/G1027/",
       "published": "2024-03-25",
-      "updated": "2024-04-10",
+      "updated": "2026-10-07",
       "type": "ATT&CK group profile"
     },
     {

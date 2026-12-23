@@ -225,7 +225,7 @@
       "attack": [
         {
           "id": "T1098",
-          "name": "AdminSDHolder and SDProp persistence",
+          "name": "Account Manipulation",
           "url": "https://attack.mitre.org/techniques/T1098/"
         }
       ],
@@ -363,7 +363,7 @@
       "attack": [
         {
           "id": "T1557",
-          "name": "Adversary-in-the-middle phishing and cookie theft",
+          "name": "Adversary-in-the-Middle",
           "url": "https://attack.mitre.org/techniques/T1557/"
         }
       ],
@@ -827,7 +827,7 @@
       "attack": [
         {
           "id": "T1558.004",
-          "name": "AS-REP roasting",
+          "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
           "url": "https://attack.mitre.org/techniques/T1558/004/"
         }
       ],
@@ -1162,7 +1162,7 @@
       "attack": [
         {
           "id": "T1542.003",
-          "name": "Bootkit",
+          "name": "Pre-OS Boot: Bootkit",
           "url": "https://attack.mitre.org/techniques/T1542/003/"
         }
       ],
@@ -1437,7 +1437,7 @@
       "attack": [
         {
           "id": "T1110",
-          "name": "Brute force and password guessing",
+          "name": "Brute Force",
           "url": "https://attack.mitre.org/techniques/T1110/"
         }
       ],
@@ -2029,7 +2029,7 @@
       "attack": [
         {
           "id": "T1552.005",
-          "name": "Cloud access-key theft",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
           "url": "https://attack.mitre.org/techniques/T1552/005/"
         }
       ],
@@ -2291,7 +2291,7 @@
       "attack": [
         {
           "id": "T1685.002",
-          "name": "Cloud audit-log tampering",
+          "name": "Disable or Modify Tools: Disable or Modify Cloud Log",
           "url": "https://attack.mitre.org/techniques/T1685/002/"
         }
       ],
@@ -2440,7 +2440,7 @@
       "attack": [
         {
           "id": "T1098.003",
-          "name": "Cloud IAM policy abuse",
+          "name": "Account Manipulation: Additional Cloud Roles",
           "url": "https://attack.mitre.org/techniques/T1098/003/"
         }
       ],
@@ -2899,7 +2899,7 @@
       "attack": [
         {
           "id": "T1611",
-          "name": "Container escape",
+          "name": "Escape to Host",
           "url": "https://attack.mitre.org/techniques/T1611/"
         }
       ],
@@ -3024,7 +3024,7 @@
       "attack": [
         {
           "id": "T1611",
-          "name": "Container runtime socket abuse",
+          "name": "Escape to Host",
           "url": "https://attack.mitre.org/techniques/T1611/"
         }
       ],
@@ -3134,7 +3134,7 @@
       "attack": [
         {
           "id": "T1110.004",
-          "name": "Credential stuffing",
+          "name": "Brute Force: Credential Stuffing",
           "url": "https://attack.mitre.org/techniques/T1110/004/"
         }
       ],
@@ -3263,7 +3263,7 @@
       "attack": [
         {
           "id": "T1053.003",
-          "name": "Cron and systemd timer persistence",
+          "name": "Scheduled Task/Job: Cron",
           "url": "https://attack.mitre.org/techniques/T1053/003/"
         }
       ],
@@ -3913,7 +3913,7 @@
       "attack": [
         {
           "id": "T1003.006",
-          "name": "DCSync",
+          "name": "OS Credential Dumping: DCSync",
           "url": "https://attack.mitre.org/techniques/T1003/006/"
         }
       ],
@@ -4318,7 +4318,7 @@
       "attack": [
         {
           "id": "T1071.004",
-          "name": "DNS tunnelling",
+          "name": "Application Layer Protocol: DNS",
           "url": "https://attack.mitre.org/techniques/T1071/004/"
         }
       ],
@@ -5070,7 +5070,7 @@
       "attack": [
         {
           "id": "T1525",
-          "name": "Exposed container registries",
+          "name": "Implant Internal Image",
           "url": "https://attack.mitre.org/techniques/T1525/"
         }
       ],
@@ -5527,7 +5527,7 @@
       "attack": [
         {
           "id": "T1558.001",
-          "name": "Golden Ticket",
+          "name": "Steal or Forge Kerberos Tickets: Golden Ticket",
           "url": "https://attack.mitre.org/techniques/T1558/001/"
         }
       ],
@@ -5750,7 +5750,7 @@
       "attack": [
         {
           "id": "T1484.001",
-          "name": "Group Policy abuse",
+          "name": "Domain or Tenant Policy Modification: Group Policy Modification",
           "url": "https://attack.mitre.org/techniques/T1484/001/"
         }
       ],
@@ -6167,7 +6167,7 @@
       "attack": [
         {
           "id": "T1490",
-          "name": "Inhibit system recovery",
+          "name": "Inhibit System Recovery",
           "url": "https://attack.mitre.org/techniques/T1490/"
         }
       ],
@@ -6758,7 +6758,7 @@
       "attack": [
         {
           "id": "T1558.003",
-          "name": "Kerberoasting",
+          "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
           "url": "https://attack.mitre.org/techniques/T1558/003/"
         }
       ],
@@ -6895,7 +6895,7 @@
       "attack": [
         {
           "id": "T1558",
-          "name": "Kerberos delegation abuse",
+          "name": "Steal or Forge Kerberos Tickets",
           "url": "https://attack.mitre.org/techniques/T1558/"
         }
       ],
@@ -7018,7 +7018,7 @@
       "attack": [
         {
           "id": "T1610",
-          "name": "Kubernetes admission-controller and webhook abuse",
+          "name": "Deploy Container",
           "url": "https://attack.mitre.org/techniques/T1610/"
         }
       ],
@@ -7176,7 +7176,7 @@
       "attack": [
         {
           "id": "T1098.006",
-          "name": "Kubernetes RBAC privilege escalation",
+          "name": "Account Manipulation: Additional Container Cluster Roles",
           "url": "https://attack.mitre.org/techniques/T1098/006/"
         }
       ],
@@ -7324,7 +7324,7 @@
       "attack": [
         {
           "id": "T1552.007",
-          "name": "Kubernetes Secrets theft",
+          "name": "Unsecured Credentials: Container API",
           "url": "https://attack.mitre.org/techniques/T1552/007/"
         }
       ],
@@ -7486,7 +7486,7 @@
       "attack": [
         {
           "id": "T1528",
-          "name": "Kubernetes service account token theft",
+          "name": "Steal Application Access Token",
           "url": "https://attack.mitre.org/techniques/T1528/"
         }
       ],
@@ -7610,7 +7610,7 @@
       "attack": [
         {
           "id": "T1543.001",
-          "name": "LaunchAgent and LaunchDaemon persistence",
+          "name": "Create or Modify System Process: Launch Agent",
           "url": "https://attack.mitre.org/techniques/T1543/001/"
         }
       ],
@@ -8111,7 +8111,7 @@
       "attack": [
         {
           "id": "T1003.001",
-          "name": "LSASS credential dumping",
+          "name": "OS Credential Dumping: LSASS Memory",
           "url": "https://attack.mitre.org/techniques/T1003/001/"
         }
       ],
@@ -8524,7 +8524,7 @@
       "attack": [
         {
           "id": "T1098.005",
-          "name": "MFA method registration abuse",
+          "name": "Account Manipulation: Device Registration",
           "url": "https://attack.mitre.org/techniques/T1098/005/"
         }
       ],
@@ -8666,7 +8666,7 @@
       "attack": [
         {
           "id": "T1003.003",
-          "name": "NTDS.dit theft",
+          "name": "OS Credential Dumping: NTDS",
           "url": "https://attack.mitre.org/techniques/T1003/003/"
         }
       ],
@@ -8838,7 +8838,7 @@
       "attack": [
         {
           "id": "T1557.001",
-          "name": "NTLM relay",
+          "name": "Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay",
           "url": "https://attack.mitre.org/techniques/T1557/001/"
         }
       ],
@@ -9498,7 +9498,7 @@
       "attack": [
         {
           "id": "T1556.003",
-          "name": "PAM backdoors and credential interception",
+          "name": "Modify Authentication Process: Pluggable Authentication Modules",
           "url": "https://attack.mitre.org/techniques/T1556/003/"
         }
       ],
@@ -9634,7 +9634,7 @@
       "attack": [
         {
           "id": "T1550.002",
-          "name": "Pass the Hash",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
           "url": "https://attack.mitre.org/techniques/T1550/002/"
         }
       ],
@@ -9771,7 +9771,7 @@
       "attack": [
         {
           "id": "T1550.003",
-          "name": "Pass the Ticket",
+          "name": "Use Alternate Authentication Material: Pass the Ticket",
           "url": "https://attack.mitre.org/techniques/T1550/003/"
         }
       ],
@@ -9886,7 +9886,7 @@
       "attack": [
         {
           "id": "T1110.003",
-          "name": "Password spraying",
+          "name": "Brute Force: Password Spraying",
           "url": "https://attack.mitre.org/techniques/T1110/003/"
         }
       ],
@@ -10268,7 +10268,7 @@
       "attack": [
         {
           "id": "T0889",
-          "name": "PLC logic modification",
+          "name": "Modify Program",
           "url": "https://attack.mitre.org/techniques/T0889/"
         }
       ],
@@ -10420,7 +10420,7 @@
       "attack": [
         {
           "id": "T1525",
-          "name": "Poisoned container images",
+          "name": "Implant Internal Image",
           "url": "https://attack.mitre.org/techniques/T1525/"
         }
       ],
@@ -10633,7 +10633,7 @@
       "attack": [
         {
           "id": "T1059.001",
-          "name": "PowerShell abuse",
+          "name": "Command and Scripting Interpreter: PowerShell",
           "url": "https://attack.mitre.org/techniques/T1059/001/"
         }
       ],
@@ -10740,7 +10740,7 @@
       "attack": [
         {
           "id": "T1055",
-          "name": "Process injection",
+          "name": "Process Injection",
           "url": "https://attack.mitre.org/techniques/T1055/"
         }
       ],
@@ -10878,7 +10878,7 @@
       "attack": [
         {
           "id": "T1530",
-          "name": "Public cloud snapshot sharing",
+          "name": "Data from Cloud Storage",
           "url": "https://attack.mitre.org/techniques/T1530/"
         }
       ],
@@ -10993,7 +10993,7 @@
       "attack": [
         {
           "id": "T1486",
-          "name": "Ransomware",
+          "name": "Data Encrypted for Impact",
           "url": "https://attack.mitre.org/techniques/T1486/"
         }
       ],
@@ -11388,7 +11388,7 @@
       "attack": [
         {
           "id": "T1557",
-          "name": "RTP media interception and injection",
+          "name": "Adversary-in-the-Middle",
           "url": "https://attack.mitre.org/techniques/T1557/"
         }
       ],
@@ -11621,7 +11621,7 @@
       "attack": [
         {
           "id": "T1053.005",
-          "name": "Scheduled task persistence",
+          "name": "Scheduled Task/Job: Scheduled Task",
           "url": "https://attack.mitre.org/techniques/T1053/005/"
         }
       ],
@@ -11761,7 +11761,7 @@
       "attack": [
         {
           "id": "T1555",
-          "name": "Secrets-manager theft",
+          "name": "Credentials from Password Stores",
           "url": "https://attack.mitre.org/techniques/T1555/"
         }
       ],
@@ -11981,7 +11981,7 @@
       "attack": [
         {
           "id": "T1648",
-          "name": "Serverless function abuse",
+          "name": "Serverless Execution",
           "url": "https://attack.mitre.org/techniques/T1648/"
         }
       ],
@@ -12342,7 +12342,7 @@
       "attack": [
         {
           "id": "T1098",
-          "name": "Shadow Credentials",
+          "name": "Account Manipulation",
           "url": "https://attack.mitre.org/techniques/T1098/"
         }
       ],
@@ -12470,7 +12470,7 @@
       "attack": [
         {
           "id": "T1558.002",
-          "name": "Silver Ticket",
+          "name": "Steal or Forge Kerberos Tickets: Silver Ticket",
           "url": "https://attack.mitre.org/techniques/T1558/002/"
         }
       ],
@@ -12683,7 +12683,7 @@
       "attack": [
         {
           "id": "T1556.001",
-          "name": "Skeleton Key",
+          "name": "Modify Authentication Process: Domain Controller Authentication",
           "url": "https://attack.mitre.org/techniques/T1556/001/"
         }
       ],
@@ -12918,7 +12918,7 @@
       "attack": [
         {
           "id": "T1046",
-          "name": "SNMP abuse",
+          "name": "Network Service Discovery",
           "url": "https://attack.mitre.org/techniques/T1046/"
         }
       ],
@@ -13028,7 +13028,7 @@
       "attack": [
         {
           "id": "T1566",
-          "name": "Spearphishing",
+          "name": "Phishing",
           "url": "https://attack.mitre.org/techniques/T1566/"
         }
       ],
@@ -13450,7 +13450,7 @@
       "attack": [
         {
           "id": "T1098.004",
-          "name": "SSH authorized_keys persistence",
+          "name": "Account Manipulation: SSH Authorized Keys",
           "url": "https://attack.mitre.org/techniques/T1098/004/"
         }
       ],
@@ -13840,7 +13840,7 @@
       "attack": [
         {
           "id": "T1692.001",
-          "name": "Unauthorised control commands and safety-system manipulation",
+          "name": "Unauthorized Message: Command Message",
           "url": "https://attack.mitre.org/techniques/T1692/001/"
         }
       ],
@@ -14495,7 +14495,7 @@
       "attack": [
         {
           "id": "T1569.002",
-          "name": "Windows service execution",
+          "name": "System Services: Service Execution",
           "url": "https://attack.mitre.org/techniques/T1569/002/"
         }
       ],
@@ -14712,7 +14712,7 @@
       "attack": [
         {
           "id": "T1546.003",
-          "name": "WMI event subscription persistence",
+          "name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
           "url": "https://attack.mitre.org/techniques/T1546/003/"
         }
       ],
@@ -14889,7 +14889,7 @@
       "attack": [
         {
           "id": "T1552.005",
-          "name": "Workload identity abuse",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
           "url": "https://attack.mitre.org/techniques/T1552/005/"
         }
       ],
