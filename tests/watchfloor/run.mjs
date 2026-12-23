@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readScores } from "../../scripts/lib/epss.mjs";
 import { byMonth, chance, cveId, cveIdsIn, daysAgo, explainVector, fromKev, inStack, mergeKev, pick, priority, readFeed, readRecord, recordUrl, severity, ticket, toCsv } from "../../watchfloor/model.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -97,6 +98,9 @@ same("RSS: only the publisher's own dated pages", rss.map((r) => [r.title, r.url
 const atom = readFeed(`<feed><entry><title type="html">A &#8220;new&#8221; report</title><link rel="alternate" href="https://vendor.example/c"/><published>2025-03-19T08:00:00Z</published><summary>Text</summary></entry></feed>`, from);
 same("Atom works too", atom.map((r) => [r.title, r.url, r.date]), [["A “new” report", "https://vendor.example/c", "2025-03-19"]]);
 same("a page that is not a feed gives nothing", readFeed("<html><body>Not found</body></html>", from), []);
+
+/* ---------- EPSS ---------- */
+same("only proper CVE numbers and chances are read, as a year becomes a file name", [...readScores("#model_version:v1,score_date:2025-03-19\ncve,epss,percentile\nCVE-2024-3400,0.94321,0.99\nCVE-2025-1000,0.00043,0.1\r\nCVE-2025-1001,8.5e-05,0.1\nCVE-../../evil-1,0.9,0.9\nCVE-2024/../x-3400,0.9,0.9\nCVE-__proto__-3400,0.9,0.9\nCVE-2024-3401,7,0.9\nCVE-2024-3402,,\n")], [["CVE-2024-3400", 94], ["CVE-2025-1000", 0], ["CVE-2025-1001", 0]]);
 
 /* ---------- the copies in the repo ---------- */
 const saved = read("watchfloor/data/kev.json"); const latest = read("watchfloor/data/latest.json"); const onSite = read("watchfloor/on-site.json");

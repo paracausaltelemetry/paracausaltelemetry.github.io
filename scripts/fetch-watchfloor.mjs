@@ -10,10 +10,11 @@
  * One source failing never empties a list: its last saved entries stay.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { KEV_URL, fromKev, readFeed } from "../watchfloor/model.js";
+import { readScores } from "./lib/epss.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -82,7 +83,7 @@ const getCriticals = async () => {
 
 const getScores = async () => {
   const text = gunzipSync(await get("https://epss.empiricalsecurity.com/epss_scores-current.csv.gz", { as: "bytes" })).toString("utf8");
-  const scores = new Map(text.split("\n").filter((line) => line.startsWith("CVE-")).map((line) => { const [id, score] = line.split(","); return [id, Math.round(Number(score) * 100)]; }));
+  const scores = readScores(text);
   if (scores.size < 200_000) throw new Error(`only ${scores.size} scores`);
   return { date: /score_date:(\d{4}-\d\d-\d\d)/.exec(text)?.[1] ?? null, scores };
 };
@@ -112,7 +113,7 @@ const scored = (entry) => { const { epss: _, ...rest } = entry; const score = ep
 const known = new Set(kev.entries.map((e) => e.id));
 const checked = NOW.toISOString();
 const lines = (list) => `[\n${list.map((x) => JSON.stringify(x)).join(",\n")}\n]`;
-const write = (name, text) => { const file = resolve(OUT, name); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text); };
+const write = (name, text) => { const file = resolve(OUT, name); if (!file.startsWith(OUT + sep)) throw new Error(`${name} is outside the data folder`); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text); };
 
 const reports = [...new Map(feeds.flat().map((r) => [r.url, r])).values()].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 write("kev.json", `{"checked":${JSON.stringify(checked)},"released":${JSON.stringify(kev.released)},"scored":${JSON.stringify(epss?.date ?? oldKev?.scored ?? null)},"entries":${lines(kev.entries.map(scored))}}\n`);
