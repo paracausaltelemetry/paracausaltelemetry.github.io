@@ -20,7 +20,7 @@ export function tokenize(source, startLine = 1) {
   const src = source.replace(/\r\n?/g, "\n");
   const tokens = [];
   const indents = [0];
-  let pos = 0; let line = startLine; let depth = 0; let bol = true;
+  let pos = 0; let line = startLine; let depth = 0; let bol = true; const opened = []; // brackets still waiting for their partner
   const push = (type, value) => tokens.push({ type, value, line });
 
   const readString = (prefix) => {
@@ -126,15 +126,14 @@ export function tokenize(source, startLine = 1) {
     }
     const op = OPS.find((candidate) => src.startsWith(candidate, pos));
     if (!op) throw new PySyntax(`invalid character '${ch}' (U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")})`, line);
-    if ("([{".includes(op)) depth += 1;
-    if (")]}".includes(op)) { depth -= 1; if (depth < 0) throw new PySyntax(`unmatched '${op}'`, line); }
+    if ("([{".includes(op)) { depth += 1; opened.push({ op, line }); }
+    if (")]}".includes(op)) {
+      depth -= 1; if (depth < 0) throw new PySyntax(`unmatched '${op}'`, line); const open = opened.pop();
+      if ({ "(": ")", "[": "]", "{": "}" }[open.op] !== op) throw new PySyntax(`closing parenthesis '${op}' does not match opening parenthesis '${open.op}'${open.line === line ? "" : ` on line ${open.line}`}`, line);
+    }
     pos += op.length; push("op", op);
   }
-  if (depth > 0) {
-    const open = []; // report the bracket that was never closed
-    for (const t of tokens) if (t.type === "op") { if ("([{".includes(t.value)) open.push(t); else if (")]}".includes(t.value)) open.pop(); }
-    throw new PySyntax(`'${open.at(-1).value}' was never closed`, open.at(-1).line);
-  }
+  if (depth > 0) throw new PySyntax(`'${opened.at(-1).op}' was never closed`, opened.at(-1).line);
   if (tokens.length && tokens.at(-1).type !== "nl") push("nl");
   while (indents.pop() > 0) push("dedent");
   push("eof");
@@ -145,7 +144,8 @@ const AUG = new Set(["+=", "-=", "*=", "/=", "//=", "%=", "**=", "&=", "|=", "^=
 const BINARY = [["|"], ["^"], ["&"], ["<<", ">>"], ["+", "-"], ["*", "/", "//", "%", "@"]];
 
 export class Parser {
-  constructor(tokens) { this.tokens = tokens; this.at = 0; }
+  constructor(tokens) { this.tokens = tokens; this.at = 0; this.loops = 0; this.inside = ""; } // inside: "" at the top, or "def" or "class"
+  within(kind, read) { const { loops, inside } = this; if (kind === "loop") this.loops += 1; else { this.loops = 0; this.inside = kind; } const body = read(); Object.assign(this, { loops, inside }); return body; }
   get tok() { return this.tokens[this.at]; }
   matches(token, value) { return Boolean(token) && (token.type === "op" || token.type === "kw") && token.value === value; }
   is(value) { return this.matches(this.tok, value); }
@@ -174,7 +174,7 @@ export class Parser {
     this.expect(":");
     if (this.tok.type !== "nl") return this.simpleLine();
     this.at += 1;
-    if (this.tok.type !== "indent") this.fail(`expected an indented block after ${what}`, this.tok.line, "IndentationError");
+    if (this.tok.type !== "indent") this.fail(`expected an indented block after ${what}`, this.tok.type === "eof" ? this.tokens[this.at - 2]?.line : this.tok.line, "IndentationError");
     this.at += 1;
     const body = [];
     while (this.tok.type !== "dedent" && this.tok.type !== "eof") {
@@ -192,12 +192,12 @@ export class Parser {
       switch (value) {
         case "if": return [this.ifStatement()];
         case "while": {
-          this.at += 1; const test = this.namedExpr(); const body = this.block(`'while' statement on line ${line}`);
+          this.at += 1; const test = this.namedExpr(); const body = this.within("loop", () => this.block(`'while' statement on line ${line}`));
           return [this.node("While", { test, body, orelse: this.orelse() }, line)];
         }
         case "for": {
           this.at += 1; const target = this.targetList(); this.expect("in");
-          const iter = this.exprList(); const body = this.block(`'for' statement on line ${line}`);
+          const iter = this.exprList(); const body = this.within("loop", () => this.block(`'for' statement on line ${line}`));
           return [this.node("For", { target, iter, body, orelse: this.orelse() }, line)];
         }
         case "def": return [this.funcDef([])];
@@ -304,7 +304,7 @@ export class Parser {
     const name = this.name(); this.expect("(");
     const params = this.params(")"); this.expect(")");
     if (this.accept("->")) this.expr();
-    const body = this.block(`function definition on line ${line}`);
+    const body = this.within("def", () => this.block(`function definition on line ${line}`));
     return this.node("Def", { name, params, body, decorators, ...analyse(params, body) }, line);
   }
   params(end) {
@@ -324,7 +324,7 @@ export class Parser {
     const { line } = this.tok; this.at += 1;
     const name = this.name();
     const bases = this.accept("(") ? this.args().filter((a) => a.kind === "pos").map((a) => a.value) : [];
-    return this.node("Class", { name, bases, decorators, body: this.block(`class definition on line ${line}`) }, line);
+    return this.node("Class", { name, bases, decorators, body: this.within("class", () => this.block(`class definition on line ${line}`)) }, line);
   }
   simpleLine() {
     const list = [];
@@ -339,8 +339,9 @@ export class Parser {
     const { type, value, line } = this.tok;
     if (type === "kw") {
       switch (value) {
-        case "pass": case "break": case "continue": this.at += 1; return this.node(value[0].toUpperCase() + value.slice(1), {}, line);
-        case "return": this.at += 1; return this.node("Return", { value: this.ended() ? null : this.exprList() }, line);
+        case "break": case "continue": if (!this.loops) this.fail(value === "break" ? "'break' outside loop" : "'continue' not properly in loop"); // falls through
+        case "pass": this.at += 1; return this.node(value[0].toUpperCase() + value.slice(1), {}, line);
+        case "return": if (this.inside !== "def") this.fail("'return' outside function"); this.at += 1; return this.node("Return", { value: this.ended() ? null : this.exprList() }, line);
         case "raise": {
           this.at += 1; const exc = this.ended() ? null : this.expr();
           return this.node("Raise", { exc, cause: this.accept("from") ? this.expr() : null }, line);
@@ -624,4 +625,4 @@ function analyse(params, body) {
   return { locals, generator };
 }
 
-export const parse = (source) => new Parser(tokenize(source)).program();
+export const parse = (source, startLine) => new Parser(tokenize(source, startLine)).program();

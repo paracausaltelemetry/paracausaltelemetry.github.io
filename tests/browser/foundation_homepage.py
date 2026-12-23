@@ -206,9 +206,13 @@ def check_writeup_article_theme_toggle(browser: Browser) -> None:
     page = context.new_page()
     page.goto(f"{BASE_URL}{ARTICLE}", wait_until="networkidle")
     before = page.evaluate("document.body.classList.contains('light-mode')")
+    # The page's own scroll bar belongs to <html>, so that has to follow the theme too.
+    scroll_bar = "getComputedStyle(document.documentElement).colorScheme"
+    assert page.evaluate(scroll_bar) == ("light" if before else "dark"), "the scroll bar does not match the theme"
     page.locator("#theme-toggle").click()
     page.wait_for_timeout(100)
     assert page.evaluate("document.body.classList.contains('light-mode')") is not before
+    assert page.evaluate(scroll_bar) == ("dark" if before else "light"), "the scroll bar did not change with the theme"
     assert page.evaluate("document.cookie.includes('pt_theme=')")
     context.close()
 

@@ -1,8 +1,8 @@
 // PowerShell classes and enums: definition, construction, overloads,
 // inheritance, static members, typed properties and exception subclasses.
-import { LimitError } from "./common.js?v=bp10";
-import { Flow, PSError, PSHash, PSObj, Scope, setProp, toNum, toStr } from "./powershell.js?v=bp10";
-import { PSEnum, castTo, typeOf } from "./powershell-types.js?v=bp10";
+import { LimitError } from "./common.js?v=bp12";
+import { Flow, PSError, PSHash, PSObj, Scope, setProp, toNum, toStr } from "./powershell.js?v=bp12";
+import { PSEnum, castTo, typeOf } from "./powershell-types.js?v=bp12";
 
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 export const isExceptionName = (t) => /(?:^|\.)\w*exception$/i.test(t);

@@ -26,9 +26,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const CSS_V = "bp10";
-const JS_V = "bp12";
-const DATA_V = "bp10";
+const CSS_V = "bp11";
+const JS_V = "bp13";
+const DATA_V = "bp11";
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -127,7 +127,7 @@ const head = ({ title, description, url, jsonLd }) => `<!DOCTYPE html>
     <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=276fa973-site9" />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site14" />
     <link rel="stylesheet" href="/breakpoint/breakpoint.css?v=${CSS_V}" />
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
   </head>`;
@@ -181,12 +181,12 @@ const gamePage = () => {
         })}
         <section class="bp-game" id="bp-game" aria-label="Breakpoint game">
           <div class="bp-tracks" role="group" aria-label="Choose a track">
-            ${tracks.map((t) => `<button type="button" class="bp-track" data-track="${t.id}" aria-pressed="${t.id === "python"}"><span class="bp-track-name">${esc(t.name)}</span><span class="bp-track-progress" data-progress="${t.id}">${t.levels.length} levels</span></button>`).join("\n            ")}
-            <button type="button" class="bp-track" data-track="play" aria-pressed="false"><span class="bp-track-name">Playground</span><span class="bp-track-progress">Your own scripts</span></button>
+            ${tracks.map((t) => `<button type="button" class="bp-track" data-track="${t.id}" data-name="${esc(t.name)}" aria-pressed="${t.id === "python"}"><span class="bp-track-name">${esc(t.name)}</span><span class="bp-track-progress" data-progress="${t.id}">${t.levels.length} levels</span></button>`).join("\n            ")}
+            <button type="button" class="bp-track" data-track="play" data-name="The playground" aria-pressed="false"><span class="bp-track-name">Playground</span><span class="bp-track-progress">Your own scripts</span></button>
           </div>
           <div class="bp-today" id="bp-today" hidden>
             <p><span class="bp-today-label">Today's level</span> <button type="button" class="bp-link-button" id="bp-today-go"></button> <span id="bp-today-state"></span></p>
-            <p class="bp-today-actions"><span id="bp-streak"></span> <button type="button" class="bp-button" id="bp-surprise">Surprise me</button> <button type="button" class="bp-button" id="bp-progress-open">Your progress</button></p>
+            <p class="bp-today-actions"><span id="bp-streak"></span> <button type="button" class="bp-button" id="bp-review" title="Levels you solved with help, or a while ago" hidden></button> <button type="button" class="bp-button" id="bp-surprise">Surprise me</button> <button type="button" class="bp-button" id="bp-progress-open">Your progress</button></p>
           </div>
           <dialog class="bp-dialog" id="bp-progress" aria-labelledby="bp-progress-title">
             <div class="bp-dialog-head"><h2 id="bp-progress-title">Your progress</h2><button type="button" class="bp-button" id="bp-progress-close">Close</button></div>
@@ -199,9 +199,9 @@ const gamePage = () => {
           <dialog class="bp-dialog is-narrow" id="bp-options" aria-labelledby="bp-options-title">
             <div class="bp-dialog-head"><h2 id="bp-options-title">Editor options</h2><button type="button" class="bp-button" id="bp-options-close">Close</button></div>
             <fieldset class="bp-option"><legend>Text size</legend>${["Small", "Normal", "Large"].map((name) => `<label><input type="radio" name="bp-size" value="${name.toLowerCase()}"${name === "Normal" ? " checked" : ""} /> ${name}</label>`).join("")}</fieldset>
-            <p class="bp-option"><label><input type="checkbox" id="bp-pairs" checked /> Close brackets and quotes as I type</label></p>
+            <div class="bp-option is-list" role="group" aria-label="As I type">${[["pairs", "Close brackets and quotes as I type"], ["words", "Suggest words as I type"], ["marks", "Mark mistakes as I type"]].map(([id, says]) => `<label><input type="checkbox" id="bp-${id}" checked /> ${says}</label>`).join("")}</div>
             <h3>Keys</h3>
-            <dl class="bp-keys">${[["Ctrl+Enter", "Run"], ["Ctrl+Shift+Enter", "Check"], ["Tab, Shift+Tab", "Indent, or take it back"], ["Ctrl+/", "Turn lines into comments, or back"], ["Esc, then Tab", "Leave the editor"], ["Ctrl+Z", "Undo, even after Reset"]].map(([keys, does]) => `<div><dt><kbd>${keys}</kbd></dt><dd>${does}</dd></div>`).join("")}</dl>
+            <dl class="bp-keys">${[["Ctrl+Enter", "Run"], ["Ctrl+Shift+Enter", "Check"], ["Tab, Shift+Tab", "Indent, or take it back"], ["Ctrl+/", "Turn lines into comments, or back"], ["F9", "Add a breakpoint, or remove it"], ["Tab", "Take the suggested word"], ["Ctrl+Space", "Suggest a word now"], ["Esc, then Tab", "Leave the editor"], ["Ctrl+Z", "Undo, even after Reset"]].map(([keys, does]) => `<div><dt><kbd>${keys}</kbd></dt><dd>${does}</dd></div>`).join("")}</dl>
           </dialog>
           <div class="bp-board" id="bp-board">
             <button type="button" class="bp-map-toggle" id="bp-map-toggle" aria-controls="bp-maps" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span>Levels</span><span class="bp-map-at" id="bp-map-at"></span></button>
@@ -215,8 +215,10 @@ const gamePage = () => {
               </div>
               <p class="bp-map-note" id="bp-find-none" role="status" hidden></p>
               ${tracks.map(trackMap).join("\n              ")}
+              <section class="bp-elsewhere" id="bp-elsewhere" aria-labelledby="bp-elsewhere-title" hidden><h2 class="bp-elsewhere-title" id="bp-elsewhere-title">In other tracks</h2><ul class="bp-levels" id="bp-elsewhere-list"></ul><p class="bp-map-note" id="bp-elsewhere-more" hidden></p></section>
               <p class="bp-map-note" id="bp-map-note">Levels unlock in order. <button type="button" class="bp-link-button" id="bp-unlock">Unlock every level</button></p>
             </nav>
+            <div class="bp-panel bp-loading" id="bp-loading" role="status"><p>Loading the levels…</p></div>
             <div class="bp-workspace" id="bp-workspace" hidden>
               <section class="bp-panel bp-side" aria-label="Level information">
                 <div class="bp-notice" id="bp-notice" role="status" hidden></div>
@@ -236,15 +238,17 @@ const gamePage = () => {
                   </span>
                 </div>
                 <div class="bp-editor" id="bp-editor">
-                  <div class="bp-gutter" id="bp-gutter" aria-hidden="true"></div>
+                  <div class="bp-gutter" id="bp-gutter" aria-hidden="true"><span id="bp-lines"></span><span id="bp-breaks"></span><span class="bp-mistake-at" id="bp-mistake-at" hidden></span></div>
                   <div class="bp-code-wrap">
                     <div class="bp-line-mark" id="bp-line-mark" aria-hidden="true" hidden></div>
-                    <pre class="bp-highlight" aria-hidden="true"><code id="bp-highlight"></code></pre>
-                    <textarea class="bp-input" id="bp-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor" aria-describedby="bp-editor-help"></textarea>
+                    <pre class="bp-highlight" aria-hidden="true"><code id="bp-highlight"></code><span class="bp-line-note" id="bp-line-note" hidden></span><span class="bp-mistake" id="bp-mistake" hidden></span></pre>
+                    <textarea class="bp-input" id="bp-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor" aria-describedby="bp-editor-help" aria-autocomplete="list" aria-controls="bp-suggest"></textarea>
+                    <ul class="bp-suggest" id="bp-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
                   </div>
                 </div>
                 <div class="bp-puzzle" id="bp-puzzle" hidden></div>
-                <div class="bp-editor-foot"><p class="bp-editor-help" id="bp-editor-help">Tab indents. Press Esc, then Tab, to leave the editor. Ctrl+Enter runs, Ctrl+Shift+Enter checks.</p><button type="button" class="bp-link-button" id="bp-options-open">Options</button></div>
+                <div class="bp-editor-foot"><p class="bp-editor-help" id="bp-editor-help">Tab indents. Press Esc, then Tab, to leave the editor. Ctrl+Enter runs, Ctrl+Shift+Enter checks.</p><p class="bp-wrong" id="bp-wrong" role="status"></p><button type="button" class="bp-link-button" id="bp-options-open">Options</button></div>
+                <p class="bp-heard" id="bp-suggest-said" role="status"></p>
                 <div class="bp-console-head" id="bp-console-head"><span id="bp-console-title">Output</span><span class="bp-status" id="bp-status" role="status" aria-live="polite"></span></div>
                 <div class="bp-console" id="bp-console" tabindex="0" aria-label="Output"><p class="bp-console-empty">Press Run to see what your script prints.</p></div>
               </section>
@@ -343,6 +347,11 @@ const homepage = () => {
   return current.replace(marker, (_, start, end) => `${start}\n          ${renderLauncher(tracks, heatmap)}${end}`);
 };
 
+// What the level finder looks through besides titles, so that it can search
+// every track without loading any: concepts, manual sections, language, kind.
+const KIND_WORDS = { predict: "predict read output", order: "order lines arrange", fill: "fill in the gap" };
+const findWords = () => Object.fromEntries(tracks.flatMap((t) => levelData(t).levels.map((l) => [l.id, [...new Set([...l.concepts, ...l.read.flatMap((r) => [r.id, r.title]), t.open ? l.langName : "", KIND_WORDS[l.kind] ?? ""].join(" ").toLowerCase().split(/\s+/).filter(Boolean))].join(" ")])));
+
 /* ---------- write or check ---------- */
 const outputs = [
   ["index.html", homepage()],
@@ -350,6 +359,7 @@ const outputs = [
   ["breakpoint/manual/index.html", manualPage()],
   ["breakpoint/launcher.json", `${JSON.stringify(launcherData(tracks, heatmap))}\n`],
   ["breakpoint/index.json", `${JSON.stringify(paletteEntries())}\n`],
+  ["breakpoint/find.json", `${JSON.stringify(findWords())}\n`],
   ...tracks.map((t) => [`breakpoint/levels/${t.id}.json`, `${JSON.stringify(levelData(t))}\n`])
 ];
 

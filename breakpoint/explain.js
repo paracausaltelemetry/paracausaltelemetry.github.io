@@ -27,6 +27,9 @@ const PYTHON = "print input len range int str float list dict set tuple open sor
 const BASH = "echo printf read cat grep sed awk sort uniq cut tr wc head tail find xargs test local export exit shift declare mapfile basename dirname mkdir rm cp mv touch chmod ls tee date sha256sum base64 stat if then else elif fi for while do done case esac function return break continue".split(" ");
 const POWERSHELL = "Write-Output Write-Host Write-Error Get-Content Set-Content Add-Content Out-File Get-ChildItem Get-Item Test-Path New-Item Remove-Item Where-Object ForEach-Object Select-Object Sort-Object Group-Object Measure-Object Select-String Import-Csv Export-Csv ConvertTo-Csv ConvertFrom-Csv ConvertTo-Json ConvertFrom-Json Get-Date Join-Path Split-Path Get-Process Get-Service Get-WinEvent Get-FileHash New-Object Get-Random Compare-Object Format-Table".split(" ");
 
+// 'it's' and 'don't': the text ends at the apostrophe.
+const APOSTROPHE = /'[^'\n]*\w'(?:s|t|re|ll|ve|d|m)\b/i;
+
 const python = [
   [/NameError: name '(\w+)' is not defined/, ([, name], code) => {
     const near = nearest(name, [...words(code), ...PYTHON]);
@@ -34,7 +37,12 @@ const python = [
   }, "python-basics"],
   [/UnboundLocalError: .*'(\w+)'/, ([, name]) => `The function uses \`${name}\` before giving it a value. A name set inside a function belongs to that function, even if one outside has the same name.`, "python-functions"],
   [/'([([{])' was never closed/, ([, open]) => `An opening \`${open}\` has no partner. Add the closing bracket, and count them if there are several on the line.`, "python-basics"],
-  [/unterminated (?:triple-quoted )?string/, () => "A piece of text starts with a quote but has no matching quote at the end. Use the same kind of quote at both ends.", "python-strings"],
+  [/'return' outside function/, () => "`return` only works inside a function. To show a value, use `print()`. If it should be in a function, indent it to match.", "python-functions"],
+  [/'(break|continue)' (?:outside|not properly in) loop/, ([, word]) => `\`${word}\` only works inside a loop. Check that it is indented under a \`for\` or \`while\`.`, "python-loops"],
+  [/closing parenthesis '(.)' does not match opening parenthesis '(.)'/, ([, close, open]) => `\`${open}\` was opened, but \`${close}\` came next. Close brackets in the opposite order to the one you opened them in.`, "python-basics"],
+  [/unmatched '(.)'/, ([, close]) => `There is a \`${close}\` too many. Take it out, or add the bracket that should open it.`, "python-basics"],
+  [/unterminated string/, (_, code) => (APOSTROPHE.test(code) ? "An apostrophe inside the text ended it early. Put double quotes round that text instead." : "A piece of text starts with a quote but has no matching quote at the end. Use the same kind of quote at both ends."), "python-strings"],
+  [/unterminated triple-quoted string/, () => "A piece of text starts with a quote but has no matching quote at the end. Use the same kind of quote at both ends.", "python-strings"],
   [/expected ':'/, () => "This line needs a `:` at the end. Lines that start `if`, `for`, `while`, `def`, `else` and `with` all do.", "python-if"],
   [/Maybe you meant '=='/, () => "One `=` gives a name a value. To ask whether two things are equal, use two: `==`.", "python-if"],
   [/Missing parentheses in call to 'print'/, () => "`print` needs round brackets, like `print(\"hello\")`.", "python-basics"],
@@ -57,6 +65,14 @@ const python = [
   [/'(\w+)' object is not iterable/, ([, type]) => `A \`${type}\` cannot be looped over. Check what the value really is.`, "python-loops"],
   [/'(\w+)' object is not callable/, ([, type]) => `You put round brackets after a \`${type}\`, as if it were a function. Use square brackets to pick an item. This also happens when a variable has the same name as a function.`, "python-functions"],
   [/'(\w+)' object is not subscriptable/, ([, type]) => `Square brackets do not work on a \`${type}\`. Check what the value really is.`, "python-basics"],
+  [/(\w+)(?:\(\) takes exactly one argument \((\d+) given\)| expected (?:at (?:least|most) )?\d+ arguments?, got (\d+)|\(\) takes at most \d+ arguments \((\d+) given\))/, ([, name, ...got]) => { const n = Number(got.find(Boolean)); return n ? `\`${name}()\` was given ${n} value${n === 1 ? "" : "s"}, which is not what it takes. Check the commas and brackets on this line.` : `\`${name}()\` needs a value inside its brackets.`; }, "python-functions"],
+  [/(\w+)\(\) missing required argument|(sum)\(\) takes at least/, ([, name, sum]) => `\`${name ?? sum}()\` was not given enough. It needs a value inside its brackets.`, "python-functions"],
+  [/object of type '(\w+)' has no len/, ([, type]) => `\`len()\` counts the letters in text or the items in a list, and a \`${type}\` has neither.${type === "int" ? " To count a number's digits, turn it into text first: \`len(str(number))\`." : ""}`, "python-basics"],
+  [/'(\w+)' object cannot be interpreted as an integer/, ([, type]) => `A whole number is needed here, and this is a \`${type}\`.${type === "str" ? " Put \`int()\` round it first." : ""}`, "python-basics"],
+  [/type (\w+) doesn't define __round__/, ([, type]) => `\`round()\` needs a number, and this is a \`${type}\`.${type === "str" ? " Put \`float()\` round it first." : ""}`, "python-basics"],
+  [/sum\(\) can't sum strings/, () => "`sum()` only adds numbers. To put pieces of text together, use `\"\".join(pieces)`.", "python-strings"],
+  [/string argument without an encoding/, () => "`bytes()` cannot tell how to store the letters. Use `.encode()` on the text instead.", "python-strings"],
+  [/given a value it cannot use/, () => "The game could not run this line with the values it was given. Print them just before it, to see what they hold.", "python-errors"],
   [/missing \d+ required (?:positional|keyword-only) argument/, () => "The function was called with too few values. Give it one for each name in its `def` line.", "python-functions"],
   [/takes .* positional arguments? but/, () => "The function was called with the wrong number of values. Compare the call with its `def` line.", "python-functions"],
   [/(not enough|too many) values to unpack/, () => "The number of names on the left of `=` does not match the number of values on the right. Print the right-hand side to see what it holds.", "python-loops"],
@@ -74,6 +90,11 @@ const openBlock = (code) => {
   }
   return waiting.length ? { word: waiting.at(-1), end: ends[waiting.at(-1)] } : null;
 };
+// A `${` with no `}` on its line. Everything after it confuses Bash, so its message often names a line further down.
+const halfOpen = (code) => {
+  const count = (line, mark) => line.split(mark).length; const at = code.split("\n").findIndex((line) => !/^\s*#/.test(line) && count(line, "${") > count(line, "}")) + 1;
+  return at ? `The \`\${\` on line ${at} is never closed. Put a \`}\` at the end of it, as in \`\${name}\`.` : null;
+};
 const bash = [
   [/(\[+)([^\s:[]+): command not found/, ([, open]) => `\`${open}\` needs a space after it, and another before the closing bracket.`, "bash-if"],
   [/line (\d+): (\S+): command not found/, ([, line, name], code) => {
@@ -82,20 +103,27 @@ const bash = [
     const near = nearest(name, [...BASH, ...[...code.matchAll(/^\s*(?:function\s+)?([\w-]+)\s*\(\)/gm)].map((m) => m[1])]);
     return near ? `Bash knows no command called \`${name}\`. Did you mean \`${near}\`?` : `Bash knows no command called \`${name}\`. The first word on a line is always a command, so check the spelling.`;
   }, "bash-basics"],
-  [/unexpected EOF while looking for matching `(.)'/, ([, mark]) => `A \`${mark}\` was opened and never closed. Bash read on to the end of the script looking for it.`, "bash-quoting"],
-  [/unexpected end of file/, (_, code) => { const open = openBlock(code); return open ? `The script ended inside \`${open.word}\`. It needs a \`${open.end}\` to finish it.` : "The script ended too soon. Every `if` needs `fi`, every loop needs `done`, and every `{` needs `}`."; }, "bash-if"],
+  [/unexpected EOF while looking for matching `(.)'/, ([, mark], code) => halfOpen(code) ?? `A \`${{ ")": "(", "}": "${" }[mark] ?? mark}\` was opened and never closed. Bash read on to the end of the script looking for its partner.`, "bash-quoting"],
+  [/unexpected end of file/, (_, code) => { const brace = halfOpen(code); if (brace) return brace; const open = openBlock(code); return open ? `The script ended inside \`${open.word}\`. It needs a \`${open.end}\` to finish it.` : "The script ended too soon. Every `if` needs `fi`, every loop needs `done`, and every `{` needs `}`."; }, "bash-if"],
   [/unexpected token `(then|fi|else|elif)'/, ([, token]) => `Bash did not expect \`${token}\` here. Check that the \`if\` line ends with \`; then\`, and that something comes between \`then\` and \`${token === "then" ? "fi" : token}\`.`, "bash-if"],
   [/unexpected token `(do|done)'/, ([, token]) => `Bash did not expect \`${token}\` here. Check that the loop's first line ends with \`; do\`, and that something comes before \`done\`.`, "bash-loops"],
   [/unexpected token `(.+)'/, ([, token]) => `Bash did not expect \`${token}\` here. Look for a missing word or quote just before it.`, "reading-errors"],
   [/integer expression expected/, () => "Tests such as `-eq` and `-gt` only work on whole numbers, and one side was text or nothing. Print the value to see. To compare text, use `=`.", "bash-tests"],
   [/unary operator expected/, () => "One side of the test is empty, so part of it vanished. Put double quotes round the variable: `[ \"$NAME\" = \"x\" ]`.", "bash-tests"],
   [/binary operator expected|\[: too many arguments/, () => "The test has too many words in it. A variable with a space inside was probably split: put double quotes round it.", "bash-tests"],
+  [/^(?=.*bad substitution).*\$\{[#!]?\w+\[[^\]\s"}]*\}/, (_, code) => halfOpen(code) ?? "The `[` is never closed. Put a `]` before the `}`, as in `${list[0]}`.", "bash-arrays"],
+  [/bad substitution/, (_, code) => halfOpen(code) ?? "Bash could not read what is between `${` and `}`. Look for a space, a stray symbol or a missing bracket there.", "bash-strings"],
+  [/arithmetic expression required/, () => "This loop needs three parts between its double brackets: `for ((i = 0; i < 3; i++))`.", "bash-loops"],
   [/division by 0/, () => "Something was divided by zero. Check that the number is not 0 first.", "bash-arithmetic"],
   [/operand expected/, () => "The sum is missing a number. A variable in it may be empty.", "bash-arithmetic"],
   [/unbound variable/, () => "`set -u` is on, and this variable was never given a value. Check the spelling, or give it a default with `${NAME:-default}`.", "bash-errors"],
   [/([^:\s][^:]*): No such file or directory/, ([, path]) => `There is no file called \`${path.trim()}\`. Check the spelling and the folder. The tabs beside the brief show the exact names.`, "bash-basics"],
   [/([^:\s][^:]*): Is a directory/, ([, path]) => `\`${path.trim()}\` is a folder, and this command wants a file.`, "bash-basics"],
-  [/Permission denied/, () => "The file's permissions do not allow that.", "linux-permissions"]
+  [/Permission denied/, () => "The file's permissions do not allow that.", "linux-permissions"],
+  [/([\w-]+): missing (?:destination )?(?:file )?operand after '(.*)'/, ([, name, after]) => `\`${name}\` needs one more thing after \`${after}\`. If you put a variable there, it may be empty.`, "bash-basics"],
+  [/([\w-]+): missing (?:file )?operand/, ([, name]) => `\`${name}\` was given nothing to work on. If you put a variable there, it may be empty.`, "bash-basics"],
+  [/-r not specified/, () => "`cp` only copies a folder when you add `-r`.", "bash-basics"],
+  [/given something it cannot use/, () => "The game could not run this command with what it was given. Check each part after the command's name.", "bash-basics"]
 ];
 
 const powershell = [
@@ -104,31 +132,65 @@ const powershell = [
     const near = nearest(name, [...POWERSHELL, ...[...code.matchAll(/function\s+([\w-]+)/gi)].map((m) => m[1])]);
     return near ? `PowerShell knows no command called \`${name}\`. Did you mean \`${near}\`?` : `PowerShell knows no command called \`${name}\`. Check the spelling. If it is meant to be text, put quotes round it.`;
   }, "ps-basics"],
+  [/reference starting is missing the closing/, () => "`${` was opened and never closed. Put a `}` after the variable's name.", "ps-strings"],
+  [/empty \$\{\} variable reference/, () => "There is no name between `${` and `}`. Write the variable's name there, without another `$`.", "ps-strings"],
+  [/Missing property name after reference/, () => "A dot is waiting for a name after it, such as `.Count` or `.Name`.", "ps-objects"],
+  [/Missing function name/, () => "A function needs a name before its `{`: `function Get-Total { ... }`.", "ps-functions"],
+  [/missing its Catch or Finally/, () => "`try` needs a `catch` after its block: `try { ... } catch { ... }`.", "ps-errors"],
+  [/Missing key before/, () => "Everything in a hashtable starts with a name, then `=`: `@{ port = 22 }`.", "ps-collections"],
+  [/Missing base class name/, () => "After the `:`, write the name of the class this one builds on.", "ps-classes"],
+  [/ended too early/, () => "The script ends in the middle of something. Look for a bracket or quote that is never closed, or a last line that is waiting for a value.", "ps-basics"],
+  [/after a here-string header/, () => "After `@\"` or `@'`, the text has to start on the next line.", "ps-strings"],
   [/missing the terminator/, () => "A piece of text starts with a quote but has no matching quote at the end.", "ps-strings"],
-  [/Missing '\)'/, (_, code) => (/\b(?:if|while|elseif)\s*\([^)\n]*[^-=!<>+*/]=[^=]/i.test(code) ? "To ask whether two things are equal, use `-eq`. In PowerShell `=` only gives a variable a value." : "An opening `(` has no partner. Add the closing `)`."), "ps-if"],
-  [/Missing '\}'/, () => "An opening `{` has no partner. Every block needs a closing `}`.", "ps-if"],
+  [/Unexpected token '(\w+)'/, (found, code) => (APOSTROPHE.test(code) ? "An apostrophe inside the text ended it early. Put double quotes round that text instead." : `PowerShell did not expect \`${found[1]}\` here. Look for a missing operator, comma or quote just before it.`), "ps-strings"],
+  [/value expression following the '(.+?)' operator/, ([, op]) => `There is nothing after the \`${op}\`. ${/=$/.test(op) ? "Give the variable a value." : "It needs a value on each side."}`, "ps-basics"],
+  [/empty pipe element/, () => "There is nothing after the `|`. Put a command there, or take it out.", "ps-pipeline"],
+  [/only allowed as the first element of a pipeline/, () => "Only a command can come after a `|`. To work on each item, use `ForEach-Object { }`.", "ps-pipeline"],
+  [/hash literal was incomplete/, () => "An opening `@{` has no partner. Add the closing `}`.", "ps-collections"],
+  [/Missing expression after ','/, () => "There is nothing after the last comma. Add the next item, or take the comma out.", "ps-collections"],
+  [/Missing \] at end/, () => "An opening `[` has no partner. Add the closing `]`.", "ps-basics"],
+  [/Missing (?:closing )?'\)'/, (_, code) => (/\b(?:if|while|elseif)\s*\([^)\n]*[^-=!<>+*/]=[^=]/i.test(code) ? "To ask whether two things are equal, use `-eq`. In PowerShell `=` only gives a variable a value." : "An opening `(` has no partner. Add the closing `)`."), "ps-if"],
+  [/Missing (?:closing )?'\}'/, () => "An opening `{` has no partner. Every block needs a closing `}`.", "ps-if"],
   [/Missing '(.+?)'/, ([, text]) => `PowerShell expected \`${text}\` here.`, "reading-errors"],
-  [/Unexpected token '(.*?)'/, ([, token]) => (token === "=" ? "There is nothing after the `=`. Give the variable a value." : `PowerShell did not expect \`${token}\` here. Look for a missing operator, comma or quote just before it.`), "reading-errors"],
+  [/Unexpected token '(.*?)'/, ([, token]) => `PowerShell did not expect \`${token}\` here. Look for a missing operator, comma or quote just before it.`, "reading-errors"],
   [/null-valued expression/, () => "The variable before the dot is empty. Check its spelling, and that the line that sets it found something.", "ps-errors"],
   [/\[(.+?)\] does not contain a method named '(.+?)'/, ([, type, name]) => `A \`${type.replace(/^System\./, "")}\` has no method called \`${name}\`. Check the spelling, and check that the value is the type you think it is.`, "ps-basics"],
   [/Cannot convert value "(.*?)" to type "System\.(Int32|Int64|Double|Decimal)"/, ([, text]) => `\`${text}\` is not a number, so PowerShell cannot do sums with it. Look at what that value holds just before this line.`, "ps-basics"],
   [/Cannot find path '(?:\/case\/)?(.+?)'/, ([, path]) => `There is no file called \`${path}\`. The tabs beside the brief show the exact names.`, "ps-basics"],
-  [/divide by zero/i, () => "Something was divided by zero. Check that the number is not 0 first.", "ps-errors"]
+  [/divide by zero/i, () => "Something was divided by zero. Check that the number is not 0 first.", "ps-errors"],
+  [/missing mandatory parameters: (\w+)/, ([, name]) => `This command needs a \`${name}\`. Put it after the command's name.`, "ps-basics"],
+  [/argument to parameter '(\w+)' because it is/, ([, name]) => `The value given for \`${name}\` is empty. Check the variable's spelling, and that the line that sets it found something.`, "ps-errors"],
+  [/A parameter cannot be found that matches parameter name '(.+?)'/, ([, name]) => `This command has no option called \`-${name}\`. Check the spelling.`, "ps-basics"],
+  [/Missing an argument for parameter '(\w+)'/, ([, name]) => `\`-${name}\` needs a value after it.`, "ps-basics"],
+  [/positional parameter cannot be found that accepts argument '(.*?)'/, ([, text]) => `PowerShell does not know what \`${text}\` is for. Text with a space in it needs quotes round it, and an option needs its \`-\`.`, "ps-basics"],
+  [/given a value it cannot use/, () => "The game could not run this line with the values it was given. Print them just before it, to see what they hold.", "ps-errors"]
 ];
 
 const LIMIT = [/ran for too long|too many steps|too much output/i, () => "The script was stopped because it never finished. Look for a loop whose condition never changes.", "reading-errors"];
 const DEEP = [/recursed too deeply|call depth overflow/, () => "The function kept calling itself. It needs a case where it stops.", "reading-errors"];
+// After the player's script, the checker runs its own code, which uses what the script made.
+const MISSING = /NameError: name '(\w+)'|: ([\w-]+): command not found|The term '(.+?)' is not recognized/;
+const MADE = { python: /^\s*(?:def|class)\s+(\w+)/gm, bash: /^\s*(?:function\s+)?([\w-]+)\s*\(\)/gm, powershell: /^\s*(?:function|filter|class)\s+([\w-]+)/gim };
+const FUNCTIONS = { python: "python-functions", bash: "bash-functions", powershell: "ps-functions" };
+const inChecker = (lang, stderr, code) => {
+  const name = MISSING.exec(stderr)?.slice(1).find(Boolean); if (!name) return null;
+  const near = nearest(name, [...code.matchAll(MADE[lang])].map((m) => m[1]));
+  return { text: `After your script, the checker uses \`${name}\`. ${near ? `Yours is called \`${near}\`, and the two names must match.` : "Your script does not have it yet. Copy the name from the brief."}`, section: FUNCTIONS[lang] };
+};
 const RULES = { python: [LIMIT, ...python], bash: [LIMIT, DEEP, ...bash], powershell: [LIMIT, DEEP, ...powershell] };
 
 // { text, section }, or null when there is nothing useful to add.
-export function explain(lang, stderr, code) {
+// `checker` is true when the checker's code failed, not a line of the player's.
+export function explain(lang, stderr, code, { checker = false } = {}) {
+  const missing = checker && inChecker(lang, stderr, code); if (missing) return missing;
   // Python puts the message last; Bash carries on, so its first message matters most.
-  const lines = stderr.split("\n").filter((l) => l.trim());
+  // Where a ${ ran on over a few lines, Bash prints them all: the first is enough.
+  const lines = (lang === "bash" ? stderr.replace(/(\$\{[^\n]*)\n[^]*?(: bad substitution)/g, "$1$2") : stderr).split("\n").filter((l) => l.trim());
   const order = lang === "python" ? lines.reverse() : lines;
   for (const line of order.slice(0, 4)) for (const [pattern, say, section] of RULES[lang] || []) {
     const found = pattern.exec(line);
-    if (found) return { text: say(found, code), section };
+    if (found) return { text: `${checker ? "The checker found this as it used your script. " : ""}${say(found, code)}`, section };
   }
   return null;
 }
-export const sections = Object.values(RULES).flat().map(([, , section]) => section);
+export const sections = [...Object.values(RULES).flat().map(([, , section]) => section), ...Object.values(FUNCTIONS)];

@@ -1027,7 +1027,7 @@ read: python-loops, python-dictionaries
 
 This level joins up things you know: a list, a loop, a dictionary and a counter. The new part is turning one line of text into a list.
 
-```python run stdin="4,10,7"
+```python run line="4,10,7"
 line = input()
 parts = line.split(",")
 print(parts)

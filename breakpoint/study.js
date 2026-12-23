@@ -6,13 +6,29 @@ const LEVEL_ID = /^(wu|py|sh|ps|bh|iv)-\d+$/;
 const CODE_KEY = /^((wu|py|sh|ps|bh|iv)-\d+(:(python|bash|powershell))?|play:(python|bash|powershell))$/;
 const NOTE_KEY = /^((wu|py|sh|ps|bh)-\d+|case-\d+|play)$/;
 const DAY = /^\d{4}-\d\d-\d\d$/;
-const REVISIT_AFTER = 21 * 24 * 60 * 60 * 1000;
+const A_DAY = 24 * 60 * 60 * 1000;
 
-// Solved with help, or solved three weeks ago or more.
-export const worthRevisiting = (solved, now = Date.now()) => Boolean(solved && (solved.assisted || (solved.at && now - solved.at >= REVISIT_AFTER)));
+// Solved with help, or solved three weeks ago or more. Each time a level that
+// was due is done again without help, the wait doubles, up to 24 weeks.
+export const worthRevisiting = (solved, now = Date.now()) => Boolean(solved && (solved.assisted || (solved.at && now - solved.at >= 21 * A_DAY * 2 ** Math.min(solved.again || 0, 3))));
 
 // Passing without help clears an earlier "with help"; it never goes the other way.
-export const solvedEntry = (before, { assisted, lang, now = Date.now() }) => ({ assisted: before ? Boolean(before.assisted && assisted) : Boolean(assisted), at: now, lang });
+export const solvedEntry = (before, { assisted, lang, practised = false, now = Date.now() }) => {
+  const again = assisted ? 0 : (before?.again || 0) + (practised && before && !before.assisted && worthRevisiting(before, now) ? 1 : 0);
+  return { assisted: before ? Boolean(before.assisted && assisted) : Boolean(assisted), at: now, lang, ...(again ? { again } : {}) };
+};
+
+/* ---------- a review: a few levels worth another go, one after another ---------- */
+// Those solved with help come first, then the ones solved longest ago. A level
+// from the last day waits: the answer is still too fresh to test anyone.
+export const reviewPicks = (ids, solved, now = Date.now()) => ids.filter((id) => worthRevisiting(solved[id], now) && !(now - solved[id].at < A_DAY * 0.8))
+  .sort((a, b) => Number(Boolean(solved[b].assisted)) - Number(Boolean(solved[a].assisted)) || (solved[a].at || 0) - (solved[b].at || 0)).slice(0, 5);
+// How it went, from { id: "alone" | "helped" | "skipped" }.
+export function reviewSummary(done) {
+  const count = (how) => Object.values(done).filter((x) => x === how).length;
+  const parts = [["alone", "solved again without help"], ["helped", "solved with help"], ["skipped", "skipped"]].flatMap(([how, says]) => (count(how) ? [`${count(how)} ${says}`] : []));
+  return `Review finished: ${parts.join(", ")}.`;
+}
 
 /* ---------- the test lab ---------- */
 const hostLabel = (path) => { const name = path.split("/").pop().replace(/\.json$/, ""); return name === "registry" ? "The registry, as JSON" : `What ${name} returns, as JSON`; };
@@ -54,6 +70,54 @@ export function stepVariables(steps, at) {
 export function nextOnLine(steps, at, line) {
   for (let i = 1; i <= steps.length; i += 1) { const j = (at + i) % steps.length; if (steps[j].line === line) return j; }
   return -1;
+}
+// Where "Next breakpoint" goes: the next stop, then the end of the run, then
+// round to the first stop. -1 if the run never reaches a breakpoint.
+export function nextBreak(steps, at, lines) {
+  const stops = steps.flatMap((s, i) => (lines.includes(s.line) ? [i] : [])); if (!stops.length) return -1;
+  return stops.find((i) => i > at) ?? (at < steps.length - 1 ? steps.length - 1 : stops[0]);
+}
+// What the line that has just run changed, to show beside it: { line, text }, or null.
+export function lineValues(steps, at, room = 60) {
+  if (at < 1) return null;
+  const [scope] = steps[at].scopes; const changed = stepVariables(steps, at)[0]?.vars.filter((v) => v.changed) ?? []; if (!changed.length) return null;
+  // Back from a function, the change belongs to the line that called it.
+  let from = at - 1; while (from > 0 && steps[from].scopes[0]?.id !== scope.id) from -= 1;
+  const { line } = steps[steps[from].scopes[0]?.id === scope.id ? from : at - 1]; if (!line) return null;
+  const text = changed.map((v) => `${v.name} = ${v.value.replace(/\s+/g, " ")}`).join("  ");
+  return { line, text: text.length > room ? `${text.slice(0, room - 1)}…` : text };
+}
+
+/* ---------- breakpoints ---------- */
+// A debugger stops on lines that run, so a click beside a blank line or a
+// comment moves down to the next one with code. 0 if there is none.
+export function lineToStop(text, line) {
+  const lines = text.split("\n");
+  for (let i = Math.max(line, 1); i <= lines.length; i += 1) if (/^\s*[^\s#]/.test(lines[i - 1])) return i;
+  return 0;
+}
+// Should a mistake be marked while the player is still typing? Only once they
+// have left it. The line they are on may not be finished, and until it is, the
+// code either side of it can look wrong as well. Line 0 is "not in the editor".
+const UNFINISHED = /unexpected end of file|triple-quoted|terminator: ['"]@/; // the end of something is still to come
+const OPEN = /never closed|Missing closing|incomplete|looking for matching|unterminated|terminator/; // the editor closes these itself, if the player lets it
+export function worthMarking(text, { line, stderr }, caretLine, pairs = true) {
+  const lines = text.split("\n"); const blank = (n) => !/\S/.test(lines[n - 1] ?? "");
+  if (!line || blank(line) || lines[line - 1].includes("____")) return false; // a gap that is still to be filled in
+  if (!caretLine) return true;
+  if (UNFINISHED.test(stderr) || (!pairs && OPEN.test(stderr)) || (stderr.includes("Missing closing '}'") && lines.slice(caretLine).every((l) => !l.trim()))) return false;
+  let next = caretLine + 1; while (next <= lines.length && blank(next)) next += 1;
+  let last = caretLine; while (last > 1 && blank(last)) last -= 1;
+  return line !== next && line !== last && line !== caretLine;
+}
+// Breakpoints stay with their code when lines are added or taken away above them.
+export function moveBreaks(lines, before, after) {
+  if (!lines.length || before === after) return lines;
+  const a = before.split("\n"); const b = after.split("\n"); let top = 0; let end = 0;
+  while (top < Math.min(a.length, b.length) && a[top] === b[top]) top += 1;
+  while (end < Math.min(a.length, b.length) - top && a[a.length - 1 - end] === b[b.length - 1 - end]) end += 1;
+  const moved = lines.map((line) => (line <= top ? line : line > a.length - end ? line + b.length - a.length : line <= b.length - end ? line : 0));
+  return [...new Set(moved.filter((line) => line && /\S/.test(b[line - 1])))];
 }
 
 /* ---------- warm-ups ---------- */
@@ -152,7 +216,7 @@ export function mergeBackup(state, data) {
     if (!isObject(entry)) continue;
     const mine = state.solved[id];
     if (mine) { if (!entry.assisted) mine.assisted = false; continue; }
-    state.solved[id] = { assisted: Boolean(entry.assisted), ...(Number.isFinite(entry.at) ? { at: entry.at } : {}), ...(typeof entry.lang === "string" ? { lang: entry.lang } : {}) };
+    state.solved[id] = { assisted: Boolean(entry.assisted), ...(Number.isFinite(entry.at) ? { at: entry.at } : {}), ...(typeof entry.lang === "string" ? { lang: entry.lang } : {}), ...(Number.isInteger(entry.again) && entry.again > 0 ? { again: entry.again } : {}) };
     added += 1;
   }
   for (const [k, text] of entries("code", CODE_KEY)) if (typeof text === "string") state.code[k] ??= text;

@@ -6,6 +6,10 @@
    platform being mimicked. */
 @font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url("/src/fonts/geist-var.woff2") format("woff2")}
 
+/* The light theme is a class on <body>, but the page's own scroll bar follows
+   <html>. (The Steam page is always dark, so it sets its own.) */
+html:has(> body.light-mode){color-scheme:light}
+
 .opnav,.opnext,.opclock{
   --n-bg:#0f1113; --n-ink:#e4e5e2; --n-mute:#979ca2; --n-line:rgba(255,255,255,.08); --n-accent:#e5484d; --n-accent-ink:#ffffff; --n-hover:rgba(255,255,255,.05); --n-ok:#86c79a;
 }

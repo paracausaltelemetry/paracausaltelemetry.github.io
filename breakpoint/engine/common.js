@@ -3,10 +3,19 @@
 // same files run in the browser worker and in the Node tests.
 
 export class LimitError extends Error {}
+// A level's test code runs straight after the player's script. Its lines are
+// numbered from here, so a line number also says which of the two it is in.
+const TESTS_FROM = 1_000_000;
+export const TEST_LINE = TESTS_FROM + 1;
+export const placeOf = (line, file) => (line > TESTS_FROM ? { line: line - TESTS_FROM, file: file.replace("main", "tests") } : { line, file });
 
 // Too many calls inside each other. Firefox has its own error for it. Compare
 // names only: there is next to no stack left here, and a regex needs some.
 export const outOfStack = (e) => (e instanceof RangeError && e.message.startsWith("Maximum call stack")) || e?.name === "InternalError";
+
+// An error of JavaScript's own: the engine was given a value it has no case for.
+// Each language turns it into an ordinary error on the player's line.
+export const isBug = (e) => [TypeError, RangeError, ReferenceError, SyntaxError].some((kind) => e instanceof kind);
 
 export class Budget {
   constructor(steps = 4_000_000) { this.left = steps; }

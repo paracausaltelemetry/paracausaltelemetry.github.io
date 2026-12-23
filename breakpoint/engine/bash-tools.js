@@ -1,7 +1,7 @@
 // The commands a Bash script calls: a coreutils-style toolbox over the virtual
 // file system. Each takes { args, io, sh, vfs, fail } and returns an exit code.
-import { DAYS, HASHES, MONTHS, escapeRegex, fromBase64, fromUtf8, pad, toBase64, toHex, utf8 } from "./common.js?v=bp10";
-import { runAwk } from "./bash-awk.js?v=bp10";
+import { DAYS, HASHES, MONTHS, escapeRegex, fromBase64, fromUtf8, isBug, pad, toBase64, toHex, utf8 } from "./common.js?v=bp12";
+import { runAwk } from "./bash-awk.js?v=bp12";
 
 /* ---------- POSIX regular expressions (BRE and ERE) to JavaScript ---------- */
 const CLASS = { alpha: "A-Za-z", digit: "0-9", alnum: "A-Za-z0-9", upper: "A-Z", lower: "a-z", space: " \\t\\n\\r\\f\\v", punct: "!-\\/:-@\\[-`{-~", xdigit: "0-9A-Fa-f", blank: " \\t", cntrl: "\\x00-\\x1f\\x7f", print: " -~", graph: "!-~", word: "\\w" };
@@ -208,6 +208,7 @@ const sed = (ctx) => {
 const sort = (ctx) => {
   const [o, files] = opts(ctx.args, "ktoT", { numeric: "n", reverse: "r", unique: "u", "ignore-case": "f", "human-numeric-sort": "h", "version-sort": "V", "field-separator": "t", key: "k" });
   const { texts, status } = readAll(ctx, files); let list = lines(texts.map((t) => t.text).join("")); const sep = o.t; const fieldsOf = (l) => (sep ? l.split(sep) : l.match(/\s*\S+/g) || [""]);
+  const bad = (o.k || []).find((k) => !/^\d+(\.\d+)?[a-zA-Z]*(,\d+(\.\d+)?[a-zA-Z]*)?$/.test(k ?? "")); if (bad !== undefined || (o.k || []).includes(undefined)) return ctx.fail(bad === undefined ? "option requires an argument -- 'k'" : `invalid number at field start: invalid count at start of '${bad}'`, 2);
   const keySpecs = (o.k || []).map((k) => { const m = /^(\d+)(?:\.(\d+))?([a-zA-Z]*)(?:,(\d+)(?:\.(\d+))?([a-zA-Z]*))?$/.exec(k); const flags = `${m[3]}${m[6] || ""}`; return { from: Number(m[1]), to: m[4] ? Number(m[4]) : null, flags: flags || null }; });
   const extract = (l, spec) => { if (!spec) return l; const f = fieldsOf(l); const part = f.slice(spec.from - 1, spec.to ?? f.length).join(sep ?? ""); return sep ? part : part.replace(/^\s+/, ""); };
   const compareBy = (flags) => (a, b) => { if (flags.includes("n") || flags.includes("g")) { const x = Number.parseFloat(a) || 0; const y = Number.parseFloat(b) || 0; return x - y; } if (flags.includes("h")) return human(a) - human(b); if (flags.includes("V")) return version(a, b); if (flags.includes("f")) return byteCmp(a.toUpperCase(), b.toUpperCase()); return byteCmp(a, b); };
@@ -265,7 +266,7 @@ const find = (ctx) => {
     const t = args[i++];
     if (t === "!" || t === "-not") { const inner = primary(); return (f) => !inner(f); }
     if (t === "(") { const inner = or(); i += 1; return inner; }
-    const val = () => args[i++];
+    const val = () => { if (i >= args.length) throw new Error(`missing argument to \`${t}'`); return args[i++]; };
     switch (t) {
       case "-name": { const re = new RegExp(`^${globSourceSimple(val())}$`); return (f) => re.test(f.abs === "/" ? "/" : f.abs.split("/").pop()); }
       case "-iname": { const re = new RegExp(`^${globSourceSimple(val())}$`, "i"); return (f) => re.test(f.abs.split("/").pop()); }
@@ -288,7 +289,7 @@ const find = (ctx) => {
   };
   const and = () => { let left = primary(); while (i < args.length && args[i] !== "-o" && args[i] !== "-or" && args[i] !== ")") { if (args[i] === "-a" || args[i] === "-and") i += 1; const a = left; const b = primary(); left = (f) => a(f) && b(f); } return left; };
   const or = () => { let left = and(); while (args[i] === "-o" || args[i] === "-or") { i += 1; const a = left; const b = and(); left = (f) => a(f) || b(f); } return left; };
-  let test; try { test = args.length ? or() : () => true; } catch (e) { return ctx.fail(e.message); }
+  let test; try { test = args.length ? or() : () => true; } catch (e) { return ctx.fail(isBug(e) ? `invalid argument \`${args[i - 1]}' to \`${args[i - 2]}'` : e.message); }
   let status = 0;
   for (const start of starts) {
     if (!ctx.vfs.exists(start)) { status = ctx.fail(`'${start}': No such file or directory`); continue; }
@@ -332,6 +333,17 @@ const xxd = (ctx) => {
   for (let k = 0; k < bytes.length; k += 16) { const row = bytes.slice(k, k + 16); const hex = (toHex(row).match(/.{1,4}/g) || []).join(" "); ctx.io.out.write(`${k.toString(16).padStart(8, "0")}: ${hex.padEnd(39)}  ${Array.from(row, (b) => (b >= 32 && b < 127 ? String.fromCharCode(b) : ".")).join("")}\n`); }
   return status;
 };
+// What a tool says when it was not given enough to work on, or "".
+const FILES = { cp: "missing file operand", mv: "missing file operand", touch: "missing file operand" };
+const NEEDS = { basename: 1, dirname: 1, expr: 1, seq: 1, sleep: 1, mkdir: 1, rmdir: 1, rm: 1, touch: 1, chmod: 2, chown: 2, cp: 2, mv: 2, join: 2, comm: 2, diff: 2, tr: 2 };
+export function missingOperand(name, args) {
+  let need = NEEDS[name]; if (!need) return ""; const end = args.indexOf("--"); const flag = name === "chmod" ? /^-[Rcfv]+$|^--/ : /^-[^\d-]|^--/;
+  const flags = args.filter((a, i) => (end < 0 || i < end) && flag.test(a)); const operands = args.filter((a) => a !== "--" && !flags.includes(a));
+  if ((name === "tr" && flags.some((f) => /^-[a-z]*[ds]|^--(delete|squeeze)/.test(f))) || (name === "rm" && flags.some((f) => /^-[a-zA-Z]*f/.test(f)))) need = name === "rm" ? 0 : 1;
+  if (operands.length >= need || flags.some((f) => /^--(help|version|reference)/.test(f))) return "";
+  return operands.length ? `missing ${FILES[name] && name !== "touch" ? "destination file " : ""}operand after '${operands.at(-1)}'` : FILES[name] ?? "missing operand";
+}
+
 export const TOOLS = {
   cat: (ctx) => { const [o, files] = opts(ctx.args); const { texts, status } = readAll(ctx, files); let text = texts.map((t) => t.text).join(""); if (o.n) { let n = 0; text = text.replace(/^(?=[\s\S])/gm, () => `${String((n += 1)).padStart(6)}\t`); } ctx.io.out.write(text); return status; },
   tac: (ctx) => { const { texts, status } = readAll(ctx, ctx.args); ctx.io.out.write(join(lines(texts.map((t) => t.text).join("")).reverse())); return status; },
@@ -352,20 +364,27 @@ export const TOOLS = {
   mkdir: (ctx) => { for (const f of ctx.args.filter((a) => !a.startsWith("-"))) ctx.vfs.mkdir(f); return 0; },
   rm: (ctx) => { const [o, files] = opts(ctx.args); let status = 0; for (const f of files) { if (!ctx.vfs.exists(f)) { if (!o.f) status = ctx.fail(`cannot remove '${f}': No such file or directory`); continue; } if (ctx.vfs.isDir(f) && !o.r && !o.R) { status = ctx.fail(`cannot remove '${f}': Is a directory`); continue; } ctx.vfs.remove(f); } return status; },
   rmdir: (ctx) => { for (const f of ctx.args) ctx.vfs.remove(f); return 0; },
-  cp: (ctx) => { const [, files] = opts(ctx.args); const to = files.pop(); for (const f of files) { const text = ctx.vfs.read(f); if (text === null) return ctx.fail(`cannot stat '${f}': No such file or directory`); ctx.vfs.write(ctx.vfs.isDir(to) ? `${to}/${f.split("/").pop()}` : to, text, { mode: ctx.vfs.get(f).mode }); } return 0; },
+  cp: (ctx) => { const [o, files] = opts(ctx.args); const to = files.pop(); for (const f of files) {
+    if (ctx.vfs.isDir(f)) {
+      if (!o.r && !o.R && !o.a) return ctx.fail(`-r not specified; omitting directory '${f}'`);
+      const from = ctx.vfs.abs(f); const target = ctx.vfs.abs(ctx.vfs.isDir(to) ? `${to}/${from.split("/").pop()}` : to);
+      if (`${target}/`.startsWith(`${from}/`)) return ctx.fail(`cannot copy a directory, '${f}', into itself, '${target}'`);
+      const copy = (a, b) => { if (!ctx.vfs.isDir(a)) { ctx.vfs.write(b, ctx.vfs.read(a), { mode: ctx.vfs.get(a).mode }); return; } ctx.vfs.mkdir(b); for (const n of ctx.vfs.list(a)) copy(`${a}/${n}`, `${b}/${n}`); }; copy(from, target); continue;
+    }
+    const text = ctx.vfs.read(f); if (text === null) return ctx.fail(`cannot stat '${f}': No such file or directory`); ctx.vfs.write(ctx.vfs.isDir(to) ? `${to}/${f.split("/").pop()}` : to, text, { mode: ctx.vfs.get(f).mode }); } return 0; },
   mv: (ctx) => { const [, files] = opts(ctx.args); const to = files.pop(); for (const f of files) { const node = ctx.vfs.get(f); if (!node) return ctx.fail(`cannot stat '${f}': No such file or directory`); ctx.vfs.write(ctx.vfs.isDir(to) ? `${to}/${f.split("/").pop()}` : to, node.text, { mode: node.mode, owner: node.owner }); ctx.vfs.remove(f); } return 0; },
   chmod: (ctx) => { const [mode, ...files] = ctx.args.filter((a) => a !== "-R"); for (const f of files) { const node = ctx.vfs.get(f); if (!node) return ctx.fail(`cannot access '${f}': No such file or directory`); if (/^[0-7]+$/.test(mode)) node.mode = parseInt(mode, 8); else for (const part of mode.split(",")) { const m = /^([ugoa]*)([-+=])([rwxst]*)$/.exec(part); if (!m) return ctx.fail(`invalid mode: '${mode}'`); const who = m[1] || "a"; let bits = 0; for (const p of m[3]) { const base = { r: 4, w: 2, x: 1 }[p]; if (base) for (const w of who === "a" ? "ugo" : who) bits |= base << { u: 6, g: 3, o: 0 }[w]; if (p === "s") bits |= (who.includes("u") || who === "a" ? 0o4000 : 0) | (who.includes("g") ? 0o2000 : 0); if (p === "t") bits |= 0o1000; } node.mode = m[2] === "+" ? node.mode | bits : m[2] === "-" ? node.mode & ~bits : bits; } } return 0; },
   chown: (ctx) => { const [who, ...files] = ctx.args; for (const f of files) { const node = ctx.vfs.get(f); if (node) [node.owner, node.group = node.group] = who.split(":"); } return 0; },
   md5sum: sumTool("md5"), sha1sum: sumTool("sha1"), sha256sum: sumTool("sha256"), sha512sum: sumTool("sha512"),
-  date: (ctx) => { const [o, rest] = opts(ctx.args, "d", { date: "d", utc: "u" }); const ms = o.d === undefined ? Date.now() : parseDate(o.d); if (ms === null) return ctx.fail(`invalid date '${o.d}'`); const fmt = rest.find((a) => a.startsWith("+")); ctx.io.out.write(`${fmt ? strftime(ms, fmt.slice(1)) : strftime(ms, "%a %b %e %H:%M:%S UTC %Y")}\n`); return 0; },
-  sleep: () => 0, clear: () => 0, sync: () => 0,
+  date: (ctx) => { const [o, rest] = opts(ctx.args, "d", { date: "d", utc: "u" }); const ms = o.d === undefined ? Date.now() : parseDate(o.d); if (ms === null) return ctx.fail(`invalid date '${o.d}'`); const odd = rest.find((a) => !a.startsWith("+")); if (odd !== undefined) return ctx.fail(`invalid date '${odd}'`); const fmt = rest.find((a) => a.startsWith("+")); ctx.io.out.write(`${fmt ? strftime(ms, fmt.slice(1)) : strftime(ms, "%a %b %e %H:%M:%S UTC %Y")}\n`); return 0; },
+  sleep: (ctx) => { const bad = ctx.args.find((a) => !/^(\d+\.?\d*|\.\d+)[smhd]?$|^infinity$/.test(a)); return bad === undefined ? 0 : ctx.fail(`invalid time interval '${bad}'`); }, clear: () => 0, sync: () => 0,
   whoami: (ctx) => { ctx.io.out.write(`${ctx.sh.get("USER")}\n`); return 0; }, id: (ctx) => { ctx.io.out.write("uid=1000(analyst) gid=1000(analyst) groups=1000(analyst)\n"); return 0; }, hostname: (ctx) => { ctx.io.out.write(`${ctx.sh.get("HOSTNAME")}\n`); return 0; }, uname: (ctx) => { ctx.io.out.write(ctx.args.includes("-a") ? "Linux sandbox 6.8.0-breakpoint x86_64 GNU/Linux\n" : "Linux\n"); return 0; },
   env: (ctx) => { if (ctx.args.length) return ctx.sh.exec(ctx.args[0], ctx.args.slice(1), ctx.io); for (const [k, x] of ctx.sh.vars) if (x.exported && typeof x.v === "string") ctx.io.out.write(`${k}=${x.v}\n`); return 0; }, printenv: (ctx) => { const v = ctx.sh.get(ctx.args[0]); if (v === undefined) return 1; ctx.io.out.write(`${v}\n`); return 0; },
   mktemp: (ctx) => { const dir = ctx.args.includes("-d"); const p = `/tmp/tmp.${Math.random().toString(36).slice(2, 12)}`; if (dir) ctx.vfs.mkdir(p); else ctx.vfs.write(p, ""); ctx.io.out.write(`${p}\n`); return 0; },
   strings: (ctx) => { const [o, files] = opts(ctx.args, "n"); const { texts, status } = readAll(ctx, files); const n = Number(o.n ?? 4); ctx.io.out.write(join(texts.flatMap((t) => t.text.match(new RegExp(`[\\x20-\\x7e]{${n},}`, "g")) || []))); return status; },
   fold: (ctx) => { const [o, files] = opts(ctx.args, "w"); const { texts, status } = readAll(ctx, files); const w = Number(o.w ?? 80); ctx.io.out.write(join(lines(texts.map((t) => t.text).join("")).flatMap((l) => l.match(new RegExp(`.{1,${w}}`, "g")) || [""]))); return status; },
   column: (ctx) => { const [o, files] = opts(ctx.args, "s"); const { texts, status } = readAll(ctx, files); const rows = lines(texts.map((t) => t.text).join("")).map((l) => (o.s ? l.split(o.s) : l.trim().split(/\s+/))); if (!o.t) { ctx.io.out.write(join(rows.map((r) => r.join(" ")))); return status; } const w = []; rows.forEach((r) => r.forEach((c, i) => { w[i] = Math.max(w[i] || 0, c.length); })); ctx.io.out.write(join(rows.map((r) => r.map((c, i) => (i < r.length - 1 ? c.padEnd(w[i]) : c)).join("  ")))); return status; },
-  expr: (ctx) => { const [a, op, b] = ctx.args; const x = Number(a); const y = Number(b); const v = op === undefined ? a : { "+": x + y, "-": x - y, "*": x * y, "/": Math.trunc(x / y), "%": x % y, "=": Number(a === b), "!=": Number(a !== b), "<": Number(x < y), ">": Number(x > y) }[op]; ctx.io.out.write(`${v}\n`); return v === 0 || v === "0" ? 1 : 0; },
+  expr: (ctx) => { const [a, op, b] = ctx.args; if (op !== undefined && (b === undefined || !/^([-+*/%<>]|!?=)$/.test(op))) return ctx.fail(/^([-+*/%<>]|!?=)$/.test(op) ? `syntax error: missing argument after '${op}'` : `syntax error: unexpected argument '${op}'`, 2); const x = Number(a); const y = Number(b); const v = op === undefined ? a : { "+": x + y, "-": x - y, "*": x * y, "/": Math.trunc(x / y), "%": x % y, "=": Number(a === b), "!=": Number(a !== b), "<": Number(x < y), ">": Number(x > y) }[op]; ctx.io.out.write(`${v}\n`); return v === 0 || v === "0" ? 1 : 0; },
   bc: (ctx) => { const text = ctx.io.in.rest(); const out = lines(text).map((l) => { const t = l.replace(/scale=\d+;?/, "").trim(); if (!/^[\d\s+\-*/%().]+$/.test(t)) return ""; return String(ctx.sh.arith(t)); }).filter(Boolean); ctx.io.out.write(join(out)); return 0; },
   which: (ctx) => { let status = 0; for (const n of ctx.args) { if (Object.hasOwn(TOOLS, n) || ctx.vfs.exists(`/host/bin/${n}`)) ctx.io.out.write(`/usr/bin/${n}\n`); else status = 1; } return status; },
   file: (ctx) => { for (const f of ctx.args) { const node = ctx.vfs.get(f); ctx.io.out.write(`${f}: ${!node ? "cannot open" : node.dir ? "directory" : node.text.startsWith("#!") ? `${node.text.split("\n")[0].slice(2).split("/").pop()} script, ASCII text executable` : /^[\x09\x0a\x0d\x20-\x7e]*$/.test(node.text) ? (node.text ? "ASCII text" : "empty") : "data"}\n`); } return 0; },

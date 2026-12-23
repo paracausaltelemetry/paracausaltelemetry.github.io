@@ -1,14 +1,19 @@
 // Bash parser: source text to a small syntax tree. Words keep their quoting as
 // a list of parts so expansion can split and glob only what was unquoted.
 
+// `line` is the one Bash names. `from`, if it is set, is the line to look at instead.
 export class BashSyntax extends Error { constructor(message, line) { super(message); this.line = line; } }
+// What Bash says about a ${ } that makes no sense. It names the whole text it was filling in.
+export const badSays = ({ own, text = own, word = text, open, q }) => (open && q ? `bad substitution: no closing \`}' in ${word}` : `${text}: bad substitution`);
 
 const RESERVED = new Set(["then", "else", "elif", "fi", "do", "done", "esac", "}"]);
 const META = " \t\n;&|<>()";
 
 export class BashParser {
-  constructor(source, line = 1) { this.s = source.replace(/\r\n?/g, "\n"); this.i = 0; this.baseLine = line; this.heredocs = []; }
-  get line() { let n = this.baseLine; for (let k = 0; k < this.i; k += 1) if (this.s[k] === "\n") n += 1; return n; }
+  // bad: every ${ } that makes no sense. said: in a heredoc, the line Bash names, which is the line of its command.
+  constructor(source, line = 1, { bad = [], said = 0 } = {}) { this.s = source.replace(/\r\n?/g, "\n"); this.i = 0; this.baseLine = line; this.heredocs = []; this.bad = bad; this.said = said; }
+  get place() { let n = this.baseLine; for (let k = 0; k < this.i; k += 1) if (this.s[k] === "\n") n += 1; return n; }
+  get line() { return this.said || this.place; }
   get ch() { return this.s[this.i]; }
   has(text) { return this.s.startsWith(text, this.i); }
   fail(message) { throw new BashSyntax(message || (this.ch === undefined ? "syntax error: unexpected end of file" : `syntax error near unexpected token \`${this.ch === "\n" ? "newline" : this.peekToken()}'`), this.line); }
@@ -24,7 +29,7 @@ export class BashParser {
   newline() { // past a newline, collecting any heredoc bodies it starts
     this.i += 1;
     for (const doc of this.heredocs.splice(0)) {
-      let body = "";
+      let body = ""; const { place } = this;
       for (;;) {
         if (this.i >= this.s.length) break;
         let end = this.s.indexOf("\n", this.i); if (end < 0) end = this.s.length;
@@ -33,14 +38,23 @@ export class BashParser {
         if (text === doc.tag) break;
         body += `${text}\n`;
       }
-      doc.redir.body = doc.quoted ? [{ t: "lit", v: body, q: true }] : new BashParser(body, this.line).quotedBody();
+      doc.redir.body = doc.quoted ? [{ t: "lit", v: body, q: true }] : this.filledIn(body, place, doc.line);
+    }
+  }
+  filledIn(body, place, said) { // a heredoc is one long text in quotes, but a ${ with no } in it only matters once the command runs
+    try { return new BashParser(body, place, { bad: this.bad, said }).quotedBody(); } catch (e) {
+      if (!(e instanceof BashSyntax) || !e.from) throw e;
+      const bad = { t: "bad", q: true, at: e.from, own: body }; this.bad.push(bad); return [bad];
     }
   }
   gap() { for (;;) { this.blank(); if (this.ch === "\n") this.newline(); else return; } }
   keyword() { const m = /^[A-Za-z_!{}[\]]+(?=[\s;&|<>()]|$)/.exec(this.s.slice(this.i, this.i + 12)); return m ? m[0] : ""; }
   takeKeyword(word) { this.gap(); if (this.keyword() !== word) this.fail(); this.i += word.length; }
 
-  parse() { const list = this.list(() => false); this.gap(); if (this.i < this.s.length) this.fail(); return list; }
+  parse() {
+    try { const list = this.list(() => false); this.gap(); if (this.i < this.s.length) this.fail(); return list; }
+    catch (e) { if (e instanceof BashSyntax) e.from ??= this.bad.find((b) => b.own.includes("\n"))?.at; throw e; } // a ${ that ran on over a few lines is why the rest looks wrong
+  }
   list(stop) {
     const items = [];
     for (;;) {
@@ -149,9 +163,9 @@ export class BashParser {
     const append = this.has("+="); if (!append && this.ch !== "=") { this.i = start; return null; }
     this.i += append ? 2 : 1;
     if (this.ch === "(" && !m[2]) {
-      this.i += 1; const items = [];
+      const { line } = this; this.i += 1; const items = [];
       for (;;) {
-        this.gap(); if (this.ch === ")") { this.i += 1; break; } if (this.ch === undefined) this.fail();
+        this.gap(); if (this.ch === ")") { this.i += 1; break; } if (this.ch === undefined) throw new BashSyntax("unexpected EOF while looking for matching `)'", line);
         let k = null; if (this.ch === "[") { const at = this.i; this.i += 1; k = this.until("]"); if (k === null || this.ch !== "=") { this.i = at; k = null; } else this.i += 1; }
         items.push({ key: k, word: this.word() || (k ? [] : this.fail()) });
       }
@@ -174,13 +188,15 @@ export class BashParser {
     this.i += m[0].length; const op = m[2]; const redir = { op, fd: m[1] === "&" ? "&" : m[1] === "" ? (op[0] === "<" ? 0 : 1) : Number(m[1]) };
     this.blank();
     const word = this.word(); if (!word) this.fail();
-    if (op === "<<" || op === "<<-") this.heredocs.push({ tag: word.map((p) => p.v).join(""), quoted: word.some((p) => p.q), strip: op === "<<-", redir }); else redir.target = word;
+    if (op === "<<" || op === "<<-") this.heredocs.push({ tag: word.map((p) => p.v).join(""), quoted: word.some((p) => p.q), strip: op === "<<-", redir, line: this.line }); else redir.target = word;
     return redir;
   }
 
   /* ---------- words ---------- */
+  // Tells each ${ } that makes no sense which text it was part of.
+  called(parts, from, to = this.i, key = "text") { for (const p of parts) if (p.t === "bad") p[key] ??= this.s.slice(from, to); return parts; }
   word(stop = META) {
-    const parts = []; let text = ""; const flush = () => { if (text) parts.push({ t: "lit", v: text }); text = ""; };
+    const from = this.i; const parts = []; let text = ""; const flush = () => { if (text) parts.push({ t: "lit", v: text }); text = ""; };
     for (;;) {
       const { ch } = this;
       if (ch === undefined) break;
@@ -192,27 +208,27 @@ export class BashParser {
       if (ch === "$" || ch === "`") { flush(); parts.push(...[this.dollar(false)].flat()); continue; }
       text += ch; this.i += 1;
     }
-    flush(); return parts.length ? parts : null;
+    flush(); return parts.length ? this.called(this.called(parts, from), from, this.i, "word") : null;
   }
   singleQuoted() { const end = this.s.indexOf("'", this.i + 1); if (end < 0) this.fail("unexpected EOF while looking for matching `''"); const v = this.s.slice(this.i + 1, end); this.i = end + 1; return { t: "lit", v, q: true }; }
-  quotedRun(end) {
-    const parts = []; let text = ""; const flush = () => { if (text) parts.push({ t: "lit", v: text, q: true }); text = ""; };
+  quotedRun(end, line) {
+    const from = this.i; const parts = []; let text = ""; const flush = () => { if (text) parts.push({ t: "lit", v: text, q: true }); text = ""; };
     for (;;) {
       const { ch } = this;
-      if (ch === undefined) { if (end) this.fail(`unexpected EOF while looking for matching \`${end}'`); break; }
+      if (ch === undefined) { if (end) throw new BashSyntax(`unexpected EOF while looking for matching \`${end}'`, line); break; }
       if (ch === end) { this.i += 1; break; }
       if (ch === "\\") { const next = this.s[this.i + 1]; this.i += 2; if (next === "\n") continue; text += next !== undefined && `$\`\\${end || ""}`.includes(next) ? next : `\\${next ?? ""}`; continue; }
       if (ch === "$" || ch === "`") { flush(); parts.push(...[this.dollar(true)].flat()); continue; }
       text += ch; this.i += 1;
     }
-    flush(); return parts;
+    flush(); return this.called(parts, from, end ? this.i - 1 : this.i);
   }
-  doubleQuoted() { this.i += 1; const parts = this.quotedRun('"'); return parts.length ? parts : [{ t: "lit", v: "", q: true }]; }
+  doubleQuoted() { const { line } = this; this.i += 1; const parts = this.quotedRun('"', line); return parts.length ? parts : [{ t: "lit", v: "", q: true }]; }
   quotedBody() { return this.quotedRun(null); }
   dollar(q) {
     if (this.ch === "`") {
-      let body = ""; this.i += 1; while (this.ch !== "`") { if (this.ch === undefined) this.fail("unexpected EOF while looking for matching ``'"); if (this.ch === "\\" && "`$\\".includes(this.s[this.i + 1])) this.i += 1; body += this.ch; this.i += 1; } this.i += 1;
-      return { t: "cmd", body: new BashParser(body, this.line).parse(), q };
+      let body = ""; const { line, place, said } = this; this.i += 1; while (this.ch !== "`") { if (this.ch === undefined) throw new BashSyntax("unexpected EOF while looking for matching ``'", line); if (this.ch === "\\" && "`$\\".includes(this.s[this.i + 1])) this.i += 1; body += this.ch; this.i += 1; } this.i += 1;
+      return { t: "cmd", body: new BashParser(body, place, { bad: this.bad, said }).parse(), q };
     }
     const next = this.s[this.i + 1];
     if (this.has("$((")) { const save = this.i; try { this.i += 1; const expr = this.arith(2); return { t: "arith", expr, q }; } catch (e) { if (!(e instanceof BashSyntax)) throw e; this.i = save; } }
@@ -224,33 +240,53 @@ export class BashParser {
     this.i += m[0].length; return { t: "var", name: m[1], q };
   }
   braceParam(q) {
-    const start = this.i; this.i += 2; const node = { t: "var", q }; const { line } = this;
-    if (this.ch === "#" && this.s[this.i + 1] !== "}") { node.length = true; this.i += 1; } else if (this.ch === "!" && /[A-Za-z_]/.test(this.s[this.i + 1] || "")) { node.indirect = true; this.i += 1; }
-    const m = /^(?:[A-Za-z_]\w*|\d+|[@*#?$!-])/.exec(this.s.slice(this.i)); if (!m) throw new BashSyntax(`${this.s.slice(start).split("}")[0]}}: bad substitution`, line);
-    node.name = m[0]; this.i += m[0].length;
-    if (this.ch === "[") { this.i += 1; node.index = this.until("]"); }
-    if (this.ch === "}") { this.i += 1; return node; }
-    const op = /^(?:##|#|%%|%|\/\/|\/#|\/%|\/|\^\^|\^|,,|,|:[-=?+]|[-=?+]|:|@[QUuLE])/.exec(this.s.slice(this.i)); if (!op) throw new BashSyntax(`${this.s.slice(start).split("}")[0]}}: bad substitution`, line);
-    node.op = op[0]; this.i += op[0].length;
-    const arg = (stops) => { // an operand, up to an unquoted stop character
-      const parts = []; let text = ""; let depth = 0; const flush = () => { if (text) parts.push({ t: "lit", v: text }); text = ""; };
-      for (;;) {
+    const start = this.i; const { line, place } = this; const node = { t: "var", q };
+    try {
+      if (this.param(node, line)) return node;
+      // This one makes no sense. Bash finds where it ends and reads on: it only says so when the command runs.
+      for (this.i = start + 2; this.ch !== "}";) {
         const { ch } = this; if (ch === undefined) throw new BashSyntax("unexpected EOF while looking for matching `}'", line);
-        if (stops.includes(ch) && !depth) break;
-        if (ch === "{") depth += 1; if (ch === "}" && depth) depth -= 1;
-        if (ch === "\\") { flush(); parts.push({ t: "lit", v: this.s[this.i + 1], q: true }); this.i += 2; } else if (ch === "'" && !(q && ":-+=?".includes(node.op.at(-1)))) { flush(); parts.push(this.singleQuoted()); } else if (ch === '"') { flush(); parts.push(...this.doubleQuoted()); } else if (ch === "$" || ch === "`") { flush(); parts.push(...[this.dollar(q)].flat()); } else { text += ch; this.i += 1; }
+        if (ch === "\\") this.i += 2; else if (ch === '"') this.doubleQuoted(); else if (ch === "'") this.singleQuoted(); else if (ch === "$" || ch === "`") this.dollar(q); else this.i += 1;
       }
-      flush(); return parts;
+      this.i += 1; const bad = { t: "bad", q, at: place, own: this.s.slice(start, this.i), open: node.open && !node.length }; this.bad.push(bad); return bad;
+    } catch (e) { if (e instanceof BashSyntax && e.message.startsWith("unexpected EOF")) e.from = place; throw e; }
+  }
+  closes() { // does the "[" here have its "]" before the ${ } around it ends?
+    let depth = 0; let braces = 0;
+    for (let k = this.i; k < this.s.length && this.s[k] !== "\n"; k += 1) {
+      const c = this.s[k];
+      if (c === "\\") k += 1; else if (c === '"' || c === "'") { k = this.s.indexOf(c, k + 1); if (k < 0) return false; } else if (c === "{") braces += 1; else if (c === "}") { if (!braces) return false; braces -= 1; } else if (!braces && c === "[") depth += 1; else if (!braces && c === "]") { depth -= 1; if (!depth) return true; }
+    }
+    return false;
+  }
+  param(node, line) { // the inside of a ${ }, and its end; false if it makes no sense
+    this.i += 2;
+    if (/^#(?:[A-Za-z_]\w*|\d+|[@*#?$!-])[}[]/.test(this.s.slice(this.i))) { node.length = true; this.i += 1; } else if (this.ch === "!" && /[A-Za-z_]/.test(this.s[this.i + 1] || "")) { node.indirect = true; this.i += 1; }
+    const m = /^(?:[A-Za-z_]\w*|\d+|[@*#?$!-])/.exec(this.s.slice(this.i)); if (!m) return false;
+    node.name = m[0]; this.i += m[0].length;
+    if (this.ch === "[") { node.open = !this.closes(); if (node.open) return false; this.i += 1; node.index = this.until("]"); }
+    if (this.ch === "}") { this.i += 1; return true; }
+    const op = /^(?:##|#|%%|%|\/\/|\/#|\/%|\/|\^\^|\^|,,|,|:[-=?+]|[-=?+]|:|@[QUuLE])/.exec(this.s.slice(this.i)); if (!op || node.length) return false;
+    node.op = op[0]; this.i += op[0].length;
+    const letter = node.q && ":-+=?".includes(node.op.at(-1)); // in double quotes a ' here is an ordinary letter, though it still has to have a partner
+    const arg = (stops) => { // an operand, up to an unquoted stop character
+      const from = this.i; const parts = []; let text = ""; let open = 0; const flush = () => { if (text) parts.push({ t: "lit", v: text }); text = ""; };
+      for (;;) {
+        const { ch } = this; if (ch === undefined) throw new BashSyntax(`unexpected EOF while looking for matching \`${open ? "'" : "}"}'`, open || line);
+        if (stops.includes(ch) && !open) break;
+        if (ch === "\\") { flush(); parts.push({ t: "lit", v: this.s[this.i + 1], q: true }); this.i += 2; } else if (ch === "'" && !letter) { flush(); parts.push(this.singleQuoted()); } else if (ch === '"' && !open) { flush(); parts.push(...this.doubleQuoted()); } else if (ch === "$" || ch === "`") { flush(); parts.push(...[this.dollar(node.q)].flat()); } else { if (ch === "'") open = open ? 0 : this.line; text += ch; this.i += 1; }
+      }
+      flush(); return this.called(parts, from);
     };
-    if (node.op === ":") { node.arg = arg(":}"); if (this.ch === ":") { this.i += 1; node.arg2 = arg("}"); } } else if (node.op[0] === "/") { node.arg = arg("/}"); if (this.ch === "/") { this.i += 1; node.arg2 = arg("}"); } } else node.arg = arg("}");
-    this.i += 1; return node;
+    if (node.op === ":") { node.arg = arg(":}"); if (this.ch === ":") { this.i += 1; node.arg2 = arg("}"); } else if (!node.arg.length) return false; } else if (node.op[0] === "/") { node.arg = arg("/}"); if (this.ch === "/") { this.i += 1; node.arg2 = arg("}"); } } else node.arg = arg("}");
+    this.i += 1; return true;
   }
   arith(open) { // past "((" to "))": keeps the text, with $ parts ready to expand
-    this.i += open; const parts = []; let text = ""; let depth = 0; let raw = ""; const flush = () => { if (text) parts.push({ t: "lit", v: text }); text = ""; };
+    this.i += open; const from = this.i; const parts = []; let text = ""; let depth = 0; let raw = ""; const flush = () => { if (text) parts.push({ t: "lit", v: text }); text = ""; };
     for (;;) {
       const { ch } = this;
       if (ch === undefined) this.fail("unexpected EOF while looking for matching `)'");
-      if (ch === ")" && !depth) { if (this.s[this.i + 1] !== ")") this.fail(); this.i += 2; flush(); return { parts, text: raw }; }
+      if (ch === ")" && !depth) { if (this.s[this.i + 1] !== ")") this.fail(); this.i += 2; flush(); return { parts: this.called(parts, from, this.i - 2), text: raw }; }
       if (ch === "(") depth += 1; if (ch === ")") depth -= 1;
       if (ch === "$" || ch === "`") { flush(); const at = this.i; parts.push(...[this.dollar(true)].flat()); raw += this.s.slice(at, this.i); } else { if (ch !== '"') text += ch; raw += ch; this.i += 1; }
     }

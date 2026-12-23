@@ -83,7 +83,9 @@ It says line 2 uses a name that does not exist. `nmae` should be `name`.
 | --- | --- |
 | `command not found` | a spelling mistake, or spaces around `=` in `NAME=value` |
 | `No such file or directory` | the wrong file name or folder |
-| `unexpected end of file` | a missing `fi`, `done`, `esac` or closing quote |
+| `unexpected end of file` | a missing `fi`, `done`, `esac` or `}` |
+| `looking for matching` | a quote, `(` or `${` that is never closed |
+| `bad substitution` | something wrong between `${` and `}`: a space, a stray symbol or a missing bracket |
 | `integer expression expected` | a number test, such as `-eq`, was given text or nothing |
 
 Bash carries on after most errors, so look at the **first** message, not the last.
@@ -93,7 +95,7 @@ Bash carries on after most errors, so look at the **first** message, not the las
 | Message | Usual cause |
 | --- | --- |
 | `is not recognized` | a spelling mistake in a command's name |
-| `Missing '}'` | a missing `}`, `)` or quote |
+| `Missing closing '}'` | a missing `}`, `)` or quote |
 | `null-valued expression` | the variable is empty: check its spelling |
 | `Cannot convert value` | the text is not a number |
 | `Cannot find path` | the wrong file name or folder |
@@ -108,13 +110,19 @@ Bash carries on after most errors, so look at the **first** message, not the las
 
 ### The buttons
 
-- **Run** (Ctrl+Enter) tries your script on the example.
+- **Run** (Ctrl+Enter) tries your script on the example. While a script is stuck, the button says **Stop**.
 - **Check** (Ctrl+Shift+Enter) also tries it on hidden cases, to make sure it works with other input. Some levels also check how you solved them.
-- **Step** runs the example one line at a time. The marked line is the one about to run. Move back and forth to see each variable change.
+- **Step** runs the example one line at a time. The marked line is the one about to run. Move back and forth to see each variable change. What a line changed is shown at the end of it.
 - **Reading errors:** when a script fails, the line is marked in red and a note under the message says what it means. **Compare every line** shows your output beside the expected output.
 - **Hint** opens one hint at a time, then the solution. Using the solution marks the level as solved with help. So does opening a hidden case that failed.
 - **Reset** puts the starter code back.
-- **Options**, under the editor, changes the text size, turns off closing brackets and lists the keys.
+
+### The editor
+
+- **Suggestions** appear as you type. Tab takes the first one. To pick another, use the arrow keys, then Enter. Ctrl+Space shows them at any time.
+- **Marked mistakes:** a line that cannot be read gets a wavy line once you move on from it. A note under the editor says what is wrong, and its line number takes you there.
+- **Breakpoints:** click a line number, or press F9, to put a dot beside it. Step then goes straight to that line, and **Next breakpoint** carries on to the next one.
+- **Options**, under the editor, changes the text size, turns these helpers off and lists the keys.
 
 ### The tabs
 
@@ -138,10 +146,12 @@ The **Playground** runs any script you like, with no task and no marks. Each lan
 
 - **Today's level** picks one unsolved level for you each day, from those you can open.
 - **Surprise me** opens a random one.
+- **Review** appears when there are levels to go back to: ones you solved with help, or a while ago. It opens up to five, one after another, from their original code. Each time you pass one without help, it waits twice as long before it comes back.
 - **Your progress** shows how far you are in each track, the days you solved something, levels worth another go and your milestones.
 
 ### Good to know
 
+- The box above the level list finds levels by name or concept, in every track.
 - **Practise again** restarts a solved level from its original code. Pass without the solution to clear "with help". The level list can show the ones worth another go.
 - Progress is saved in this browser only. Save it to a file from **Your progress** to move it to another one.
 - Trailing spaces and blank lines at the start or end are ignored. Everything else must match.

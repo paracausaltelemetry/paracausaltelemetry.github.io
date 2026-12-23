@@ -1,15 +1,15 @@
 // A small Python 3 interpreter: tree-walking, no eval, enough of the language
 // and standard library for the Breakpoint levels. Statements run as JS
 // generators so `yield` works; expressions are plain recursive functions.
-import { Budget, LimitError, Output, VFS, fromUtf8, outOfStack, utf8 } from "./common.js?v=bp10";
-import { PySyntax, parse } from "./python-parser.js?v=bp10";
-import { Trace } from "./python-trace.js?v=bp10";
-import { TraceFull } from "./trace.js?v=bp10";
+import { Budget, LimitError, Output, TEST_LINE, VFS, fromUtf8, isBug, outOfStack, placeOf, utf8 } from "./common.js?v=bp12";
+import { PySyntax, parse } from "./python-parser.js?v=bp12";
+import { Trace } from "./python-trace.js?v=bp12";
+import { TraceFull } from "./trace.js?v=bp12";
 import {
   EXC, FROZEN, PyBound, PyByteArray, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PySlice, PyTuple,
   binary, callMethod, compare, dictGet, dictHas, dictSet, eq, format, host, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, sortValues, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp10";
-import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp10";
+} from "./python-types.js?v=bp12";
+import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp12";
 
 const BREAK = Symbol("break"); const CONTINUE = Symbol("continue");
 class Returned { constructor(value) { this.value = value; } }
@@ -505,6 +505,7 @@ function* exec(node, scope) {
   try { return yield* run(node, scope); }
   catch (error) {
     if (outOfStack(error)) { const e = new PyError(makeExc(EXC.RecursionError, "maximum recursion depth exceeded")); e.line = node.line; throw e; }
+    if (isBug(error)) { const e = new PyError(makeExc(EXC.TypeError, "this line was given a value it cannot use")); e.line = node.line; throw e; }
     if (error instanceof PyError && !error.line) { error.line = node.line; error.file = I.file; }
     throw error;
   }
@@ -855,7 +856,7 @@ const DICT = {
   setdefault: (d, [k, v = null]) => { if (!dictHas(d, k)) dictSet(d, k, v); return dictGet(d, k); },
   update: (d, [other], kw) => {
     if (d.kind === "Counter" && !none(other)) { countInto(d, other); return; }
-    if (other instanceof PyDict) for (const [k, v] of other.m.values()) dictSet(d, k, v); else if (!none(other)) for (const pair of toList(other)) { const [k, v] = toList(pair); dictSet(d, k, v); }
+    if (other instanceof PyDict) for (const [k, v] of other.m.values()) dictSet(d, k, v); else if (!none(other)) toList(other).forEach((pair, i) => { const both = toList(pair); if (both.length !== 2) raise("ValueError", `dictionary update sequence element #${i} has length ${both.length}; 2 is required`); dictSet(d, both[0], both[1]); });
     for (const [k, v] of Object.entries(kw)) dictSet(d, k, v);
   },
   copy: (d) => { const c = new PyDict(d.kind); c.factory = d.factory; for (const [h, [k, v]] of d.m) c.m.set(h, [k, v]); return c; },
@@ -914,6 +915,7 @@ const FLOAT = { is_integer: (f) => Number.isInteger(f.v) };
 
 /* ---------- built-in functions ---------- */
 const parseIntPy = (v, base) => {
+  if (base !== undefined) { base = toIndex(base); if (typeof v !== "string" && !(v instanceof PyBytes)) raise("TypeError", "int() can't convert non-string with explicit base"); }
   if (typeof v === "string" || v instanceof PyBytes) {
     const radix = none(base) ? 10 : Number(base); const raw = typeof v === "string" ? v : latin(v.b); let text = raw.trim().replace(/(?<=\w)_(?=\w)/g, "").toLowerCase();
     const neg = text.startsWith("-"); text = text.replace(/^[+-]/, "");
@@ -959,6 +961,10 @@ const extreme = (name, better) => new PyNative(name, (args, kw) => {
   return best;
 });
 const roundPy = (v, n) => {
+  if (typeof v === "boolean") return Number(v);
+  if (v instanceof PyInst && v.cls.find("__round__")) return callMethod(v, "__round__", none(n) ? [] : [n]);
+  if (!isInt(v) && !(v instanceof PyFloat)) raise("TypeError", `type ${typeName(v)} doesn't define __round__ method`);
+  if (!none(n)) n = toIndex(n);
   if (isInt(v)) return v;
   if (none(n)) { const down = Math.floor(v.v); const diff = v.v - down; return diff < 0.5 || (diff === 0.5 && down % 2 === 0) ? down : down + 1; }
   if (n < 0) return new PyFloat(Math.round(v.v / 10 ** -n) * 10 ** -n);
@@ -977,6 +983,7 @@ export const counter = (source, kw = {}) => { const d = new PyDict("Counter"); i
 
 export const BUILTINS = {
   print: new PyNative("print", (args, kw) => {
+    for (const name of ["sep", "end"]) if (!none(kw[name]) && typeof kw[name] !== "string") raise("TypeError", `${name} must be None or a string, not ${typeName(kw[name])}`);
     const text = args.map(str).join(none(kw.sep) ? " " : kw.sep) + (none(kw.end) ? "\n" : kw.end);
     if (none(kw.file)) I.output.write(text); else call(getAttr(kw.file, "write"), [text]);
     return null;
@@ -984,10 +991,10 @@ export const BUILTINS = {
   input: native("input", (prompt = "") => { I.output.write(str(prompt)); return I.stdin.length ? I.stdin.shift() : raise("EOFError", "EOF when reading a line"); }),
   len: native("len", len), repr: native("repr", repr), ascii: native("ascii", repr), id: native("id", () => 140000000000),
   hash: native("hash", (v) => [...key(v)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7)),
-  abs: native("abs", (v) => (v instanceof PyFloat ? new PyFloat(Math.abs(v.v)) : isInt(v) ? (Number(v) < 0 ? binary("-", 0, v) : v) : raise("TypeError", `bad operand type for abs(): '${typeName(v)}'`))),
+  abs: native("abs", (v) => (typeof v === "boolean" ? Number(v) : v instanceof PyFloat ? new PyFloat(Math.abs(v.v)) : isInt(v) ? (Number(v) < 0 ? binary("-", 0, v) : v) : raise("TypeError", `bad operand type for abs(): '${typeName(v)}'`))),
   round: native("round", roundPy, ["number", "ndigits"]), divmod: native("divmod", (a, b) => new PyTuple([binary("//", a, b), binary("%", a, b)])),
   pow: native("pow", (a, b, m) => { if (none(m)) return binary("**", a, b); let r = 1n; let x = BigInt(a) % BigInt(m); for (let e = BigInt(b); e > 0n; e >>= 1n) { if (e & 1n) r = (r * x) % BigInt(m); x = (x * x) % BigInt(m); } return norm(r); }),
-  sum: native("sum", (items, start = 0) => toList(items).reduce((a, b) => binary("+", a, b), start), ["iterable", "start"]), min: extreme("min", (a, b) => lt(a, b)), max: extreme("max", (a, b) => lt(b, a)),
+  sum: native("sum", (items, start = 0) => (typeof start === "string" ? raise("TypeError", "sum() can't sum strings [use ''.join(seq) instead]") : toList(items)).reduce((a, b) => binary("+", a, b), start), ["iterable", "start"]), min: extreme("min", (a, b) => lt(a, b)), max: extreme("max", (a, b) => compare(">", a, b)),
   sorted: new PyNative("sorted", ([items], kw) => sortValues(toList(items), none(kw.key) ? null : (v) => call(kw.key, [v]), truthy(kw.reverse))),
   reversed: native("reversed", (v) => new PyIter(toList(v).reverse()[Symbol.iterator](), "list_reverseiterator")),
   any: native("any", (v) => { const it = iterate(v); for (let s = advance(it); !s.done; s = advance(it)) if (truthy(s.value)) return true; return false; }),
@@ -998,25 +1005,37 @@ export const BUILTINS = {
   filter: native("filter", (fn, v) => { const it = iterate(v); return lazy("filter", function* g() { for (let s = advance(it); !s.done; s = advance(it)) if (truthy(none(fn) ? s.value : call(fn, [s.value]))) yield s.value; }); }),
   iter: native("iter", iterate),
   next: native("next", (it, dflt) => { if (it instanceof PyInst) return callMethod(it, "__next__").value; if (!(it instanceof PyIter)) raise("TypeError", `'${typeName(it)}' object is not an iterator`); const s = advance(it); return s.done ? (dflt === undefined ? raise("StopIteration") : dflt) : s.value; }),
-  chr: native("chr", (n) => String.fromCodePoint(toIndex(n))), ord: native("ord", (c) => (typeof c === "string" && [...c].length === 1 ? c.codePointAt(0) : c instanceof PyBytes && c.b.length === 1 ? c.b[0] : raise("TypeError", `ord() expected a character, but string of length ${len(c)} found`))),
-  hex: native("hex", (n) => format(n, "#x")), bin: native("bin", (n) => format(n, "#b")), oct: native("oct", (n) => format(n, "#o")), format: native("format", (v, s = "") => format(v, s)),
+  chr: native("chr", (n) => String.fromCodePoint(toIndex(n))), ord: native("ord", (c) => (typeof c === "string" && [...c].length === 1 ? c.codePointAt(0) : c instanceof PyBytes && c.b.length === 1 ? c.b[0] : raise("TypeError", typeof c === "string" || c instanceof PyBytes ? `ord() expected a character, but string of length ${len(c)} found` : `ord() expected string of length 1, but ${typeName(c)} found`))),
+  hex: native("hex", (n) => format(toIndex(n), "#x")), bin: native("bin", (n) => format(toIndex(n), "#b")), oct: native("oct", (n) => format(toIndex(n), "#o")),
+  format: native("format", (v, s = "") => format(v, typeof s === "string" ? s : raise("TypeError", `format() argument 2 must be str, not ${none(s) ? "None" : typeName(s)}`))),
   isinstance: native("isinstance", typeMatches), issubclass: native("issubclass", (a, b) => (b instanceof PyTuple ? b.a.some((x) => a instanceof PyClass && x instanceof PyClass && a.isSub(x)) : a === b || b === BUILTINS.object || (a instanceof PyClass && b instanceof PyClass && a.isSub(b)))),
   callable: native("callable", (v) => v instanceof PyFunc || v instanceof PyNative || v instanceof PyBound || v instanceof PyClass || Boolean(v instanceof PyInst && v.cls.find("__call__"))),
   getattr: native("getattr", (o, n, d) => getAttr(o, n, d)), hasattr: native("hasattr", (o, n) => { try { getAttr(o, n); return true; } catch (e) { if (e instanceof PyError) return false; throw e; } }), setattr: native("setattr", (o, n, v) => { setAttr(o, n, v); }),
-  open: native("open", (path, mode = "r") => new PyFile(str(path), mode), ["file", "mode", "buffering", "encoding", "errors", "newline"]),
+  open: native("open", (path, mode = "r") => (typeof mode === "string" ? new PyFile(str(path), mode) : raise("TypeError", `open() argument 'mode' must be str, not ${none(mode) ? "None" : typeName(mode)}`)), ["file", "mode", "buffering", "encoding", "errors", "newline"]),
   property: native("property", (getter) => new Marker("property", { getter })), staticmethod: native("staticmethod", (fn) => new Marker("staticmethod", { fn })), classmethod: native("classmethod", (fn) => new Marker("classmethod", { fn })),
   eval: native("eval", (src) => { const node = parse(needStr(src, "eval()"))[0]; return evaluate(node.value, I.globals); }), exec: native("exec", (src) => { execBlock(parse(needStr(src, "exec()")), I.globals).next(); }),
-  vars: native("vars", (o) => makeDict(o.d)), dir: native("dir", (o) => [...new Set([...(o?.d?.keys?.() || []), ...(o instanceof PyInst ? o.cls.mro.flatMap((c) => [...c.d.keys()]) : []), ...Object.keys(tableFor(o) || {})])].sort()),
+  vars: native("vars", (o) => makeDict(o === undefined ? I.globals.vars : o?.d instanceof Map ? o.d : raise("TypeError", "vars() argument must have __dict__ attribute"))), dir: native("dir", (o) => [...new Set([...(o?.d?.keys?.() || []), ...(o instanceof PyInst ? o.cls.mro.flatMap((c) => [...c.d.keys()]) : []), ...Object.keys(tableFor(o) || {})])].sort()),
   range: native("range", (a, b, c = 1) => { const nums = [a, b, c].map((x) => (x === undefined ? x : toIndex(x))); if (!nums[2]) raise("ValueError", "range() arg 3 must not be zero"); return b === undefined ? new PyRange(0, nums[0], 1) : new PyRange(...nums); }),
   str: typeObj("str", ([v, enc], kw) => (v === undefined ? "" : v instanceof PyBytes && (enc || kw.encoding) ? BYTES.decode(v, [enc], kw) : str(v))), int: typeObj("int", ([v = 0, base], kw) => parseIntPy(v, kw.base ?? base)), float: typeObj("float", ([v]) => parseFloatPy(v)), bool: typeObj("bool", ([v]) => truthy(v)),
   list: typeObj("list", ([v]) => (v === undefined ? [] : toList(v))), tuple: typeObj("tuple", ([v]) => new PyTuple(v === undefined ? [] : toList(v))), set: typeObj("set", ([v]) => makeSet(v === undefined ? [] : toList(v))), frozenset: typeObj("frozenset", ([v]) => makeSet(v === undefined ? [] : toList(v), true)),
   dict: typeObj("dict", ([v], kw) => { const d = new PyDict(); DICT.update(d, [v], kw); return d; }),
-  bytes: typeObj("bytes", ([v = 0, enc], kw) => (typeof v === "string" ? STR.encode(v, [enc], kw) : isInt(v) ? new PyBytes(new Uint8Array(Number(v))) : v instanceof PyBytes ? (v instanceof PyByteArray ? new PyBytes(v.b.slice()) : v) : new PyBytes(Uint8Array.from(toList(v), byteValue)))),
+  bytes: typeObj("bytes", ([v = 0, enc], kw) => (typeof v === "string" ? (enc === undefined && kw?.encoding === undefined ? raise("TypeError", "string argument without an encoding") : 0) || STR.encode(v, [enc], kw) : isInt(v) ? new PyBytes(new Uint8Array(Number(v))) : v instanceof PyBytes ? (v instanceof PyByteArray ? new PyBytes(v.b.slice()) : v) : new PyBytes(Uint8Array.from(toList(v), byteValue)))),
   bytearray: typeObj("bytearray", (args, kw) => new PyByteArray(BUILTINS.bytes.fn(args, kw).b.slice())),
   object: typeObj("object", () => new PyInst(new PyClass("object"))),
   type: typeObj("type", ([v]) => (v instanceof PyInst ? v.cls : Object.hasOwn(BUILTINS, typeName(v)) ? BUILTINS[typeName(v)] : typeObj(typeName(v), () => null))),
   Ellipsis: null, NotImplemented: null, __debug__: true
 };
+
+// How many arguments each one takes, with Python's own words when it is wrong.
+const count = (names, least, most, say) => { for (const name of names.split(" ")) { const { fn } = BUILTINS[name]; BUILTINS[name].fn = (args, kw, ...rest) => { const got = args.length; if (got > most || (got < least && !Object.keys(kw ?? {}).length)) raise("TypeError", say(name, got, got < least ? least : most)); return fn(args, kw, ...rest); }; } };
+const many = (n) => `${n} argument${n === 1 ? "" : "s"}`;
+count("len repr ascii abs any all chr ord hex bin oct callable hash id", 1, 1, (name, got) => `${name}() takes exactly one argument (${got} given)`);
+count("sorted reversed", 1, 1, (name, got, n) => `${name} expected ${many(n)}, got ${got}`); count("divmod filter isinstance issubclass hasattr", 2, 2, (name, got, n) => `${name} expected ${many(n)}, got ${got}`); count("setattr", 3, 3, (name, got, n) => `${name} expected ${many(n)}, got ${got}`);
+const between = (name, got, n) => `${name} expected at ${got < n ? "least" : "most"} ${many(n)}, got ${got}`;
+count("range", 1, 3, between); count("format next iter", 1, 2, between); count("getattr", 2, 3, between); count("min max", 1, Infinity, between); count("int", 0, 2, between); count("float bool list tuple set frozenset dict", 0, 1, between);
+count("map", 2, Infinity, () => "map() must have at least two arguments."); count("sum", 1, 2, (name, got, n) => (got < n ? "sum() takes at least 1 positional argument (0 given)" : `sum() takes at most 2 arguments (${got} given)`));
+const missing = (...names) => (name, got, n) => (got < n ? `${name}() missing required argument '${names[got]}' (pos ${got + 1})` : `${name}() takes at most ${n} arguments (${got} given)`);
+count("round", 1, 2, missing("number")); count("pow", 2, 3, missing("base", "exp")); count("open", 1, 8, missing("file")); count("enumerate", 1, 2, (name, got, n) => (got < n ? "enumerate() missing required argument 'iterable'" : missing()(name, got, n)));
 BUILTINS.int.statics = { from_bytes: native("from_bytes", (b, order = "big") => norm((order === "little" ? [...toList(b)].reverse() : toList(b)).reduce((n, x) => (n << 8n) | BigInt(x), 0n)), ["bytes", "byteorder"]) };
 BUILTINS.dict.statics = { fromkeys: native("fromkeys", (keys, v = null) => DICT.fromkeys(null, [keys, v])) };
 BUILTINS.bytearray.statics = { fromhex: native("fromhex", (h) => new PyByteArray(call(BUILTINS.bytes.statics.fromhex, [h]).b)) };
@@ -1040,7 +1059,7 @@ export function runPython({ code, files = {}, args = [], stdin = "", env = {}, t
     const body = parse(code);
     if (trace) I.trace = new Trace(body);
     execBlock(body, I.globals).next();
-    if (tail) { I.trace?.testsStart(I.globals.vars.keys()); I.file = "tests.py"; execBlock(parse(tail), I.globals).next(); }
+    if (tail) { I.trace?.testsStart(I.globals.vars.keys()); execBlock(parse(tail, TEST_LINE), I.globals).next(); }
   } catch (e) {
     exit = 1;
     if (e instanceof TraceFull) exit = 0; // the recording stops there, and says so
@@ -1051,8 +1070,8 @@ export function runPython({ code, files = {}, args = [], stdin = "", env = {}, t
         exit = arg === null ? 0 : isInt(arg) ? Number(arg) : 1;
         if (typeof arg === "string") output.write(`${arg}\n`, "err");
       } else {
-        const text = str(value); error = { line: e.line, file: e.file || "main.py", message: `${value.cls.name}${text ? `: ${text}` : ""}` };
-        output.write(`Traceback (most recent call last):\n  File "${error.file}", line ${e.line}\n${error.message}\n`, "err");
+        const text = str(value); error = { ...placeOf(e.line, e.file || "main.py"), message: `${value.cls.name}${text ? `: ${text}` : ""}` };
+        output.write(`Traceback (most recent call last):\n  File "${error.file}", line ${error.line}\n${error.message}\n`, "err");
       }
     } else if (e instanceof PySyntax) {
       error = { line: e.line, file: "main.py", message: `${e.kind}: ${e.message}` };

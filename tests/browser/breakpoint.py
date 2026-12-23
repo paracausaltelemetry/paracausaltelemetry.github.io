@@ -1,10 +1,12 @@
 """Breakpoint journeys: test input, practise again, warm-ups, the playground, progress, level search, notes and
-backup, results staying on screen, locked links, explained errors and the editor's options."""
+backup, results staying on screen, locked links, explained errors, the editor's options, suggestions, marked
+mistakes, breakpoints, review sessions, and moving between tracks on a slow or broken connection."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -14,6 +16,9 @@ BASE_URL = os.environ.get("BREAKPOINT_BASE_URL", "http://127.0.0.1:8765").rstrip
 SHOTS = os.environ.get("BREAKPOINT_SHOTS")
 ROOT = Path(__file__).resolve().parents[2]
 SIZES = {"desktop": {"width": 1440, "height": 1000}, "phone": {"width": 390, "height": 844}}
+
+
+TRACKS = {"wu": "warmups", "py": "python", "sh": "bash", "ps": "powershell", "bh": "hunts", "iv": "cases"}
 
 
 def level(track: str, level_id: str) -> dict:
@@ -28,7 +33,13 @@ def shot(page: Page, name: str) -> None:
 
 def open_level(page: Page, level_id: str) -> None:
     page.goto(f"{BASE_URL}/breakpoint/#{level_id}", wait_until="networkidle")
-    expect(page.locator(".bp-brief-title")).to_be_visible()
+    title = "Playground" if level_id == "play" else level(TRACKS[level_id[:2]], level_id)["title"]
+    expect(page.locator(".bp-brief-title")).to_have_text(title)  # not the level that was open before
+
+
+def saved(page: Page) -> dict:
+    page.wait_for_timeout(350)  # typing is saved after a short pause
+    return page.evaluate("JSON.parse(localStorage.getItem('breakpoint:v1'))")
 
 
 def tab(page: Page, name: str):
@@ -140,8 +151,7 @@ def check_stepping(browser: Browser, size: dict, name: str) -> None:
     page.get_by_role("button", name="Step through it").click()
     page.get_by_role("slider", name="Step").press("End")
     expect(page.locator("#bp-console .bp-out")).to_have_text("5 only")
-    page.goto(f"{BASE_URL}/breakpoint/#sh-01", wait_until="networkidle")
-    expect(page.locator("#bp-file")).to_have_text("main.sh")
+    open_level(page, "sh-01")
 
     # Bash carries on after an error, and a piped loop's changes are lost.
     page.locator("#bp-input").fill("n=0\nnosuch\necho hi | while read -r x; do\n  n=5\ndone\necho $n\ngrep -q z /dev/null\n")
@@ -478,11 +488,259 @@ def check_layout_and_guidance(browser: Browser, size: dict, name: str) -> None:
     context.close()
 
 
+def check_typing(browser: Browser, size: dict, name: str) -> None:
+    """Suggestions, marked mistakes and breakpoints, all in the editor."""
+    context = browser.new_context(viewport=size, reduced_motion="reduce")
+    page = context.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    open_level(page, "play")
+    editor = page.locator("#bp-input")
+    offers = page.locator("#bp-suggest li")
+    editor.fill("")
+    editor.focus()
+
+    # Tab takes the word. Enter still starts a new line, until an arrow key has picked one.
+    page.keyboard.type("pri")
+    expect(offers.first).to_contain_text("print")
+    assert page.evaluate("(() => { const s = document.getElementById('bp-suggest').getBoundingClientRect(), e = document.querySelector('.bp-code-wrap').getBoundingClientRect(); return s.right <= e.right && s.bottom <= e.bottom; })()")
+    shot(page, f"{name}-suggest")
+    page.keyboard.press("Tab")
+    expect(editor).to_have_value("print")
+    page.keyboard.type("('a')\ntotal = 1\ntot")
+    expect(offers.first).to_contain_text("in your script")
+    page.keyboard.press("Enter")
+    expect(offers).to_have_count(1)
+    expect(page.locator("#bp-suggest")).to_be_hidden()
+    expect(editor).to_have_value("print('a')\ntotal = 1\ntot\n")
+    page.keyboard.type("tota")
+    expect(page.locator("#bp-suggest")).to_be_visible()
+    page.keyboard.press("ArrowDown")
+    expect(editor).to_have_attribute("aria-activedescendant", "bp-suggest-0")
+    page.keyboard.press("Enter")
+    expect(editor).to_have_value("print('a')\ntotal = 1\ntot\ntotal")
+    # Escape closes the list, and Tab then leaves the editor.
+    page.keyboard.press("Enter")
+    page.keyboard.type("pr")
+    expect(page.locator("#bp-suggest")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("#bp-suggest")).to_be_hidden()
+    page.keyboard.press("Tab")
+    assert page.evaluate("document.activeElement.id") != "bp-input"
+
+    # A line that cannot be read is marked once the player has moved on, and explained. Fixing it clears the mark.
+    editor.fill("x = 1\nif x > 0\n    print(x)\ny = 2\nprint(y)")
+    wrong = page.locator("#bp-wrong")
+    expect(wrong).to_have_text(re.compile(r"^Line 2: This line needs a : at the end\."))
+    expect(page.locator("#bp-mistake")).to_have_text("if x > 0")
+    assert page.evaluate("Math.abs(document.getElementById('bp-mistake').getBoundingClientRect().top - document.getElementById('bp-mistake-at').getBoundingClientRect().top) < 4")
+    fits(page)
+    shot(page, f"{name}-mark")
+    wrong.get_by_role("button", name="Line 2").click()
+    page.keyboard.press("End")
+    page.keyboard.type(":")
+    expect(wrong).to_be_empty()
+    expect(page.locator("#bp-mistake")).to_be_hidden()
+
+    # Breakpoints: click a line number, or press F9. They move with their lines, and Step stops at them.
+    editor.fill("total = 0\n\nfor n in [1, 2]:\n    total = total + n\nprint(total)\n")
+    page.locator("#bp-gutter").evaluate(
+        """g => { const s = getComputedStyle(g), b = g.getBoundingClientRect();
+          g.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.left + 10, clientY: b.top + parseFloat(s.paddingTop) + 3.5 * parseFloat(s.lineHeight) })); }"""
+    )
+    expect(page.locator("#bp-status")).to_have_text("Breakpoint on line 4. Press Step to stop there.")
+    editor.press("Control+Home")
+    page.keyboard.type("# add up\n")
+    assert saved(page)["breaks"]["play:python"] == [5]
+    page.locator("#bp-step").click()
+    expect(page.locator(".bp-step-where")).to_have_text("Line 5 runs next.")
+    page.get_by_role("button", name="Next breakpoint").click()
+    expect(page.locator(".bp-step-where")).to_have_text("Line 5 runs next.")
+    expect(page.locator("#bp-status")).to_have_text(re.compile(r"^Step [2-9] of"))
+    page.get_by_role("button", name="Next step").click()
+    expect(page.locator("#bp-line-note")).to_have_text("total = 3")
+    fits(page)
+    shot(page, f"{name}-breakpoint")
+    # Each language keeps its own, and they are still there after a reload.
+    page.locator('[data-lang="bash"]').click()
+    expect(page.locator(".bp-break")).to_have_count(0)
+    # Bash names the line where it gave up. The mark, the words and the link all go to the line to fix.
+    editor.fill('name=web\necho "hi ${name"\necho "bye ${name}"\necho done\n')
+    expect(wrong).to_have_text("Line 2: The ${ is never closed. Put a } at the end of it, as in ${name}.")
+    expect(page.locator("#bp-mistake")).to_have_text('echo "hi ${name"')
+    page.locator("#bp-run").click()
+    expect(page.locator("#bp-console")).to_contain_text("main.sh: line 3: unexpected EOF while looking for matching")
+    expect(page.locator("#bp-console")).to_contain_text("on line 2 is never closed")
+    page.get_by_role("button", name="Go to line 2").click()
+    assert page.evaluate("(e => e.value.slice(0, e.selectionStart).split('\\n').length)(document.getElementById('bp-input'))") == 2
+    page.locator('[data-lang="python"]').click()
+    expect(page.locator(".bp-break")).to_have_count(1)
+    page.reload(wait_until="networkidle")
+    expect(page.locator(".bp-break")).to_have_count(1)
+    editor.evaluate("e => e.setSelectionRange(10, 10)")
+    editor.press("F9")
+    expect(page.locator(".bp-break")).to_have_count(2)
+
+    # Both helpers can be turned off, and stay off.
+    page.locator("#bp-options-open").click()
+    options = page.get_by_role("dialog", name="Editor options")
+    options.get_by_label("Suggest words as I type").uncheck()
+    options.get_by_label("Mark mistakes as I type").uncheck()
+    options.get_by_role("button", name="Close", exact=True).click()
+    page.reload(wait_until="networkidle")
+    editor.fill("if x\n    y = 1\nz = 2\n")
+    editor.press("Control+End")
+    page.keyboard.type("pri")
+    page.wait_for_timeout(1500)
+    expect(page.locator("#bp-suggest")).to_be_hidden()
+    expect(wrong).to_be_empty()
+    page.keyboard.press("Control+Space")
+    expect(offers.first).to_contain_text("print")
+    assert not errors, errors
+    context.close()
+
+
+def check_review(browser: Browser, size: dict, name: str) -> None:
+    """Old levels come back one after another, from their original code, and the search looks in every track."""
+    context = browser.new_context(viewport=size, reduced_motion="reduce")
+    context.add_init_script(
+        """if (!localStorage.getItem('breakpoint:v1')) { const ago = (days) => Date.now() - days * 864e5;
+          localStorage.setItem('breakpoint:v1', JSON.stringify({ solved: { 'py-01': { assisted: false, at: ago(50), lang: 'python' }, 'sh-01': { assisted: false, at: ago(30), lang: 'bash' }, 'py-55': { assisted: true, at: ago(2), lang: 'python' }, 'py-56': { assisted: true, at: ago(0), lang: 'python' } }, code: { 'py-01': '# mine' }, assisted: { 'py-55': true } })); }"""
+    )
+    page = context.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    open_level(page, "wu-01")
+    review = page.locator("#bp-review")
+    title = page.locator(".bp-brief-title")
+    expect(review).to_have_text("Review 3 levels")
+    review.click()
+    # Solved with help comes first, then the oldest.
+    first = level("python", "py-55")
+    expect(title).to_have_text(first["title"])
+    expect(page.locator(".bp-again")).to_contain_text("Review, 1 of 3.")
+    expect(page.locator("#bp-input")).to_have_value(first["starter"])
+    expect(review).to_be_hidden()
+    fits(page)
+    shot(page, f"{name}-review")
+    page.locator("#bp-input").fill(first["solution"])
+    page.locator("#bp-check").click()
+    expect(page.locator(".bp-win")).to_contain_text("Review: 1 of 3 done.")
+    page.locator(".bp-win").get_by_role("button", name=re.compile("^Next: ")).click()
+    expect(page.locator(".bp-again")).to_contain_text("Review, 2 of 3.")
+    # It can be left, and picked up later. Skipping a level brings its code back.
+    page.reload(wait_until="networkidle")
+    open_level(page, "wu-02")
+    expect(review).to_have_text("Carry on reviewing (2 of 3)")
+    review.click()
+    expect(title).to_have_text(level("python", "py-01")["title"])
+    page.get_by_role("button", name="Skip").click()
+    expect(title).to_have_text(level("bash", "sh-01")["title"])
+    assert saved(page)["code"]["py-01"] == "# mine"
+    page.locator("#bp-input").fill(level("bash", "sh-01")["solution"])
+    page.locator("#bp-check").click()
+    expect(page.locator(".bp-win")).to_contain_text("Review finished: 2 solved again without help, 1 skipped.")
+    after = saved(page)
+    assert after["review"] is None and after["solved"]["sh-01"]["again"] == 1 and after["solved"]["py-55"]["assisted"] is False
+    page.get_by_role("button", name=f"Back to {level('warmups', 'wu-01')['title']}").click()
+    expect(title).to_have_text(level("warmups", "wu-01")["title"])
+
+    # The search also finds levels in the other tracks, by title or concept.
+    if page.locator("#bp-map-toggle").get_attribute("aria-expanded") == "false":
+        page.locator("#bp-map-toggle").click()
+    page.locator("#bp-find").fill("regex")
+    found = page.locator("#bp-elsewhere-list a")
+    expect(found).to_have_count(8)
+    expect(page.locator("#bp-elsewhere-more")).to_contain_text("more. Add a word")
+    page.locator("#bp-find").fill(level("bash", "sh-01")["title"])
+    expect(found.first).to_contain_text("Bash")
+    fits(page)
+    shot(page, f"{name}-search-all")
+    page.locator("#bp-find").fill(level("hunts", "bh-01")["title"])
+    expect(found).to_have_count(1)
+    found.click()
+    expect(title).to_have_text(level("hunts", "bh-01")["title"])
+    assert not errors, errors
+    context.close()
+
+
+def check_moving(browser: Browser) -> None:
+    """Moving about while something is still loading or running never lands on the wrong level."""
+    context = browser.new_context(viewport=SIZES["desktop"], reduced_motion="reduce")
+    page = context.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    open_level(page, "py-01")
+    title = page.locator(".bp-brief-title")
+    tracks = {name: page.locator(f'.bp-track[data-track="{name}"]') for name in ["python", "bash", "powershell", "hunts"]}
+
+    # The first choice arrives last: the latest choice is the one that opens.
+    held = []
+    page.route("**/levels/bash.json*", lambda route: held.append(route))
+    tracks["bash"].click()
+    expect(page.locator("#bp-loading")).to_contain_text("Loading Bash")
+    tracks["powershell"].click()
+    expect(title).to_have_text(level("powershell", "ps-01")["title"])
+    held[0].continue_()
+    page.wait_for_timeout(400)
+    expect(title).to_have_text(level("powershell", "ps-01")["title"])
+    expect(tracks["powershell"]).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#map-powershell")).to_have_count(1)
+    expect(page.locator("#bp-file")).to_have_text("main.ps1")
+
+    # A track that cannot be loaded says so, and can be tried again.
+    page.route("**/levels/hunts.json*", lambda route: route.abort())
+    tracks["hunts"].click()
+    expect(page.locator("#bp-loading")).to_contain_text("Bug hunts could not be loaded.")
+    page.unroute("**/levels/hunts.json*")
+    page.get_by_role("button", name="Try again").click()
+    expect(title).to_have_text(level("hunts", "bh-01")["title"])
+
+    # A check that is still running when the player leaves does not count for the next level.
+    open_level(page, "py-01")
+    page.locator("#bp-input").fill(level("python", "py-01")["solution"])
+    page.evaluate("document.getElementById('bp-check').click(); document.querySelector('[data-level=\"wu-02\"]').click()")
+    expect(title).to_have_text(level("warmups", "wu-02")["title"])
+    page.wait_for_timeout(500)
+    assert "wu-02" not in saved(page)["solved"]
+    expect(page.locator(".bp-win")).to_have_count(0)
+
+    # Run turns into Stop while a script is stuck.
+    open_level(page, "play")
+    run = page.locator("#bp-run")
+    page.locator("#bp-input").fill("import re\nre.match('(a+)+$', 'a' * 60 + 'b')\nprint('never')")
+    run.click()
+    expect(run).to_have_text("Stop")
+    run.click()
+    expect(page.locator("#bp-status")).to_have_text("Stopped")
+    expect(run).to_have_text("Run")
+    page.locator("#bp-input").fill("print('again')")
+    run.click()
+    expect(page.locator("#bp-console .bp-out")).to_have_text("again")
+
+    # A long script scrolls, and its line numbers and colours go with it.
+    editor = page.locator("#bp-input")
+    editor.fill("\n".join(f"line_{n} = {n}" for n in range(1, 81)))
+    editor.press("Control+End")
+    page.wait_for_function("document.getElementById('bp-input').scrollTop > 200")
+    drift = page.evaluate(
+        """() => { const i = document.getElementById('bp-input'), top = (e) => e.getBoundingClientRect().top;
+          return Math.abs(top(document.getElementById('bp-highlight')) - top(document.getElementById('bp-lines')));
+        }"""
+    )
+    assert drift < 1.5, drift
+    assert not errors, errors
+    context.close()
+
+
 JOURNEYS = {
     "practice": lambda b: [check_bug_hunt(b, s, n) for n, s in SIZES.items()] + [check_learning(b, s, n) for n, s in SIZES.items()],
     "stepping": lambda b: [check_stepping(b, s, n) for n, s in SIZES.items()],
     "warmups": lambda b: [check_warmups(b, s, n) for n, s in SIZES.items()] + [check_playground_and_progress(b, s, n) for n, s in SIZES.items()],
     "guidance": lambda b: [check_layout_and_guidance(b, s, n) for n, s in {**SIZES, "laptop": {"width": 1366, "height": 768}}.items()] + [check_search_notes_and_backup(b)],
+    "typing": lambda b: [check_typing(b, s, n) for n, s in SIZES.items()],
+    "review": lambda b: [check_review(b, s, n) for n, s in SIZES.items()],
+    "moving": lambda b: [check_moving(b)],
 }
 
 

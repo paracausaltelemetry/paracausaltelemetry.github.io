@@ -1,13 +1,13 @@
 // The cmdlets, Out-Default's table and list formatting, and the host mocks:
 // Get-Service, Get-WinEvent and friends read JSON fixtures from /host/ps/,
 // and the remediation cmdlets (Stop-Process, Disable-LocalUser...) change them.
-import { HASHES, toHex, utf8 } from "./common.js?v=bp10";
+import { HASHES, toHex, utf8 } from "./common.js?v=bp12";
 import {
   PSError, PSHash, PSObj, ScriptBlock, RegexMatch, asList, callMethod, collapse, equal, fmtNum, formatString, getMember, getProp,
   hashGet, hashSet, keyOf, makeObj, netRegex, order, setProp, sortCompare, toNum, toStr, truthy, wildcard
-} from "./powershell.js?v=bp10";
-import { NOW, PSChar, PSDate, PSSpan, castTo, enumerable, newObject, parseDate } from "./powershell-types.js?v=bp10";
-import { PsParser } from "./powershell-parser.js?v=bp10";
+} from "./powershell.js?v=bp12";
+import { NOW, PSChar, PSDate, PSSpan, castTo, enumerable, newObject, parseDate } from "./powershell-types.js?v=bp12";
+import { PsParser } from "./powershell-parser.js?v=bp12";
 
 export const CMDLETS = {};
 const def = (name, params, fn, opts = {}) => { CMDLETS[name.toLowerCase()] = { name, params: params.map((p) => (typeof p === "string" ? parseSpec(p) : p)), fn, ...opts }; };
@@ -237,7 +237,7 @@ def("New-Item", ["Path:0", "Name", "ItemType", "Value", "Force!"], (p, input, ct
 }).filter(Boolean), { aliases: { type: "ItemType" } });
 def("Remove-Item", ["Path:0", "Recurse!", "Force!", "LiteralPath", "Include", "Exclude", "Filter"], (p, input, ctx) => { for (const path of asList(p.Path ?? p.LiteralPath ?? input?.map(fileArgOf))) { for (const abs of resolveOrError(ctx, fileArgOf(path))) { if (ctx.vfs.isDir(abs) && ctx.vfs.list(abs).length && !p.Recurse) { ctx.emitError(`The item at ${abs} has children and the Recurse parameter was not specified.`, "IOException"); continue; } if (p.WhatIf) { writeHost(ctx, `What if: Performing the operation "Remove File" on target "${abs}".\n`); continue; } ctx.vfs.remove(abs); } } return []; });
 const copyTree = (vfs, from, to) => { if (vfs.isDir(from)) { vfs.mkdir(to); for (const n of vfs.list(from)) copyTree(vfs, join(from, n), join(to, n)); } else { const node = vfs.nodes.get(from); vfs.write(to, node.text, { mode: node.mode, owner: node.owner, group: node.group }); } };
-const moveOrCopy = (move) => (p, input, ctx) => { const dest = ctx.vfs.abs(norm(p.Destination ?? ".")); for (const path of asList(p.Path ?? input?.map(fileArgOf))) for (const abs of resolveOrError(ctx, fileArgOf(path))) { const target = ctx.vfs.isDir(dest) ? join(dest, abs.slice(abs.lastIndexOf("/") + 1)) : dest; copyTree(ctx.vfs, abs, target); if (move) ctx.vfs.remove(abs); } return []; };
+const moveOrCopy = (move) => (p, input, ctx) => { const dest = ctx.vfs.abs(norm(p.Destination ?? ".")); for (const path of asList(p.Path ?? input?.map(fileArgOf))) for (const abs of resolveOrError(ctx, fileArgOf(path))) { const target = ctx.vfs.isDir(dest) ? join(dest, abs.slice(abs.lastIndexOf("/") + 1)) : dest; if (`${target}/`.startsWith(`${abs === "/" ? "" : abs}/`)) { ctx.emitError(target === abs ? `Cannot overwrite the item ${abs} with itself.` : `Cannot copy ${abs} into itself.`, "IOException"); continue; } copyTree(ctx.vfs, abs, target); if (move) ctx.vfs.remove(abs); } return []; };
 def("Copy-Item", ["Path:0", "Destination:1", "Recurse!", "Force!", "PassThru!"], moveOrCopy(false));
 def("Move-Item", ["Path:0", "Destination:1", "Force!", "PassThru!"], moveOrCopy(true));
 def("Rename-Item", ["Path:0", "NewName:1", "Force!", "PassThru!"], (p, input, ctx) => { for (const abs of resolveOrError(ctx, p.Path)) { const target = join(abs.slice(0, abs.lastIndexOf("/")) || "/", toStr(p.NewName)); copyTree(ctx.vfs, abs, target); ctx.vfs.remove(abs); } return []; });
@@ -279,7 +279,7 @@ def("Where-Object", ["FilterScript:0", "Property", "Value:1", "InputObject", "No
 });
 def("ForEach-Object", ["Process:0*", "Begin", "End", "MemberName", "ArgumentList", "InputObject", "RemainingScripts", "Parallel", "ThrottleLimit"], (p, input, ctx) => {
   const list = items(p, input); const out = [];
-  let blocks = asList(p.Process); let begin = p.Begin; let end = p.End;
+  let blocks = asList(p.Process).filter((b) => b !== null); if (!blocks.length && !p.MemberName && !p.Parallel && !p.Begin && !p.End) return []; let begin = p.Begin; let end = p.End;
   if (blocks.length >= 2 && blocks.every((b) => b instanceof ScriptBlock) && !begin) { begin = blocks[0]; if (blocks.length >= 3) { end = blocks.at(-1); blocks = blocks.slice(1, -1); } else blocks = blocks.slice(1); }
   if (p.Parallel) blocks = [p.Parallel];
   if (begin) out.push(...runSb(ctx, begin, null));

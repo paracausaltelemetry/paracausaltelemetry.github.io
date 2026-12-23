@@ -27,7 +27,7 @@
 //   ## debrief       markdown shown once the level is solved
 //   ## check         case <name>: <label> | require /re/: msg | forbid /re/: msg | compare <path> | exit <name> <code>
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
-import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp10";
+import { grade, normalise, runCase } from "../../breakpoint/engine/check.js?v=bp12";
 import { runExamples } from "./breakpoint-examples.mjs";
 import { FENCE, attrs } from "./breakpoint-fences.mjs";
 

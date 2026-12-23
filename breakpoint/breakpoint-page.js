@@ -8,7 +8,7 @@ import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
 import { highlightAllIn, highlightElement } from "../js/highlight.js?v=bp2";
-import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, longestStreak, mergeBackup, milestones, nextOnLine, noteKey, pickFor, playCase, pairEdit, sameLines, solvedEntry, stepVariables, streak, tidy, worthRevisiting } from "./study.js?v=bp11";
+import { backup, caseReport, cleanPlay, dayBefore, dayKey, firstWrongLine, labCase, labFields, lineToStop, lineValues, longestStreak, mergeBackup, milestones, moveBreaks, nextBreak, nextOnLine, noteKey, pickFor, playCase, pairEdit, reviewPicks, reviewSummary, sameLines, solvedEntry, stepVariables, streak, tidy, worthMarking, worthRevisiting } from "./study.js?v=bp12";
 
 const DATA_V = document.querySelector("script[data-data-version]")?.dataset.dataVersion || "1";
 const TRACK_OF = { wu: "warmups", pl: "play", py: "python", sh: "bash", ps: "powershell", bh: "hunts", iv: "cases" };
@@ -20,7 +20,9 @@ const $ = (id) => document.getElementById(id);
 const STORE = "breakpoint:v1";
 const state = (() => {
   // practice: levels being done again, with the code they had before
-  const fresh = { solved: {}, code: {}, hints: {}, assisted: {}, open: {}, notes: {}, practice: {}, unlocked: false, track: "python" };
+  // breaks: the lines with a breakpoint, for each script
+  // review: { ids, done, from }, the review session that is open
+  const fresh = { solved: {}, code: {}, hints: {}, assisted: {}, open: {}, notes: {}, practice: {}, breaks: {}, review: null, unlocked: false, track: "python" };
   let saved = fresh;
   try { saved = { ...fresh, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch { /* start afresh */ }
   // Progress from before days were counted: use the day each level was last solved.
@@ -75,12 +77,12 @@ const loadManual = () => {
 
 /* ---------- elements ---------- */
 const els = {
-  workspace: $("bp-workspace"), sideTabs: $("bp-side-tabs"), sideBody: $("bp-side-body"), file: $("bp-file"),
-  input: $("bp-input"), highlight: $("bp-highlight"), gutter: $("bp-gutter"), editor: $("bp-editor"),
+  workspace: $("bp-workspace"), loading: $("bp-loading"), sideTabs: $("bp-side-tabs"), sideBody: $("bp-side-body"), file: $("bp-file"),
+  input: $("bp-input"), highlight: $("bp-highlight"), gutter: $("bp-gutter"), lines: $("bp-lines"), breaks: $("bp-breaks"), lineNote: $("bp-line-note"), mistake: $("bp-mistake"), mistakeAt: $("bp-mistake-at"), wrong: $("bp-wrong"), suggest: $("bp-suggest"), suggestSaid: $("bp-suggest-said"), editor: $("bp-editor"),
   run: $("bp-run"), step: $("bp-step"), lineMark: $("bp-line-mark"), check: $("bp-check"), reset: $("bp-reset"), hint: $("bp-hint"),
   board: $("bp-board"), mapToggle: $("bp-map-toggle"), maps: $("bp-maps"), mapAt: $("bp-map-at"),
   console: $("bp-console"), consoleTitle: $("bp-console-title"), status: $("bp-status"), langs: $("bp-langs"), unlock: $("bp-unlock"),
-  edit: $("bp-edit"), notice: $("bp-notice"), consoleHead: $("bp-console-head"), start: $("bp-start"), puzzle: $("bp-puzzle"), find: $("bp-find"), show: $("bp-show"), findNone: $("bp-find-none"), backupStatus: $("bp-backup-status")
+  edit: $("bp-edit"), notice: $("bp-notice"), consoleHead: $("bp-console-head"), start: $("bp-start"), puzzle: $("bp-puzzle"), find: $("bp-find"), elsewhere: $("bp-elsewhere"), show: $("bp-show"), findNone: $("bp-find-none"), backupStatus: $("bp-backup-status")
 };
 let current = null; // { track, level, index }
 const stacked = matchMedia("(max-width: 1100px)"); // the brief sits above the editor, not beside it
@@ -118,12 +120,10 @@ const refreshProgress = () => {
   }
   els.unlock.textContent = state.unlocked ? "Lock levels again" : "Unlock every level";
 };
-const KIND_WORDS = { predict: "predict read output", order: "order lines arrange", fill: "fill in the gap" };
 const refreshMap = (track) => {
   for (const link of document.querySelectorAll(`#map-${track.track} [data-level]`)) {
     const index = Number(link.dataset.index); const id = link.dataset.level;
-    const open = isUnlocked(track, index); const solved = state.solved[id]; const level = track.levels[index];
-    link.dataset.find ??= [level.title, ...level.concepts, ...level.read.flatMap((r) => [r.id, r.title]), track.open ? level.langName : "", KIND_WORDS[level.kind] ?? ""].join(" ").toLowerCase(); // what the search looks through
+    const open = isUnlocked(track, index); const solved = state.solved[id];
     link.classList.toggle("is-locked", !open);
     link.classList.toggle("is-solved", Boolean(solved));
     link.classList.toggle("is-current", current?.level.id === id);
@@ -142,43 +142,70 @@ const refreshMap = (track) => {
   filterMap();
 };
 const openAct = (map, only = false) => { for (const act of map.querySelectorAll(".bp-act")) { const here = Boolean(act.querySelector(".is-current")); if (here || only) act.open = here; } };
-// The search box and the "Show" list work on the track that is open.
+// The search box and the "Show" list work on the track that is open. A search
+// also lists what it finds in the other tracks, underneath.
+let findWords = {}; let findAsked = null; // concepts and so on; titles only until they are here
+const loadFindWords = () => { findAsked ??= fetch(`/breakpoint/find.json?v=${DATA_V}`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((words) => { findWords = words; filterMap(); }).catch(() => { findAsked = null; }); };
 const filterMap = () => {
   const map = document.querySelector(".bp-map:not([hidden])"); if (!map) return;
   const words = els.find.value.toLowerCase().split(/\s+/).filter(Boolean); let shown = 0;
-  for (const link of map.querySelectorAll("[data-level]")) {
-    const solved = state.solved[link.dataset.level];
-    const wanted = els.show.value === "todo" ? !solved : els.show.value === "revisit" ? worthRevisiting(solved) : true;
-    const text = link.dataset.find ?? link.textContent.toLowerCase(); // titles only, until the track has loaded
-    const hit = wanted && words.every((w) => text.includes(w));
-    link.parentElement.hidden = !hit; if (hit) shown += 1;
-  }
+  const hit = ({ id, title }) => {
+    const solved = state.solved[id]; const text = `${title} ${findWords[id] ?? ""}`.toLowerCase();
+    return (els.show.value === "todo" ? !solved : els.show.value === "revisit" ? worthRevisiting(solved) : true) && words.every((w) => text.includes(w));
+  };
+  const here = new Set(outline.find((t) => t.id === map.dataset.track).levels.filter(hit).map((l) => l.id));
+  for (const link of map.querySelectorAll("[data-level]")) { const found = here.has(link.dataset.level); link.parentElement.hidden = !found; if (found) shown += 1; }
+  const inTitle = ({ title }) => words.every((w) => title.toLowerCase().includes(w));
+  const others = words.join("").length < 2 ? [] : outline.filter((t) => t.id !== map.dataset.track).flatMap((t) => t.levels.map((l, i) => ({ ...l, track: t.name, open: isUnlocked(t, i) })).filter(hit).map((l, turn) => ({ ...l, turn }))).sort((a, b) => inTitle(b) - inTitle(a) || b.open - a.open || a.turn - b.turn); // the tracks take turns
+  els.elsewhere.hidden = !others.length;
+  fill($("bp-elsewhere-list"), ...others.slice(0, 8).map((l) => make("li", {}, make("a", { class: `bp-level is-elsewhere${l.open ? "" : " is-locked"}`, href: `#${l.id}`, onclick: (event) => { event.preventDefault(); goTo(l.id); } }, make("span", { class: "bp-level-title", text: l.title }), " ", make("span", { class: "bp-level-lang", text: l.open ? l.track : `${l.track}, locked` })))));
+  $("bp-elsewhere-more").hidden = others.length <= 8; $("bp-elsewhere-more").textContent = `And ${others.length - 8} more. Add a word to narrow it down.`;
   const filtering = words.length > 0 || els.show.value !== "all";
   for (const act of map.querySelectorAll(".bp-act")) { act.hidden = !act.querySelector("li:not([hidden])"); if (filtering) act.open = true; }
   if (!filtering && "filtered" in map.dataset) openAct(map, true); // fold the list up again
   map.toggleAttribute("data-filtered", filtering);
   els.findNone.hidden = shown > 0;
-  els.findNone.textContent = els.show.value === "revisit" && !words.length ? "Nothing to revisit yet. Levels solved with help, or over three weeks ago, show up here." : "No levels match.";
+  els.findNone.textContent = els.show.value === "revisit" && !words.length ? "Nothing to revisit yet. Levels solved with help, or over three weeks ago, show up here." : others.length ? "No levels match in this track." : "No levels match.";
 };
+els.find.addEventListener("focus", loadFindWords);
 els.find.addEventListener("input", filterMap);
 els.show.addEventListener("change", filterMap);
 
-const selectTrack = async (trackId, { openLevel: levelId = null, focus = false } = {}) => {
-  if (!Object.values(TRACK_OF).includes(trackId)) return;
+// Which track's tab is pressed and which level list shows.
+const showTrack = (trackId) => {
   state.track = trackId; save();
   for (const b of document.querySelectorAll(".bp-track")) b.setAttribute("aria-pressed", String(b.dataset.track === trackId));
   for (const m of document.querySelectorAll(".bp-map")) m.hidden = m.dataset.track !== trackId;
   $("bp-map-note").hidden = ["hunts", "warmups"].includes(trackId);
   els.board.toggleAttribute("data-play", trackId === "play");
-  let track;
-  try { track = await loadTrack(trackId); }
-  catch { setStatus("The levels could not be loaded. Check your connection and reload the page.", "error"); return; }
-  refreshMap(track);
+};
+// In place of the workspace while a track loads, or if it could not be loaded.
+const showLoading = (...parts) => { fill(els.loading, ...parts); els.loading.hidden = false; els.workspace.hidden = true; els.mapAt.textContent = ""; };
+// A track can still be loading when the player picks something else, so only
+// the latest choice may open.
+let choice = 0;
+const selectTrack = async (trackId, { openLevel: levelId = null, focus = false } = {}) => {
+  if (!Object.values(TRACK_OF).includes(trackId)) return;
+  const mine = (choice += 1); const { name } = document.querySelector(`.bp-track[data-track="${trackId}"]`).dataset;
+  showTrack(trackId);
+  const loading = () => showLoading(make("p", { text: `Loading ${name}…` }));
+  if (els.workspace.hidden) loading();
+  const slow = setTimeout(loading, 250); // a quick load never shows this
+  let track = null;
+  try { track = await loadTrack(trackId); } catch { /* the panel below says so */ }
+  clearTimeout(slow);
+  if (mine !== choice) return;
+  if (!track) {
+    showLoading(make("p", { text: `${name} could not be loaded. Check your connection, then try again.` }),
+      make("button", { type: "button", class: "bp-button", text: "Try again", onclick: () => selectTrack(trackId, { openLevel: levelId, focus }) }));
+    return;
+  }
   const wanted = levelId ?? state.open[trackId] ?? null;
   let index = wanted ? track.levels.findIndex((l) => l.id === wanted) : -1;
   const locked = levelId && index >= 0 && !isUnlocked(track, index) ? index : -1;
   if (index < 0 || !isUnlocked(track, index)) index = firstOpenUnsolved(track);
-  openLevel(track, index, { focus });
+  if (locked >= 0 && current?.track === track && !els.workspace.hidden) closeMap(); // stay on the level that is open
+  else openLevel(track, index, { focus });
   if (locked >= 0) showLocked(track, locked);
 };
 // Say why a level did not open, and offer the ways on.
@@ -203,7 +230,10 @@ const firstOpenUnsolved = (track) => {
 /* ---------- opening a level ---------- */
 // Each language keeps its own draft.
 const codeKey = (level) => (level.variants ? `${level.id}:${level.lang}` : level.id);
+let visit = 0; // goes up each time a level opens, so a late result is never shown on another level
 const openLevel = (track, index, { focus = false } = {}) => {
+  choice += 1; visit += 1; stopScript();
+  if (state.track !== track.track) showTrack(track.track);
   let level = track.levels[index];
   if (level.variants) { // the player picks the language; start with the one they have solved most in
     const lang = state.lang ?? ["python", "bash", "powershell"].reduce((a, b) => (solvedCount(b) > solvedCount(a) ? b : a));
@@ -211,21 +241,22 @@ const openLevel = (track, index, { focus = false } = {}) => {
   }
   els.langs.hidden = !level.variants;
   for (const b of els.langs.children) b.setAttribute("aria-pressed", String(b.dataset.lang === level.lang));
-  current = { track, level, index };
+  current = { track, level, index }; breaks = null;
   state.open[track.track] = level.id; save();
-  els.workspace.hidden = false; els.notice.hidden = true;
+  els.loading.hidden = true; els.workspace.hidden = false; els.notice.hidden = true;
   els.file.textContent = level.file;
   els.highlight.className = `language-${level.lang}`;
   showControls(level);
   if (level.kind === "predict") setCode(level.solution, { keepUndo: false });
   else if (level.kind === "order") setCode(state.code[level.id] && sameLines(state.code[level.id], level.starter) ? state.code[level.id] : level.starter, { keepUndo: false });
   else setCode(state.code[codeKey(level)] ?? level.starter, { keepUndo: false });
+  closeSuggest(); hideMistake(); loadBreaks(); if (els.input.value !== level.starter) readSoon();
   renderPuzzle();
   renderSide();
   clearConsole();
   updateHintButton();
   setStatus("");
-  refreshMap(track); openAct($(`map-${track.track}`) ?? els.maps); paintStart();
+  refreshMap(track); openAct($(`map-${track.track}`) ?? els.maps); paintStart(); paintReview();
   els.mapAt.textContent = track.unit ? `${stepOf(track, index)}/${track.levels.filter((l) => l.act === level.act).length}` : `${index + 1}/${track.levels.length}`;
   closeMap();
   if (location.hash !== `#${level.id}`) history.replaceState(null, "", `#${level.id}`);
@@ -293,6 +324,13 @@ els.sideTabs.addEventListener("keydown", (event) => {
   els.sideTabs.querySelector(`[data-tab="${CSS.escape(tab.dataset.tab)}"]`)?.focus();
 });
 
+// A wheel over the tabs moves along them, when there are more than fit.
+els.sideTabs.addEventListener("wheel", (event) => {
+  const { scrollLeft: at, scrollWidth, clientWidth } = els.sideTabs; const by = event.deltaY;
+  if (event.deltaX || event.ctrlKey || (by < 0 ? at <= 0 : at + clientWidth >= scrollWidth - 1)) return;
+  event.preventDefault(); els.sideTabs.scrollLeft = at + by;
+}, { passive: false });
+
 const stepOf = (track, index) => track.levels.slice(0, index + 1).filter((l) => l.act === track.levels[index].act).length;
 const renderBrief = ({ won = false } = {}) => {
   if (current.level.kind === "free") { renderAbout(); return; }
@@ -316,7 +354,9 @@ const renderBrief = ({ won = false } = {}) => {
     make("ol", {}, level.hints.slice(0, shown).map((h, i) => make("li", { html: h, id: `bp-hint-${i}`, tabindex: "-1" })))) : null;
   const debrief = solved && level.debrief && !won ? make("section", { class: "bp-debrief", "aria-label": "Debrief" }, make("h3", { text: solved.assisted ? "Solved with help" : "Solved" }), make("div", { class: "markdown-body", html: level.debrief })) : null;
   const again = solved ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Practise again", onclick: practise }), make("span", { text: solved.assisted ? "Start from the original code. Pass without the solution to clear “with help”." : "Start from the original code. The level stays solved." })) : null;
-  const practice = practising ? make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Stop and restore my code", onclick: stopPractice }), make("span", { text: "You are doing this level again." })) : null;
+  const practice = !practising ? null : level.id === reviewNext()
+    ? make("div", { class: "bp-again" }, make("span", { text: `Review, ${state.review.ids.indexOf(level.id) + 1} of ${state.review.ids.length}. See if you can still do it.` }), make("p", { class: "bp-lab-actions" }, make("button", { type: "button", class: "bp-button", text: "Skip", onclick: skipReview }), make("button", { type: "button", class: "bp-button", text: "End review", onclick: endReview })))
+    : make("p", { class: "bp-again" }, make("button", { type: "button", class: "bp-button", text: "Stop and restore my code", onclick: stopPractice }), make("span", { text: "You are doing this level again." }));
   fill(els.sideBody, head, practice, notes, learn, task, brief, hints, debrief, again);
   highlightAllIn(els.sideBody);
 };
@@ -452,7 +492,7 @@ const checkAnswer = () => {
   }
   const won = passed();
   fill(els.console, won, make("p", { class: "bp-file-note", text: "Press Step to watch it run, one line at a time." }));
-  els.step.hidden = false;
+  els.step.hidden = false; paintBreaks();
   highlightAllIn(els.console); reveal();
 };
 
@@ -484,6 +524,13 @@ const renderSolution = (lang = current.level.lang) => {
 
 /* ---------- doing a solved level again ---------- */
 const draftsOf = (id) => Object.keys(state.code).filter((k) => k === id || k.startsWith(`${id}:`));
+const bringBack = (id) => {
+  for (const k of draftsOf(id)) delete state.code[k];
+  Object.assign(state.code, state.practice[id]);
+  delete state.practice[id];
+  if (state.solved[id]?.assisted) state.assisted[id] = true; // that code still counts as helped
+  save(true);
+};
 function practise() {
   const { track, level, index } = current;
   state.practice[level.id] = Object.fromEntries(draftsOf(level.id).map((k) => [k, state.code[k]]));
@@ -494,15 +541,41 @@ function practise() {
   setStatus("Back to the original code. Your last version is kept until you pass.");
 }
 function stopPractice() {
-  const { track, level, index } = current;
-  for (const k of draftsOf(level.id)) delete state.code[k];
-  Object.assign(state.code, state.practice[level.id]);
-  delete state.practice[level.id];
-  if (state.solved[level.id]?.assisted) state.assisted[level.id] = true; // that code still counts as helped
-  save(true);
-  openLevel(track, index);
+  bringBack(current.level.id);
+  openLevel(current.track, current.index);
   setStatus("Your earlier code is back");
 }
+
+/* ---------- review sessions ----------
+   Up to five levels worth another go, one after another, each from its
+   original code. The session is saved, so it can be picked up later. */
+const reviewNext = () => state.review?.ids.find((id) => !(id in state.review.done) && outlineLevel(id));
+const paintReview = () => {
+  const button = $("bp-review"); const next = reviewNext(); const due = next ? 0 : reviewPicks(outline.flatMap((t) => t.levels.map((l) => l.id)), state.solved).length;
+  button.hidden = next ? current?.level.id === next && Boolean(state.practice[next]) : !due;
+  button.textContent = next ? `Carry on reviewing (${state.review.ids.indexOf(next) + 1} of ${state.review.ids.length})` : `Review ${due} level${due === 1 ? "" : "s"}`;
+};
+const review = async () => {
+  if (!reviewNext()) state.review = { ids: reviewPicks(outline.flatMap((t) => t.levels.map((l) => l.id)), state.solved), done: {}, from: current?.level.id ?? null };
+  const id = reviewNext(); save(true); if (!id) return;
+  await goTo(id);
+  if (current?.level.id !== id) return; // it could not be loaded, or something else was opened
+  if (!state.practice[id]) practise(); else paintReview();
+  setStatus("");
+};
+$("bp-review").addEventListener("click", review);
+// The review is over: say how it went, and offer the way back.
+const reviewOver = () => {
+  const { done, from } = state.review; state.review = null; save(true); paintReview(); const level = from && from !== current.level.id ? outlineLevel(from) ?? (from === "play" ? { title: "the playground" } : null) : null;
+  return { says: reviewSummary(done), back: level ? make("button", { type: "button", class: "bp-button bp-check", text: `Back to ${level.title}`, onclick: () => goTo(from) }) : null };
+};
+const skipReview = () => {
+  const { id } = current.level; state.review.done[id] = "skipped"; bringBack(id);
+  if (reviewNext()) { review(); return; }
+  const { says, back } = reviewOver(); openLevel(current.track, current.index);
+  fill(els.notice, make("p", { text: says }), back ? make("p", { class: "bp-lab-actions" }, back) : null); els.notice.hidden = false;
+};
+const endReview = () => { state.review = null; stopPractice(); };
 
 const renderReadme = async (sectionId) => {
   const { level } = current;
@@ -538,13 +611,12 @@ els.console.addEventListener("click", (event) => {
 
 /* ---------- the editor ---------- */
 const OPTIONS = "breakpoint:editor";
-const options = { size: "normal", pairs: true };
-try { const saved = JSON.parse(localStorage.getItem(OPTIONS) || "{}"); if (["small", "normal", "large"].includes(saved.size)) options.size = saved.size; if (typeof saved.pairs === "boolean") options.pairs = saved.pairs; } catch { /* the defaults do */ }
+const options = { size: "normal", pairs: true, words: true, marks: true }; const SWITCHES = ["pairs", "words", "marks"];
+try { const saved = JSON.parse(localStorage.getItem(OPTIONS) || "{}"); if (["small", "normal", "large"].includes(saved.size)) options.size = saved.size; for (const name of SWITCHES) if (typeof saved[name] === "boolean") options[name] = saved[name]; } catch { /* the defaults do */ }
 const applyOptions = () => { els.board.dataset.size = options.size; try { localStorage.setItem(OPTIONS, JSON.stringify(options)); } catch { /* lasts the visit */ } };
 els.board.dataset.size = options.size;
 for (const radio of document.querySelectorAll('[name="bp-size"]')) { radio.checked = radio.value === options.size; radio.addEventListener("change", () => { options.size = radio.value; applyOptions(); }); }
-$("bp-pairs").checked = options.pairs;
-$("bp-pairs").addEventListener("change", (event) => { options.pairs = event.target.checked; applyOptions(); });
+for (const name of SWITCHES) { const box = $(`bp-${name}`); box.checked = options[name]; box.addEventListener("change", () => { options[name] = box.checked; applyOptions(); if (name === "marks") { hideMistake(); readSoon(); } }); }
 $("bp-options-open").addEventListener("click", () => $("bp-options").showModal());
 const syncEditor = () => {
   const text = els.input.value;
@@ -552,10 +624,11 @@ const syncEditor = () => {
   delete els.highlight.dataset.highlighted;
   highlightElement(els.highlight);
   const lines = text.split("\n").length;
-  if (els.gutter.dataset.lines !== String(lines)) { els.gutter.textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n"); els.gutter.dataset.lines = String(lines); els.editor.style.setProperty("--lines", lines); }
+  if (els.gutter.dataset.lines !== String(lines)) { els.lines.textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n"); els.gutter.dataset.lines = String(lines); els.editor.style.setProperty("--lines", lines); }
 };
 let paintQueued = false;
 const onEdit = () => {
+  followEdit();
   if (stepping && els.input.value !== stepping.code) { clearConsole(); setStatus("The code changed. Press Step to start again."); }
   else if (!stepping && !els.lineMark.hidden) els.lineMark.hidden = true;
   if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; syncEditor(); if (activeTab === "changes") renderChanges(); }); }
@@ -579,12 +652,20 @@ const replaceRange = (start, end, text, selectStart = null, selectEnd = null) =>
 const lineStartOf = (text, pos) => text.lastIndexOf("\n", pos - 1) + 1;
 let escaped = false;
 els.input.addEventListener("input", onEdit);
-els.input.addEventListener("blur", () => { escaped = false; });
+els.input.addEventListener("blur", () => { escaped = false; closeSuggest(); if (current && els.input.value !== current.level.starter) readSoon(); });
 els.input.addEventListener("keydown", (event) => {
   const el = els.input; const text = el.value; const { selectionStart: s, selectionEnd: e } = el;
   const indent = INDENT[current?.level.lang || "python"];
+  const plain = !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey;
+  if (offer && plain) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); moveSuggest(event.key === "ArrowDown" ? 1 : -1); return; }
+    if (event.key === "Tab" || (event.key === "Enter" && offer.moved)) { event.preventDefault(); takeSuggest(offer.at); return; }
+    if (event.key === "Escape") closeSuggest(); // then on, so that Esc, Tab still leaves the editor
+  }
+  if (event.key === " " && event.ctrlKey && !event.altKey && !event.metaKey) { event.preventDefault(); openSuggest(true); return; }
   if (event.key === "Escape") { escaped = true; return; }
   if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); if (event.shiftKey) check(); else run(); return; }
+  if (event.key === "F9") { event.preventDefault(); toggleBreak(text.slice(0, s).split("\n").length); return; }
   if (el.readOnly) return;
   if (event.key === "Tab" && !escaped && !event.ctrlKey && !event.altKey && !event.metaKey) {
     event.preventDefault();
@@ -624,7 +705,124 @@ els.input.addEventListener("scroll", () => {
   els.highlight.parentElement.style.transform = `translate(${-els.input.scrollLeft}px, ${-els.input.scrollTop}px)`;
   els.gutter.style.transform = `translateY(${-els.input.scrollTop}px)`;
   els.lineMark.style.transform = `translateY(${-els.input.scrollTop}px)`;
+  placeSuggest();
 }, { passive: true });
+// Where a place in the script is on the grid of letters. A tab goes to the next four.
+const gridAt = (text, at) => { const from = text.lastIndexOf("\n", at - 1) + 1; let col = 0; for (const c of text.slice(from, at)) col += c === "\t" ? 4 - (col % 4) : 1; return { line: text.slice(0, from).split("\n").length - 1, col }; };
+
+/* ---------- suggestions as you type ----------
+   Tab takes the first one; Enter only once an arrow key has picked one, so it
+   still starts a new line. Words and notes are in complete.js. */
+let completer = null; let composing = false; let saidSoon = 0;
+let offer = null; // { from, to, items, at, moved } while the list is open
+els.input.addEventListener("compositionstart", () => { composing = true; });
+els.input.addEventListener("compositionend", () => { composing = false; });
+const closeSuggest = () => { clearTimeout(saidSoon); if (!offer) return; offer = null; els.suggest.hidden = true; els.suggestSaid.textContent = ""; els.input.removeAttribute("aria-activedescendant"); };
+const placeSuggest = () => {
+  if (!offer) return; const box = els.suggest; const { line, col } = gridAt(els.input.value, offer.from); const style = getComputedStyle(els.input); const tall = parseFloat(style.lineHeight);
+  const top = parseFloat(style.paddingTop) + line * tall - els.input.scrollTop; const below = els.input.clientHeight - top - tall; const under = below >= box.offsetHeight || below >= top;
+  const row = box.firstChild.offsetHeight; const fits = Math.max(1, Math.floor(((under ? below : top) - 2) / row)); // a short editor has room for fewer
+  if (fits < offer.items.length) { offer.items.length = fits; while (box.children.length > fits) box.lastChild.remove(); }
+  const { offsetHeight: height, offsetWidth: width } = box; box.style.top = `${under ? top + tall : top - height}px`;
+  box.style.left = `calc(max(0px, min(${els.input.clientWidth - width - 2}px, ${parseFloat(style.paddingLeft) - els.input.scrollLeft}px + ${col} * 1ch)))`;
+};
+const paintSuggest = () => {
+  els.suggest.replaceChildren(...offer.items.map(({ word, note }, i) => make("li", { id: `bp-suggest-${i}`, role: "option", "aria-selected": String(offer.moved && i === offer.at), class: i === offer.at ? "is-at" : "", onclick: () => takeSuggest(i) }, make("span", { class: "bp-suggest-word", text: word }), " ", make("span", { class: "bp-suggest-note", text: note }), i === offer.at ? make("kbd", { "aria-hidden": "true", text: "Tab" }) : null)));
+  els.suggest.hidden = false; if (offer.moved) els.input.setAttribute("aria-activedescendant", `bp-suggest-${offer.at}`); else els.input.removeAttribute("aria-activedescendant");
+  placeSuggest();
+};
+const moveSuggest = (by) => { offer.at = (offer.at + by + offer.items.length) % offer.items.length; offer.moved = true; paintSuggest(); };
+const takeSuggest = (i) => { const { from, to, items } = offer; closeSuggest(); if (composing) { els.input.setRangeText(items[i].word, from, to, "end"); onEdit(); } else replaceRange(from, to, items[i].word); };
+const openSuggest = async (all = false) => {
+  let suggest; try { completer ??= import("./complete.js?v=bp1"); ({ suggest } = await completer); } catch { completer = null; return; }
+  const { value, selectionStart: s, selectionEnd: e } = els.input;
+  const found = document.activeElement === els.input && !els.input.readOnly && s === e && !stepping ? suggest(current.level.lang, value, s, { all }) : null;
+  if (!found) { closeSuggest(); return; }
+  offer = { from: found.from, to: s, items: found.items.slice(0, stacked.matches && innerWidth < 620 ? 4 : 6), at: 0, moved: false }; paintSuggest();
+  clearTimeout(saidSoon); saidSoon = setTimeout(() => { if (offer) els.suggestSaid.textContent = `Tab types ${offer.items[0].word}. ${offer.items.length === 1 ? "1 suggestion" : `${offer.items.length} suggestions`}.`; }, 700);
+};
+els.suggest.addEventListener("mousedown", (event) => event.preventDefault()); // typing carries on
+els.input.addEventListener("input", (event) => {
+  if (options.words && (/^insert(Text|CompositionText)$/.test(event.inputType) || (offer && event.inputType === "deleteContentBackward"))) openSuggest(); else closeSuggest();
+});
+document.addEventListener("selectionchange", () => {
+  if (document.activeElement !== els.input) return;
+  if (offer && (els.input.selectionStart !== offer.to || els.input.selectionEnd !== offer.to)) closeSuggest();
+  const line = caretLine(); if (line !== wasOnLine) { wasOnLine = line; readSoon(); }
+});
+
+/* ---------- mistakes, marked as you type ----------
+   After a pause, the worker reads the script without running it. */
+let readTimer = 0; let wasOnLine = 0; let marked = null; // { line, text } of the mark that is showing
+let lastRead = { text: null }; // the script that was read last, and what was wrong with it
+const caretLine = () => els.input.value.slice(0, els.input.selectionStart).split("\n").length;
+const hideMistake = () => { marked = null; els.mistake.hidden = true; els.mistakeAt.hidden = true; els.wrong.replaceChildren(); };
+const placeMistake = (line) => {
+  const text = els.input.value.split("\n")[line - 1]; marked = { line, text }; const lead = /^\s*/.exec(text)[0];
+  for (const el of [els.mistake, els.mistakeAt]) { el.hidden = false; el.style.setProperty("--line", line - 1); }
+  els.mistake.textContent = text.trim(); els.mistake.style.setProperty("--col", gridAt(lead, lead.length).col);
+  const link = els.wrong.querySelector("button"); if (link) link.textContent = `Line ${line}`;
+};
+const readAhead = async () => {
+  if (!options.marks || !current || ["order", "predict"].includes(current.level.kind) || stepping || busy) return;
+  const text = els.input.value; const { level } = current;
+  if (lastRead.text !== text || lastRead.lang !== level.lang) {
+    const mine = visit; const data = await execute("read"); if (!data.ok || mine !== visit || els.input.value !== text || busy) return;
+    lastRead = { text, lang: level.lang, ...data.result.mistake };
+  }
+  if (!els.lineMark.hidden) return; // the last run already says so
+  const { line } = lastRead; if (!line) { hideMistake(); return; }
+  if (!worthMarking(text, lastRead, document.activeElement === els.input ? caretLine() : 0, options.pairs)) { if (marked?.line !== line) hideMistake(); return; }
+  let said; try { const { explain } = await loadExplain(); said = explain(level.lang, lastRead.stderr, text)?.text; } catch { return; }
+  if (els.input.value !== text || current.level !== level) return;
+  if (marked?.line === line && els.wrong.dataset.said === said) return;
+  placeMistake(line); els.wrong.dataset.said = said ?? "";
+  els.wrong.replaceChildren(make("button", { type: "button", class: "bp-link-button", onclick: () => goToLine(marked.line) }, `Line ${line}`), ": ", ...withCode((said ?? lastRead.stderr.replace(/^.*?: (?:line \d+: )?/, "")).replace(new RegExp(` on line ${line}\\b`), "")));
+};
+const readSoon = () => { clearTimeout(readTimer); readTimer = setTimeout(readAhead, 900); };
+
+/* ---------- breakpoints ----------
+   Click a line number, or press F9. Step starts at the first one reached. */
+let breaks = null; // { lines } for the script that is open; null while a level is opening
+let lastText = ""; // the script before the last edit
+const breaksOn = () => !els.step.hidden && current?.level.kind !== "order"; // only where Step is
+const paintBreaks = () => {
+  els.editor.classList.toggle("has-breaks", breaksOn());
+  els.breaks.replaceChildren(...(breaksOn() ? breaks?.lines ?? [] : []).map((line) => make("span", { class: "bp-break", style: `--line: ${line - 1}` })));
+  stepping?.paintJump();
+};
+const keepBreaks = (lines) => {
+  breaks.lines = lines; const key = codeKey(current.level);
+  if (lines.length) state.breaks[key] = lines; else delete state.breaks[key];
+  save(); paintBreaks();
+};
+const loadBreaks = () => {
+  const text = els.input.value; const saved = state.breaks[codeKey(current.level)]; lastText = text;
+  breaks = { lines: (Array.isArray(saved) ? saved : []).filter((line) => lineToStop(text, line) === line) };
+  paintBreaks();
+};
+// After an edit, breakpoints and the marked mistake move with their lines.
+const followEdit = () => {
+  const before = lastText; const after = els.input.value; lastText = after; if (!breaks || before === after) return;
+  const lines = moveBreaks(breaks.lines, before, after); if (lines.join() !== breaks.lines.join()) keepBreaks(lines);
+  if (marked) { const [line] = moveBreaks([marked.line], before, after); if (line && after.split("\n")[line - 1] === marked.text) placeMistake(line); else hideMistake(); }
+  readSoon();
+};
+const toggleBreak = (clicked) => {
+  if (!breaks || !breaksOn()) return;
+  if (breaks.lines.includes(clicked)) { keepBreaks(breaks.lines.filter((line) => line !== clicked)); setStatus(`Breakpoint on line ${clicked} removed`); return; }
+  const line = lineToStop(els.input.value, clicked);
+  if (!line) { setStatus("There is no code to stop on there"); return; }
+  if (!breaks.lines.includes(line)) keepBreaks([...breaks.lines, line].sort((a, b) => a - b));
+  state.usedBreaks = true; setStatus(`Breakpoint on line ${line}. Press Step to stop there.`);
+};
+const lineAt = (event) => { const style = getComputedStyle(els.gutter); return Math.floor((event.clientY - els.gutter.getBoundingClientRect().top - parseFloat(style.paddingTop)) / parseFloat(style.lineHeight)) + 1; };
+els.gutter.addEventListener("pointermove", (event) => {
+  const line = lineAt(event); const over = line >= 1 && line <= Number(els.gutter.dataset.lines);
+  els.gutter.toggleAttribute("data-over", over); if (over) els.gutter.style.setProperty("--line", line - 1);
+});
+els.gutter.addEventListener("mousedown", (event) => event.preventDefault()); // typing carries on where it was
+els.gutter.addEventListener("click", (event) => { const line = lineAt(event); if (line >= 1 && line <= Number(els.gutter.dataset.lines)) toggleBreak(line); });
 document.addEventListener("keydown", (event) => {
   if (!current || els.workspace.hidden || event.target === els.input) return;
   if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.target.closest("input, select, textarea")) { event.preventDefault(); if (event.shiftKey) check(); else run(); }
@@ -633,24 +831,34 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp11", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp12", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };
+// Ends whatever the worker is doing, and tells everything that waits for it why.
+const endAll = (why) => { worker?.terminate(); worker = null; for (const [id, job] of pending) { clearTimeout(job.timer); job.resolve({ id, ok: false, ...why }); } pending.clear(); };
+const stopScript = () => { if (pending.size) endAll({ stopped: true }); };
 const execute = (mode, testCase) => new Promise((resolve) => {
   if (!worker) startWorker();
   const id = nextId++;
-  const timer = setTimeout(() => { pending.delete(id); worker.terminate(); worker = null; resolve({ id, ok: false, timeout: true }); }, RUN_TIMEOUT);
-  pending.set(id, { resolve, timer });
+  pending.set(id, { resolve, timer: setTimeout(() => endAll({ timeout: true }), RUN_TIMEOUT) });
   worker.postMessage({ id, mode, level: current.level, code: els.input.value, testCase });
 });
 
-let busy = false;
-const withBusy = async (label, fn) => {
+let busy = false; let stopShown = 0;
+const paintBusy = (on) => {
+  busy = on; els.check.disabled = on; els.step.disabled = on;
+  clearTimeout(stopShown); els.run.textContent = "Run"; els.run.title = "Run (Ctrl+Enter)"; delete els.run.dataset.stop;
+  if (on) stopShown = setTimeout(() => { els.run.textContent = "Stop"; els.run.title = "Stop the script"; els.run.dataset.stop = ""; }, 400); // most scripts finish before this
+};
+// Runs the script, then gives the result to `done`, unless the player has left the level by then.
+const runScript = async (label, mode, testCase, done) => {
   if (busy || !current) return;
-  endStepping();
-  busy = true; els.run.disabled = true; els.check.disabled = true; els.step.disabled = true; setStatus(label, "busy");
-  try { await fn(); } finally { busy = false; els.run.disabled = false; els.check.disabled = false; els.step.disabled = false; }
+  endStepping(); closeSuggest(); hideMistake(); paintBusy(true); setStatus(label, "busy");
+  const mine = visit; const data = await execute(mode, testCase);
+  paintBusy(false);
+  if (mine !== visit) return;
+  if (data.ok) done(data.result); else failure(data);
 };
 const clearConsole = () => { endStepping(); els.consoleTitle.textContent = "Output"; els.console.replaceChildren(make("p", { class: "bp-console-empty", text: "Press Run to see what your script prints." })); };
 // Bring the result into view when it is off the screen, as it is on a phone.
@@ -662,16 +870,21 @@ const reveal = () => {
   }
   else if (els.console.getBoundingClientRect().bottom > innerHeight) scrollTo(els.workspace);
 };
-const failedLine = (c) => { const line = c.error?.line || Number(/^main\.sh: line (\d+):/m.exec(c.stderr || "")?.[1]); return line >= 1 && line <= els.input.value.split("\n").length ? line : 0; };
+// The player's line that failed: 0 if the checker's own code did, or another file.
+const failedLine = (c) => {
+  const { line, file = "main" } = c.error?.line ? c.error : { line: Number(/^main\.sh: line (\d+):/m.exec(c.stderr || "")?.[1]) };
+  return file.startsWith("main") && line >= 1 && line <= els.input.value.split("\n").length ? line : 0;
+};
 // Mark the line that failed, and say in plain words what the message means.
 let explainer = null;
+const loadExplain = () => { explainer ??= import("./explain.js?v=bp2").catch((error) => { explainer = null; throw error; }); return explainer; };
 const explainInto = async (c) => {
   if (!c.stderr) return;
   const line = failedLine(c); if (line) markLine(line, true);
   const { level } = current; const code = els.input.value; const place = els.console.querySelector(".bp-err"); if (!place) return;
-  try { explainer ??= import("./explain.js?v=bp1"); const { explain } = await explainer; const found = explain(level.lang, c.stderr, code);
+  try { const { explain } = await loadExplain(); const found = explain(level.lang, c.stderr, code, { checker: (c.error?.file ?? c.stderr).startsWith("tests.") });
     if (found && place.isConnected) place.after(make("div", { class: "bp-explain" }, make("p", {}, make("strong", { text: "What this means: " }), withCode(found.text)), make("p", {}, make("a", { href: `/breakpoint/manual/#${found.section}`, "data-section": found.section, text: "Read about it in the manual" }))));
-  } catch { explainer = null; /* the message itself is still there */ }
+  } catch { /* the message itself is still there */ }
 };
 // Every line of the example, for when the first difference is not enough.
 const compareBlock = (c, expected) => {
@@ -713,27 +926,21 @@ const goToLine = (line) => {
   els.input.setSelectionRange(start, end < 0 ? text.length : end);
   els.input.scrollTop = Math.max(0, (line - 4) * parseFloat(getComputedStyle(els.input).lineHeight));
 };
-const errorLine = (c) => (c.error?.line >= 1 && c.error.line <= els.input.value.split("\n").length ? make("p", { class: "bp-goto" }, make("button", { type: "button", class: "bp-link-button", text: `Go to line ${c.error.line}`, onclick: () => goToLine(c.error.line) })) : null);
+const errorLine = (c) => { const line = failedLine(c); return line ? make("p", { class: "bp-goto" }, make("button", { type: "button", class: "bp-link-button", text: `Go to line ${line}`, onclick: () => goToLine(line) })) : null; };
 const failure = (data) => {
-  els.console.replaceChildren(make("p", { class: "bp-err-note", text: data.timeout ? `Your script was stopped after ${RUN_TIMEOUT / 1000} seconds. Look for a loop that never ends.` : `Something went wrong in the sandbox: ${data.message}` }));
-  setStatus(data.timeout ? "Stopped: too slow" : "Sandbox error", "error");
+  els.console.replaceChildren(make("p", { class: "bp-err-note", text: data.stopped ? "You stopped the script. If it seemed stuck, look for a loop that never ends." : data.timeout ? `Your script was stopped after ${RUN_TIMEOUT / 1000} seconds. Look for a loop that never ends.` : `Something went wrong in the sandbox: ${data.message}` }));
+  setStatus(data.stopped ? "Stopped" : data.timeout ? "Stopped: too slow" : "Sandbox error", data.stopped ? "" : "error");
 };
 
-const runFree = () => withBusy("Running…", async () => {
-  const data = await execute("free", playCase(cleanPlay(state.play)));
-  if (!data.ok) { failure(data); return; }
-  const c = data.result.case;
+const runFree = () => runScript("Running…", "free", playCase(cleanPlay(state.play)), ({ case: c }) => {
   els.consoleTitle.textContent = "Output";
   fill(els.console, ...outputBlock(c), errorLine(c)); explainInto(c); reveal();
   setStatus(c.error ? "Stopped with an error" : "Finished", c.error ? "fail" : "ok");
 });
-const run = () => (current?.level.kind === "free" ? runFree() : current?.level.kind === "predict" ? undefined : withBusy("Running…", async () => {
-  const data = await execute("run");
-  if (!data.ok) { failure(data); return; }
-  const c = data.result.case;
+const run = () => (current?.level.kind === "free" ? runFree() : current?.level.kind === "predict" ? undefined : runScript("Running…", "run", undefined, ({ case: c, problems }) => {
   els.consoleTitle.textContent = "Output";
   const verdict = c.pass
-    ? make("p", { class: "bp-verdict is-pass", text: data.result.problems.length ? "The output matches the example, but the checker has more to say: press Check." : "The output matches the example. Press Check to try the hidden cases." })
+    ? make("p", { class: "bp-verdict is-pass", text: problems.length ? "The output matches the example, but the checker has more to say: press Check." : "The output matches the example. Press Check to try the hidden cases." })
     : make("p", { class: "bp-verdict is-fail", text: c.error ? "Your script stopped with an error (shown in red above)." : "Not quite: the output does not match the example yet." });
   fill(els.console, ...outputBlock(c), errorLine(c), verdict, differenceBlock(c), compareBlock(c, current.level.cases[0].expect), ...fileBlocks(c));
   if (!c.pass) explainInto(c);
@@ -741,12 +948,8 @@ const run = () => (current?.level.kind === "free" ? runFree() : current?.level.k
   setStatus(c.pass ? "Example matches" : "Example differs", c.pass ? "ok" : "fail");
 }));
 
-const testInput = () => withBusy("Testing…", async () => {
+const testInput = () => runScript("Testing…", "lab", labCase(current.level, labSource(current.level), labOf(current.level).edits), ({ case: c, referenceFailed }) => {
   const { level } = current;
-  const data = await execute("lab", labCase(level, labSource(level), labOf(level).edits));
-  if (current.level !== level) return;
-  if (!data.ok) { failure(data); return; }
-  const { case: c, referenceFailed } = data.result;
   els.consoleTitle.textContent = "Test input";
   const same = c.pass && !referenceFailed;
   const verdict = make("p", { class: `bp-verdict${referenceFailed ? "" : same ? " is-pass" : " is-fail"}`, text: referenceFailed ? "The reference solution stops with an error on this input too, so there is nothing to compare."
@@ -760,8 +963,8 @@ const testInput = () => withBusy("Testing…", async () => {
 
 /* ---------- stepping through a run ----------
    The engine records the whole run; this walks back and forth through it. */
-let stepping = null; // { code, steps, text, at }
-function endStepping() { stepping = null; els.lineMark.hidden = true; for (const row of els.puzzle.querySelectorAll(".is-next, .is-error")) row.classList.remove("is-next", "is-error"); }
+let stepping = null; // { code, steps, text, at, paintJump }
+function endStepping() { stepping = null; els.lineMark.hidden = true; els.lineNote.hidden = true; for (const row of els.puzzle.querySelectorAll(".is-next, .is-error")) row.classList.remove("is-next", "is-error"); }
 const lineHeight = () => parseFloat(getComputedStyle(els.input).lineHeight);
 const markLine = (line, isError) => {
   if (current.level.kind === "order") { els.puzzle.querySelectorAll("li").forEach((row, i) => { row.classList.toggle("is-next", i === line - 1 && !isError); row.classList.toggle("is-error", i === line - 1 && isError); }); return; }
@@ -771,31 +974,36 @@ const markLine = (line, isError) => {
   const top = (line - 1) * lineHeight();
   if (top < els.input.scrollTop + lineHeight() || top > els.input.scrollTop + els.input.clientHeight - 3 * lineHeight()) els.input.scrollTop = Math.max(0, top - els.input.clientHeight / 3);
 };
-const stepThrough = (testCase = current.level.cases[0], source = "the example") => withBusy("Recording…", async () => {
-  const { level } = current; const code = els.input.value;
-  const data = await execute("trace", testCase);
-  if (current.level !== level || els.input.value !== code) { setStatus("The code changed. Press Step to start again."); return; }
-  if (!data.ok) { failure(data); return; }
-  const { steps, text, error, full, errorLine: failedAt } = data.result;
+// What the last line changed, shown at the end of it.
+const noteLine = (note) => {
+  els.lineNote.hidden = !note || current.level.kind === "order"; if (els.lineNote.hidden) return;
+  const text = els.input.value.split("\n")[note.line - 1] ?? "";
+  els.lineNote.textContent = note.text; els.lineNote.style.setProperty("--line", note.line - 1); els.lineNote.style.setProperty("--col", gridAt(text, text.length).col);
+};
+const stepThrough = (testCase = current.level.cases[0], source = "the example") => { const code = els.input.value; return runScript("Recording…", "trace", testCase, ({ steps, text, error, full, errorLine: failedAt }) => {
+  if (els.input.value !== code) { setStatus("The code changed. Press Step to start again."); return; }
+  const { level } = current;
   els.consoleTitle.textContent = "Step through";
   if (!steps?.some((s) => s.line)) { // it never started: a syntax error, or no code
     fill(els.console, text ? make("pre", { class: "bp-err" }, text.replace(/\n$/, "")) : make("p", { class: "bp-console-empty", text: "There are no lines to step through yet." }), errorLine({ error }));
     setStatus(error ? "The script cannot start" : "", error ? "fail" : ""); return;
   }
-  stepping = { code, steps, text, at: 0 };
+  stepping = { code, steps, text, at: 0, paintJump: () => { jump.textContent = breaks.lines.length ? "Next breakpoint" : "Go to cursor line"; tip.hidden = Boolean(state.usedBreaks); } };
   const last = steps.length - 1;
   const button = (label, name, onclick) => make("button", { type: "button", class: "bp-button", "aria-label": name, text: label, onclick });
   const slider = make("input", { type: "range", class: "bp-step-range", min: "0", max: String(last), value: "0", "aria-label": "Step", oninput: () => go(Number(slider.value)) });
   const back = button("← Back", "Back one step", () => go(stepping.at - 1)); const next = button("Next →", "Next step", () => go(stepping.at + 1));
-  const toCursor = button("Go to cursor line", "Next time the line with the cursor runs", () => {
+  const jump = make("button", { type: "button", class: "bp-button", onclick: () => {
+    if (breaks.lines.length) { const at = nextBreak(steps, stepping.at, breaks.lines); if (at < 0) setStatus("The run never reaches a breakpoint", "fail"); else go(at); return; }
     const line = els.input.value.slice(0, els.input.selectionStart).split("\n").length; const at = nextOnLine(steps, stepping.at, line);
     if (at < 0) setStatus(`Line ${line} never runs`, "fail"); else go(at);
-  });
+  } });
+  const tip = make("p", { class: "bp-step-tip", text: "To stop at a line of your choice, click its number and press Step again." });
   const where = make("p", { class: "bp-step-where" }); const notes = make("ul", { class: "bp-step-notes" }); const variables = make("div", { class: "bp-step-vars" }); const printed = make("pre", { class: "bp-out" });
   const go = (to) => {
     const at = Math.max(0, Math.min(last, to)); stepping.at = at; const step = steps[at];
     const stopped = at === last && error && !error.limit && level.lang !== "bash"; const errorAt = stopped ? failedAt : 0; // Bash reports an error and carries on
-    slider.value = String(at);
+    slider.value = String(at); slider.style.setProperty("--at", `${last ? (at / last) * 100 : 100}%`);
     where.textContent = step.line ? `Line ${step.line} runs next.` : stopped ? `Stopped${errorAt ? ` on line ${errorAt}` : ""}: ${error.message.replace(/^Line \d+: /, "")}` : error?.limit ? error.message : "The script has finished.";
     where.classList.toggle("is-error", Boolean(!step.line && (stopped || error?.limit)));
     slider.setAttribute("aria-valuetext", `Step ${at + 1} of ${steps.length}. ${where.textContent}`);
@@ -803,18 +1011,21 @@ const stepThrough = (testCase = current.level.cases[0], source = "the example") 
     variables.replaceChildren(...stepVariables(steps, at).filter((s, i) => !i || s.vars.length).map((s) => make("section", {}, make("h3", { class: "bp-console-sub", text: s.name }),
       s.vars.length ? make("dl", {}, s.vars.map((v) => make("div", { class: v.changed ? "is-changed" : "" }, make("dt", { text: v.name }), make("dd", {}, make("code", { text: v.value }), v.changed ? make("span", { class: "bp-step-new", text: "changed" }) : null)))) : make("p", { class: "bp-console-empty", text: "No variables yet." }))));
     printed.textContent = text.slice(0, step.printed).replace(/\n$/, "") || "Nothing yet.";
-    markLine(step.line || errorAt, Boolean(errorAt && !step.line));
+    markLine(step.line || errorAt, Boolean(errorAt && !step.line)); noteLine(lineValues(steps, at));
     back.disabled = at === 0; next.disabled = at === last;
     setStatus(`Step ${at + 1} of ${steps.length}`);
   };
   fill(els.console,
-    make("div", { class: "bp-step-bar" }, back, next, level.kind === "order" ? null : toCursor, slider),
-    where, notes, variables, make("h3", { class: "bp-console-sub", text: level.kind ? "Printed so far" : `Printed so far, using ${source}` }), printed);
-  go(0);
+    make("div", { class: "bp-step-bar" }, back, next, level.kind === "order" ? null : jump, slider),
+    where, notes, variables, make("h3", { class: "bp-console-sub", text: level.kind ? "Printed so far" : `Printed so far, using ${source}` }), printed, level.kind === "order" ? null : tip);
+  stepping.paintJump();
+  const first = breaksOn() && breaks.lines.length ? nextBreak(steps, -1, breaks.lines) : 0;
+  go(Math.max(0, first));
+  if (first < 0) setStatus("The run never reaches a breakpoint");
   slider.focus({ preventScroll: true });
   els.console.scrollTop = 0;
   if (stacked.matches) scrollTo(els.edit); else reveal();
-});
+}); };
 
 // After three failed checks, offer the next hint. Counted for this visit only.
 const misses = new Map();
@@ -830,16 +1041,19 @@ const passed = () => {
   const first = !state.solved[level.id];
   const again = Boolean(state.practice[level.id]);
   const before = milestones(outline, state.solved, state.days).filter((m) => m.done).map((m) => m.name);
-  state.solved[level.id] = solvedEntry(state.solved[level.id], { assisted, lang: level.lang });
+  state.solved[level.id] = solvedEntry(state.solved[level.id], { assisted, lang: level.lang, practised: again });
   if (first || again) state.days[dayKey()] = (state.days[dayKey()] || 0) + 1;
   delete state.practice[level.id];
+  const reviewed = level.id === reviewNext(); if (reviewed) state.review.done[level.id] = assisted ? "helped" : "alone";
+  const over = reviewed && !reviewNext() ? reviewOver() : null; const upNext = reviewed && !over ? outlineLevel(reviewNext()) : null;
   save(true);
   refreshMap(track); paintToday(); paintStart();
   const reached = milestones(outline, state.solved, state.days).filter((m) => m.done && !before.includes(m.name));
   const next = track.levels[index + 1]; misses.delete(level.id);
   const win = make("div", { class: "bp-win" },
     make("div", { class: "bp-win-head" }, make("p", { class: "bp-win-title", text: track.unit && track.levels[index + 1]?.act !== level.act ? "Case closed." : track.unit ? "Step complete." : index === track.levels.length - 1 ? `${track.name} track complete.` : first ? "Level complete." : again ? "Solved again." : "Still passing." }),
-      next ? make("button", { type: "button", class: "bp-button bp-check", text: `Next: ${next.title}`, onclick: () => openLevel(track, index + 1, { focus: true }) }) : make("a", { class: "bp-button bp-check", href: "/breakpoint/manual/", text: "Browse the field manual" })),
+      over?.back ? over.back : upNext ? make("button", { type: "button", class: "bp-button bp-check", text: `Next: ${upNext.title}`, onclick: review }) : next ? make("button", { type: "button", class: "bp-button bp-check", text: `Next: ${next.title}`, onclick: () => openLevel(track, index + 1, { focus: true }) }) : make("a", { class: "bp-button bp-check", href: "/breakpoint/manual/", text: "Browse the field manual" })),
+    over ? make("p", { class: "bp-win-par", text: over.says }) : upNext ? make("p", { class: "bp-win-par", text: `Review: ${Object.keys(state.review.done).length} of ${state.review.ids.length} done.` }) : null,
     ...reached.map((m) => make("p", { class: "bp-win-milestone" }, make("strong", { text: `Milestone: ${m.name}.` }), ` ${m.text}.`)),
     level.par ? make("p", { class: "bp-win-par", text: `You changed ${lines(diffLines(level.starter, els.input.value).changed)}. The reference fix changes ${level.par}.` }) : null,
     level.debrief ? make("div", { class: "bp-win-debrief markdown-body", html: level.debrief }) : null,
@@ -850,10 +1064,7 @@ const passed = () => {
   return win;
 };
 
-const check = () => (current?.level.kind === "free" ? run() : current?.level.kind === "predict" ? checkAnswer() : withBusy("Checking…", async () => {
-  const data = await execute("check");
-  if (!data.ok) { failure(data); return; }
-  const { pass, problems, cases } = data.result;
+const check = () => (current?.level.kind === "free" ? run() : current?.level.kind === "predict" ? checkAnswer() : runScript("Checking…", "check", undefined, ({ pass, problems, cases }) => {
   els.consoleTitle.textContent = "Checks";
   const items = cases.map((c) => make("li", { class: c.pass ? "is-pass" : "is-fail" },
     make("span", { class: "bp-case-mark", "aria-hidden": "true", text: c.pass ? "✓" : "✗" }),
@@ -910,11 +1121,11 @@ els.reset.addEventListener("click", () => {
   clearConsole();
   setStatus("Starter code restored. Ctrl+Z undoes this.", "");
 });
-els.run.addEventListener("click", run);
+els.run.addEventListener("click", () => { if (!busy) run(); else if ("stop" in els.run.dataset) stopScript(); });
 els.step.addEventListener("click", () => (current?.level.kind === "free" ? stepThrough(playCase(cleanPlay(state.play)), "your files and input") : stepThrough()));
 els.check.addEventListener("click", check);
 els.langs.addEventListener("click", (event) => {
-  const lang = event.target.closest("[data-lang]")?.dataset.lang; if (!lang || !current?.level.variants || busy) return;
+  const lang = event.target.closest("[data-lang]")?.dataset.lang; if (!lang || !current?.level.variants) return;
   state.lang = lang; openLevel(current.track, current.index);
 });
 /* ---------- progress in a file ---------- */
@@ -925,12 +1136,14 @@ $("bp-load-file").addEventListener("change", async (event) => {
   let added;
   try { if (file.size > 5e6) throw new Error("too large"); added = mergeBackup(state, JSON.parse(await file.text())); }
   catch { els.backupStatus.textContent = "That is not a Breakpoint progress file."; return; }
-  save(true); refreshMap(await loadTrack(state.track)); paintToday();
+  save(true); await repaintMap(); paintToday();
   if (current) { renderSide(activeTab); updateHintButton(); }
   renderProgress();
   els.backupStatus.textContent = `Loaded. ${added} newly solved level${added === 1 ? "" : "s"} added; your own code was kept.`;
 });
-els.unlock.addEventListener("click", async () => { state.unlocked = !state.unlocked; save(true); refreshMap(await loadTrack(state.track)); });
+// If the track is not in yet, the list is painted when it arrives.
+const repaintMap = async () => { try { refreshMap(await loadTrack(state.track)); } catch { refreshProgress(); } };
+els.unlock.addEventListener("click", () => { state.unlocked = !state.unlocked; save(true); repaintMap(); });
 
 /* ---------- the level list: kept open beside the editor, or a rail that opens over it ----------
    Laptops get the rail, so the brief and editor have the width; the choice is remembered. */
@@ -989,7 +1202,7 @@ const paintToday = () => {
   $("bp-today").hidden = false;
   $("bp-today-go").parentElement.hidden = !pick;
   if (pick) { $("bp-today-go").textContent = pick.title; $("bp-today-state").textContent = done ? `${pick.track}. Done for today.` : pick.track; }
-  const run = streak(state.days, today);
+  paintReview(); const run = streak(state.days, today);
   $("bp-streak").textContent = run ? `${run} day${run === 1 ? "" : "s"} in a row` : "";
 };
 $("bp-today-go").addEventListener("click", () => goTo(state.daily.id));
@@ -1039,16 +1252,13 @@ els.start.addEventListener("click", (event) => {
 });
 
 /* ---------- tracks, levels and the address bar ---------- */
-for (const button of document.querySelectorAll(".bp-track")) button.addEventListener("click", () => { history.replaceState(null, "", `#${button.dataset.track}`); selectTrack(button.dataset.track); });
-for (const link of document.querySelectorAll(".bp-level")) {
-  link.addEventListener("click", async (event) => {
-    event.preventDefault();
-    const track = await loadTrack(trackOfLevel(link.dataset.level));
-    const index = Number(link.dataset.index);
-    if (!isUnlocked(track, index)) { closeMap(); showLocked(track, index); return; }
-    openLevel(track, index, { focus: true });
-  });
+for (const button of document.querySelectorAll(".bp-track")) {
+  const id = button.dataset.track;
+  button.addEventListener("click", () => { history.replaceState(null, "", `#${id}`); selectTrack(id); });
+  // Pointing at a track fetches its levels, so it is usually ready by the click.
+  button.addEventListener("pointerenter", () => { loadTrack(id).catch(() => { /* the click tries again */ }); });
 }
+for (const link of document.querySelectorAll(".bp-level")) link.addEventListener("click", (event) => { event.preventDefault(); goTo(link.dataset.level); });
 const route = () => {
   const hash = decodeURIComponent(location.hash.slice(1));
   if (Object.values(TRACK_OF).includes(hash)) { selectTrack(hash, { focus: false }); return true; }
@@ -1064,6 +1274,6 @@ const start = () => {
   initHeroDither();
   refreshProgress();
   paintToday();
-  if (!route()) selectTrack(state.track || "python");
+  if (!route()) selectTrack(Object.values(TRACK_OF).includes(state.track) ? state.track : "python");
 };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

@@ -1,11 +1,11 @@
 // A small Bash: expansion, control flow and builtins. The external commands
 // (grep, sed, awk, sort...) are in bash-tools.js. Nothing here touches a real
 // system; files live in the virtual file system.
-import { Budget, LimitError, Output, VFS, escapeRegex, outOfStack } from "./common.js?v=bp10";
-import { BashParser, BashSyntax, ansi, plain } from "./bash-parser.js?v=bp10";
-import { TOOLS, formatPrintf, posixRegex } from "./bash-tools.js?v=bp10";
-import { BashTrace } from "./bash-trace.js?v=bp10";
-import { TraceFull } from "./trace.js?v=bp10";
+import { Budget, LimitError, Output, TEST_LINE, VFS, escapeRegex, isBug, outOfStack, placeOf } from "./common.js?v=bp12";
+import { BashParser, BashSyntax, ansi, badSays, plain } from "./bash-parser.js?v=bp12";
+import { TOOLS, formatPrintf, posixRegex, missingOperand } from "./bash-tools.js?v=bp12";
+import { BashTrace } from "./bash-trace.js?v=bp12";
+import { TraceFull } from "./trace.js?v=bp12";
 
 class Flow extends Error { constructor(kind, value) { super(kind); this.kind = kind; this.value = value; } }
 class BashError extends Error { constructor(message, code = 1) { super(message); this.code = code; } }
@@ -49,7 +49,7 @@ export class Shell {
     sub.vars = new Map([...this.vars].map(([k, x]) => [k, { ...x, v: x.v instanceof Map ? new Map(x.v) : x.v }])); return sub;
   }
   ref(name) { for (let n = 0; n < 8; n += 1) { const to = this.vars.get(name)?.ref; if (!to || to === name) return name; name = to; } return name; }
-  error(io, message, code = 1) { this.trace?.failed(message); io.err.write(`${this.name}: line ${this.line}: ${message}\n`); this.status = code; return code; }
+  error(io, message, code = 1) { this.trace?.failed(message); const at = placeOf(this.line, this.name); io.err.write(`${at.file}: line ${at.line}: ${message}\n`); this.status = code; return code; }
 
   /* variables: v is a string, or a Map for arrays */
   get(name, index) {
@@ -120,6 +120,7 @@ export class Shell {
     }
   }
   partValue(p, io) {
+    if (p.t === "bad") throw Object.assign(new BashError(badSays(p)), { discard: true });
     if (p.t === "var") return this.param(p, io);
     if (p.t === "cmd") return this.capture(p.body, io);
     if (p.t === "arith") { try { return String(this.arith(this.string(p.expr.parts, io))); } catch (e) { if (e instanceof BashError) e.discard = true; throw e; } }
@@ -267,7 +268,7 @@ export class Shell {
   command(cmd, io) {
     this.budget.tick(); if (cmd.line) this.line = cmd.line;
     try { if (cmd.t === "simple") return this.simple(cmd, io); return this.compound(cmd, cmd.redirs?.length ? this.redirect(cmd.redirs, io) : io); }
-    catch (e) { if (e instanceof BashError) { const status = this.error(io, e.message, e.code); if (e.discard) throw new Flow("discard", 1); return status; } if (outOfStack(e)) throw new LimitError("Stopped: the script recursed too deeply."); throw e; }
+    catch (e) { if (e instanceof BashError) { const status = this.error(io, e.message, e.code); if (e.discard) throw new Flow("discard", 1); return status; } if (outOfStack(e)) throw new LimitError("Stopped: the script recursed too deeply."); if (isBug(e)) return this.error(io, "this command was given something it cannot use"); throw e; }
   }
   quietly(fn) { this.quiet += 1; try { return fn(); } finally { this.quiet -= 1; } }
   loop(body, io) { // false: stop looping
@@ -301,7 +302,7 @@ export class Shell {
     if (this.funcs.has(name)) return this.callFunction(name, args, io);
     if (Object.hasOwn(BUILTINS, name)) return BUILTINS[name](this, args, io) ?? 0;
     const words = args.map((a) => (typeof a === "string" ? a : `${a.assign.name}=${this.string(a.assign.word || [], io)}`)); const base = name.replace(/^\/(?:usr\/)?(?:local\/)?s?bin\//, "");
-    if (Object.hasOwn(TOOLS, base)) return TOOLS[base]({ args: words, io, sh: this, vfs: this.vfs, fail: (m, code = 1) => { io.err.write(`${base}: ${m}\n`); return code; } }) ?? 0;
+    if (Object.hasOwn(TOOLS, base)) { const fail = (m, code = 1) => { io.err.write(`${base}: ${m}\n`); return code; }; const short = missingOperand(base, words); return short ? fail(short) : TOOLS[base]({ args: words, io, sh: this, vfs: this.vfs, fail }) ?? 0; }
     const canned = this.vfs.read(`/host/bin/${base}`); if (canned !== null) { io.out.write(canned); return 0; } // fixed output for host commands such as ss or ps
     if (name.includes("/")) { const text = this.vfs.read(name); if (text === null) return this.error(io, `${name}: No such file or directory`, 127); if (!this.fileTest("-x", name)) return this.error(io, `${name}: Permission denied`, 126); return this.script(text, words, io, name); }
     return this.error(io, `${name}: command not found`, 127);
@@ -343,10 +344,10 @@ const BUILTINS = {
   shopt: (sh, args) => { const on = args.includes("-s"); for (const a of args) if (a[0] !== "-") { if (on) sh.shopt.add(a); else sh.shopt.delete(a); } },
   shift: (sh, [n = 1]) => { if (Number(n) > sh.args.length) return 1; sh.args = sh.args.slice(Number(n)); return 0; },
   test: (sh, args) => (sh.test(args.map(String)) ? 0 : 1), "[": (sh, args) => { const a = args.map(String); if (a.pop() !== "]") throw new BashError("[: missing `]'", 2); return sh.test(a) ? 0 : 1; },
-  eval: (sh, args, io) => { sh.status = 0; return sh.source(args.join(" "), io); }, source: (sh, [file, ...rest], io) => { const text = sh.vfs.read(file); if (text === null) return sh.error(io, `${file}: No such file or directory`); const before = sh.args; if (rest.length) sh.args = rest; try { return sh.source(text, io); } catch (e) { if (e instanceof Flow && e.kind === "return") return e.value; throw e; } finally { sh.args = before; } },
+  eval: (sh, args, io) => { sh.status = 0; return sh.source(args.join(" "), io); }, source: (sh, [file, ...rest], io) => { if (file === undefined) return sh.error(io, "source: filename argument required", 2); const text = sh.vfs.read(file); if (text === null) return sh.error(io, `${file}: No such file or directory`); const before = sh.args; if (rest.length) sh.args = rest; try { return sh.source(text, io); } catch (e) { if (e instanceof Flow && e.kind === "return") return e.value; throw e; } finally { sh.args = before; } },
   let: (sh, args) => { let v = 0; for (const a of args) v = sh.arith(typeof a === "string" ? a : `${a.assign.name}=0`); return v ? 0 : 1; }, trap: (sh, [cmd, ...names]) => { for (const n of names) if (cmd === "-") delete sh.traps[n]; else sh.traps[n === "0" ? "EXIT" : n] = cmd; }, wait: () => 0, umask: () => 0, hash: () => 0, ulimit: () => 0,
   command: (sh, args, io) => { if (args[0] === "-v" || args[0] === "-V") { const n = args[1]; const known = sh.funcs.has(n) || Object.hasOwn(BUILTINS, n); if (known) { io.out.write(`${n}\n`); return 0; } if (Object.hasOwn(TOOLS, n) || sh.vfs.exists(`/host/bin/${n}`)) { io.out.write(`/usr/bin/${n}\n`); return 0; } return 1; } return sh.exec(args[0], args.slice(1), io); },
-  type: (sh, args, io) => { const n = args.at(-1); const kind = sh.funcs.has(n) ? "a function" : Object.hasOwn(BUILTINS, n) ? "a shell builtin" : Object.hasOwn(TOOLS, n) ? `/usr/bin/${n}` : ""; if (!kind) return sh.error(io, `type: ${n}: not found`); io.out.write(`${n} is ${kind}\n`); return 0; },
+  type: (sh, args, io) => { const n = args.at(-1); if (n === undefined) return 0; const kind = sh.funcs.has(n) ? "a function" : Object.hasOwn(BUILTINS, n) ? "a shell builtin" : Object.hasOwn(TOOLS, n) ? `/usr/bin/${n}` : ""; if (!kind) return sh.error(io, `type: ${n}: not found`); io.out.write(`${n} is ${kind}\n`); return 0; },
   bash: (sh, args, io) => { const a = args.map(String); while (a[0]?.startsWith("-") && a[0] !== "-c") a.shift(); if (a[0] === "-c") return sh.script(a[1], a.slice(3), io, a[2] || "bash"); if (!a.length) return sh.script(io.in.rest(), [], io, "bash"); const text = sh.vfs.read(a[0]); return text === null ? sh.error(io, `${a[0]}: No such file or directory`, 127) : sh.script(text, a.slice(1), io, a[0]); },
   read: (sh, args, io) => {
     const a = args.map(String); let raw = false; let into = null; let delim = "\n"; let count = 0; while (a[0]?.startsWith("-") && a[0].length > 1) { const f = a.shift(); if (f === "--") break; for (let i = 1; i < f.length; i += 1) { const c = f[i]; if (c === "r") raw = true; else if ("apdntu".includes(c)) { const v = f.slice(i + 1) || a.shift(); if (c === "a") into = v; if (c === "d") delim = v || "\0"; if (c === "n") count = Number(v); if (c === "p") io.err.write(""); break; } } }
@@ -361,6 +362,7 @@ const BUILTINS = {
   },
   mapfile: (sh, args, io) => { const strip = args.includes("-t"); const name = args.filter((a) => !a.startsWith("-")).at(-1) || "MAPFILE"; const lines = io.in.rest().match(/[^\n]*\n|[^\n]+$/g) || []; sh.vars.set(name, { v: new Map(lines.map((l, i) => [String(i), strip ? l.replace(/\n$/, "") : l])) }); },
   getopts: (sh, [spec, name, ...rest], io) => {
+    if (name === undefined) { io.err.write("getopts: usage: getopts optstring name [arg ...]\n"); return 2; }
     const args = rest.length ? rest : sh.args; const quiet = spec[0] === ":"; let ind = Number(sh.get("OPTIND") ?? 1); if (sh.optAt?.ind !== ind) sh.optAt = { ind, pos: 1 };
     const a = args[ind - 1]; if (!a || !/^-./.test(a) || a === "--") { sh.set("OPTIND", String(a === "--" ? ind + 1 : ind)); sh.set(name, "?"); return 1; }
     const letter = a[sh.optAt.pos]; const at = letter === ":" ? -1 : spec.indexOf(letter, quiet ? 1 : 0); const more = sh.optAt.pos + 1 < a.length;
@@ -383,8 +385,8 @@ export function runBash({ code, files = {}, args = [], stdin = "", env = {}, tai
   const output = new Output(); const vfs = files instanceof VFS ? files : new VFS(files); const sh = new Shell({ vfs, output, budget: new Budget(steps ?? 1_500_000), args, env });
   const io = { in: new InStream(stdin), out: { write: (t) => output.write(t) }, err: { write: (t) => output.write(t, "err") } }; let error = null; let exit = 0;
   const run = (ast) => { try { return sh.runList(ast, io, "script"); } catch (e) { if (e instanceof Flow) return sh.status; throw e; } };
-  try { const ast = new BashParser(code).parse(); if (trace) sh.trace = new BashTrace(ast, sh, env); exit = run(ast); if (tail) { sh.trace?.testsStart(sh.vars.keys()); exit = run(new BashParser(tail).parse()); } }
-  catch (e) { exit = 2; if (e instanceof TraceFull) exit = 0; else if (e instanceof BashSyntax) { error = { line: e.line, message: e.message }; output.write(`main.sh: line ${e.line}: ${e.message}\n`, "err"); } else if (e instanceof LimitError) { error = { line: sh.line, message: e.message, limit: true }; try { output.write(`${e.message}\n`, "err"); } catch { /* output is full */ } } else throw e; }
+  try { const ast = new BashParser(code).parse(); if (trace) sh.trace = new BashTrace(ast, sh, env); exit = run(ast); if (tail) { sh.trace?.testsStart(sh.vars.keys()); exit = run(new BashParser(tail, TEST_LINE).parse()); } }
+  catch (e) { exit = 2; if (e instanceof TraceFull) exit = 0; else if (e instanceof BashSyntax) { error = { line: e.from ?? e.line, message: e.message }; output.write(`main.sh: line ${e.line}: ${e.message}\n`, "err"); } else if (e instanceof LimitError) { error = { ...placeOf(sh.line, "main.sh"), message: e.message, limit: true }; try { output.write(`${e.message}\n`, "err"); } catch { /* output is full */ } } else throw e; }
   if (!error && exit && output.stderr) { const m = output.stderr.match(/^main\.sh: line (\d+): (.*)$/m); if (m) error = { line: Number(m[1]), message: m[2] }; }
   return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs, trace: sh.trace?.finish(sh, output.size) };
 }

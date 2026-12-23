@@ -206,7 +206,8 @@ export const eq = (a, b) => {
   if (a instanceof PyObj && b instanceof PyObj && a.key && b.key) return a.type === b.type && a.key() === b.key();
   return false;
 };
-const notOrdered = (a, b, op) => raise("TypeError", `'${op}' not supported between instances of '${typeName(a)}' and '${typeName(b)}'`);
+// `>` and `<=` arrive here the other way round.
+const notOrdered = (a, b, op) => { const [x, y] = op === ">" || op === "<=" ? [b, a] : [a, b]; return raise("TypeError", `'${op}' not supported between instances of '${typeName(x)}' and '${typeName(y)}'`); };
 export const lt = (a, b, op = "<") => {
   if (isNum(a) && isNum(b)) return (a instanceof PyFloat ? a.v : a) < (b instanceof PyFloat ? b.v : b);
   if (typeof a === "string" && typeof b === "string") return a < b;

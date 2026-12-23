@@ -201,6 +201,75 @@ body.light-mode {
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 60%, var(--bg-deep) 100%);
 }
 
+/* ── Scroll bars ───────────────────────────────────────────────────────────
+   Thin and square, in the page's own colours, on every page. The theme is a
+   class on <body>, but the page's own bar belongs to <html>, so <html> takes
+   the three light colours it needs here. Keep them the same as
+   body.light-mode above.
+
+   Do not set scrollbar-width or scrollbar-color anywhere else: Chrome then
+   ignores this style for that element. The one exception is
+   scrollbar-width: none, to hide a bar. */
+html:has(> body.light-mode) {
+  --bg: #fafaf8;
+  --muted: #4c5257;
+  --accent-blue: #c22826;
+  background: var(--bg);
+  color-scheme: light;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    body ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      border: 4px solid transparent;
+      background: color-mix(in srgb, var(--muted) 55%, transparent) padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      border-width: 3px;
+      background-color: var(--muted);
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+      border-width: 3px;
+      background-color: var(--accent-blue);
+    }
+
+    /* The page's own bar has no page behind it, so it needs a colour. */
+    html::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--muted) 60%, transparent) transparent;
+    }
+  }
+}
+
+/* A page zoomed in to 320px wide has no room to spare, and this bar grows with
+   the zoom, so there the page keeps the browser's own. */
+@media (hover: hover) and (pointer: fine) and (min-width: 30rem) {
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -2733,8 +2802,6 @@ body.light-mode .markdown-body pre .flag-spoiler.is-revealed {
   padding: 1rem 1.1rem 1.05rem;
   border: 0;
   background: transparent;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(142, 151, 156, 0.45) transparent;
 }
 
 /* Flat panel, matching every other container on the site (.writeup-viewer,
@@ -4023,7 +4090,6 @@ body:has(.docs-shell) .site-header {
   max-height: calc(100vh - var(--header-height) - 3rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 
 .writeup-rail .writeup-toc-panel {
@@ -4031,7 +4097,6 @@ body:has(.docs-shell) .site-header {
   min-height: 11rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 
 /* Box Info card: platform mark, facts, room link, source links. */

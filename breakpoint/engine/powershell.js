@@ -1,13 +1,13 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, VFS, escapeRegex, outOfStack } from "./common.js?v=bp10";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp10";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp10";
-import { PowerShellTrace } from "./powershell-trace.js?v=bp10";
-import { TraceFull } from "./trace.js?v=bp10";
-import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp10";
-import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp10";
+import { Budget, LimitError, Output, TEST_LINE, VFS, escapeRegex, isBug, outOfStack, placeOf } from "./common.js?v=bp12";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp12";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp12";
+import { PowerShellTrace } from "./powershell-trace.js?v=bp12";
+import { TraceFull } from "./trace.js?v=bp12";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp12";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp12";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }
@@ -231,7 +231,8 @@ export class Interp {
   }
   assign(s, scope) {
     let value; let empty = false; // "no output" is not the same as $null: it sends nothing down a pipeline
-    if (s.value.t === "stmt") { const out = []; this.stmt(s.value.body, scope, (v) => out.push(v)); value = collapse(out); }
+    if (s.value.t === "assign") { this.assign(s.value, scope); value = this.value(s.value.target, scope); } // $a = $b = 0
+    else if (s.value.t === "stmt") { const out = []; this.stmt(s.value.body, scope, (v) => out.push(v)); value = collapse(out); }
     else { const out = this.pipeline(s.value, scope); const single = s.value.elements.length === 1 && s.value.elements[0].t !== "command" && !s.value.elements[0].redirs; value = single ? this.lastValue : collapse(out); empty = !single && !out.length; }
     if (s.op !== "=") {
       const cur = this.value(s.target, scope);
@@ -310,7 +311,10 @@ export class Interp {
     const p = bindCmdlet(cmdlet, args); const ea = toStr(p.ErrorAction ?? this.getVar("ErrorActionPreference", scope)).toLowerCase();
     const ctx = { interp: this, scope, vfs: this.vfs, node, emitError: (message, kind = "ItemNotFoundException", target) => { const err = new PSError(message, kind, { command: cmdlet.name, target }); if (ea === "stop") throw err; const errs = this.getVar("Error", this.global); if (Array.isArray(errs)) errs.unshift(errorRecord(err)); if (ea !== "silentlycontinue" && ea !== "ignore") this.output.write(`${cmdlet.name}: ${message}\n`, "err"); } };
     if (p.ErrorVariable) this.setVar(toStr(p.ErrorVariable).replace(/^\+/, ""), [], scope);
-    return asList(cmdlet.fn(p, input, ctx));
+    const need = NEEDS[cmdlet.name];
+    if (need && p[need] === undefined && p.LiteralPath === undefined && !input) throw new PSError(`Cannot process command because of one or more missing mandatory parameters: ${need}.`, "ParameterBindingException", { command: cmdlet.name });
+    if (need && (p[need] === null || p[need] === "")) throw new PSError(`Cannot bind argument to parameter '${need}' because it is ${p[need] === null ? "null" : "an empty string"}.`, "ParameterBindingValidationException", { command: cmdlet.name });
+    try { return asList(cmdlet.fn(p, input, ctx)); } catch (e) { if (!isBug(e) || outOfStack(e)) throw e; throw new PSError("This command was given a value it cannot use.", "ParameterBindingException", { command: cmdlet.name }); }
   }
   validate(param, value, scope) {
     this.validateValue(param.checks, value, scope, (why) => { throw new PSError(`Cannot validate argument on parameter '${param.name}'. ${why}`, "ParameterBindingValidationException"); });
@@ -586,6 +590,8 @@ export function callMethod(obj, name, args, interp) {
 }
 
 /* ---------- cmdlet parameter binding ---------- */
+// The one parameter each of these cannot do without.
+const NEEDS = { ...Object.fromEntries(["Get-Content", "Set-Content", "Add-Content", "Clear-Content", "Test-Path", "Get-Item", "Remove-Item", "Copy-Item", "Move-Item", "Rename-Item", "Resolve-Path", "Join-Path", "Split-Path", "Get-FileHash", "Import-Csv"].map((name) => [name, "Path"])), "Select-String": "Pattern", "Out-File": "FilePath", "Invoke-Command": "ScriptBlock", "Get-Command": undefined };
 function bindCmdlet(cmdlet, args) {
   const p = {}; const positional = []; const names = cmdlet.params;
   for (let i = 0; i < args.length; i += 1) {
@@ -615,20 +621,21 @@ export function runPowerShell({ code, files = {}, args = [], env = {}, stdin = "
   interp.stdin = stdin ? stdin.replace(/\n$/, "").split("\n") : [];
   const out = new OutDefault(output); interp.out = out;
   let exit = 0; let error = null;
-  const runText = (text, record) => {
-    const body = new PsParser(text).parse(); if (record) interp.trace = new PowerShellTrace(body, interp, env);
+  const runText = (text, record, line) => {
+    const body = new PsParser(text, line).parse(); if (record) interp.trace = new PowerShellTrace(body, interp, env);
     defineTypes(body, interp);
     for (const s of body) { try { interp.stmt(s, interp.global, (v) => out.push(v)); } finally { out.flush(); } }
   };
-  const report = (message, line) => { error = { line, message }; try { out.flush(); output.write(`${message}\n`, "err"); } catch { /* output is full */ } };
-  try { runText(code, trace); if (tail) { interp.trace?.testsStart(interp.global.vars.keys()); runText(tail); } }
+  const report = (message, line) => { error = { ...placeOf(line, "main.ps1"), message }; try { out.flush(); output.write(`${message}\n`, "err"); } catch { /* output is full */ } };
+  try { runText(code, trace); if (tail) { interp.trace?.testsStart(interp.global.vars.keys()); runText(tail, false, TEST_LINE); } }
   catch (e) {
     if (e instanceof TraceFull) exit = 0; // the recording stops there, and says so
     else if (e instanceof Flow) exit = e.kind === "exit" ? e.value : 0;
-    else if (e instanceof PSError) { exit = 1; const where = e.command ? `${e.command}: ` : e.thrown !== undefined ? "Exception: " : ""; report(`${where}${e.message}`, interp.line); error.message = `Line ${interp.line}: ${where}${e.message}`; }
+    else if (e instanceof PSError) { exit = 1; const where = e.command ? `${e.command}: ` : e.thrown !== undefined ? "Exception: " : ""; report(`${where}${e.message}`, interp.line); error.message = `Line ${error.line}: ${where}${e.message}`; }
     else if (e instanceof PsSyntax) { exit = 1; report(`ParserError: line ${e.line}: ${e.message}`, e.line); }
     else if (e instanceof LimitError) { exit = 1; report(e.message, interp.line); error.limit = true; }
     else if (outOfStack(e)) { exit = 1; report("The script failed due to call depth overflow.", interp.line); }
+    else if (isBug(e)) { exit = 1; report("This line was given a value it cannot use.", interp.line); }
     else throw e;
   }
   return { stdout: output.stdout, stderr: output.stderr, log: output.log, exit, error, vfs, trace: interp.trace?.finish(interp.global, output.size, error && !error.limit && interp.trace.here ? error.line : 0) };
