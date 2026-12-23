@@ -15,6 +15,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-observer-index.mjs`: what Ctrl+K searches of Observer (after changing `observer/data/catalog.json`)
 - `build-outbreaks.mjs`: Outbreaks, the malware museum (then run `node tests/outbreaks/run.mjs`)
 - `build-space-desk.mjs`: Space desk, the live satellites (then run `node tests/space-desk/run.mjs`)
+- `build-internet-weather.mjs`: Internet weather, the live map (then run `node tests/internet-weather/run.mjs`)
 - `build-watchfloor.mjs`: which pages mention each CVE, for Watchfloor (after changing a writeup, guide or dossier)
 - `build-content-index.mjs`: writeups, `feed.xml` and `sitemap.xml` (also every 6 hours)
 - `update-profiles.mjs`: profile cards on the Writeups page (`--fetch` runs daily)
@@ -24,6 +25,7 @@ Run after editing the source. CI runs them with `--check`.
 
 - `fetch-watchfloor.mjs [folder] [--scores]`: Watchfloor's lists (every three hours, by `watchfloor.yml`)
 - `fetch-space-desk.mjs <folder>`: Space desk's satellites (twice a day, by `space-desk.yml`), and with `--owners` who owns them (once a week). Asks CelesTrak once and never retries: do not run it in a loop.
+- `fetch-internet-weather.mjs <folder>`: outages, attacks, hijacks and scans (every hour, by `internet-weather.yml`). Needs a Cloudflare Radar key in `RADAR_TOKEN`
 
 ## Checks
 
@@ -42,6 +44,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-heatmap-photos.py`: Operation Heatmap photos
 - `build-flags.py <folder of SVGs>`: Space desk's flags
 - `build-land.mjs <geojson>`: the land on Space desk's globe
+- `build-weather-map.mjs <geojson>`: the countries on Internet weather's map
 - `build-talk-slides.py`: slide images and PDF from a deck
 - `fetch-writeup-meta.py`: room and machine details (`--browser` for TryHackMe)
 - `fetch-writeup-images.py`: writeup images as WebP

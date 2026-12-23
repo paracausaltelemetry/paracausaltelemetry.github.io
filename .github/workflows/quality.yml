@@ -59,6 +59,10 @@ jobs:
         run: node scripts/build-space-desk.mjs --check
       - name: Space desk puts satellites where they are
         run: node tests/space-desk/run.mjs
+      - name: Internet weather page is current
+        run: node scripts/build-internet-weather.mjs --check
+      - name: Internet weather reads its sources correctly
+        run: node tests/internet-weather/run.mjs
       - name: Site search finds the right pages
         run: node tests/search/run.mjs
       - name: Observer schema, relationships, and ranking fixtures
@@ -139,6 +143,7 @@ jobs:
           WATCHFLOOR_BASE_URL=http://127.0.0.1:8765 python tests/browser/watchfloor.py
           OUTBREAKS_BASE_URL=http://127.0.0.1:8765 python tests/browser/outbreaks.py
           SPACE_DESK_BASE_URL=http://127.0.0.1:8765 python tests/browser/space_desk.py
+          INTERNET_WEATHER_BASE_URL=http://127.0.0.1:8765 python tests/browser/internet_weather.py
           SITE_SWEEP_BASE_URL=http://127.0.0.1:8765 python tests/browser/site_quality_sweep.py
       - name: Accessibility smoke checks
         run: |
@@ -146,7 +151,7 @@ jobs:
           server=$!
           trap 'kill $server' EXIT
           export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
-          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /observer/ /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
+          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /observer/ /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
             npx --yes pa11y "http://127.0.0.1:8765$url"
           done
 

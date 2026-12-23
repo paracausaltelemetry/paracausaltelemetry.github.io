@@ -1,13 +1,13 @@
 // The homepage launcher: Breakpoint's tracks, ports bingo, Operation Heatmap,
-// Outbreaks, Space desk, Watchfloor and Observer in one panel, in two groups:
-// things to play and things to use. build-breakpoint.mjs writes
-// the markup into index.html and the level names js/launcher.js needs into
+// Outbreaks, Internet weather, Space desk, Watchfloor and Observer in one
+// panel, in two groups: things to play and things to use. build-breakpoint.mjs
+// writes the markup into index.html and the level names js/launcher.js needs into
 // breakpoint/launcher.json.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 // The first of the utilities. Everything before it is a game or an activity.
-const USE_FROM = "space-desk";
+const USE_FROM = "internet-weather";
 const ORDER = ["cases", "hunts", "warmups", "python", "bash", "powershell"];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -63,6 +63,10 @@ export const renderLauncher = (tracks, heatmap, outbreaks) => {
     blurb: "Set off famous infections, from Cascade's falling letters to WannaCry, then stop each one the way it was really stopped.",
     body: `${progress(outbreaks.length, "outbreaks")}
                 <div class="launch-actions"><a class="action primary" data-go href="/outbreaks/">Start</a></div>`
+  }, {
+    id: "internet-weather", name: "Internet weather", unit: "", count: "live", kicker: "Outages and attacks",
+    blurb: "What is offline, what is under attack and what is being scanned today, on one live map.",
+    body: `<div class="launch-actions"><a class="action primary" href="/internet-weather/">Open the map</a><a class="action secondary" href="/internet-weather/#scans">See the scans</a></div>`
   }, {
     id: "space-desk", name: "Space desk", unit: "", count: "live", kicker: "Satellites",
     blurb: "Every working satellite, where it is now, and twelve with a security story. See which ones are above your city.",

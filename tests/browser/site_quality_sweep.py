@@ -31,6 +31,10 @@ ROUTES = (
     "/space-desk/",
     "/space-desk/#ka-sat",
     "/space-desk/#sky",
+    # Internet weather: the map, the gauges and one country.
+    "/internet-weather/",
+    "/internet-weather/#scans",
+    "/internet-weather/#country-gb",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

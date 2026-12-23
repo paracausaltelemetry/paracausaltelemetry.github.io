@@ -1,0 +1,85 @@
+name: Refresh Internet weather
+
+# Every hour: outages, blocked web attacks and suspected route hijacks from
+# Cloudflare Radar, and once a day the ports that the SANS Internet Storm
+# Center saw scanned, for /internet-weather/. The result goes to the
+# internet-weather-data branch, which only ever holds one commit. The page
+# reads it from raw.githubusercontent.com, which the CSP already allows. On
+# Mondays the copy in main, which the page falls back to, is refreshed too. No
+# third-party actions.
+#
+# RADAR_TOKEN is a repository secret: a Cloudflare API token with one
+# permission, Account > Radar > Read. Without it only the scans are refreshed.
+
+on:
+  schedule:
+    - cron: "37 * * * *" # every hour, 37 minutes past
+    - cron: "17 5 * * 1" # Mondays, 05:17 UTC: the copy in main
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the data branch, and the weekly copy
+  pages: write # ask Pages to rebuild after the weekly copy
+
+concurrency:
+  group: internet-weather
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Name the committer
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Starting from the last data means a source that is down keeps its entries.
+      - name: Get the last data
+        run: |
+          mkdir -p "$RUNNER_TEMP/data"
+          if git fetch --depth 1 origin internet-weather-data; then
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/data"
+          else
+            cp internet-weather/data/*.json "$RUNNER_TEMP/data/"
+          fi
+
+      - name: Fetch
+        env:
+          RADAR_TOKEN: ${{ secrets.RADAR_TOKEN }}
+        run: node scripts/fetch-internet-weather.mjs "$RUNNER_TEMP/data"
+
+      - name: Replace the data branch
+        # One commit with no parent, made beside the checkout: its own index, and
+        # the data folder as its files.
+        run: |
+          export GIT_DIR="$GITHUB_WORKSPACE/.git" GIT_WORK_TREE="$RUNNER_TEMP/data" GIT_INDEX_FILE="$RUNNER_TEMP/data-index"
+          cd "$RUNNER_TEMP/data"
+          git add -A
+          commit=$(git commit-tree "$(git write-tree)" -m "Refresh")
+          git push --quiet --force origin "$commit:refs/heads/internet-weather-data"
+
+      - name: Refresh the copy in main
+        id: copy
+        if: github.event.schedule == '17 5 * * 1'
+        run: |
+          cp "$RUNNER_TEMP"/data/*.json internet-weather/data/
+          git add internet-weather/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN may not start a Pages build on their own.
+      - name: Request a Pages build
+        if: steps.copy.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

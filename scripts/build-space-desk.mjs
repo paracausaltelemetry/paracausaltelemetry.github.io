@@ -13,7 +13,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
  * `node scripts/build-space-desk.mjs`; CI runs it with --check.
  */
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), ".."); const CHECK = process.argv.includes("--check");
-const SITE = "https://paracausaltelemetry.com"; const V = "sd2"; // the page's scripts name it too
+const SITE = "https://paracausaltelemetry.com"; const V = "sd3"; // the page's scripts name it too
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const read = (file) => JSON.parse(readFileSync(resolve(ROOT, "space-desk", file), "utf8"));
 const { stories } = read("content/stories.json"); const { places } = read("content/places.json");
