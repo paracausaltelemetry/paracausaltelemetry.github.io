@@ -1047,11 +1047,11 @@
       "fields": [
         {
           "name": "ServiceName",
-          "note": "The SPN the ticket is for. A single account requesting tickets for many services is the Kerberoasting shape."
+          "note": "The account behind the service the ticket is for. One account asking for tickets to many services is the Kerberoasting shape."
         },
         {
           "name": "TicketEncryptionType",
-          "note": "0x17 (RC4) is the Kerberoasting favourite because the hash is offline-crackable. AES = 0x12/0x11."
+          "note": "0x17 is RC4, the quickest to crack. 0x11 and 0x12 are AES: slower, but a weak password still falls."
         },
         {
           "name": "TargetUserName / IpAddress",
@@ -1060,10 +1060,10 @@
       ],
       "severity": "medium",
       "summary": "An account requested a service ticket for a specific SPN. This is the event that exposes Kerberoasting (T1558.003).",
-      "significance": "Kerberoasting requests RC4-encrypted service tickets in bulk to crack service-account passwords offline. The signature: one account, many distinct ServiceNames, TicketEncryptionType 0x17, in a short window.",
+      "significance": "Kerberoasting shows up here: one account asks for tickets to many services in a short time, then cracks them offline to get the service accounts' passwords. RC4 tickets (0x17) are the quickest to crack. Since the April 2026 updates, domain controllers give AES tickets by default, so do not rely on RC4 alone.",
       "triage": [
         "Hunt for one TargetUserName requesting many distinct ServiceNames quickly.",
-        "Filter TicketEncryptionType 0x17 (RC4), the roasting encryption of choice.",
+        "Look at TicketEncryptionType. RC4 (0x17) stands out on an updated domain, but AES tickets can be roasted too.",
         "Exclude machine accounts and known service brokers to cut noise.",
         "Cross-check the requesting host and account against expected behaviour."
       ],
@@ -1071,10 +1071,10 @@
         {
           "type": "kql",
           "label": "Sentinel, Kerberoasting shape",
-          "code": "SecurityEvent\n| where EventID == 4769 and TicketEncryptionType == '0x17'\n| where ServiceName !endswith '$'\n| summarize Services = dcount(ServiceName) by Account, bin(TimeGenerated, 1h)\n| where Services >= 10"
+          "code": "SecurityEvent\n| where EventID == 4769\n| parse EventData with * 'TargetUserName\">' Requester '<' * 'ServiceName\">' Service '<' * 'TicketEncryptionType\">' Encryption '<' * 'IpAddress\">' Source '<' *\n| where Service !endswith '$' and Service != 'krbtgt'\n| summarize Services = dcount(Service), Encryption = make_set(Encryption) by Requester, Source, bin(TimeGenerated, 10m)\n| where Services > 5"
         }
       ],
-      "caveats": "Legacy services still use RC4 legitimately. High baseline volume, always correlate distinct-SPN count per account rather than alerting on single tickets.",
+      "caveats": "Busy domain controllers log this all day, and some legacy services still need RC4. Count the different services each account asks for, instead of alerting on one ticket.",
       "related": [
         "evt-4768",
         "tech-t1558-003"
@@ -1090,9 +1090,13 @@
         {
           "label": "Microsoft, Event 4769",
           "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769"
+        },
+        {
+          "label": "Microsoft, RC4 and Kerberos in 2026",
+          "url": "https://support.microsoft.com/kb/5073381"
         }
       ],
-      "lastReviewed": "2026-07-12",
+      "lastReviewed": "2026-12-23",
       "section": "operational",
       "platforms": [
         "windows"
@@ -1569,8 +1573,8 @@
       ],
       "sources": [
         {
-          "label": "Microsoft, SCM 7045 (Service Control Manager)",
-          "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/service-control-manager"
+          "label": "Microsoft, Service Control Manager",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager"
         }
       ],
       "lastReviewed": "2026-07-12",
@@ -1894,12 +1898,12 @@
         "channel": "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational and .../LocalSessionManager/Operational",
         "provider": "Microsoft-Windows-TerminalServices",
         "eventId": "1149 / 21 / 25",
-        "telemetry": "Terminal Services operational logs. On by default. 1149=network auth succeeded (pre-logon), 21=session logon, 25=session reconnect."
+        "telemetry": "Terminal Services operational logs. On by default. 1149 = connection made (its text says authentication succeeded, but it can come before a sign-in), 21 = session logon, 25 = session reconnect."
       },
       "fields": [
         {
           "name": "1149, User / Source Network Address",
-          "note": "The account and source IP that passed RD Gateway/network authentication. Fires even before a full logon."
+          "note": "The source address, and the account if one was given. It is logged when the connection is made, so it does not prove that anyone signed in."
         },
         {
           "name": "21 / 25, User / Source",
@@ -1930,11 +1934,15 @@
       ],
       "sources": [
         {
-          "label": "Microsoft, Remote Desktop Services event logs",
-          "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/remote-desktop-services-events"
+          "label": "Sophos, RDP queries for investigation",
+          "url": "https://www.sophos.com/en-us/blog/remote-desktop-protocol-queries-for-investigation"
+        },
+        {
+          "label": "OSDFIR, Remote Desktop connections",
+          "url": "https://osdfir.blogspot.com/2015/02/remote-desktop-connections-terminal.html"
         }
       ],
-      "lastReviewed": "2026-07-12",
+      "lastReviewed": "2026-12-23",
       "section": "operational",
       "platforms": [
         "windows"
@@ -3083,7 +3091,7 @@
         "channel": "Microsoft-Windows-Sysmon/Operational",
         "provider": "Microsoft-Windows-Sysmon",
         "eventId": "1",
-        "telemetry": "Requires Sysmon installed with a config that logs ProcessCreate. Richer than Security 4688, includes hashes, parent, and OriginalFileName."
+        "telemetry": "Needs Sysmon turned on, with a config that logs ProcessCreate. It is a Sysinternals download, or an optional feature of Windows 11 and Windows Server 2025. Richer than Security 4688: it includes hashes, the parent and OriginalFileName."
       },
       "fields": [
         {
@@ -3130,6 +3138,10 @@
         {
           "label": "Microsoft Sysinternals, Sysmon",
           "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+        },
+        {
+          "label": "Microsoft, built-in Sysmon",
+          "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/overview"
         }
       ],
       "lastReviewed": "2026-07-12",
@@ -6232,23 +6244,23 @@
         "credential-access"
       ],
       "detection": {
-        "telemetry": "4769 with TicketEncryptionType 0x17 (RC4); one account requesting many distinct SPNs quickly."
+        "telemetry": "4769 on domain controllers: one account, many different services, a short time."
       },
       "fields": [
         {
           "name": "Signature",
-          "note": "Bulk TGS requests (4769) for many service SPNs, RC4-encrypted, to crack service-account passwords offline."
+          "note": "One account asking for tickets (4769) to many different services in a short time."
         }
       ],
       "severity": "medium",
-      "summary": "Requesting RC4 service tickets for SPNs in bulk to crack service-account passwords offline.",
+      "summary": "Asking for service tickets, then cracking them offline to get the passwords of service accounts.",
       "significance": "Targets often-privileged service accounts with weak passwords. The 4769 distinct-SPN-per-account pattern is the detection.",
       "triage": [
         "Hunt one account requesting many distinct ServiceNames (4769) in a short window.",
-        "Filter TicketEncryptionType 0x17 (RC4).",
+        "Look for RC4 tickets (0x17), but count AES ones (0x11, 0x12) too: they are the default since April 2026.",
         "Harden service accounts (long passwords, gMSA) and prefer AES."
       ],
-      "caveats": "Legacy RC4 services create baseline noise, aggregate distinct SPNs per account.",
+      "caveats": "Scanners and management tools ask for many tickets as well. Learn which accounts normally do.",
       "related": [
         "evt-4769",
         "evt-4768"
@@ -6264,9 +6276,13 @@
         {
           "label": "MITRE ATT&CK, Kerberoasting",
           "url": "https://attack.mitre.org/techniques/T1558/003/"
+        },
+        {
+          "label": "Microsoft, RC4 and Kerberos in 2026",
+          "url": "https://support.microsoft.com/kb/5073381"
         }
       ],
-      "lastReviewed": "2026-07-12",
+      "lastReviewed": "2026-12-23",
       "section": "operational",
       "platforms": [
         "windows"

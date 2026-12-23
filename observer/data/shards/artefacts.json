@@ -29,7 +29,7 @@
       ],
       "summary": "AD CS CA private keys and certificates can expose keys capable of issuing trusted authentication certificates.",
       "commonImplementations": [],
-      "significance": "Changes around AD CS CA private keys and certificates can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around AD CS CA private keys and certificates can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -121,7 +121,7 @@
       ],
       "summary": "Application access and refresh tokens can expose delegated access that may bypass a fresh password prompt.",
       "commonImplementations": [],
-      "significance": "Changes around Application access and refresh tokens can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Application access and refresh tokens can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -232,7 +232,7 @@
       ],
       "summary": "AWS EC2 instance-profile credentials can expose temporary AWS access key, secret key and session token material associated with an instance role.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://attack.mitre.org/matrices/enterprise/cloud/) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -351,7 +351,7 @@
       ],
       "summary": "Azure managed-identity access tokens can expose short-lived Microsoft Entra access tokens issued to an Azure managed identity.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://attack.mitre.org/matrices/enterprise/cloud/) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -476,7 +476,7 @@
       ],
       "summary": "Browser cookies and session stores can expose authenticated web sessions and refresh state.",
       "commonImplementations": [],
-      "significance": "Changes around Browser cookies and session stores can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Browser cookies and session stores can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -616,7 +616,7 @@
       ],
       "summary": "Browser password databases can expose saved usernames and encrypted passwords.",
       "commonImplementations": [],
-      "significance": "Changes around Browser password databases can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Browser password databases can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -727,7 +727,7 @@
       ],
       "summary": "Cached domain credentials can expose offline domain logon verifiers and account context.",
       "commonImplementations": [],
-      "significance": "Changes around Cached domain credentials can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Cached domain credentials can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -821,7 +821,7 @@
       ],
       "summary": "CI/CD runner and pipeline secrets can expose deployment keys, signing material and automation tokens.",
       "commonImplementations": [],
-      "significance": "Changes around CI/CD runner and pipeline secrets can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around CI/CD runner and pipeline secrets can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -912,7 +912,7 @@
       ],
       "summary": "Cloud CLI credential caches and files can expose cloud access keys, refresh tokens and active profile context.",
       "commonImplementations": [],
-      "significance": "Changes around Cloud CLI credential caches and files can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Cloud CLI credential caches and files can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -1061,7 +1061,7 @@
       ],
       "summary": "Code-signing certificates and private keys can expose private keys that let software or packages appear to come from a trusted publisher.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://www.cisa.gov/topics/cyber-threats-and-advisories) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -1196,7 +1196,7 @@
       ],
       "summary": "Container-mounted secrets and environment values can expose runtime credentials injected into workloads.",
       "commonImplementations": [],
-      "significance": "Changes around Container-mounted secrets and environment values can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Container-mounted secrets and environment values can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -1297,7 +1297,7 @@
       ],
       "summary": "Database backups and dumps can expose bulk application data, credentials and business records.",
       "commonImplementations": [],
-      "significance": "Changes around Database backups and dumps can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Database backups and dumps can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -1393,7 +1393,7 @@
       ],
       "summary": "Docker config.json and registry credentials can expose container registry credentials and helper references.",
       "commonImplementations": [],
-      "significance": "Changes around Docker config.json and registry credentials can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Docker config.json and registry credentials can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -1503,7 +1503,7 @@
       ],
       "summary": "DPAPI master keys and credential blobs can expose keys and encrypted blobs used by Windows applications.",
       "commonImplementations": [],
-      "significance": "Changes around DPAPI master keys and credential blobs can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around DPAPI master keys and credential blobs can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -1607,7 +1607,7 @@
       ],
       "summary": "Environment files and application configuration secrets can expose database strings, API keys, tokens and application secrets.",
       "commonImplementations": [],
-      "significance": "Changes around Environment files and application configuration secrets can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Environment files and application configuration secrets can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -1717,7 +1717,7 @@
       ],
       "summary": "/etc/shadow can expose Linux password hashes and account ageing data.",
       "commonImplementations": [],
-      "significance": "Changes around /etc/shadow can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around /etc/shadow can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -1821,7 +1821,7 @@
       ],
       "summary": "Git credential stores and personal access tokens can expose repository credentials and personal access tokens.",
       "commonImplementations": [],
-      "significance": "Changes around Git credential stores and personal access tokens can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Git credential stores and personal access tokens can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -1927,7 +1927,7 @@
       ],
       "summary": "Google Cloud service-account keys and workload tokens can expose Google Cloud private keys or temporary OAuth access tokens representing a service account.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://docs.cloud.google.com/compute/docs/access/authenticate-workloads) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -2052,7 +2052,7 @@
       ],
       "summary": "Group Policy Preferences cpassword can expose legacy encrypted passwords distributed through Group Policy Preferences.",
       "commonImplementations": [],
-      "significance": "Changes around Group Policy Preferences cpassword can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Group Policy Preferences cpassword can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -2148,7 +2148,7 @@
       ],
       "summary": "Kerberos ticket cache can expose TGTs and service tickets that can represent authenticated sessions.",
       "commonImplementations": [],
-      "significance": "Changes around Kerberos ticket cache can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Kerberos ticket cache can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -2399,7 +2399,7 @@
       ],
       "summary": "Kubernetes client certificates and private keys can expose client identity material that may authorise direct Kubernetes API access.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://attack.mitre.org/matrices/enterprise/containers/) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -2522,7 +2522,7 @@
       ],
       "summary": "Kubernetes kubeconfig can expose cluster endpoints, identities, certificates and bearer tokens.",
       "commonImplementations": [],
-      "significance": "Changes around Kubernetes kubeconfig can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Kubernetes kubeconfig can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -2646,7 +2646,7 @@
       ],
       "summary": "Kubernetes Secrets objects can expose application passwords, keys, certificates and tokens stored as Kubernetes Secret data.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://attack.mitre.org/matrices/enterprise/containers/) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -2772,7 +2772,7 @@
       ],
       "summary": "Kubernetes service account tokens can expose workload identity tokens and cluster API access.",
       "commonImplementations": [],
-      "significance": "Changes around Kubernetes service account tokens can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Kubernetes service account tokens can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -2882,7 +2882,7 @@
       ],
       "summary": "LSASS memory can expose active logon sessions, tickets and credential material.",
       "commonImplementations": [],
-      "significance": "Changes around LSASS memory can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around LSASS memory can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -3009,7 +3009,7 @@
       ],
       "summary": "macOS Keychain can expose passwords, certificates, keys and application secrets.",
       "commonImplementations": [],
-      "significance": "Changes around macOS Keychain can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around macOS Keychain can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -3114,7 +3114,7 @@
       ],
       "summary": "Network-device configuration backups can expose device credentials, addressing, routing, trust relationships and management policy.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -3270,7 +3270,7 @@
       ],
       "summary": "NTDS.dit is the Active Directory database on a domain controller and contains credential-derived material for domain accounts.",
       "commonImplementations": [],
-      "significance": "Direct access usually requires high privilege on a domain controller. That makes attempted access, snapshot creation, unusual backup activity and staging on a domain controller high-value signals. See the [defensive reference](https://learn.microsoft.com/en-us/windows/win32/vss/in-box-vss-writers) for the authoritative model. Copies outside the live directory can be easier to reach. Protect system-state backups, hypervisor snapshots and recovery media with the same seriousness as the domain controllers themselves. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Direct access usually requires high privilege on a domain controller. That makes attempted access, snapshot creation, unusual backup activity and staging on a domain controller high-value signals. Copies outside the live directory can be easier to reach. Protect system-state backups, hypervisor snapshots and recovery media with the same seriousness as the domain controllers themselves. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Volume Shadow Copy or system-state backup activity outside the expected schedule.",
         "Unusual processes, remote sessions or administrative shares on a domain controller.",
@@ -3428,7 +3428,7 @@
       ],
       "summary": "OT engineering-workstation project archives can expose controller projects, tag databases, network layouts and device credentials used for industrial engineering.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://www.cisa.gov/topics/cyber-threats-and-advisories) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -3569,7 +3569,7 @@
       ],
       "summary": "Package registry credentials can expose tokens and credentials used to publish or retrieve software packages.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://www.cisa.gov/topics/cyber-threats-and-advisories) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -3682,7 +3682,7 @@
       ],
       "summary": "Password manager vaults can expose concentrated personal and enterprise credentials.",
       "commonImplementations": [],
-      "significance": "Changes around Password manager vaults can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Password manager vaults can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -3779,7 +3779,7 @@
       ],
       "summary": "PLC programs and logic backups can expose approved control logic, tags, hardware configuration and process intent.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://www.cisa.gov/topics/cyber-threats-and-advisories) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -3919,7 +3919,7 @@
       ],
       "summary": "Process memory and /proc environment data can expose runtime tokens, credentials and environment secrets.",
       "commonImplementations": [],
-      "significance": "Changes around Process memory and /proc environment data can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Process memory and /proc environment data can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -4019,7 +4019,7 @@
       ],
       "summary": "PST, OST and MBOX email stores can expose cached or exported email, attachments, contacts and mailbox metadata.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://www.cisa.gov/topics/cyber-threats-and-advisories) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -4143,7 +4143,7 @@
       ],
       "summary": "SAM hive can expose local account password hashes and account metadata.",
       "commonImplementations": [],
-      "significance": "Changes around SAM hive can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around SAM hive can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -4243,7 +4243,7 @@
       ],
       "summary": "SAML/OIDC signing keys and federation certificates can expose keys that establish trust for federated identity assertions.",
       "commonImplementations": [],
-      "significance": "Changes around SAML/OIDC signing keys and federation certificates can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around SAML/OIDC signing keys and federation certificates can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -4331,7 +4331,7 @@
       ],
       "summary": "Saved RDP credentials can expose credentials and target history for remote desktop access.",
       "commonImplementations": [],
-      "significance": "Changes around Saved RDP credentials can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Saved RDP credentials can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -4443,7 +4443,7 @@
       ],
       "summary": "SECURITY hive and LSA secrets can expose service credentials, cached secrets and LSA-protected material.",
       "commonImplementations": [],
-      "significance": "Changes around SECURITY hive and LSA secrets can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around SECURITY hive and LSA secrets can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -4530,7 +4530,7 @@
       ],
       "summary": "Shell history can expose commands that may expose credentials, targets and administrative actions.",
       "commonImplementations": [],
-      "significance": "Changes around Shell history can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Shell history can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -4640,7 +4640,7 @@
       ],
       "summary": "Source repositories containing secrets can expose credentials, endpoints, signing keys and deployment history.",
       "commonImplementations": [],
-      "significance": "Changes around Source repositories containing secrets can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Source repositories containing secrets can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -4748,7 +4748,7 @@
       ],
       "summary": "SSH agent sockets and forwarded identities can expose live access to signing operations performed by keys held in an SSH agent.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://man.openbsd.org/ssh_config) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -4864,7 +4864,7 @@
       ],
       "summary": "SSH private keys can expose private keys that authenticate users and services.",
       "commonImplementations": [],
-      "significance": "Changes around SSH private keys can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around SSH private keys can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -4987,7 +4987,7 @@
       ],
       "summary": "SYSTEM hive and boot key material can expose system configuration and key material needed to protect other Windows stores.",
       "commonImplementations": [],
-      "significance": "Changes around SYSTEM hive and boot key material can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around SYSTEM hive and boot key material can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -5089,7 +5089,7 @@
       ],
       "summary": "System-state and directory backups can expose recoverable identity databases, registry state and keys.",
       "commonImplementations": [],
-      "significance": "Changes around System-state and directory backups can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around System-state and directory backups can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -5187,7 +5187,7 @@
       ],
       "summary": "Terraform state files can expose deployed infrastructure values, resource identifiers and sometimes provider or application secrets.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://www.cisa.gov/topics/cyber-threats-and-advisories) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -5312,7 +5312,7 @@
       ],
       "summary": "Unattended installation and Sysprep files can expose deployment credentials, product configuration and joining secrets.",
       "commonImplementations": [],
-      "significance": "Changes around Unattended installation and Sysprep files can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Unattended installation and Sysprep files can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -5429,7 +5429,7 @@
       ],
       "summary": "Vault tokens and response-wrapping tokens can expose bearer material that authorises Vault API operations or unwraps a protected response.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://developer.hashicorp.com/vault/docs/concepts/response-wrapping) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -5550,7 +5550,7 @@
       ],
       "summary": "VM snapshots and disk images can expose complete machine state including files, memory and configuration.",
       "commonImplementations": [],
-      "significance": "Changes around VM snapshots and disk images can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around VM snapshots and disk images can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -5656,7 +5656,7 @@
       ],
       "summary": "VPN profiles, client certificates and recovery material can expose connection details and authentication material used to enter protected networks.",
       "commonImplementations": [],
-      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine the [defensive guidance](https://www.cisa.gov/topics/cyber-threats-and-advisories) with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
+      "significance": "Access often marks a transition from initial compromise to durable reach or collection. Combine it with local ownership, backup and rotation records. Defender view: Record the owning system, approved readers, storage and backup locations, rotation method and telemetry proving access.",
       "triage": [
         "Access by an unusual process, identity, workload or administrative path.",
         "Copy, export, snapshot, archive or backup activity outside an approved workflow.",
@@ -5787,7 +5787,7 @@
       ],
       "summary": "Wi-Fi profiles can expose wireless network names, settings and sometimes recoverable keys.",
       "commonImplementations": [],
-      "significance": "Changes around Wi-Fi profiles can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Wi-Fi profiles can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",
@@ -5891,7 +5891,7 @@
       ],
       "summary": "Windows Credential Manager and Vault can expose saved application, network and web credentials.",
       "commonImplementations": [],
-      "significance": "Changes around Windows Credential Manager and Vault can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) for the authoritative model. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
+      "significance": "Changes around Windows Credential Manager and Vault can reveal credential access, collection or preparation for movement. Monitoring should cover the live store and the less protected copies created by backup, deployment and troubleshooting workflows. Defender view: Record the owning system, approved readers, protection method, backup locations and the telemetry that proves access.",
       "triage": [
         "Access by an unusual process, account, host or workload.",
         "Copy, export, snapshot or backup activity outside an approved workflow.",

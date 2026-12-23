@@ -120,6 +120,7 @@
 .observer-detail-pane {
   min-width: 0;
   margin: 0.5rem 0 1.2rem;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
   border-left: 3px solid var(--accent);
   padding-left: clamp(0.6rem, 1.6vw, 1.1rem);
 }
@@ -883,6 +884,154 @@ body.light-mode .observer-chip {
   background: color-mix(in srgb, var(--danger) 12%, transparent);
   line-height: 1.6;
 }
+
+/* ── Walk-through ────────────────────────────────────────────────────────────
+   One column per place, one row per step. Blue is the step being read. A round
+   mark on a place's line means a record is left there. */
+.walk {
+  container-type: inline-size;
+  display: block;
+  min-width: 0;
+}
+.walk ol, .walk dl, .walk dd { margin: 0; padding: 0; list-style: none; }
+.walk-stage { position: relative; min-width: 0; }
+.walk-places, .walk-steps { --column: calc(100% / var(--places)); }
+.walk-places {
+  display: grid;
+  grid-template-columns: repeat(var(--places), minmax(0, 1fr));
+  padding-bottom: .9rem !important;
+}
+.walk-places li { display: grid; justify-items: center; align-content: start; gap: .15rem; padding: 0 .3rem; text-align: center; }
+.walk-places svg { width: 1.7rem; height: 1.7rem; margin-bottom: .3rem; fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.walk-places strong { font-size: .92rem; line-height: 1.25; }
+.walk-places span { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.walk-steps {
+  background: repeating-linear-gradient(to right, transparent 0 calc(var(--column) / 2 - .5px), var(--line-strong) calc(var(--column) / 2 - .5px) calc(var(--column) / 2 + .5px), transparent calc(var(--column) / 2 + .5px) var(--column));
+}
+.walk-step {
+  --ink: color-mix(in srgb, var(--muted) 55%, transparent);
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 4.1rem;
+  padding: .55rem 0 1.5rem;
+  border: 0;
+  color: var(--muted);
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.walk-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  max-width: calc(100% - var(--low) * var(--column) - var(--column) / 2 - .8rem);
+  margin-left: calc((var(--low) + .5) * var(--column) + .55rem);
+  padding: 0 .3rem;
+  background: linear-gradient(var(--surface), var(--surface)), var(--bg);
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.walk-arrow {
+  position: absolute;
+  bottom: .85rem;
+  left: calc((var(--low) + .5) * var(--column));
+  width: calc(var(--span) * var(--column));
+  height: 0;
+  border-top: 2px solid var(--ink);
+}
+.walk-arrow::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.walk-step[data-mark="end"] .walk-arrow::after { display: none; }
+[data-way="left"] .walk-arrow::after { right: auto; left: 1px; transform: rotate(-135deg); }
+[data-way="self"] { padding-bottom: 2.1rem; }
+[data-way="self"] .walk-arrow { width: 2.6rem; height: .9rem; border: 2px solid var(--ink); border-left: 0; }
+[data-way="self"] .walk-arrow::after { top: auto; right: auto; bottom: -5px; left: 1px; transform: rotate(-135deg); }
+/* In the last column there is no room to the right, so the loop and its label turn left. */
+.walk-step.is-last .walk-label { display: block; width: fit-content; max-width: calc(100% - var(--column) / 2 - .8rem); margin: 0 calc(var(--column) / 2 + .55rem) 0 auto; }
+.walk-step.is-last .walk-arrow { right: calc(var(--column) / 2); left: auto; border: 2px solid var(--ink); border-right: 0; }
+.walk-step.is-last .walk-arrow::after { right: 1px; left: auto; transform: rotate(45deg); }
+.walk-arrow i { position: absolute; top: -5px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-blue); opacity: 0; }
+.walk-mark {
+  position: absolute;
+  bottom: calc(.85rem - 8px);
+  left: calc((var(--at) + .5) * var(--column) - 7px);
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--text);
+}
+.walk-step.is-done { --ink: var(--muted); }
+.walk-step:hover { color: var(--text); --ink: var(--text); }
+.walk-step.is-now { color: var(--text); --ink: var(--accent-blue); }
+.walk-step.is-now .walk-mark { background: var(--accent-blue); }
+.walk-step:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
+.walk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding-top: 1rem; }
+.walk-button {
+  min-height: 2.4rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  background: transparent;
+  font: 600 .86rem/1 var(--font-body);
+  cursor: pointer;
+}
+.walk-button:hover:not(:disabled) { border-color: var(--text); }
+.walk-button:disabled { opacity: .4; cursor: default; }
+.walk-next:not(:disabled) { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.walk .walk-key { display: flex; align-items: center; gap: .5rem; margin-left: auto; color: var(--muted); font-size: .8rem; }
+.walk-key::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--text); }
+.walk-now { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line-strong); min-width: 0; }
+.walk .walk-count { color: var(--muted); font-size: .82rem; }
+.walk .walk-text { margin-top: .3rem; font-size: 1.05rem; line-height: 1.6; }
+.walk .walk-leaves { margin-top: 1.2rem; font-weight: 700; }
+.walk .walk-quiet { margin-top: .3rem; color: var(--muted); }
+.walk-log { margin-top: .6rem; border: 1px solid var(--line-strong); background: var(--bg); }
+.walk .walk-log-head { padding: .55rem .8rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.walk-log dl { padding: .35rem 0 !important; }
+.walk-log dl > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 .8rem; padding: .28rem .8rem; font-size: .84rem; line-height: 1.5; border-left: 2px solid transparent; }
+.walk-log dt { color: var(--muted); overflow-wrap: anywhere; }
+.walk-log dd { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.walk-log .is-telling { border-left-color: var(--accent-blue); background: color-mix(in srgb, var(--accent-blue) 9%, transparent); }
+.walk-log .is-telling dd:not(.walk-why) { font-weight: 700; }
+.walk-log .walk-why { font-family: var(--font-body); }
+.walk .walk-then { padding: .55rem .8rem .7rem; border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.5; }
+.walk-tries { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .8rem !important; font: .84rem/1.5 var(--font-mono); color: var(--muted); }
+.walk-tries li { text-decoration: line-through; }
+.walk-tries .is-it { color: var(--accent-blue); font-weight: 700; text-decoration: none; }
+
+@container (min-width: 30rem) {
+  .walk-log dl > div { grid-template: auto 1fr / 10.5rem minmax(0, 1fr); }
+  .walk-log dt { grid-row: 1 / span 2; }
+  .walk-log .walk-why { grid-column: 2; }
+}
+@container (min-width: 46rem) {
+  .walk-stage { float: left; width: 54%; padding-right: 1.8rem; }
+  .walk-now { margin: 0 0 0 54%; padding: 0 0 0 1.8rem; border-top: 0; border-left: 1px solid var(--line-strong); min-height: 32rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .walk-step.is-now .walk-arrow i { animation: walk-right .8s ease-in-out; }
+  .walk-step.is-now[data-way="left"] .walk-arrow i { animation-name: walk-left; }
+  .walk-step.is-now[data-way="self"] .walk-arrow i { animation: none; }
+  .walk-tries li { animation: walk-try .3s both; animation-delay: calc(var(--turn) * .35s); }
+}
+@keyframes walk-right { 0% { left: 0; opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+@keyframes walk-left { 0% { left: calc(100% - 8px); opacity: 1; } 90% { opacity: 1; } 100% { left: 0; opacity: 0; } }
+@keyframes walk-try { from { opacity: 0; } }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {

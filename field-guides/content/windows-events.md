@@ -16,7 +16,7 @@ Domain controller[security]{key} --Kerberos, NTLM, account changes--> Forwarder 
 | Security | Logons, Kerberos and NTLM (on DCs), account and group changes, 4688 process creation, 1102 |
 | System | 7045 services installed, 7036 service state, 104 log cleared |
 | Microsoft-Windows-PowerShell/Operational | 4104 script blocks, 4103 module logging |
-| Microsoft-Windows-Sysmon/Operational | Sysmon, if installed |
+| Microsoft-Windows-Sysmon/Operational | Sysmon, if it is turned on |
 | TerminalServices-* | RDP authentication and sessions |
 | TaskScheduler/Operational | Scheduled tasks registered and run |
 | Windows Defender/Operational | Detections and Defender changes (see the [Defender for Endpoint field guide](/field-guides/defender-endpoint/)) |
@@ -79,10 +79,12 @@ note: NTLM instead shows 4776 on the DC, and 4624 with an NTLM package on the ta
 | Event ID | Watch for |
 | --- | --- |
 | 4768 | TGT requests with pre-authentication type `0`: AS-REP roasting |
-| 4769 | Ticket encryption `0x17` (RC4) for many service names from one account: Kerberoasting |
+| 4769 | One account asking for tickets to many services in a short time: Kerberoasting. RC4 (`0x17`) makes it more likely, but AES (`0x11`, `0x12`) can be roasted too |
 | 4771 | Pre-auth failures with code `0x18`: wrong passwords, Kerberos-style spray |
 | 4776 | NTLM where you expect Kerberos, or from unexpected workstations |
 | 4624 | Type 9 with logon process `seclogo` on the source host: `runas /netonly`, or pass-the-hash tools such as Mimikatz `sekurlsa::pth` |
+
+**Read:** domain controllers with the April 2026 updates give AES tickets by default, so RC4 is now rare. An RC4 ticket stands out more than it used to, but a hunt for RC4 alone will miss most Kerberoasting.
 
 ## Accounts and groups
 
@@ -119,7 +121,7 @@ note: NTLM instead shows 4776 on the DC, and 4624 with an NTLM package on the ta
 | Event ID | Log | Means |
 | --- | --- | --- |
 | 4624 type 10 | Security | RDP logon |
-| 1149 | TerminalServices-RemoteConnectionManager | RDP authentication succeeded (source IP, user) |
+| 1149 | TerminalServices-RemoteConnectionManager | RDP connection made (source IP). The text says authentication succeeded, but it can appear before anyone signs in |
 | 21 / 24 / 25 | TerminalServices-LocalSessionManager | RDP session logon / disconnect / reconnect |
 | 4778 / 4779 | Security | Session reconnected / disconnected |
 | 5140 | Security | Share accessed (`ADMIN$`, `C$` are interesting) |
@@ -147,7 +149,7 @@ RDP[network]{laptop} --> 1149 + 4624 type 10[security]{lock} --> 21 session logo
 
 ## Sysmon
 
-Sysmon adds detail Windows doesn't log by default. What it logs depends entirely on its configuration file.
+Sysmon adds detail Windows doesn't log by default. What it logs depends entirely on its configuration file. It is a separate download from Sysinternals, or an optional feature built into Windows 11 and Windows Server 2025. Only one of the two can be on.
 
 | Event ID | Means |
 | --- | --- |
@@ -196,9 +198,10 @@ SecurityEvent
 ### Kerberoasting (Splunk)
 
 ```spl
-index=wineventlog source="XmlWinEventLog:Security" EventCode=4769 Ticket_Encryption_Type=0x17 Service_Name!="*$"
-| stats dc(Service_Name) as services, values(Service_Name) as names by Account_Name, Client_Address
-| where services > 3
+index=wineventlog source="XmlWinEventLog:Security" EventCode=4769 ServiceName!="*$" ServiceName!="krbtgt"
+| bin _time span=10m
+| stats dc(ServiceName) as services, values(ServiceName) as names, values(TicketEncryptionType) as encryption by _time, TargetUserName, IpAddress
+| where services > 5
 ```
 
 ### Services installed (SecOps)

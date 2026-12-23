@@ -1,6 +1,7 @@
 import { createFacets } from "./facets.js?v=276fa973-1";
 import { search, suggest } from "./search.js?v=276fa973-1";
 import { highlightElement } from "../highlight.js?v=276fa973";
+import { renderWalk } from "./walk.js?v=ow1";
 
 const KIND_LABEL = {
   event: "Event", sysmon: "Sysmon", registry: "Registry", artifact: "Artefact", technique: "ATT&CK",
@@ -195,6 +196,12 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     return block;
   };
 
+  const renderList = (tag, className, items) => {
+    const list = el(tag, className);
+    for (const item of items) list.append(el("li", null, item));
+    return list;
+  };
+
   const renderExample = (example) => {
     const figure = el("figure", "observer-example");
     const head = el("div", "observer-example-head");
@@ -218,14 +225,14 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
 
   const renderLocationGuide = (guide) => {
     const wrap = el("div", "observer-location-guide");
-    wrap.append(el("p", "observer-location-summary", guide.summary));
+    if (guide.summary) wrap.append(el("p", "observer-location-summary", guide.summary));
     const list = el("ul", "observer-location-list");
     for (const item of guide.items || []) {
       const row = el("li", `observer-location observer-location-${item.kind}`);
       const meta = el("div", "observer-location-meta");
       meta.append(el("span", null, item.platform), el("span", null, item.kind));
       row.append(meta, el("strong", null, item.label));
-      if (["path", "registry", "socket", "store"].includes(item.kind)) row.append(el("code", null, item.value));
+      if (["path", "registry", "socket", "store", "command"].includes(item.kind)) row.append(el("code", null, item.value));
       else row.append(el("p", "observer-location-value", item.value));
       row.append(el("p", null, item.note));
       if (item.source) {
@@ -249,23 +256,28 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     if (entry.section) badges.append(el("span", "observer-badge observer-badge-cat", SECTION_LABEL[entry.section] || entry.section));
     for (const domain of entry.domains || []) badges.append(el("span", "observer-badge observer-badge-cat", DOMAIN_LABEL[domain] || domain));
     head.append(badges, el("h2", "observer-card-title", entry.title));
-    card.append(head, section("Meaning", el("p", null, entry.summary)));
-    if (entry.locationGuide?.items?.length) card.append(section("Where to find it", renderLocationGuide(entry.locationGuide)));
-    if (entry.significance) card.append(section("Operational significance", el("p", null, entry.significance)));
+    card.append(head, section("What it is", el("p", null, entry.summary)));
+    const where = entry.locationGuide?.items?.length ? section("Where to look", renderLocationGuide(entry.locationGuide)) : "";
+    if (entry.walk) card.append(section("How it works, step by step", renderWalk(entry.walk)));
+    else card.append(where);
+    if (entry.significance) card.append(section("Why it matters", el("p", null, entry.significance)));
     const detection = entry.detection || {};
     const detail = el("dl", "observer-detail");
     for (const [label, value] of [["Channel", detection.channel], ["Provider", detection.provider], ["Event ID", detection.eventId], ["Telemetry / audit", detection.telemetry]]) {
       if (value) detail.append(el("dt", null, label), el("dd", null, value));
     }
-    if (detail.children.length) card.append(section("Detection context", detail));
+    if (detail.children.length) card.append(section("Where it is logged", detail));
     if (entry.fields?.length) {
       const list = el("ul", "observer-fields");
       for (const field of entry.fields) { const item = el("li"); item.append(el("strong", "observer-field-name", field.name), el("span", null, ` ${field.note}`)); list.append(item); }
       card.append(section("Fields to inspect", list));
     }
-    if (entry.triage?.length) { const list = el("ol", "observer-triage"); for (const step of entry.triage) list.append(el("li", null, step)); card.append(section("Triage and correlation", list)); }
+    if (entry.triage?.length) card.append(section("What to check", renderList("ol", "observer-triage", entry.triage)));
     if (entry.examples?.length) { const wrap = el("div", "observer-examples"); for (const example of entry.examples) wrap.append(renderExample(example)); card.append(section("Queries and commands", wrap)); }
-    if (entry.caveats) card.append(section("Legitimate causes and false positives", el("p", null, entry.caveats)));
+    if (Array.isArray(entry.caveats)) card.append(section("Easy mistakes", renderList("ul", "observer-triage", entry.caveats)));
+    else if (entry.caveats) card.append(section("What is normal", el("p", null, entry.caveats)));
+    if (entry.stop?.length) card.append(section("How to stop it", renderList("ul", "observer-triage", entry.stop)));
+    if (entry.walk) card.append(where);
     if (entry.articleUrl || entry.topicUrl) {
       const link = el("a", "action primary", "Read the full article");
       link.href = entry.articleUrl || entry.topicUrl;

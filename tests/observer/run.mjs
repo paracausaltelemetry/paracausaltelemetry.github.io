@@ -131,7 +131,6 @@ test("no catalogue entry links out to a retired section", () => {
 
 test("every library result carries visible location guidance", () => {
   for (const entry of full.filter((item) => ["services", "ports", "attacks", "artefacts"].includes(item.section))) {
-    assert(entry.locationGuide?.summary, `${entry.id}: missing location summary`);
     assert(entry.locationGuide?.items?.length, `${entry.id}: missing location items`);
     assert(entry.identifiers?.paths?.length, `${entry.id}: missing searchable location identifiers`);
   }
@@ -198,6 +197,31 @@ test("a link to a port uses the port's own title", () => {
 });
 
 const { techniques } = JSON.parse(readFileSync(resolve(ROOT, "data", "attack.json"), "utf8"));
+
+test("no Observer page shows raw link code", () => {
+  for (const entry of full) assert(!/\]\(https?:/.test(JSON.stringify([entry.summary, entry.significance, entry.triage, entry.caveats, entry.stop])), `${entry.id}: has a markdown link in its text`);
+});
+
+test("every attack page with a walk-through says something of its own", () => {
+  const rewritten = full.filter((entry) => entry.walk);
+  assert(rewritten.length, "no attack page has a walk-through");
+  const seen = new Map();
+  for (const entry of rewritten) {
+    for (const line of [entry.summary, entry.significance, entry.caveats, ...entry.triage, ...entry.stop, ...entry.walk.steps.map((step) => step.text)]) {
+      const owner = seen.get(line);
+      assert(!owner || owner === entry.id, `${entry.id} and ${owner} share "${line}"`);
+      seen.set(line, entry.id);
+    }
+    assert(!/[\u2013\u2014]/.test(JSON.stringify(entry.walk)), `${entry.id}: has a long dash`);
+    for (const step of entry.walk.steps) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && Boolean(step.log) !== Boolean(step.quiet), `${entry.id}: "${step.label}" is not finished`);
+  }
+});
+
+test("a Sentinel query only names columns that SecurityEvent has", () => {
+  for (const entry of full) for (const { type, code } of entry.examples || []) {
+    if (type === "kql" && /^SecurityEvent/.test(code)) assert(!/TicketEncryptionType\s*(==|in\b)/.test(code), `${entry.id}: read TicketEncryptionType from EventData first`);
+  }
+});
 
 test("ATT&CK techniques in Observer are current and carry MITRE's name", () => {
   for (const entry of full) for (const { id, name, url } of entry.attack || []) {

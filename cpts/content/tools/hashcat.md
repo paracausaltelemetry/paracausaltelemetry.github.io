@@ -36,7 +36,7 @@ hashcat --example-hashes | grep -i ntlm   # confirm the mode number
 
 ## Hashcat: key flags
 
-- `-m <mode>`: hash type. 1000 NTLM, 5600 NetNTLMv2, 13100 Kerberoast (TGS), 18200 AS-REP, 1800 sha512crypt (`$6$` shadow), 13400 KeePass, 13600 zip.
+- `-m <mode>`: hash type. 1000 NTLM, 5600 NetNTLMv2, 13100 Kerberoast (TGS, RC4), 19600 and 19700 the same with AES128 and AES256, 18200 AS-REP, 1800 sha512crypt (`$6$` shadow), 13400 KeePass, 13600 zip.
 - `-a <mode>`: attack. `0` wordlist, `3` mask/brute force, `6`/`7` wordlist+mask.
 - `-r <rules>`: mutate the wordlist (`best64.rule`, `OneRuleToRuleThemAll.rule`).
 - `--username`: the hash file is `user:hash`; strip the user before cracking.
@@ -58,6 +58,8 @@ Kerberoast ticket, then read the cracked passwords back:
 hashcat -m 13100 kerberoast.txt rockyou.txt -r best64.rule
 hashcat -m 13100 kerberoast.txt --show
 ```
+
+The ticket itself says which mode to use: `$krb5tgs$23$` is 13100, `$krb5tgs$17$` is 19600 and `$krb5tgs$18$` is 19700. The AES ones are much slower to crack. Domains with the April 2026 updates give AES tickets by default.
 
 Mask attack when you know the shape (eight chars, caps start, digits end):
 

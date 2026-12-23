@@ -69,7 +69,7 @@ const inline = (text) => renderMarkdown(text).replace(/^<p>|<\/p>$/g, "");
 const textWidth = (text, size = 13) => Math.ceil(String(text).length * size * 0.56);
 
 /* ---------- icons: 24px line glyphs, stroked in the box's kind colour ---------- */
-const ICONS = {
+export const ICONS = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
   laptop: '<rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 19h20"/>',
   phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -96,6 +96,7 @@ const ICONS = {
   ship: '<path d="M3 15h18l-3 5H6z"/><path d="M12 3v12M12 5l6 7h-6"/>',
   car: '<path d="M3 16v-4l3-5h12l3 5v4z"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
   building: '<path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4"/>',
+  gear: '<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6.4"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/>',
   sensor: '<circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
   plane: '<path d="M2 13l8-2 4-8h2l-1.5 8 6.5 1.5v2L14.5 16 16 21h-2l-4-4-8-2z"/>'
 };

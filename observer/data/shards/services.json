@@ -37,7 +37,7 @@
       ],
       "summary": "Active Directory Certificate Services issues and manages certificates used for user, device and service authentication inside a Windows public key infrastructure.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://attack.mitre.org/techniques/T1649/) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -164,7 +164,7 @@
       ],
       "summary": "Active Directory Federation Services acts as a security token service for federated sign-in and claims-based application access.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/design/ad-fs-requirements) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -257,7 +257,7 @@
       ],
       "summary": "Active Directory Web Services exposes Active Directory management functions to modern administrative tools.",
       "commonImplementations": [],
-      "significance": "Active Directory Web Services can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Active Directory Web Services can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -344,7 +344,7 @@
       ],
       "summary": "AMQP/RabbitMQ moves queued messages between producers, brokers and consumers.",
       "commonImplementations": [],
-      "significance": "AMQP/RabbitMQ can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "AMQP/RabbitMQ can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -447,7 +447,7 @@
       ],
       "summary": "Apache Cassandra provides a distributed wide-column database designed for resilient multi-node storage.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://cassandra.apache.org/doc/latest/cassandra/managing/operating/security.html) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -538,7 +538,7 @@
       ],
       "summary": "Apache Kafka moves durable event streams between producers, brokers and consumers.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://kafka.apache.org/documentation/#security) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -639,7 +639,7 @@
       ],
       "summary": "Apache ZooKeeper coordinates distributed applications through shared configuration, naming and leader election.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -709,11 +709,11 @@
       "sources": [
         {
           "label": "zookeeper.apache.org",
-          "url": "https://zookeeper.apache.org/doc/current/zookeeperAdmin.html"
+          "url": "https://zookeeper.apache.org/doc/r3.9.3/zookeeperAdmin.html"
         },
         {
           "label": "zookeeper.apache.org",
-          "url": "https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html"
+          "url": "https://zookeeper.apache.org/doc/r3.9.3/zookeeperProgrammers.html"
         }
       ],
       "lastReviewed": "2026-07-15",
@@ -748,7 +748,7 @@
       ],
       "summary": "AWS EC2 Instance Metadata Service provides an EC2 workload with instance metadata, user data and temporary role credentials through a link-local endpoint.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -858,7 +858,7 @@
       ],
       "summary": "Azure Instance Metadata Service provides Azure virtual machines with instance metadata and managed-identity token access through a link-local endpoint.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-managed-identities-work-vm) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -961,7 +961,7 @@
       ],
       "summary": "BACnet/IP connects building automation controllers, sensors and management systems.",
       "commonImplementations": [],
-      "significance": "BACnet/IP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "BACnet/IP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -1046,7 +1046,7 @@
       ],
       "summary": "BGP exchanges reachable network prefixes and path attributes between routing domains.",
       "commonImplementations": [],
-      "significance": "BGP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "BGP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -1154,7 +1154,7 @@
       ],
       "summary": "Consul provides service discovery, health information, key-value data and service-mesh control functions.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://developer.hashicorp.com/consul/docs/security/security-models/core) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -1276,7 +1276,7 @@
       ],
       "summary": "containerd and the Container Runtime Interface manages container images, snapshots and runtime tasks for higher-level orchestrators such as Kubernetes.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://kubernetes.io/docs/concepts/architecture/cri/) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -1378,7 +1378,7 @@
       ],
       "summary": "DHCP leases addressing, gateway and name-service configuration to clients.",
       "commonImplementations": [],
-      "significance": "DHCP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "DHCP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -1651,7 +1651,7 @@
       ],
       "summary": "DNP3 carries telemetry and control messages in utility and industrial environments.",
       "commonImplementations": [],
-      "significance": "DNP3 can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "DNP3 can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -1742,7 +1742,7 @@
       ],
       "summary": "DNS resolves names to records and helps clients locate systems and services.",
       "commonImplementations": [],
-      "significance": "DNS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "DNS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -2049,7 +2049,7 @@
       ],
       "summary": "Docker Engine API controls Docker hosts, containers, images and volumes through an HTTP API.",
       "commonImplementations": [],
-      "significance": "Docker Engine API can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Docker Engine API can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -2186,7 +2186,7 @@
       ],
       "summary": "Docker Registry stores and distributes container image manifests and layers.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://distribution.github.io/distribution/spec/auth/token/) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -2304,7 +2304,7 @@
       ],
       "summary": "Docker Swarm coordinates Docker nodes, services and overlay networks as a clustered orchestration platform.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://docs.docker.com/engine/swarm/how-swarm-mode-works/pki/) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -2410,7 +2410,7 @@
       ],
       "summary": "Elasticsearch provides search APIs and cluster transport for indexed data.",
       "commonImplementations": [],
-      "significance": "Elasticsearch can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Elasticsearch can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -2518,7 +2518,7 @@
       ],
       "summary": "Encrypted DNS protects DNS queries using DNS over HTTPS, DNS over TLS or related encrypted transports.",
       "commonImplementations": [],
-      "significance": "Encrypted DNS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Encrypted DNS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -2619,7 +2619,7 @@
       ],
       "summary": "etcd stores Kubernetes and distributed-system state as a consistent key-value database.",
       "commonImplementations": [],
-      "significance": "etcd can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "etcd can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -2732,7 +2732,7 @@
       ],
       "summary": "EtherNet/IP carries Common Industrial Protocol messaging for controllers, I/O and engineering systems.",
       "commonImplementations": [],
-      "significance": "EtherNet/IP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "EtherNet/IP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -2824,7 +2824,7 @@
       ],
       "summary": "FTP transfers files using separate control and data connections.",
       "commonImplementations": [],
-      "significance": "FTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "FTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -2916,7 +2916,7 @@
       ],
       "summary": "FTPS adds TLS protection to FTP control and data channels.",
       "commonImplementations": [],
-      "significance": "FTPS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "FTPS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -3009,7 +3009,7 @@
       ],
       "summary": "Git protocol serves Git repositories using the native unauthenticated transport.",
       "commonImplementations": [],
-      "significance": "Git protocol can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Git protocol can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -3097,7 +3097,7 @@
       ],
       "summary": "Global Catalog answers forest-wide Active Directory searches using a partial attribute set.",
       "commonImplementations": [],
-      "significance": "Global Catalog can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Global Catalog can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -3197,7 +3197,7 @@
       ],
       "summary": "Google Cloud metadata server provides Compute Engine workloads with instance data and service-account access tokens.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://docs.cloud.google.com/compute/docs/metadata/querying-metadata) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -3304,7 +3304,7 @@
       ],
       "summary": "HashiCorp Vault brokers secrets, encryption operations and short-lived credentials under centrally managed policy.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://developer.hashicorp.com/vault/docs/concepts/tokens) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -3426,7 +3426,7 @@
       ],
       "summary": "HTTP proxy relays web requests for filtering, caching, inspection or controlled egress.",
       "commonImplementations": [],
-      "significance": "HTTP proxy can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "HTTP proxy can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -3548,7 +3548,7 @@
       ],
       "summary": "HTTP carries web requests, API calls and application responses.",
       "commonImplementations": [],
-      "significance": "HTTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "HTTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -3741,7 +3741,7 @@
       ],
       "summary": "HTTPS/TLS protects web and application traffic with TLS, commonly using HTTP over TCP or QUIC.",
       "commonImplementations": [],
-      "significance": "HTTPS/TLS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "HTTPS/TLS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -3947,7 +3947,7 @@
       ],
       "summary": "IEC 60870-5-104 carries telecontrol messages between control centres and substations over IP.",
       "commonImplementations": [],
-      "significance": "IEC 60870-5-104 can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "IEC 60870-5-104 can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -4039,7 +4039,7 @@
       ],
       "summary": "IKE/IPsec negotiates keys and protects IP traffic with authenticated tunnels.",
       "commonImplementations": [],
-      "significance": "IKE/IPsec can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "IKE/IPsec can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -4145,7 +4145,7 @@
       ],
       "summary": "IMAP synchronises mailbox folders and messages between clients and servers.",
       "commonImplementations": [],
-      "significance": "IMAP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "IMAP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -4254,7 +4254,7 @@
       ],
       "summary": "IPMI and RMCP provides out-of-band hardware monitoring and management through a baseboard management controller.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -4345,7 +4345,7 @@
       ],
       "summary": "iSCSI carries block-storage commands across IP networks.",
       "commonImplementations": [],
-      "significance": "iSCSI can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "iSCSI can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -4433,7 +4433,7 @@
       ],
       "summary": "Kerberos issues time-limited tickets for authenticated access to services.",
       "commonImplementations": [],
-      "significance": "Kerberos can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Kerberos can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -4731,7 +4731,7 @@
       ],
       "summary": "kubelet manages pods and exposes node-level status and execution interfaces.",
       "commonImplementations": [],
-      "significance": "kubelet can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "kubelet can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -4845,7 +4845,7 @@
       ],
       "summary": "Kubernetes API controls Kubernetes objects, identities and cluster state.",
       "commonImplementations": [],
-      "significance": "Kubernetes API can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Kubernetes API can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -5081,7 +5081,7 @@
       ],
       "summary": "LDAP queries and changes directory objects such as users, groups and policies.",
       "commonImplementations": [],
-      "significance": "LDAP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "LDAP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -5245,7 +5245,7 @@
       ],
       "summary": "LLMNR provides local-link name resolution when DNS does not answer.",
       "commonImplementations": [],
-      "significance": "LLMNR can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "LLMNR can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -5336,7 +5336,7 @@
       ],
       "summary": "mDNS provides multicast name discovery on a local link without a central DNS server.",
       "commonImplementations": [],
-      "significance": "mDNS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "mDNS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -5427,7 +5427,7 @@
       ],
       "summary": "Memcached holds transient application data in memory to reduce repeated database or computation work.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://docs.memcached.org/features/tls/) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -5523,7 +5523,7 @@
       ],
       "summary": "Microsoft SQL Server hosts relational databases and exposes discovery and query services.",
       "commonImplementations": [],
-      "significance": "Microsoft SQL Server can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Microsoft SQL Server can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -5621,7 +5621,7 @@
       ],
       "summary": "Modbus/TCP carries simple industrial read and write operations between controllers and supervisory systems.",
       "commonImplementations": [],
-      "significance": "Modbus/TCP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Modbus/TCP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -5725,7 +5725,7 @@
       ],
       "summary": "MongoDB provides document database queries, replication and administration.",
       "commonImplementations": [],
-      "significance": "MongoDB can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "MongoDB can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -5828,7 +5828,7 @@
       ],
       "summary": "MQTT provides lightweight publish and subscribe messaging for devices and applications.",
       "commonImplementations": [],
-      "significance": "MQTT can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "MQTT can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -5921,7 +5921,7 @@
       ],
       "summary": "MySQL/MariaDB provides relational database sessions for applications and administrators.",
       "commonImplementations": [],
-      "significance": "MySQL/MariaDB can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "MySQL/MariaDB can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -6034,7 +6034,7 @@
       ],
       "summary": "NATS provides lightweight publish and subscribe messaging for applications and distributed systems.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://docs.nats.io/running-a-nats-service/configuration/securing_nats) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -6123,7 +6123,7 @@
       ],
       "summary": "NetBIOS supports legacy Windows naming, datagrams and session services.",
       "commonImplementations": [],
-      "significance": "NetBIOS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "NetBIOS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -6228,7 +6228,7 @@
       ],
       "summary": "NFS exports filesystems to Unix and Linux clients over the network.",
       "commonImplementations": [],
-      "significance": "NFS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "NFS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -6321,7 +6321,7 @@
       ],
       "summary": "NTP synchronises clocks so systems and security evidence share a reliable time base.",
       "commonImplementations": [],
-      "significance": "NTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "NTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -6414,7 +6414,7 @@
       ],
       "summary": "OAuth 2.0 and OpenID Connect delegates application access and adds an identity layer through signed tokens and provider metadata.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://openid.net/specs/openid-connect-core-1_0.html) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -6628,7 +6628,7 @@
       ],
       "summary": "OPC UA exchanges structured industrial data between clients, servers and gateways.",
       "commonImplementations": [],
-      "significance": "OPC UA can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "OPC UA can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -6725,7 +6725,7 @@
       ],
       "summary": "OpenVPN creates TLS-based remote-access or site-to-site virtual private networks.",
       "commonImplementations": [],
-      "significance": "OpenVPN can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "OpenVPN can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -6889,7 +6889,7 @@
       ],
       "summary": "Oracle Net connects Oracle database clients to listeners and database services.",
       "commonImplementations": [],
-      "significance": "Oracle Net can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Oracle Net can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -6973,7 +6973,7 @@
       ],
       "summary": "OSPF shares internal routes between routers inside an autonomous system.",
       "commonImplementations": [],
-      "significance": "OSPF can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "OSPF can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -7059,7 +7059,7 @@
       ],
       "summary": "POP3 downloads mailbox messages to a client.",
       "commonImplementations": [],
-      "significance": "POP3 can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "POP3 can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -7158,7 +7158,7 @@
       ],
       "summary": "PostgreSQL provides relational database sessions with extensible authentication and query features.",
       "commonImplementations": [],
-      "significance": "PostgreSQL can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "PostgreSQL can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -7268,7 +7268,7 @@
       ],
       "summary": "PROFINET connects industrial controllers, engineering systems and field devices for cyclic and acyclic automation traffic.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -7386,7 +7386,7 @@
       ],
       "summary": "Prometheus scrapes and stores time-series metrics and provides a query API for monitoring data.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://prometheus.io/docs/operating/security/) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -7484,7 +7484,7 @@
       ],
       "summary": "RADIUS centralises network access authentication, authorisation and accounting.",
       "commonImplementations": [],
-      "significance": "RADIUS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "RADIUS can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -7657,7 +7657,7 @@
       ],
       "summary": "RDP provides interactive Windows desktop sessions and remote administration.",
       "commonImplementations": [],
-      "significance": "RDP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "RDP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -7776,7 +7776,7 @@
       ],
       "summary": "Redis provides an in-memory key-value store often used for caching, queues and sessions.",
       "commonImplementations": [],
-      "significance": "Redis can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Redis can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -7872,7 +7872,7 @@
       ],
       "summary": "RPC/DCOM Endpoint Mapper helps Windows clients locate dynamic RPC services used by administration and applications.",
       "commonImplementations": [],
-      "significance": "RPC/DCOM Endpoint Mapper can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "RPC/DCOM Endpoint Mapper can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -7976,7 +7976,7 @@
       ],
       "summary": "rpcbind maps ONC RPC program numbers to the ports where services are listening.",
       "commonImplementations": [],
-      "significance": "rpcbind can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "rpcbind can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -8063,7 +8063,7 @@
       ],
       "summary": "rsync synchronises files and directory trees efficiently between systems.",
       "commonImplementations": [],
-      "significance": "rsync can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "rsync can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -8147,7 +8147,7 @@
       ],
       "summary": "RTP/RTCP carries real-time audio and video while RTCP reports quality and session statistics.",
       "commonImplementations": [],
-      "significance": "RTP/RTCP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "RTP/RTCP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -8237,7 +8237,7 @@
       ],
       "summary": "SAML federation exchanges signed identity assertions between an identity provider and relying applications.",
       "commonImplementations": [],
-      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event. See the [defensive reference](https://learn.microsoft.com/en-us/entra/identity-platform/single-sign-on-saml-protocol) for the authoritative model.",
+      "significance": "Misuse can resemble legitimate administration. Defenders need the service result and surrounding identity or process activity, not only a port or connection event.",
       "triage": [
         "Connection or request metadata showing the initiating system, destination and timing.",
         "Authentication and authorisation decisions tied to an account, certificate, token or workload identity.",
@@ -8329,7 +8329,7 @@
       ],
       "summary": "Siemens S7comm supports engineering and data exchange with Siemens S7 programmable controllers.",
       "commonImplementations": [],
-      "significance": "Siemens S7comm can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Siemens S7comm can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -8437,7 +8437,7 @@
       ],
       "summary": "SIP establishes, changes and ends voice or video sessions.",
       "commonImplementations": [],
-      "significance": "SIP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "SIP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -8541,7 +8541,7 @@
       ],
       "summary": "SMB provides Windows file, printer and named-pipe access and supports remote administration.",
       "commonImplementations": [],
-      "significance": "SMB can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "SMB can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -8734,7 +8734,7 @@
       ],
       "summary": "SMTP moves email between servers and accepts authenticated message submission.",
       "commonImplementations": [],
-      "significance": "SMTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "SMTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -8900,7 +8900,7 @@
       ],
       "summary": "SNMP reads device state and receives traps from managed infrastructure.",
       "commonImplementations": [],
-      "significance": "SNMP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "SNMP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -9005,7 +9005,7 @@
       ],
       "summary": "SSH provides encrypted remote shells, command execution, tunnelling and file transfer.",
       "commonImplementations": [],
-      "significance": "SSH often connects administrator workstations, jump hosts and production systems. Attackers value it because valid credentials or keys can provide quiet remote execution without introducing a new protocol. See the [defensive reference](https://man.openbsd.org/sshd) for the authoritative model. Password spraying, stolen private keys and exposed internet listeners are common concerns. Tunnels can also hide access to internal services inside an otherwise legitimate encrypted session. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "SSH often connects administrator workstations, jump hosts and production systems. Attackers value it because valid credentials or keys can provide quiet remote execution without introducing a new protocol. Password spraying, stolen private keys and exposed internet listeners are common concerns. Tunnels can also hide access to internal services inside an otherwise legitimate encrypted session. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Firewall and flow records showing source, destination, timing and session duration.",
         "`sshd` authentication records showing accepted and failed methods, account names and source addresses.",
@@ -9246,7 +9246,7 @@
       ],
       "summary": "Syslog transports operational and security messages from systems to collectors.",
       "commonImplementations": [],
-      "significance": "Syslog can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Syslog can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -9355,7 +9355,7 @@
       ],
       "summary": "TACACS+ centralises administrative access decisions for network devices.",
       "commonImplementations": [],
-      "significance": "TACACS+ can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "TACACS+ can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -9440,7 +9440,7 @@
       ],
       "summary": "Telnet provides a plaintext interactive terminal to remote systems and devices.",
       "commonImplementations": [],
-      "significance": "Telnet can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "Telnet can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -9525,7 +9525,7 @@
       ],
       "summary": "TFTP transfers simple files for boot, firmware and device configuration workflows.",
       "commonImplementations": [],
-      "significance": "TFTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "TFTP can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -9616,7 +9616,7 @@
       ],
       "summary": "VNC shares graphical desktops using the Remote Framebuffer protocol.",
       "commonImplementations": [],
-      "significance": "VNC can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "VNC can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -9704,7 +9704,7 @@
       ],
       "summary": "WinRM/WS-Man provides standards-based remote management and PowerShell remoting.",
       "commonImplementations": [],
-      "significance": "WinRM/WS-Man can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "WinRM/WS-Man can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
@@ -9801,7 +9801,7 @@
       ],
       "summary": "WireGuard creates lightweight encrypted IP tunnels using static public keys.",
       "commonImplementations": [],
-      "significance": "WireGuard can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. See the [defensive reference](https://www.rfc-editor.org/standards) for the authoritative model. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
+      "significance": "WireGuard can expose an important trust boundary. Attackers may enumerate it, guess credentials, reuse valid access, exploit weak configuration or use an approved service for movement and collection. Defender view: Establish who owns the service, which assets should initiate it and which identities are allowed to complete sensitive operations.",
       "triage": [
         "Listener and connection telemetry showing the real source and destination.",
         "Authentication records, including failed and successful attempts.",
