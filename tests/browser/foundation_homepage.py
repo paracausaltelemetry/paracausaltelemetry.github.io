@@ -102,6 +102,26 @@ def check_protected_home_hero_and_sequence(browser: Browser) -> None:
     context.close()
 
 
+def check_home_hero_with_reduced_motion(browser: Browser) -> None:
+    """The hero copy fades in from nothing, so it must still show with the fade switched off."""
+    context = browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="reduce")
+    page = context.new_page()
+    page.goto(f"{BASE_URL}/", wait_until="networkidle")
+    # A see-through parent hides its children too, so count every parent's opacity.
+    shown = page.locator("#hero-title, #hero-actions > a").evaluate_all(
+        """elements => elements.map(element => {
+            let opacity = 1;
+            for (let node = element; node; node = node.parentElement) opacity *= getComputedStyle(node).opacity;
+            return [element.textContent, element.checkVisibility({ visibilityProperty: true }), opacity];
+        })"""
+    )
+    assert shown == [["Paracausal Telemetry.", True, 1], ["Read writeups", True, 1], ["Launch", True, 1]], shown
+    # The fade also starts 24px low. The copy must not be left there.
+    shift = page.locator(".hero-copy").evaluate("copy => getComputedStyle(copy).transform")
+    assert shift == "none", shift
+    context.close()
+
+
 def check_launcher(browser: Browser) -> None:
     """One panel for Breakpoint, Heatmap and Observer, with saved progress."""
     context = browser.new_context(viewport={"width": 1280, "height": 900})
@@ -335,6 +355,7 @@ def main() -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         check_protected_home_hero_and_sequence(browser)
+        check_home_hero_with_reduced_motion(browser)
         check_launcher(browser)
         check_navigation_states(browser)
         check_writeup_article_reading(browser)

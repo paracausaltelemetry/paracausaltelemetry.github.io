@@ -3556,6 +3556,8 @@ body.mobile-lite .site-footer {
     transition: none !important;
   }
 
+  /* These start hidden, and the motion that shows them is off. */
+  .hero-copy,
   [data-reveal] {
     opacity: 1;
     transform: none;
