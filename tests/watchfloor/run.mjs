@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readScores } from "../../scripts/lib/epss.mjs";
-import { byMonth, chance, cveId, cveIdsIn, daysAgo, explainVector, fromKev, inStack, mergeKev, pick, priority, readFeed, readRecord, recordUrl, severity, ticket, toCsv } from "../../watchfloor/model.js";
+import { byMonth, chance, cveId, cveIdsIn, daysAgo, explainVector, fromKev, inStack, mergeKev, pick, priority, productOf, readFeed, readRecord, recordUrl, severity, ticket, toCsv } from "../../watchfloor/model.js";
+import * as wall from "../../watchfloor/wall/wall-model.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (path) => JSON.parse(readFileSync(resolve(ROOT, path), "utf8"));
@@ -112,6 +113,72 @@ const actors = new Set(read("threat-actors/index.json").actors.map((a) => a.slug
 expect("the saved reports link out safely and name dossiers that exist", latest.reports.length > 20 && latest.reports.every((r) => r.url.startsWith("https://") && r.title && date.test(r.date) && latest.sources[r.source] && r.cves.every((id) => cveId(id) === id) && r.actors.every((slug) => actors.has(slug))));
 expect("no report text is kept, only headlines", latest.reports.every((r) => !("words" in r)));
 expect("pages listed for a CVE are this site's own", Object.keys(onSite).length > 20 && Object.entries(onSite).every(([id, pages]) => cveId(id) === id && pages.every(([label, href]) => label && href.startsWith("/"))));
+
+/* ---------- the wall screen ---------- */
+{
+  const at = "2025-03-20T09:00:00Z";
+  const e = (id, vendor, product, date, more = {}) => ({ id, vendor, product, name: `${vendor} ${product} SQL Injection Vulnerability`, added: date, due: "2025-04-10", text: "", ...more });
+  same("how long ago", ["2025-03-20", "2025-03-19", "2025-03-15", "2025-03-13"].map((d) => wall.ago(d, at)), ["today", "yesterday", "5 days ago", "on 13 March"]);
+  same("just after midnight, yesterday is yesterday", wall.ago("2025-03-19", "2025-03-20T00:01:00Z"), "yesterday");
+  for (const [name, vendor, product, want] of [
+    ["Apple iOS and iPadOS SQL Injection Vulnerability", "Apple", "iOS and iPadOS", "SQL injection"], ["ServiceNow AI Platform Unsafe Reflection Vulnerability", "ServiceNow", "ServiceNow AI Platform", "Unsafe reflection"],
+    ["Barracuda Email Security Gateway OS Command Injection Vulnerability", "Barracuda Networks", "Email Security Gateway (ESG)", "OS command injection"], ["Gladinet CentreStack Use of Hard-coded Cryptographic Key Vulnerability", "Gladinet", "CentreStack", "Use of hard-coded cryptographic key"],
+    ["Microsoft Windows Server-Side Request Forgery (SSRF) Vulnerability", "Microsoft", "Windows", "Server-side request forgery (SSRF)"], ["Something Else Entirely", "Contoso", "Gate", "Something else entirely"], ["", "Contoso", "Gate", ""]
+  ]) same(`the flaw in "${name}"`, wall.flawOf({ name, vendor, product }), want);
+  expect("long names are cut at a word", wall.shorten("Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall", 60) === "Cisco Secure Firewall Adaptive Security Appliance (ASA)…" && wall.shorten("Short", 60) === "Short");
+  const real = read("watchfloor/data/kev.json").entries;
+  expect("every real name fits, and every real flaw has a kind", real.every((x) => wall.shorten(productOf(x), 60).length <= 61 && wall.flawOf(x).length > 0));
+
+  const entries = [e("CVE-2025-9", "Mitel", "MiCollab", "2025-03-18"), e("CVE-2025-8", "Mitel", "MiCollab", "2025-03-18", { ransom: 1, name: "Mitel MiCollab OS Command Injection Vulnerability" }), e("CVE-2025-7", "Apple", "macOS", "2025-03-17"), e("CVE-2025-6", "Mitel", "MiCollab", "2025-03-01")];
+  const groups = wall.group(entries, ["mitel"]);
+  same("flaws in one product on one day are one story", groups.map((g) => [g.name, g.entries.length, g.yours, g.ransom]), [["Mitel MiCollab", 2, true, true], ["Apple macOS", 1, false, false], ["Mitel MiCollab", 1, true, false]]);
+  same("and are summed up", [wall.say(groups[0]), wall.say(groups[1])], ["2 flaws: SQL injection and OS command injection", "SQL injection"]);
+  expect("a quiet week still has something to show", wall.latest([e("CVE-2020-1", "A", "B", "2020-01-01")], [], at).length === 1 && wall.latest([], [], at).length === 0);
+
+  const lists = { kev: { entries }, latest: { sources: { cisa: "CISA" }, criticals: [{ id: "CVE-2025-50", vendor: "Mitel", product: "MiVoice", published: "2025-03-19", score: 9.8, text: "" }, { id: "CVE-2025-9", vendor: "Mitel", product: "MiCollab", published: "2025-03-19", score: 9.9, text: "" }], reports: [{ source: "cisa", title: "Mitel under fire", url: "https://www.cisa.gov/x", date: "2025-03-19", cves: [] }] } };
+  const news = wall.stackNews(lists, ["Mitel"], at);
+  same("what is yours, most serious first, each once", news.items.map((i) => [i.kind, i.id]), [["attack", "CVE-2025-9"], ["attack", "CVE-2025-8"], ["attack", "CVE-2025-6"], ["critical", "CVE-2025-50"], ["report", "https://www.cisa.gov/x"]]);
+  same("the bar", wall.stackLine(news, at), { hit: true, title: "In your stack", text: "Mitel MiCollab: 2 flaws under attack, added 2 days ago, and 1 other product" });
+  const calmer = wall.stackNews(lists, ["Mitel"], at, ["CVE-2025-9", "CVE-2025-8", "CVE-2025-50"]);
+  expect("marked as seen, the bar goes quiet but the list stays", !wall.stackLine(calmer, at).hit && calmer.items.length === 5);
+  expect("a report alone never turns the bar red", !wall.stackLine(wall.stackNews({ ...lists, kev: { entries: [] }, latest: { ...lists.latest, criticals: [] } }, ["Mitel"], at), at).hit);
+  expect("no stack, no bar", wall.stackNews(lists, [], at) === null);
+
+  const many = Array.from({ length: 9 }, (_, i) => ({ name: `G${i}`, yours: i === 5 || i === 6 || i === 8 }));
+  const rounds = Array.from({ length: 8 }, (_, round) => wall.views({ groups: many, reports: 12, stacked: true, round }));
+  expect("every round has the newest flaw first, then every kind of view", rounds.every((r) => r[0].group.name === "G0" && ["flaw", "stack", "reports", "months", "makers"].every((kind) => r.some((v) => v.kind === kind))));
+  same("every flaw this week gets its turn", new Set(rounds.flatMap((r) => r.filter((v) => v.group).map((v) => v.group.name))).size, 9);
+  for (const [fits, total] of [[5, 111], [3, 111], [4, 7], [1, 2]]) {
+    const seen = []; let from = 0; do { seen.push(...Array.from({ length: Math.min(fits, total - from) }, (_, i) => from + i)); from = wall.nextHeadline(from, Math.min(fits, total - from), total); } while (from);
+    expect(`no headline is skipped when ${fits} of ${total} fit`, seen.length >= Math.min(15, total) && seen.every((n, i) => n === i));
+  }
+  expect("nothing is shown twice in a round", rounds.every((r) => { const names = r.filter((v) => v.group).map((v) => v.group.name); return new Set(names).size === names.length; }));
+  same("with no stack, reports or flaws", wall.views({ groups: [], reports: 0, stacked: false }).map((v) => v.kind), ["months", "makers"]);
+
+  const month = (name, count) => ({ month: name, count });
+  same("a record month", wall.monthsSay([month("2025-01", 4), month("2025-02", 9), month("2025-03", 12)]), { title: "12 added so far in March", note: "Already the busiest month in a year. February had 9." });
+  same("an ordinary month", wall.monthsSay([month("2025-01", 14), month("2025-02", 9), month("2025-03", 2)]).note, "February had 9. The busiest month was January, with 14.");
+  same("after a record month", wall.monthsSay([month("2025-01", 4), month("2025-02", 9), month("2025-03", 2)]).note, "February had 9, the most in a year.");
+  const who = wall.makers(real, "2026-12-23T09:00:00Z");
+  expect("the makers are counted over the same months as the chart", who.total === byMonth(real, "2026-12-23").reduce((sum, m) => sum + m.count, 0) && who.rows.length === 8 && who.rows.every((r, i) => !i || r.ids.length <= who.rows[i - 1].ids.length));
+
+  same("what has arrived since", wall.added([{ id: "a" }], [{ id: "b" }, { id: "a" }]).map((x) => x.id), ["b"]);
+  same("old data says so", [wall.freshness("2025-03-20T08:00:00Z", at), wall.freshness("2025-03-19T09:00:00Z", at)], [{ late: false, hours: 1 }, { late: true, hours: 24 }]);
+  const stack = ["Node.js", "Cisco ASA", "C++, really", "50% & more #1"];
+  same("a stack survives the address", wall.stackFrom(wall.stackTo(stack)), ["Node.js", "Cisco ASA", "C++ really", "50% & more #1"]);
+  same("other addresses", [wall.stackFrom(""), wall.stackFrom("#x"), wall.stackFrom("#stack="), wall.stackFrom("#stack=a,,a, b ")], [null, null, [], ["a", "b"]]);
+
+  // Every square has its own place, inside the plot, at any size of screen.
+  const clear = (places, w, h) => places.every((p) => p.x >= -0.01 && p.y >= -0.01 && p.x + p.size <= w + 0.01 && p.y + p.size <= h + 0.01) && new Set(places.map((p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`)).size === places.length;
+  for (const [w, h] of [[1805, 352], [3286, 324], [349, 381], [1284, 55], [280, 20], [3700, 900]]) {
+    const { places, cell } = wall.pile(1863, w, h);
+    expect(`the pile fits ${w} by ${h}`, places.length === 1863 && clear(places, w, h));
+    expect(`and its squares do not touch at ${w} by ${h}`, places.every((p, i) => !i || p.x === places[i - 1].x || p.x - places[i - 1].x >= cell * 0.99));
+    for (const upright of [true, false]) { const drawn = wall.bars([20, 0, 53, 1], w, h, upright); expect(`${upright ? "columns" : "rows"} fit ${w} by ${h}`, clear(drawn.flatMap((b) => b.places), w, h) && drawn.map((b) => b.places.length).join() === "20,0,53,1"); }
+  }
+  expect("the newest square is on top of the last column", (({ places }) => places.at(-1).x === Math.max(...places.map((p) => p.x)))(wall.pile(1863, 1805, 352)));
+  expect("nothing to draw is not an error", wall.pile(0, 100, 100).places.length === 0 && wall.pile(5, 0, 0).places.length === 0 && wall.bars([0, 0], 100, 100, true).length === 2);
+}
 
 console.log(`Watchfloor: ${checks} checks, ${failures} failure(s)`);
 process.exit(failures ? 1 : 0);

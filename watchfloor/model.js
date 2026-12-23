@@ -33,6 +33,9 @@ export const mergeKev = (saved, fresh) => {
 };
 
 /* ---------- the lists ---------- */
+export const productOf = (e) => (e.product.toLowerCase().startsWith(e.vendor.toLowerCase()) ? e.product : [e.vendor, e.product].filter(Boolean).join(" "));
+export const longDate = (date, options = { day: "numeric", month: "long", year: "numeric" }) => new Date(date).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+export const several = (n, one, many = `${one}s`) => `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
 const lower = (entry) => [entry.id, entry.vendor, entry.product, entry.name, entry.text, entry.title, entry.source, entry.about, ...(entry.cves ?? [])].filter(Boolean).join(" ").toLowerCase();
 export const daysAgo = (date, now) => Math.floor((Date.parse(now) - Date.parse(date)) / DAY);
 // Names in the stack match whole words, so "Go" does not match "Google".

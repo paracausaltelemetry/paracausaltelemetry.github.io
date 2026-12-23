@@ -35,6 +35,7 @@ const ROUTES = {
   "/breakpoint/bingo/": 500,
   // Watchfloor: most of it is the exploited list, about 180 KiB once compressed.
   "/watchfloor/": 1400,
+  "/watchfloor/wall/": 1300,
   "/outbreaks/": 500,
   // Talk slide viewer. Every slide image is counted although all but the
   // first are lazy, so this is the whole deck rather than first paint.
@@ -50,6 +51,7 @@ const FETCH_PAYLOADS = {
   "/breakpoint/": ["breakpoint/levels/python.json"],
   "/breakpoint/bingo/": ["breakpoint/bingo/ports.json"],
   "/watchfloor/": ["watchfloor/data/kev.json", "watchfloor/data/latest.json", "watchfloor/on-site.json", "threat-actors/index.json"],
+  "/watchfloor/wall/": ["watchfloor/data/kev.json", "watchfloor/data/latest.json"],
   "/": ["writeups/index.json", "threat-actors/index.json"]
 };
 

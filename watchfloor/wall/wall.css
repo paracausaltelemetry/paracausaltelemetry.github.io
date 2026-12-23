@@ -1,0 +1,125 @@
+/* The wall screen (/watchfloor/wall/). Everything is sized in --u, a hundredth
+   of a 16:9 screen, so it looks the same on a laptop and on a 4K television.
+   Red means the reader's own stack, and nothing else. */
+html, body { height: 100%; }
+body { overflow: hidden; background: var(--bg); }
+.wall {
+  --u: min(1vw, 1.7778vh);
+  --edge: calc(3 * var(--u));
+  --sq-dim: 91 140 255 / 0.16;
+  --sq-plain: 91 140 255 / 0.42;
+  --sq-now: 233 235 232 / 1;
+  --sq-yours: 225 71 89 / 1;
+  --sq-light: 139 174 255 / 0.95;
+  --alarm: #e14759;
+  --alarm-ink: #0a0b0c;
+  position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--bg); color: var(--text);
+}
+.light-mode .wall {
+  --sq-dim: 22 24 26 / 0.1;
+  --sq-plain: 22 24 26 / 0.24;
+  --sq-now: 22 24 26 / 1;
+  --sq-yours: 194 40 38 / 1;
+  --sq-light: 22 24 26 / 0.5;
+  --alarm: #c22826;
+  --alarm-ink: #ffffff;
+}
+.wall p, .wall h2, .wall ul { margin: 0; padding: 0; }
+.wall ul { list-style: none; }
+.wall a { color: inherit; text-decoration: none; }
+.wall-view a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.wall a:focus-visible, .wall button:focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
+.wall-squares { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wall-top, .wall-view { position: relative; padding-inline: var(--edge); translate: calc(var(--nudge-x, 0) * 0.25 * var(--u)) calc(var(--nudge-y, 0) * 0.25 * var(--u)); }
+
+/* ---------- clock and state ---------- */
+.wall-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; padding-top: calc(2 * var(--u)); color: var(--muted); font: 500 max(calc(1.35 * var(--u)), 13px)/1.35 var(--font-body); }
+.wall-clock { display: flex; align-items: baseline; gap: 0 calc(1.2 * var(--u)); }
+.wall-clock time { color: var(--text); font: 600 max(calc(3.2 * var(--u)), 26px)/1 var(--font-display); letter-spacing: -0.02em; }
+.wall-state { display: grid; justify-items: end; text-align: right; text-wrap: balance; }
+.wall-state .is-late { padding: 0 0.5em; background: var(--text); color: var(--bg); font-weight: 600; }
+
+/* ---------- views ---------- */
+.wall-view { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: calc(2 * var(--u)); min-height: 0; padding-block: calc(3 * var(--u)) calc(4.2 * var(--u)); }
+.wall-view > :not(.wall-plot) { animation: wall-in 600ms 250ms both ease-out; }
+@keyframes wall-in { from { opacity: 0; } }
+.wall-when { display: flex; align-items: center; gap: calc(1.2 * var(--u)); color: var(--muted); font: 500 max(calc(1.9 * var(--u)), 16px)/1.2 var(--font-body); }
+.wall-tag { display: inline-block; padding: 0.22em 0.6em; background: var(--alarm); color: var(--alarm-ink); font: 600 max(calc(1.25 * var(--u)), 13px)/1.2 var(--font-body); white-space: nowrap; vertical-align: middle; }
+.wall h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+.wall-name { max-width: calc(94 * var(--u)); margin-top: calc(0.8 * var(--u)) !important; font-size: max(calc(var(--size) * var(--u)), 30px); line-height: 1; overflow-wrap: anywhere; }
+.wall-flaw { max-width: calc(78 * var(--u)); padding-top: calc(1.2 * var(--u)) !important; font: 500 max(calc(2.5 * var(--u)), 19px)/1.2 var(--font-display); text-wrap: balance; }
+.wall-more { max-width: calc(62 * var(--u)); padding-top: calc(1 * var(--u)) !important; color: var(--muted); font-size: max(calc(1.4 * var(--u)), 14px); line-height: 1.45; }
+.wall-facts { display: flex; flex-wrap: wrap; gap: 0.3em 2em; padding-top: calc(1.2 * var(--u)) !important; font-size: max(calc(1.4 * var(--u)), 14px); line-height: 1.4; }
+.wall-id { font-family: var(--font-mono); color: var(--muted); }
+.wall-title { font-size: max(calc(5 * var(--u)), 28px); line-height: 1.02; }
+.wall-note { max-width: calc(70 * var(--u)); color: var(--muted); font: 400 max(calc(1.9 * var(--u)), 16px)/1.35 var(--font-body); }
+.wall-key { color: var(--muted); font-size: max(calc(1.4 * var(--u)), 14px); line-height: 1.4; }
+
+/* The squares are drawn on the canvas behind; the plot only says where. */
+.wall-plot { position: relative; min-width: 0; min-height: 0; align-self: stretch; }
+.wall-plot span { position: absolute; white-space: nowrap; font-size: max(calc(1.3 * var(--u)), 12px); line-height: 1.2; animation: wall-in 500ms 900ms both ease-out; }
+.wall-year { top: calc(100% + 0.6em); color: var(--muted); }
+.wall-label { color: var(--muted); }
+.wall-label.is-under { top: calc(100% + 0.5em); translate: -50% 0; }
+.wall-label.is-side { right: calc(100% + 1.2em); translate: 0 -50%; color: var(--text); font-size: max(calc(1.7 * var(--u)), 13px); }
+.wall-count { font-family: var(--font-display); font-weight: 600; }
+.wall-count.is-top { translate: -50% -0.35em; }
+.wall-count.is-end { translate: 0.6em -50%; font-size: max(calc(1.7 * var(--u)), 13px); }
+
+[data-view="months"] .wall-view, [data-view="makers"] .wall-view { grid-template-rows: auto auto minmax(0, 1fr); gap: calc(1 * var(--u)); }
+[data-view="months"] .wall-plot { margin-top: calc(3 * var(--u)); }
+[data-view="makers"] .wall-plot { margin: calc(1.5 * var(--u)) calc(6 * var(--u)) 0 calc(18 * var(--u)); }
+[data-view="reports"] .wall-view { grid-template-rows: auto minmax(0, 1fr) calc(4 * var(--u)); padding-bottom: calc(2.4 * var(--u)); }
+[data-view="stack"] .wall-view { grid-template-rows: auto auto auto minmax(0, 1fr); gap: calc(1.4 * var(--u)); }
+
+/* ---------- headlines ---------- */
+.wall-reports { display: grid; align-content: start; }
+.wall-reports li { display: grid; grid-template-columns: calc(19 * var(--u)) minmax(0, 1fr); gap: 0 calc(1.5 * var(--u)); align-items: baseline; padding-block: calc(0.85 * var(--u)); border-top: 1px solid var(--line-strong); }
+.wall-from { color: var(--muted); font-size: max(calc(1.35 * var(--u)), 13px); line-height: 1.35; }
+.wall-from strong { display: block; color: var(--text); font-weight: 600; }
+.wall-head { font: 500 max(calc(2.05 * var(--u)), 16px)/1.25 var(--font-display); letter-spacing: -0.01em; text-wrap: pretty; }
+.wall-head .wall-tag { margin-left: 0.6em; font-size: max(calc(1.1 * var(--u)), 12px); }
+.wall-what { margin-left: 0.8em; color: var(--muted); font-family: var(--font-body); font-size: 0.75em; letter-spacing: 0; }
+.wall-reports.is-stack li { padding-block: calc(0.75 * var(--u)); }
+
+/* ---------- the stack bar ---------- */
+.wall-strip { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1em; padding: calc(1.1 * var(--u)) var(--edge) !important; border-top: 1px solid var(--line-strong); color: var(--muted); font-size: max(calc(1.6 * var(--u)), 15px); line-height: 1.3; }
+.wall-strip[hidden] { display: none; }
+.wall-strip strong { color: var(--text); font-weight: 600; }
+.wall-strip[data-hit] { padding-block: calc(1.5 * var(--u)) !important; border-top-color: transparent; background: var(--alarm); color: var(--alarm-ink); font: 500 max(calc(2.1 * var(--u)), 17px)/1.25 var(--font-display); }
+.wall-strip[data-hit] strong { color: inherit; }
+
+/* ---------- the alarm: something new, and it is yours ---------- */
+.wall[data-alarm] { --bg: var(--alarm); --text: var(--alarm-ink); --muted: var(--alarm-ink); --line-strong: currentColor; --accent-blue: var(--alarm-ink); --sq-plain: 10 11 12 / 0.28; --sq-now: 255 255 255 / 1; --sq-light: 10 11 12 / 0.5; }
+.light-mode .wall[data-alarm] { --sq-plain: 255 255 255 / 0.3; --sq-now: 255 255 255 / 1; --sq-light: 255 255 255 / 0.55; }
+.wall[data-alarm] .wall-tag, .wall[data-alarm] .is-late { background: var(--alarm-ink); color: var(--alarm); }
+.wall[data-alarm] .wall-strip { border-top: 1px solid var(--alarm-ink); }
+
+/* ---------- controls ---------- */
+.wall-controls { position: absolute; left: 50%; bottom: calc(9 * var(--u)); translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100vw - 1.5rem); border: 1px solid var(--line-strong); background: var(--bg); opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s 200ms; }
+.is-awake .wall-controls { opacity: 1; visibility: visible; transition: opacity 200ms ease; }
+.wall-controls :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 0; background: transparent; color: var(--text); font: 500 0.95rem/1 var(--font-body); white-space: nowrap; cursor: pointer; }
+.wall-controls :is(button, a)[hidden] { display: none; }
+.wall-controls :is(button, a):hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.wall-controls [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.wall-controls .theme-toggle { width: 44px; height: 44px; justify-content: center; padding: 0; }
+body:not(.is-awake) { cursor: none; }
+
+/* ---------- a tall screen, or a phone ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .wall { --u: min(1.75vw, 1.05vh); --edge: max(calc(3 * var(--u)), 16px); }
+  .wall-clock { flex-wrap: wrap; }
+  .wall-clock time { flex-basis: 100%; }
+  .wall-name, .wall-flaw, .wall-more, .wall-note { max-width: none; }
+  .wall-reports li { grid-template-columns: minmax(0, 1fr); gap: 0.2em; }
+  .wall-from strong { display: inline; }
+  .wall-count.is-top, .wall-label.is-under { font-size: max(calc(1.3 * var(--u)), 11px); }
+  [data-view="makers"] .wall-plot { margin-left: max(calc(18 * var(--u)), 6.2rem); margin-right: max(calc(6 * var(--u)), 2rem); }
+}
+/* Too small for the long text: the name, the flaw and the squares matter more. */
+@media (max-width: 380px), (max-height: 420px) {
+  .wall-more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-view > :not(.wall-plot), .wall-plot span { animation: none; }
+}

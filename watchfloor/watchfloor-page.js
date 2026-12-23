@@ -1,57 +1,24 @@
 // Watchfloor (/watchfloor/): draws the lists, the CVE window and the reader's
 // own stack. What the data means is worked out in model.js. Text from outside
 // is only ever set as text, never as HTML.
-import { initCommandPalette } from "../js/command-palette.js?v=search7";
+import { initCommandPalette } from "../js/command-palette.js?v=search8";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
-import { KEV_URL, byMonth, chance, cveId, daysAgo, explainVector, fromKev, inStack, mergeKev, pick, priority, readRecord, recordUrl, severity, ticket, toCsv } from "./model.js?v=wf1";
+import { byMonth, chance, cveId, daysAgo, explainVector, inStack, longDate, pick, priority, productOf, readRecord, recordUrl, several, severity, ticket, toCsv } from "./model.js?v=wf3";
+import { BRANCH, HOUR, IS_LIVE, STORE, catchUp, getJson, indexLists, loadLists, make, out, readMemory } from "./shared.js?v=wf3";
 
-const SAVED = "/watchfloor/data/";
-const BRANCH = "https://raw.githubusercontent.com/paracausaltelemetry/paracausaltelemetry.github.io/watchfloor-data/";
-const IS_LIVE = /(^|\.)paracausaltelemetry\.com$/.test(location.hostname); // a local copy or a test uses the saved data only
-const STORE = "watchfloor:v1";
 const PAGE = 40;
-const HOUR = 60 * 60 * 1000;
-
 const $ = (id) => document.getElementById(id);
-const make = (tag, props = {}, ...children) => {
-  const el = document.createElement(tag);
-  for (const [key, value] of Object.entries(props)) {
-    if (value === undefined || value === null || value === false) continue;
-    if (key === "text") el.textContent = value;
-    else if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
-    else el.setAttribute(key, value === true ? "" : value);
-  }
-  el.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
-  return el;
-};
-const out = (href, text, props = {}) => make("a", { href, target: "_blank", rel: "noopener noreferrer", text, ...props });
-const longDate = (date, options = { day: "numeric", month: "long", year: "numeric" }) => new Date(date).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
-const several = (n, one, many = `${one}s`) => `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
-
-/* ---------- getting the data ---------- */
-const getJson = async (url, wait = 8000) => {
-  const response = await fetch(url, { signal: AbortSignal.timeout(wait) });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();
-};
-const load = async (name) => {
-  if (IS_LIVE) try { return await getJson(BRANCH + name); } catch { /* blocked or down: the copy on this site will do */ }
-  return getJson(SAVED + name);
-};
 
 /* ---------- what the page is showing ---------- */
-const fresh = { stack: [], only: false, visit: 0, newest: "", before: "" };
-const memory = (() => { try { return { ...fresh, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch { return { ...fresh }; } })();
-if (!Array.isArray(memory.stack)) memory.stack = [];
-memory.stack = memory.stack.filter((name) => typeof name === "string" && name.trim());
+const memory = readMemory();
 const remember = () => { try { localStorage.setItem(STORE, JSON.stringify(memory)); } catch { /* private mode */ } };
 
 const view = { tab: "exploited", q: "", days: 0, ransom: false, here: false, sort: "new", source: "", withCve: false, shown: PAGE };
 let data = null;
 const now = () => new Date().toISOString();
-const byId = new Map(); // what the lists already know about a CVE
+let byId = new Map(); // what the lists already know about a CVE
 const pagesHere = (id) => data.onSite[id] ?? [];
 
 const listOf = (tab) => {
@@ -65,7 +32,6 @@ const listOf = (tab) => {
 const badge = (text, kind = "") => make("span", { class: `wf-badge${kind ? ` is-${kind}` : ""}`, text });
 const openLink = (id, text, props = {}) => make("a", { href: `?cve=${id}`, "data-cve": id, text, ...props });
 const score = (value, label) => make("span", { class: "wf-meter" }, make("span", { class: "wf-meter-text" }, make("strong", { text: chance(value) ?? "Not scored" }), ` ${label}`), make("span", { class: "wf-meter-bar", style: `--fill:${value ?? 0}%`, "aria-hidden": "true" }));
-const productOf = (e) => (e.product.toLowerCase().startsWith(e.vendor.toLowerCase()) ? e.product : [e.vendor, e.product].filter(Boolean).join(" "));
 
 const vulnerabilityRow = (e, fact) => make("li", { class: "wf-row" },
   make("div", { class: "wf-row-main" },
@@ -259,14 +225,13 @@ $("wf-tabs").addEventListener("keydown", (event) => {
 $("wf-more").addEventListener("click", () => { const from = view.shown; view.shown += PAGE; drawList(); $("wf-list").querySelectorAll(".wf-row h4 a")[from]?.focus({ preventScroll: true }); });
 
 /* ---------- start ---------- */
-const index = () => { byId.clear(); for (const e of [...data.latest.criticals, ...data.kev.entries]) byId.set(e.id, e); for (const r of data.latest.reports) r.about = [...new Set(r.cves.flatMap((id) => (byId.has(id) ? [productOf(byId.get(id))] : [])))].join(", "); }; // a report that names a CVE is about what it affects
-const drawAll = () => { index(); drawFacts(); drawFigures(); drawStack(); drawFilters(); drawList(); };
+const drawAll = () => { byId = indexLists(data); drawFacts(); drawFigures(); drawStack(); drawFilters(); drawList(); };
 const start = async () => {
   initCommandPalette(); initSiteHeader(); initTheme(); initHeroDither();
   const asked = new URLSearchParams(location.search);
   $("wf-q").value = asked.get("q") ?? asked.get("cve") ?? "";
   try {
-    const [kev, latest, onSite, actors] = await Promise.all([load("kev.json"), load("latest.json"), getJson("/watchfloor/on-site.json?v=wf1").catch(() => ({})), getJson("/threat-actors/index.json").catch(() => ({ actors: [] }))]);
+    const [{ kev, latest }, onSite, actors] = await Promise.all([loadLists(), getJson("/watchfloor/on-site.json?v=wf1").catch(() => ({})), getJson("/threat-actors/index.json").catch(() => ({ actors: [] }))]);
     data = { kev, latest, onSite, actors: Object.fromEntries(actors.actors.map((a) => [a.slug, a.name])) };
   } catch {
     $("wf-facts").textContent = "The lists could not be loaded"; $("wf-status").textContent = "The lists could not be loaded. Check your connection, then reload the page."; return;
@@ -279,7 +244,7 @@ const start = async () => {
   if (!asked.has("q")) $("wf-q").value = "";
   drawAll();
   const id = cveId(asked.get("cve")) ?? cveId(view.q); if (id) { history.replaceState(null, "", address(id)); void showRecord(id); }
-  // If the scheduled refresh has stopped, CISA's own list is still a click away for the browser.
-  if (IS_LIVE && Date.now() - Date.parse(data.kev.checked) > 12 * HOUR) try { data.kev = { ...mergeKev(data.kev, fromKev(await getJson(KEV_URL, 20_000))), checked: now() }; drawAll(); } catch { /* the page already says when it was last checked */ }
+  const caughtUp = await catchUp(data.kev);
+  if (caughtUp) { data.kev = caughtUp; drawAll(); }
 };
 void start();

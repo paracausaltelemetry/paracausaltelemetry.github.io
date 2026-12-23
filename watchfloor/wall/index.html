@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wall screen: Watchfloor | Paracausal Telemetry</title>
+    <meta name="description" content="Watchfloor for a second monitor. New exploited flaws, headlines and the monthly count, one at a time, with a bar that turns red when your stack is hit." />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://paracausaltelemetry.com/watchfloor/wall/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="Watchfloor wall screen" />
+    <meta property="og:description" content="Watchfloor for a second monitor, with a bar that turns red when your stack is hit." />
+    <meta property="og:url" content="https://paracausaltelemetry.com/watchfloor/wall/" />
+    <meta property="og:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site16" />
+    <link rel="stylesheet" href="/watchfloor/wall/wall.css?v=wall1" />
+  </head>
+  <body>
+    <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
+    <main class="wall" id="wall" data-view="loading">
+      <canvas class="wall-squares" id="wall-squares" aria-hidden="true"></canvas>
+      <h1 class="visually-hidden">Watchfloor wall screen</h1>
+      <header class="wall-top">
+        <p class="wall-clock"><time id="wall-time"></time><span id="wall-date"></span><span id="wall-utc"></span></p>
+        <p class="wall-state"><span id="wall-total">Watchfloor</span><span id="wall-checked"></span></p>
+      </header>
+      <section class="wall-view" id="wall-view" aria-label="Now showing">
+        <p class="wall-note" id="wall-loading">Loading the latest</p>
+        <noscript><p class="wall-note">The wall screen needs JavaScript. CISA publishes the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">exploited vulnerabilities list</a> itself.</p></noscript>
+      </section>
+      <p class="wall-strip" id="wall-strip" role="status" hidden></p>
+      <div class="wall-controls" id="wall-controls" role="group" aria-label="Wall screen controls">
+        <button type="button" data-act="back" aria-keyshortcuts="ArrowLeft">Previous</button>
+        <button type="button" data-act="pause" id="wall-pause" aria-keyshortcuts="Space">Pause</button>
+        <button type="button" data-act="next" aria-keyshortcuts="ArrowRight">Next</button>
+        <button type="button" data-act="full" id="wall-full" aria-keyshortcuts="F">Full screen</button>
+        <button type="button" data-act="seen" id="wall-seen" aria-keyshortcuts="M" hidden>Mark as seen</button>
+        <button type="button" data-act="sound" id="wall-sound" aria-pressed="false" aria-keyshortcuts="S">Sound</button>
+        <button type="button" data-act="test">Test the alarm</button>
+        <button type="button" data-act="copy" id="wall-copy" title="Opens the wall with the same stack on another screen">Copy link</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <a href="/watchfloor/#wf-stack" id="wall-set" hidden>Set your stack</a>
+        <a href="/watchfloor/">Leave</a>
+      </div>
+    </main>
+    <script type="module" src="/watchfloor/wall/wall-page.js?v=wall1"></script>
+  </body>
+</html>

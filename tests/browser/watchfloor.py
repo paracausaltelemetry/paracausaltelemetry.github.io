@@ -1,4 +1,4 @@
-"""Browser journeys for Watchfloor (/watchfloor/) and ports bingo (/breakpoint/bingo/).
+"""Browser journeys for Watchfloor (/watchfloor/), its wall screen and ports bingo (/breakpoint/bingo/).
 
 Every outside request is answered here, so nothing depends on GitHub, on
 today's threat data or on the date. Run one part with: python watchfloor.py cve
@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 from urllib.parse import urlparse
 
 from playwright.sync_api import Browser, Page, expect, sync_playwright
@@ -16,6 +17,7 @@ DESKTOP = {"width": 1366, "height": 768}
 PHONE = {"width": 390, "height": 844}
 NOW = "2025-03-20T09:00:00Z"
 RAW = "https://raw.githubusercontent.com"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def flaw(number: int, added: str, vendor: str = "Contoso", product: str = "Gate", **more) -> dict:
@@ -366,7 +368,213 @@ def check_bingo(browser: Browser) -> None:
     finish(page, "bingo from the homepage")
 
 
-JOURNEYS = {"lists": check_lists, "cve": check_cve, "stack": check_stack, "live": check_live, "ways-in": check_ways_in, "bingo": check_bingo}
+def open_wall(browser: Browser, link: str = "", size: dict = DESKTOP, stack=("Fortinet",), motion: str = "no-preference", lists=None) -> Page:
+    """The wall screen, on lists the test can change while it runs."""
+    context = browser.new_context(viewport=size, reduced_motion=motion, locale="en-GB", timezone_id="UTC", has_touch=size is PHONE, permissions=["clipboard-read", "clipboard-write"])
+    page = context.new_page()
+    page.problems, page.asked, page.lists = [], [], lists or {"kev": KEV, "latest": LATEST}
+    page.on("pageerror", lambda error: page.problems.append(str(error)))
+    page.clock.install(time=NOW)
+
+    def lists_now(route) -> None:
+        found = page.lists["kev" if route.request.url.endswith("kev.json") else "latest"]
+        route.fulfill(status=200, json=found) if found else route.fulfill(status=500, body="")
+
+    page.route("**/watchfloor/data/*.json", lists_now)
+    page.on("request", lambda request: page.asked.append(request.url))
+    if stack:
+        page.add_init_script(f"if (!localStorage.getItem('watchfloor:v1')) localStorage.setItem('watchfloor:v1', JSON.stringify({{ stack: {json.dumps(list(stack))} }}))")
+    page.goto(f"{BASE}/watchfloor/wall/{link}")
+    return page
+
+
+def showing(page: Page) -> str:
+    return page.locator("#wall").get_attribute("data-view")
+
+
+def check_wall(browser: Browser) -> None:
+    strip, name = "#wall-strip", ".wall-name"
+    page = open_wall(browser)
+    expect(page.locator(name)).to_have_text("Fortinet FortiOS")
+    expect(page.locator(".wall-when")).to_have_text("Added yesterdayIn your stack")
+    expect(page.locator(strip)).to_have_text("In your stack Fortinet FortiOS: under attack, added yesterday")
+    expect(page.locator(strip)).to_have_attribute("data-hit", "")
+    expect(page.locator("#wall-checked")).to_have_text("Checked at 08:00")
+    # It moves on by itself, through every kind of view, and comes round again.
+    seen = []
+    for _ in range(100):
+        if not seen or seen[-1] != (showing(page), page.locator("#wall-view h2").inner_text()):
+            seen.append((showing(page), page.locator("#wall-view h2").inner_text()))
+        page.clock.run_for(1500)
+    kinds = [kind for kind, _ in seen]
+    assert {"flaw", "stack", "reports", "months", "makers"} == set(kinds), kinds
+    assert [heading for _, heading in seen].count("Fortinet FortiOS") >= 2, seen
+    # Paused, it stays where it is, but the arrows still work.
+    page.keyboard.press(" ")
+    expect(page.locator("#wall-checked")).to_have_text("Paused")
+    before = page.locator("#wall-view").inner_text()
+    page.clock.fast_forward(60_000)
+    assert page.locator("#wall-view").inner_text() == before
+    for _ in range(12):
+        if showing(page) == "reports":
+            break
+        page.keyboard.press("ArrowRight")
+    expect(page.locator(".wall-head").first).to_contain_text("How a group used <b>FortiOS</b>")
+    page.keyboard.press("ArrowLeft")
+    assert showing(page) == "stack"
+    expect(page.locator("#wall-view h2")).to_have_text("1 new this week in your stack")
+    page.keyboard.press(" ")
+    # Seen is seen, also after a reload.
+    page.keyboard.press("m")
+    expect(page.locator(strip)).to_have_text("Your stack Nothing new this week")
+    page.reload()
+    expect(page.locator(strip)).to_have_text("Your stack Nothing new this week")
+
+    # Something new arrives. It jumps the queue, and only the reader's own turns the wall red.
+    newer = lambda hour, *flaws: {**KEV, "checked": f"2025-03-20T{hour}:00:00Z", "entries": [*flaws, *KEV["entries"]]}
+    page.lists["kev"] = newer("09", flaw(7001, "2025-03-20", "Contoso", "Portal"))
+    page.clock.fast_forward(601_000)
+    expect(page.locator(name)).to_have_text("Contoso Portal")
+    expect(page.locator(".wall-when")).to_have_text("Just added to CISA's list")
+    expect(page.locator("#wall")).not_to_have_attribute("data-alarm", "")
+    page.lists["kev"] = newer("10", flaw(7002, "2025-03-20", "Fortinet", "FortiWeb"), flaw(7001, "2025-03-20", "Contoso", "Portal"))
+    page.clock.fast_forward(601_000)
+    expect(page.locator(name)).to_have_text("Fortinet FortiWeb")
+    expect(page.locator("#wall")).to_have_attribute("data-alarm", "")
+    expect(page.locator(strip)).to_have_text("In your stack Fortinet FortiWeb: under attack, added today")
+    page.clock.run_for(27_000)
+    expect(page.locator("#wall")).not_to_have_attribute("data-alarm", "")
+    # Offline, it keeps what it has and says so.
+    page.lists["kev"] = None
+    page.clock.fast_forward(601_000)
+    expect(page.locator("#wall-checked")).to_contain_text("Offline since")
+    expect(page.locator(strip)).to_contain_text("FortiWeb")
+    # A change to the stack in another window arrives at once.
+    other = page.context.new_page()
+    other.goto(f"{BASE}/404.html")
+    other.evaluate("localStorage.setItem('watchfloor:v1', JSON.stringify({ stack: ['Contoso'] }))")
+    expect(page.locator(strip)).to_contain_text("Contoso Portal")
+    other.close()
+    finish(page, "wall")
+
+    # A stack in the link wins over the saved one, and is never sent anywhere.
+    page = open_wall(browser, "#stack=Citrix")
+    expect(page.locator(strip)).to_contain_text("Citrix NetScaler")
+    page.mouse.move(300, 300)
+    page.locator('[data-act="copy"]').click()
+    expect(page.locator("#wall-copy")).to_have_text("Copied")
+    assert page.evaluate("navigator.clipboard.readText()").endswith("/watchfloor/wall/#stack=Citrix")
+    assert not [url for url in page.asked if "citrix" in url.lower().split("#")[0]], page.asked
+    finish(page, "wall from a link")
+
+    # No lists at first: it says so, tries again, and starts.
+    page = open_wall(browser, lists={"kev": None, "latest": LATEST})
+    expect(page.locator("#wall-loading")).to_have_text("The lists could not be loaded. Trying again in a minute.")
+    page.lists["kev"] = {**KEV, "checked": "2025-03-19T13:00:00Z"}
+    page.clock.fast_forward(61_000)
+    expect(page.locator(name)).to_have_text("Fortinet FortiOS")
+    expect(page.locator("#wall-checked")).to_have_text("Not checked for 20 hours")
+    finish(page, "wall after a bad start")
+
+
+def check_wall_controls(browser: Browser) -> None:
+    page = open_wall(browser)
+    controls = page.locator("#wall-controls")
+    expect(page.locator(".wall-name")).to_be_visible()
+    page.clock.run_for(10_000)
+    expect(controls).to_be_hidden()
+    page.mouse.move(200, 200)
+    expect(controls).to_be_visible()
+    page.clock.run_for(5_000)
+    expect(controls).to_be_hidden()
+    # From the keyboard: Tab brings them back, and they stay while one has focus.
+    page.keyboard.press("Tab")
+    page.clock.run_for(300)
+    for _ in range(12):
+        if page.evaluate("document.activeElement?.dataset.act === 'pause'"):
+            break
+        page.keyboard.press("Tab")
+        page.clock.run_for(300)
+    page.clock.run_for(20_000)
+    expect(controls).to_be_visible()
+    page.keyboard.press(" ")
+    expect(page.locator("#wall-pause")).to_have_text("Play")
+    page.keyboard.press(" ")
+    expect(page.locator("#wall-pause")).to_have_text("Pause")
+    # The alarm can be tried out, says it is a test, and goes away.
+    page.locator('[data-act="test"]').click()
+    expect(page.locator(".wall-when")).to_contain_text("This is a test")
+    expect(page.locator("#wall")).to_have_attribute("data-alarm", "")
+    page.clock.run_for(13_000)
+    expect(page.locator("#wall")).not_to_have_attribute("data-alarm", "")
+    page.mouse.move(400, 300)
+    expect(page.locator("#wall-sound")).to_have_attribute("aria-pressed", "false")
+    page.locator("#wall-sound").click()
+    expect(page.locator("#wall-sound")).to_have_attribute("aria-pressed", "true")
+    page.locator("#wall-full").click()
+    expect(page.locator("#wall-full")).to_have_text("Leave full screen")
+    finish(page, "wall controls")
+
+    # Watchfloor leads to it, and with no stack it offers to set one.
+    page = open_page(browser)
+    ready(page)
+    link = page.get_by_role("link", name="Open the wall screen")
+    assert link.get_attribute("href") == "/watchfloor/wall/"
+    page.context.close()
+    page = open_wall(browser, stack=())
+    expect(page.locator(".wall-name")).to_be_visible()
+    expect(page.locator("#wall-strip")).to_be_hidden()
+    expect(page.locator("#wall-set")).to_be_visible()
+    finish(page, "wall without a stack")
+
+
+def check_wall_sizes(browser: Browser) -> None:
+    """Nothing runs into the squares, the bar or the edge, on real lists, from a phone to a 4K screen."""
+    real = {key: json.loads((ROOT / f"watchfloor/data/{file}.json").read_text(encoding="utf-8")) for key, file in (("kev", "kev"), ("latest", "latest"))}
+    newest = real["kev"]["entries"][0]["added"]
+    for size in ({"width": 3840, "height": 2160}, DESKTOP, {"width": 3440, "height": 1440}, {"width": 1080, "height": 1920}, {"width": 1024, "height": 768}, PHONE, {"width": 320, "height": 568}, {"width": 844, "height": 390}):
+        page = open_wall(browser, "#stack=Microsoft,Cisco", size=size, motion="reduce", lists=real)
+        page.clock.set_system_time(f"{newest}T18:00:00Z")
+        page.reload()
+        expect(page.locator(".wall-name")).to_be_visible()
+        for _ in range(16):
+            wrong = page.evaluate("""() => {
+                const box = (e) => e.getBoundingClientRect(); const bar = box(document.getElementById("wall-strip")).top; const plot = box(document.querySelector(".wall-plot"));
+                const text = [...document.querySelectorAll("#wall-view :is(p, h2, li)")]; const labels = [...document.querySelectorAll(".wall-plot span")];
+                const wrong = [...text, ...labels].filter((e) => box(e).left < -1 || box(e).right > innerWidth + 1 || box(e).bottom > bar + 1).map((e) => ["off", e.className || e.tagName]);
+                for (const e of text) if (box(e).bottom > plot.top + 1) wrong.push(["on the squares", e.className || e.tagName]);
+                if (plot.height < 16) wrong.push(["no room for squares", plot.height]);
+                labels.forEach((a, i) => labels.slice(i + 1).forEach((b) => { const p = box(a), q = box(b); if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) wrong.push(["labels touch", a.textContent, b.textContent]); }));
+                return wrong;
+            }""")
+            assert not wrong, (size, showing(page), page.locator("#wall-view h2").inner_text(), wrong)
+            page.keyboard.press("ArrowRight")
+        page.context.close()
+
+    # However few headlines fit, the next page carries on from the last one shown.
+    page = open_wall(browser, size=DESKTOP, motion="reduce", lists=real)
+    shown = []
+    for _ in range(40):
+        if showing(page) == "reports":
+            shown.append(page.locator(".wall-head a").all_text_contents())
+        page.keyboard.press("ArrowRight")
+    titles = [re.sub(r"\s+", " ", r["title"]) for r in real["latest"]["reports"]]
+    flat = [text.rstrip("…") for part in shown[:3] for text in part]
+    assert len(shown) >= 3 and all(titles[i].startswith(text) for i, text in enumerate(flat)), shown[:3]
+    page.context.close()
+
+    # With reduced motion nothing on the screen moves between views.
+    page = open_wall(browser, motion="reduce")
+    expect(page.locator(".wall-name")).to_be_visible()
+    page.clock.run_for(1_000)
+    still = page.evaluate("document.getElementById('wall-squares').toDataURL()")
+    page.clock.run_for(3_000)
+    assert page.evaluate("document.getElementById('wall-squares').toDataURL()") == still
+    page.context.close()
+
+
+JOURNEYS = {"lists": check_lists, "cve": check_cve, "stack": check_stack, "live": check_live, "ways-in": check_ways_in, "bingo": check_bingo,
+            "wall": check_wall, "wall-controls": check_wall_controls, "wall-sizes": check_wall_sizes}
 
 
 def main() -> None:

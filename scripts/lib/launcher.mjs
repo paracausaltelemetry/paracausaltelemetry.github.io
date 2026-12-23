@@ -1,6 +1,7 @@
 // The homepage launcher: Breakpoint's tracks, ports bingo, Operation Heatmap,
-// Outbreaks, Watchfloor and Observer in one panel. build-breakpoint.mjs writes the markup into index.html and the
-// level names js/launcher.js needs into breakpoint/launcher.json.
+// Outbreaks, Watchfloor and Observer in one panel. build-breakpoint.mjs writes
+// the markup into index.html and the level names js/launcher.js needs into
+// breakpoint/launcher.json.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -62,7 +63,8 @@ export const renderLauncher = (tracks, heatmap, outbreaks) => {
   }, {
     id: "watchfloor", name: "Watchfloor", unit: "", count: "live", kicker: "Threat intelligence",
     blurb: "Vulnerabilities under attack, new critical CVEs and the latest threat research, refreshed through the day.",
-    body: searchForm({ action: "/watchfloor/", id: "watchfloor-q", label: "Look up a CVE or a product", placeholder: "CVE-2024-3400, Fortinet", button: "Look up" })
+    body: searchForm({ action: "/watchfloor/", id: "watchfloor-q", label: "Look up a CVE or a product", placeholder: "CVE-2024-3400, Fortinet", button: "Look up" }) + `
+                <div class="launch-actions"><a class="action secondary" href="/watchfloor/wall/">Open the wall screen</a></div>`
   }, {
     id: "observer", name: "Observer", unit: "", count: "search", kicker: "Reference search",
     blurb: "Look up ports, services, Windows events, ATT&CK techniques and artefacts.",

@@ -25,6 +25,7 @@ ROUTES = (
     "/breakpoint/bingo/",
     # Watchfloor: figures, filters and a long list.
     "/watchfloor/",
+    "/watchfloor/wall/",
     "/outbreaks/",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
