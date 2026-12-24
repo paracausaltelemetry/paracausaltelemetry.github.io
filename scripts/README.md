@@ -13,7 +13,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-cpts.mjs`: CPTS page and homepage stage cards
 - `build-breakpoint.mjs`: Breakpoint game, manual, levels and ports bingo (then run `node tests/breakpoint/run.mjs`)
 - `build-ports.mjs`: Observer's port pages, from `observer/content/ports.md` (then run `build-observer-index.mjs` and `build-internet-weather.mjs`)
-- `build-attacks.mjs`: Observer's attack pages, from `observer/content/attacks/*.md` (then run `build-observer-index.mjs`)
+- `build-observer-pages.mjs`: Observer's attack, service and artefact pages, from `observer/content/` (then run `build-ports.mjs` and `build-observer-index.mjs`)
 - `build-observer-index.mjs`: what Ctrl+K searches of Observer (after changing `observer/data/catalog.json`)
 - `build-outbreaks.mjs`: Outbreaks, the malware museum (then run `node tests/outbreaks/run.mjs`)
 - `build-space-desk.mjs`: Space desk, the live satellites (then run `node tests/space-desk/run.mjs`)

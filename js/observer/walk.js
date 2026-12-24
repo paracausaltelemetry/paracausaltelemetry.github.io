@@ -1,8 +1,10 @@
 /*
- * The walk-through on an Observer attack page: who takes part, an arrow for
- * each step, and what that step leaves in the logs. The drawing is a list of
- * buttons, so it works with a keyboard and reads in order. Everything is built
- * from observer/content/attacks/.
+ * The drawings on an Observer page. The walk-through (attacks and services):
+ * who takes part, an arrow for each step, and what that step leaves in the
+ * logs. The inside of a file (artefacts): a sample whose parts can be opened
+ * one by one, and the record left when somebody reads it. They are made of
+ * buttons, so they work with a keyboard and read in order. Everything is built
+ * from observer/content/.
  */
 
 const el = (tag, className, text) => {
@@ -23,17 +25,41 @@ const icon = (paths) => {
 // "Domain controller" reads "domain controller" inside a sentence; "SQL server" stays as it is.
 const inside = (name) => /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
 
-const renderLog = ({ record, phrase, fields }, place, then) => {
+const button = (className, text, onClick) => {
+  const node = el("button", className, text);
+  node.type = "button";
+  node.addEventListener("click", onClick);
+  return node;
+};
+
+// Two views of the same records: an ordinary day, and the day somebody else is using it.
+const renderSwitch = (onChange) => {
+  const box = el("div", "walk-switch");
+  box.setAttribute("role", "group");
+  box.setAttribute("aria-label", "Which records to show");
+  const sides = ["A normal day", "Something is wrong"].map((label, side) => button("walk-side", label, () => set(side)));
+  const set = (side) => {
+    sides.forEach((node, place) => node.setAttribute("aria-pressed", String(place === side)));
+    onChange(side === 1);
+  };
+  sides.forEach((node, place) => node.setAttribute("aria-pressed", String(place === 0)));
+  box.append(...sides);
+  return box;
+};
+
+const renderLog = ({ record, phrase, fields }, place, then, wrong) => {
   const box = el("div", "walk-log");
   box.append(el("p", "walk-log-head", `${record}, ${phrase || `on the ${inside(place)}`}`));
   const list = el("dl");
-  for (const { name, value, why } of fields) {
-    const row = el("div", why ? "is-telling" : "");
+  for (const { name, value, odd, why } of fields) {
+    // A value with two sides only gives itself away on the wrong one.
+    const telling = why && (!odd || wrong);
+    const row = el("div", telling ? "is-telling" : "");
     // A long name such as requestParameters.userName breaks after a dot.
     const term = el("dt");
     name.split(/(?<=\.)/).forEach((part, index) => term.append(...(index ? [el("wbr"), part] : [part])));
-    row.append(term, el("dd", null, value));
-    if (why) row.append(el("dd", "walk-why", why));
+    row.append(term, el("dd", null, wrong && odd ? odd : value));
+    if (telling) row.append(el("dd", "walk-why", why));
     list.append(row);
   }
   box.append(list);
@@ -54,34 +80,30 @@ export function renderWalk({ places, steps }) {
   const list = el("ol", "walk-steps");
   const now = el("div", "walk-now");
   now.setAttribute("aria-live", "polite");
-  const back = el("button", "walk-button", "Back");
-  const next = el("button", "walk-button walk-next", "Next step");
-  back.type = next.type = "button";
   let at = 0;
+  let wrong = false;
 
   const rows = steps.map((step, index) => {
     const item = el("li");
-    const button = el("button", "walk-step");
-    button.type = "button";
+    const row = button("walk-step", null, () => show(index));
     const low = Math.min(step.from, step.to);
-    button.style.setProperty("--low", low);
-    button.style.setProperty("--span", Math.abs(step.to - step.from));
-    button.dataset.way = step.to === step.from ? "self" : step.to > step.from ? "right" : "left";
-    if (low === places.length - 1) button.classList.add("is-last");
+    row.style.setProperty("--low", low);
+    row.style.setProperty("--span", Math.abs(step.to - step.from));
+    row.dataset.way = step.to === step.from ? "self" : step.to > step.from ? "right" : "left";
+    if (low === places.length - 1) row.classList.add("is-last");
     const arrow = el("span", "walk-arrow");
     arrow.append(el("i"));
-    button.append(el("span", "walk-label", `${index + 1}. ${step.label}`), arrow);
+    row.append(el("span", "walk-label", `${index + 1}. ${step.label}`), arrow);
     if (step.log) {
       const mark = el("span", "walk-mark");
       mark.style.setProperty("--at", step.log.at);
       mark.append(el("span", "visually-hidden", "Leaves a record"));
-      if (step.log.at === step.to) button.dataset.mark = "end";
-      button.append(mark);
+      if (step.log.at === step.to) row.dataset.mark = "end";
+      row.append(mark);
     }
-    button.addEventListener("click", () => show(index));
-    item.append(button);
+    item.append(row);
     list.append(item);
-    return button;
+    return row;
   });
 
   const show = (index) => {
@@ -102,20 +124,69 @@ export function renderWalk({ places, steps }) {
       });
       parts.push(tries);
     }
-    if (step.log) parts.push(el("p", "walk-leaves", "What it leaves behind"), renderLog(step.log, places[step.log.at].name, step.then));
-    else parts.push(el("p", "walk-leaves", "What it leaves behind: nothing"), el("p", "walk-quiet", step.quiet));
+    if (step.log) parts.push(el("p", "walk-leaves", "What it leaves behind"), renderLog(step.log, places[step.log.at].name, step.then, wrong));
+    else parts.push(el("p", "walk-leaves", "What it leaves behind: nothing"), el("p", "walk-quiet", wrong && step.odd ? step.odd : step.quiet));
     now.replaceChildren(...parts);
     back.disabled = index === 0;
     next.disabled = index === steps.length - 1;
   };
-  back.addEventListener("click", () => { show(at - 1); if (back.disabled) next.focus(); });
-  next.addEventListener("click", () => { show(at + 1); if (next.disabled) back.focus(); });
+  const back = button("walk-button", "Back", () => { show(at - 1); if (back.disabled) next.focus(); });
+  const next = button("walk-button walk-next", "Next step", () => { show(at + 1); if (next.disabled) back.focus(); });
 
   const controls = el("div", "walk-controls");
   controls.append(back, next);
   if (steps.some((step) => step.log)) controls.append(el("p", "walk-key", "A record is left here"));
   stage.append(head, list, controls);
+  if (steps.some((step) => step.odd || step.log?.fields.some((field) => field.odd))) root.append(renderSwitch((side) => { wrong = side; show(at); }));
   root.append(stage, now);
   show(0);
+  return root;
+}
+
+export function renderInside({ title, lines, parts }) {
+  const root = el("div", "walk");
+  const sample = el("div", "walk-sample");
+  sample.setAttribute("role", "group");
+  sample.setAttribute("aria-label", title);
+  const marks = [];
+  for (const line of lines) {
+    const row = el("div", "walk-line");
+    for (const { part, text } of line) {
+      if (part == null) { row.append(el("span", null, text)); continue; }
+      const mark = button("walk-part", text, () => show(part));
+      mark.dataset.part = part;
+      marks.push(mark);
+      row.append(mark);
+    }
+    sample.append(row);
+  }
+  const now = el("div", "walk-note");
+  now.setAttribute("aria-live", "polite");
+  let at = 0;
+  const show = (part) => {
+    at = part;
+    for (const mark of marks) {
+      if (Number(mark.dataset.part) === part) mark.setAttribute("aria-current", "true"); else mark.removeAttribute("aria-current");
+    }
+    now.replaceChildren(el("p", "walk-count", `Part ${part + 1} of ${parts.length}`), el("p", "walk-leaves", parts[part].name), el("p", "walk-text", parts[part].text));
+    back.disabled = part === 0;
+    next.disabled = part === parts.length - 1;
+  };
+  const back = button("walk-button", "Back", () => { show(at - 1); if (back.disabled) next.focus(); });
+  const next = button("walk-button walk-next", "Next part", () => { show(at + 1); if (next.disabled) back.focus(); });
+  const controls = el("div", "walk-controls");
+  controls.append(back, next);
+  root.append(el("p", "walk-title", title), sample, now, controls);
+  show(0);
+  return root;
+}
+
+export function renderOpened(opened) {
+  const root = el("div", "walk");
+  const now = el("div", "walk-record");
+  now.setAttribute("aria-live", "polite");
+  const show = (wrong) => now.replaceChildren(renderLog(opened, "", opened.then, wrong));
+  root.append(renderSwitch(show), now);
+  show(false);
   return root;
 }

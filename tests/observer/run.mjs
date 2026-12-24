@@ -202,18 +202,21 @@ test("no Observer page shows raw link code", () => {
   for (const entry of full) assert(!/\]\(https?:/.test(JSON.stringify([entry.summary, entry.significance, entry.triage, entry.caveats, entry.stop])), `${entry.id}: has a markdown link in its text`);
 });
 
-test("every attack page with a walk-through says something of its own", () => {
-  const rewritten = full.filter((entry) => entry.walk);
-  assert(rewritten.length, "no attack page has a walk-through");
+test("every rewritten page says something of its own", () => {
+  const rewritten = full.filter((entry) => entry.walk || entry.inside);
+  for (const entry of full) {
+    if (entry.kind === "attack" || entry.kind === "service") assert(entry.walk, `${entry.id}: has no walk-through`);
+    if (entry.kind === "artefact") assert(entry.inside && entry.opened, `${entry.id}: does not show what is inside`);
+  }
   const seen = new Map();
   for (const entry of rewritten) {
-    for (const line of [entry.summary, entry.significance, entry.caveats, ...entry.triage, ...entry.stop, ...entry.walk.steps.map((step) => step.text)]) {
+    for (const line of [entry.summary, entry.significance, entry.caveats, ...entry.triage, ...entry.stop, ...(entry.walk?.steps || entry.inside.parts).map((part) => part.text)]) {
       const owner = seen.get(line);
       assert(!owner || owner === entry.id, `${entry.id} and ${owner} share "${line}"`);
       seen.set(line, entry.id);
     }
-    assert(!/[\u2013\u2014]/.test(JSON.stringify(entry.walk)), `${entry.id}: has a long dash`);
-    for (const step of entry.walk.steps) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && Boolean(step.log) !== Boolean(step.quiet), `${entry.id}: "${step.label}" is not finished`);
+    assert(!/[\u2013\u2014]/.test(JSON.stringify([entry.walk, entry.inside, entry.opened])), `${entry.id}: has a long dash`);
+    for (const step of entry.walk?.steps || []) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && Boolean(step.log) !== Boolean(step.quiet), `${entry.id}: "${step.label}" is not finished`);
   }
 });
 

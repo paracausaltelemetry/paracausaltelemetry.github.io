@@ -47,8 +47,8 @@ jobs:
         run: node scripts/update-profiles.mjs --check
       - name: Observer's port pages are current
         run: node scripts/build-ports.mjs --check
-      - name: Observer's attack pages match their source
-        run: node scripts/build-attacks.mjs --check
+      - name: Observer's attack, service and artefact pages match their source
+        run: node scripts/build-observer-pages.mjs --check
       - name: Observer search index is current
         run: node scripts/build-observer-index.mjs --check
       - name: Watchfloor's list of pages is current
@@ -159,7 +159,7 @@ jobs:
           server=$!
           trap 'kill $server' EXIT
           export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
-          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /writeups/htb/htb-reactor/ /observer/ "/observer/?id=attack-kerberoasting" /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
+          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /writeups/htb/htb-reactor/ /observer/ "/observer/?id=attack-kerberoasting" "/observer/?id=service-ssh" "/observer/?id=artefact-etc-shadow" /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
             npx --yes pa11y "http://127.0.0.1:8765$url"
           done
 

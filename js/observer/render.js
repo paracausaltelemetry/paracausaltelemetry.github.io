@@ -1,7 +1,7 @@
 import { createFacets } from "./facets.js?v=276fa973-1";
 import { search, suggest } from "./search.js?v=276fa973-1";
 import { highlightElement } from "../highlight.js?v=276fa973";
-import { renderWalk } from "./walk.js?v=ow1";
+import { renderInside, renderOpened, renderWalk } from "./walk.js?v=ow2";
 
 const KIND_LABEL = {
   event: "Event", sysmon: "Sysmon", registry: "Registry", artifact: "Artefact", technique: "ATT&CK",
@@ -34,6 +34,7 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
   const detail = el("div", "observer-detail-pane");
   detail.id = "observer-detail";
   detail.setAttribute("aria-live", "polite");
+  detail.setAttribute("role", "group");
   detail.setAttribute("aria-label", "Selected reference");
   const facets = createFacets({
     groups: [
@@ -259,8 +260,10 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     card.append(head, section("What it is", el("p", null, entry.summary)));
     const where = entry.locationGuide?.items?.length ? section("Where to look", renderLocationGuide(entry.locationGuide)) : "";
     if (entry.walk) card.append(section("How it works, step by step", renderWalk(entry.walk)));
+    else if (entry.inside) card.append(section("What is inside", renderInside(entry.inside)));
     else card.append(where);
     if (entry.significance) card.append(section("Why it matters", el("p", null, entry.significance)));
+    if (entry.opened) card.append(section("What is recorded when somebody opens it", renderOpened(entry.opened)));
     const detection = entry.detection || {};
     const detail = el("dl", "observer-detail");
     for (const [label, value] of [["Channel", detection.channel], ["Provider", detection.provider], ["Event ID", detection.eventId], ["Telemetry / audit", detection.telemetry]]) {
@@ -276,8 +279,8 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     if (entry.examples?.length) { const wrap = el("div", "observer-examples"); for (const example of entry.examples) wrap.append(renderExample(example)); card.append(section("Queries and commands", wrap)); }
     if (Array.isArray(entry.caveats)) card.append(section("Easy mistakes", renderList("ul", "observer-triage", entry.caveats)));
     else if (entry.caveats) card.append(section("What is normal", el("p", null, entry.caveats)));
-    if (entry.stop?.length) card.append(section("How to stop it", renderList("ul", "observer-triage", entry.stop)));
-    if (entry.walk) card.append(where);
+    if (entry.stop?.length) card.append(section(entry.kind === "attack" ? "How to stop it" : "How to keep it safe", renderList("ul", "observer-triage", entry.stop)));
+    if (entry.walk || entry.inside) card.append(where);
     if (entry.articleUrl || entry.topicUrl) {
       const link = el("a", "action primary", "Read the full article");
       link.href = entry.articleUrl || entry.topicUrl;

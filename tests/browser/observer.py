@@ -1,4 +1,4 @@
-"""Browser journeys for Observer's attack walk-throughs."""
+"""Browser journeys for the drawings on Observer's pages."""
 import os
 
 from playwright.sync_api import Browser, expect, sync_playwright
@@ -42,9 +42,50 @@ def walk(browser: Browser, width: int, height: int) -> None:
     page.context.close()
 
 
+def switch(browser: Browser, width: int, height: int) -> None:
+    page = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce").new_page()
+    problems: list[str] = []
+    page.on("pageerror", lambda error: problems.append(str(error)))
+
+    # A service shows an ordinary connection, and the same records when something is wrong.
+    page.goto(f"{BASE}/observer/?id=service-ssh", wait_until="load")
+    usual, wrong = page.get_by_role("button", name="A normal day"), page.get_by_role("button", name="Something is wrong")
+    expect(usual).to_have_attribute("aria-pressed", "true")
+    page.locator(".walk-step").nth(2).click()
+    expect(page.locator(".walk-log")).to_contain_text("Accepted publickey")
+    expect(page.locator(".walk-log .is-telling")).to_have_count(0)
+    wrong.click()
+    expect(wrong).to_be_focused()
+    expect(page.locator(".walk-count")).to_have_text("Step 3 of 4")
+    expect(page.locator(".walk-log")).to_contain_text("Accepted password")
+    expect(page.locator(".walk-log .is-telling")).to_have_count(1)
+    page.locator(".walk-step").nth(1).click()
+    expect(page.locator(".walk-quiet")).to_contain_text("the key has changed")
+
+    # An artefact opens part by part, and shows who read it.
+    page.goto(f"{BASE}/observer/?id=artefact-etc-shadow", wait_until="load")
+    parts = page.locator(".walk-part")
+    expect(parts).to_have_count(8)
+    for index in range(8):
+        size = parts.nth(index).bounding_box()
+        assert size["width"] >= 24 and size["height"] >= 24, (width, "a part is too small to tap", index, size)
+    parts.nth(5).click()
+    expect(page.locator(".walk-count")).to_have_text("Part 6 of 8")
+    page.locator(".walk-next").click()
+    page.locator(".walk-next").click()
+    expect(page.locator(".walk-next")).to_be_disabled()
+    expect(parts.nth(7)).to_have_attribute("aria-current", "true")
+    page.get_by_role("button", name="Something is wrong").click()
+    expect(page.locator(".walk-log .is-telling")).to_have_count(2)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "the page scrolls sideways")
+    assert problems == [], (width, problems)
+    page.context.close()
+
+
 with sync_playwright() as playwright:
     chromium = playwright.chromium.launch()
     for size in ((1366, 900), (390, 844)):
         walk(chromium, *size)
+        switch(chromium, *size)
     chromium.close()
-print("observer: walk ok")
+print("observer: walk and switch ok")

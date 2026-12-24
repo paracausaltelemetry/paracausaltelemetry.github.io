@@ -5632,19 +5632,26 @@
         "certificate enrolment"
       ],
       "keywords": [
-        "active-directory-certificate-services",
+        "active directory certificate services",
         "identity",
         "80",
         "135",
         "443",
         "445",
-        "49152-65535"
+        "49152-65535",
+        "ad cs",
+        "adcs",
+        "pki",
+        "certificate authority",
+        "enrolment",
+        "esc1",
+        "esc8"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "Active Directory Certificate Services issues and manages certificates used for user, device and service authentication inside a Windows public key infrastructure.",
+      "summary": "This is a company's own office for digital identity cards. It signs certificates for websites, Wi-Fi, encrypted mail, and for people signing in.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -5654,10 +5661,15 @@
           "445",
           "49152-65535"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1649",
+          "T1557.001"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "certutil -template",
+          "certutil -view -restrict \"Disposition=20\"",
+          "Security log, events 4886 to 4888"
         ],
         "implementations": []
       },
@@ -5685,24 +5697,35 @@
         "federation service"
       ],
       "keywords": [
-        "active-directory-federation-services",
+        "active directory federation services",
         "identity",
-        "443"
+        "443",
+        "ad fs",
+        "adfs",
+        "single sign-on",
+        "ws-federation",
+        "claims"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "Active Directory Federation Services acts as a security token service for federated sign-in and claims-based application access.",
+      "summary": "AD FS lets people use their company password for websites that are run by somebody else, without giving that password to the website.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "443"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1606.002",
+          "T1556.007"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "Security log, source \"AD FS Auditing\"",
+          "Applications and Services Logs, AD FS, Admin",
+          "Get-AdfsCertificate -CertificateType Token-Signing",
+          "Get-AdfsRelyingPartyTrust"
         ],
         "implementations": []
       },
@@ -5727,22 +5750,30 @@
       "keywords": [
         "active directory web services",
         "identity",
-        "9389"
+        "9389",
+        "adws",
+        "get-aduser",
+        "soaphound",
+        "soapy"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "Active Directory Web Services exposes Active Directory management functions to modern administrative tools.",
+      "summary": "This is a second door to Active Directory, made for administrators. PowerShell commands such as Get-ADUser go through it, and so does the Administrative Center.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "9389"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1087.002",
+          "T1018"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "Get-Service ADWS",
+          "%SystemRoot%\\ADWS\\Microsoft.ActiveDirectory.WebServices.exe.config"
         ],
         "implementations": []
       },
@@ -5767,13 +5798,18 @@
         "messaging",
         "5671",
         "5672",
-        "15672"
+        "15672",
+        "rabbitmq",
+        "amqp 0-9-1",
+        "message queue",
+        "broker",
+        "guest account"
       ],
       "categories": [
         "services",
         "messaging"
       ],
-      "summary": "AMQP/RabbitMQ moves queued messages between producers, brokers and consumers.",
+      "summary": "RabbitMQ is a post office for programs. One leaves a message, such as \"send this invoice\", and another collects it when it is ready.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -5781,10 +5817,17 @@
           "5672",
           "15672"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213",
+          "T1078.001",
+          "T1565.002",
+          "T1110"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/var/log/rabbitmq/",
+          "sudo rabbitmqctl list_users",
+          "sudo rabbitmqctl list_connections user peer_host state"
         ],
         "implementations": []
       },
@@ -5811,24 +5854,34 @@
         "CQL"
       ],
       "keywords": [
-        "apache-cassandra",
+        "apache cassandra",
         "databases",
-        "9042"
+        "9042",
+        "cql",
+        "cqlsh",
+        "wide-column database",
+        "jmx 7199"
       ],
       "categories": [
         "services",
         "databases"
       ],
-      "summary": "Apache Cassandra provides a distributed wide-column database designed for resilient multi-node storage.",
+      "summary": "Cassandra spreads one database over many servers, so that it keeps working when some of them fail. It is used for messages, events and readings that never stop coming.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "9042"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213.006",
+          "T1110",
+          "T1078.001"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/etc/cassandra/cassandra.yaml",
+          "nodetool status",
+          "audit_logging_options in cassandra.yaml"
         ],
         "implementations": []
       },
@@ -5855,25 +5908,35 @@
         "Kafka broker"
       ],
       "keywords": [
-        "apache-kafka",
+        "apache kafka",
         "messaging",
-        "9092"
+        "9092",
+        "kafka",
+        "event streaming",
+        "topic",
+        "consumer group"
       ],
       "categories": [
         "services",
         "messaging"
       ],
-      "summary": "Apache Kafka moves durable event streams between producers, brokers and consumers.",
+      "summary": "Kafka is a diary that many programs write in and many read from: clicks, payments, readings, one after another and in order.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "9092"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213",
+          "T1565.001",
+          "T1190"
+        ],
         "paths": [
           "/etc/kafka/server.properties",
-          "log.dirs from server.properties"
+          "kafka-consumer-groups.sh --bootstrap-server localhost:9092 --list",
+          "kafka-acls.sh --bootstrap-server localhost:9092 --list",
+          "The folders in log.dirs"
         ],
         "implementations": []
       },
@@ -5900,17 +5963,19 @@
         "ZK"
       ],
       "keywords": [
-        "apache-zookeeper",
+        "apache zookeeper",
         "coordination",
         "2181",
         "2888",
-        "3888"
+        "3888",
+        "zookeeper",
+        "znode"
       ],
       "categories": [
         "services",
         "coordination"
       ],
-      "summary": "Apache ZooKeeper coordinates distributed applications through shared configuration, naming and leader election.",
+      "summary": "ZooKeeper is the shared notebook of a group of servers. It holds who is in charge, who is alive, and settings that all of them must agree on.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -5918,11 +5983,16 @@
           "2888",
           "3888"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1552",
+          "T1565.001",
+          "T1046"
+        ],
         "paths": [
           "/etc/zookeeper/zoo.cfg",
-          "dataDir from zoo.cfg"
+          "zkCli.sh -server 127.0.0.1:2181",
+          "audit.enable=true in zoo.cfg"
         ],
         "implementations": []
       },
@@ -5947,24 +6017,34 @@
         "IMDSv2"
       ],
       "keywords": [
-        "aws-ec2-instance-metadata-service",
+        "aws ec2 instance metadata service",
         "cloud platform",
-        "80"
+        "80",
+        "imds",
+        "imdsv2",
+        "aws imds",
+        "169.254.169.254",
+        "instance profile"
       ],
       "categories": [
         "services",
         "cloud-platform"
       ],
-      "summary": "AWS EC2 Instance Metadata Service provides an EC2 workload with instance metadata, user data and temporary role credentials through a link-local endpoint.",
+      "summary": "Every server in Amazon's cloud can ask 169.254.169.254 about itself: its name, its region, and a set of temporary keys for whatever it is allowed to do.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "80"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1552.005",
+          "T1078.004"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "aws ec2 describe-instances --query \"Reservations[].Instances[].[InstanceId,MetadataOptions.HttpTokens]\"",
+          "aws ec2 modify-instance-metadata-options --instance-id i-0abc1234567890def --http-tokens required",
+          "userIdentity.sessionContext.ec2RoleDelivery"
         ],
         "implementations": []
       },
@@ -5988,24 +6068,32 @@
         "169.254.169.254"
       ],
       "keywords": [
-        "azure-instance-metadata-service",
+        "azure instance metadata service",
         "cloud platform",
-        "80"
+        "80",
+        "azure imds",
+        "managed identity",
+        "169.254.169.254"
       ],
       "categories": [
         "services",
         "cloud-platform"
       ],
-      "summary": "Azure Instance Metadata Service provides Azure virtual machines with instance metadata and managed-identity token access through a link-local endpoint.",
+      "summary": "A server in Azure can be given an identity of its own, with no password to look after. It collects a token for that identity from an address that only it can reach.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "80"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1552.005",
+          "T1078.004"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "curl -s -H Metadata:true --noproxy '*' 'http://169.254.169.254/metadata/instance?api-version=2025-04-07'",
+          "az vm identity show -g shop-rg -n vm-shop-01",
+          "az role assignment list --assignee <id> --all"
         ],
         "implementations": []
       },
@@ -6029,22 +6117,32 @@
       "keywords": [
         "bacnet/ip",
         "ot and ics",
-        "47808"
+        "47808",
+        "bacnet",
+        "building automation",
+        "hvac",
+        "bms"
       ],
       "categories": [
         "services",
         "ot-and-ics"
       ],
-      "summary": "BACnet/IP connects building automation controllers, sensors and management systems.",
+      "summary": "BACnet runs buildings: heating, cooling, lights, lifts and fire dampers. One program sees them all, whoever made them.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "47808"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T0846",
+          "T0836",
+          "T0861",
+          "T0816"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "bacapp",
+          "The audit or activity list of the building software"
         ],
         "implementations": []
       },
@@ -6067,22 +6165,32 @@
       "keywords": [
         "bgp",
         "routing",
-        "179"
+        "179",
+        "border gateway protocol",
+        "autonomous system",
+        "asn",
+        "rpki",
+        "route"
       ],
       "categories": [
         "services",
         "routing"
       ],
-      "summary": "BGP exchanges reachable network prefixes and path attributes between routing domains.",
+      "summary": "BGP is how the big networks of the internet tell each other which addresses can be reached through them. It is what holds the internet together.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "179"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1557",
+          "T1583",
+          "T1584"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "show bgp summary",
+          "show bgp ipv4 unicast neighbors 192.0.2.1 advertised-routes"
         ],
         "implementations": []
       },
@@ -6115,13 +6223,16 @@
         "8301",
         "8302",
         "8500",
-        "8600"
+        "8600",
+        "hashicorp consul",
+        "service mesh",
+        "gossip"
       ],
       "categories": [
         "services",
         "service-discovery"
       ],
-      "summary": "Consul provides service discovery, health information, key-value data and service-mesh control functions.",
+      "summary": "Consul is a phone book for servers. Programs sign themselves in, and others ask where to find them.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -6131,11 +6242,18 @@
           "8500",
           "8600"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1552",
+          "T1059",
+          "T1046",
+          "T1190"
+        ],
         "paths": [
           "/etc/consul.d/",
-          "/opt/consul/"
+          "/opt/consul/",
+          "consul members",
+          "consul kv get -recurse"
         ],
         "implementations": []
       },
@@ -6162,23 +6280,34 @@
         "containerd.sock"
       ],
       "keywords": [
-        "containerd-and-cri",
-        "containers"
+        "containerd and the container runtime interface",
+        "containers",
+        "containerd",
+        "cri-o",
+        "crictl",
+        "ctr",
+        "runc",
+        "container runtime"
       ],
       "categories": [
         "services",
         "containers"
       ],
-      "summary": "containerd and the Container Runtime Interface manages container images, snapshots and runtime tasks for higher-level orchestrators such as Kubernetes.",
+      "summary": "containerd is the part that really starts containers. Kubernetes tells it what to do through a fixed set of requests, the Container Runtime Interface, and never touches the containers itself.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1610",
+          "T1609",
+          "T1611"
+        ],
         "paths": [
           "/run/containerd/containerd.sock",
           "/etc/containerd/config.toml",
-          "/var/lib/containerd/"
+          "/var/lib/containerd/",
+          "sudo crictl ps -a"
         ],
         "implementations": []
       },
@@ -6204,13 +6333,18 @@
         "67",
         "68",
         "546",
-        "547"
+        "547",
+        "dynamic host configuration protocol",
+        "lease",
+        "dhcpv6",
+        "dhcpd",
+        "kea"
       ],
       "categories": [
         "services",
         "core-network"
       ],
-      "summary": "DHCP leases addressing, gateway and name-service configuration to clients.",
+      "summary": "DHCP gives each device an address when it joins the network, and tells it which router and DNS server to use.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -6219,12 +6353,15 @@
           "546",
           "547"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1557.003",
+          "T1557"
+        ],
         "paths": [
-          "/etc/dhcp/dhcpd.conf",
-          "/var/lib/dhcp/dhcpd.leases",
-          "%SystemRoot%\\System32\\dhcp"
+          "%SystemRoot%\\System32\\dhcp",
+          "/var/lib/dhcp/dhcpd.leases or /var/lib/kea/kea-leases4.csv",
+          "ipconfig /all"
         ],
         "implementations": []
       },
@@ -6248,22 +6385,32 @@
       "keywords": [
         "dnp3",
         "ot and ics",
-        "20000"
+        "20000",
+        "scada",
+        "outstation",
+        "rtu",
+        "ieee 1815"
       ],
       "categories": [
         "services",
         "ot-and-ics"
       ],
-      "summary": "DNP3 carries telemetry and control messages in utility and industrial environments.",
+      "summary": "DNP3 connects a control room with small stations far away: electricity substations, water pumps, gas valves. It is common in North America and Australia.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "20000"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1692.001",
+          "T1692.002",
+          "T0816",
+          "T0814"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "dnp3.al.func",
+          "Its own event list"
         ],
         "implementations": []
       },
@@ -6286,24 +6433,35 @@
       "keywords": [
         "dns",
         "core network",
-        "53"
+        "53",
+        "domain name system",
+        "name resolution",
+        "bind",
+        "resolver",
+        "nxdomain"
       ],
       "categories": [
         "services",
         "core-network"
       ],
-      "summary": "DNS resolves names to records and helps clients locate systems and services.",
+      "summary": "DNS turns a name, such as example.com, into the address that a computer needs. Almost everything you do online starts with one of these questions.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "53"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1071.004",
+          "T1572",
+          "T1557",
+          "T1584.002"
+        ],
         "paths": [
+          "Get-DnsClientCache",
           "/etc/resolv.conf",
-          "/etc/bind/ or /etc/named.conf",
-          "%SystemRoot%\\System32\\DNS"
+          "%SystemRoot%\\System32\\dns",
+          "/etc/bind/ or /etc/named.conf"
         ],
         "implementations": []
       },
@@ -6329,25 +6487,35 @@
         "docker engine api",
         "containers",
         "2375",
-        "2376"
+        "2376",
+        "docker",
+        "dockerd",
+        "docker.sock",
+        "moby"
       ],
       "categories": [
         "services",
         "containers"
       ],
-      "summary": "Docker Engine API controls Docker hosts, containers, images and volumes through an HTTP API.",
+      "summary": "When you type a docker command, it only passes your words to a service that does the work. This is how you talk to that service.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "2375",
           "2376"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1610",
+          "T1609",
+          "T1611",
+          "T1496.001"
+        ],
         "paths": [
           "/var/run/docker.sock",
           "/etc/docker/daemon.json",
-          "\\\\.\\pipe\\docker_engine"
+          "\\\\.\\pipe\\docker_engine",
+          "docker events --since 24h"
         ],
         "implementations": []
       },
@@ -6375,27 +6543,37 @@
         "distribution registry"
       ],
       "keywords": [
-        "docker-registry",
+        "docker registry",
         "containers",
         "443",
-        "5000"
+        "5000",
+        "container registry",
+        "distribution",
+        "harbor",
+        "image repository"
       ],
       "categories": [
         "services",
         "containers"
       ],
-      "summary": "Docker Registry stores and distributes container image manifests and layers.",
+      "summary": "A registry stores container images, ready to be fetched and run. Think of an app store for your own servers.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "443",
           "5000"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1525",
+          "T1204.003",
+          "T1552.001",
+          "T1213"
+        ],
         "paths": [
+          "/etc/distribution/config.yml",
           "/var/lib/registry/",
-          "/etc/distribution/config.yml"
+          "curl -s https://registry.corp.example/v2/_catalog"
         ],
         "implementations": []
       },
@@ -6422,17 +6600,21 @@
         "Docker orchestration"
       ],
       "keywords": [
-        "docker-swarm",
+        "docker swarm",
         "containers",
         "2377",
         "4789",
-        "7946"
+        "7946",
+        "swarm mode",
+        "overlay network",
+        "vxlan",
+        "join token"
       ],
       "categories": [
         "services",
         "containers"
       ],
-      "summary": "Docker Swarm coordinates Docker nodes, services and overlay networks as a clustered orchestration platform.",
+      "summary": "Swarm joins several Docker machines, so that they act as one. It is a smaller, simpler cousin of Kubernetes.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -6440,10 +6622,16 @@
           "4789",
           "7946"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1610",
+          "T1552.007",
+          "T1609"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "docker node ls",
+          "docker service ls",
+          "docker swarm join-token --rotate worker"
         ],
         "implementations": []
       },
@@ -6469,25 +6657,35 @@
         "elasticsearch",
         "search and data",
         "9200",
-        "9300"
+        "9300",
+        "elastic",
+        "elk",
+        "opensearch",
+        "kibana",
+        "search engine"
       ],
       "categories": [
         "services",
         "search-and-data"
       ],
-      "summary": "Elasticsearch provides search APIs and cluster transport for indexed data.",
+      "summary": "Elasticsearch searches huge piles of text in an instant. Many companies keep their logs in it, and many websites use it for their search box.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "9200",
           "9300"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213.006",
+          "T1190",
+          "T1485"
+        ],
         "paths": [
           "/etc/elasticsearch/elasticsearch.yml",
+          "/var/log/elasticsearch/",
           "/var/lib/elasticsearch/",
-          "/var/log/elasticsearch/"
+          "GET /_cat/indices?v"
         ],
         "implementations": []
       },
@@ -6511,23 +6709,35 @@
         "encrypted dns",
         "name resolution",
         "443",
-        "853"
+        "853",
+        "doh",
+        "dns over https",
+        "dot",
+        "dns over tls",
+        "doq",
+        "dns over quic"
       ],
       "categories": [
         "services",
         "name-resolution"
       ],
-      "summary": "Encrypted DNS protects DNS queries using DNS over HTTPS, DNS over TLS or related encrypted transports.",
+      "summary": "These are the same questions as ordinary DNS, put inside an encrypted connection. Nobody on the way can read or change them.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "443",
           "853"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1071.004",
+          "T1573",
+          "T1572"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "edge://policy, \"DnsOverHttpsMode\"",
+          "about:policies, \"DNSOverHTTPS\"",
+          "netsh dns show encryption"
         ],
         "implementations": []
       },
@@ -6553,24 +6763,32 @@
         "etcd",
         "containers",
         "2379",
-        "2380"
+        "2380",
+        "etcdctl",
+        "kubernetes datastore",
+        "key-value store"
       ],
       "categories": [
         "services",
         "containers"
       ],
-      "summary": "etcd stores Kubernetes and distributed-system state as a consistent key-value database.",
+      "summary": "etcd is the memory of a Kubernetes cluster. Everything the cluster knows is in it, every Secret included.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "2379",
           "2380"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1552.007",
+          "T1613",
+          "T1565.001"
+        ],
         "paths": [
+          "/etc/kubernetes/manifests/etcd.yaml",
           "/var/lib/etcd/",
-          "/etc/kubernetes/manifests/etcd.yaml"
+          "/etc/kubernetes/pki/etcd/"
         ],
         "implementations": []
       },
@@ -6595,23 +6813,35 @@
         "ethernet/ip",
         "ot and ics",
         "2222",
-        "44818"
+        "44818",
+        "cip",
+        "rockwell",
+        "allen-bradley",
+        "studio 5000",
+        "controllogix"
       ],
       "categories": [
         "services",
         "ot-and-ics"
       ],
-      "summary": "EtherNet/IP carries Common Industrial Protocol messaging for controllers, I/O and engineering systems.",
+      "summary": "EtherNet/IP links Rockwell and Allen-Bradley controllers with their drives, screens and software. The \"IP\" stands for Industrial Protocol, not for an internet address.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "2222",
           "44818"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T0843",
+          "T0858",
+          "T0888",
+          "T0836"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "The controller log, in Studio 5000",
+          "Files ending in .ACD",
+          "enip or cip"
         ],
         "implementations": []
       },
@@ -6635,23 +6865,34 @@
         "ftp",
         "file transfer",
         "20",
-        "21"
+        "21",
+        "file transfer protocol",
+        "vsftpd",
+        "proftpd",
+        "anonymous ftp"
       ],
       "categories": [
         "services",
         "file-transfer"
       ],
-      "summary": "FTP transfers files using separate control and data connections.",
+      "summary": "FTP is one of the oldest ways to move files between computers. It uses one connection for orders, and another for each file.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "20",
           "21"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1048.003",
+          "T1071.002",
+          "T1040",
+          "T1110"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/etc/vsftpd.conf",
+          "/var/log/vsftpd.log or /var/log/xferlog",
+          "%SystemDrive%\\inetpub\\logs\\LogFiles\\FTPSVC1"
         ],
         "implementations": []
       },
@@ -6675,23 +6916,32 @@
         "ftps",
         "file transfer",
         "989",
-        "990"
+        "990",
+        "ftp over tls",
+        "ftp over ssl",
+        "managed file transfer",
+        "moveit"
       ],
       "categories": [
         "services",
         "file-transfer"
       ],
-      "summary": "FTPS adds TLS protection to FTP control and data channels.",
+      "summary": "FTPS is FTP inside TLS, the same encryption that websites use. It is not SFTP, which is a part of SSH and has nothing to do with FTP.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "989",
           "990"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1048.002",
+          "T1190",
+          "T1657"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "ssl_enable=YES in /etc/vsftpd.conf",
+          "openssl s_client -connect files.example.com:21 -starttls ftp"
         ],
         "implementations": []
       },
@@ -6716,22 +6966,31 @@
       "keywords": [
         "git protocol",
         "developer services",
-        "9418"
+        "9418",
+        "git daemon",
+        "git://",
+        "code repository"
       ],
       "categories": [
         "services",
         "developer-services"
       ],
-      "summary": "Git protocol serves Git repositories using the native unauthenticated transport.",
+      "summary": "This is Git's own way of handing out code: fast, simple, and with no sign-in and no encryption at all.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "9418"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213.003",
+          "T1552.001",
+          "T1195.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "ss -tlnp 'sport = :9418'",
+          "find / -name git-daemon-export-ok",
+          "git config --get-regexp 'remote.*url'"
         ],
         "implementations": []
       },
@@ -6757,23 +7016,29 @@
         "global catalog",
         "identity",
         "3268",
-        "3269"
+        "3269",
+        "gc",
+        "forest search"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "Global Catalog answers forest-wide Active Directory searches using a partial attribute set.",
+      "summary": "The global catalog is a short index of everything in a group of Windows domains, called a forest. It knows each person and computer, but only a few facts about each.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "3268",
           "3269"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1087.002",
+          "T1482"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "nltest /dsgetdc:corp.example /GC",
+          "Get-ADForest, then GlobalCatalogs"
         ],
         "implementations": []
       },
@@ -6797,24 +7062,33 @@
         "metadata.google.internal"
       ],
       "keywords": [
-        "google-cloud-metadata-server",
+        "google cloud metadata server",
         "cloud platform",
-        "80"
+        "80",
+        "gce metadata",
+        "metadata.google.internal",
+        "169.254.169.254",
+        "default service account"
       ],
       "categories": [
         "services",
         "cloud-platform"
       ],
-      "summary": "Google Cloud metadata server provides Compute Engine workloads with instance data and service-account access tokens.",
+      "summary": "Google's servers ask metadata.google.internal who they are and what to run when they start. It also gives out tokens for the server's own account.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "80"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1552.005",
+          "T1078.004"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "gcloud compute instances describe shop-01 --zone europe-west2-a",
+          "gcloud compute project-info describe",
+          "curl -s -H 'Metadata-Flavor: Google' 'http://metadata.google.internal/computeMetadata/v1/?recursive=true'"
         ],
         "implementations": []
       },
@@ -6839,28 +7113,37 @@
         "Vault API"
       ],
       "keywords": [
-        "hashicorp-vault",
+        "hashicorp vault",
         "secrets management",
         "8200",
-        "8201"
+        "8201",
+        "vault",
+        "openbao",
+        "unseal",
+        "root token"
       ],
       "categories": [
         "services",
         "secrets-management"
       ],
-      "summary": "HashiCorp Vault brokers secrets, encryption operations and short-lived credentials under centrally managed policy.",
+      "summary": "Vault is a safe for passwords and keys. Programs prove who they are, get a token, and use it to fetch the one secret they need.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "8200",
           "8201"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1555",
+          "T1552",
+          "T1528"
+        ],
         "paths": [
           "/etc/vault.d/vault.hcl",
           "/opt/vault/data/",
-          "Configured sink path"
+          "vault audit list -detailed",
+          "~/.vault-token"
         ],
         "implementations": []
       },
@@ -6886,23 +7169,35 @@
         "http proxy",
         "web",
         "3128",
-        "8080"
+        "8080",
+        "squid",
+        "forward proxy",
+        "web gateway",
+        "connect",
+        "socks",
+        "wpad"
       ],
       "categories": [
         "services",
         "web"
       ],
-      "summary": "HTTP proxy relays web requests for filtering, caching, inspection or controlled egress.",
+      "summary": "A proxy fetches web pages on other people's behalf. Companies send everybody through one, to see and control what goes in and out.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "3128",
           "8080"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1090",
+          "T1071.001",
+          "T1567"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/etc/squid/squid.conf",
+          "/var/log/squid/access.log",
+          "netsh winhttp show proxy"
         ],
         "implementations": []
       },
@@ -6928,26 +7223,38 @@
         "http",
         "web",
         "80",
-        "8080"
+        "8080",
+        "web server",
+        "apache",
+        "nginx",
+        "iis",
+        "http/1.1",
+        "http/2",
+        "access log"
       ],
       "categories": [
         "services",
         "web"
       ],
-      "summary": "HTTP carries web requests, API calls and application responses.",
+      "summary": "HTTP is how a browser asks a web server for a page, and how most programs talk to each other. One question, one answer.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "80",
           "8080"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1190",
+          "T1071.001",
+          "T1505.003",
+          "T1040"
+        ],
         "paths": [
           "/var/www/html",
-          "/etc/apache2/sites-available/",
-          "/etc/nginx/nginx.conf",
-          "%SystemDrive%\\inetpub\\wwwroot"
+          "%SystemDrive%\\inetpub\\wwwroot",
+          "/var/log/nginx/access.log or /var/log/apache2/access.log",
+          "/etc/nginx/nginx.conf or /etc/apache2/sites-available/"
         ],
         "implementations": []
       },
@@ -6972,24 +7279,37 @@
       "keywords": [
         "https/tls",
         "web",
-        "443"
+        "443",
+        "tls",
+        "ssl",
+        "certificate",
+        "sni",
+        "hsts",
+        "ja4",
+        "quic",
+        "http/3"
       ],
       "categories": [
         "services",
         "web"
       ],
-      "summary": "HTTPS/TLS protects web and application traffic with TLS, commonly using HTTP over TCP or QUIC.",
+      "summary": "HTTPS is the web inside an encrypted tunnel, called TLS. The website shows a certificate to prove its name, and nobody in between can read what follows.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "443"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1573.002",
+          "T1071.001",
+          "T1557",
+          "T1588.004"
+        ],
         "paths": [
-          "/etc/apache2/sites-available/",
-          "/etc/nginx/nginx.conf",
-          "Cert:\\LocalMachine\\My"
+          "openssl s_client -connect www.example.com:443 -servername www.example.com",
+          "Cert:\\LocalMachine\\My",
+          "The ssl_certificate_key line in /etc/nginx/"
         ],
         "implementations": []
       },
@@ -7013,22 +7333,31 @@
       "keywords": [
         "iec 60870-5-104",
         "ot and ics",
-        "2404"
+        "2404",
+        "iec 104",
+        "iec-104",
+        "telecontrol",
+        "industroyer"
       ],
       "categories": [
         "services",
         "ot-and-ics"
       ],
-      "summary": "IEC 60870-5-104 carries telecontrol messages between control centres and substations over IP.",
+      "summary": "IEC 104 does for Europe and much of Asia what DNP3 does elsewhere: it lets a power company's control room see and switch its substations.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "2404"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1692.001",
+          "T0831",
+          "T0846"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "iec60870_asdu.typeid",
+          "The gateway's own event list"
         ],
         "implementations": []
       },
@@ -7052,23 +7381,36 @@
         "ike/ipsec",
         "encrypted tunnels",
         "500",
-        "4500"
+        "4500",
+        "ipsec",
+        "ikev2",
+        "ikev1",
+        "esp",
+        "nat-t",
+        "site-to-site vpn",
+        "strongswan"
       ],
       "categories": [
         "services",
         "encrypted-tunnels"
       ],
-      "summary": "IKE/IPsec negotiates keys and protects IP traffic with authenticated tunnels.",
+      "summary": "IPsec joins two networks over the internet, so that an office and a data centre behave as if a cable ran between them. IKE is the conversation at the start, where the two ends agree on keys.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "500",
           "4500"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1133",
+          "T1572",
+          "T1110.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "ip xfrm state",
+          "swanctl --list-sas",
+          "Get-VpnConnection"
         ],
         "implementations": []
       },
@@ -7094,23 +7436,33 @@
         "imap",
         "email",
         "143",
-        "993"
+        "993",
+        "imaps",
+        "mailbox",
+        "dovecot",
+        "email client"
       ],
       "categories": [
         "services",
         "email"
       ],
-      "summary": "IMAP synchronises mailbox folders and messages between clients and servers.",
+      "summary": "IMAP lets a mail program read a mailbox that stays on the server, so your phone and laptop show the same messages.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "143",
           "993"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1114.002",
+          "T1110.003",
+          "T1078"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "journalctl -u dovecot",
+          "doveconf ssl disable_plaintext_auth",
+          "Get-CASMailbox -ResultSize Unlimited"
         ],
         "implementations": []
       },
@@ -7137,24 +7489,36 @@
         "baseboard management controller"
       ],
       "keywords": [
-        "ipmi-rmcp",
+        "ipmi and rmcp",
         "infrastructure management",
-        "623"
+        "623",
+        "bmc",
+        "ilo",
+        "idrac",
+        "baseboard management controller",
+        "redfish",
+        "ipmitool"
       ],
       "categories": [
         "services",
         "infrastructure-management"
       ],
-      "summary": "IPMI and RMCP provides out-of-band hardware monitoring and management through a baseboard management controller.",
+      "summary": "Most servers have a second, tiny computer inside, which works even when the server is switched off. IPMI is how you talk to it, to turn the power on, watch the screen or install a system.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "623"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1078.001",
+          "T1110.002",
+          "T1542"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "ipmitool user list 1",
+          "ipmitool lan print 1",
+          "ipmitool sel list"
         ],
         "implementations": []
       },
@@ -7177,22 +7541,32 @@
       "keywords": [
         "iscsi",
         "file and storage",
-        "3260"
+        "3260",
+        "san",
+        "storage network",
+        "iqn",
+        "block storage"
       ],
       "categories": [
         "services",
         "file-and-storage"
       ],
-      "summary": "iSCSI carries block-storage commands across IP networks.",
+      "summary": "iSCSI plugs a server into a disk that is somewhere else on the network. To the server it looks like a drive inside its own case.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "3260"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1039",
+          "T1005",
+          "T1486"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "sudo iscsiadm -m session -P 3",
+          "/etc/iscsi/iscsid.conf",
+          "Get-IscsiSession"
         ],
         "implementations": []
       },
@@ -7218,25 +7592,39 @@
         "kerberos",
         "identity",
         "88",
-        "464"
+        "464",
+        "tgt",
+        "tgs",
+        "kdc",
+        "krbtgt",
+        "ticket granting ticket",
+        "spn",
+        "service principal name",
+        "klist"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "Kerberos issues time-limited tickets for authenticated access to services.",
+      "summary": "Kerberos is how computers in a Windows domain sign in to each other. You prove who you are once, then show tickets in place of your password.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "88",
           "464"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1558",
+          "T1558.003",
+          "T1558.004",
+          "T1550.003"
+        ],
         "paths": [
+          "klist",
+          "setspn -Q */*",
           "/etc/krb5.conf",
-          "/etc/krb5.keytab",
-          "LSASS process memory"
+          "/etc/krb5.keytab"
         ],
         "implementations": []
       },
@@ -7261,24 +7649,32 @@
       "keywords": [
         "kubelet",
         "containers",
-        "10250"
+        "10250",
+        "node agent",
+        "10255",
+        "kubeletctl"
       ],
       "categories": [
         "services",
         "containers"
       ],
-      "summary": "kubelet manages pods and exposes node-level status and execution interfaces.",
+      "summary": "The kubelet is the agent on each worker machine. It starts the containers that belong there, and says how they are.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "10250"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1609",
+          "T1613",
+          "T1552.007"
+        ],
         "paths": [
           "/var/lib/kubelet/config.yaml",
-          "/var/lib/kubelet/",
-          "/etc/kubernetes/kubelet.conf"
+          "/etc/kubernetes/kubelet.conf",
+          "journalctl -u kubelet",
+          "/var/lib/kubelet/pods/"
         ],
         "implementations": []
       },
@@ -7303,24 +7699,35 @@
       "keywords": [
         "kubernetes api",
         "containers",
-        "6443"
+        "6443",
+        "kube-apiserver",
+        "kubectl",
+        "k8s",
+        "control plane",
+        "rbac"
       ],
       "categories": [
         "services",
         "containers"
       ],
-      "summary": "Kubernetes API controls Kubernetes objects, identities and cluster state.",
+      "summary": "This is the front desk of a Kubernetes cluster. People, programs and the cluster's own parts all come here to ask for things: start this, show me that, delete the other.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "6443"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1609",
+          "T1610",
+          "T1613",
+          "T1098.006"
+        ],
         "paths": [
           "/etc/kubernetes/manifests/kube-apiserver.yaml",
-          "/etc/kubernetes/pki/",
-          "/etc/kubernetes/admin.conf"
+          "/etc/kubernetes/admin.conf",
+          "kubectl auth can-i --list",
+          "/etc/kubernetes/pki/"
         ],
         "implementations": []
       },
@@ -7346,23 +7753,33 @@
         "ldap",
         "identity",
         "389",
-        "636"
+        "636",
+        "ldaps",
+        "active directory",
+        "directory service",
+        "openldap",
+        "ldap signing"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "LDAP queries and changes directory objects such as users, groups and policies.",
+      "summary": "LDAP is how programs look things up in a company's directory: who works here, which groups they are in, which computers exist.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "389",
           "636"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1087.002",
+          "T1018",
+          "T1482"
+        ],
         "paths": [
-          "%SystemRoot%\\NTDS\\Ntds.dit",
+          "%SystemRoot%\\NTDS\\ntds.dit",
+          "Directory Service log, events 2887 and 2889",
           "/etc/ldap/slapd.d/ or /etc/openldap/slapd.d/"
         ],
         "implementations": []
@@ -7388,22 +7805,27 @@
       "keywords": [
         "llmnr",
         "name resolution",
-        "5355"
+        "5355",
+        "link-local multicast name resolution"
       ],
       "categories": [
         "services",
         "name-resolution"
       ],
-      "summary": "LLMNR provides local-link name resolution when DNS does not answer.",
+      "summary": "When DNS does not know a name, Windows asks the computers next to it. LLMNR is that question.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "5355"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1557.001"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+          "Get-NetUDPEndpoint -LocalPort 5355",
+          "resolvectl status"
         ],
         "implementations": []
       },
@@ -7426,22 +7848,34 @@
       "keywords": [
         "mdns",
         "name resolution",
-        "5353"
+        "5353",
+        "multicast dns",
+        "bonjour",
+        "avahi",
+        "zeroconf",
+        "dns-sd",
+        "airplay",
+        ".local"
       ],
       "categories": [
         "services",
         "name-resolution"
       ],
-      "summary": "mDNS provides multicast name discovery on a local link without a central DNS server.",
+      "summary": "mDNS lets devices find each other with no server at all. It is how your phone lists the television and the printer.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "5353"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1557.001",
+          "T1046"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "avahi-browse -a",
+          "ss -ulnp 'sport = :5353'",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters"
         ],
         "implementations": []
       },
@@ -7470,23 +7904,31 @@
       "keywords": [
         "memcached",
         "databases",
-        "11211"
+        "11211",
+        "memcache",
+        "cache",
+        "udp amplification",
+        "memcrashed"
       ],
       "categories": [
         "services",
         "databases"
       ],
-      "summary": "Memcached holds transient application data in memory to reduce repeated database or computation work.",
+      "summary": "memcached remembers the results of slow work, so that a website does not have to do it twice. Everything in it is a copy, and is gone after a restart.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "11211"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1498.002",
+          "T1213",
+          "T1539"
+        ],
         "paths": [
-          "memcached process memory",
-          "/etc/memcached.conf"
+          "/etc/memcached.conf",
+          "echo stats \\| nc -q1 127.0.0.1 11211"
         ],
         "implementations": []
       },
@@ -7512,23 +7954,36 @@
         "microsoft sql server",
         "databases",
         "1433",
-        "1434"
+        "1434",
+        "mssql",
+        "sql server",
+        "tds",
+        "xp_cmdshell",
+        "sa account",
+        "linked server"
       ],
       "categories": [
         "services",
         "databases"
       ],
-      "summary": "Microsoft SQL Server hosts relational databases and exposes discovery and query services.",
+      "summary": "SQL Server is Microsoft's database. Payroll, stock and booking systems all over the world keep their data in it.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "1433",
           "1434"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1505.001",
+          "T1110",
+          "T1213.006",
+          "T1190"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "SELECT value_in_use FROM sys.configurations WHERE name = 'xp_cmdshell'",
+          "EXEC sp_helpsrvrolemember 'sysadmin'",
+          "C:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Log\\ERRORLOG"
         ],
         "implementations": []
       },
@@ -7552,22 +8007,33 @@
       "keywords": [
         "modbus/tcp",
         "ot and ics",
-        "502"
+        "502",
+        "modbus",
+        "plc",
+        "registers",
+        "coils",
+        "scada"
       ],
       "categories": [
         "services",
         "ot-and-ics"
       ],
-      "summary": "Modbus/TCP carries simple industrial read and write operations between controllers and supervisory systems.",
+      "summary": "Modbus reads and sets numbers inside a machine: how hot, how fast, open or shut. Pumps, heaters and generators have spoken it since 1979.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "502"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1692.001",
+          "T0836",
+          "T0801",
+          "T0846"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "modbus.func_code == 6 or modbus.func_code == 16",
+          "The plant's historian"
         ],
         "implementations": []
       },
@@ -7592,24 +8058,34 @@
       "keywords": [
         "mongodb",
         "databases",
-        "27017"
+        "27017",
+        "mongo",
+        "nosql",
+        "mongod",
+        "nosql injection"
       ],
       "categories": [
         "services",
         "databases"
       ],
-      "summary": "MongoDB provides document database queries, replication and administration.",
+      "summary": "MongoDB stores records as documents, much like the text a web page sends, in place of rows and columns.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "27017"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213.006",
+          "T1485",
+          "T1657",
+          "T1190"
+        ],
         "paths": [
           "/etc/mongod.conf",
+          "/var/log/mongodb/mongod.log",
           "/var/lib/mongodb/",
-          "/var/log/mongodb/mongod.log"
+          "db.getSiblingDB(\"admin\").system.users.find()"
         ],
         "implementations": []
       },
@@ -7634,23 +8110,33 @@
         "mqtt",
         "messaging",
         "1883",
-        "8883"
+        "8883",
+        "mosquitto",
+        "iot",
+        "broker",
+        "topic"
       ],
       "categories": [
         "services",
         "messaging"
       ],
-      "summary": "MQTT provides lightweight publish and subscribe messaging for devices and applications.",
+      "summary": "MQTT carries short messages between small devices: thermometers, light switches, meters, cars. They all connect to one server, called a broker, and speak through it.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "1883",
           "8883"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1071.005",
+          "T1078.001",
+          "T1565.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/etc/mosquitto/mosquitto.conf",
+          "/var/log/mosquitto/mosquitto.log",
+          "mosquitto_sub -h broker.example -t '#' -v"
         ],
         "implementations": []
       },
@@ -7675,24 +8161,34 @@
       "keywords": [
         "mysql/mariadb",
         "databases",
-        "3306"
+        "3306",
+        "mysql",
+        "mariadb",
+        "mysqld",
+        "mysqldump"
       ],
       "categories": [
         "services",
         "databases"
       ],
-      "summary": "MySQL/MariaDB provides relational database sessions for applications and administrators.",
+      "summary": "MySQL, and its twin MariaDB, are the databases behind a great many websites. The website asks a question for nearly every page it shows.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "3306"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213.006",
+          "T1110",
+          "T1190",
+          "T1505.003"
+        ],
         "paths": [
           "/etc/mysql/",
           "/var/lib/mysql/",
-          "/var/log/mysql/"
+          "SELECT user, host FROM mysql.user",
+          "/var/log/mysql/error.log"
         ],
         "implementations": []
       },
@@ -7721,22 +8217,30 @@
       "keywords": [
         "nats",
         "messaging",
-        "4222"
+        "4222",
+        "nats server",
+        "jetstream",
+        "publish and subscribe"
       ],
       "categories": [
         "services",
         "messaging"
       ],
-      "summary": "NATS provides lightweight publish and subscribe messaging for applications and distributed systems.",
+      "summary": "NATS passes short messages between programs, very fast. A program listens to a subject, such as \"orders.new\", and gets whatever is said there.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "4222"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213",
+          "T1565.002",
+          "T1046"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/etc/nats-server.conf",
+          "curl http://127.0.0.1:8222/connz?subs=1"
         ],
         "implementations": []
       },
@@ -7763,13 +8267,18 @@
         "windows networking",
         "137",
         "138",
-        "139"
+        "139",
+        "nbt",
+        "nbt-ns",
+        "netbios over tcp/ip",
+        "wins",
+        "nbtstat"
       ],
       "categories": [
         "services",
         "windows-networking"
       ],
-      "summary": "NetBIOS supports legacy Windows naming, datagrams and session services.",
+      "summary": "NetBIOS is how Windows computers found each other in the 1990s, by shouting a name to everybody nearby. It is still switched on in many places.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -7777,10 +8286,16 @@
           "138",
           "139"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1557.001",
+          "T1018",
+          "T1135"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "ipconfig /all",
+          "nbtstat -n",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces"
         ],
         "implementations": []
       },
@@ -7805,23 +8320,34 @@
       "keywords": [
         "nfs",
         "file and storage",
-        "2049"
+        "2049",
+        "network file system",
+        "exports",
+        "no_root_squash",
+        "mount"
       ],
       "categories": [
         "services",
         "file-and-storage"
       ],
-      "summary": "NFS exports filesystems to Unix and Linux clients over the network.",
+      "summary": "NFS lets Linux computers use a folder on another machine as if it were their own.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "2049"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1039",
+          "T1021",
+          "T1135",
+          "T1048"
+        ],
         "paths": [
-          "/etc/exports",
-          "/etc/fstab"
+          "/etc/exports and /etc/exports.d/",
+          "sudo exportfs -v",
+          "findmnt -t nfs,nfs4",
+          "showmount -e server01"
         ],
         "implementations": []
       },
@@ -7844,22 +8370,31 @@
       "keywords": [
         "ntp",
         "core network",
-        "123"
+        "123",
+        "network time protocol",
+        "chrony",
+        "w32time",
+        "nts",
+        "monlist"
       ],
       "categories": [
         "services",
         "core-network"
       ],
-      "summary": "NTP synchronises clocks so systems and security evidence share a reliable time base.",
+      "summary": "NTP keeps clocks right, to within a few thousandths of a second.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "123"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1124",
+          "T1498.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "w32tm /query /status",
+          "chronyc tracking"
         ],
         "implementations": []
       },
@@ -7888,24 +8423,37 @@
         "OpenID Connect"
       ],
       "keywords": [
-        "oauth-2-and-openid-connect",
+        "oauth 2.0 and openid connect",
         "identity",
-        "443"
+        "443",
+        "oauth",
+        "oidc",
+        "access token",
+        "refresh token",
+        "pkce",
+        "device code",
+        "consent"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "OAuth 2.0 and OpenID Connect delegates application access and adds an identity layer through signed tokens and provider metadata.",
+      "summary": "OAuth lets you give an app some of your access without giving it your password. OpenID Connect adds \"and this is who you are\", which is how \"Sign in with ...\" buttons work.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "443"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1528",
+          "T1550.001",
+          "T1566.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "Entra ID audit log, \"Consent to application\"",
+          "Entra admin center, Enterprise applications",
+          "/.well-known/openid-configuration"
         ],
         "implementations": []
       },
@@ -7929,22 +8477,31 @@
       "keywords": [
         "opc ua",
         "ot and ics",
-        "4840"
+        "4840",
+        "opc unified architecture",
+        "opc ua binary",
+        "industry 4.0"
       ],
       "categories": [
         "services",
         "ot-and-ics"
       ],
-      "summary": "OPC UA exchanges structured industrial data between clients, servers and gateways.",
+      "summary": "OPC UA is a common language for machines. A press from one maker and an oven from another can offer their values in the same way, with names that people understand.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "4840"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T0861",
+          "T0801",
+          "T1692.001",
+          "T0859"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "The list of endpoints in its settings",
+          "A folder called pki/trusted/certs, or something like it"
         ],
         "implementations": []
       },
@@ -7967,22 +8524,31 @@
       "keywords": [
         "openvpn",
         "encrypted tunnels",
-        "1194"
+        "1194",
+        ".ovpn",
+        "tls-crypt",
+        "ssl vpn"
       ],
       "categories": [
         "services",
         "encrypted-tunnels"
       ],
-      "summary": "OpenVPN creates TLS-based remote-access or site-to-site virtual private networks.",
+      "summary": "OpenVPN carries your traffic to another network inside an encrypted tunnel. It runs on nearly anything, over UDP or TCP.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "1194"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1133",
+          "T1572",
+          "T1078"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/etc/openvpn/server/",
+          "The file named after \"status\" in the settings",
+          "journalctl -u 'openvpn*'"
         ],
         "implementations": []
       },
@@ -8005,22 +8571,32 @@
       "keywords": [
         "oracle net",
         "databases",
-        "1521"
+        "1521",
+        "oracle database",
+        "tns listener",
+        "sid",
+        "tnsnames.ora"
       ],
       "categories": [
         "services",
         "databases"
       ],
-      "summary": "Oracle Net connects Oracle database clients to listeners and database services.",
+      "summary": "Oracle databases run banks, airlines and large shops. A program called the listener waits at the door, and passes each visitor to the right database.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "1521"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213.006",
+          "T1110",
+          "T1046",
+          "T1557"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "$ORACLE_HOME/network/admin/listener.ora",
+          "lsnrctl status"
         ],
         "implementations": []
       },
@@ -8042,20 +8618,28 @@
       ],
       "keywords": [
         "ospf",
-        "routing"
+        "routing",
+        "open shortest path first",
+        "link-state routing",
+        "protocol 89"
       ],
       "categories": [
         "services",
         "routing"
       ],
-      "summary": "OSPF shares internal routes between routers inside an autonomous system.",
+      "summary": "OSPF lets the routers inside one organisation draw a shared map, and work out the shortest way to everywhere. When a cable breaks, they redraw it in seconds.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1557",
+          "T1565.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "show ip ospf neighbor",
+          "show ip ospf database",
+          "ospf"
         ],
         "implementations": []
       },
@@ -8081,23 +8665,31 @@
         "pop3",
         "email",
         "110",
-        "995"
+        "995",
+        "pop3s",
+        "post office protocol",
+        "mailbox download"
       ],
       "categories": [
         "services",
         "email"
       ],
-      "summary": "POP3 downloads mailbox messages to a client.",
+      "summary": "POP3 is the older way to collect mail. The program downloads each message, and then usually deletes it from the server.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "110",
           "995"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1114.002",
+          "T1110",
+          "T1040"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "journalctl -u dovecot, then look for \"pop3\"",
+          "Get-CASMailbox -ResultSize Unlimited"
         ],
         "implementations": []
       },
@@ -8122,24 +8714,34 @@
       "keywords": [
         "postgresql",
         "databases",
-        "5432"
+        "5432",
+        "postgres",
+        "psql",
+        "pg_hba.conf",
+        "copy from program"
       ],
       "categories": [
         "services",
         "databases"
       ],
-      "summary": "PostgreSQL provides relational database sessions with extensible authentication and query features.",
+      "summary": "PostgreSQL is a database for websites, maps, money and science. It is strict about data, and clear about who may connect.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "5432"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1213.006",
+          "T1110",
+          "T1059.004",
+          "T1190"
+        ],
         "paths": [
-          "/var/lib/postgresql/<version>/<cluster>/",
+          "/etc/postgresql/<version>/<cluster>/pg_hba.conf",
           "/etc/postgresql/<version>/<cluster>/postgresql.conf",
-          "/etc/postgresql/<version>/<cluster>/pg_hba.conf"
+          "/var/lib/postgresql/<version>/<cluster>/",
+          "SELECT rolname FROM pg_roles WHERE rolsuper"
         ],
         "implementations": []
       },
@@ -8165,22 +8767,31 @@
       "keywords": [
         "profinet",
         "ot and ics",
-        "34962-34964"
+        "34962-34964",
+        "profinet io",
+        "dcp",
+        "siemens",
+        "rpc"
       ],
       "categories": [
         "services",
         "ot-and-ics"
       ],
-      "summary": "PROFINET connects industrial controllers, engineering systems and field devices for cyclic and acyclic automation traffic.",
+      "summary": "PROFINET ties a controller to the things it moves and measures. Hundreds of times a second it sends orders out, and gets readings back.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "34962-34964"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T0846",
+          "T0830",
+          "T0814"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "pn_dcp or pn_io",
+          "Online and diagnostics, in TIA Portal"
         ],
         "implementations": []
       },
@@ -8209,23 +8820,33 @@
       "keywords": [
         "prometheus",
         "monitoring",
-        "9090"
+        "9090",
+        "metrics",
+        "exporter",
+        "node_exporter",
+        "grafana",
+        "promql"
       ],
       "categories": [
         "services",
         "monitoring"
       ],
-      "summary": "Prometheus scrapes and stores time-series metrics and provides a query API for monitoring data.",
+      "summary": "Prometheus visits every server a few times a minute and collects numbers: memory, errors, orders per second. Graphs and alarms are made from them.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "9090"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1046",
+          "T1552",
+          "T1213"
+        ],
         "paths": [
           "/etc/prometheus/prometheus.yml",
-          "/var/lib/prometheus/"
+          "/var/lib/prometheus/",
+          "http://127.0.0.1:9090/api/v1/targets"
         ],
         "implementations": []
       },
@@ -8253,13 +8874,19 @@
         "1645",
         "1646",
         "1812",
-        "1813"
+        "1813",
+        "nps",
+        "freeradius",
+        "802.1x",
+        "aaa",
+        "blast-radius",
+        "wi-fi sign-in"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "RADIUS centralises network access authentication, authorisation and accounting.",
+      "summary": "RADIUS is how Wi-Fi, VPNs and switches ask a central server, \"may this person come in?\" The device at the door does not have to know any passwords.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -8268,10 +8895,16 @@
           "1812",
           "1813"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1110",
+          "T1557",
+          "T1133"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "Security log, events 6272 and 6273",
+          "/var/log/freeradius/radius.log",
+          "/etc/freeradius/3.0/clients.conf"
         ],
         "implementations": []
       },
@@ -8296,24 +8929,35 @@
       "keywords": [
         "rdp",
         "remote access",
-        "3389"
+        "3389",
+        "remote desktop",
+        "mstsc",
+        "terminal services",
+        "nla",
+        "rds"
       ],
       "categories": [
         "services",
         "remote-access"
       ],
-      "summary": "RDP provides interactive Windows desktop sessions and remote administration.",
+      "summary": "Remote Desktop shows you another Windows computer's screen, and sends it your mouse and keyboard. To that computer, you are sitting in front of it.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "3389"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1021.001",
+          "T1110",
+          "T1563.002",
+          "T1133"
+        ],
         "paths": [
-          "%USERPROFILE%\\Documents\\Default.rdp",
           "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server",
-          "Microsoft-Windows-TerminalServices-*"
+          "qwinsta",
+          "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational",
+          "HKCU\\Software\\Microsoft\\Terminal Server Client\\Servers"
         ],
         "implementations": []
       },
@@ -8338,23 +8982,33 @@
       "keywords": [
         "redis",
         "databases",
-        "6379"
+        "6379",
+        "valkey",
+        "cache",
+        "protected mode",
+        "redis-cli"
       ],
       "categories": [
         "services",
         "databases"
       ],
-      "summary": "Redis provides an in-memory key-value store often used for caching, queues and sessions.",
+      "summary": "Redis keeps data in memory, so that websites can fetch it in an instant: sessions, shopping baskets, queues of work.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "6379"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1190",
+          "T1098.004",
+          "T1053.003",
+          "T1496.001"
+        ],
         "paths": [
           "/etc/redis/redis.conf",
-          "/var/lib/redis/"
+          "/var/lib/redis/dump.rdb",
+          "ACL LOG"
         ],
         "implementations": []
       },
@@ -8380,23 +9034,36 @@
         "rpc/dcom endpoint mapper",
         "windows networking",
         "135",
-        "49152-65535"
+        "49152-65535",
+        "msrpc",
+        "dcom",
+        "dce/rpc",
+        "epmapper",
+        "wmi",
+        "dynamic ports"
       ],
       "categories": [
         "services",
         "windows-networking"
       ],
-      "summary": "RPC/DCOM Endpoint Mapper helps Windows clients locate dynamic RPC services used by administration and applications.",
+      "summary": "RPC lets one Windows computer ask another to do something: start a service, list its users, copy a directory. Port 135 is the front desk, which tells you which port to go to next.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "135",
           "49152-65535"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1021.003",
+          "T1047",
+          "T1187",
+          "T1003.006"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "portqry -n server01 -e 135",
+          "netsh int ipv4 show dynamicport tcp",
+          "dcomcnfg"
         ],
         "implementations": []
       },
@@ -8421,22 +9088,31 @@
       "keywords": [
         "rpcbind",
         "unix networking",
-        "111"
+        "111",
+        "portmapper",
+        "sunrpc",
+        "nfs",
+        "nis",
+        "rpcinfo"
       ],
       "categories": [
         "services",
         "unix-networking"
       ],
-      "summary": "rpcbind maps ONC RPC program numbers to the ports where services are listening.",
+      "summary": "rpcbind is an old Unix directory. Some programs, NFS above all, take whatever port is free, and rpcbind tells callers which one that was.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "111"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1046",
+          "T1498.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "rpcinfo -p localhost",
+          "sudo systemctl disable --now rpcbind.socket rpcbind.service"
         ],
         "implementations": []
       },
@@ -8461,22 +9137,31 @@
       "keywords": [
         "rsync",
         "file transfer",
-        "873"
+        "873",
+        "rsyncd",
+        "backup",
+        "mirror"
       ],
       "categories": [
         "services",
         "file-transfer"
       ],
-      "summary": "rsync synchronises files and directory trees efficiently between systems.",
+      "summary": "rsync copies folders, and sends only the parts that have changed. Backups and download mirrors depend on it.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "873"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1048",
+          "T1039",
+          "T1190"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/etc/rsyncd.conf",
+          "The file named after \"secrets file\"",
+          "ss -tlnp 'sport = :873'"
         ],
         "implementations": []
       },
@@ -8498,20 +9183,30 @@
       ],
       "keywords": [
         "rtp/rtcp",
-        "voice and messaging"
+        "voice and messaging",
+        "srtp",
+        "voice traffic",
+        "media stream",
+        "jitter",
+        "voip audio"
       ],
       "categories": [
         "services",
         "voice-and-messaging"
       ],
-      "summary": "RTP/RTCP carries real-time audio and video while RTCP reports quality and session statistics.",
+      "summary": "RTP carries the sound of a phone call, and the picture of a video call, as a stream of small packets. RTCP travels beside it and reports how well they are arriving.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1040",
+          "T1123",
+          "T1557"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "Telephony, RTP, RTP Streams",
+          "/etc/asterisk/rtp.conf"
         ],
         "implementations": []
       },
@@ -8539,24 +9234,34 @@
         "security assertion markup language"
       ],
       "keywords": [
-        "saml-federation",
+        "saml federation",
         "identity",
-        "443"
+        "443",
+        "saml",
+        "saml 2.0",
+        "assertion",
+        "idp",
+        "service provider",
+        "xml signature wrapping"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "SAML federation exchanges signed identity assertions between an identity provider and relying applications.",
+      "summary": "SAML lets one sign-in open many websites. Your company signs a short XML letter that says who you are, and your browser delivers it.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "443"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1606.002",
+          "T1550.001"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "Browser developer tools, Network, \"SAMLResponse\"",
+          "Federation metadata XML"
         ],
         "implementations": []
       },
@@ -8580,22 +9285,37 @@
       "keywords": [
         "siemens s7comm",
         "ot and ics",
-        "102"
+        "102",
+        "s7",
+        "simatic",
+        "step 7",
+        "tia portal",
+        "s7-300",
+        "s7-1200",
+        "s7-1500",
+        "iso-tsap"
       ],
       "categories": [
         "services",
         "ot-and-ics"
       ],
-      "summary": "Siemens S7comm supports engineering and data exchange with Siemens S7 programmable controllers.",
+      "summary": "This is how Siemens software talks to Siemens controllers: to read a value, load a new program, or tell the controller to stop.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "102"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T0843",
+          "T0845",
+          "T0858",
+          "T0889"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "The diagnostic buffer, in TIA Portal",
+          "s7comm",
+          "Files ending in .ap and a version number, or a folder with an .s7p file"
         ],
         "implementations": []
       },
@@ -8619,23 +9339,35 @@
         "sip",
         "voice and messaging",
         "5060",
-        "5061"
+        "5061",
+        "voip",
+        "pbx",
+        "asterisk",
+        "freepbx",
+        "sipvicious",
+        "toll fraud"
       ],
       "categories": [
         "services",
         "voice-and-messaging"
       ],
-      "summary": "SIP establishes, changes and ends voice or video sessions.",
+      "summary": "SIP sets up phone calls over the internet. Your desk phone uses it to say where it is, whom it wants to call, and when it has hung up. The voice itself travels separately.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "5060",
           "5061"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1110",
+          "T1496",
+          "T1190"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "asterisk -rx \"pjsip show contacts\"",
+          "/var/log/asterisk/security",
+          "/var/log/asterisk/cdr-csv/Master.csv"
         ],
         "implementations": []
       },
@@ -8660,24 +9392,38 @@
       "keywords": [
         "smb",
         "file and remote access",
-        "445"
+        "445",
+        "cifs",
+        "samba",
+        "file sharing",
+        "shared folder",
+        "smb signing",
+        "administrative shares",
+        "admin$",
+        "c$"
       ],
       "categories": [
         "services",
         "file-and-remote-access"
       ],
-      "summary": "SMB provides Windows file, printer and named-pipe access and supports remote administration.",
+      "summary": "SMB is how Windows shares folders and printers. It also carries many of the orders that computers give each other behind the scenes.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "445"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1021.002",
+          "T1557.001",
+          "T1570",
+          "T1486"
+        ],
         "paths": [
-          "/etc/samba/smb.conf",
+          "net share",
+          "Get-SmbSession",
           "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Shares",
-          "%SystemRoot%"
+          "/etc/samba/smb.conf"
         ],
         "implementations": []
       },
@@ -8704,13 +9450,21 @@
         "email",
         "25",
         "465",
-        "587"
+        "587",
+        "mail server",
+        "postfix",
+        "exchange",
+        "open relay",
+        "submission",
+        "spf",
+        "dkim",
+        "dmarc"
       ],
       "categories": [
         "services",
         "email"
       ],
-      "summary": "SMTP moves email between servers and accepts authenticated message submission.",
+      "summary": "SMTP carries email from your computer to your mail server, and from there to other people's.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
@@ -8718,10 +9472,17 @@
           "465",
           "587"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1566",
+          "T1114",
+          "T1071.003",
+          "T1048.003"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/var/log/mail.log or /var/log/maillog",
+          "mailq",
+          "Get-MessageTrackingLog"
         ],
         "implementations": []
       },
@@ -8745,23 +9506,35 @@
         "snmp",
         "monitoring",
         "161",
-        "162"
+        "162",
+        "simple network management protocol",
+        "community string",
+        "snmpv3",
+        "mib",
+        "snmpwalk"
       ],
       "categories": [
         "services",
         "monitoring"
       ],
-      "summary": "SNMP reads device state and receives traps from managed infrastructure.",
+      "summary": "SNMP lets one system keep an eye on hundreds of devices. It asks each switch, printer and power supply how it is, and draws the graphs.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "161",
           "162"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1602.001",
+          "T1602.002",
+          "T1046",
+          "T1498.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "show running-config, then find \"snmp-server\"",
+          "/etc/snmp/snmpd.conf",
+          "snmpwalk -v2c -c public 10.0.0.21 system"
         ],
         "implementations": []
       },
@@ -8786,25 +9559,34 @@
       "keywords": [
         "ssh",
         "remote access",
-        "22"
+        "22",
+        "secure shell",
+        "openssh",
+        "sshd",
+        "sftp",
+        "scp"
       ],
       "categories": [
         "services",
         "remote-access"
       ],
-      "summary": "SSH provides encrypted remote shells, command execution, tunnelling and file transfer.",
+      "summary": "SSH lets you work on another computer from your own keyboard. Everything between the two is encrypted, and each side proves who it is before the work begins.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "22"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1021.004",
+          "T1110",
+          "T1572"
+        ],
         "paths": [
           "/etc/ssh/sshd_config",
+          "sudo sshd -T",
           "~/.ssh/authorized_keys",
-          "/etc/ssh/ssh_host_*_key",
-          "/var/log/auth.log or /var/log/secure"
+          "journalctl SYSLOG_IDENTIFIER=sshd-session SYSLOG_IDENTIFIER=sshd"
         ],
         "implementations": []
       },
@@ -8828,25 +9610,33 @@
         "syslog",
         "monitoring",
         "514",
-        "6514"
+        "6514",
+        "rsyslog",
+        "syslog-ng",
+        "log collector",
+        "facility",
+        "severity"
       ],
       "categories": [
         "services",
         "monitoring"
       ],
-      "summary": "Syslog transports operational and security messages from systems to collectors.",
+      "summary": "Syslog carries short lines of news, such as \"user signed in\" or \"fan has failed\", from every device to one place where they are kept.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "514",
           "6514"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1685.006",
+          "T1040"
+        ],
         "paths": [
           "/etc/rsyslog.conf and /etc/rsyslog.d/",
           "/var/log/syslog or /var/log/messages",
-          "/var/log/journal/"
+          "logger -p auth.notice \"test from me\""
         ],
         "implementations": []
       },
@@ -8871,22 +9661,31 @@
       "keywords": [
         "tacacs+",
         "identity",
-        "49"
+        "49",
+        "tacacs",
+        "aaa",
+        "cisco",
+        "command accounting"
       ],
       "categories": [
         "services",
         "identity"
       ],
-      "summary": "TACACS+ centralises administrative access decisions for network devices.",
+      "summary": "TACACS+ decides who may sign in to routers and switches, and can check and record every command they type.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "49"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1078",
+          "T1556.004",
+          "T1602.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "show running-config, then find \"aaa\"",
+          "The accounting file set in the server's configuration"
         ],
         "implementations": []
       },
@@ -8909,22 +9708,31 @@
       "keywords": [
         "telnet",
         "remote access",
-        "23"
+        "23",
+        "in.telnetd",
+        "mirai"
       ],
       "categories": [
         "services",
         "remote-access"
       ],
-      "summary": "Telnet provides a plaintext interactive terminal to remote systems and devices.",
+      "summary": "Telnet gives you a command line on another machine, and is older than the web. SSH replaced it for good reason: Telnet encrypts nothing.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "23"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1021",
+          "T1040",
+          "T1110.001",
+          "T1078.001"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "show running-config, then find \"transport input\"",
+          "ss -tlnp 'sport = :23'",
+          "Get-WindowsOptionalFeature -Online -FeatureName TelnetClient"
         ],
         "implementations": []
       },
@@ -8947,22 +9755,31 @@
       "keywords": [
         "tftp",
         "file transfer",
-        "69"
+        "69",
+        "trivial file transfer protocol",
+        "pxe",
+        "network boot",
+        "smart install"
       ],
       "categories": [
         "services",
         "file-transfer"
       ],
-      "summary": "TFTP transfers simple files for boot, firmware and device configuration workflows.",
+      "summary": "TFTP is a file copy with everything taken out: no names, no passwords, no list of files. It is small enough to fit in a device that has not started yet.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "69"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1602.002",
+          "T1105",
+          "T1542.005"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "/srv/tftp or /var/lib/tftpboot",
+          "show running-config, then find \"tftp\""
         ],
         "implementations": []
       },
@@ -8985,22 +9802,34 @@
       "keywords": [
         "vnc",
         "remote access",
-        "5900"
+        "5900",
+        "rfb",
+        "tightvnc",
+        "realvnc",
+        "ultravnc",
+        "tigervnc",
+        "screen sharing"
       ],
       "categories": [
         "services",
         "remote-access"
       ],
-      "summary": "VNC shares graphical desktops using the Remote Framebuffer protocol.",
+      "summary": "VNC shares a screen, a mouse and a keyboard between any two kinds of computer. It is common on factory panels, kiosks and small Linux machines.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "5900"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1021.005",
+          "T1110",
+          "T1133"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "ss -tlnp 'sport >= :5900 and sport <= :5910'",
+          "Get-NetTCPConnection -LocalPort 5900 -State Listen",
+          "~/.vnc/passwd"
         ],
         "implementations": []
       },
@@ -9026,23 +9855,34 @@
         "winrm/ws-man",
         "remote access",
         "5985",
-        "5986"
+        "5986",
+        "windows remote management",
+        "powershell remoting",
+        "enter-pssession",
+        "invoke-command",
+        "evil-winrm",
+        "ws-management"
       ],
       "categories": [
         "services",
         "remote-access"
       ],
-      "summary": "WinRM/WS-Man provides standards-based remote management and PowerShell remoting.",
+      "summary": "WinRM lets an administrator run PowerShell on another Windows computer, or on hundreds at once.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "5985",
           "5986"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1021.006",
+          "T1059.001"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "winrm enumerate winrm/config/listener",
+          "Get-PSSessionConfiguration",
+          "Microsoft-Windows-WinRM/Operational"
         ],
         "implementations": []
       },
@@ -9065,22 +9905,31 @@
       "keywords": [
         "wireguard",
         "encrypted tunnels",
-        "51820"
+        "51820",
+        "wg",
+        "wg-quick",
+        "tailscale"
       ],
       "categories": [
         "services",
         "encrypted-tunnels"
       ],
-      "summary": "WireGuard creates lightweight encrypted IP tunnels using static public keys.",
+      "summary": "WireGuard is a small, fast VPN. Each side has a key pair, and knows the public keys of those it will talk to. There are no user names or passwords.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [
           "51820"
         ],
-        "attackIds": [],
         "filenames": [],
+        "attackIds": [
+          "T1572",
+          "T1133",
+          "T1573.002"
+        ],
         "paths": [
-          "No universal filesystem path"
+          "sudo wg show",
+          "/etc/wireguard/",
+          "C:\\Program Files\\WireGuard\\Data\\Configurations\\"
         ],
         "implementations": []
       },
@@ -14711,24 +15560,34 @@
       ],
       "keywords": [
         "ad cs ca private keys and certificates",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "ca private key",
+        "golden certificate",
+        "capi",
+        "hsm",
+        ".p12",
+        "certificate authority backup"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "AD CS CA private keys and certificates can expose keys capable of issuing trusted authentication certificates.",
+      "summary": "A company's certificate authority signs the electronic passports that people and computers show each other. It does so with one private key.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
           "AD CS CA private keys and certificates",
           "ad cs ca private keys and certificates"
         ],
+        "attackIds": [
+          "T1649",
+          "T1552.004"
+        ],
         "paths": [
-          "Certification Authority key storage and HSMs"
+          "%ProgramData%\\Microsoft\\Crypto\\Keys\\",
+          "certutil -getreg CA\\CSP\\Provider",
+          "certutil -view -restrict \"Disposition=20\" -out \"RequestID,RequesterName,SerialNumber\" csv"
         ],
         "implementations": []
       },
@@ -14750,26 +15609,34 @@
       ],
       "keywords": [
         "application access and refresh tokens",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "oauth token",
+        "bearer token",
+        "refresh token",
+        "jwt",
+        "access token",
+        "primary refresh token"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Application access and refresh tokens can expose delegated access that may bypass a fresh password prompt.",
+      "summary": "When you let an app read your calendar, it does not get your password. It gets two tokens: one that works for about an hour, and one that fetches the next.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1098.005"
-        ],
         "filenames": [
           "Application access and refresh tokens",
           "application access and refresh tokens"
         ],
+        "attackIds": [
+          "T1528",
+          "T1550.001"
+        ],
         "paths": [
-          "Application caches, databases and memory"
+          "%LOCALAPPDATA%\\Microsoft\\TokenBroker\\Cache\\",
+          "Revoke-MgUserSignInSession -UserId j.smith@corp.example",
+          "AADNonInteractiveUserSignInLogs"
         ],
         "implementations": []
       },
@@ -14792,30 +15659,34 @@
         "EC2 role credentials"
       ],
       "keywords": [
-        "aws-ec2-instance-profile-credentials",
-        "credential target",
-        "high-value artefact"
+        "aws ec2 instance-profile credentials",
+        "attacker target",
+        "aws instance role credentials",
+        "ec2 role credentials",
+        "imds credentials",
+        "instancecredentialexfiltration"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "AWS EC2 instance-profile credentials can expose temporary AWS access key, secret key and session token material associated with an instance role.",
+      "summary": "A server in AWS can be given a role, and AWS puts fresh keys for that role on the server several times a day. Nobody has to store a password.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1552.005"
-        ],
         "filenames": [
-          "AWS EC2 instance-profile credentials",
           "AWS EC2 instance-profile credentials",
           "AWS instance role credentials",
           "EC2 role credentials"
         ],
+        "attackIds": [
+          "T1552.005",
+          "T1078.004"
+        ],
         "paths": [
-          "EC2 instance metadata responses",
-          "process memory or temporary application caches"
+          "aws sts get-caller-identity",
+          "IAM, Roles, the role, Revoke sessions",
+          "aws ec2 describe-instances --query \"Reservations[].Instances[].[InstanceId,IamInstanceProfile.Arn]\""
         ],
         "implementations": []
       },
@@ -14840,31 +15711,36 @@
         "managed identity token"
       ],
       "keywords": [
-        "azure-managed-identity-access-tokens",
-        "credential target",
-        "high-value artefact"
+        "azure managed-identity access tokens",
+        "attacker target",
+        "azure msi token",
+        "managed identity token",
+        "system-assigned identity",
+        "identity_endpoint"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Azure managed-identity access tokens can expose short-lived Microsoft Entra access tokens issued to an Azure managed identity.",
+      "summary": "A managed identity is an account for a server or an app in Azure, with no password that a person could lose. The program asks for a token and shows it to the service it needs.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1552.005"
-        ],
         "filenames": [
-          "Azure managed-identity access tokens",
           "Azure managed-identity access tokens",
           "Azure MSI token",
           "managed identity token"
         ],
+        "attackIds": [
+          "T1552.005",
+          "T1528",
+          "T1550.001"
+        ],
         "paths": [
-          "workload process memory",
-          "application token caches",
-          "Azure Instance Metadata Service responses"
+          "http://169.254.169.254/metadata/identity/oauth2/token",
+          "IDENTITY_ENDPOINT and IDENTITY_HEADER",
+          "AADManagedIdentitySignInLogs",
+          "az role assignment list --assignee <object id> --all"
         ],
         "implementations": []
       },
@@ -14888,28 +15764,33 @@
       ],
       "keywords": [
         "browser cookies and session stores",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "cookies",
+        "session cookie",
+        "cookies database",
+        "infostealer",
+        "app-bound encryption"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Browser cookies and session stores can expose authenticated web sessions and refresh state.",
+      "summary": "When you sign in to a website, it gives your browser a cookie, a sort of wristband. As long as you show it, nobody asks for your password or your phone again.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1557"
-        ],
         "filenames": [
           "Browser cookies and session stores",
           "browser cookies and session stores"
         ],
+        "attackIds": [
+          "T1539",
+          "T1550.004"
+        ],
         "paths": [
           "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\<profile>\\Network\\Cookies",
-          "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\<profile>\\Network\\Cookies",
-          "~/.mozilla/firefox/<profile>/cookies.sqlite"
+          "~/Library/Application Support/Google/Chrome/<profile>/Cookies",
+          "cookies.sqlite, in the profile folder"
         ],
         "implementations": []
       },
@@ -14933,26 +15814,33 @@
       ],
       "keywords": [
         "browser password databases",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "login data",
+        "logins.json",
+        "key4.db",
+        "saved passwords",
+        "password stealer"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Browser password databases can expose saved usernames and encrypted passwords.",
+      "summary": "\"Save password?\" asks the browser, and most people say yes. All of the answers go into one small database in your own folder.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
           "Browser password databases",
           "browser password databases"
         ],
+        "attackIds": [
+          "T1555.003"
+        ],
         "paths": [
           "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\<profile>\\Login Data",
-          "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\<profile>\\Login Data",
-          "~/.mozilla/firefox/<profile>/logins.json and key4.db"
+          "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Local State",
+          "logins.json and key4.db, in the profile folder",
+          "PasswordManagerEnabled = false"
         ],
         "implementations": []
       },
@@ -14976,26 +15864,31 @@
       ],
       "keywords": [
         "cached domain credentials",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "dcc2",
+        "mscash2",
+        "mscache",
+        "cached logons",
+        "offline sign-in"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Cached domain credentials can expose offline domain logon verifiers and account context.",
+      "summary": "You can sign in to a work laptop on a train, with no company network in sight. That works because Windows remembers the last few people who signed in.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "Cached domain credentials",
           "cached domain credentials"
         ],
+        "attackIds": [
+          "T1003.005"
+        ],
         "paths": [
-          "LSA-protected cached logon data"
+          "HKLM\\SECURITY\\Cache",
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\CachedLogonsCount"
         ],
         "implementations": []
       },
@@ -15017,24 +15910,35 @@
       ],
       "keywords": [
         "ci/cd runner and pipeline secrets",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "github actions secrets",
+        "gitlab ci variables",
+        "jenkins credentials",
+        "credentials.xml",
+        "self-hosted runner"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "CI/CD runner and pipeline secrets can expose deployment keys, signing material and automation tokens.",
+      "summary": "A build system takes your code, tests it, and puts it on your servers. For that it needs keys to the servers, the cloud and the shops where software is published.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
           "CI/CD runner and pipeline secrets",
           "ci/cd runner and pipeline secrets"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1552.007",
+          "T1528"
+        ],
         "paths": [
-          "Runner configuration, build variables and secret stores"
+          "Settings, Secrets and variables, Actions",
+          ".credentials and .credentials_rsaparams, in the runner's folder",
+          "$JENKINS_HOME/credentials.xml, with secrets/master.key and secrets/hudson.util.Secret",
+          "/etc/gitlab-runner/config.toml"
         ],
         "implementations": []
       },
@@ -15056,30 +15960,36 @@
       ],
       "keywords": [
         "cloud cli credential caches and files",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "aws credentials file",
+        ".aws/credentials",
+        ".azure",
+        "gcloud",
+        "application_default_credentials.json",
+        "access key"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Cloud CLI credential caches and files can expose cloud access keys, refresh tokens and active profile context.",
+      "summary": "People who run cloud systems do it from the command line, on their own laptops. The tools remember who they are in small files in the home folder.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1552.005",
-          "T1685.002",
-          "T1098.003"
-        ],
         "filenames": [
           "Cloud CLI credential caches and files",
           "cloud cli credential caches and files"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1078.004",
+          "T1528"
+        ],
         "paths": [
-          "~/.aws/credentials",
+          "~/.aws/credentials, and ~/.aws/sso/cache/",
           "~/.azure/",
-          "~/.config/gcloud/"
+          "~/.config/gcloud/",
+          "aws iam list-access-keys --user-name a.khan"
         ],
         "implementations": []
       },
@@ -15107,33 +16017,37 @@
         "publisher certificate"
       ],
       "keywords": [
-        "code-signing-certificates-and-private-keys",
-        "credential target",
-        "high-value artefact"
+        "code-signing certificates and private keys",
+        "attacker target",
+        "code signing key",
+        "signing certificate",
+        "publisher certificate",
+        ".pfx",
+        "authenticode",
+        "signtool"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Code-signing certificates and private keys can expose private keys that let software or packages appear to come from a trusted publisher.",
+      "summary": "A signature on a program says who made it, and that nobody has changed it since. Windows, phones and security tools are kinder to programs that have one.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1525"
-        ],
         "filenames": [
-          "Code-signing certificates and private keys",
           "Code-signing certificates and private keys",
           "code signing key",
           "signing certificate",
           "publisher certificate"
         ],
+        "attackIds": [
+          "T1553.002",
+          "T1552.004"
+        ],
         "paths": [
-          "certificate stores",
-          "hardware security modules",
-          "CI/CD signing services",
-          "encrypted key files"
+          "Get-ChildItem C:\\ -Recurse -Include *.pfx,*.p12,*.pvk -ErrorAction SilentlyContinue",
+          "Get-ChildItem Cert:\\ -Recurse -CodeSigningCert",
+          "Get-AuthenticodeSignature .\\update.dll \\| Format-List"
         ],
         "implementations": []
       },
@@ -15157,26 +16071,34 @@
       ],
       "keywords": [
         "container-mounted secrets and environment values",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "docker inspect env",
+        "mounted secret",
+        "/run/secrets",
+        "secretkeyref",
+        "envfrom"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Container-mounted secrets and environment values can expose runtime credentials injected into workloads.",
+      "summary": "A program in a container gets its passwords in one of two ways: as settings when it starts, or as small files that appear inside the container.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1611"
-        ],
         "filenames": [
           "Container-mounted secrets and environment values",
           "container-mounted secrets and environment values"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1552.007"
+        ],
         "paths": [
-          "Pod volumes, container filesystems and process environments"
+          "docker inspect --format '{{json .Config.Env}}' <name>",
+          "/run/secrets/",
+          "kubectl get pods -A -o yaml, then search for \"env:\"",
+          "docker history --no-trunc <image>"
         ],
         "implementations": []
       },
@@ -15200,26 +16122,35 @@
       ],
       "keywords": [
         "database backups and dumps",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "sql dump",
+        "mysqldump",
+        "pg_dump",
+        ".bak",
+        "bacpac",
+        "customers.sql"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Database backups and dumps can expose bulk application data, credentials and business records.",
+      "summary": "A dump is a whole database turned into one file, so that it can be put back later or moved somewhere else. Often it is plain text, which anybody can read.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "Database backups and dumps",
           "database backups and dumps"
         ],
+        "attackIds": [
+          "T1213.006",
+          "T1005",
+          "T1530"
+        ],
         "paths": [
-          "Backup repositories, exports and administrator shares"
+          ".sql, .dump, .bak, .bacpac, .sql.gz",
+          "SELECT database_name, backup_finish_date, user_name FROM msdb.dbo.backupset ORDER BY backup_finish_date DESC",
+          "sudo find /var/www -name '*.sql*' -o -name '*.bak'"
         ],
         "implementations": []
       },
@@ -15243,27 +16174,34 @@
       ],
       "keywords": [
         "docker config.json and registry credentials",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        ".docker/config.json",
+        "docker login",
+        "imagepullsecrets",
+        "credsstore",
+        "dockerconfigjson"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Docker config.json and registry credentials can expose container registry credentials and helper references.",
+      "summary": "When you type docker login, your name and password are saved, so that you need not type them for each image. Unless a safe place has been set up, they go into this file.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1525"
-        ],
         "filenames": [
           "Docker config.json and registry credentials",
           "docker config.json and registry credentials"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1525"
+        ],
         "paths": [
           "~/.docker/config.json",
-          "%USERPROFILE%\\.docker\\config.json"
+          "%USERPROFILE%\\.docker\\config.json",
+          "kubectl get secrets -A --field-selector type=kubernetes.io/dockerconfigjson",
+          "/var/lib/kubelet/config.json"
         ],
         "implementations": []
       },
@@ -15287,27 +16225,34 @@
       ],
       "keywords": [
         "dpapi master keys and credential blobs",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "dpapi",
+        "master key",
+        "cryptprotectdata",
+        "protect folder",
+        "credential blob"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "DPAPI master keys and credential blobs can expose keys and encrypted blobs used by Windows applications.",
+      "summary": "Programs often need to hide something, such as a saved password. Windows offers to lock it for them with a key that belongs to you, and unlocks it whenever you are signed in.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "DPAPI master keys and credential blobs",
           "dpapi master keys and credential blobs"
         ],
+        "attackIds": [
+          "T1555",
+          "T1555.003",
+          "T1555.004"
+        ],
         "paths": [
           "%APPDATA%\\Microsoft\\Protect\\<SID>\\",
-          "%SystemRoot%\\System32\\Microsoft\\Protect\\"
+          "%SystemRoot%\\System32\\Microsoft\\Protect\\S-1-5-18\\",
+          "Microsoft-Windows-Crypto-DPAPI/Debug"
         ],
         "implementations": []
       },
@@ -15331,27 +16276,34 @@
       ],
       "keywords": [
         "environment files and application configuration secrets",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        ".env",
+        "web.config",
+        "appsettings.json",
+        "wp-config.php",
+        "connection string"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Environment files and application configuration secrets can expose database strings, API keys, tokens and application secrets.",
+      "summary": "A program needs to know its database, its mail server and its keys. They are written in a settings file that sits next to it, often one called .env.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1555",
-          "T1648"
-        ],
         "filenames": [
           "Environment files and application configuration secrets",
           "environment files and application configuration secrets"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1190"
+        ],
         "paths": [
-          ".env, web.config, appsettings.json and service configuration"
+          ".env, .env.production, config.php, wp-config.php, settings.py",
+          "web.config and appsettings.json, below C:\\inetpub\\",
+          "Environment= and EnvironmentFile= in /etc/systemd/system/*.service",
+          "sudo find / -name '.env*' -type f 2>/dev/null"
         ],
         "implementations": []
       },
@@ -15373,27 +16325,30 @@
       ],
       "keywords": [
         "/etc/shadow",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "shadow file",
+        "unshadow",
+        "linux password hashes"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "/etc/shadow can expose Linux password hashes and account ageing data.",
+      "summary": "This file holds the scrambled password of every account on a Linux computer, one line for each. Only root can read it.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1556.003"
-        ],
         "filenames": [
-          "/etc/shadow",
           "/etc/shadow"
+        ],
+        "attackIds": [
+          "T1003.008"
         ],
         "paths": [
           "/etc/shadow",
-          "/etc/shadow-"
+          "/etc/shadow-",
+          "auditctl -a always,exit -F arch=b64 -F path=/etc/shadow -F perm=r -F key=shadow",
+          "sudo passwd -S -a"
         ],
         "implementations": []
       },
@@ -15417,27 +16372,36 @@
       ],
       "keywords": [
         "git credential stores and personal access tokens",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "pat",
+        ".git-credentials",
+        "github token",
+        "ghp_",
+        "credential helper",
+        "gh auth"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Git credential stores and personal access tokens can expose repository credentials and personal access tokens.",
+      "summary": "Git has to prove who you are each time that it sends or fetches code. Most people use a token, a long password made by a machine, and let Git remember it.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "Git credential stores and personal access tokens",
           "git credential stores and personal access tokens"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1528",
+          "T1213.003"
+        ],
         "paths": [
           "~/.git-credentials",
-          "~/.gitconfig"
+          "git config --show-origin --get-all credential.helper",
+          "~/.config/gh/hosts.yml",
+          "git remote -v"
         ],
         "implementations": []
       },
@@ -15462,31 +16426,35 @@
         "Google workload token"
       ],
       "keywords": [
-        "google-cloud-service-account-keys-and-workload-tokens",
-        "credential target",
-        "high-value artefact"
+        "google cloud service-account keys and workload tokens",
+        "attacker target",
+        "gcp service account key",
+        "google workload token",
+        "json key",
+        "workload identity federation"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Google Cloud service-account keys and workload tokens can expose Google Cloud private keys or temporary OAuth access tokens representing a service account.",
+      "summary": "Programs in Google Cloud use accounts of their own. Inside Google they get short tokens, and nobody sees a password. Outside, many people download a key file and copy it to wherever the program runs.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1552.005"
-        ],
         "filenames": [
-          "Google Cloud service-account keys and workload tokens",
           "Google Cloud service-account keys and workload tokens",
           "GCP service account key",
           "Google workload token"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1552.005",
+          "T1098.001"
+        ],
         "paths": [
-          "service-account JSON key files",
-          "metadata-server token responses",
-          "workload process memory"
+          "gcloud iam service-accounts keys list --iam-account deploy@example-project.iam.gserviceaccount.com",
+          "gcloud iam service-accounts keys disable <key id> --iam-account <account>",
+          "GOOGLE_APPLICATION_CREDENTIALS"
         ],
         "implementations": []
       },
@@ -15510,26 +16478,32 @@
       ],
       "keywords": [
         "group policy preferences cpassword",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "gpp",
+        "cpassword",
+        "groups.xml",
+        "sysvol password",
+        "ms14-025"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Group Policy Preferences cpassword can expose legacy encrypted passwords distributed through Group Policy Preferences.",
+      "summary": "Administrators once used Group Policy to set the same local password on every computer. It was saved in a file that all of those computers, and so all of their users, could read.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1484.001"
-        ],
         "filenames": [
           "Group Policy Preferences cpassword",
           "group policy preferences cpassword"
         ],
+        "attackIds": [
+          "T1552.006"
+        ],
         "paths": [
-          "\\\\<domain>\\SYSVOL\\<domain>\\Policies\\{GUID}\\"
+          "\\\\<domain>\\SYSVOL\\<domain>\\Policies\\",
+          "findstr /S /I /M cpassword \\\\corp.example\\SYSVOL\\corp.example\\Policies\\*.xml",
+          "Groups.xml, Services.xml, ScheduledTasks.xml, DataSources.xml, Drives.xml, Printers.xml"
         ],
         "implementations": []
       },
@@ -15553,32 +16527,34 @@
       ],
       "keywords": [
         "kerberos ticket cache",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "ccache",
+        "tgt",
+        "krb5cc",
+        "klist",
+        "kirbi"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Kerberos ticket cache can expose TGTs and service tickets that can represent authenticated sessions.",
+      "summary": "When you sign in to a company network you get a ticket, good for the rest of the day. It is shown at each door, so that you do not have to give your password again.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1558.001",
-          "T1558.003",
-          "T1558",
-          "T1550.003",
-          "T1098",
-          "T1558.002"
-        ],
         "filenames": [
           "Kerberos ticket cache",
           "kerberos ticket cache"
         ],
+        "attackIds": [
+          "T1550.003",
+          "T1558",
+          "T1558.005"
+        ],
         "paths": [
-          "LSASS process memory",
-          "/tmp/krb5cc_<uid>"
+          "klist",
+          "/tmp/krb5cc_<user number>",
+          "klist purge"
         ],
         "implementations": []
       },
@@ -15605,31 +16581,36 @@
         "K8s client key"
       ],
       "keywords": [
-        "kubernetes-client-certificates-and-private-keys",
-        "credential target",
-        "high-value artefact"
+        "kubernetes client certificates and private keys",
+        "attacker target",
+        "kubernetes client certificate",
+        "k8s client key",
+        "ca.key",
+        "/etc/kubernetes/pki",
+        "kubeadm certs"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Kubernetes client certificates and private keys can expose client identity material that may authorise direct Kubernetes API access.",
+      "summary": "The parts of a cluster recognise each other by certificates, signed by the cluster's own authority. People can be given one too. The name and the groups are written inside.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1610",
-          "T1098.006"
-        ],
         "filenames": [
-          "Kubernetes client certificates and private keys",
           "Kubernetes client certificates and private keys",
           "Kubernetes client certificate",
           "K8s client key"
         ],
+        "attackIds": [
+          "T1552.004",
+          "T1649"
+        ],
         "paths": [
           "/etc/kubernetes/pki/",
-          "~/.kube/config"
+          "/var/lib/kubelet/pki/",
+          "sudo kubeadm certs check-expiration",
+          "kubectl get csr"
         ],
         "implementations": []
       },
@@ -15653,28 +16634,34 @@
       ],
       "keywords": [
         "kubernetes kubeconfig",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "~/.kube/config",
+        "admin.conf",
+        "kubeconfig",
+        "kubectl context"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Kubernetes kubeconfig can expose cluster endpoints, identities, certificates and bearer tokens.",
+      "summary": "This file tells kubectl which clusters you have, where they are and how to prove who you are. Many people have one file for all of them, from test to production.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1098.006",
-          "T1528"
-        ],
         "filenames": [
           "Kubernetes kubeconfig",
           "kubernetes kubeconfig"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1552.004",
+          "T1078"
+        ],
         "paths": [
           "~/.kube/config",
-          "/etc/kubernetes/admin.conf"
+          "/etc/kubernetes/admin.conf and super-admin.conf",
+          "/etc/rancher/k3s/k3s.yaml",
+          "kubectl config view --raw -o jsonpath='{.users[0].user.client-certificate-data}' \\| base64 -d \\| openssl x509 -noout -subject -enddate"
         ],
         "implementations": []
       },
@@ -15700,32 +16687,37 @@
         "Secret object"
       ],
       "keywords": [
-        "kubernetes-secrets-objects",
-        "credential target",
-        "high-value artefact"
+        "kubernetes secrets objects",
+        "attacker target",
+        "kubernetes secrets",
+        "k8s secrets",
+        "secret object",
+        "sealed secrets",
+        "stringdata"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Kubernetes Secrets objects can expose application passwords, keys, certificates and tokens stored as Kubernetes Secret data.",
+      "summary": "A Secret is where Kubernetes keeps a password, a key or a certificate until an application needs it. It is an object like any other, with a name and a few values.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1552.007"
-        ],
         "filenames": [
-          "Kubernetes Secrets objects",
           "Kubernetes Secrets objects",
           "Kubernetes Secrets",
           "K8s Secrets",
           "Secret object"
         ],
+        "attackIds": [
+          "T1552.007",
+          "T1613"
+        ],
         "paths": [
-          "Kubernetes API objects",
-          "etcd cluster data",
-          "mounted Secret volumes"
+          "kubectl get secrets -n shop",
+          "kubectl auth can-i list secrets --as system:serviceaccount:shop:web -n shop",
+          "--encryption-provider-config, in /etc/kubernetes/manifests/kube-apiserver.yaml",
+          "Secrets of the type helm.sh/release.v1"
         ],
         "implementations": []
       },
@@ -15749,27 +16741,33 @@
       ],
       "keywords": [
         "kubernetes service account tokens",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "service account token",
+        "/var/run/secrets/kubernetes.io/serviceaccount",
+        "projected token",
+        "automountserviceaccounttoken"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Kubernetes service account tokens can expose workload identity tokens and cluster API access.",
+      "summary": "Kubernetes gives nearly every container a token, in a file, so that the program inside can talk to the cluster. Most programs never do.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1528"
-        ],
         "filenames": [
           "Kubernetes service account tokens",
           "kubernetes service account tokens"
         ],
+        "attackIds": [
+          "T1528",
+          "T1552.007",
+          "T1550.001"
+        ],
         "paths": [
           "/var/run/secrets/kubernetes.io/serviceaccount/token",
-          "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+          "/var/lib/kubelet/pods/<uid>/volumes/kubernetes.io~projected/",
+          "kubectl get secrets -A --field-selector type=kubernetes.io/service-account-token"
         ],
         "implementations": []
       },
@@ -15793,29 +16791,31 @@
       ],
       "keywords": [
         "lsass memory",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "lsass.exe",
+        "lsass dump",
+        "minidump",
+        "mimikatz sekurlsa"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "LSASS memory can expose active logon sessions, tickets and credential material.",
+      "summary": "LSASS is the program that signs you in to Windows. It keeps what it needs in memory, so that you do not have to type your password for every file share.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001",
-          "T1550.002",
-          "T1550.003",
-          "T1556.001"
-        ],
         "filenames": [
           "LSASS memory",
           "lsass memory"
         ],
+        "attackIds": [
+          "T1003.001"
+        ],
         "paths": [
-          "lsass.exe process memory"
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\RunAsPPL",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest\\UseLogonCredential",
+          "query user"
         ],
         "implementations": []
       },
@@ -15837,27 +16837,32 @@
       ],
       "keywords": [
         "macos keychain",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "keychain access",
+        "login.keychain-db",
+        "security command",
+        "atomic stealer",
+        "amos"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "macOS Keychain can expose passwords, certificates, keys and application secrets.",
+      "summary": "A Mac keeps passwords, keys and certificates in its keychain. Safari, Chrome, Mail and the Wi-Fi menu all use it, so that you do not have to remember anything.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1543.001"
-        ],
         "filenames": [
           "macOS Keychain",
           "macos keychain"
         ],
+        "attackIds": [
+          "T1555.001"
+        ],
         "paths": [
-          "~/Library/Keychains/",
-          "/Library/Keychains/System.keychain"
+          "~/Library/Keychains/login.keychain-db",
+          "/Library/Keychains/System.keychain",
+          "security dump-keychain"
         ],
         "implementations": []
       },
@@ -15881,33 +16886,38 @@
         "startup-config"
       ],
       "keywords": [
-        "network-device-configuration-backups",
-        "credential target",
-        "high-value artefact"
+        "network-device configuration backups",
+        "attacker target",
+        "router config",
+        "switch configuration",
+        "startup-config",
+        "running-config",
+        "oxidized",
+        "rancid",
+        "firewall backup"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Network-device configuration backups can expose device credentials, addressing, routing, trust relationships and management policy.",
+      "summary": "The settings of a router, a switch or a firewall are one long text file. A copy is kept somewhere, so that a broken device can be replaced within the hour.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1046"
-        ],
         "filenames": [
-          "Network-device configuration backups",
           "Network-device configuration backups",
           "router config",
           "switch configuration",
           "startup-config"
         ],
+        "attackIds": [
+          "T1602.002",
+          "T1552.001"
+        ],
         "paths": [
-          "network management systems",
-          "TFTP or SCP repositories",
-          "administrator workstations",
-          "device startup and running configurations"
+          "show running-config, and show startup-config",
+          "~/.config/oxidized/",
+          "grep -rE 'password 7|snmp-server community|key 7' <folder>"
         ],
         "implementations": []
       },
@@ -15933,33 +16943,36 @@
       ],
       "keywords": [
         "ntds.dit",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "ntds",
+        "nttds.dit",
+        "active directory database",
+        "domain controller hashes",
+        "krbtgt"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "NTDS.dit is the Active Directory database on a domain controller and contains credential-derived material for domain accounts.",
+      "summary": "This is the whole of Active Directory in one file. It sits on each domain controller, and knows every person, computer and group in the company.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1098",
-          "T1003.006",
-          "T1558.001",
-          "T1003.003"
-        ],
         "filenames": [
           "NTDS.dit",
           "ntds",
           "nttds.dit",
           "Active Directory database"
         ],
+        "attackIds": [
+          "T1003.003",
+          "T1003.006",
+          "T1558.001"
+        ],
         "paths": [
-          "%SystemRoot%\\NTDS\\Ntds.dit",
-          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters",
-          "System-state backups, VSS snapshots and VM snapshots"
+          "%SystemRoot%\\NTDS\\ntds.dit",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters\\DSA Database file",
+          "Get-ADUser krbtgt -Properties PasswordLastSet"
         ],
         "implementations": []
       },
@@ -15985,32 +16998,39 @@
         "PLC project archive"
       ],
       "keywords": [
-        "ot-engineering-workstation-project-archives",
-        "credential target",
-        "high-value artefact"
+        "ot engineering-workstation project archives",
+        "attacker target",
+        "engineering project",
+        "ews archive",
+        "plc project archive",
+        "tia portal project",
+        "studio 5000",
+        "acd",
+        "hmi project"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "OT engineering-workstation project archives can expose controller projects, tag databases, network layouts and device credentials used for industrial engineering.",
+      "summary": "The project is everything an engineer knows about a plant, in one folder: the programs, the names of each pump and sensor, the network, the screens that the operators see.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T0889"
-        ],
         "filenames": [
-          "OT engineering-workstation project archives",
           "OT engineering-workstation project archives",
           "engineering project",
           "EWS archive",
           "PLC project archive"
         ],
+        "attackIds": [
+          "T0882",
+          "T0811",
+          "T0873"
+        ],
         "paths": [
-          "engineering workstation project directories",
-          "shared project repositories",
-          "removable media and archive servers"
+          "Folders with a file ending in .ap and a version number, or .s7p for older ones",
+          "Files ending in .ACD",
+          "Email, USB sticks, contractors' laptops, cloud drives"
         ],
         "implementations": []
       },
@@ -16038,31 +17058,40 @@
         "package token"
       ],
       "keywords": [
-        "package-registry-credentials",
-        "credential target",
-        "high-value artefact"
+        "package registry credentials",
+        "attacker target",
+        ".npmrc",
+        "pypi token",
+        ".pypirc",
+        "nuget api key",
+        "package token",
+        "npm publish"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Package registry credentials can expose tokens and credentials used to publish or retrieve software packages.",
+      "summary": "Programs are built from thousands of ready-made parts, fetched from places like npm and PyPI. The people who make those parts use a token to publish a new version.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
-          "Package registry credentials",
           "Package registry credentials",
           ".npmrc",
           "PyPI token",
           "NuGet API key",
           "package token"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1195.001",
+          "T1195.002"
+        ],
         "paths": [
-          "~/.npmrc or <project>/.npmrc",
-          "~/.config/pip/pip.conf",
-          "%APPDATA%\\NuGet\\NuGet.Config"
+          "~/.npmrc, and .npmrc in the project",
+          "~/.pypirc, and ~/.config/pip/pip.conf",
+          "%APPDATA%\\NuGet\\NuGet.Config",
+          "npm token list"
         ],
         "implementations": []
       },
@@ -16086,26 +17115,33 @@
       ],
       "keywords": [
         "password manager vaults",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "keepass",
+        "kdbx",
+        "bitwarden",
+        "lastpass",
+        "1password",
+        "master password"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Password manager vaults can expose concentrated personal and enterprise credentials.",
+      "summary": "A password manager keeps all of your passwords in one locked box, called a vault. You remember one long password, and it remembers the rest.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "Password manager vaults",
           "password manager vaults"
         ],
+        "attackIds": [
+          "T1555.005"
+        ],
         "paths": [
-          "Vendor-specific vault databases and browser extensions"
+          "Files ending in .kdbx",
+          "%APPDATA%\\Bitwarden\\",
+          "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\<profile>\\Local Extension Settings\\"
         ],
         "implementations": []
       },
@@ -16129,33 +17165,37 @@
         "logic backup"
       ],
       "keywords": [
-        "plc-programs-and-logic-backups",
-        "credential target",
-        "high-value artefact"
+        "plc programs and logic backups",
+        "attacker target",
+        "plc logic",
+        "controller program",
+        "logic backup",
+        "ladder logic",
+        "program upload"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "PLC programs and logic backups can expose approved control logic, tags, hardware configuration and process intent.",
+      "summary": "A controller runs one program, over and over, many times a second: if the tank is full, close the valve. A copy of that program is kept, so that the plant can start again after a failure.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T0889",
-          "T1692.001"
-        ],
         "filenames": [
-          "PLC programs and logic backups",
           "PLC programs and logic backups",
           "PLC logic",
           "controller program",
           "logic backup"
         ],
+        "attackIds": [
+          "T0845",
+          "T0889",
+          "T0843"
+        ],
         "paths": [
-          "controller memory",
-          "engineering project exports",
-          "asset-management and backup servers"
+          "Online, Compare",
+          "The card in the front of the controller",
+          "The server of a version control system for plants"
         ],
         "implementations": []
       },
@@ -16177,25 +17217,35 @@
       ],
       "keywords": [
         "process memory and /proc environment data",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "/proc/pid/environ",
+        "/proc/pid/mem",
+        "core dump",
+        "gcore",
+        "ptrace"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Process memory and /proc environment data can expose runtime tokens, credentials and environment secrets.",
+      "summary": "On Linux every running program has a folder below /proc. In it you can read how the program was started, which settings it was given and, if you have the right, all of its memory.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
           "Process memory and /proc environment data",
           "process memory and /proc environment data"
         ],
+        "attackIds": [
+          "T1003.007",
+          "T1552.001",
+          "T1005"
+        ],
         "paths": [
           "/proc/<pid>/environ",
-          "/proc/<pid>/mem"
+          "/proc/<pid>/mem, with a map in /proc/<pid>/maps",
+          "sysctl kernel.yama.ptrace_scope",
+          "coredumpctl list"
         ],
         "implementations": []
       },
@@ -16222,31 +17272,38 @@
         "mailbox archive"
       ],
       "keywords": [
-        "pst-ost-and-mbox-email-stores",
-        "credential target",
-        "high-value artefact"
+        "pst, ost and mbox email stores",
+        "attacker target",
+        "pst",
+        "ost",
+        "mbox",
+        "mailbox archive",
+        "outlook data file",
+        "email export"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "PST, OST and MBOX email stores can expose cached or exported email, attachments, contacts and mailbox metadata.",
+      "summary": "Outlook, Thunderbird and other mail programs can keep years of email in one big file. An OST is a copy of what is on the server, a PST is an archive that somebody made, and an mbox is the plain text cousin.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
-          "PST, OST and MBOX email stores",
           "PST, OST and MBOX email stores",
           "PST",
           "OST",
           "MBOX",
           "mailbox archive"
         ],
+        "attackIds": [
+          "T1114.001",
+          "T1560.001"
+        ],
         "paths": [
           "%LOCALAPPDATA%\\Microsoft\\Outlook\\*.ost",
           "%USERPROFILE%\\Documents\\Outlook Files\\*.pst",
-          "/var/mail/<user> or /var/spool/mail/<user>"
+          "~/.thunderbird/<profile>/Mail/"
         ],
         "implementations": []
       },
@@ -16270,26 +17327,33 @@
       ],
       "keywords": [
         "sam hive",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "security account manager",
+        "sam file",
+        "local account hashes",
+        "ntlm hash",
+        "secretsdump"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "SAM hive can expose local account password hashes and account metadata.",
+      "summary": "Every Windows computer has a few accounts of its own, apart from the company's. Their scrambled passwords live in this file.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1550.002"
-        ],
         "filenames": [
           "SAM hive",
           "sam hive"
         ],
+        "attackIds": [
+          "T1003.002",
+          "T1550.002"
+        ],
         "paths": [
-          "%SystemRoot%\\System32\\config\\SAM"
+          "%SystemRoot%\\System32\\config\\SAM",
+          "HKLM\\SAM",
+          "Get-LocalUser \\| Select-Object Name, Enabled, PasswordLastSet"
         ],
         "implementations": []
       },
@@ -16311,24 +17375,34 @@
       ],
       "keywords": [
         "saml/oidc signing keys and federation certificates",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "token-signing certificate",
+        "golden saml",
+        "jwks",
+        "ad fs",
+        "federation metadata",
+        "signing key"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "SAML/OIDC signing keys and federation certificates can expose keys that establish trust for federated identity assertions.",
+      "summary": "With single sign-on, one system vouches for you to all of the others. It signs a note that says who you are, and they check the signature and let you in.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
           "SAML/OIDC signing keys and federation certificates",
           "saml/oidc signing keys and federation certificates"
         ],
+        "attackIds": [
+          "T1606.002",
+          "T1552.004"
+        ],
         "paths": [
-          "Identity provider key stores and HSMs"
+          "Get-AdfsCertificate -CertificateType Token-Signing",
+          "Get-MgDomainFederationConfiguration -DomainId corp.example",
+          "https://login.corp.example/.well-known/openid-configuration"
         ],
         "implementations": []
       },
@@ -16352,28 +17426,34 @@
       ],
       "keywords": [
         "saved rdp credentials",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "rdp password",
+        ".rdp file",
+        "default.rdp",
+        "termsrv",
+        "mstsc"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Saved RDP credentials can expose credentials and target history for remote desktop access.",
+      "summary": "Remote Desktop can remember a computer, a name and a password, so that a double click takes you there. The settings go into a small file, and the password into Windows' own store.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "Saved RDP credentials",
           "saved rdp credentials"
         ],
+        "attackIds": [
+          "T1555.004",
+          "T1552.001",
+          "T1021.001"
+        ],
         "paths": [
           "%USERPROFILE%\\Documents\\Default.rdp",
           "HKCU\\Software\\Microsoft\\Terminal Server Client\\Servers",
-          "%LOCALAPPDATA%\\Microsoft\\Credentials\\"
+          "cmdkey /list:TERMSRV/*"
         ],
         "implementations": []
       },
@@ -16397,24 +17477,32 @@
       ],
       "keywords": [
         "security hive and lsa secrets",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "lsa secrets",
+        "security hive",
+        "$machine.acc",
+        "dpapi_system",
+        "service account password"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "SECURITY hive and LSA secrets can expose service credentials, cached secrets and LSA-protected material.",
+      "summary": "Some services have to sign in when nobody is there. Windows keeps their passwords here, so that it can type them in for itself.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
           "SECURITY hive and LSA secrets",
           "security hive and lsa secrets"
         ],
+        "attackIds": [
+          "T1003.004"
+        ],
         "paths": [
-          "%SystemRoot%\\System32\\config\\SECURITY"
+          "%SystemRoot%\\System32\\config\\SECURITY",
+          "HKLM\\SECURITY\\Policy\\Secrets",
+          "Get-CimInstance Win32_Service \\| Select-Object Name, StartName"
         ],
         "implementations": []
       },
@@ -16436,28 +17524,33 @@
       ],
       "keywords": [
         "shell history",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "bash_history",
+        "zsh_history",
+        "psreadline",
+        "consolehost_history.txt",
+        "command history"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Shell history can expose commands that may expose credentials, targets and administrative actions.",
+      "summary": "The command line remembers what you typed, so that you can press the up arrow and use it again. The list is saved in a plain text file.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1053.003"
-        ],
         "filenames": [
           "Shell history",
           "shell history"
         ],
+        "attackIds": [
+          "T1552.003",
+          "T1070.003"
+        ],
         "paths": [
-          "~/.bash_history",
-          "~/.zsh_history",
-          "%APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt"
+          "~/.bash_history or ~/.zsh_history",
+          "%APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt",
+          "~/.mysql_history, ~/.psql_history, ~/.python_history"
         ],
         "implementations": []
       },
@@ -16479,26 +17572,33 @@
       ],
       "keywords": [
         "source repositories containing secrets",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "hardcoded password",
+        "gitleaks",
+        "trufflehog",
+        "secret scanning",
+        "git history"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Source repositories containing secrets can expose credentials, endpoints, signing keys and deployment history.",
+      "summary": "Somebody writes a password into the code \"just to test it\", and saves. Git never forgets: the next change may take it out, but the old version is still there for anybody who has a copy.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1525"
-        ],
         "filenames": [
           "Source repositories containing secrets",
           "source repositories containing secrets"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1213.003"
+        ],
         "paths": [
-          "Git repositories and exported source archives"
+          "gitleaks git -v",
+          "git log -S 'Winter-Boat-41' --all --oneline",
+          "Security, Secret scanning"
         ],
         "implementations": []
       },
@@ -16523,31 +17623,37 @@
         "agent socket"
       ],
       "keywords": [
-        "ssh-agent-sockets-and-forwarded-identities",
-        "credential target",
-        "high-value artefact"
+        "ssh agent sockets and forwarded identities",
+        "attacker target",
+        "ssh_auth_sock",
+        "ssh agent forwarding",
+        "agent socket",
+        "ssh-add",
+        "forwardagent"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "SSH agent sockets and forwarded identities can expose live access to signing operations performed by keys held in an SSH agent.",
+      "summary": "The agent is a small program that holds your keys in memory once you have typed the passphrase, so that you need not type it again. Other programs ask it to sign for them, through a special file.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1098.004"
-        ],
         "filenames": [
-          "SSH agent sockets and forwarded identities",
           "SSH agent sockets and forwarded identities",
           "SSH_AUTH_SOCK",
           "SSH agent forwarding",
           "agent socket"
         ],
+        "attackIds": [
+          "T1563.001",
+          "T1021.004"
+        ],
         "paths": [
-          "$SSH_AUTH_SOCK",
-          "/tmp/ssh-*/agent.*"
+          "echo $SSH_AUTH_SOCK",
+          "ssh-add -l",
+          "sudo find /tmp /home -type s -name 'agent.*' 2>/dev/null",
+          "\\\\.\\pipe\\openssh-ssh-agent"
         ],
         "implementations": []
       },
@@ -16569,28 +17675,35 @@
       ],
       "keywords": [
         "ssh private keys",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "id_rsa",
+        "id_ed25519",
+        "authorized_keys",
+        "passphrase",
+        "ssh-keygen",
+        "host key"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "SSH private keys can expose private keys that authenticate users and services.",
+      "summary": "An SSH key comes in two halves. The public one is put on servers, like a lock. The private one stays with you, and opens every server that has the lock.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1098.004"
-        ],
         "filenames": [
           "SSH private keys",
           "ssh private keys"
         ],
+        "attackIds": [
+          "T1552.004",
+          "T1021.004"
+        ],
         "paths": [
           "~/.ssh/id_*",
-          "%USERPROFILE%\\.ssh\\",
-          "/etc/ssh/ssh_host_*_key"
+          "/etc/ssh/ssh_host_*_key",
+          "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
+          "ssh-keygen -y -P \"\" -f ~/.ssh/id_ed25519"
         ],
         "implementations": []
       },
@@ -16614,26 +17727,33 @@
       ],
       "keywords": [
         "system hive and boot key material",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "system hive",
+        "boot key",
+        "syskey",
+        "bootkey"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "SYSTEM hive and boot key material can expose system configuration and key material needed to protect other Windows stores.",
+      "summary": "This part of the registry holds the computer's settings: its name, its drivers and its services. Hidden among them is the boot key, which unlocks the password files.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.003"
-        ],
         "filenames": [
           "SYSTEM hive and boot key material",
           "system hive and boot key material"
         ],
+        "attackIds": [
+          "T1003.002",
+          "T1003.003",
+          "T1003.004"
+        ],
         "paths": [
-          "%SystemRoot%\\System32\\config\\SYSTEM"
+          "%SystemRoot%\\System32\\config\\SYSTEM",
+          "%SystemRoot%\\System32\\config\\RegBack",
+          "vssadmin list shadows"
         ],
         "implementations": []
       },
@@ -16657,26 +17777,33 @@
       ],
       "keywords": [
         "system-state and directory backups",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "system state backup",
+        "wbadmin",
+        "domain controller backup",
+        "ifm"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "System-state and directory backups can expose recoverable identity databases, registry state and keys.",
+      "summary": "A system state backup is what you need to bring back a dead Windows server: its registry, its start-up files and, on a domain controller, the whole directory.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "System-state and directory backups",
           "system-state and directory backups"
         ],
+        "attackIds": [
+          "T1003.003",
+          "T1003.002",
+          "T1552.001"
+        ],
         "paths": [
-          "Windows system-state and directory service backups"
+          "wbadmin get versions",
+          "Microsoft-Windows-Backup",
+          "A folder with \"Active Directory\" and \"registry\" side by side"
         ],
         "implementations": []
       },
@@ -16701,32 +17828,35 @@
         "tfstate"
       ],
       "keywords": [
-        "terraform-state-files",
-        "credential target",
-        "high-value artefact"
+        "terraform state files",
+        "attacker target",
+        "terraform.tfstate",
+        "tfstate",
+        "opentofu",
+        "remote state",
+        "infrastructure as code"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Terraform state files can expose deployed infrastructure values, resource identifiers and sometimes provider or application secrets.",
+      "summary": "Terraform builds servers and networks from a written plan. To know what it has already built, it writes all of it down in one file, the state.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1552.005",
-          "T1530"
-        ],
         "filenames": [
-          "Terraform state files",
           "Terraform state files",
           "terraform.tfstate",
           "tfstate"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1530"
+        ],
         "paths": [
-          "./terraform.tfstate",
-          "./terraform.tfstate.backup",
-          "Configured backend"
+          "terraform.tfstate and terraform.tfstate.backup, in the project's folder",
+          ".terraform/terraform.tfstate",
+          "terraform show -json"
         ],
         "implementations": []
       },
@@ -16750,28 +17880,33 @@
       ],
       "keywords": [
         "unattended installation and sysprep files",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "unattend.xml",
+        "autounattend.xml",
+        "sysprep.inf",
+        "answer file",
+        "mdt",
+        "panther"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Unattended installation and Sysprep files can expose deployment credentials, product configuration and joining secrets.",
+      "summary": "To set up a hundred computers without sitting at each one, you write the answers down beforehand. Windows reads them from a file while it installs, and keeps a copy.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "Unattended installation and Sysprep files",
           "unattended installation and sysprep files"
         ],
+        "attackIds": [
+          "T1552.001"
+        ],
         "paths": [
-          "%SystemRoot%\\Panther\\Unattend.xml",
-          "%SystemRoot%\\System32\\Sysprep\\Panther\\Unattend.xml",
-          "<media>:\\Autounattend.xml"
+          "%SystemRoot%\\Panther\\unattend.xml",
+          "%SystemRoot%\\System32\\Sysprep\\unattend.xml",
+          "C:\\unattend.xml or autounattend.xml"
         ],
         "implementations": []
       },
@@ -16799,32 +17934,39 @@
         "VAULT_TOKEN"
       ],
       "keywords": [
-        "vault-tokens-and-response-wrapping-tokens",
-        "credential target",
-        "high-value artefact"
+        "vault tokens and response-wrapping tokens",
+        "attacker target",
+        "vault token",
+        "wrapping token",
+        "vault_token",
+        ".vault-token",
+        "hvs.",
+        "approle"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Vault tokens and response-wrapping tokens can expose bearer material that authorises Vault API operations or unwraps a protected response.",
+      "summary": "Vault keeps secrets, and a token is what you show it to get one. You are given a token when you sign in, and it stops working after a while.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1555"
-        ],
         "filenames": [
-          "Vault tokens and response-wrapping tokens",
           "Vault tokens and response-wrapping tokens",
           "Vault token",
           "wrapping token",
           "VAULT_TOKEN"
         ],
+        "attackIds": [
+          "T1528",
+          "T1555",
+          "T1552.001"
+        ],
         "paths": [
-          "workload environment and memory",
-          "Vault agent token sinks",
-          "temporary deployment files"
+          "~/.vault-token",
+          "VAULT_TOKEN",
+          "vault token lookup",
+          "vault token revoke -accessor <accessor>"
         ],
         "implementations": []
       },
@@ -16848,26 +17990,37 @@
       ],
       "keywords": [
         "vm snapshots and disk images",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "vmdk",
+        "vhdx",
+        "avhdx",
+        "checkpoint",
+        ".vmem",
+        "ebs snapshot",
+        "golden image"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "VM snapshots and disk images can expose complete machine state including files, memory and configuration.",
+      "summary": "A virtual computer is really just a few large files on a bigger one. A snapshot is a copy of them at one moment, so that you can go back if an update goes wrong.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1530"
-        ],
         "filenames": [
           "VM snapshots and disk images",
           "vm snapshots and disk images"
         ],
+        "attackIds": [
+          "T1578.001",
+          "T1003.003",
+          "T1005"
+        ],
         "paths": [
-          "Hypervisor datastores and backup platforms"
+          ".vhdx and .avhdx files, by default below C:\\ProgramData\\Microsoft\\Windows\\Hyper-V and C:\\Users\\Public\\Documents\\Hyper-V",
+          "/vmfs/volumes/<datastore>/<name>/",
+          "aws ec2 describe-snapshots --owner-ids self",
+          "aws ec2 describe-snapshots --restorable-by-user-ids all --owner-ids self"
         ],
         "implementations": []
       },
@@ -16895,31 +18048,39 @@
         "VPN recovery code"
       ],
       "keywords": [
-        "vpn-profiles-client-certificates-and-recovery-material",
-        "credential target",
-        "high-value artefact"
+        "vpn profiles, client certificates and recovery material",
+        "attacker target",
+        "vpn profile",
+        ".ovpn",
+        "client certificate",
+        "vpn recovery code",
+        "wg0.conf",
+        "backup codes"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "VPN profiles, client certificates and recovery material can expose connection details and authentication material used to enter protected networks.",
+      "summary": "A VPN profile is a small file that says how to reach your company from outside, and proves that you may. People receive it by email, save it, and forget it.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [],
         "filenames": [
-          "VPN profiles, client certificates and recovery material",
           "VPN profiles, client certificates and recovery material",
           "VPN profile",
           "client certificate",
           "VPN recovery code"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1552.004",
+          "T1133"
+        ],
         "paths": [
-          "VPN client profile directories",
-          "certificate stores",
-          "mobile configuration profiles",
-          "recovery-code stores"
+          "%USERPROFILE%\\OpenVPN\\config\\",
+          "/etc/wireguard/",
+          "%APPDATA%\\Microsoft\\Network\\Connections\\Pbk\\rasphone.pbk",
+          "/etc/NetworkManager/system-connections/"
         ],
         "implementations": []
       },
@@ -16943,27 +18104,33 @@
       ],
       "keywords": [
         "wi-fi profiles",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "wlan profile",
+        "netsh wlan",
+        "psk",
+        "networkmanager",
+        "wireless password"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Wi-Fi profiles can expose wireless network names, settings and sometimes recoverable keys.",
+      "summary": "Your computer remembers each Wi-Fi network that you have joined, with its password, so that it can join again by itself.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "Wi-Fi profiles",
           "wi-fi profiles"
         ],
+        "attackIds": [
+          "T1552.001",
+          "T1669"
+        ],
         "paths": [
           "%ProgramData%\\Microsoft\\Wlansvc\\Profiles\\Interfaces\\",
-          "/etc/NetworkManager/system-connections/"
+          "/etc/NetworkManager/system-connections/",
+          "netsh wlan show profiles"
         ],
         "implementations": []
       },
@@ -16987,28 +18154,33 @@
       ],
       "keywords": [
         "windows credential manager and vault",
-        "credential target",
-        "high-value artefact"
+        "attacker target",
+        "credential manager",
+        "windows vault",
+        "cmdkey",
+        "saved passwords",
+        "vaultcmd"
       ],
       "categories": [
         "artefacts",
         "attacker-target"
       ],
-      "summary": "Windows Credential Manager and Vault can expose saved application, network and web credentials.",
+      "summary": "When Windows asks \"Remember my credentials?\" and you say yes, this is where they go: passwords for file shares, Remote Desktop, websites and some programs.",
       "commonImplementations": [],
       "identifiers": {
         "ports": [],
-        "attackIds": [
-          "T1003.001"
-        ],
         "filenames": [
           "Windows Credential Manager and Vault",
           "windows credential manager and vault"
         ],
+        "attackIds": [
+          "T1555.004"
+        ],
         "paths": [
-          "%APPDATA%\\Microsoft\\Credentials\\",
-          "%LOCALAPPDATA%\\Microsoft\\Credentials\\",
-          "%LOCALAPPDATA%\\Microsoft\\Vault\\"
+          "cmdkey /list",
+          "%LOCALAPPDATA%\\Microsoft\\Credentials\\ and %APPDATA%\\Microsoft\\Credentials\\",
+          "%LOCALAPPDATA%\\Microsoft\\Vault\\",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\DisableDomainCreds"
         ],
         "implementations": []
       },

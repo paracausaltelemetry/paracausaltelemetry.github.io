@@ -4,18 +4,18 @@ import { fileURLToPath } from "node:url";
 import { ICONS } from "./lib/guide-visuals.mjs";
 
 /*
- * Observer's attack pages, from observer/content/attacks/*.md (the format is in
- * the README there). Writes them into observer/data/shards/attacks.json and
+ * Observer's attack, service and artefact pages, from observer/content/ (the
+ * format is in the README there). Writes them into observer/data/shards/ and
  * observer/data/catalog.json.
  *
- * Run `node scripts/build-attacks.mjs` after changing one, then
- * build-observer-index. CI runs it with --check.
+ * Run `node scripts/build-observer-pages.mjs` after changing one, then
+ * build-ports and build-observer-index. CI runs it with --check.
  */
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
-const SOURCE = "observer/content/attacks";
-const SHARD = "observer/data/shards/attacks.json";
+const SOURCE = "observer/content";
+const SHARDS = "observer/data/shards";
 const CATALOG = "observer/data/catalog.json";
 const GROUPS = { service: "services", port: "ports", artefact: "artefacts", attack: "attacks", fundamentals: "learn", ref: "learn", evt: "events", sysmon: "events", rdp: "events", def: "events", reg: "events", tech: "events", tool: "learn" };
 const text = (path) => readFileSync(resolve(ROOT, path), "utf8").replace(/\r\n/g, "\n");
@@ -23,7 +23,13 @@ const json = (path) => JSON.parse(text(path));
 const errors = [];
 
 const { techniques } = json("data/attack.json");
-const shard = json(SHARD);
+// What each kind of page is made of, besides Check, Normal, Stop and Find.
+const KINDS = {
+  attacks: { prefix: "attack", parts: ["Steps"] },
+  services: { prefix: "service", parts: ["Steps"] },
+  artefacts: { prefix: "artefact", parts: ["Inside", "Opened"] }
+};
+const shards = Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, json(`${SHARDS}/${kind}.json`)]));
 const catalog = json(CATALOG);
 const pages = new Map(catalog.entries.map((entry) => [entry.id, entry]));
 const list = (value = "") => value.split(",").map((part) => part.trim()).filter(Boolean);
@@ -33,6 +39,46 @@ const technique = (page, id) => {
   if (!techniques[id]) { errors.push(`${page}: ${id} is not a current ATT&CK number`); return null; }
   const parent = id.includes(".") ? `${techniques[id.split(".")[0]][0]}: ` : "";
   return { id, name: parent + techniques[id][0], url: `https://attack.mitre.org/techniques/${id.replace(".", "/")}/` };
+};
+
+// One line of a record: "Name = value ! why it matters". On a service or an
+// artefact, "Name = usual ~ odd ! why" shows both sides of the switch.
+const readField = (page, line) => {
+  const [, name, shown, why] = /^(.+?) = (.+?)(?: ! (.+))?$/.exec(line) || [];
+  if (!name) { errors.push(`${page}: cannot read "${line}"`); return {}; }
+  const [value, odd] = shown.split(" ~ ");
+  return { name, value, ...(odd && { odd }), ...(why && { why }) };
+};
+
+// A file with its parts marked, as {1:text}, and what each part is.
+const readInside = (page, block) => {
+  const [sample, ...notes] = block.trim().split(/\n{2,}/);
+  const [, title] = /^title: (.+)$/.exec(sample.split("\n")[0]) || [];
+  const lines = sample.split("\n").slice(1).map((line) => line.split(/(\{\d+:.+?\})/).filter(Boolean).map((piece) => {
+    const [, number, shown] = /^\{(\d+):(.+)\}$/.exec(piece) || [];
+    return number ? { part: number - 1, text: shown } : { text: piece };
+  }));
+  const parts = notes.map((note, index) => {
+    const [, number, name, words] = /^(\d+)\. (.+)\n([\s\S]+)$/.exec(note) || [];
+    if (Number(number) !== index + 1) errors.push(`${page}: cannot read the part "${note.split("\n")[0]}"`);
+    return { name, text: words?.replace(/\n/g, " ") };
+  });
+  const marked = new Set(lines.flat().filter((piece) => "part" in piece).map((piece) => piece.part));
+  if (!title || !parts.length || marked.size !== parts.length || [...marked].some((part) => !parts[part])) errors.push(`${page}: every marked part needs a note, and every note a part`);
+  return { title, lines, parts };
+};
+
+// The record left when somebody opens an artefact.
+const readOpened = (page, block) => {
+  const opened = { fields: [] };
+  for (const line of block.trim().split("\n")) {
+    const [, key, value] = /^(log|then): (.+)$/.exec(line) || [];
+    if (key === "log") { const [record, phrase] = value.split(" | "); Object.assign(opened, { record, phrase }); }
+    else if (key) opened.then = value;
+    else opened.fields.push(readField(page, line));
+  }
+  if (!opened.phrase || !opened.fields.some((field) => field.odd)) errors.push(`${page}: Opened needs a log, where it is, and a value that gives a thief away`);
+  return opened;
 };
 
 // The walk-through: who takes part, and what each step does and leaves behind.
@@ -59,11 +105,10 @@ const readWalk = (page, block) => {
       const [, key, value] = /^(log|quiet|tries|then): (.+)$/.exec(line) || [];
       if (key === "log") { const [where, record, phrase] = value.split(" | "); step.log = { at: at(where), record, ...(phrase && { phrase }), fields: [] }; }
       else if (key === "tries") step.tries = list(value);
+      else if (key === "quiet") { const [usual, odd] = value.split(" ~ "); Object.assign(step, { quiet: usual, ...(odd && { odd }) }); }
       else if (key) step[key] = value;
-      else if (step.log && line.includes(" = ")) {
-        const [, name, shown, why] = /^(.+?) = (.+?)(?: ! (.+))?$/.exec(line);
-        step.log.fields.push({ name, value: shown, ...(why && { why }) });
-      } else step.text = `${step.text} ${line}`.trim();
+      else if (step.log && line.includes(" = ")) step.log.fields.push(readField(page, line));
+      else step.text = `${step.text} ${line}`.trim();
     }
     if (!step.text || Boolean(step.log) === Boolean(step.quiet)) errors.push(`${page}: "${label}" needs a sentence, and either a log or a reason nothing is recorded`);
     return step;
@@ -71,11 +116,11 @@ const readWalk = (page, block) => {
   return { places: places.map(({ key, ...place }) => place), steps };
 };
 
-const blocks = readdirSync(resolve(ROOT, SOURCE)).filter((file) => file.endsWith(".md") && file !== "README.md").flatMap((file) => {
-  const document = text(`${SOURCE}/${file}`);
+const blocks = Object.keys(KINDS).flatMap((kind) => readdirSync(resolve(ROOT, SOURCE, kind)).filter((file) => file.endsWith(".md")).map((file) => ({ kind, file }))).flatMap(({ kind, file }) => {
+  const document = text(`${SOURCE}/${kind}/${file}`);
   const reviewed = /^reviewed: (\d{4}-\d{2}-\d{2})$/m.exec(document)?.[1];
   if (!reviewed) errors.push(`${file}: needs a "reviewed:" date`);
-  return document.split(/^(?=## )/m).slice(1).map((block) => ({ block, reviewed }));
+  return document.split(/^(?=## )/m).slice(1).map((block) => ({ kind, block, reviewed }));
 });
 const written = new Set();
 // A search for a tool opens one page: the only one that names it, or the one that marks it with a star.
@@ -87,24 +132,30 @@ const owns = (page, tool) => {
   return tool.startsWith("*") || !starred;
 };
 
-for (const { block, reviewed } of blocks) {
+for (const { kind, block, reviewed } of blocks) {
   const [main, ...rest] = block.trim().split(/^### /m);
-  const page = /^## ([a-z0-9-]+)$/m.exec(main)?.[1];
-  const entry = shard.entries.find((item) => item.id === `attack-${page}`);
-  if (!entry) { errors.push(`there is no Observer page called attack-${page}`); continue; }
+  const page = `${KINDS[kind].prefix}-${/^## ([a-z0-9-]+)$/m.exec(main)?.[1]}`;
+  const entry = shards[kind].entries.find((item) => item.id === page);
+  if (!entry) { errors.push(`there is no Observer page called ${page}`); continue; }
   if (written.has(page)) errors.push(`${page}: is written twice`);
   written.add(page);
   const [metaText, what, why] = main.split("\n").slice(1).join("\n").trim().split(/\n{2,}/);
   const meta = { source: [] };
   for (const line of metaText.split("\n")) {
-    const [, key, value] = /^(attack|tools|events|links|source): (.+)$/.exec(line) || [];
+    const [, key, value] = /^(attack|tools|ports|also|events|links|source): (.+)$/.exec(line) || [];
     if (!key) errors.push(`${page}: cannot read "${line}"`);
     else if (key === "source") meta.source.push(value); else meta[key] = value;
   }
   const parts = Object.fromEntries(rest.map((part) => { const cut = part.indexOf("\n"); return [part.slice(0, cut).trim(), part.slice(cut + 1).trim()]; }));
-  for (const name of ["Steps", "Check", "Normal", "Stop", "Find"]) if (!parts[name]) errors.push(`${page}: needs ### ${name}`);
-  if (!what || !why || !parts.Steps) { errors.push(`${page}: needs what it is and why it matters`); continue; }
+  for (const name of [...KINDS[kind].parts, "Check", "Normal", "Stop", "Find"]) if (!parts[name]) errors.push(`${page}: needs ### ${name}`);
+  if (!what || !why || KINDS[kind].parts.some((name) => !parts[name])) { errors.push(`${page}: needs what it is and why it matters`); continue; }
   const relationships = {};
+  const ports = list(meta.ports);
+  for (const port of ports) {
+    const owner = catalog.entries.find((item) => item.kind === "port" && item.identifiers.ports.includes(port));
+    if (!owner) errors.push(`${page}: there is no page for port ${port}`);
+    else if (!relationships.ports?.some((link) => link.id === owner.id)) (relationships.ports ||= []).push({ id: owner.id, title: owner.title });
+  }
   for (const id of [...list(meta.events), ...list(meta.links)]) {
     const group = GROUPS[id.split("-")[0]];
     if (!pages.has(id) || !group) { errors.push(`${page}: there is no Observer page called ${id}`); continue; }
@@ -127,9 +178,11 @@ for (const { block, reviewed } of blocks) {
   });
   Object.assign(entry, {
     summary: what, significance: why, commonImplementations: tools.map(plain), triage: checks, caveats: parts.Normal, stop,
-    walk: readWalk(page, parts.Steps),
-    keywords: [...new Set([entry.title.toLowerCase(), ...entry.categories.slice(1).map((name) => name.replaceAll("-", " ")), ...tools.map((name) => plain(name).toLowerCase())])],
-    identifiers: { ports: [], filenames: [], attackIds: list(meta.attack), paths: items.map((item) => item.value), implementations: tools.filter((tool) => owns(page, tool)).map(plain) },
+    ...(parts.Steps && { walk: readWalk(page, parts.Steps) }),
+    ...(parts.Inside && { inside: readInside(page, parts.Inside) }),
+    ...(parts.Opened && { opened: readOpened(page, parts.Opened) }),
+    keywords: [...new Set([entry.title.toLowerCase(), ...entry.categories.slice(1).map((name) => name.replaceAll("-", " ")), ...ports, ...[...list(meta.also), ...tools.map(plain)].map((name) => name.toLowerCase())])],
+    identifiers: { ports, filenames: kind === "artefacts" ? [...new Set(entry.identifiers.filenames)] : [], attackIds: list(meta.attack), paths: items.map((item) => item.value), implementations: tools.filter((tool) => owns(page, tool)).map(plain) },
     locationGuide: { summary: "", items },
     relationships,
     related: Object.values(relationships).flat().map((link) => link.id),
@@ -143,13 +196,13 @@ for (const { block, reviewed } of blocks) {
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 
 const stale = [];
-for (const [path, content] of [[SHARD, shard], [CATALOG, catalog]]) {
+for (const [path, content] of [...Object.entries(shards).map(([kind, shard]) => [`${SHARDS}/${kind}.json`, shard]), [CATALOG, catalog]]) {
   const next = `${JSON.stringify(content, null, 2)}\n`;
   if (text(path) === next) continue;
   if (CHECK) stale.push(path); else writeFileSync(resolve(ROOT, path), next);
 }
 if (stale.length) {
-  console.error(`Stale: ${stale.join(", ")}. Run: node scripts/build-attacks.mjs`);
+  console.error(`Stale: ${stale.join(", ")}. Run: node scripts/build-observer-pages.mjs`);
   process.exit(1);
 }
-console.log(`Observer attacks: ${blocks.length} ${CHECK ? "checked" : "written"}.`);
+console.log(`Observer pages: ${Object.keys(KINDS).map((kind) => `${blocks.filter((item) => item.kind === kind).length} ${kind}`).join(", ")} ${CHECK ? "checked" : "written"}.`);

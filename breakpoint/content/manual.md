@@ -773,8 +773,8 @@ echo 'Not swapped: $HOST'
 To keep what a command prints, wrap the command in `$( )`:
 
 ```bash run
-today=$(date +%A)
-echo "It is $today"
+me=$(whoami)
+echo "I am $me"
 ```
 
 ### Arguments
