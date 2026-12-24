@@ -304,6 +304,11 @@
   }
 }
 
+/* as a block, so its lines are as tall as the numbers beside them */
+.writeup-article .markdown-body pre code {
+  display: block;
+}
+
 /* ── Search and filters on /writeups/ ────────────────────────────────────── */
 .writeup-gallery-toolbar .writeup-gallery-search {
   flex: 1 1 100%;

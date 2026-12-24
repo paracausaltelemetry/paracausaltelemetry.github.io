@@ -292,7 +292,7 @@
     "category": "Cloud",
     "theme": "aws",
     "summary": "IAM and STS, S3 and presigned URLs, Lambda, EC2 metadata and CloudTrail, drawn out: identifiers, credential flows, high-signal API calls and containment commands.",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "terms": [
       "aws",
       "amazon",
@@ -320,8 +320,24 @@
         "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html"
       },
       {
+        "label": "How AWS decides whether to allow a request",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html"
+      },
+      {
+        "label": "Revoking a role's sessions",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html"
+      },
+      {
         "label": "Sharing objects with presigned URLs",
         "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+      },
+      {
+        "label": "S3 events in CloudTrail",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html"
+      },
+      {
+        "label": "Lambda events in CloudTrail",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/logging-using-cloudtrail.html"
       },
       {
         "label": "CloudTrail record contents",
@@ -332,8 +348,16 @@
         "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html"
       },
       {
-        "label": "Lambda API calls in CloudTrail",
-        "url": "https://docs.aws.amazon.com/lambda/latest/dg/logging-using-cloudtrail.html"
+        "label": "GuardDuty's data sources",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html"
+      },
+      {
+        "label": "Phishing with aws login (Mitiga)",
+        "url": "https://www.mitiga.io/blog/inside-aws-login-exploring-a-new-phishing-method"
+      },
+      {
+        "label": "Sessions that outlive a deactivated key (CrowdStrike)",
+        "url": "https://www.crowdstrike.com/en-us/blog/how-adversaries-persist-with-aws-user-federation/"
       }
     ],
     "icons": [
@@ -344,7 +368,7 @@
       "aws/cloudtrail",
       "aws/guardduty"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24"
   },
   {
     "slug": "gcp",
@@ -1384,7 +1408,7 @@
     "category": "Network",
     "theme": "satcom",
     "summary": "How Starlink and GEO, MEO and LEO links carry traffic, what CGNAT does to addresses and investigations, running satellite WANs behind firewalls, and a global organisation's design with central firewalls, SASE and Starlink Mini terminals.",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "terms": [
       "satcom",
       "satellite",
@@ -1408,8 +1432,36 @@
     "filterHint": "cgnat, ipsec, firewall, maritime",
     "references": [
       {
-        "label": "Starlink support",
-        "url": "https://www.starlink.com/support"
+        "label": "Which IP addresses Starlink gives out",
+        "url": "https://starlink.com/support/article/1192f3ef-2a17-31d9-261a-a59d215629f4"
+      },
+      {
+        "label": "Ports Starlink blocks",
+        "url": "https://starlink.com/support/article/c3caacdf-1c1f-98db-b821-bbb36ca9d89b"
+      },
+      {
+        "label": "Bypass mode",
+        "url": "https://starlink.com/support/article/a0fe8d51-32f7-d2b9-d74a-801e31ad9f6a"
+      },
+      {
+        "label": "Business and Global Business plans",
+        "url": "https://starlink.com/support/article/1124df77-fdec-91e7-bed9-ba489cffda25"
+      },
+      {
+        "label": "Starlink's published speeds and latency",
+        "url": "https://starlink.com/legal/documents/DOC-1470-99699-90"
+      },
+      {
+        "label": "Starlink's address list by place",
+        "url": "https://geoip.starlinkisp.net/feed.csv"
+      },
+      {
+        "label": "What the dish's local API can do",
+        "url": "https://github.com/sparky8512/starlink-grpc-tools"
+      },
+      {
+        "label": "How the 15-second schedule shows in latency (RIPE Labs)",
+        "url": "https://labs.ripe.net/author/nitinder-mohan/a-multifaceted-look-at-starlink-performance-the-good-the-bad-and-the-ugly/"
       },
       {
         "label": "RFC 6598: shared address space for CGNAT",
@@ -1432,6 +1484,6 @@
       "car",
       "tower"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24"
   }
 ]

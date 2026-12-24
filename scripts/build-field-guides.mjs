@@ -17,6 +17,14 @@ import { extractVisuals, iconStrip } from "./lib/guide-visuals.mjs";
  * with --check and fails if a generated page is stale.
  */
 
+// on a phone each table row becomes a card (field-guides.css). In a table of
+// three columns or more, every cell after the first then needs its heading
+const labelCells = (html) => html.replace(/<table>[\s\S]*?<\/table>/g, (table) => {
+  const heads = [...table.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replaceAll('"', "&quot;"));
+  if (heads.length < 3) return table;
+  return table.replace(/<tr>(?:(?!<\/tr>)[\s\S])*<\/tr>/g, (row) => { let i = 0; return row.replace(/<td\b/g, (td) => (i++ ? `${td} data-label="${heads[i - 1]}"` : td)); });
+});
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = resolve(ROOT, "field-guides", "content");
 const CHECK = process.argv.includes("--check");
@@ -175,7 +183,7 @@ const guides = JSON.parse(readFileSync(resolve(CONTENT, "guides.json"), "utf8"))
   for (const ref of guide.references || []) {
     if (!ref.label || !/^https:\/\//.test(ref.url || "")) errors.push(`${at}: references need a label and an https URL`);
   }
-  guide.body = visuals.restore(renderMarkdown(visuals.text)).replace(/<h([2-4])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
+  guide.body = visuals.restore(labelCells(renderMarkdown(visuals.text))).replace(/<h([2-4])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
     const text = unesc(inner.replace(/<[^>]+>/g, ""));
     const base = slugifyText(text);
     const n = counts.get(base) || 0;
@@ -246,7 +254,7 @@ const head = ({ title, description, url, jsonLd, image, stylesheet = true }) => 
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />${stylesheet ? `
-    <link rel="stylesheet" href="/field-guides/field-guides.css?v=fg16" />` : ""}
+    <link rel="stylesheet" href="/field-guides/field-guides.css?v=fg17" />` : ""}
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
   </head>`;
 
@@ -297,7 +305,7 @@ const hubPage = () => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/field-guides/guide-page.js?v=fg11"></script>
+    <script type="module" src="/field-guides/guide-page.js?v=fg12"></script>
   </body>
 </html>
 `;
@@ -372,7 +380,7 @@ const guidePage = (guide) => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/field-guides/guide-page.js?v=fg11"></script>
+    <script type="module" src="/field-guides/guide-page.js?v=fg12"></script>
   </body>
 </html>
 `;

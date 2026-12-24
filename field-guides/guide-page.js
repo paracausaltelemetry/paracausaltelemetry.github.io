@@ -7,6 +7,7 @@ import { enhanceMarkdownBody } from "../js/markdown.js?v=276fa973-lean";
 import { initCommandPalette } from "../js/command-palette.js?v=search11";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
+import { renderInside } from "../js/observer/walk.js?v=ow2";
 
 // Each ### is an entry inside its ## group (wrapped at build time). An entry
 // matches when every word of the filter appears in it or in its group's title,
@@ -142,6 +143,49 @@ const trackSections = () => {
   update();
 };
 
+// A log record in the page is a marked-up sample with its notes listed under it.
+// Swap it for Observer's version, where each marked part opens its own note.
+const initRecords = (body) => {
+  for (const figure of body.querySelectorAll("[data-guide-record]")) {
+    figure.replaceChildren(renderInside({
+      title: figure.querySelector(".walk-title").textContent,
+      lines: [...figure.querySelectorAll(".walk-line")].map((line) => [...line.children].map((piece) => ({
+        part: piece.dataset.part == null ? null : Number(piece.dataset.part),
+        text: piece.textContent
+      }))),
+      parts: [...figure.querySelectorAll(".gv-record-notes li")].map((note) => ({
+        name: note.querySelector("strong").textContent,
+        text: note.querySelector("span").textContent
+      }))
+    }));
+  }
+};
+
+// The button under the orbits drawing: a dot goes up and down each line twice,
+// there and back, at a tenth of the speed of light.
+const initPings = (body) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const figure of body.querySelectorAll(".gv-orbits")) {
+    const bar = document.createElement("div");
+    bar.className = "gv-ping";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "walk-button walk-next";
+    button.textContent = "Send a ping";
+    const note = document.createElement("p");
+    note.textContent = "Slowed to a tenth of the speed of light, so you can follow it.";
+    button.addEventListener("click", () => {
+      figure.classList.remove("is-pinging");
+      for (const reach of figure.querySelectorAll(".gv-reach")) delete reach.dataset.back;
+      figure.getBoundingClientRect(); // starts the animation again from the ground
+      figure.classList.add("is-pinging");
+    });
+    figure.addEventListener("animationend", (event) => { event.target.closest(".gv-reach").dataset.back = ""; });
+    bar.append(button, note);
+    figure.append(bar);
+  }
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   initCommandPalette();
   initSiteHeader();
@@ -149,6 +193,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const body = document.querySelector(".markdown-body");
   if (body) {
     enhanceMarkdownBody(body);
+    initRecords(body);
+    initPings(body);
     initLanguageSwitch(body);
     initFilter();
     trackSections();

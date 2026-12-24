@@ -24,6 +24,17 @@
 //   LEO :: 40 :: ms round trip
 //   ```
 //
+//   ```orbits    satellites drawn to scale, with a ping to send
+//   Starlink :: 480 :: 25 to 60 ms
+//   ```
+//
+//   ```record    a log record whose [[marked parts]] open one note at a time
+//   title: What the record shows
+//   "eventName": "[[PutBucketPolicy]]",
+//   ---
+//   What they did :: A sentence or two on that part.
+//   ```
+//
 //   ```anatomy   a value split into labelled parts (ARNs, URLs, key IDs)
 //   arn :: prefix
 //   :
@@ -265,9 +276,9 @@ const layers = (source, id) => {
   }
   // band names are 11px monospace capitals with letter spacing: about 8.4px a character
   const labelW = Math.max(110, ...bands.map((b) => Math.ceil(b.name.length * 8.4) + 32 + (b.icon ? 26 : 0)));
-  const slotW = Math.max(150, ...[...nodes.values()].map((n) => nodeWidth(n) + 22));
-  const perBand = Math.max(...bands.map((b) => b.nodes.length));
-  const width = labelW + perBand * slotW + 16;
+  // each band shares the width out among its own boxes, so one long name only
+  // widens the map if its band is also the fullest
+  const width = labelW + Math.max(...bands.map((b) => b.nodes.length * Math.max(150, ...b.nodes.map((n) => nodeWidth(n) + 22)))) + 16;
   const bandH = 64, gap = 52, top = 10, boxH = 40;
   const parts = [];
   bands.forEach((band, b) => {
@@ -366,6 +377,61 @@ const bars = (source, id) => {
   return figure(id, "bars", `<svg class="gv-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="${id}-title"><title id="${id}-title">Chart: ${esc(described.join("; "))}</title>${parts.join("")}</svg>`, described);
 };
 
+/* ---------- orbits: heights above the Earth, to scale ---------- */
+//   ```orbits
+//   Starlink :: 480 :: 25 to 60 ms
+//   ```
+// Name, height in km, what a ping takes. guide-page.js adds the button that sends
+// a ping up and down each line at a tenth of the speed of light.
+const EARTH = 6371, LIGHT = 299792.458;
+const orbits = (source, id) => {
+  const rows = source.split("\n").filter((l) => l.trim()).map((line) => {
+    const [name, km, ping] = line.split(/\s::\s/).map((s) => s.trim());
+    if (!Number(km) || !ping) throw new Error(`orbits: "${line}" needs "Name :: km :: ping"`);
+    return { name, km: Number(km), ping };
+  });
+  const width = 900, height = 300, cx = 30, cy = 150;
+  const top = Math.max(...rows.map((r) => r.km)) + EARTH;
+  const scale = 800 / top;
+  const at = (km, angle) => [cx + (EARTH + km) * scale * Math.cos(angle), cy + (EARTH + km) * scale * Math.sin(angle)].map((n) => Math.round(n * 10) / 10);
+  const parts = [`<circle class="gv-earth" cx="${cx}" cy="${cy}" r="${(EARTH * scale).toFixed(1)}"/><text x="${cx + 50}" y="${cy + 5}" text-anchor="middle">Earth</text>`];
+  rows.forEach((row) => parts.push(`<circle class="gv-orbit" cx="${cx}" cy="${cy}" r="${((EARTH + row.km) * scale).toFixed(1)}"/>`));
+  rows.forEach((row, i) => {
+    // low orbits sit high on the drawing and the highest one low, so no line crosses a label
+    const angle = ((-50 + 56 * (i / Math.max(1, rows.length - 1)) ** 0.45) * Math.PI) / 180;
+    const [x1, y1] = at(0, angle), [x2, y2] = at(row.km, angle);
+    const far = x2 > width / 2;
+    const leg = Math.round((row.km / LIGHT) * 1000 * 10);
+    const tx = x2 + (far ? -18 : 18);
+    const lines = [row.name, `${row.km.toLocaleString("en-GB")} km up`, `Ping: ${row.ping}`];
+    parts.push(`<g class="gv-reach" data-n="${(i % 6) + 1}"><line class="gv-beam" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle class="gv-sat" cx="${x2}" cy="${y2}" r="6"/><circle class="gv-ping-dot" cx="${x1}" cy="${y1}" r="5" style="--dx:${(x2 - x1).toFixed(1)}px;--dy:${(y2 - y1).toFixed(1)}px;--leg:${leg}ms"/>${lines.map((line, n) => `<text class="${n ? "gv-label" : "gv-name"}" x="${tx}" y="${y2 + (far ? 18 : -10) + n * 18}" text-anchor="${far ? "end" : "start"}">${esc(line)}</text>`).join("")}</g>`);
+  });
+  const described = rows.map((r) => `${r.name}: ${r.km.toLocaleString("en-GB")} km up, ping ${r.ping}`);
+  return figure(id, "orbits", `<svg class="gv-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="${id}-title"><title id="${id}-title">Orbits, to scale: ${esc(described.join("; "))}</title><defs><clipPath id="${id}-clip"><rect width="${width}" height="${height}"/></clipPath></defs><g clip-path="url(#${id}-clip)">${parts.join("")}</g></svg>`, described);
+};
+
+/* ---------- record: a log record, read part by part ---------- */
+//   ```record
+//   title: What the record shows
+//   "eventName": "[[PutBucketPolicy]]",
+//   ---
+//   What they did :: One or two sentences on the first marked part.
+//   ```
+// Without scripts the notes are a list under the record. guide-page.js turns it
+// into Observer's version, which opens one note at a time.
+const record = (source) => {
+  const [head, notes] = source.split(/^---$/m);
+  const lines = head.replace(/^\n+|\n+$/g, "").split("\n");
+  const title = lines[0].match(/^title:\s*(.+)$/)?.[1];
+  const parts = (notes || "").split("\n").filter((l) => l.trim()).map((line) => line.split(/\s::\s/).map((s) => s.trim()));
+  let n = 0;
+  const sample = lines.slice(1).map((line) => `<div class="walk-line">${line.split(/(\[\[.+?\]\]+)/).filter(Boolean).map((piece) => piece.startsWith("[[")
+    ? `<mark class="walk-part" data-part="${n++}">${esc(piece.slice(2, -2))}</mark>`
+    : `<span>${esc(piece)}</span>`).join("")}</div>`).join("");
+  if (!title || !parts.length || parts.length !== n || parts.some((p) => p.length !== 2)) throw new Error(`record: needs a title and one "Name :: note" for each [[part]] (${n} parts, ${parts.length} notes)`);
+  return `<figure class="gv gv-record" data-guide-record><p class="walk-title">${esc(title)}</p><div class="walk-sample">${sample}</div><ol class="gv-record-notes">${parts.map(([name, note]) => `<li><strong>${esc(name)}</strong> <span>${esc(note)}</span></li>`).join("")}</ol></figure>`;
+};
+
 /* ---------- anatomy ---------- */
 const anatomy = (source) => {
   const segments = source.split("\n").filter((l) => l.trim()).map((line) => {
@@ -373,13 +439,18 @@ const anatomy = (source) => {
     // separators keep their spaces (" via "); captioned parts are trimmed
     return caption === undefined ? { part, caption: "" } : { part: part.trim(), caption: caption.trim() };
   });
-  let n = 0;
-  const html = segments.map((s) => s.caption
-    ? `<span class="gv-seg" data-n="${(n++ % 6) + 1}"><code>${esc(s.part)}</code><small>${esc(s.caption)}</small></span>`
-    : `<span class="gv-sep"><code>${esc(s.part)}</code></span>`).join("");
   const plain = segments.map((s) => s.part).join("");
-  // long values (URLs) read better one part per row, caption beside it
+  // long values (URLs) read better one part per row, caption beside it. There a
+  // separator leads the part that follows it, rather than taking a row
   const stacked = plain.length > 64 ? " gv-anatomy-stack" : "";
+  let n = 0, lead = "";
+  const html = segments.map((s, i) => {
+    if (!s.caption && stacked && segments[i + 1]?.caption) { lead = `<i>${esc(s.part)}</i>`; return ""; }
+    if (!s.caption) return `<span class="gv-sep"><code>${esc(s.part)}</code></span>`;
+    const code = `<code>${lead}${esc(s.part)}</code>`;
+    lead = "";
+    return `<span class="gv-seg" data-n="${(n++ % 6) + 1}">${code}<small>${esc(s.caption)}</small></span>`;
+  }).join("");
   return `<figure class="gv gv-anatomy${stacked}"><div class="gv-anatomy-row" role="img" aria-label="${esc(`${plain}: ${segments.filter((s) => s.caption).map((s) => `${s.part} is the ${s.caption}`).join("; ")}`)}">${html}</div><figcaption class="gv-anatomy-plain"><code>${esc(plain)}</code></figcaption></figure>`;
 };
 
@@ -473,17 +544,17 @@ const decide = (source, id) => {
 };
 
 const marker = (id) => `<defs><marker id="${id}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gv-head" d="M0 0L10 5L0 10z"/></marker></defs>`;
-const NAMES = { sequence: "Sequence diagram", flow: "Flow diagram", layers: "Architecture map", bars: "Chart", decide: "Decision flow" };
+const NAMES = { sequence: "Sequence diagram", flow: "Flow diagram", layers: "Architecture map", bars: "Chart", decide: "Decision flow", orbits: "Orbits drawn to scale" };
 const figure = (id, type, svg, described) =>
   `<figure class="gv gv-${type}"><div class="gv-scroll" tabindex="0" role="group" aria-label="${NAMES[type]}, scrolls sideways">${svg}</div><ul class="visually-hidden">${described.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></figure>`;
 
-const RENDERERS = { sequence, flow, layers, bars, decide, anatomy, terms, figure: figureBlock };
+const RENDERERS = { sequence, flow, layers, bars, decide, orbits, record, anatomy, terms, figure: figureBlock };
 
 // Swaps every visual fence for a placeholder line before markdown runs, then
 // back for the rendered block afterwards (markdown would escape the HTML).
 export const extractVisuals = (markdown, prefix) => {
   const blocks = [];
-  const text = markdown.replace(/^```(sequence|flow|layers|bars|decide|figure|anatomy|terms)\n([\s\S]*?)^```$/gm, (_, type, body) => {
+  const text = markdown.replace(/^```(sequence|flow|layers|bars|decide|orbits|record|figure|anatomy|terms)\n([\s\S]*?)^```$/gm, (_, type, body) => {
     const id = `${prefix}-${type}-${blocks.length + 1}`;
     blocks.push(RENDERERS[type](body.replace(/\n$/, ""), id));
     return `GUIDEVISUAL${blocks.length - 1}END`;
