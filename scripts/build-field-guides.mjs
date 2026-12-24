@@ -183,7 +183,8 @@ const guides = JSON.parse(readFileSync(resolve(CONTENT, "guides.json"), "utf8"))
   for (const ref of guide.references || []) {
     if (!ref.label || !/^https:\/\//.test(ref.url || "")) errors.push(`${at}: references need a label and an https URL`);
   }
-  guide.body = visuals.restore(labelCells(renderMarkdown(visuals.text))).replace(/<h([2-4])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
+  const labelled = renderMarkdown(visuals.text).replace(/<p>(?=<strong>[^<]{2,24}:<\/strong>)/g, '<p class="guide-note">');
+  guide.body = visuals.restore(labelCells(labelled)).replace(/<h([2-4])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
     const text = unesc(inner.replace(/<[^>]+>/g, ""));
     const base = slugifyText(text);
     const n = counts.get(base) || 0;
@@ -254,7 +255,7 @@ const head = ({ title, description, url, jsonLd, image, stylesheet = true }) => 
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />${stylesheet ? `
-    <link rel="stylesheet" href="/field-guides/field-guides.css?v=fg17" />` : ""}
+    <link rel="stylesheet" href="/field-guides/field-guides.css?v=fg18" />` : ""}
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
   </head>`;
 
@@ -305,7 +306,7 @@ const hubPage = () => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/field-guides/guide-page.js?v=fg12"></script>
+    <script type="module" src="/field-guides/guide-page.js?v=fg13"></script>
   </body>
 </html>
 `;
@@ -380,7 +381,7 @@ const guidePage = (guide) => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/field-guides/guide-page.js?v=fg12"></script>
+    <script type="module" src="/field-guides/guide-page.js?v=fg13"></script>
   </body>
 </html>
 `;

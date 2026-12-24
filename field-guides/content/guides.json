@@ -5,7 +5,7 @@
     "tool": "Google SecOps",
     "category": "SIEM",
     "summary": "Copy-and-go UDM search and YARA-L for Tier 2 investigations: syntax and field cheat sheets, statistics templates, and queries for execution, credentials, lateral movement, persistence, C2, exfiltration and email.",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "terms": [
       "chronicle",
       "secops",
@@ -32,6 +32,26 @@
       {
         "label": "UDM field list",
         "url": "https://cloud.google.com/chronicle/docs/reference/udm-field-list"
+      },
+      {
+        "label": "Statistics and aggregations",
+        "url": "https://docs.cloud.google.com/chronicle/docs/investigation/statistics-aggregations-in-udm-search"
+      },
+      {
+        "label": "Data tables",
+        "url": "https://docs.cloud.google.com/chronicle/docs/investigation/data-tables"
+      },
+      {
+        "label": "Raw log search",
+        "url": "https://docs.cloud.google.com/chronicle/docs/investigation/search-raw-logs"
+      },
+      {
+        "label": "YARA-L options and suppression",
+        "url": "https://docs.cloud.google.com/chronicle/docs/yara-l/options-syntax"
+      },
+      {
+        "label": "YARA-L outcome section",
+        "url": "https://docs.cloud.google.com/chronicle/docs/yara-l/outcome-syntax"
       }
     ],
     "icons": [
@@ -42,7 +62,7 @@
       "cloud",
       "shield"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24"
   },
   {
     "slug": "defender-sentinel",
@@ -88,10 +108,26 @@
       {
         "label": "Device response actions",
         "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts"
+      },
+      {
+        "label": "DeviceProcessEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+      },
+      {
+        "label": "Sentinel in the Defender portal",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal"
+      },
+      {
+        "label": "Fusion",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/fusion"
+      },
+      {
+        "label": "revokeSignInSessions",
+        "url": "https://learn.microsoft.com/en-us/graph/api/user-revokesigninsessions"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "splunk",
@@ -129,10 +165,26 @@
       {
         "label": "Common Information Model",
         "url": "https://help.splunk.com/en/splunk-enterprise/common-information-model/6.1/introduction/overview-of-the-splunk-common-information-model"
+      },
+      {
+        "label": "Search modes",
+        "url": "https://help.splunk.com/en/splunk-enterprise/search/search-manual/10.0/using-the-search-app/search-modes"
+      },
+      {
+        "label": "Command types",
+        "url": "https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.0/quick-reference/command-types"
+      },
+      {
+        "label": "Urgency in Enterprise Security",
+        "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.0/findings/configure-the-urgency-for-findings-in-splunk-enterprise-security"
+      },
+      {
+        "label": "The analyst queue",
+        "url": "https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.0/mission-control/manage-analyst-workflows-using-the-analyst-queue-in-splunk-enterprise-security"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "elastic",
@@ -180,10 +232,22 @@
       {
         "label": "Response actions",
         "url": "https://www.elastic.co/docs/solutions/security/endpoint-response-actions"
+      },
+      {
+        "label": "ES|QL limits",
+        "url": "https://www.elastic.co/docs/reference/query-languages/esql/limitations"
+      },
+      {
+        "label": "Session View",
+        "url": "https://www.elastic.co/docs/solutions/security/investigate/session-view"
+      },
+      {
+        "label": "Data stream names",
+        "url": "https://www.elastic.co/docs/reference/fleet/data-streams"
       }
     ],
-    "updated": "2026-10-28",
-    "verified": "2026-10-28"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "rapid7-insightidr",
@@ -223,10 +287,30 @@
       {
         "label": "Building a LEQL query",
         "url": "https://docs.rapid7.com/insightidr/components-for-building-a-query/"
+      },
+      {
+        "label": "Log sets you can search",
+        "url": "https://docs.rapid7.com/insightidr/log-sets-you-can-search/"
+      },
+      {
+        "label": "Process start fields",
+        "url": "https://docs.rapid7.com/insightidr/enhanced-endpoint-telemetry/"
+      },
+      {
+        "label": "Custom detection rules",
+        "url": "https://docs.rapid7.com/insightidr/custom-detection-rules/"
+      },
+      {
+        "label": "Rule actions",
+        "url": "https://docs.rapid7.com/insightidr/modify-detection-rules/"
+      },
+      {
+        "label": "Quarantine an asset",
+        "url": "https://docs.rapid7.com/insightidr/quarantine-an-asset/"
       }
     ],
-    "updated": "2026-10-28",
-    "verified": "2026-10-28"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "query-translator",
@@ -280,10 +364,26 @@
       {
         "label": "ES|QL reference",
         "url": "https://www.elastic.co/docs/reference/query-languages/esql"
+      },
+      {
+        "label": "Splunk CIM: Endpoint",
+        "url": "https://help.splunk.com/en/splunk-enterprise/common-information-model/6.1/data-models/endpoint"
+      },
+      {
+        "label": "ECS field reference",
+        "url": "https://www.elastic.co/docs/reference/ecs/ecs-field-reference"
+      },
+      {
+        "label": "Sigma modifiers",
+        "url": "https://sigmahq.io/docs/basics/modifiers.html"
+      },
+      {
+        "label": "Sigma correlations",
+        "url": "https://sigmahq.io/docs/meta/correlations.html"
       }
     ],
-    "updated": "2026-10-28",
-    "verified": "2026-10-28"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "aws",
@@ -390,7 +490,7 @@
       "audit logs"
     ],
     "filterHint": "service account, signed, setiampolicy",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "references": [
       {
         "label": "Cloud Audit Logs",
@@ -403,6 +503,34 @@
       {
         "label": "Signed URLs",
         "url": "https://cloud.google.com/storage/docs/access-control/signed-urls"
+      },
+      {
+        "label": "How IAM policies are evaluated",
+        "url": "https://cloud.google.com/iam/docs/policy-types"
+      },
+      {
+        "label": "Disabling a service account key",
+        "url": "https://cloud.google.com/iam/docs/keys-disable-enable"
+      },
+      {
+        "label": "Service account credentials",
+        "url": "https://cloud.google.com/iam/docs/service-account-creds"
+      },
+      {
+        "label": "Types of service account",
+        "url": "https://cloud.google.com/iam/docs/service-account-types"
+      },
+      {
+        "label": "Token types",
+        "url": "https://cloud.google.com/docs/authentication/token-types"
+      },
+      {
+        "label": "API keys",
+        "url": "https://cloud.google.com/docs/authentication/api-keys"
+      },
+      {
+        "label": "How long logs are kept",
+        "url": "https://cloud.google.com/logging/quotas"
       }
     ],
     "icons": [
@@ -413,7 +541,7 @@
       "key",
       "log"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24"
   },
   {
     "slug": "azure",
@@ -436,7 +564,7 @@
       "jwt"
     ],
     "filterHint": "sas, managed identity, listkeys",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "references": [
       {
         "label": "Shared access signatures",
@@ -449,6 +577,30 @@
       {
         "label": "Azure Monitor activity log",
         "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log"
+      },
+      {
+        "label": "Elevating access for a Global Administrator",
+        "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin"
+      },
+      {
+        "label": "Network security groups",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+      },
+      {
+        "label": "Revoking a user delegation SAS",
+        "url": "https://learn.microsoft.com/en-us/rest/api/storageservices/create-user-delegation-sas"
+      },
+      {
+        "label": "Function access keys",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/function-keys-how-to"
+      },
+      {
+        "label": "Managed identities in App Service and Functions",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-managed-identity"
+      },
+      {
+        "label": "Flow logs and the end of NSG flow logs",
+        "url": "https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-overview"
       }
     ],
     "icons": [
@@ -459,7 +611,7 @@
       "azure/virtual-machine",
       "azure/activity-log"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24"
   },
   {
     "slug": "kubernetes",
@@ -507,10 +659,26 @@
       {
         "label": "GKE audit logging",
         "url": "https://cloud.google.com/kubernetes-engine/docs/how-to/audit-logging"
+      },
+      {
+        "label": "kubectl's move from SPDY to WebSockets",
+        "url": "https://kubernetes.io/blog/2024/08/20/websockets-transition/"
+      },
+      {
+        "label": "Changes in Kubernetes 1.35",
+        "url": "https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.35.md"
+      },
+      {
+        "label": "Service accounts and their tokens",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/"
+      },
+      {
+        "label": "AKS audit log table",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aksauditadmin"
       }
     ],
-    "updated": "2026-10-28",
-    "verified": "2026-10-28"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "ms-graph",
@@ -532,7 +700,7 @@
       "service principal"
     ],
     "filterHint": "consent, inbox rules, roles",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "references": [
       {
         "label": "Graph permissions reference",
@@ -545,6 +713,22 @@
       {
         "label": "Detect and remediate illicit consent grants",
         "url": "https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants"
+      },
+      {
+        "label": "What revokes a refresh token",
+        "url": "https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens"
+      },
+      {
+        "label": "Limiting an app to some mailboxes",
+        "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac"
+      },
+      {
+        "label": "Device code flow",
+        "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code"
+      },
+      {
+        "label": "Continuous access evaluation",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation"
       }
     ],
     "icons": [
@@ -555,7 +739,7 @@
       "azure/intune",
       "key"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24"
   },
   {
     "slug": "entra-signins",
@@ -603,10 +787,34 @@
       {
         "label": "Risk detection types",
         "url": "https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks"
+      },
+      {
+        "label": "Sign-in log fields (SigninLogs)",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs"
+      },
+      {
+        "label": "Continuous access evaluation",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation"
+      },
+      {
+        "label": "Device code and other authentication flows",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows"
+      },
+      {
+        "label": "Non-interactive sign-ins",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-noninteractive-sign-ins"
+      },
+      {
+        "label": "Token protection",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection"
+      },
+      {
+        "label": "How long Entra keeps its logs",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "okta",
@@ -627,7 +835,7 @@
       "identity"
     ],
     "filterHint": "push, session, privilege",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "references": [
       {
         "label": "System Log API",
@@ -636,6 +844,26 @@
       {
         "label": "Event types",
         "url": "https://developer.okta.com/docs/reference/api/event-types/"
+      },
+      {
+        "label": "Querying the System Log",
+        "url": "https://developer.okta.com/docs/reference/system-log-query/"
+      },
+      {
+        "label": "Clearing a user's sessions",
+        "url": "https://developer.okta.com/docs/api/openapi/okta-management/management/tags/usersessions/other/revokeusersessions"
+      },
+      {
+        "label": "API tokens",
+        "url": "https://developer.okta.com/docs/guides/create-an-api-token/main/"
+      },
+      {
+        "label": "App sign-in policies",
+        "url": "https://help.okta.com/oie/en-us/content/topics/identity-engine/policies/about-app-sign-on-policies.htm"
+      },
+      {
+        "label": "Phishing-resistant sign-in",
+        "url": "https://help.okta.com/oie/en-us/content/topics/identity-engine/authenticators/phishing-resistant-auth.htm"
       }
     ],
     "icons": [
@@ -646,7 +874,7 @@
       "cloud",
       "alert"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24"
   },
   {
     "slug": "crowdstrike",
@@ -654,7 +882,7 @@
     "tool": "CrowdStrike Falcon",
     "category": "EDR",
     "theme": "crowdstrike",
-    "summary": "Sensor, Threat Graph and console, AIDs and event names, how events link into a process tree, reading detections, CQL and Event Search queries, RTR and containment.",
+    "summary": "Sensor, Threat Graph and console, AIDs and event names, how events link into a process tree, reading an event and a detection, CQL queries, RTR and containment.",
     "terms": [
       "crowdstrike",
       "falcon",
@@ -668,7 +896,7 @@
       "containment"
     ],
     "filterHint": "processrollup2, rtr, contain",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "icons": [
       "sensor",
       "laptop",
@@ -677,7 +905,29 @@
       "shield",
       "server"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24",
+    "references": [
+      {
+        "label": "CrowdStrike Query Language: groupBy",
+        "url": "https://library.humio.com/crowdstrike-query-language/functions-groupby.html"
+      },
+      {
+        "label": "CrowdStrike's own sample queries",
+        "url": "https://github.com/CrowdStrike/logscale-community-content"
+      },
+      {
+        "label": "Real Time Response commands by role",
+        "url": "https://github.com/CrowdStrike/psfalcon/wiki/Invoke-FalconAdminCommand"
+      },
+      {
+        "label": "Event names, as Sigma maps them",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-crowdstrike"
+      },
+      {
+        "label": "Falcon events in Google SecOps",
+        "url": "https://cloud.google.com/chronicle/docs/ingestion/default-parsers/crowdstrike-edr"
+      }
+    ]
   },
   {
     "slug": "sentinelone",
@@ -715,10 +965,22 @@
       {
         "label": "Singularity AI SIEM and data lake",
         "url": "https://www.sentinelone.com/platform/ai-siem/"
+      },
+      {
+        "label": "What rollback needs from Windows",
+        "url": "https://www.sonicwall.com/support/knowledge-base/configuring-windows-vss-for-rollback/180614060954053/"
+      },
+      {
+        "label": "Query field names, as Sigma maps them",
+        "url": "https://github.com/7RedViolin/pySigma-backend-sentinelone-pq"
+      },
+      {
+        "label": "SentinelOne alerts in Google SecOps",
+        "url": "https://cloud.google.com/chronicle/docs/ingestion/default-parsers/sentinelone-alert"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "defender-endpoint",
@@ -764,18 +1026,42 @@
       {
         "label": "Device response actions",
         "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts"
+      },
+      {
+        "label": "How Microsoft names malware",
+        "url": "https://learn.microsoft.com/en-us/unified-secops/malware-naming"
+      },
+      {
+        "label": "Defender Antivirus event IDs",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
+      },
+      {
+        "label": "Active, passive and disabled modes",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility"
+      },
+      {
+        "label": "Indicators",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/indicators-overview"
+      },
+      {
+        "label": "Troubleshooting mode",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/enable-troubleshooting-mode"
+      },
+      {
+        "label": "How long data is kept",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/data-storage-privacy"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "sophos",
-    "title": "Sophos Central and Intercept X",
+    "title": "Sophos Fusion and Endpoint",
     "tool": "Sophos",
     "category": "EDR",
     "theme": "sophos",
-    "summary": "How Intercept X, Sophos Central, the Data Lake and the firewall fit together, protection layers and detection names, Security Heartbeat, Live Discover queries and response actions.",
+    "summary": "How Sophos Endpoint, Sophos Fusion (once Sophos Central), the Data Lake and the firewall fit together, protection layers and detection names, Security Heartbeat, Live Discover queries and response actions.",
     "terms": [
       "sophos",
       "intercept x",
@@ -786,14 +1072,43 @@
       "osquery",
       "cryptoguard",
       "heartbeat",
-      "data lake"
+      "data lake",
+      "sophos fusion"
     ],
     "filterHint": "cryptoguard, live discover, isolate",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "references": [
       {
-        "label": "Sophos Central help",
+        "label": "Sophos Fusion help",
         "url": "https://docs.sophos.com/central/customer/help/en-us/index.html"
+      },
+      {
+        "label": "Threat Protection policy",
+        "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EndpointProtection/ThreatProtectionPolicy/"
+      },
+      {
+        "label": "Threat graphs",
+        "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/ThreatAnalysisCenter/ThreatGraphs/index.html"
+      },
+      {
+        "label": "Detections",
+        "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/ThreatAnalysisCenter/Detections/index.html"
+      },
+      {
+        "label": "Live Discover",
+        "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/ThreatAnalysisCenter/LiveDiscover/index.html"
+      },
+      {
+        "label": "Live Response",
+        "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/ThreatAnalysisCenter/LiveResponse/index.html"
+      },
+      {
+        "label": "Security Heartbeat",
+        "url": "https://docs.sophos.com/nsg/sophos-firewall/21.0/help/en-us/webhelp/onlinehelp/AdministratorHelp/SophosCentral/SecurityHeartbeatOverview/index.html"
+      },
+      {
+        "label": "osquery tables",
+        "url": "https://github.com/osquery/osquery/tree/master/specs"
       }
     ],
     "icons": [
@@ -804,7 +1119,7 @@
       "db",
       "radar"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24"
   },
   {
     "slug": "macos",
@@ -844,10 +1159,34 @@
       {
         "label": "Jamf Protect documentation",
         "url": "https://learn.jamf.com/en-US/bundle/jamf-protect-documentation/page/About_Jamf_Protect.html"
+      },
+      {
+        "label": "Protecting against malware",
+        "url": "https://support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web"
+      },
+      {
+        "label": "Opening apps by overriding security settings",
+        "url": "https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac"
+      },
+      {
+        "label": "Control-click no longer gets past Gatekeeper",
+        "url": "https://developer.apple.com/news/?id=saqachfa"
+      },
+      {
+        "label": "Paste warnings in Terminal",
+        "url": "https://support.apple.com/en-us/127377"
+      },
+      {
+        "label": "Login items and background tasks",
+        "url": "https://support.apple.com/guide/deployment/manage-login-items-background-tasks-mac-depdca572563/web"
+      },
+      {
+        "label": "Finding XProtect in the log",
+        "url": "https://eclecticlight.co/2022/09/01/hunting-malware-protection-in-the-log/"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "darktrace",
@@ -855,7 +1194,7 @@
     "tool": "Darktrace",
     "category": "NDR",
     "theme": "darktrace",
-    "summary": "Pattern of life, model breaches and AI Analyst incidents, model names and scores, a triage workflow, Advanced Search queries, and what autonomous response (RESPOND) does.",
+    "summary": "Pattern of life, model breaches and AI Analyst incidents, model names and scores, a triage workflow, Advanced Search patterns, what Autonomous Response (RESPOND) does, and the names that have changed.",
     "terms": [
       "darktrace",
       "ndr",
@@ -864,10 +1203,12 @@
       "antigena",
       "respond",
       "advanced search",
-      "pattern of life"
+      "pattern of life",
+      "model alert",
+      "autonomous response"
     ],
     "filterHint": "beaconing, respond, rare",
-    "updated": "2026-10-25",
+    "updated": "2026-12-24",
     "icons": [
       "sensor",
       "radar",
@@ -876,7 +1217,29 @@
       "globe",
       "cloud"
     ],
-    "verified": "2026-10-25"
+    "verified": "2026-12-24",
+    "references": [
+      {
+        "label": "Darktrace platform",
+        "url": "https://www.darktrace.com/platform"
+      },
+      {
+        "label": "Darktrace: Autonomous Response",
+        "url": "https://www.darktrace.com/darktrace-autonomous-response"
+      },
+      {
+        "label": "Darktrace: AI-assisted attacks, with the models that fired",
+        "url": "https://www.darktrace.com/blog/ai-assisted-attacks-still-leave-a-behavioral-trace"
+      },
+      {
+        "label": "Darktrace: Gootloader, with the models that fired",
+        "url": "https://www.darktrace.com/blog/gootloader-malware-detecting-and-containing-multi-functional-threats-with-darktrace"
+      },
+      {
+        "label": "Google SecOps: Darktrace fields",
+        "url": "https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/darktrace"
+      }
+    ]
   },
   {
     "slug": "windows-events",
@@ -916,10 +1279,30 @@
       {
         "label": "Sysmon",
         "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+      },
+      {
+        "label": "Event 4624",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624"
+      },
+      {
+        "label": "Event 4625 and its codes",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625"
+      },
+      {
+        "label": "Event 4769",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769"
+      },
+      {
+        "label": "Sysmon built into Windows",
+        "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/overview"
+      },
+      {
+        "label": "The end of RC4 by default in Kerberos",
+        "url": "https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc"
       }
     ],
-    "updated": "2026-12-23",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "linux-logs",
@@ -958,10 +1341,30 @@
       {
         "label": "Red Hat: system auditing",
         "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/auditing-the-system_security-hardening"
+      },
+      {
+        "label": "OpenSSH 9.8: log lines now come from sshd-session",
+        "url": "https://www.openssh.com/txt/release-9.8"
+      },
+      {
+        "label": "Debian 12: rsyslog and log times",
+        "url": "https://www.debian.org/releases/bookworm/amd64/release-notes/ch-information.en.html"
+      },
+      {
+        "label": "Debian 13: last, lastb and lastlog replaced",
+        "url": "https://www.debian.org/releases/trixie/release-notes/issues.en.html"
+      },
+      {
+        "label": "Audit rules",
+        "url": "https://man7.org/linux/man-pages/man7/audit.rules.7.html"
+      },
+      {
+        "label": "ausearch",
+        "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "m365-audit",
@@ -1001,12 +1404,24 @@
         "url": "https://learn.microsoft.com/en-us/purview/audit-search"
       },
       {
+        "label": "How long records are kept",
+        "url": "https://learn.microsoft.com/en-us/purview/audit-log-retention-policies"
+      },
+      {
         "label": "Search-UnifiedAuditLog",
-        "url": "https://learn.microsoft.com/en-us/powershell/module/exchange/search-unifiedauditlog"
+        "url": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/search-unifiedauditlog"
+      },
+      {
+        "label": "Investigating with MailItemsAccessed",
+        "url": "https://learn.microsoft.com/en-us/purview/audit-log-investigate-accounts"
+      },
+      {
+        "label": "Record fields",
+        "url": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "google-workspace",
@@ -1044,16 +1459,36 @@
         "url": "https://developers.google.com/workspace/admin/reports/v1/reference/activities/list"
       },
       {
-        "label": "Data retention and lag times",
-        "url": "https://support.google.com/a/answer/7061566"
-      },
-      {
         "label": "Security investigation tool",
         "url": "https://support.google.com/a/answer/7575955"
+      },
+      {
+        "label": "User account events",
+        "url": "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/user-accounts"
+      },
+      {
+        "label": "Token events",
+        "url": "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/token"
+      },
+      {
+        "label": "Drive events",
+        "url": "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/drive"
+      },
+      {
+        "label": "Data retention and lag times",
+        "url": "https://support.google.com/a/answer/7061566?hl=en"
+      },
+      {
+        "label": "When a refresh token stops working",
+        "url": "https://developers.google.com/identity/protocols/oauth2"
+      },
+      {
+        "label": "Resetting sign-in cookies",
+        "url": "https://support.google.com/a/answer/178854?hl=en"
       }
     ],
-    "updated": "2026-10-28",
-    "verified": "2026-10-28"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "slack-teams",
@@ -1091,16 +1526,32 @@
         "url": "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/"
       },
       {
-        "label": "Teams audit log activities",
-        "url": "https://learn.microsoft.com/en-us/purview/audit-teams-audit-log-events"
-      },
-      {
         "label": "Teams external access",
         "url": "https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat"
+      },
+      {
+        "label": "Slack anomaly events",
+        "url": "https://docs.slack.dev/reference/audit-logs-api/anomalous-events-reference"
+      },
+      {
+        "label": "Slack token types",
+        "url": "https://docs.slack.dev/authentication/tokens/"
+      },
+      {
+        "label": "Slack token rotation",
+        "url": "https://docs.slack.dev/authentication/using-token-rotation/"
+      },
+      {
+        "label": "Teams activities in the audit log",
+        "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities"
+      },
+      {
+        "label": "Threats that use Teams (Microsoft)",
+        "url": "https://www.microsoft.com/en-us/security/blog/2025/10/07/disrupting-threats-targeting-microsoft-teams/"
       }
     ],
-    "updated": "2026-10-28",
-    "verified": "2026-10-28"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "palo-alto",
@@ -1108,7 +1559,7 @@
     "tool": "Palo Alto Networks",
     "category": "Firewall",
     "theme": "paloalto",
-    "summary": "PAN-OS packet flow, zones, App-ID, User-ID and security profiles, traffic and threat log fields, responder CLI, and the GlobalProtect and management-plane attacks to watch for.",
+    "summary": "PAN-OS packet flow, zones, App-ID, User-ID and security profiles, a traffic log part by part, threat log subtypes, responder CLI, and the GlobalProtect and management-page attacks to watch for.",
     "terms": [
       "palo alto",
       "pan-os",
@@ -1132,20 +1583,40 @@
     ],
     "references": [
       {
-        "label": "PAN-OS documentation",
-        "url": "https://docs.paloaltonetworks.com/pan-os"
+        "label": "PAN-OS: packet flow sequence",
+        "url": "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClVHCA0"
+      },
+      {
+        "label": "PAN-OS: traffic log fields",
+        "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions/traffic-log-fields"
+      },
+      {
+        "label": "PAN-OS: threat log fields",
+        "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions/threat-log-fields"
+      },
+      {
+        "label": "PAN-OS: how NAT policies work",
+        "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-networking-admin/nat/nat-policy-rules/nat-policy-overview"
+      },
+      {
+        "label": "PAN-OS: test policy matches",
+        "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-cli-quick-start/use-the-cli/test-the-configuration/test-policy-matches"
+      },
+      {
+        "label": "WildFire verdicts",
+        "url": "https://docs.paloaltonetworks.com/advanced-wildfire/administration/advanced-wildfire-overview/advanced-wildfire-concepts/verdicts"
       },
       {
         "label": "Threat Vault (signature lookup)",
         "url": "https://threatvault.paloaltonetworks.com/"
       },
       {
-        "label": "Security advisory: CVE-2024-3400",
-        "url": "https://security.paloaltonetworks.com/CVE-2024-3400"
+        "label": "Palo Alto Networks security advisories",
+        "url": "https://security.paloaltonetworks.com/"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "fortinet",
@@ -1153,7 +1624,7 @@
     "tool": "Fortinet FortiGate",
     "category": "Firewall",
     "theme": "fortinet",
-    "summary": "FortiOS policies, VDOMs and security profiles, packet flow, reading key=value logs and logids, responder CLI and debug flow, and the SSL VPN attacks that keep hitting FortiGates.",
+    "summary": "FortiOS policies, VDOMs and security profiles, packet flow, a key=value log part by part, logids, responder CLI and debug flow, and the VPN and admin login attacks that keep hitting FortiGates.",
     "terms": [
       "fortinet",
       "fortigate",
@@ -1163,7 +1634,9 @@
       "fortianalyzer",
       "logid",
       "debug flow",
-      "firewall"
+      "firewall",
+      "jsconsole",
+      "forticloud sso"
     ],
     "filterHint": "ssl vpn, logid, debug flow",
     "icons": [
@@ -1176,16 +1649,40 @@
     ],
     "references": [
       {
-        "label": "FortiGate / FortiOS documentation",
-        "url": "https://docs.fortinet.com/product/fortigate/7.6"
+        "label": "FortiOS 7.6: the end of a forwarded session (log 13)",
+        "url": "https://docs.fortinet.com/document/fortigate/7.6.0/fortios-log-message-reference/13"
       },
       {
-        "label": "FortiGuard PSIRT advisories",
-        "url": "https://www.fortiguard.com/psirt"
+        "label": "FortiOS 7.6: log type and subtype numbers",
+        "url": "https://docs.fortinet.com/document/fortigate/7.6.0/fortios-log-message-reference/656858/log-id-numbers"
+      },
+      {
+        "label": "Fortinet: how policy order works",
+        "url": "https://community.fortinet.com/t5/FortiGate/Technical-Tip-How-policy-order-works-on-FortiGate/ta-p/207381"
+      },
+      {
+        "label": "FortiOS 7.6: CLI troubleshooting cheat sheet",
+        "url": "https://docs.fortinet.com/document/fortigate/7.6.0/cli-troubleshooting-cheat-sheet/420966/cli-troubleshooting-cheat-sheet"
+      },
+      {
+        "label": "FortiOS 7.6.3: SSL VPN tunnel mode replaced",
+        "url": "https://docs.fortinet.com/document/fortigate/7.6.3/fortios-release-notes/173430/ssl-vpn-tunnel-mode-no-longer-supported"
+      },
+      {
+        "label": "Fortinet: analysis of threat actor activity (the symbolic link)",
+        "url": "https://www.fortinet.com/blog/psirt-blogs/analysis-of-threat-actor-activity"
+      },
+      {
+        "label": "FortiGuard: CVE-2024-55591 and its log lines",
+        "url": "https://fortiguard.fortinet.com/psirt/FG-IR-24-535"
+      },
+      {
+        "label": "FortiGuard: CVE-2025-59718, FortiCloud single sign-on",
+        "url": "https://fortiguard.fortinet.com/psirt/FG-IR-25-647"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "cisco-firewalls",
@@ -1193,7 +1690,7 @@
     "tool": "Cisco ASA · FTD",
     "category": "Firewall",
     "theme": "cisco",
-    "summary": "ASA and FTD side by side, how a packet is handled, ASA syslog message IDs and FTD events, responder CLI, VPN investigations, and the edge attacks that keep targeting these devices.",
+    "summary": "ASA and FTD side by side, how a packet is handled, one VPN session in ASA syslog, message IDs and FTD events, responder CLI, VPN investigations, and the edge attacks that keep targeting these devices.",
     "terms": [
       "cisco",
       "asa",
@@ -1207,7 +1704,8 @@
       "722051",
       "packet-tracer",
       "arcanedoor",
-      "vpn"
+      "vpn",
+      "rayinitiator"
     ],
     "filterHint": "113005, 722051, packet-tracer, vpn",
     "icons": [
@@ -1224,12 +1722,32 @@
         "url": "https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html"
       },
       {
+        "label": "Google SecOps: the ASA message formats it reads",
+        "url": "https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/cisco-asa-firewall"
+      },
+      {
+        "label": "Splunk: ASA fields",
+        "url": "https://raw.githubusercontent.com/splunk/security_content/develop/data_sources/cisco_asa_logs.yml"
+      },
+      {
+        "label": "NCSC: persistent targeting of Cisco devices",
+        "url": "https://www.ncsc.gov.uk/news/persistent-malicious-targeting-cisco-devices"
+      },
+      {
+        "label": "NCSC: RayInitiator and LINE VIPER",
+        "url": "https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/RayInitiator-LINE-VIPER/ncsc-mar-rayinitiator-line-viper.pdf"
+      },
+      {
         "label": "Cisco Security Advisories",
         "url": "https://sec.cloudapps.cisco.com/security/center/publicationListing.x"
+      },
+      {
+        "label": "CISA: Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "zscaler-netskope",
@@ -1249,7 +1767,9 @@
       "proxy",
       "nss",
       "exfiltration",
-      "dlp"
+      "dlp",
+      "cintip",
+      "instance_id"
     ],
     "filterHint": "upload, instance, bypass, nss",
     "icons": [
@@ -1262,16 +1782,32 @@
     ],
     "references": [
       {
-        "label": "NSS feed output format: web logs",
+        "label": "Zscaler: NSS web log fields",
         "url": "https://help.zscaler.com/zia/nss-feed-output-format-web-logs"
       },
       {
-        "label": "Netskope documentation",
-        "url": "https://docs.netskope.com/"
+        "label": "Elastic: Zscaler ZIA fields and samples",
+        "url": "https://www.elastic.co/docs/reference/integrations/zscaler_zia"
+      },
+      {
+        "label": "Google SecOps: Zscaler web feed",
+        "url": "https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/zscaler-webproxy"
+      },
+      {
+        "label": "Netskope: event and alert fields",
+        "url": "https://docs.netskope.com/en/rest-api-events-and-alerts-response-descriptions"
+      },
+      {
+        "label": "Netskope: application events",
+        "url": "https://docs.netskope.com/en/about-application-events/"
+      },
+      {
+        "label": "Netskope: query examples",
+        "url": "https://docs.netskope.com/en/skope-it-query-language-search-examples/"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "cloudflare",
@@ -1279,7 +1815,7 @@
     "tool": "Cloudflare",
     "category": "Network",
     "theme": "cloudflare",
-    "summary": "How requests reach an origin through Cloudflare, WAF, bots and rate limiting, Zero Trust, Logpush datasets and fields, Ray IDs, web attack and account takeover investigations, and how attackers abuse Cloudflare.",
+    "summary": "How requests reach an origin through Cloudflare, which check runs first, Zero Trust, Logpush datasets and fields, Ray IDs, web attack and account takeover investigations, and how attackers abuse Cloudflare.",
     "terms": [
       "cloudflare",
       "waf",
@@ -1305,20 +1841,44 @@
     ],
     "references": [
       {
-        "label": "Logpush datasets",
-        "url": "https://developers.cloudflare.com/logs/reference/log-fields/"
+        "label": "Logpush: http_requests",
+        "url": "https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/"
       },
       {
-        "label": "WAF documentation",
-        "url": "https://developers.cloudflare.com/waf/"
+        "label": "Logpush: firewall_events",
+        "url": "https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/firewall_events/"
+      },
+      {
+        "label": "The order the checks run in",
+        "url": "https://developers.cloudflare.com/ruleset-engine/reference/phases-list/"
+      },
+      {
+        "label": "WAF attack score",
+        "url": "https://developers.cloudflare.com/waf/detections/attack-score/"
+      },
+      {
+        "label": "Ray IDs",
+        "url": "https://developers.cloudflare.com/fundamentals/reference/cloudflare-ray-id/"
       },
       {
         "label": "Audit logs",
         "url": "https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/"
+      },
+      {
+        "label": "Protect your origin server",
+        "url": "https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/"
+      },
+      {
+        "label": "Quick Tunnels",
+        "url": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/"
+      },
+      {
+        "label": "What cloudflared connects to",
+        "url": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-with-firewall/"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "mimecast",
@@ -1336,7 +1896,8 @@
       "impersonation",
       "phishing",
       "message tracking",
-      "threat remediation"
+      "threat remediation",
+      "mimecastprotect"
     ],
     "filterHint": "url protect, held, remediation",
     "icons": [
@@ -1349,16 +1910,28 @@
     ],
     "references": [
       {
-        "label": "Mimecast API 2.0 (log types and fields)",
-        "url": "https://developer.services.mimecast.com/"
+        "label": "Mimecast: the new link domains",
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000364820371-Targeted-Threat-Protection-Domain-Update-Feb-2024"
       },
       {
-        "label": "Mimecast email security",
-        "url": "https://www.mimecast.com/products/email-security/"
+        "label": "Mimecast: checking a rewritten link",
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000782363539"
+      },
+      {
+        "label": "Mimecast: Threat Remediation",
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000757070355"
+      },
+      {
+        "label": "Mimecast: removing and restoring messages",
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000713184531"
+      },
+      {
+        "label": "Elastic: Mimecast log types and fields",
+        "url": "https://www.elastic.co/docs/reference/integrations/mimecast"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "proofpoint",
@@ -1366,7 +1939,7 @@
     "tool": "Proofpoint",
     "category": "Email",
     "theme": "proofpoint",
-    "summary": "Proofpoint Email Protection and TAP, URL Defense link anatomy, the four TAP event types, tracing a campaign by threatID and clicks, and pulling messages back with TRAP.",
+    "summary": "Proofpoint Email Protection and TAP, URL Defense link anatomy, a permitted click part by part, tracing a campaign by threatID and clicks, and pulling messages back with TRAP or Cloud Threat Response.",
     "terms": [
       "proofpoint",
       "tap",
@@ -1377,7 +1950,8 @@
       "impostor",
       "bec",
       "smart search",
-      "threatid"
+      "threatid",
+      "cloud threat response"
     ],
     "filterHint": "clicks, threatid, trap",
     "icons": [
@@ -1390,16 +1964,24 @@
     ],
     "references": [
       {
-        "label": "TAP SIEM API",
+        "label": "Proofpoint: TAP SIEM API",
         "url": "https://help.proofpoint.com/Threat_Insight_Dashboard/API_Documentation/SIEM_API"
       },
       {
-        "label": "Targeted Attack Protection",
-        "url": "https://www.proofpoint.com/us/products/advanced-threat-protection/targeted-attack-protection"
+        "label": "Proofpoint: decoding a rewritten URL",
+        "url": "https://help.proofpoint.com/Threat_Insight_Dashboard/Concepts/How_do_I_decode_a_rewritten_URL%3F"
+      },
+      {
+        "label": "Proofpoint: URL Decoder API",
+        "url": "https://help.proofpoint.com/Threat_Insight_Dashboard/API_Documentation/URL_Decoder_API"
+      },
+      {
+        "label": "Proofpoint: Cloud Threat Response",
+        "url": "https://www.proofpoint.com/us/blog/email-and-cloud-threats/cloud-powered-post-delivery-defense-proofpoints-latest-innovation-email"
       }
     ],
-    "updated": "2026-10-27",
-    "verified": "2026-10-27"
+    "updated": "2026-12-24",
+    "verified": "2026-12-24"
   },
   {
     "slug": "satcom",

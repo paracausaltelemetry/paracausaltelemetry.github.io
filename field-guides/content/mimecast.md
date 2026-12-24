@@ -8,19 +8,20 @@ MX records point at Mimecast, so every inbound message passes its gateway polici
 
 ```layers
 Internet :: Sender[external]{mail}, Attacker[external]{alert}
-Mimecast gateway :: Policies[security]{shield}, Anti-spam and AV[security]{shield}, Impersonation Protect[security]{user}, Attachment Protect[security]{log}
-Mailboxes :: Microsoft 365 / Exchange[app]{mail}, User[user]{laptop}
-After delivery :: URL Protect[security]{globe}, Threat Remediation[mgmt]{alert}
-Sender -> Policies: MX
-Attacker -> Policies: MX
-Policies -> Anti-spam and AV
-Anti-spam and AV -> Impersonation Protect
-Impersonation Protect -> Attachment Protect
-Attachment Protect -> Microsoft 365 / Exchange: delivered
-Microsoft 365 / Exchange -> User
-User -> URL Protect: clicks a rewritten link
-Threat Remediation -> Microsoft 365 / Exchange: remove message
+Mimecast :: Spam and virus checks[security]{shield}, Impersonation[security]{user}, Attachments[security]{log}
+Mailboxes :: Mailbox[app]{mail}, User[user]{laptop}
+Afterwards :: Threat Remediation[mgmt]{alert}, URL Protect[security]{globe}
+Sender -> Spam and virus checks: MX
+Attacker -> Spam and virus checks: MX
+Spam and virus checks -> Impersonation
+Impersonation -> Attachments
+Attachments -> Mailbox: delivered
+Mailbox -> User
+User -> URL Protect: clicks
+Threat Remediation -> Mailbox: removes
 ```
+
+Some customers have the newer version that connects to Microsoft 365 through its API instead of sitting in front of it. Then the MX records don't point at Mimecast, and there is no gateway message tracking.
 
 ```terms
 Secure Email Gateway :: Mimecast as your MX: inbound and outbound mail passes its policies.
@@ -36,20 +37,22 @@ Threat Remediation :: Removes a delivered message from every mailbox it reached,
 ## A rewritten link
 
 ```anatomy
-https://protect-eu.mimecast.com :: URL Protect service (region)
+https://url.uk.m.mimecastprotect.com :: URL Protect: uk is the region, m is the gateway product (a is the API one)
 /s/ :: 
-AbCdEfGhIjK :: tracking ID for this link in this message
-?domain=example-login.com :: original destination domain
+AbCdEfGhIjK :: ID for this link
+?domain=example-login.com :: destination domain, only if the policy shows it
 ```
 
-**Read:** the rewritten link holds no full destination, only the domain. To see the real URL and who clicked it, open the TTP URL logs.
+Links made before 2024 look like `https://protect-eu.mimecast.com/s/…`. Search for both when you go back that far.
+
+**Read:** the rewritten link never holds the full destination. To see it safely, add a `+` to the end of the link and open that: Mimecast shows the original URL without visiting it. The TTP URL logs show it too, with everyone who clicked.
 
 ### What happens on click
 
 ```sequence
 User[user]{laptop} -> URL Protect[security]{globe}: Click the rewritten link
 URL Protect -> URL Protect: Scan the destination now (not at delivery)
-URL Protect --> User: Malicious: block page. Unknown: warning or user awareness prompt
+URL Protect --> User: Bad: block page. Not sure: warning page
 URL Protect --> User: Clean: redirect to the real URL
 note: Every click is logged with user, URL, time and verdict in the TTP URL logs
 ```
@@ -57,7 +60,7 @@ note: Every click is logged with user, URL, time and verdict in the TTP URL logs
 ## Investigation flow
 
 ```flow
-Report or alert[user]{alert} --> Message tracking[app]{log} --> TTP URL and attachment logs[security]{shield} --> Threat Remediation[mgmt]{mail} --> Block sender / domain[security]{firewall}
+Report[user]{alert} --> Track it[app]{log} --> Who clicked?[security]{globe} --> Remove it[mgmt]{mail} --> Block sender[security]{firewall}
 ```
 
 | Step | Ask |
@@ -81,13 +84,15 @@ Report or alert[user]{alert} --> Message tracking[app]{log} --> TTP URL and atta
 | TTP Impersonation | BEC detections and their hit reasons |
 | Audit | Admin actions: policy changes, releases, permitted senders |
 
+`aggregateId` ties together the events that belong to the same message, so use it to follow one message across these logs.
+
 **Watch for:** in the audit log, new permitted senders or bypass policies, and admins releasing held messages that were held for malware or impersonation.
 
 ## Containment
 
 | Goal | How |
 | --- | --- |
-| Pull a delivered phish | Threat Remediation: remove by message ID, sender or attachment hash |
+| Pull a delivered phish | Threat Remediation: search by sender, subject or attachment hash (SHA-256), then remove. The API also takes a message ID |
 | Stop more arriving | Blocked senders policy for the address or domain |
 | Stop clicks working | Add the URL or domain to the managed URL block list |
 | Contain a compromised user | Reset password, revoke sessions (Entra), check their outbound mail in Internal Email Protect |

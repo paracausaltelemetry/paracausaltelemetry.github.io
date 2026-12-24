@@ -25,14 +25,14 @@ Scope :: A permission name: `Mail.Read`, `Files.Read.All`, `User.Read`.
 ### What sits behind Graph
 
 ```layers
-Callers :: Admin scripts[app]{function}, Line-of-business apps[app]{azure/app-registration}, Attacker's app[external]{alert}
+Callers :: Admin scripts[app]{function}, Company apps[app]{azure/app-registration}, Attacker's app[external]{alert}
 API :: Microsoft Graph[compute]{globe}
-Services :: Exchange Online[storage]{mail}, SharePoint and OneDrive[storage]{db}, Entra ID[security]{entra/entra-id}, Teams[app]{app}, Intune[mgmt]{azure/intune}
+Services :: Exchange[storage]{mail}, SharePoint[storage]{db}, Entra ID[security]{entra/entra-id}, Teams[app]{app}, Intune[mgmt]{azure/intune}
 Admin scripts -> Microsoft Graph: app-only
-Line-of-business apps -> Microsoft Graph: delegated
-Attacker's app -> Microsoft Graph: consented token
-Microsoft Graph -> Exchange Online
-Microsoft Graph -> SharePoint and OneDrive
+Company apps -> Microsoft Graph: delegated
+Attacker's app -> Microsoft Graph: consented
+Microsoft Graph -> Exchange
+Microsoft Graph -> SharePoint
 Microsoft Graph -> Entra ID
 Microsoft Graph -> Teams
 Microsoft Graph -> Intune
@@ -48,8 +48,10 @@ App --> User: Redirect to login.microsoftonline.com
 User -> Entra ID[security]{entra/entra-id}: Authenticate, consent to scopes
 Entra ID --> App: Auth code, exchanged for access and refresh tokens
 App -> Graph[compute]: GET /me/messages (Bearer token, scp=Mail.Read)
-note: The refresh token keeps access after the password changes, until sessions are revoked
+note: A web app that has its own secret keeps its refresh token when the password changes
 ```
+
+**Read:** whether a password change helps depends on the app. A phone or desktop app that signed in with the password loses its refresh token. A web app with its own secret doesn't, and neither does a passkey sign-in. Revoking sessions covers them all.
 
 ```figure
 src: microsoft/oauth-auth-code-flow.svg
@@ -91,7 +93,7 @@ licence: MIT
 | `scp` | Delegated scopes, space-separated |
 | `roles` | Application permissions |
 | `amr` | Authentication methods (delegated only) |
-| `exp` | Expiry: usually 60–90 minutes |
+| `exp` | Expiry: usually 60 to 90 minutes, or up to 28 hours for apps that support continuous access evaluation |
 
 **Read:** `scp` means delegated, `roles` means app-only. That one claim tells you whether to chase a user or an app.
 
@@ -114,11 +116,12 @@ v1.0 :: version: v1.0, or beta (preview)
 | `Mail.Send` | Send as anyone |
 | `Files.Read.All` / `Sites.Read.All` | Read every OneDrive and SharePoint file |
 | `User.ReadWrite.All`, `Directory.ReadWrite.All` | Change users and the directory |
+| `UserAuthenticationMethod.ReadWrite.All` | Change how anyone signs in, such as the phone number their code goes to |
 | `Application.ReadWrite.All` | Add secrets to **any** app, including more privileged ones |
 | `AppRoleAssignment.ReadWrite.All` | Grant itself any application permission |
 | `RoleManagement.ReadWrite.Directory` | Make anyone a Global Administrator |
 
-**Read:** the last three are tenant takeover. Any app holding one needs an owner, a reason and monitoring.
+**Read:** the last three are tenant takeover. Any app holding one needs an owner, a reason and monitoring. An app that only needs a few mailboxes can be limited to them with Exchange's RBAC for Applications, and to a few sites with `Sites.Selected`.
 
 ## Attack patterns
 
@@ -129,7 +132,7 @@ Attacker[external] --> User[user]: Phishing link to a real Microsoft consent pag
 User -> Entra ID[security]{entra/entra-id}: Accept "Mail.Read, offline_access" for an attacker's app
 Entra ID --> Attacker: Tokens for the user's mailbox
 Attacker -> Graph[compute]: Read mail, create rules, for as long as the refresh token lives
-note: No password stolen, so password resets don't help. Remove the grant
+note: No password was stolen, so a reset doesn't help. Remove the grant
 ```
 
 ```figure
@@ -144,7 +147,7 @@ licence: MIT
 ### Backdooring an app
 
 ```flow
-Compromised admin[user] --Add credentials--> Existing privileged app[app]{azure/app-registration} --client credentials--> Graph[compute] --> Every mailbox[storage]
+Stolen admin[user] --new secret--> Trusted app[app]{azure/app-registration} --signs in--> Graph[compute] --> Every mailbox[storage]
 ```
 
 **Watch for:** Entra audit "Update application – Certificates and secrets management" or "Add service principal credentials" on an app nobody touched in months.
@@ -173,60 +176,78 @@ note: The sign-in log shows the victim's own MFA. Only the protocol gives it awa
 ```
 
 ```kql
-SigninLogs
+union SigninLogs, AADNonInteractiveUserSignInLogs
 | where TimeGenerated > ago(14d)
 | where AuthenticationProtocol == "deviceCode"
-| project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress, Location, ResultType, UserAgent
+    or OriginalTransferMethod == "deviceCodeFlow"
+| project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress,
+    Location, ResultType, AuthenticationProtocol, UserAgent
 | order by TimeGenerated desc
 ```
+
+**Read:** `OriginalTransferMethod` stays with the session. It catches the attacker's later token refreshes, which no longer say `deviceCode`.
 
 **Tune:** block the flow with a Conditional Access policy on **Authentication flows › Device code flow**, excluding only the devices that need it (meeting room systems, some CLIs).
 
 ## Responder calls
 
+Each path goes after `https://graph.microsoft.com/v1.0`.
+
 ### A user's inbox rules (BEC)
 
 ```http
-GET https://graph.microsoft.com/v1.0/users/j.smith@example.com/mailFolders/inbox/messageRules
+GET /users/j.smith@example.com/mailFolders/inbox/messageRules
 ```
 
 ### A user's MFA methods
 
 ```http
-GET https://graph.microsoft.com/v1.0/users/j.smith@example.com/authentication/methods
+GET /users/j.smith@example.com/authentication/methods
 ```
 
 ### Recent sign-ins for a user
 
 ```http
-GET https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=userPrincipalName eq 'j.smith@example.com'&$top=50
+GET /auditLogs/signIns?$filter=userPrincipalName eq 'j.smith@example.com'&$top=50
 ```
 
 ### Delegated grants an app holds
 
 ```http
-GET https://graph.microsoft.com/v1.0/oauth2PermissionGrants?$filter=clientId eq '11111111-2222-3333-4444-555555555555'
+GET /oauth2PermissionGrants?$filter=clientId eq '11111111-2222-3333-4444-555555555555'
 ```
 
 ### Application permissions an app holds
 
 ```http
-GET https://graph.microsoft.com/v1.0/servicePrincipals/11111111-2222-3333-4444-555555555555/appRoleAssignments
+GET /servicePrincipals/11111111-2222-3333-4444-555555555555/appRoleAssignments
 ```
+
+**Read:** both of those take the **object ID** of the service principal (the Enterprise application), not the app ID. Using the wrong one is the usual reason for an empty answer.
 
 ### An app's secrets and certificates
 
 ```http
-GET https://graph.microsoft.com/v1.0/applications(appId='66666666-7777-8888-9999-000000000000')?$select=displayName,passwordCredentials,keyCredentials
+GET /applications(appId='66666666-7777-8888-9999-000000000000')
+    ?$select=displayName,passwordCredentials,keyCredentials
 ```
 
 ### Revoke a user's sessions and refresh tokens
 
 ```http
-POST https://graph.microsoft.com/v1.0/users/j.smith@example.com/revokeSignInSessions
+POST /users/j.smith@example.com/revokeSignInSessions
 ```
 
-**Tune:** these need read permissions (`AuditLog.Read.All`, `Application.Read.All`, `MailboxSettings.Read`) on your own responder app, or run them from Graph Explorer as an admin.
+| Call | Least permission |
+| --- | --- |
+| Inbox rules | `MailboxSettings.Read` |
+| MFA methods | `UserAuthenticationMethod.Read.All` |
+| Sign-ins | `AuditLog.Read.All`, and an Entra ID P1 or P2 licence |
+| Delegated grants | `DelegatedPermissionGrant.Read.All` |
+| App permissions and secrets | `Application.Read.All` |
+| Revoke sessions | `User.RevokeSessions.All` |
+
+**Tune:** for inbox rules, use the permission as an application permission on your own responder app. Signed in as yourself, even as an admin, Graph only gives you your own mailbox settings.
 
 ## Logs that show Graph use
 
@@ -250,16 +271,22 @@ Mailbox access[storage] --> Unified audit log[mgmt]
 MicrosoftGraphActivityLogs
 | where TimeGenerated > ago(7d)
 | where RequestUri has "/messages" or RequestUri has "/mailFolders"
-| summarize Calls = count(), Users = dcount(UserId), Ips = make_set(IPAddress, 10) by AppId
+| extend Mailbox = extract(@"/users/([^/?]+)", 1, RequestUri)
+| summarize Calls = count(), Mailboxes = dcountif(Mailbox, isnotempty(Mailbox)),
+    SignedInUsers = dcountif(UserId, isnotempty(UserId)),
+    Ips = make_set(IPAddress, 10) by AppId
 | order by Calls desc
 ```
+
+**Read:** an app acting as itself has no signed-in user. Its reach shows in `Mailboxes`, which comes from the web address of each call.
 
 ### KQL: consent grants
 
 ```kql
 AuditLogs
 | where OperationName == "Consent to application"
-| extend Actor = tostring(InitiatedBy.user.userPrincipalName), App = tostring(TargetResources[0].displayName)
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName)
+| extend App = tostring(TargetResources[0].displayName)
 | project TimeGenerated, Actor, App, Result
 ```
 
@@ -281,7 +308,7 @@ Revoking sessions kills refresh tokens at once, but an access token already issu
 ```figure
 src: microsoft/cae-user-revocation-flow.webp
 alt: Microsoft's diagram of continuous access evaluation: a CAE-capable client gets a refresh token and access token from the identity provider, the identity provider sends events to the resource provider, and the resource provider rejects the client's access token.
-caption: With CAE, Exchange, SharePoint, Teams and Graph hear about critical events from Entra ID and reject tokens straight away.
+caption: With CAE, Exchange, SharePoint and Teams hear about critical events from Entra ID and reject the token within minutes, not when it runs out.
 credit: Microsoft Learn, continuous access evaluation
 source: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation
 licence: MIT
@@ -289,8 +316,10 @@ licence: MIT
 
 | Event that triggers CAE | Effect |
 | --- | --- |
-| User disabled or deleted | Tokens rejected at the next call |
-| Password changed or reset | Tokens rejected at the next call |
-| Admin revokes refresh tokens (`revokeSignInSessions`) | Tokens rejected at the next call |
-| High user risk from ID Protection | Tokens rejected at the next call |
+| User disabled or deleted | Tokens rejected, usually within minutes and by 15 at the latest |
+| Password changed or reset | The same |
+| MFA turned on for the user | The same |
+| Admin revokes refresh tokens (`revokeSignInSessions`) | The same |
+| High user risk from ID Protection | The same |
+| Sign-in moves to a blocked location | Tokens rejected at once |
 | Clients or resources without CAE | Access token keeps working until it expires |

@@ -7,8 +7,8 @@ Visual reference for Windows logs on cases: which log holds what, the Security e
 Windows writes to several logs. **Security** holds authentication, account changes and (if audited) process creation. **System** holds services and drivers. Product logs under Applications and Services Logs hold PowerShell, RDP, Defender and Sysmon. Domain controllers hold the Kerberos and account-change events for the whole domain.
 
 ```flow
-Workstations and servers[compute]{laptop} --Security, System, Sysmon, PowerShell--> Forwarder / agent[mgmt]{log} --> SIEM[data]{db}
-Domain controller[security]{key} --Kerberos, NTLM, account changes--> Forwarder / agent[mgmt]{log}
+Computers[compute]{laptop} --logons, processes, services--> Agent[mgmt]{log} --> SIEM[data]{db}
+Domain controller[security]{key} --Kerberos, NTLM, accounts--> Agent[mgmt]{log}
 ```
 
 | Log | Holds |
@@ -35,6 +35,28 @@ Domain controller[security]{key} --Kerberos, NTLM, account changes--> Forwarder 
 | 4776 | NTLM credential validation (on the DC, or locally for local accounts) |
 | 4740 | Account locked out (on the DC) |
 
+```record
+title: Somebody reaches a file server over the network. Event 4624 on FS01, shortened.
+EventID:                    4624
+Computer:                   FS01.corp.example.com
+TargetUserName:             [[svc-backup]]
+TargetLogonId:              [[0x3f2a91c]]
+LogonType:                  [[3]]
+AuthenticationPackageName:  [[NTLM]]
+WorkstationName:            [[WKS-0142]]
+IpAddress:                  [[203.0.113.50]]
+LogonProcessName:           NtLmSsp
+ElevatedToken:              [[%%1842]]
+---
+Who :: The account that signed in. The `Subject` fields higher up are only the service that wrote the event, so don't mix the two up.
+Logon ID :: The number of this session. Later events on FS01 carry it too, so search for it in 4688, 4672, 5140 and 4634.
+Type :: 3 is over the network: a share, or remote admin. Nobody was at the keyboard.
+Package :: NTLM, where a computer in the domain would normally use Kerberos. A stolen password hash works with NTLM, so this is worth a look.
+Computer name :: Sent by the other side, so it can be false. Check it against the address.
+Address :: Where the connection came from. A dash or `::1` means the server itself.
+Elevated :: `%%1842` is yes and `%%1843` is no. Yes means the session has administrator rights here.
+```
+
 ### Logon types
 
 | Type | Name | Usually |
@@ -48,10 +70,11 @@ Domain controller[security]{key} --Kerberos, NTLM, account changes--> Forwarder 
 | 9 | NewCredentials | `runas /netonly`: the local session is unchanged, network access uses new credentials |
 | 10 | RemoteInteractive | RDP |
 | 11 | CachedInteractive | Logon with cached domain credentials, no DC reachable |
+| 12 / 13 | CachedRemoteInteractive / CachedUnlock | The cached versions of RDP and unlocking |
 
 ### Failure codes (4625)
 
-| Sub status | Means |
+| Status or sub status | Means |
 | --- | --- |
 | `0xC000006A` | Wrong password for a real user |
 | `0xC0000064` | User doesn't exist |
@@ -61,6 +84,8 @@ Domain controller[security]{key} --Kerberos, NTLM, account changes--> Forwarder 
 | `0xC0000071` | Password expired |
 | `0xC0000193` | Account expired |
 | `0xC0000133` | Clocks out of sync |
+
+**Watch for:** look in both fields. The reason is usually in `SubStatus`, but a locked account puts `0xC0000234` in `Status` and leaves the other at `0x0`.
 
 **Read:** lots of `0xC0000064` from one source is someone guessing usernames. Lots of `0xC000006A` across many users with one or two attempts each is a password spray.
 
@@ -84,7 +109,7 @@ note: NTLM instead shows 4776 on the DC, and 4624 with an NTLM package on the ta
 | 4776 | NTLM where you expect Kerberos, or from unexpected workstations |
 | 4624 | Type 9 with logon process `seclogo` on the source host: `runas /netonly`, or pass-the-hash tools such as Mimikatz `sekurlsa::pth` |
 
-**Read:** domain controllers with the April 2026 updates give AES tickets by default, so RC4 is now rare. An RC4 ticket stands out more than it used to, but a hunt for RC4 alone will miss most Kerberoasting.
+**Read:** domain controllers updated since April 2026 give AES tickets unless an account is set to allow RC4, so RC4 is now rare. An RC4 ticket stands out more than it used to, but a hunt for RC4 alone will miss most Kerberoasting.
 
 ## Accounts and groups
 
@@ -126,12 +151,12 @@ note: NTLM instead shows 4776 on the DC, and 4624 with an NTLM package on the ta
 | 4778 / 4779 | Security | Session reconnected / disconnected |
 | 5140 | Security | Share accessed (`ADMIN$`, `C$` are interesting) |
 | 5145 | Security | File in a share checked (very noisy, very useful) |
-| 91 | WinRM / Operational | WinRM session created |
+| 91 | WinRM / Operational | WinRM session created (on the computer being connected to) |
 
 ### Lateral movement: what each tool leaves
 
 ```flow
-PsExec[app]{function} --> 4624 type 3 + 5140 ADMIN$[security]{lock} --> 7045 PSEXESVC[app]{log} --> 4688 on target[compute]{server}
+PsExec[app]{function} --> 4624 type 3, 5140[security]{lock} --> 7045 PSEXESVC[app]{log} --> 4688 new process[compute]{server}
 WMI / wmiexec[app]{function} --> 4624 type 3[security]{lock} --> 4688 wmiprvse.exe child[compute]{server}
 RDP[network]{laptop} --> 1149 + 4624 type 10[security]{lock} --> 21 session logon[compute]{server}
 ```
@@ -149,16 +174,19 @@ RDP[network]{laptop} --> 1149 + 4624 type 10[security]{lock} --> 21 session logo
 
 ## Sysmon
 
-Sysmon adds detail Windows doesn't log by default. What it logs depends entirely on its configuration file. It is a separate download from Sysinternals, or an optional feature built into Windows 11 and Windows Server 2025. Only one of the two can be on.
+Sysmon adds detail Windows doesn't log by default. What it logs depends entirely on its configuration file, and network connections (3) and loaded DLLs (7) stay off unless that file turns them on. It is a separate download from Sysinternals, or an optional feature built into Windows 11 and Windows Server 2025. Only one of the two can be on.
 
 | Event ID | Means |
 | --- | --- |
 | 1 | Process created: image, command line, hashes, parent, user |
+| 2 | A file's creation time was changed: attackers do this to make a new file look old |
 | 3 | Network connection: process, source and destination |
+| 4 / 16 | Sysmon started or stopped / its configuration changed. Know who did it |
 | 5 | Process terminated |
 | 6 | Driver loaded |
 | 7 | Image (DLL) loaded |
 | 8 | CreateRemoteThread: a classic injection sign |
+| 9 | A process read the disk directly, getting round file permissions |
 | 10 | Process access: who opened which process (LSASS access is credential theft) |
 | 11 | File created |
 | 12 / 13 / 14 | Registry key created or deleted / value set / renamed |
@@ -167,20 +195,34 @@ Sysmon adds detail Windows doesn't log by default. What it logs depends entirely
 | 19 / 20 / 21 | WMI event filter / consumer / binding: WMI persistence |
 | 22 | DNS query, with the process that made it |
 | 23 / 26 | File deleted (archived / just logged) |
+| 24 | Clipboard contents changed |
 | 25 | Process tampering: hollowing or herpaderping |
-| 29 | Executable file detected |
+| 27 / 28 | Sysmon blocked a new executable / blocked a file being shredded |
+| 29 | A new executable file was created |
+| 255 | An error in Sysmon itself, so events may be missing |
 
-### Sysmon 1 anatomy
+### Reading a Sysmon 1
 
-```anatomy
-ParentImage: C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE :: who started it
-Image: C:\Windows\System32\cmd.exe :: what ran
-CommandLine: cmd.exe /c powershell -w hidden -enc SQBFAFgA... :: with what arguments
-User: CORP\j.smith :: as whom
-ProcessGuid: {4a1c…} :: unique ID: joins to its events 3, 11, 22 via the same GUID
+```record
+title: Word starts a hidden PowerShell. Sysmon event 1, shortened.
+ProcessGuid:        [[{4a1c2f30-1111-2222-3333-444455556666}]]
+ProcessId:          [[7412]]
+Image:              C:\Windows\System32\cmd.exe
+OriginalFileName:   [[Cmd.Exe]]
+CommandLine:        [[cmd.exe /c powershell -w hidden -enc SQBFAFgA...]]
+User:               CORP\j.smith
+LogonId:            [[0x3f2a91c]]
+IntegrityLevel:     [[Medium]]
+ParentImage:        [[C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE]]
+---
+Process GUID :: Unique for good. Search for it in events 3, 11 and 22 to see what the process connected to, wrote and looked up.
+Process ID :: Windows uses the same numbers again and again, so don't join on this one.
+Original name :: Taken from inside the file. If it differs from the file's name, somebody renamed the program.
+Command line :: `/c` runs one command and closes. The hidden window and the encoded script are what give it away.
+Logon ID :: Matches `TargetLogonId` in event 4624, so you can see how this person signed in.
+Integrity :: Medium is an ordinary user. High is an administrator who agreed to a prompt, and System is Windows itself.
+Parent :: Word has no everyday reason to open a command prompt. Start here.
 ```
-
-**Read:** pivot on `ProcessGuid`, not the process ID. IDs are reused; GUIDs aren't.
 
 ## Queries
 
@@ -198,9 +240,11 @@ SecurityEvent
 ### Kerberoasting (Splunk)
 
 ```spl
-index=wineventlog source="XmlWinEventLog:Security" EventCode=4769 ServiceName!="*$" ServiceName!="krbtgt"
+index=wineventlog source="XmlWinEventLog:Security" EventCode=4769
+    ServiceName!="*$" ServiceName!="krbtgt"
 | bin _time span=10m
-| stats dc(ServiceName) as services, values(ServiceName) as names, values(TicketEncryptionType) as encryption by _time, TargetUserName, IpAddress
+| stats dc(ServiceName) as services, values(ServiceName) as names,
+    values(TicketEncryptionType) as encryption by _time, TargetUserName, IpAddress
 | where services > 5
 ```
 

@@ -10,12 +10,12 @@ Visual reference for Cisco firewalls on cases: ASA and Firepower Threat Defense 
 Users :: Remote users[user]{laptop}, Internal network[network]{switch}
 Firewall :: VPN headend[network]{lock}, ASA data plane[network]{firewall}, Snort (FTD only)[security]{shield}
 Management and logs :: ASDM / CLI[mgmt]{app}, Syslog to SIEM[data]{log}, FMC / FDM and events[mgmt]{db}
-Remote users -> VPN headend: Secure Client / IPsec
+Remote users -> VPN headend: Secure Client
 Internal network -> ASA data plane
 VPN headend -> ASA data plane
 ASA data plane -> Snort (FTD only)
 ASA data plane -> Syslog to SIEM
-Snort (FTD only) -> FMC / FDM and events: connection, intrusion, file
+Snort (FTD only) -> FMC / FDM and events
 ```
 
 ```terms
@@ -32,19 +32,36 @@ Security Intelligence (FTD) :: IP, URL and DNS block lists applied before access
 
 ## How a packet is handled
 
+A packet that belongs to a connection the firewall already knows skips the rules and goes straight to inspection. A new one goes through all of it.
+
 ```flow
-Ingress[network]{router} --> Existing connection?[app]{switch} --> Un-NAT[network]{router} --> ACL / access control[security]{firewall} --> Inspection and Snort[security]{shield} --> NAT[network]{router} --> Route and egress[network]{globe}
+New packet[network]{router} --> Undo NAT[network]{router} --> Access rules[security]{firewall} --> Inspection[security]{shield} --> NAT, out[network]{globe}
 ```
 
-**Read:** `packet-tracer` walks a made-up packet through exactly these phases and shows which ACL, NAT rule and route it hits. It's the quickest answer to "would this have been allowed?"
+**Read:** `packet-tracer` walks a made-up packet through these steps and shows which ACL, NAT rule and route it hits. It's the quickest answer to "would this have been allowed?"
 
 ## ASA syslog
 
-```anatomy
-%ASA :: product (FTD sends %FTD)
--6- :: severity: 0 emergencies to 7 debugging
-302013 :: message ID: the thing to filter on
-: Built inbound TCP connection 51122 for outside:203.0.113.50/443 :: message text
+```record
+title: Four ASA messages from one VPN session, in order.
+%ASA-[[6]]-[[113004]]: AAA user authentication Successful : server = 10.10.1.5 : user = j.smith
+%ASA-4-[[722051]]: Group <Staff> User <j.smith> IP <[[203.0.113.50]]>
+  IPv4 Address <[[10.20.30.5]]> IPv6 address <::> assigned to session
+%ASA-6-302013: Built [[inbound]] TCP connection [[51122]] for outside:10.20.30.5/50211
+  (10.20.30.5/50211)(LOCAL\j.smith) to inside:10.10.4.22/3389 (10.10.4.22/3389) (j.smith)
+%ASA-4-[[113019]]: Group = Staff, Username = j.smith, IP = 203.0.113.50, Session disconnected.
+  Session Type: SSL, Duration: 1h:12m:40s, Bytes xmt: 48213345, Bytes rcv: 2210934,
+  Reason: [[User Requested]]
+---
+Severity :: From 0 (emergencies) to 7 (debugging). It says how much the firewall minds, not how much you should.
+Message ID :: The part to filter on. The ID always means the same thing, whatever the text around it says. FTD sends the same IDs with `%FTD` in front.
+Address assigned :: The most useful message in a VPN case: it ties a person to both their addresses.
+Public address :: Where they really connected from.
+Inside address :: What they look like to every server and log inside your network from now on.
+Direction :: `inbound` means the connection came from the less trusted side. VPN users come in through `outside`, so this is normal for them.
+Connection ID :: The teardown message, 302014, carries the same number, with how long it lasted and how many bytes went through.
+Disconnected :: The end of the session. After this, the inside address can be given to somebody else.
+Reason :: Why it ended. `User Requested` is a person clicking disconnect. `Idle Timeout` and `Administrator Reset` are the other common ones.
 ```
 
 ### Message IDs worth knowing
@@ -57,7 +74,7 @@ Ingress[network]{router} --> Existing connection?[app]{switch} --> Un-NAT[networ
 | `106100` | ACL hit with `log` enabled (permit or deny) |
 | `106001` / `106015` | Inbound TCP denied / TCP without a connection |
 | `305011` / `305012` | Dynamic NAT translation built / torn down |
-| `113004` / `113005` | AAA authentication succeeded / rejected |
+| `113004` / `113005` | AAA authentication succeeded / rejected. The name shows as `*****` when the account isn't known: see below |
 | `113015` | Local database authentication rejected |
 | `113019` | VPN session disconnected, with duration, bytes and reason |
 | `722022` / `722023` | Secure Client TCP or UDP connection established / terminated |
@@ -67,7 +84,9 @@ Ingress[network]{router} --> Existing connection?[app]{switch} --> Un-NAT[networ
 | `611101` / `611102` | Admin user authentication succeeded / failed |
 | `111008` / `111010` | A user ran a command / made a configuration change |
 
-**Read:** to answer "who was 10.20.30.5 on the VPN at 14:00?", find the `722051` that assigned that address before 14:00 and the `113019` that ended the session after it.
+**Read:** to answer "who was 10.20.30.5 on the VPN at 14:00?", find the last `722051` that assigned that address before 14:00, then check that no `113019` ended the session before then.
+
+**Watch for:** the ASA hides the name in a failed login when it doesn't know the account, in case somebody typed their password there. To see which names a spray is trying, set `no logging hide username`, and remember that real passwords can then end up in the log.
 
 ## FTD events
 
@@ -87,7 +106,7 @@ show version
 show conn address 10.10.4.22
 show vpn-sessiondb anyconnect filter name j.smith
 show vpn-sessiondb detail anyconnect sort inactivity
-packet-tracer input inside tcp 10.10.4.22 51515 203.0.113.7 443 detailed
+packet-tracer input inside tcp 10.10.4.22 51515 203.0.113.7 443
 show access-list | include hitcnt=[1-9]
 show logging | include 113005
 capture CAP interface outside match ip host 203.0.113.50 any
@@ -98,7 +117,7 @@ capture CAP interface outside match ip host 203.0.113.50 any
 | `show version` | Software version: compare with advisories first |
 | `show conn address …` | What is this host connected to right now? |
 | `show vpn-sessiondb anyconnect …` | Who's on the VPN, from which public IP, with which inside IP |
-| `packet-tracer … detailed` | Which NAT, ACL and route a flow hits |
+| `packet-tracer …` | Which NAT, ACL and route a flow hits. Add `detailed` for the full rule entries |
 | `show access-list` | Rule hit counts: which rules are actually used |
 | `capture` | A packet capture on the box (download it from `https://<asa>/admin/capture/CAP/pcap`) |
 
@@ -106,9 +125,9 @@ capture CAP interface outside match ip host 203.0.113.50 any
 
 ```decide
 start :: Suspicious VPN session for a user
-Did the session start from a new country or hosting provider ASN? :: yes :: Treat as compromised: log off, disable, reset
-Were there many 113005 / 113015 failures for this user or from this IP first? :: yes :: Brute force or spray succeeded: log off, reset, block the source
-Did the session reach servers the user never uses? :: yes :: Lateral movement: scope with 302013 and EDR on those hosts
+Came from a new country or a hosting provider? :: yes :: Treat as compromised: log off, disable, reset
+Many 113005 or 113015 failures just before? :: yes :: Guessed password: log off, reset, block the source
+Reached servers they never use? :: yes :: Lateral movement: scope with 302013 and EDR
 end :: Confirm with the user out of band
 ```
 
@@ -123,12 +142,14 @@ end :: Confirm with the user out of band
 
 | Campaign or flaw | Why |
 | --- | --- |
-| ArcaneDoor (CVE-2024-20353, CVE-2024-20359) | State-backed implants (Line Dancer, Line Runner) on ASA, surviving reboots via a persistence flaw |
-| CVE-2025-20333, CVE-2025-20362 (2025) | ASA and FTD web services flaws chained for unauthenticated code execution; subject of a CISA emergency directive |
-| CVE-2023-20269 | VPN brute force through unexpected tunnel groups; used by ransomware groups |
+| ArcaneDoor (CVE-2024-20353, CVE-2024-20359) | State-backed spying in 2024. Line Dancer lived in memory, and Line Runner used the second flaw to survive a reboot |
+| CVE-2025-20333 with CVE-2025-20362 | The same people in 2025: code run through the VPN web server with no login. On older ASA 5500-X models with no Secure Boot, the RayInitiator bootkit survived reboots and upgrades and loaded an implant called LINE VIPER |
+| CVE-2026-131524 | Code run on ASA or FTD with no login. Added to CISA's list on 16 December 2026 |
+| CVE-2026-20131 and CVE-2026-20316 in FMC | A way into the management centre with no valid login. Both are linked to ransomware. Whoever has FMC has every firewall it manages |
+| CVE-2023-20269 | VPN password guessing against connection profiles that shouldn't take logins. Used by ransomware groups |
 | Config change log: new local admin, new ACL permitting `any` from outside | Takeover of the management plane |
 | Management (ASDM, SSH) reachable from the internet | Shouldn't be. Restrict to a management network |
-| Version older than the latest advisory | Follow Cisco's forensic guidance before patching, so evidence isn't lost |
+| Version older than the latest advisory | Follow Cisco's forensic guidance before patching or rebooting, so evidence isn't lost |
 
 ## Containment
 
@@ -153,7 +174,8 @@ index=network sourcetype="cisco:asa" message_id IN (113005, 113015)
 ### Who had an inside VPN address (Splunk)
 
 ```spl
-index=network sourcetype="cisco:asa" message_id=722051 assigned_ip="10.20.30.5"
+index=network sourcetype="cisco:asa" message_id=722051
+  assigned_ip="10.20.30.5"
 | table _time, user, src_ip, assigned_ip
 ```
 

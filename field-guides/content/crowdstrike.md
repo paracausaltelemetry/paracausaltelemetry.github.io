@@ -7,9 +7,9 @@ Visual reference for Falcon on cases: how the sensor, Threat Graph and the conso
 The sensor watches the host at kernel level and streams events to the cloud. Threat Graph correlates them into detections, and every raw event stays searchable.
 
 ```flow
-Falcon sensor[compute] --events--> Threat Graph[data] --detections--> Falcon console[mgmt] --> Analyst / OverWatch[user]
-Threat Graph[data] --raw events--> Event search / NG-SIEM[app]
-Falcon console[mgmt] --RTR / containment--> Falcon sensor[compute]
+Falcon sensor[compute] --events--> Threat Graph[data] --detections--> Falcon console[mgmt] --> Analyst[user]
+Threat Graph[data] --raw events--> Event search[app]
+Falcon console[mgmt] --contain--> Falcon sensor[compute]
 ```
 
 ```terms
@@ -25,6 +25,7 @@ OverWatch :: CrowdStrike's managed threat hunting. Their detections show "OverWa
 Exclusions :: ML, IOA and sensor visibility exclusions. Visibility exclusions blind the sensor completely: guard them.
 Network containment :: Cuts the host off the network except to the Falcon cloud.
 RTR :: Real Time Response: a remote shell over the sensor.
+NG-SIEM :: Where raw events are searched, in the CrowdStrike Query Language (CQL). It's built on LogScale, which was once called Humio.
 Maintenance token :: Needed to uninstall or downgrade the sensor when uninstall protection is on.
 ```
 
@@ -34,12 +35,35 @@ Each process gets a unique ID (`TargetProcessId`) in its `ProcessRollup2` event.
 
 ```flow
 ProcessRollup2 parent[compute] --ParentProcessId--> ProcessRollup2 child[compute]
-ProcessRollup2 child[compute] --TargetProcessId = ContextProcessId--> DnsRequest[network]
-ProcessRollup2 child[compute] --TargetProcessId = ContextProcessId--> NetworkConnectIP4[network]
-ProcessRollup2 child[compute] --TargetProcessId = ContextProcessId--> NewExecutableWritten[storage]
+ProcessRollup2 child[compute] --ContextProcessId--> DnsRequest[network]
+ProcessRollup2 child[compute] --ContextProcessId--> NetworkConnectIP4[network]
+ProcessRollup2 child[compute] --ContextProcessId--> NewExecutableWritten[storage]
 ```
 
 **Read:** always join on `aid` as well. Process IDs are only unique per host.
+
+```record
+title: Word starts PowerShell. A ProcessRollup2 event, cut down to the fields that matter.
+#event_simpleName:   ProcessRollup2
+aid:                 [[0123456789abcdef0123456789abcdef]]
+ComputerName:        WKS-0142
+UserName:            [[j.smith]]
+ParentBaseFileName:  [[WINWORD.EXE]]
+ParentProcessId:     [[123456780000]]
+TargetProcessId:     [[123456789012]]
+ImageFileName:       [[\Device\HarddiskVolume3\Windows\System32\WindowsPowerShell\v1.0\powershell.exe]]
+CommandLine:         [[powershell.exe -w hidden -enc SQBFAFgA...]]
+SHA256HashData:      [[9f86d081...0a08]]
+---
+Agent :: The sensor on this computer. Use it in every join.
+User :: The account the process ran as.
+Parent :: What started it. Word has no everyday reason to start PowerShell.
+Parent ID :: Search for this value in `TargetProcessId` to find the parent's own event.
+Its own ID :: Falcon's number, not the one in Task Manager (that's `RawProcessId`). Search for it in `ContextProcessId` to see everything the process did.
+Path :: Written the way the Windows kernel sees it, with a volume in place of `C:`. Match on the end of the path.
+Command line :: `-w hidden` hides the window and `-enc` hides the script. The text after it is base64.
+Hash :: Search the estate for it. For PowerShell itself it only proves the file is Microsoft's.
+```
 
 ### Event names
 
@@ -48,7 +72,7 @@ ProcessRollup2 child[compute] --TargetProcessId = ContextProcessId--> NewExecuta
 | `ProcessRollup2` | Process started: `ImageFileName`, `CommandLine`, `SHA256HashData`, `ParentBaseFileName` |
 | `SyntheticProcessRollup2` | A process the sensor saw already running |
 | `DnsRequest` | DNS lookup: `DomainName` |
-| `NetworkConnectIP4` / `NetworkAcceptIP4` | Outbound / inbound connection: `RemoteAddressIP4`, `RemotePort` |
+| `NetworkConnectIP4` / `NetworkReceiveAcceptIP4` | Outbound / inbound connection: `RemoteAddressIP4`, `RemotePort` |
 | `UserLogon` / `UserLogonFailed2` | Logons: `UserName`, `LogonType` |
 | `NewExecutableWritten` / `PeFileWritten` | Executable dropped to disk |
 | `AsepValueUpdate` | Autostart registry value changed: persistence |
@@ -82,14 +106,17 @@ Process tree :: Parent, grandparent and children, with command lines and hashes.
 ```cql
 #event_simpleName=ProcessRollup2
 | ImageFileName=/\\(powershell|pwsh)\.exe$/i
-| CommandLine=/\s-e(nc|ncodedcommand)?\s/i
+| CommandLine=/\s-e(c|n\w*)?\s+[A-Za-z0-9+\/=]{20,}/i
 | table([@timestamp, ComputerName, UserName, ParentBaseFileName, CommandLine])
 ```
+
+**Read:** PowerShell takes any shortening of `-EncodedCommand`, down to `-e`. Asking for a long run of base64 after it keeps `-ExecutionPolicy` out.
 
 ### CQL: what a process resolved
 
 ```cql
-#event_simpleName=DnsRequest aid=0123456789abcdef0123456789abcdef ContextProcessId=123456789012
+#event_simpleName=DnsRequest
+| aid=0123456789abcdef0123456789abcdef ContextProcessId=123456789012
 | groupBy([DomainName], function=count())
 ```
 
@@ -97,31 +124,29 @@ Process tree :: Parent, grandparent and children, with command lines and hashes.
 
 ```cql
 #event_simpleName=ProcessRollup2
-| groupBy([SHA256HashData, ImageFileName], function=[count(aid, distinct=true, as=hosts), count(as=runs)])
+| groupBy([SHA256HashData],
+    function=[count(aid, distinct=true, as=hosts), count(as=runs), selectLast([ImageFileName])],
+    limit=max)
 | sort(hosts, order=asc, limit=100)
 ```
 
-### Legacy Event Search (SPL): same hunt
+**Watch for:** `groupBy` stops at 20,000 groups unless you ask for more, so a rare file could be left out without `limit=max`. Distinct counts on big sets are estimates.
 
-```spl
-event_simpleName=ProcessRollup2 FileName IN ("powershell.exe","pwsh.exe") CommandLine="*-enc*"
-| table _time ComputerName UserName ParentBaseFileName CommandLine
-```
-
-**Tune:** the CQL field names above match current Falcon data. Older tenants and custom parsers can differ, so check one event first.
+**Tune:** older notes and rules may use the Splunk-style Event Search that Falcon had before CQL. Field names carry over, the syntax doesn't. Check one event first.
 
 ## Real Time Response
 
-| Command | Does |
-| --- | --- |
-| `ps`, `netstat` | Running processes, connections |
-| `ls`, `cd`, `filehash` | Browse files, hash one |
-| `reg query` | Read registry keys (autoruns) |
-| `get <path>` | Collect a file (needs Active Responder) |
-| `memdump <pid>` | Dump process memory |
-| `kill <pid>`, `rm <path>` | Contain on the host |
-| `runscript -Raw=` | Run PowerShell (needs RTR Admin) |
-| `put` / `run` | Upload and run a tool from the library (RTR Admin) |
+| Command | Does | Role needed |
+| --- | --- | --- |
+| `ps`, `netstat` | Running processes, connections | Read Only Analyst |
+| `ls`, `cd`, `filehash` | Browse files, hash one | Read Only Analyst |
+| `reg query` | Read registry keys (autoruns) | Read Only Analyst |
+| `get <path>` | Collect a file | Active Responder |
+| `memdump <pid>` | Dump a process's memory | Active Responder |
+| `kill <pid>`, `rm <path>` | Stop a process, delete a file | Active Responder |
+| `runscript -CloudFile=` | Run a script saved in Falcon | Active Responder |
+| `runscript -Raw=` | Run any script you type in | Administrator |
+| `put`, `run` | Upload a tool from the library, run it | Administrator |
 
 **Watch for:** RTR sessions are audited. An RTR Admin session nobody on your team opened is an incident on its own.
 
@@ -157,4 +182,4 @@ metadata.product_event_type = "ProcessRollup2"
 principal.hostname = "WKS-0142" nocase
 ```
 
-**Tune:** `CS_EDR` is the Falcon Data Replicator feed. Detection summaries arrive under a separate log type.
+**Tune:** `CS_EDR` is the Falcon Data Replicator feed. Detections arrive separately as `CS_ALERTS`. The older `CS_DETECTS` reads an API that CrowdStrike has deprecated.

@@ -7,7 +7,7 @@ Visual reference for Azure terms and mechanics on cases: tenants and subscriptio
 Two planes to keep apart: **Entra ID** decides who you are (one tenant), and **Azure RBAC** decides what you can do to resources (role assignments at a scope that inherit downwards).
 
 ```flow
-Entra tenant[security]{entra/entra-id} --trusts--> Management group[mgmt]{azure/management-group} --> Subscription[mgmt]{azure/subscription} --> Resource group[mgmt]{azure/resource-group} --> Resource[compute]
+Tenant[security]{entra/entra-id} --> Mgmt group[mgmt]{azure/management-group} --> Subscription[mgmt]{azure/subscription} --> Resource group[mgmt] --> Resource[compute]
 ```
 
 ```terms
@@ -63,7 +63,7 @@ source: https://learn.microsoft.com/en-us/azure/role-based-access-control/overvi
 licence: CC BY 4.0
 ```
 
-**Watch for:** `Microsoft.Authorization/elevateAccess/action`. A Global Administrator just made themselves User Access Administrator over every subscription in the tenant.
+**Watch for:** `Microsoft.Authorization/elevateAccess/action`. A Global Administrator just made themselves User Access Administrator over every subscription in the tenant. It belongs to the tenant, so no single subscription's log shows it. Look in the Activity log's directory activity, or in Entra's audit logs, which now record it too (in preview).
 
 ## Identifiers
 
@@ -77,7 +77,7 @@ rg-prod :: resource group
 /providers/ :: resource provider follows
 Microsoft.Storage/storageAccounts :: provider and type
 / :: separator
-stprod01 :: resource name
+mystorageaccount :: resource name
 ```
 
 **Read:** the provider and type tell you what an Activity log operation touched. `Microsoft.Authorization/roleAssignments` is a permission change.
@@ -97,23 +97,23 @@ Rk9P… :: signature
 | `aud` | The API the token is for (`https://management.azure.com`, Graph, a vault) |
 | `iss` | Issuer, containing the tenant ID |
 | `tid` / `oid` | Tenant ID / object ID of the user or service principal |
-| `upn` / `appid` | User principal name / app (client) ID used to sign in |
+| `upn` / `appid` | User principal name / app (client) ID used to sign in (`azp` in version 2.0 tokens) |
 | `scp` / `roles` | Delegated scopes / application roles |
 | `amr` | How they authenticated: `pwd`, `mfa`, `rsa`… |
-| `iat` / `exp` | Issued / expires (Unix seconds, usually 60–90 min apart) |
+| `iat` / `exp` | Issued / expires (Unix seconds, usually 60 to 90 minutes apart) |
 
 **Read:** decode a token locally (it's base64url), never with an online decoder.
 
 ## Storage accounts
 
 ```terms
-Storage account :: One namespace for blobs, files, queues and tables: `stprod01.blob.core.windows.net`.
+Storage account :: One namespace for blobs, files, queues and tables: `mystorageaccount.blob.core.windows.net`.
 Account keys :: Two keys (`key1`, `key2`) with **full** access to everything. `listKeys` hands them out.
 SAS :: Shared access signature. A signed URL token granting limited rights until an expiry.
 Account / service SAS :: Signed with an account key. Revoke by rotating that key.
-User delegation SAS :: Signed with Entra credentials. Revoke by revoking user delegation keys.
+User delegation SAS :: Signed with Entra credentials. Rotating the account keys doesn't touch it: revoke the user delegation keys instead.
 Stored access policy :: A named policy a service SAS can point at. Deleting it kills those SAS tokens.
-Anonymous access :: Containers can allow public reads unless the account disallows blob public access.
+Anonymous access :: Public reads need two settings: the account allows it (new accounts don't), and the container turns it on.
 ```
 
 ### SAS token anatomy
@@ -129,7 +129,7 @@ licence: CC BY 4.0
 
 
 ```anatomy
-https://stprod01.blob.core.windows.net/exports/q3.csv :: account, container, blob
+https://mystorageaccount.blob.core.windows.net/exports/q3.csv :: account, container, blob
 ?sv=2022-11-02 :: storage service version
 &ss=b :: services: b blob, f file, q queue, t table
 &srt=sco :: resource types: service, container, object
@@ -166,21 +166,23 @@ licence: MIT
 System-assigned :: Tied to one resource and deleted with it.
 User-assigned :: A standalone identity attached to several resources.
 IMDS :: `169.254.169.254`. Needs the `Metadata: true` header, which blocks simple SSRF.
+App Service and Functions :: No IMDS here. Code asks the local address in `IDENTITY_ENDPOINT` and sends the value of `IDENTITY_HEADER` as the `X-IDENTITY-HEADER` header.
+Token lifetime :: Azure keeps each token for about 24 hours and you can't force a new one, so a change to the identity's groups or app roles can take hours to show.
 Sign-in logs :: Managed identity sign-ins have their own Entra log category.
 ```
 
 ## Functions and automation
 
 ```flow
-HTTP or timer[app] --invokes--> Function app[compute]{azure/function-app} --managed identity--> Key Vault / Storage[storage]{azure/storage-account}
-Queue or blob event[app] --triggers--> Function app[compute]{azure/function-app} --telemetry--> Application Insights[mgmt]{azure/monitor}
+HTTP or timer[app] --runs--> Function app[compute]{azure/function-app} --managed identity--> Key Vault / Storage[storage]{azure/storage-account}
+Queue or blob event[app] --runs--> Function app[compute]{azure/function-app} --telemetry--> Application Insights[mgmt]{azure/monitor}
 ```
 
 ```terms
 Function key :: `?code=` in the URL. `authLevel` decides whether a key is needed: anonymous, function or admin.
-Host / master key :: Works for every function in the app. The master key also reaches the admin API.
+Host / master key :: Works for every function in the app. The master key (`_master`) also reaches the admin API, which can deploy and run code.
 App settings :: Environment variables, often with connection strings and secrets.
-Kudu / SCM site :: `<app>.scm.azurewebsites.net`: a deployment console with file access and a shell.
+Kudu / SCM site :: The app's `scm` address, such as `<app>.scm.azurewebsites.net`: a deployment console with file access and a shell.
 Automation runbook :: Scheduled PowerShell or Python running as an identity. Classic persistence.
 VM Run Command / extensions :: Run a script on a VM as SYSTEM or root, straight from the control plane.
 ```
@@ -188,7 +190,7 @@ VM Run Command / extensions :: Run a script on a VM as SYSTEM or root, straight 
 ## Logging map
 
 ```flow
-ARM operations[user] --> Activity log[mgmt]{azure/activity-log} --diagnostic setting--> Log Analytics / Event Hub[data]{azure/log-analytics}
+ARM operations[user] --> Activity log[mgmt]{azure/activity-log} --> Log Analytics / Event Hub[data]{azure/log-analytics}
 Sign-ins[user] --> Entra logs[security]{entra/entra-id} --> Sentinel / SIEM[external]{azure/sentinel}
 ```
 
@@ -204,6 +206,7 @@ Entra sign-in and audit (free) :: 7 :: days
 | Who signed in, from where, with MFA? | Entra sign-in logs (interactive, non-interactive, service principal, managed identity) |
 | Who changed users, groups, apps or consents? | Entra audit logs |
 | Who read a blob or a secret? | Resource logs: `StorageBlobLogs`, Key Vault `AuditEvent` (diagnostic settings needed) |
+| Which addresses did a machine talk to? | Virtual network flow logs. The older NSG flow logs can no longer be created and stop on 30 September 2027 |
 | What did Defender see? | Defender for Cloud alerts |
 
 | Activity log field | Use |
@@ -215,6 +218,8 @@ Entra sign-in and audit (free) :: 7 :: days
 | `status` | Started, Succeeded, Failed |
 | `claims` | Token details: `appid`, `amr`, `ipaddr` |
 
+**Read:** Sentinel's `AzureActivity` table renames these: `OperationNameValue`, `Caller`, `CallerIpAddress` and `ActivityStatusValue`. The operation often arrives in capitals, so compare it with `=~`, not `==`.
+
 ## High-signal operations
 
 | Operation | Why |
@@ -222,10 +227,11 @@ Entra sign-in and audit (free) :: 7 :: days
 | `Microsoft.Authorization/roleAssignments/write` | Privilege granted. Check role and scope |
 | `Microsoft.Authorization/elevateAccess/action` | Global Administrator took User Access Administrator over every subscription |
 | `Microsoft.Storage/storageAccounts/listKeys/action` | Full storage access handed out |
-| `Microsoft.Compute/virtualMachines/runCommand/action` | Code run on a VM |
+| `Microsoft.Compute/virtualMachines/runCommand/action`, `…/runCommands/write` | Code run on a VM, as a one-off or as a saved command |
 | `Microsoft.Compute/virtualMachines/extensions/write` | Custom Script Extension: code run on a VM |
-| `Microsoft.Compute/disks/beginGetAccess/action` | Disk exported with a SAS URL: data theft |
+| `Microsoft.Compute/disks/beginGetAccess/action`, `Microsoft.Compute/snapshots/beginGetAccess/action` | Disk or snapshot exported with a SAS URL: data theft |
 | `Microsoft.Web/sites/config/list/action` | App settings and publishing credentials read |
+| `Microsoft.Web/sites/host/listkeys/action` | Function app keys read, the master key included |
 | `Microsoft.Automation/automationAccounts/runbooks/write` | Persistence |
 | `Microsoft.Insights/diagnosticSettings/delete` | Logging cut |
 | `Microsoft.KeyVault/vaults/accessPolicies/write` | Vault access granted |
@@ -238,29 +244,63 @@ Entra sign-in and audit (free) :: 7 :: days
 ### Remove a role assignment
 
 ```bash
-az role assignment delete --assignee 00000000-0000-0000-0000-00000000beef --role Owner --scope /subscriptions/1b2c3d4e-0000-0000-0000-00000000abcd
+az role assignment delete --role Owner \
+  --assignee 00000000-0000-0000-0000-00000000beef \
+  --scope /subscriptions/1b2c3d4e-0000-0000-0000-00000000abcd
 ```
 
 ### Rotate storage account keys (kills account and service SAS)
 
 ```bash
-az storage account keys renew --account-name stprod01 --resource-group rg-prod --key key1
-az storage account keys renew --account-name stprod01 --resource-group rg-prod --key key2
+az storage account keys renew --account-name mystorageaccount --resource-group rg-prod --key key1
+az storage account keys renew --account-name mystorageaccount --resource-group rg-prod --key key2
+```
+
+### Kill user delegation SAS tokens
+
+```bash
+az storage account revoke-delegation-keys --name mystorageaccount --resource-group rg-prod
 ```
 
 ### Revoke a user's sessions and refresh tokens
 
 ```bash
-az rest --method POST --url https://graph.microsoft.com/v1.0/users/j.smith@example.com/revokeSignInSessions
+az rest --method POST \
+  --url https://graph.microsoft.com/v1.0/users/j.smith@example.com/revokeSignInSessions
 ```
 
 ### Preserve a VM disk
 
 ```bash
-az snapshot create --resource-group rg-ir --name ir-1234-vm1-os --source /subscriptions/…/disks/vm1-osdisk
+az snapshot create --resource-group rg-ir --name ir-1234-vm1-os \
+  --source /subscriptions/…/disks/vm1-osdisk
 ```
 
-**Tune:** take the snapshot before you stop or isolate the VM. Isolate with an NSG that denies all traffic.
+**Tune:** take the snapshot before you stop or isolate the VM.
+
+**Watch for:** an NSG that denies all traffic only stops **new** connections. A session the attacker already has open carries on. Once you have your evidence, end that session on the machine or stop the VM.
+
+## Hunting in Sentinel
+
+### Permission changes, and who made them
+
+```kql
+AzureActivity
+| where TimeGenerated > ago(7d)
+| where OperationNameValue =~ "Microsoft.Authorization/roleAssignments/write"
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| project TimeGenerated, Caller, CallerIpAddress, _ResourceId
+```
+
+### A Global Administrator took over the subscriptions
+
+```kql
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName has "User Access Administrator"
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName)
+| project TimeGenerated, Actor, OperationName, Result
+```
 
 ## Hunting in SecOps
 

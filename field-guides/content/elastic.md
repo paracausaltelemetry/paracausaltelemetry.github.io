@@ -7,15 +7,15 @@ Visual reference for Elastic Security on cases: how Elastic Agent, Fleet, Elasti
 **Elastic Agent** runs on hosts and collectors, with one or more **integrations** (Windows, System, Elastic Defend, O365, Okta) set in an agent policy that **Fleet** manages. Each integration writes to its own **data streams** in **Elasticsearch**. **Kibana** sits on top: Discover for searching, the Security app for detection rules, alerts, timelines and cases.
 
 ```layers
-Sources :: Endpoint with Elastic Agent[compute]{laptop}, Cloud and SaaS APIs[external]{cloud}, Syslog and firewalls[network]{firewall}
-Ingest :: Integrations and ingest pipelines[app]{function}, Fleet and agent policies[mgmt]{app}
+Sources :: Hosts with the agent[compute]{laptop}, Cloud and SaaS APIs[external]{cloud}, Firewalls[network]{firewall}
+Ingest :: Integrations[app]{function}, Fleet[mgmt]{app}
 Elasticsearch :: Data streams (ECS)[data]{db}, Alerts index[security]{alert}
 Kibana :: Discover and ES|QL[app]{radar}, Security app[security]{shield}
-Endpoint with Elastic Agent -> Integrations and ingest pipelines
-Cloud and SaaS APIs -> Integrations and ingest pipelines
-Syslog and firewalls -> Integrations and ingest pipelines
-Fleet and agent policies -> Integrations and ingest pipelines: policy
-Integrations and ingest pipelines -> Data streams (ECS)
+Hosts with the agent -> Integrations
+Cloud and SaaS APIs -> Integrations
+Firewalls -> Integrations
+Fleet -> Integrations: policy
+Integrations -> Data streams (ECS)
 Data streams (ECS) -> Discover and ES|QL
 Data streams (ECS) -> Alerts index: detection rules
 Alerts index -> Security app
@@ -42,7 +42,7 @@ logs :: type: logs, metrics, traces
 -default :: namespace: your split (per customer, site or environment)
 ```
 
-**Read:** in an MSSP stack the namespace is often the customer. Search `logs-*-acme` to stay inside one tenant.
+**Read:** in an MSSP stack the namespace is often the customer. Search `logs-*-customer1` to stay inside one tenant.
 
 ## Where the data lands
 
@@ -78,6 +78,32 @@ logs :: type: logs, metrics, traces
 | `file.path`, `file.hash.sha256` | Files |
 | `related.ip`, `related.user`, `related.hosts` | Every IP, user or host in the event, whichever field: the quickest pivot |
 
+### Reading one event
+
+Click the parts:
+
+```record
+title: Word starts PowerShell. One Elastic Defend event, shortened.
+@timestamp:                    [[2026-12-08T09:14:22.418Z]]
+data_stream.dataset:           [[endpoint.events.process]]
+event.category / event.type:   [[process / start]]
+host.name:                     wks-0142
+user.name:                     j.smith
+process.name:                  [[powershell.exe]]
+process.command_line:          powershell -w hidden -enc SQBFAFgA...
+process.parent.name:           [[winword.exe]]
+process.entity_id:             [[ZGVtbzEtNzgxNi0x...]]
+related.user:                  [[j.smith]]
+---
+When it happened :: The time on the host. `event.ingested` is when it reached Elastic: a big gap between the two means the host was offline or the feed is slow.
+Where it came from :: The middle of the data stream's name. Search `logs-endpoint.events.process-*` and you get only this kind of event.
+What kind of event :: The words are the same for every source, so this pair finds process starts from Defend, Sysmon and Linux alike.
+What ran :: The name alone. `process.executable` has the full path, which is what gives away a renamed or misplaced copy.
+What started it :: Word has no everyday reason to start PowerShell. `process.parent.command_line` names the document.
+The key to the tree :: One ID for this one process, never used again. Analyzer and the kill command both work with it. A process ID can be reused.
+Every user in the event :: Filled with each user the event mentions, in whichever role. Search here first when you don't know which field to use.
+```
+
 ## Four query languages
 
 | Language | Where | Looks like |
@@ -102,12 +128,12 @@ FROM data stream[data]{db} --> WHERE[app]{function} --> EVAL[app]{function} --> 
 | `EVAL day = DATE_TRUNC(1 day, @timestamp)` | Add or change a column |
 | `STATS c = COUNT(*), u = COUNT_DISTINCT(user.name) BY source.ip` | Aggregate |
 | `KEEP @timestamp, host.name, process.command_line` | Choose columns (`DROP` removes them) |
-| `SORT c DESC` / `LIMIT 100` | Order and cap. Results are capped at 1,000 rows unless you set `LIMIT` |
+| `SORT c DESC` / `LIMIT 100` | Order and cap. You get 1,000 rows unless you set `LIMIT`, and never more than 10,000 |
 | `DISSECT message "%{a} %{b}"` / `GROK` | Pull fields out of a string at query time |
 | `ENRICH policy ON field` / `LOOKUP JOIN index ON field` | Add columns from an enrich policy or a lookup index (asset lists, threat intel) |
 | `MV_EXPAND related.ip` | One row per value of a multi-valued field |
 
-**Tune:** `==` on text is case-sensitive. Wrap the field in `TO_LOWER()` when the case varies, and compare with lower-case values.
+**Tune:** `==`, `IN`, `LIKE` and `RLIKE` all care about case. Wrap the field in `TO_LOWER()` when the case varies, and compare with lower-case values. The row cap applies to what you see, not to what `STATS` counts, so aggregate rather than scrolling.
 
 ## EQL sequences
 
@@ -131,37 +157,37 @@ sequence by host.id with maxspan=1m
 ## Alert triage
 
 ```sequence
-Analyst[user]{user} -> Alerts[security]{alert}: Opens the alert flyout
-Alerts -> Analyzer[app]{radar}: Process tree around the alert
-Analyst -> Timeline[app]{log}: Investigate in timeline, add related events
-Analyst -> Response console[security]{shield}: Isolate, kill, get file
-Analyst -> Case[mgmt]{app}: Attach alerts, notes and timeline
-note: Session View shows Linux process sessions; Analyzer is per process tree
+Analyst[user]{user} -> Alerts[security]{alert}: Opens the flyout, then the Analyzer
+Analyst -> Timeline[app]{log}: Adds events
+Analyst -> Response[security]{shield}: Isolates the host
+Analyst -> Case[mgmt]{app}: Adds alerts
+note: The case is last, so the next person sees what you saw
 ```
 
 | Panel | Use |
 | --- | --- |
 | Alert flyout | Rule, reason, host and user risk, prevalence of the file or process, related alerts by session, ancestry and source event |
 | Analyzer | The process tree from the alert's `process.entity_id`, with network and file events on each node |
-| Session View | Linux and macOS interactive sessions, command by command |
+| Session View | Linux sessions, command by command, laid out like a terminal. Needs **Collect session data** turned on in the Defend policy |
 | Timeline | Free search plus pinned events and notes; save it to the case |
 | Entity analytics | Host and user risk scores from recent alerts |
 
-**Read:** acknowledge alerts you're working and close with a reason. A rule whose alerts you always close is a rule to tune with an exception, not to ignore.
+**Read:** acknowledge alerts you're working and close with a reason (duplicate, false positive, true positive, benign positive). A rule whose alerts you always close is a rule to tune with an exception, not to ignore.
 
 ## Response actions (Elastic Defend)
 
 | Command | Does |
 | --- | --- |
-| `isolate` / `release` | Cut the host off the network, except from Elastic |
+| `isolate` / `release` | Cut the host off the network, except from Elastic and any exceptions you set |
 | `processes` | List running processes |
-| `kill-process --pid 4120` / `suspend-process` | Stop or pause a process |
-| `get-file --path "C:\Users\Public\a.exe"` | Pull a file back as a password-protected zip |
-| `execute --command "ipconfig /all"` | Run a shell command and collect the output |
+| `kill-process --pid 4120` / `suspend-process` | Stop or pause a process. `--entityId` is safer than `--pid`, which can be reused |
+| `get-file --path "C:\Users\Public\a.exe"` | Pull a file back as a zip (password `elastic`). 100 MB at most, except on Serverless |
+| `memory-dump` | Copy a process's memory, or all of it. Windows and Linux |
+| `execute --command "ipconfig /all"` | Run a shell command and collect the output. It gives up after four hours unless you set `--timeout` |
 | `upload --file` | Send a file (a script or tool) to the host |
 | `scan --path` | Run a malware scan on a file or folder |
 
-**Watch for:** most response actions need an Enterprise licence (or the matching Serverless tier), and all of them need Elastic Defend on the host. Check what the customer's subscription allows before you promise a containment step.
+**Watch for:** what you can run depends on the subscription (or the Serverless tier) and on your own role, and the host needs Elastic Defend. CrowdStrike, SentinelOne and Microsoft Defender hosts can take some of these commands too, if they're connected. Check before you promise a containment step. A command sent to a host that's offline waits for two weeks, then expires.
 
 ## Queries
 
@@ -190,15 +216,18 @@ FROM logs-endpoint.events.process-*
 ```esql
 FROM .alerts-security.alerts-*
 | WHERE @timestamp > NOW() - 7 days
-| STATS alerts = COUNT(*), hosts = COUNT_DISTINCT(host.name) BY kibana.alert.rule.name, kibana.alert.severity
+| STATS alerts = COUNT(*), hosts = COUNT_DISTINCT(host.name)
+  BY kibana.alert.rule.name, kibana.alert.severity
 | SORT alerts DESC
 ```
 
-### LSASS access by an unusual process (EQL)
+### LSASS read by a known tool (EQL)
 
 ```eql
 process where event.type == "start" and process.name : ("procdump*.exe", "rundll32.exe")
   and process.command_line : ("*lsass*", "*comsvcs*MiniDump*")
 ```
+
+**Read:** this only sees the two best-known tools. Something that opens LSASS from its own code leaves no telling command line, so keep Elastic's prebuilt credential access rules on as well.
 
 **Tune:** integrations differ in which ECS fields they fill. Open one event in Discover and check before you rely on a field.

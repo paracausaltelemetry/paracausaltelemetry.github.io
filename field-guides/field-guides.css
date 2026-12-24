@@ -212,13 +212,15 @@
   border-top: 0;
 }
 
-.guide-article .markdown-body p:has(> strong:first-child) {
+/* a paragraph that opens with a label (Read:, Tune:, Watch for:), marked by
+   the builder so that ordinary bold words stay ordinary */
+.guide-article .markdown-body p.guide-note {
   margin: -0.6rem 0 1.2rem;
   color: var(--muted);
   font-size: 0.92rem;
 }
 
-.guide-article .markdown-body p > strong:first-child {
+.guide-article .markdown-body p.guide-note > strong:first-child {
   color: var(--accent-warm);
   font: 700 0.78rem/1 var(--font-mono);
   letter-spacing: 0.08em;
@@ -910,7 +912,7 @@ button.walk-part {
 
 .walk-note {
   min-height: 8.5rem;
-  padding-top: 1rem;
+  padding: 1rem 0;
 }
 
 .markdown-body .walk-note p {
@@ -978,7 +980,7 @@ button.walk-part {
 .gv-sep {
   display: inline-flex;
   flex-direction: column;
-  max-width: 14rem;
+  max-width: 100%;
 }
 
 .gv-seg[data-n="1"] { --seg: var(--g-accent); }
@@ -1003,6 +1005,7 @@ button.walk-part {
 }
 
 .gv-seg small {
+  max-width: 14rem;
   padding: 0.15rem 0.35rem 0 0.1rem;
   color: var(--muted);
   font-size: 0.74rem;
@@ -1078,11 +1081,17 @@ button.walk-part {
 }
 
 .gv-anatomy-stack .gv-seg small {
+  max-width: none;
   padding: 0;
   font-size: 0.8rem;
 }
 
 @media (max-width: 560px) {
+  .gv-anatomy-row code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   .gv-anatomy-stack .gv-seg {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
@@ -1370,8 +1379,9 @@ body.light-mode .guide-article .markdown-body .gv-anatomy-row code {
 }
 
 .guide-lang button[aria-pressed="true"] {
-  border-color: var(--g-accent, var(--accent));
-  background: var(--g-accent, var(--accent));
+  --on: color-mix(in srgb, var(--g-accent, var(--accent)) 88%, #fff);
+  border-color: var(--on);
+  background: var(--on);
   color: #0a0b0c;
 }
 

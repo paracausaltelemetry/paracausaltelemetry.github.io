@@ -7,20 +7,19 @@ Visual reference for SentinelOne on cases: how the agent, the console and the da
 The agent detects and responds **on the host**, even offline, using static and behavioural AI. It streams telemetry to the Singularity Data Lake, where you hunt, and raises threats and alerts in the management console.
 
 ```layers
-Endpoints :: Windows[compute]{laptop}, macOS[compute]{laptop}, Linux and cloud workloads[compute]{server}
+Activity :: A new file[compute]{laptop}, A running process[compute]{server}
 Agent :: Static AI[security]{shield}, Behavioral AI[security]{radar}, Storyline[app]{log}
-Cloud :: Management console[mgmt]{app}, Singularity Data Lake[data]{db}, Purple AI[app]{radar}
-Response :: Mitigation actions[security]{alert}, Remote Shell / RemoteOps[mgmt]{app}
-Windows -> Static AI
-macOS -> Static AI
-Linux and cloud workloads -> Behavioral AI
+Cloud :: Console[mgmt]{app}, Data lake[data]{db}, Purple AI[app]{radar}
+Response :: Mitigation[security]{alert}, Remote Shell[mgmt]{app}
+A new file -> Static AI
+A running process -> Behavioral AI
 Static AI -> Storyline
 Behavioral AI -> Storyline
-Storyline -> Management console: threats
-Storyline -> Singularity Data Lake: telemetry
-Purple AI -> Singularity Data Lake
-Management console -> Mitigation actions
-Management console -> Remote Shell / RemoteOps
+Storyline -> Console: threats
+Storyline -> Data lake: telemetry
+Purple AI -> Data lake
+Console -> Mitigation
+Console -> Remote Shell
 ```
 
 ```terms
@@ -40,7 +39,7 @@ Exclusion :: Path, hash, certificate or browser exclusions. Interoperability exc
 ## Reading a threat
 
 ```flow
-Detection[security]{alert} --> Threat details[app]{log} --> Storyline graph[app]{radar} --> Verdict and status[mgmt]{user} --> Mitigation[security]{shield}
+Detection[security]{alert} --> Threat details[app]{log} --> Storyline[app]{radar} --> Verdict[mgmt]{user} --> Mitigation[security]{shield}
 ```
 
 | Field | Means |
@@ -60,7 +59,7 @@ Detection[security]{alert} --> Threat details[app]{log} --> Storyline graph[app]
 On a confirmed threat the actions are usually applied in this order, each going further than the last:
 
 ```flow
-Disconnect from network[network]{router} --> Kill[security]{alert} --> Quarantine[storage]{lock} --> Remediate[app]{function} --> Rollback[data]{db}
+Disconnect[network]{router} --> Kill[security]{alert} --> Quarantine[storage]{lock} --> Remediate[app]{function} --> Rollback[data]{db}
 ```
 
 | Action | Does |
@@ -72,7 +71,7 @@ Disconnect from network[network]{router} --> Kill[security]{alert} --> Quarantin
 | Disconnect from network | Network quarantine: the host can only talk to the SentinelOne cloud |
 | Blocklist / add to exclusions | Block a hash across a scope, or allow a false positive |
 
-**Watch for:** rollback needs VSS snapshots, which ransomware deletes first. SentinelOne protects its own snapshots, but check the threat shows rollback as available before you promise it.
+**Watch for:** rollback needs a Volume Shadow Copy from before the attack. The agent protects those copies, but it can't help if the Windows service was turned off, and new copies push out old ones as the space fills. Check that the threat offers rollback before you promise it, and don't wait days to use it.
 
 ## Hunting: S1QL
 
@@ -94,13 +93,17 @@ S1QL is the classic Deep Visibility query language: a filter on event fields, wi
 ### Encoded PowerShell
 
 ```text
-event.type = "Process Creation" AND tgt.process.name In Contains Anycase ("powershell.exe", "pwsh.exe") AND tgt.process.cmdline ContainsCIS " -enc"
+event.type = "Process Creation"
+  AND tgt.process.name In Contains Anycase ("powershell.exe", "pwsh.exe")
+  AND tgt.process.cmdline ContainsCIS " -enc"
 ```
 
 ### Office spawning a shell
 
 ```text
-src.process.name In Contains Anycase ("winword.exe", "excel.exe", "outlook.exe") AND tgt.process.name In Contains Anycase ("cmd.exe", "powershell.exe", "wscript.exe", "mshta.exe")
+event.type = "Process Creation"
+  AND src.process.name In Contains Anycase ("winword.exe", "excel.exe", "outlook.exe")
+  AND tgt.process.name In Contains Anycase ("cmd.exe", "powershell.exe", "mshta.exe")
 ```
 
 ## Hunting: PowerQuery
@@ -120,7 +123,8 @@ event.type = "IP Connect" AND dst.ip.address != "127.0.0.1"
 
 ```text
 src.process.storyline.id = "ABCDEF0123456789"
-| columns event.time, endpoint.name, event.type, src.process.name, tgt.process.name, tgt.file.path, dst.ip.address
+| columns event.time, endpoint.name, event.type, src.process.name,
+    tgt.process.name, tgt.file.path, dst.ip.address
 | sort event.time
 ```
 
@@ -155,7 +159,7 @@ sentinelctl management status
 ```udm
 metadata.vendor_name = "SentinelOne" nocase
 metadata.event_type = "PROCESS_LAUNCH"
-target.process.command_line = /\s-e(nc|ncodedcommand)?\s/ nocase
+target.process.command_line = /\s-e(c|n\w*)?\s/ nocase
 ```
 
-**Tune:** SentinelOne arrives in SecOps from the Cloud Funnel or the API, and the two map differently. Check one event in the UDM viewer first.
+**Tune:** raw telemetry comes from the Cloud Funnel. Threats and alerts come from the API, under the log type `SENTINELONE_ALERT`. The two map differently, so check one event in the UDM viewer first.

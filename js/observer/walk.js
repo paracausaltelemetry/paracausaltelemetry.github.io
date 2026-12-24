@@ -25,6 +25,13 @@ const icon = (paths) => {
 // "Domain controller" reads "domain controller" inside a sentence; "SQL server" stays as it is.
 const inside = (name) => /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
 
+// A note is plain text, or a list of nodes when it holds code (the field guides).
+const said = (note) => {
+  const line = el("p", "walk-text");
+  line.append(...(Array.isArray(note) ? note.map((node) => node.cloneNode(true)) : [note]));
+  return line;
+};
+
 const button = (className, text, onClick) => {
   const node = el("button", className, text);
   node.type = "button";
@@ -168,7 +175,7 @@ export function renderInside({ title, lines, parts }) {
     for (const mark of marks) {
       if (Number(mark.dataset.part) === part) mark.setAttribute("aria-current", "true"); else mark.removeAttribute("aria-current");
     }
-    now.replaceChildren(el("p", "walk-count", `Part ${part + 1} of ${parts.length}`), el("p", "walk-leaves", parts[part].name), el("p", "walk-text", parts[part].text));
+    now.replaceChildren(el("p", "walk-count", `Part ${part + 1} of ${parts.length}`), el("p", "walk-leaves", parts[part].name), said(parts[part].text));
     back.disabled = part === 0;
     next.disabled = part === parts.length - 1;
   };

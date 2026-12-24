@@ -25,7 +25,7 @@ Enterprise Security -> Search head: correlation searches
 Index :: Where events are stored, with its own retention and access. Name it in every search (`index=wineventlog`): it's the biggest speed-up there is.
 Sourcetype :: The data's format (`XmlWinEventLog`, `pan:traffic`, `aws:cloudtrail`). It decides how fields are extracted.
 host / source :: The machine an event came from, and the file, port or input that collected it.
-_time / _raw :: The event's timestamp and its original text. Every other field is extracted from `_raw`.
+_time / _raw :: The event's timestamp and its original text. Most other fields are extracted from `_raw`.
 Search-time extraction :: Fields are pulled out of `_raw` when you search, by the add-on (TA) for that sourcetype. No TA, no fields.
 CIM :: Common Information Model: shared field names (`src`, `dest`, `user`, `action`) across vendors, grouped into data models.
 Data model / tstats :: Accelerated summaries of CIM data. `tstats` searches them far faster than raw events.
@@ -33,6 +33,32 @@ Lookup :: A CSV or KV store table joined onto events: asset lists, allow-lists, 
 Macro :: A saved piece of SPL, called by name between backticks in a search, such as `security_content_ctime(firstTime)`.
 Notable / finding :: An ES alert from a correlation search, in the `notable` index. ES 8 calls them findings.
 Risk-based alerting (RBA) :: Rules add risk to a user or host in the `risk` index instead of alerting; a notable fires when the total crosses a threshold.
+```
+
+## One event, and where its fields come from
+
+Click the parts:
+
+```record
+title: A failed logon in Splunk, shortened. Everything you see comes from one of four places.
+_time         [[2026-12-08 09:14:22]]
+index         [[wineventlog]]
+host          [[DC01]]
+source        XmlWinEventLog:Security
+sourcetype    [[XmlWinEventLog]]
+_raw          [[<Event xmlns=...><EventID>4625</EventID>...]]
+EventCode     [[4625]]
+src           [[203.0.113.45]]
+action        [[failure]]
+---
+Time :: Read out of the event when it arrived, and shown in your own time zone. If the time zone was guessed wrongly, the event is hours away from where you are looking.
+Index :: Where it is stored. Fixed when the event came in, along with `host`, `source` and `sourcetype`, so searching on these four is the quickest thing you can do.
+Host :: The machine that sent the event. With Windows event collection it can be the collector rather than the machine it happened on: compare it with the `Computer` field.
+Sourcetype :: The format. It picks which add-on's rules pull the fields out.
+Raw :: What really arrived. When a field looks wrong or is missing, this is the truth.
+Extracted field :: Pulled out of `_raw` while you search. In Fast mode you only get it if your search names it.
+CIM field :: The add-on copies `IpAddress` into `src`, the shared name, so one search works for Windows, a VPN and a firewall.
+Tidied value :: Windows never says "failure" in 4625. The add-on works it out, so data models can count failures from every source the same way.
 ```
 
 ## How a search runs
@@ -50,7 +76,7 @@ index=wineventlog EventCode=4625 :: base search: runs on the indexers, so filter
 | sort - count :: orders it, biggest first
 ```
 
-**Read:** everything before the first `|` runs on the indexers in parallel. Put the index, sourcetype, time range and literal terms there, and only reach for `where` and `regex` afterwards.
+**Read:** everything before the first `|` runs on the indexers in parallel, and so do simple steps after it (`eval`, `where`, `rex`) until the first command that needs all the results together, such as `sort`. Put the index, sourcetype, time range and literal terms first: events that never leave the disk cost nothing.
 
 ### Search modes
 
@@ -95,7 +121,7 @@ index=wineventlog EventCode=4625 :: base search: runs on the indexers, so filter
 | PowerShell | `source="XmlWinEventLog:Microsoft-Windows-PowerShell/Operational"` | `EventCode=4104`, `ScriptBlockText` |
 | System log | `source="XmlWinEventLog:System"` | `EventCode=7045` (service installed) |
 
-**Watch for:** older deployments use `WinEventLog` (classic format) rather than `XmlWinEventLog`. Field names are mostly the same; check one event first. Event IDs themselves are in the [Windows event IDs field guide](/field-guides/windows-events/).
+**Watch for:** older deployments use `WinEventLog` (classic format) rather than `XmlWinEventLog`. Some names differ: a new service has `ServiceName` and `ImagePath` in XML, but `Service_Name` and `Service_File_Name` in classic. Check one event first. Event IDs themselves are in the [Windows event IDs field guide](/field-guides/windows-events/).
 
 ## Enterprise Security
 
@@ -106,16 +132,21 @@ Correlation search[app]{function} --notable--> Analyst queue[user]{user} --> Inv
 
 | Index or object | Holds |
 | --- | --- |
-| `notable` | Every notable (finding) with its rule, urgency, owner and status |
+| `notable` | Every notable (finding). The `notable` macro adds its urgency, owner and status |
 | `risk` | Risk events: `risk_object`, `risk_object_type`, `risk_score`, the rule that added it |
-| Asset and identity lookups | Who owns a host or user and how critical they are. Urgency is severity multiplied by this |
-| Incident Review | The analyst queue of notables in the ES app |
+| Asset and identity lookups | Who owns a host or user, and their priority. A lookup table turns the rule's severity and this priority into the urgency |
+| Incident Review | The analyst queue of notables in the ES app. In ES 8 it's the analyst queue on the Mission Control page |
+
+**Watch for:** ES 8 renamed things. A notable is a **finding**, a risk event is an **intermediate finding**, and a correlation search is a **detection**. Intermediate findings never show in the analyst queue, so search the `risk` index for them.
+
+**Read:** a high urgency can mean a serious rule or just an important host. An asset nobody has added to the lookup has an unknown priority, which pulls the urgency down.
 
 ### Everything that added risk to one user
 
 ```spl
 index=risk risk_object="j.smith" earliest=-7d
-| stats sum(risk_score) as score, values(source) as rules, values(threat_object) as threats by risk_object
+| stats sum(risk_score) as score, values(source) as rules,
+    values(threat_object) as threats by risk_object
 ```
 
 ## Hunts
@@ -125,7 +156,7 @@ index=risk risk_object="j.smith" earliest=-7d
 ```spl
 index=wineventlog source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1
   Image IN ("*\\powershell.exe", "*\\pwsh.exe")
-| regex CommandLine="(?i)\s-e(nc|ncodedcommand)?\s+[A-Za-z0-9+/=]{40,}"
+| regex CommandLine="(?i)\s-e(c|n\w*)?\s+[A-Za-z0-9+/=]{40,}"
 | table _time, host, User, ParentImage, CommandLine
 ```
 
@@ -141,7 +172,8 @@ index=wineventlog source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" E
 ### Rare processes across the estate
 
 ```spl
-index=wineventlog source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 earliest=-7d
+index=wineventlog source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+  EventCode=1 earliest=-7d
 | stats dc(host) as hosts, count, values(host) as seen_on by Image
 | where hosts <= 2
 | sort hosts
@@ -150,7 +182,9 @@ index=wineventlog source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" E
 ### Audit log cleared
 
 ```spl
-index=wineventlog (EventCode=1102 source="XmlWinEventLog:Security") OR (EventCode=104 source="XmlWinEventLog:System")
+index=wineventlog
+  ((EventCode=1102 source="XmlWinEventLog:Security")
+  OR (EventCode=104 source="XmlWinEventLog:System"))
 | table _time, host, user, EventCode
 ```
 

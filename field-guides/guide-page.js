@@ -7,7 +7,7 @@ import { enhanceMarkdownBody } from "../js/markdown.js?v=276fa973-lean";
 import { initCommandPalette } from "../js/command-palette.js?v=search11";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { renderInside } from "../js/observer/walk.js?v=ow2";
+import { renderInside } from "../js/observer/walk.js?v=ow3";
 
 // Each ### is an entry inside its ## group (wrapped at build time). An entry
 // matches when every word of the filter appears in it or in its group's title,
@@ -155,7 +155,7 @@ const initRecords = (body) => {
       }))),
       parts: [...figure.querySelectorAll(".gv-record-notes li")].map((note) => ({
         name: note.querySelector("strong").textContent,
-        text: note.querySelector("span").textContent
+        text: [...note.querySelector("span").childNodes]
       }))
     }));
   }

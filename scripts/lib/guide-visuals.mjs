@@ -429,7 +429,7 @@ const record = (source) => {
     ? `<mark class="walk-part" data-part="${n++}">${esc(piece.slice(2, -2))}</mark>`
     : `<span>${esc(piece)}</span>`).join("")}</div>`).join("");
   if (!title || !parts.length || parts.length !== n || parts.some((p) => p.length !== 2)) throw new Error(`record: needs a title and one "Name :: note" for each [[part]] (${n} parts, ${parts.length} notes)`);
-  return `<figure class="gv gv-record" data-guide-record><p class="walk-title">${esc(title)}</p><div class="walk-sample">${sample}</div><ol class="gv-record-notes">${parts.map(([name, note]) => `<li><strong>${esc(name)}</strong> <span>${esc(note)}</span></li>`).join("")}</ol></figure>`;
+  return `<figure class="gv gv-record" data-guide-record><p class="walk-title">${esc(title)}</p><div class="walk-sample">${sample}</div><ol class="gv-record-notes">${parts.map(([name, note]) => `<li><strong>${esc(name)}</strong> <span>${inline(note)}</span></li>`).join("")}</ol></figure>`;
 };
 
 /* ---------- anatomy ---------- */

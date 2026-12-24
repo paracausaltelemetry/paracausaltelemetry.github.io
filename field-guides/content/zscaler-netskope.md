@@ -48,15 +48,18 @@ Isolation :: Browser isolation: risky sites render in a remote browser and only 
 | Field | Use |
 | --- | --- |
 | `login` | User |
-| `cintip` / `cip` | Device's internal IP / public IP the traffic came from |
+| `cip` / `cintip` | The device's own address / the public address its traffic came from |
 | `url`, `host`, `reqmethod`, `respcode` | What was requested and what came back |
 | `action` | `Allowed` or `Blocked` |
 | `urlcat`, `urlclass` | URL category and its class |
 | `appname`, `appclass` | Cloud app, if recognised |
 | `threatname`, `riskscore` | Threat found, and Zscaler's page risk score |
 | `reqsize`, `respsize` | Bytes up and down (`reqsize` is what matters for uploads) |
+| `reason` | Why it was allowed or blocked: which policy decided |
 | `filetype`, `bamd5` | File type, and the MD5 sent to the sandbox |
 | `ua`, `devicehostname` | User agent and device name |
+
+These are Zscaler's names. Your SIEM sees whatever names the feed was set up to send: an `e` in front (`eurl`, `elogin`) is the same value made safe for a log line, and in Google's suggested feed `cintip` arrives as `clientpublicIP`.
 
 ### Netskope (page and application events)
 
@@ -64,7 +67,7 @@ Isolation :: Browser isolation: risky sites render in a remote browser and only 
 | --- | --- |
 | `user`, `srcip`, `hostname` | User, source IP and device |
 | `url`, `site`, `domain` | Destination |
-| `app`, `appcategory`, `ccl` | Cloud app, its category and its Cloud Confidence Level |
+| `app`, `appcategory`, `ccl` | Cloud app, its category and its Cloud Confidence Level: excellent, high, medium, low or poor |
 | `activity` | Login, Upload, Download, Share, Post… |
 | `instance_id` | Which tenant of the app (corporate or personal) |
 | `action` | Allow, block, alert, useralert (coached) |
@@ -74,10 +77,35 @@ Isolation :: Browser isolation: risky sites render in a remote browser and only 
 
 **Read:** Netskope splits logs into **page events** (one per web page or connection) and **application events** (one per recognised activity in a cloud app). Exfiltration answers are in application events.
 
+```record
+title: A Netskope application event, shortened. Work data going to a personal account.
+{
+  "type": "nspolicy",
+  "user": "[[j.smith@example.com]]",
+  "hostname": "LT-0417",
+  "app": "[[Google Drive]]",
+  "ccl": "[[excellent]]",
+  "activity": "[[Upload]]",
+  "instance_id": "[[gmail.com]]",
+  "object": "[[Customer list 2026.xlsx]]",
+  "file_size": 4821733,
+  "action": "[[alert]]",
+  "policy": "Personal cloud storage"
+}
+---
+Who :: The signed-in user of the Netskope Client, not the account used in the app. Compare it with the account in `from_user`, if the event has one.
+App :: Recognised from the traffic, not only from the address.
+Confidence :: How ready for business use the app is. It says nothing about this upload: a well-run app is still the wrong place for work files.
+Activity :: What they did. `Upload` and `Share` are the two to look for in a data theft case.
+Instance :: Which tenant of the app it went to. This is the line that turns a normal upload into a case: it isn't the company's own Drive.
+Object :: The name of the file or item. Ask what it is before you ask who did it.
+Action :: What the policy did. `alert` only wrote it down, so the upload went through.
+```
+
 ## Investigation: a phishing click
 
 ```flow
-Email alert[security]{mail} --> Proxy log for the URL[app]{log} --> Allowed or blocked?[mgmt]{radar} --> Who else visited?[user]{user} --> Block URL and domain[security]{shield}
+Email alert[security]{mail} --> Proxy log[app]{log} --> Allowed?[mgmt]{radar} --> Who else?[user]{user} --> Block it[security]{shield}
 ```
 
 | Ask | Where |
@@ -92,9 +120,9 @@ Email alert[security]{mail} --> Proxy log for the URL[app]{log} --> Allowed or b
 
 ```decide
 start :: User suspected of taking data (leaver, insider alert)
-Uploads to an unmanaged or personal app instance? :: yes :: Exfiltration likely: scope files and size
-Large uploads to unknown or low-risk-score destinations? :: yes :: Exfiltration likely: scope files and size
-Activity from traffic that bypasses the proxy? :: yes :: Gap: check endpoint and firewall logs
+Uploads to a personal app instance? :: yes :: Exfiltration likely: scope files and size
+Large uploads to unknown or risky sites? :: yes :: Exfiltration likely: scope files and size
+Traffic that bypasses the proxy? :: yes :: Gap: check endpoint and firewall logs
 DLP alerts in the period? :: yes :: Review the matched files
 end :: No proxy evidence: check endpoint, USB and email
 ```
@@ -102,7 +130,8 @@ end :: No proxy evidence: check endpoint, USB and email
 ### Uploads by destination (Zscaler, in Splunk)
 
 ```spl
-index=zscaler sourcetype="zscalernss-web" login="j.smith@example.com" reqmethod=POST earliest=-30d
+index=zscaler sourcetype="zscalernss-web" earliest=-30d
+  login="j.smith@example.com" reqmethod IN (POST, PUT)
 | stats sum(reqsize) as bytes_up, count by host, appname, urlcat
 | eval mb_up = round(bytes_up/1024/1024, 1)
 | sort - mb_up
@@ -111,7 +140,8 @@ index=zscaler sourcetype="zscalernss-web" login="j.smith@example.com" reqmethod=
 ### Uploads to personal app instances (Netskope, in Splunk)
 
 ```spl
-index=netskope sourcetype="netskope:application" activity=Upload user="j.smith@example.com" earliest=-30d
+index=netskope sourcetype="netskope:application" earliest=-30d
+  activity=Upload user="j.smith@example.com"
 | stats count, values(file_type) as types by app, instance_id
 | sort - count
 ```

@@ -5,12 +5,12 @@ Find the task, copy the query, swap the placeholders (every host, user, IP and d
 ## Where the data comes from
 
 ```layers
-Sources :: EDR[compute]{laptop}, Firewalls and proxies[security]{firewall}, Cloud audit logs[external]{cloud}, Identity[security]{key}
+Sources :: EDR[compute]{laptop}, Firewalls[security]{firewall}, Cloud audit logs[external]{cloud}, Identity[security]{key}
 Ingestion :: Forwarders and feeds[network]{router}, Parsers[app]{function}
 Platform{gcp/secops} :: UDM events[data]{db}, Entity graph[data]{globe}
 Use :: UDM search[app]{app}, YARA-L rules[security]{shield}, Cases and SOAR[mgmt]{alert}
 EDR -> Forwarders and feeds
-Firewalls and proxies -> Forwarders and feeds
+Firewalls -> Forwarders and feeds
 Cloud audit logs -> Forwarders and feeds: API feeds
 Identity -> Forwarders and feeds
 Forwarders and feeds -> Parsers: raw logs
@@ -38,29 +38,30 @@ Coming from KQL or SPL? The [query translator](/field-guides/query-translator/) 
 | Regex (function) | `re.regex(target.process.command_line, pattern)` |
 | Either value | `(target.port = 3389 OR target.port = 5985)` |
 | Exclude | `NOT principal.process.file.full_path = /\\MsMpEng\.exe$/ nocase` |
-| Greater / less than | `target.port > 1024`, `principal.session.duration_seconds <= 3600` |
+| Greater / less than | `target.port > 1024`, `network.session_duration.seconds <= 3600` |
 | Time (epoch seconds) | `metadata.event_timestamp.seconds >= 1729728000` |
 | No repeated value is X | `NOT principal.ip = "10.0.0.5"` |
 | Any noun at once | `ip = "203.0.113.45"`, `hostname = "wks-0142" nocase` |
 | IP in range | `net.ip_in_range_cidr(target.ip, "10.0.0.0/8")` |
-| In a reference list | `principal.hostname in %domain_controllers` |
-| Regex list | `network.dns.questions.name in regex %bad_tlds` |
-| CIDR list | `target.ip in cidr %client_egress` |
+| In a data table column | `principal.hostname in %servers.hostname` |
+| Regex or CIDR column | `target.ip in cidr %client_egress.range` |
+| In a reference list (older) | `principal.hostname in %domain_controllers` |
 | Cap the rows | `limit:` then `25` on the next line |
 
 Rules of thumb:
 
 - Separate lines are joined with `AND` (writing `AND` also works). **Bracket every `OR`.**
 - Enum values are upper case: `"PROCESS_LAUNCH"`, `"BLOCK"`.
-- Enum fields (`metadata.event_type`, `security_result.action`) take no regex. `OR` the values instead.
+- Enum fields (`metadata.event_type`, `security_result.action`) take no regex and no `nocase`. `OR` the values instead.
 - Repeated fields (`principal.ip`, `target.user.email_addresses`) match if **any** value matches, and search has no `all`. So `principal.ip != "10.0.0.5"` still returns a host that also has `10.0.0.5`. Use `NOT principal.ip = "10.0.0.5"`.
 - Field types: string, integer, float, boolean (`true` / `false` only), timestamp (epoch seconds).
 - Results default to 30,000 rows. Raise it to 1,000,000 in Search Settings, or aggregate.
+- Data tables are replacing reference lists. Google moves existing lists across by itself, and retires the old feature in July 2027.
 - Escape backslashes in paths: `\\Windows\\System32\\`.
 - Anchor regex with `$` or `^`. It is faster and stops false matches.
 - Filter on `metadata.event_type` first, every time.
 
-Grouped fields (search all nouns at once): `ip`, `hostname`, `user`, `email`, `domain`, `hash`, `file_path`.
+Grouped fields (search all nouns at once): `ip`, `hostname`, `user`, `email`, `domain`, `hash`, `file_path`. They check a dozen or more fields each, so once you know the side, use the exact field (`target.ip`): it's faster.
 
 ## Statistics template
 
@@ -73,8 +74,8 @@ outcome:
   $events = count(metadata.id)
   $distinct = count_distinct(target.process.file.full_path)
   $values = array_distinct(target.process.command_line)
-  $first = earliest(metadata.event_timestamp.seconds)
-  $last = latest(metadata.event_timestamp.seconds)
+  $first = earliest(metadata.event_timestamp)
+  $last = latest(metadata.event_timestamp)
 order:
   $events desc
 limit:
@@ -87,8 +88,8 @@ limit:
 | `count_distinct(f)` | Distinct values |
 | `sum(f)` `avg(f)` `min(f)` `max(f)` | Numbers |
 | `stddev(f)` | Spread (steady beacons have little) |
-| `array(f)` `array_distinct(f)` | The values themselves |
-| `earliest(f)` `latest(f)` | First and last seen |
+| `array(f)` `array_distinct(f)` | The values themselves (1,000 at most in search, 25 in a rule) |
+| `earliest(t)` `latest(t)` | First and last seen. Give it the whole timestamp, without `.seconds` |
 | `strings.to_lower(f)` | Normalise before grouping |
 | `strings.concat(a, " -> ", b)` | Build a pair key |
 | `strings.coalesce(a, b)` | First populated value |
@@ -234,7 +235,7 @@ match:
   $host
 outcome:
   $runs = count(metadata.id)
-  $first = earliest(metadata.event_timestamp.seconds)
+  $first = earliest(metadata.event_timestamp)
   $paths = array_distinct(target.process.file.full_path)
 order:
   $first asc
@@ -252,7 +253,7 @@ match:
   $type, $host
 outcome:
   $events = count(metadata.id)
-  $first = earliest(metadata.event_timestamp.seconds)
+  $first = earliest(metadata.event_timestamp)
 order:
   $first asc
 ```
@@ -267,12 +268,12 @@ Use it when UDM looks wrong: a field is empty or missing, and you need to know w
 raw = "203.0.113.45"
 ```
 
-**Then:** pick the log types in the drop-down that opens under the search box, and keep the time range tight.
+**Then:** add `log_source = IN["..."]` to search only some sources, or `parsed = false` for logs that never became UDM events. Keep the time range tight.
 
 ### Regex over raw logs
 
 ```udm
-raw = /(?i)powershell.{0,40}-e(nc|ncodedcommand)?\s/
+raw = /(?i)powershell.{0,40}-e(c|n\w*)?\s/
 ```
 
 **Then:** if the raw log has the value and UDM doesn't, fix it with a parser extension, not in your query.
@@ -330,12 +331,13 @@ limit:
 metadata.event_type = "PROCESS_LAUNCH"
 target.process.file.full_path = /\\(powershell|pwsh)\.exe$/ nocase
 (
-  re.regex(target.process.command_line, `(?i)\s-e(nc|ncodedcommand)?\s+[A-Za-z0-9+/=]{40,}`)
-  OR target.process.command_line = /(iex|invoke-expression|downloadstring|frombase64string|-w(indowstyle)? h(idden)?)/ nocase
+  target.process.command_line = /\s-e(c|n\w*)?\s+[A-Za-z0-9+\/=]{40,}/ nocase
+  OR target.process.command_line = /\biex\b|invoke-expression|downloadstring/ nocase
+  OR target.process.command_line = /frombase64string|-w\w*\s+h(idden)?\b/ nocase
 )
 ```
 
-**Tune:** decode the base64 (UTF-16LE). Exclude your RMM agent by its parent path.
+**Tune:** decode the base64 (UTF-16LE). PowerShell takes any shortening of a switch, so `-e`, `-ec`, `-enc` and `-encod` all work. Exclude your RMM agent by its parent path.
 
 ### PowerShell by parent
 
@@ -358,8 +360,11 @@ order:
 
 ```udm
 metadata.event_type = "PROCESS_LAUNCH"
-principal.process.file.full_path = /\\(winword|excel|powerpnt|outlook|onenote|msaccess)\.exe$/ nocase
-target.process.file.full_path = /\\(cmd|powershell|pwsh|wscript|cscript|mshta|rundll32|regsvr32|certutil|bitsadmin)\.exe$/ nocase
+principal.process.file.full_path = /\\(winword|excel|powerpnt|outlook|onenote)\.exe$/ nocase
+(
+  target.process.file.full_path = /\\(cmd|powershell|pwsh|wscript|cscript|mshta)\.exe$/ nocase
+  OR target.process.file.full_path = /\\(rundll32|regsvr32|certutil|bitsadmin)\.exe$/ nocase
+)
 ```
 
 **Then:** find the document. `FILE_CREATION` by the Office process on the same host, in the minutes before.
@@ -369,19 +374,24 @@ target.process.file.full_path = /\\(cmd|powershell|pwsh|wscript|cscript|mshta|ru
 ```udm
 metadata.event_type = "PROCESS_LAUNCH"
 (
-  (target.process.file.full_path = /\\certutil\.exe$/ nocase AND target.process.command_line = /(urlcache|verifyctl|-decode)/ nocase)
-  OR (target.process.file.full_path = /\\mshta\.exe$/ nocase AND target.process.command_line = /(https?:|javascript:|vbscript:)/ nocase)
-  OR (target.process.file.full_path = /\\rundll32\.exe$/ nocase AND target.process.command_line = /(javascript:|\\appdata\\|\\temp\\|,#\d+)/ nocase)
-  OR (target.process.file.full_path = /\\regsvr32\.exe$/ nocase AND target.process.command_line = /\/i:https?:/ nocase)
-  OR (target.process.file.full_path = /\\bitsadmin\.exe$/ nocase AND target.process.command_line = /\/transfer/ nocase)
+  target.process.command_line = /certutil.{0,80}(urlcache|verifyctl|-decode)/ nocase
+  OR target.process.command_line = /mshta.{0,80}(https?:|javascript:|vbscript:)/ nocase
+  OR target.process.command_line = /rundll32.{0,80}(javascript:|\\appdata\\|\\temp\\)/ nocase
+  OR target.process.command_line = /regsvr32.{0,80}\/i:https?:/ nocase
+  OR target.process.command_line = /bitsadmin.{0,80}\/transfer/ nocase
 )
 ```
+
+**Read:** this matches the name in the command line, so a renamed copy gets past it. The hash or the original file name catches those.
 
 ### Execution from user-writable paths
 
 ```udm
 metadata.event_type = "PROCESS_LAUNCH"
-target.process.file.full_path = /\\(Users\\[^\\]+\\(AppData|Downloads|Desktop)|ProgramData|Windows\\Temp)\\[^\\]+\.(exe|scr|com)$/ nocase
+(
+  target.process.file.full_path = /\\users\\[^\\]+\\(appdata|downloads|desktop)\\/ nocase
+  OR target.process.file.full_path = /\\(programdata|windows\\temp)\\[^\\]+$/ nocase
+)
 $path = strings.to_lower(target.process.file.full_path)
 match:
   $path
@@ -401,7 +411,7 @@ target.process.file.full_path = /\\lsass\.exe$/ nocase
 NOT principal.process.file.full_path = /\\(MsMpEng|csrss|wininit|svchost|lsm)\.exe$/ nocase
 ```
 
-**Tune:** a dump needs `PROCESS_VM_READ`. Filter on the access mask if the source records it.
+**Tune:** a dump needs `PROCESS_VM_READ` (`0x10`). Look at `target.process.access_mask` if your source fills it in.
 
 ### LSASS dump commands
 
@@ -443,13 +453,13 @@ match:
   $source, $result
 outcome:
   $count = count(metadata.id)
-  $first = earliest(metadata.event_timestamp.seconds)
-  $last = latest(metadata.event_timestamp.seconds)
+  $first = earliest(metadata.event_timestamp)
+  $last = latest(metadata.event_timestamp)
 order:
   $first asc
 ```
 
-**Read:** many `BLOCK` rows, then an `ALLOW` from the same source.
+**Read:** many `BLOCK` or `FAIL` rows, then an `ALLOW` from the same source. Which of the two you get depends on the parser.
 
 ## Identity and cloud
 
@@ -465,8 +475,8 @@ outcome:
   $logins = count(metadata.id)
   $ips = array_distinct(principal.ip)
   $apps = array_distinct(target.application)
-  $first = earliest(metadata.event_timestamp.seconds)
-  $last = latest(metadata.event_timestamp.seconds)
+  $first = earliest(metadata.event_timestamp)
+  $last = latest(metadata.event_timestamp)
 order:
   $first asc
 ```
@@ -492,8 +502,11 @@ order:
 ### Added to a privileged group
 
 ```udm
-(metadata.event_type = "GROUP_MODIFICATION" OR metadata.event_type = "USER_CHANGE_PERMISSIONS")
-target.group.group_display_name = /(domain admins|enterprise admins|administrators|global administrator)/ nocase
+(
+  metadata.event_type = "GROUP_MODIFICATION"
+  OR metadata.event_type = "USER_CHANGE_PERMISSIONS"
+)
+target.group.group_display_name = /(domain|enterprise|schema) admins|administrator/ nocase
 ```
 
 ### Who is creating accounts?
@@ -547,7 +560,7 @@ limit:
   25
 ```
 
-**Tune:** put scanners and management servers in a reference list and exclude it.
+**Tune:** put scanners and management servers in a data table and exclude it.
 
 ### Remote execution on the target
 
@@ -571,7 +584,10 @@ extensions.auth.mechanism = "NEW_CREDENTIALS"
 ```udm
 (
   metadata.event_type = "SCHEDULED_TASK_CREATION"
-  OR (metadata.event_type = "PROCESS_LAUNCH" AND target.process.command_line = /schtasks(\.exe)?.{0,20}\/create/ nocase)
+  OR (
+    metadata.event_type = "PROCESS_LAUNCH"
+    AND target.process.command_line = /schtasks(\.exe)?.{0,20}\/create/ nocase
+  )
 )
 ```
 
@@ -579,7 +595,10 @@ extensions.auth.mechanism = "NEW_CREDENTIALS"
 
 ```udm
 (metadata.event_type = "REGISTRY_MODIFICATION" OR metadata.event_type = "REGISTRY_CREATION")
-target.registry.registry_key = /\\(CurrentVersion\\(Run|RunOnce|Policies\\Explorer\\Run)|Winlogon|Image File Execution Options)/ nocase
+(
+  target.registry.registry_key = /\\CurrentVersion\\(Run|Policies\\Explorer\\Run)/ nocase
+  OR target.registry.registry_key = /\\(Winlogon|Image File Execution Options)/ nocase
+)
 NOT principal.process.file.full_path = /\\(msiexec|TrustedInstaller)\.exe$/ nocase
 ```
 
@@ -605,8 +624,8 @@ outcome:
   $connections = count(metadata.id)
   $sent = sum(network.sent_bytes)
   $received = sum(network.received_bytes)
-  $first = earliest(metadata.event_timestamp.seconds)
-  $last = latest(metadata.event_timestamp.seconds)
+  $first = earliest(metadata.event_timestamp)
+  $last = latest(metadata.event_timestamp)
 order:
   $connections desc
 limit:
@@ -644,7 +663,7 @@ match:
   $host
 outcome:
   $queries = count(metadata.id)
-  $first = earliest(metadata.event_timestamp.seconds)
+  $first = earliest(metadata.event_timestamp)
 order:
   $first asc
 ```
@@ -682,7 +701,7 @@ target.file.full_path = /\.(zip|7z|rar|tar|gz)$/ nocase
 
 ```udm
 metadata.event_type = "PROCESS_LAUNCH"
-target.process.command_line = /(7z|7za|rar|winrar)(\.exe)?\s+a\s|compress-archive|rclone|megacmd/ nocase
+target.process.command_line = /(7z|7za|rar)(\.exe)?"?\s+a\s|compress-archive|rclone|megacmd/ nocase
 ```
 
 ## Email
@@ -705,7 +724,10 @@ outcome:
 
 ```udm
 (metadata.event_type = "NETWORK_DNS" OR metadata.event_type = "NETWORK_HTTP")
-(network.dns.questions.name = /lookalike-domain\.example$/ nocase OR target.url = /lookalike-domain\.example/ nocase)
+(
+  network.dns.questions.name = /lookalike-domain\.example$/ nocase
+  OR target.url = /lookalike-domain\.example/ nocase
+)
 ```
 
 ## YARA-L rules
@@ -772,7 +794,7 @@ rule descriptive_rule_name {
 | Placeholder (capture a value) | `$login.principal.ip = $src_ip` |
 | Direct join | `$a.principal.hostname = $b.src.hostname` (no arithmetic) |
 | Transitive join | `$a.principal.ip = $ip` and `$b.target.ip = $ip` |
-| Exclude a list | `not $e.principal.hostname in %approved_admin_hosts` |
+| Exclude a data table column | `not $e.principal.hostname in %admin_hosts.hostname` |
 
 Lines on the same event variable are joined with `AND`. Name event variables after what they hold (`$fail`, `$ok`, `$login`).
 
@@ -780,7 +802,8 @@ Lines on the same event variable are joined with `AND`. Name event variables aft
 
 | Want | Write |
 | --- | --- |
-| Group, order doesn't matter (hop window) | `$user over 30m` |
+| Group, order doesn't matter (hop window: overlapping slices) | `$user over 30m` |
+| Fixed slices that don't overlap (tumbling window) | `$user by 1h` |
 | B must follow A (sliding window) | `$user over 30m after $fail` |
 | B must come before A | `$user over 30m before $ok` |
 
@@ -799,9 +822,9 @@ Lines on the same event variable are joined with `AND`. Name event variables aft
 | Maths | `$mb = sum($e.network.sent_bytes) / 1048576` (`%` on integers only) |
 
 - Aggregate repeated fields in single-event rules, and every field in multi-event rules.
-- `array()` and `array_distinct()` keep 25 values at most.
+- `array()` and `array_distinct()` keep 25 values at most in a rule, picked at random.
 - An outcome can use an earlier outcome, but not inside an aggregation, `arrays.length()`, or with `any` / `all`.
-- `$risk_score` defaults to 40 when the rule alerts and 15 when it doesn't. Agree a scale with your team.
+- `$risk_score` defaults to 40 when the rule alerts and 15 when it doesn't. Google suggests 90 to 100 for critical, and under 50 for things that shouldn't alert on their own.
 
 ### Condition
 
@@ -822,7 +845,7 @@ Lines on the same event variable are joined with `AND`. Name event variables aft
     suppression_window = 1h
 ```
 
-`suppression_window` only works on single-event rules. `$suppression_key` limits the suppression to repeats of the same value.
+`$suppression_key` limits the suppression to repeats of the same value. That is for single-event rules: a multi-event rule uses its `match` variables instead, and its `suppression_window` must be longer than the match window. **Run test** ignores suppression, so you still see every hit there.
 
 ### Zero values
 
@@ -867,7 +890,7 @@ rule brute_force_then_success {
 
   events:
     $fail.metadata.event_type = "USER_LOGIN"
-    $fail.security_result.action = "BLOCK"
+    ($fail.security_result.action = "BLOCK" or $fail.security_result.action = "FAIL")
     $fail.target.user.userid = $user
 
     $ok.metadata.event_type = "USER_LOGIN"
