@@ -1,13 +1,13 @@
 // A small PowerShell: the object pipeline, the operators with their type
 // conversion rules, script blocks and functions, and the cmdlets the levels use
 // (in powershell-cmdlets.js). Behaviour follows PowerShell 7.
-import { Budget, LimitError, Output, TEST_LINE, VFS, escapeRegex, isBug, outOfStack, placeOf } from "./common.js?v=bp12";
-import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp12";
-import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp12";
-import { PowerShellTrace } from "./powershell-trace.js?v=bp12";
-import { TraceFull } from "./trace.js?v=bp12";
-import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp12";
-import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp12";
+import { Budget, LimitError, Output, TEST_LINE, VFS, escapeRegex, isBug, outOfStack, placeOf } from "./common.js?v=bp13";
+import { PsParser, PsSyntax } from "./powershell-parser.js?v=bp13";
+import { OutDefault, formatDefault, mockCmdletFor, resolveCmdlet } from "./powershell-cmdlets.js?v=bp13";
+import { PowerShellTrace } from "./powershell-trace.js?v=bp13";
+import { TraceFull } from "./trace.js?v=bp13";
+import { classText, defineTypes, isExceptionName, setClassProp } from "./powershell-class.js?v=bp13";
+import { PSChar, PSDate, PSEnum, PSSpan, PSVersion, PSUri, castTo, enumerable, setHost, staticMember, newObject, typeOf } from "./powershell-types.js?v=bp13";
 
 /* ---------- values ---------- */
 export class PSObj { constructor(type = "System.Management.Automation.PSCustomObject") { this.props = new Map(); this.type = type; } }

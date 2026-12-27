@@ -64,7 +64,7 @@ also: TLS, SSL, certificate, SNI, HSTS, JA4, QUIC, HTTP/3
 attack: T1573.002, T1071.001, T1557, T1588.004
 events: ref-network-telemetry-zeek, sysmon-3
 links: attack-c2-beaconing, attack-on-path-attack, service-http, fundamentals-tls
-source: RFC 8446, TLS 1.3 | https://www.rfc-editor.org/rfc/rfc8446
+source: RFC 9846, TLS 1.3 | https://www.rfc-editor.org/rfc/rfc9846
 source: RFC 8996, the end of TLS 1.0 and 1.1 | https://www.rfc-editor.org/rfc/rfc8996
 source: RFC 6797, HSTS | https://www.rfc-editor.org/rfc/rfc6797
 source: Zeek, the TLS log | https://docs.zeek.org/en/master/scripts/base/protocols/ssl/main.zeek.html

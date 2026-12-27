@@ -750,7 +750,7 @@ const paintSuggest = () => {
 const moveSuggest = (by) => { offer.at = (offer.at + by + offer.items.length) % offer.items.length; offer.moved = true; paintSuggest(); };
 const takeSuggest = (i) => { const { from, to, items } = offer; closeSuggest(); if (composing) { els.input.setRangeText(items[i].word, from, to, "end"); onEdit(); } else replaceRange(from, to, items[i].word); };
 const openSuggest = async (all = false) => {
-  let suggest; try { completer ??= import("./complete.js?v=bp1"); ({ suggest } = await completer); } catch { completer = null; return; }
+  let suggest; try { completer ??= import("./complete.js?v=bp2"); ({ suggest } = await completer); } catch { completer = null; return; }
   const { value, selectionStart: s, selectionEnd: e } = els.input;
   const found = document.activeElement === els.input && !els.input.readOnly && s === e && !stepping ? suggest(current.level.lang, value, s, { all }) : null;
   if (!found) { closeSuggest(); return; }
@@ -847,7 +847,7 @@ document.addEventListener("keydown", (event) => {
 /* ---------- running code in the worker ---------- */
 let worker = null; let nextId = 1; const pending = new Map();
 const startWorker = () => {
-  worker = new Worker(new URL("./engine/worker.js?v=bp12", import.meta.url), { type: "module" });
+  worker = new Worker(new URL("./engine/worker.js?v=bp13", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => { const job = pending.get(data.id); if (!job) return; pending.delete(data.id); clearTimeout(job.timer); job.resolve(data); });
   worker.addEventListener("error", (event) => { event.preventDefault(); for (const [id, job] of pending) { pending.delete(id); clearTimeout(job.timer); job.resolve({ id, ok: false, message: "The sandbox failed to start. Reload the page and try again." }); } worker?.terminate(); worker = null; });
 };

@@ -1,11 +1,11 @@
 // A small Bash: expansion, control flow and builtins. The external commands
 // (grep, sed, awk, sort...) are in bash-tools.js. Nothing here touches a real
 // system; files live in the virtual file system.
-import { Budget, LimitError, Output, TEST_LINE, VFS, escapeRegex, isBug, outOfStack, placeOf } from "./common.js?v=bp12";
-import { BashParser, BashSyntax, ansi, badSays, plain } from "./bash-parser.js?v=bp12";
-import { TOOLS, formatPrintf, posixRegex, missingOperand } from "./bash-tools.js?v=bp12";
-import { BashTrace } from "./bash-trace.js?v=bp12";
-import { TraceFull } from "./trace.js?v=bp12";
+import { Budget, LimitError, Output, TEST_LINE, VFS, escapeRegex, isBug, outOfStack, placeOf } from "./common.js?v=bp13";
+import { BashParser, BashSyntax, ansi, badSays, plain } from "./bash-parser.js?v=bp13";
+import { TOOLS, formatPrintf, posixRegex, missingOperand } from "./bash-tools.js?v=bp13";
+import { BashTrace } from "./bash-trace.js?v=bp13";
+import { TraceFull } from "./trace.js?v=bp13";
 
 class Flow extends Error { constructor(kind, value) { super(kind); this.kind = kind; this.value = value; } }
 class BashError extends Error { constructor(message, code = 1) { super(message); this.code = code; } }

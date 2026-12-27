@@ -210,13 +210,30 @@ test("every rewritten page says something of its own", () => {
   }
   const seen = new Map();
   for (const entry of rewritten) {
-    for (const line of [entry.summary, entry.significance, entry.caveats, ...entry.triage, ...entry.stop, ...(entry.walk?.steps || entry.inside.parts).map((part) => part.text)]) {
+    const lesson = entry.section === "fundamentals";
+    for (const line of [entry.summary, entry.significance, ...(lesson ? entry.wrong.map((sign) => sign.cause) : [entry.caveats, ...entry.stop]), ...entry.triage, ...[...(entry.walk?.steps || []), ...(entry.inside?.parts || [])].map((part) => part.text)]) {
       const owner = seen.get(line);
       assert(!owner || owner === entry.id, `${entry.id} and ${owner} share "${line}"`);
       seen.set(line, entry.id);
     }
-    assert(!/[\u2013\u2014]/.test(JSON.stringify([entry.walk, entry.inside, entry.opened])), `${entry.id}: has a long dash`);
-    for (const step of entry.walk?.steps || []) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && Boolean(step.log) !== Boolean(step.quiet), `${entry.id}: "${step.label}" is not finished`);
+    assert(!/[\u2013\u2014]/.test(JSON.stringify([entry.walk, entry.inside, entry.opened, lesson && entry])), `${entry.id}: has a long dash`);
+    const left = lesson ? ["log", "quiet", "see", "page"] : ["log", "quiet"];
+    for (const step of entry.walk?.steps || []) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && left.filter((key) => step[key]).length === 1, `${entry.id}: "${step.label}" is not finished`);
+  }
+});
+
+test("a journey leads through its pages in order, and back", () => {
+  const journeys = full.filter((entry) => entry.kind === "fundamental-module" && entry.walk);
+  assert(journeys.length, "no journey has been written");
+  for (const journey of journeys) {
+    const stops = journey.walk.steps.map((step) => findById(full, step.page.id));
+    const chapters = full.filter((entry) => entry.kind === "fundamental-chapter" && entry.categories.includes(journey.title));
+    assert(stops.length === chapters.length && chapters.every((chapter) => stops.includes(chapter)), `${journey.id}: leaves out a chapter`);
+    stops.forEach((stop, index) => {
+      const { id, step, of, back, next } = stop.journey;
+      assert(id === journey.id && step === index + 1 && of === stops.length && back?.id === stops[index - 1]?.id && next?.id === stops[index + 1]?.id, `${stop.id}: does not know its place`);
+      assert(stop.title === journey.walk.steps[index].page.title && stop.wrong.length >= 3, `${stop.id}: is not finished`);
+    });
   }
 });
 

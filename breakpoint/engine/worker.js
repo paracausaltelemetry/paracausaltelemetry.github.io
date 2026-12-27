@@ -6,8 +6,8 @@
 // it only looks for a line the language could not read.
 // Messages out: { id, ok: true, result } or { id, ok: false, message }.
 // Hidden cases report only whether they passed and why, never their output.
-import { grade, gradeCase, readThrough, runCase, sourceProblems } from "./check.js?v=bp12";
-import { gradeLab, withDifferences } from "./lab.js?v=bp12";
+import { grade, gradeCase, readThrough, runCase, sourceProblems } from "./check.js?v=bp13";
+import { gradeLab, withDifferences } from "./lab.js?v=bp13";
 
 const visibleResult = (c) => ({
   name: c.name, label: c.label, hidden: false, pass: c.pass,

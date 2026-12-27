@@ -1,13 +1,13 @@
 // The slice of the Python standard library the levels use. Each entry builds a
 // PyModule on first import.
-import { DAYS, HASHES, LimitError, MONTHS, escapeRegex, fromBase64, hmac, pad, pbkdf2, toBase64, utf8 } from "./common.js?v=bp12";
+import { DAYS, HASHES, LimitError, MONTHS, escapeRegex, fromBase64, hmac, pad, pbkdf2, toBase64, utf8 } from "./common.js?v=bp13";
 import {
   EXC, FROZEN, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PyTuple,
   binary, callMethod, dictGet, dictSet, eq, floatRepr, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp12";
-import { PyStream, advance, call, counter, getAttr, getItem, iterate, native, throwOs, toIndex, toList } from "./python.js?v=bp12";
-import { contextlibModule, crc32, structModule, zlibModule } from "./python-binary.js?v=bp12";
-import { connect } from "./python-sqlite.js?v=bp12";
+} from "./python-types.js?v=bp13";
+import { PyStream, advance, call, counter, getAttr, getItem, iterate, native, throwOs, toIndex, toList } from "./python.js?v=bp13";
+import { contextlibModule, crc32, structModule, zlibModule } from "./python-binary.js?v=bp13";
+import { connect } from "./python-sqlite.js?v=bp13";
 
 const none = (v) => v === undefined || v === null;
 const needStr = (v, where) => (typeof v === "string" ? v : raise("TypeError", `${where}: expected str, got ${typeName(v)}`));
@@ -411,8 +411,24 @@ const literal = (node) => { // ast.literal_eval: constants and containers only
 const shQuote = (s) => (s === "" ? "''" : /^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.replaceAll("'", `'"'"'`)}'`);
 const shSplit = (text) => { const out = []; let cur = null; let q = ""; for (let i = 0; i < text.length; i += 1) { const c = text[i]; if (q) { if (c === q) q = ""; else if (c === "\\" && q === '"' && '"\\'.includes(text[i + 1])) { cur += text[i + 1]; i += 1; } else cur += c; } else if (c === "'" || c === '"') { q = c; cur ??= ""; } else if (c === "\\") { cur = (cur ?? "") + text[i + 1]; i += 1; } else if (/\s/.test(c)) { if (cur !== null) out.push(cur); cur = null; } else cur = (cur ?? "") + c; } if (q) raise("ValueError", "No closing quotation"); if (cur !== null) out.push(cur); return out; };
 
+// Halve the list until there is one place left. `after` goes past equal items.
+const findPlace = (after) => (list, item, low = 0, high = null, by = null) => {
+  const items = toList(list); let from = Number(low); let to = high === null ? items.length : Number(high);
+  if (from < 0) raise("ValueError", "lo must be non-negative");
+  while (from < to) { const middle = (from + to) >> 1; const found = by === null ? items[middle] : call(by, [items[middle]]); if (after ? !lt(item, found) : lt(found, item)) from = middle + 1; else to = middle; }
+  return from;
+};
+const bisectModule = () => {
+  const names = ["a", "x", "lo", "hi", "key"]; const d = {};
+  for (const [side, after] of [["left", false], ["right", true]]) {
+    d[`bisect_${side}`] = native(`bisect_${side}`, findPlace(after), names);
+    d[`insort_${side}`] = native(`insort_${side}`, (list, item, low, high, by = null) => { call(getAttr(list, "insert"), [findPlace(after)(list, by === null ? item : call(by, [item]), low, high, by), item]); return null; }, names);
+  }
+  return { ...d, bisect: d.bisect_right, insort: d.insort_right };
+};
 const MODULES = {
   re: reModule,
+  bisect: bisectModule,
   json: () => ({
     loads: native("loads", parseJson), load: native("load", (f) => parseJson(call(getAttr(f, "read")))), JSONDecodeError: JSONError,
     dumps: new PyNative("dumps", ([v], kw) => dumpJson(v, jsonOptions(kw))), dump: new PyNative("dump", ([v, f], kw) => { call(getAttr(f, "write"), [dumpJson(v, jsonOptions(kw))]); return null; })

@@ -30,7 +30,7 @@ const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "bp11";
-const JS_V = "bp19";
+const JS_V = "bp20";
 const DATA_V = "bp11";
 const BINGO_V = "bingo6"; // bingo-page.js names it too, for bingo.js and ports.json
 

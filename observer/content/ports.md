@@ -614,7 +614,7 @@ also: HTTPS/TLS, Encrypted DNS, HTTP/3, QUIC, SSL VPN
 attack: T1190, T1071.001, T1573, T1133
 links: https-tls, encrypted-dns, active-directory-certificate-services, active-directory-federation-services, docker-registry, oauth-2-and-openid-connect, saml-federation
 more: c2-beaconing, vpn-account-abuse, web-shell, adversary-in-the-middle-phishing-and-cookie-theft
-source: RFC 8446, TLS 1.3 | https://www.rfc-editor.org/rfc/rfc8446
+source: RFC 9846, TLS 1.3 | https://www.rfc-editor.org/rfc/rfc9846
 source: CISA, known exploited vulnerabilities | https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 
 Port 443 carries nearly the whole web, encrypted. UDP 443 is the newer version, HTTP/3.

@@ -659,14 +659,14 @@ const STATIC_LASTMOD_OVERRIDES = {
   "/talks/": "2026-12-21",
   "/talks/fake-people-real-consequences/": "2026-11-06",
   "/cpts/": "2026-12-21",
-  "/breakpoint/": "2026-12-23",
-  "/breakpoint/manual/": "2026-12-23",
+  "/breakpoint/": "2026-12-27",
+  "/breakpoint/manual/": "2026-12-27",
   "/breakpoint/bingo/": "2026-12-23",
   "/watchfloor/": "2026-12-23",
   "/outbreaks/": "2026-12-23",
   "/space-desk/": "2026-12-23",
   "/internet-weather/": "2026-12-23",
-  "/observer/": "2026-12-24",
+  "/observer/": "2026-12-27",
   "/writeups/": "2026-12-23",
 };
 

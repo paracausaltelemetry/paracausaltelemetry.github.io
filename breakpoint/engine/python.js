@@ -1,15 +1,15 @@
 // A small Python 3 interpreter: tree-walking, no eval, enough of the language
 // and standard library for the Breakpoint levels. Statements run as JS
 // generators so `yield` works; expressions are plain recursive functions.
-import { Budget, LimitError, Output, TEST_LINE, VFS, fromUtf8, isBug, outOfStack, placeOf, utf8 } from "./common.js?v=bp12";
-import { PySyntax, parse } from "./python-parser.js?v=bp12";
-import { Trace } from "./python-trace.js?v=bp12";
-import { TraceFull } from "./trace.js?v=bp12";
+import { Budget, LimitError, Output, TEST_LINE, VFS, fromUtf8, isBug, outOfStack, placeOf, utf8 } from "./common.js?v=bp13";
+import { PySyntax, parse } from "./python-parser.js?v=bp13";
+import { Trace } from "./python-trace.js?v=bp13";
+import { TraceFull } from "./trace.js?v=bp13";
 import {
   EXC, FROZEN, PyBound, PyByteArray, PyBytes, PyClass, PyDict, PyError, PyFloat, PyFunc, PyInst, PyIter, PyModule, PyNative, PyObj, PySet, PySlice, PyTuple,
   binary, callMethod, compare, dictGet, dictHas, dictSet, eq, format, host, isInt, isNum, key, lt, makeDict, makeExc, makeSet, norm, raise, repr, sortValues, str, toNum, truthy, typeName
-} from "./python-types.js?v=bp12";
-import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp12";
+} from "./python-types.js?v=bp13";
+import { loadModule, setLiteralParser, urlAttribute } from "./python-modules.js?v=bp13";
 
 const BREAK = Symbol("break"); const CONTINUE = Symbol("continue");
 class Returned { constructor(value) { this.value = value; } }

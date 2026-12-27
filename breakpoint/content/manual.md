@@ -164,7 +164,7 @@ Your code stays in your browser. The interpreters are written for the game and c
 
 ### Python
 
-Python 3 syntax, including f-strings, comprehensions, generators, classes, exceptions, `with` and `match`. These modules are available: `re`, `json`, `csv`, `datetime`, `collections`, `ipaddress`, `hashlib`, `hmac`, `secrets`, `random`, `base64`, `binascii`, `sqlite3` (in memory), `os`, `os.path`, `posixpath`, `sys`, `io`, `urllib.parse`, `html`, `math`, `string`, `itertools`, `functools`, `operator`, `dataclasses`, `typing`, `enum`, `shlex`, `ast`, `fnmatch`, `textwrap`, `abc`, `contextlib`, `struct`, `zlib` (decompress only) and `time`. There is no network and no `subprocess`.
+Python 3 syntax, including f-strings, comprehensions, generators, classes, exceptions, `with` and `match`. These modules are available: `re`, `json`, `csv`, `datetime`, `collections`, `ipaddress`, `hashlib`, `hmac`, `secrets`, `random`, `base64`, `binascii`, `sqlite3` (in memory), `os`, `os.path`, `posixpath`, `pathlib`, `bisect`, `sys`, `io`, `urllib.parse`, `html`, `math`, `string`, `itertools`, `functools`, `operator`, `dataclasses`, `typing`, `enum`, `shlex`, `ast`, `fnmatch`, `textwrap`, `abc`, `contextlib`, `struct`, `zlib` (decompress only) and `time`. There is no network and no `subprocess`.
 
 ### Bash
 
@@ -174,7 +174,7 @@ Bash syntax, including functions, arrays, `getopts`, `[[ ]]`, arithmetic, here-d
 
 PowerShell syntax as in Windows PowerShell 5.1 and PowerShell 7: the pipeline, script blocks, hashtables, `[pscustomobject]`, `switch`, `try`/`catch`, `class` and `enum`, and .NET types such as `[regex]`, `[datetime]`, `[convert]` and `[Text.Encoding]`. The file cmdlets work on the level's files. Cmdlets that read a Windows machine (`Get-Service`, `Get-Process`, `Get-WinEvent`, `Get-LocalUser`, `Get-ScheduledTask`, `Get-ItemProperty` on the registry and others) return the level's simulated machine, and the remediation cmdlets (`Stop-Service`, `Disable-LocalUser`, `Remove-ItemProperty`...) change it, so the checker can see what you did.
 
-The clock is fixed at **14 March 2025, 09:30 UTC** in every language, so date arithmetic gives the same answer every time.
+In PowerShell the clock is fixed at **14 March 2025, 09:30 UTC**, so a script that works out an age gives the same answer every time. Python and Bash use the real time.
 
 # Python
 
@@ -481,6 +481,8 @@ sorted(ips, key=ipaddress.ip_address)       # numeric order, not text order
 
 `ip_address()` raises `ValueError` for anything that is not an address, which makes it a strict validator.
 
+`is_private` covers more than home and office addresses. It is also true for loopback, link-local and the ranges kept for examples, so it is true for `203.0.113.9`.
+
 ## CSV {#python-csv}
 
 ```python
@@ -504,7 +506,7 @@ window = timedelta(seconds=60)
 datetime.fromtimestamp(1741944600, tz=timezone.utc)
 ```
 
-Syslog timestamps have no year, so `strptime` gives 1900; that is fine for comparing times within one log.
+Syslog timestamps have no year, so `strptime` gives 1900. That is fine for comparing times within one log, but 1900 had no 29 February, so that date stops with a `ValueError`. Adding the year first avoids it: `datetime.strptime(f"2024 {text}", "%Y %b %d %H:%M:%S")`.
 
 ## JSON {#python-json}
 
@@ -1143,6 +1145,8 @@ ${owner[db01]:-unowned}   # a default
 
 `local -n list=$1` lets a function work on the caller's array by name.
 
+On a Mac, `/bin/bash` is version 3.2, from 2007. It has no `declare -A`, `local -n`, `${hosts[-1]}` or `${f^^}`. Run `bash --version` to check, and install a newer one with Homebrew if you need them.
+
 ## Cutting strings {#bash-strings}
 
 | Write | Result for `f=/tmp/disk.image.gz` |
@@ -1420,7 +1424,7 @@ Get-Greeting -Name "ana"
 Get-Greeting -Name "ben" -Word "Welcome"
 ```
 
-**Everything** a function prints is part of what it returns, not only the `return` line. To throw something away, send it to `Out-Null`: `$list.Add(1) | Out-Null`.
+**Everything** a function prints is part of what it returns, not only the `return` line. To throw something away, send it to `Out-Null`. For example, adding to a `HashSet` prints `True` or `False` unless you write `$seen.Add("a") | Out-Null`.
 
 Scripts take parameters the same way, with `param()` at the top.
 
@@ -1559,7 +1563,14 @@ switch -Regex ($name) {
 }
 ```
 
-Every matching branch runs unless you `break`. Other modes: `-Wildcard`, `-CaseSensitive`, `-File path`. Given a list, `switch` handles each item in turn.
+Every matching branch runs unless you `break`. Other modes: `-Wildcard`, `-CaseSensitive`, `-File path`. Given a list, `switch` handles each item in turn. There, `break` stops the whole `switch`, and `continue` moves on to the next item:
+
+```powershell run
+switch (1, 2, 3) {
+    2       { "two"; continue }
+    default { "other: $_" }
+}
+```
 
 ## Errors {#ps-errors}
 
@@ -1705,8 +1716,8 @@ Where attackers make sure they come back, and where to look:
 
 | Technique | Where | ATT&CK |
 | --- | --- | --- |
-| Cron jobs | `/etc/crontab`, `/etc/cron.*/`, `/var/spool/cron/crontabs/` | T1053.003 |
-| systemd services and timers | `/etc/systemd/system/`, `~/.config/systemd/user/` | T1543.002 |
+| Cron jobs | `/etc/crontab`, `/etc/cron.*/`, `/var/spool/cron/` | T1053.003 |
+| systemd services and timers | `/etc/systemd/system/`, `~/.config/systemd/user/` | T1543.002, T1053.006 |
 | SSH keys | `~/.ssh/authorized_keys`, `/root/.ssh/authorized_keys` | T1098.004 |
 | Extra accounts | `/etc/passwd` (UID 0), `/etc/sudoers.d/` | T1136.001 |
 | Shell start-up | `~/.bashrc`, `~/.profile`, `/etc/profile.d/` | T1546.004 |
@@ -1745,15 +1756,15 @@ Keywords are case-insensitive and **the first value wins**, including values fro
 | `mpssvc` | Windows Defender Firewall |
 | `EventLog` | Windows Event Log: stopping it blinds you |
 | `Sense` | Defender for Endpoint sensor |
-| `RemoteRegistry` | remote registry access; usually disabled |
+| `RemoteRegistry` | remote registry access; disabled on Windows 10 and 11 unless somebody turns it on |
 
 A new service (event 7045) whose binary sits in a user-writable folder is a classic persistence and privilege-escalation trick. Contain with `Stop-Service` and `Set-Service -StartupType Disabled`.
 
 ## Processes {#windows-processes}
 
-Legitimate Windows binaries live in `C:\Windows\System32` and `C:\Program Files`. Be suspicious of:
+Most Windows programs live in `C:\Windows\System32` and `C:\Program Files`, and `explorer.exe` in `C:\Windows` itself. Be suspicious of:
 
-- executables in `C:\Users\Public\`, `%TEMP%` (`\AppData\Local\Temp\`), `C:\ProgramData\` or the root of a drive
+- executables in `C:\Users\Public\`, `%TEMP%` (`\AppData\Local\Temp\`), `C:\ProgramData\` or the root of a drive. One honest exception is Microsoft Defender, in `C:\ProgramData\Microsoft\Windows Defender\Platform\`
 - near-miss names: `svch0st.exe`, `lsasss.exe`, `explore.exe`
 - `svchost.exe` without `-k`, or running from anywhere but `System32`
 - PowerShell with `-enc`, `-w hidden`, `-nop` or a download cradle (`IEX (New-Object Net.WebClient).DownloadString(...)`)
@@ -1864,7 +1875,7 @@ Looking at a file without running it, in the usual order:
 | Hash | Has anyone seen it? | `sha256sum`, `Get-FileHash` |
 | Type | What is it really? | first bytes, `file`, `xxd -l 16` |
 | Strings | What does it mention? | `strings -n 8` |
-| Entropy | Is it packed? | above 7 bits per byte is suspicious |
+| Entropy | Is it packed? | above 7 bits per byte is suspicious in a program, and normal in a ZIP or a picture |
 | Structure | Do the headers make sense? | `struct`, `pefile`, `readelf` |
 | Config | Where does it call? | Base64, XOR, zlib |
 
@@ -1911,7 +1922,7 @@ Common calls that are dangerous with untrusted input, and what to use instead.
 | --- | --- | --- |
 | `eval(text)`, `exec(text)` | runs any code | `ast.literal_eval` for literals, `json.loads` for data |
 | `pickle.loads`, `shelve`, `marshal` | loading runs code | `json`; sign data with `hmac` if it must round-trip |
-| `yaml.load(text)` (PyYAML < 5.1), `yaml.full_load`, `yaml.unsafe_load` | builds arbitrary objects (CVE-2017-18342, CVE-2020-14343) | `yaml.safe_load` |
+| `yaml.load(text)` (PyYAML < 5.1), `yaml.full_load` (< 5.4), `yaml.unsafe_load` | builds arbitrary objects (CVE-2017-18342, CVE-2020-14343) | `yaml.safe_load` |
 | `subprocess.run(cmd, shell=True)`, `os.system`, `os.popen` | the shell runs injected commands | `subprocess.run([...])` with a list |
 | SQL built with f-strings, `%` or `+` | SQL injection | `cursor.execute(sql, params)` |
 | `xml.etree`, `xml.dom.minidom`, `lxml` defaults on untrusted XML | entity expansion, external entities | `defusedxml` |
@@ -1943,13 +1954,13 @@ Common calls that are dangerous with untrusted input, and what to use instead.
 | --- | --- | --- |
 | `Invoke-Expression` / `iex` | runs strings as code | call commands directly; splat parameters with `@params` |
 | `ConvertTo-SecureString "..." -AsPlainText` | the secret is in the script | `Get-Credential`, `SecretManagement` vaults |
-| `-ExecutionPolicy Bypass` as a "fix" | execution policy is a safety catch, not a security boundary | sign scripts; use AppLocker or WDAC for enforcement |
+| `-ExecutionPolicy Bypass` as a "fix" | execution policy is a safety catch, not a security boundary | sign scripts; use App Control for Business (once called WDAC) or AppLocker for enforcement |
 | `Start-Process` / `cmd /c` with built strings | command injection | pass `-ArgumentList` as an array; validate input |
 | `-match`, `-eq`, `-like` in security checks | case-insensitive by default | `-cmatch`, `-ceq`, `-clike` when case matters |
 | `Invoke-WebRequest ... \| iex` | a download cradle | download, verify `Get-FileHash` or the signature, then run |
 | `Set-StrictMode` off | typos become silent `$null` | `Set-StrictMode -Version Latest` |
 
-Defensive features worth turning on: script block logging (event 4104), module logging, transcription, Constrained Language Mode under WDAC, and Just Enough Administration (JEA) for delegated tasks. AMSI lets antivirus inspect scripts, including decoded `-EncodedCommand` content, before they run.
+Defensive features worth turning on: script block logging (event 4104), module logging, transcription, Constrained Language Mode under App Control for Business, and Just Enough Administration (JEA) for delegated tasks. AMSI lets antivirus inspect scripts, including decoded `-EncodedCommand` content, before they run.
 
 ## SQL injection {#vuln-sql-injection}
 
@@ -1970,6 +1981,7 @@ Escaping quotes by hand, blocklisting words such as `OR` and stored procedures t
 **Fix:** resolve the path fully (normalise `..`, follow symlinks), then check it is still inside the allowed folder, using a separator-aware test:
 
 ```python
+BASE = os.path.realpath("/srv/files")       # both sides must be real paths
 full = os.path.realpath(os.path.join(BASE, requested))
 if os.path.commonpath([full, BASE]) != BASE:
     raise ValueError("outside the folder")

@@ -29547,18 +29547,23 @@
         "URL to pixels"
       ],
       "keywords": [
+        "from url to pixels",
+        "From URL to Pixels",
+        "browser request",
+        "system journey",
         "browser",
-        "URL",
-        "DNS",
-        "TCP",
-        "QUIC",
-        "TLS",
-        "HTTP",
-        "rendering",
-        "OSI",
-        "TCP/IP",
-        "proxy",
-        "web request"
+        "url",
+        "web request",
+        "web page",
+        "page load",
+        "osi",
+        "tcp/ip",
+        "dns",
+        "tcp",
+        "quic",
+        "tls",
+        "http",
+        "rendering"
       ],
       "categories": [
         "fundamentals",
@@ -29566,14 +29571,14 @@
         "browser-request",
         "system journey"
       ],
-      "summary": "Follow a browser navigation from the address bar through name resolution, network transport, web infrastructure and the rendering pipeline.",
+      "summary": "You type an address, press Enter, and a page appears. This is everything that happens in between, one step at a time, with a page of its own for each step.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
-        "paths": []
+        "attackIds": [],
+        "paths": [],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -29802,6 +29807,11 @@
         "browser navigation decision"
       ],
       "keywords": [
+        "url input and navigation",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "decision tree",
         "scheme",
         "host",
         "port",
@@ -29809,14 +29819,16 @@
         "query",
         "fragment",
         "beforeunload",
-        "HSTS",
-        "URL components",
-        "URL record",
-        "IDNA",
+        "hsts",
+        "url components",
+        "idna",
+        "punycode",
+        "xn--",
         "percent encoding",
         "default port",
-        "same-document navigation",
-        "renderer initiated navigation"
+        "look-alike domain",
+        "address bar",
+        "omnibox"
       ],
       "categories": [
         "fundamentals",
@@ -29825,18 +29837,18 @@
         "user-process",
         "decision-tree"
       ],
-      "summary": "See how the browser interprets address-bar input, parses a URL and starts a cross-document navigation.",
+      "summary": "The browser first decides what you typed. Words go to your search engine, and an address is taken apart and used.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Browser-process memory",
-          "HKLM\\Software\\Policies\\Microsoft\\Edge or Google\\Chrome",
-          "The active browser profile"
-        ]
+          "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\History",
+          "~/Library/Application Support/Google/Chrome/Default/History",
+          "HKLM\\SOFTWARE\\Policies\\Google\\Chrome"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -29860,20 +29872,28 @@
         "browser proxy policy"
       ],
       "keywords": [
+        "browser state, cache and policy",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "state map",
         "cache",
         "cookies",
         "service worker",
-        "HSTS",
-        "PAC",
+        "hsts",
+        "pac",
         "proxy",
         "extensions",
         "policy",
         "browser cache key",
-        "HTTP freshness",
-        "ETag",
+        "http freshness",
+        "etag",
         "304 revalidation",
         "back-forward cache",
-        "PAC precedence"
+        "bfcache",
+        "hard refresh",
+        "private window",
+        "incognito"
       ],
       "categories": [
         "fundamentals",
@@ -29882,19 +29902,18 @@
         "user-process",
         "state-map"
       ],
-      "summary": "Understand the local decisions that can satisfy, alter or stop a request before a new network connection exists.",
+      "summary": "Before it uses the network, the browser looks at what it already has: rules about the site, saved copies of its files, and cookies.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "%LOCALAPPDATA%\\Google\\Chrome\\User Data or Microsoft\\Edge\\User Data",
-          "~/.config/google-chrome or ~/.config/chromium",
-          "~/Library/Application Support/Google/Chrome",
-          "Memory plus profile-backed stores"
-        ]
+          "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Network\\Cookies",
+          "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache",
+          "~/.config/google-chrome/Default"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -29918,22 +29937,35 @@
         "DoH browser"
       ],
       "keywords": [
-        "DNS",
-        "A",
-        "AAAA",
-        "CNAME",
-        "HTTPS record",
-        "SVCB",
-        "DNSSEC",
-        "DoH",
-        "DoT",
+        "dns resolution in the browser",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "Layer 7: Application",
+        "resolver ladder",
+        "dns",
+        "aaaa",
+        "cname",
+        "https record",
+        "svcb",
+        "dnssec",
+        "doh",
+        "dot",
         "resolver",
-        "DNS header flags",
-        "DNS message format",
+        "hosts file",
+        "dig",
+        "nslookup",
+        "dns header flags",
+        "dns message format",
         "negative caching",
-        "DNS TCP fallback",
-        "DNSSEC validation",
-        "HTTPS records"
+        "dns tcp fallback",
+        "dnssec validation",
+        "https records",
+        "happy eyeballs",
+        "ttl"
       ],
       "categories": [
         "fundamentals",
@@ -29946,19 +29978,18 @@
         "Layer 7: Application",
         "resolver-ladder"
       ],
-      "summary": "Trace a hostname through local caches, resolvers, recursive queries and authoritative answers without assuming every lookup uses port 53.",
+      "summary": "Names are for people. Before it can connect, the browser needs the number that belongs to the name, and it asks several helpers in turn.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
           "%SystemRoot%\\System32\\drivers\\etc\\hosts",
           "/etc/hosts",
-          "Resolver and browser process memory",
-          "Recursive DNS service"
-        ]
+          "chrome://net-internals/#dns"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -29982,21 +30013,33 @@
         "neighbour discovery"
       ],
       "keywords": [
+        "local network and encapsulation",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "Layer 1: Physical",
+        "Layer 2: Data link",
+        "Layer 3: Network",
+        "encapsulation",
         "route table",
-        "ARP",
-        "NDP",
-        "MAC",
-        "Ethernet",
-        "Wi-Fi",
+        "default gateway",
+        "arp",
+        "ndp",
+        "mac address",
+        "ethernet",
         "frame",
         "packet",
-        "MTU",
-        "MTU MSS",
-        "Ethernet header",
-        "IPv4 header",
-        "IPv6 header",
+        "mtu",
+        "mtu mss",
+        "ethernet header",
+        "ipv4 header",
+        "ipv6 header",
         "longest prefix match",
-        "path MTU discovery"
+        "path mtu discovery",
+        "169.254"
       ],
       "categories": [
         "fundamentals",
@@ -30011,18 +30054,18 @@
         "Layer 3: Network",
         "encapsulation"
       ],
-      "summary": "Follow an IP packet through route selection, neighbour discovery and the Ethernet or Wi-Fi frame used on the local link.",
+      "summary": "The website is far away, so your computer only has to get the packet as far as your router. That is one short hop, over a cable or Wi-Fi.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Kernel networking state",
-          "Access switch forwarding state",
-          "Access point or wireless controller"
-        ]
+          "Get-NetRoute",
+          "Get-NetNeighbor",
+          "ip neigh"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -30046,22 +30089,36 @@
         "Internet routing browser"
       ],
       "keywords": [
+        "network path and enterprise controls",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "Layer 3: Network",
+        "Layer 4: Transport",
+        "Layer 7: Application",
+        "dual route",
         "proxy",
-        "PAC",
-        "CONNECT",
-        "VPN",
-        "SASE",
-        "SWG",
+        "pac",
+        "connect",
+        "vpn",
+        "sase",
+        "swg",
         "firewall",
-        "NAT",
-        "BGP",
-        "CDN",
+        "nat",
+        "cgnat",
+        "bgp",
+        "cdn",
         "anycast",
-        "NAT state",
-        "HTTP CONNECT",
-        "PAC proxy",
-        "VPN encapsulation",
-        "BGP route selection"
+        "traceroute",
+        "tracert",
+        "nat state",
+        "http connect",
+        "pac proxy",
+        "vpn encapsulation",
+        "bgp route selection"
       ],
       "categories": [
         "fundamentals",
@@ -30076,18 +30133,18 @@
         "Layer 7: Application",
         "dual-route"
       ],
-      "summary": "Compare home routing with proxy, VPN, secure-web-gateway, firewall, NAT, BGP and CDN decisions in a managed network.",
+      "summary": "From your router, the packet goes through whatever your company has put in the way, and then from one network to the next until it reaches the website.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Manual settings, PAC URL, WPAD or device-management policy",
-          "Gateway state table",
-          "Router RIB and FIB"
-        ]
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+          "%windir%\\system32\\logfiles\\firewall\\pfirewall.log",
+          "env, then https_proxy and no_proxy"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -30111,22 +30168,37 @@
         "TCP versus QUIC"
       ],
       "keywords": [
-        "SYN",
-        "ACK",
+        "tcp or quic transport",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "Layer 4: Transport",
+        "handshake",
+        "syn",
+        "ack",
+        "rst",
+        "fin",
         "sequence number",
-        "UDP",
-        "QUIC",
+        "udp",
         "stream",
         "congestion",
         "flow control",
-        "fallback",
-        "TCP state machine",
-        "TCP SYN ACK",
-        "TCP sequence number",
+        "slow start",
+        "retransmission",
+        "head-of-line blocking",
+        "tcp state machine",
+        "time_wait",
+        "close_wait",
+        "tcp syn ack",
+        "tcp sequence number",
         "receive window",
         "congestion window",
-        "QUIC packet spaces",
-        "QUIC loss recovery"
+        "quic packet spaces",
+        "quic loss recovery",
+        "http/3"
       ],
       "categories": [
         "fundamentals",
@@ -30139,17 +30211,18 @@
         "Layer 4: Transport",
         "handshake"
       ],
-      "summary": "Compare TCP connection establishment with QUIC over UDP, including reliability, multiplexing, reuse and fallback.",
+      "summary": "The internet may lose packets, or deliver them in the wrong order. TCP and QUIC sort that out, so that the browser gets every byte once and in the right place.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Kernel and browser-process networking state",
-          "State table keyed by protocol and address tuple"
-        ]
+          "Get-NetTCPConnection",
+          "ss -tanp",
+          "chrome://net-export"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -30173,22 +30246,35 @@
         "SNI ALPN ECH"
       ],
       "keywords": [
-        "TLS 1.3",
-        "ClientHello",
-        "ServerHello",
+        "tls and certificate validation",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "Layer 5 and 6 concepts",
+        "Layer 7 in TCP/IP implementations",
+        "tls sequence",
+        "tls 1.3",
+        "clienthello",
+        "serverhello",
         "certificate",
-        "SNI",
-        "ECH",
-        "ALPN",
+        "sni",
+        "ech",
+        "alpn",
         "trust store",
         "resumption",
-        "0-RTT",
-        "TLS 1.3 key schedule",
+        "0-rtt",
+        "tls 1.3 key schedule",
         "certificate chain validation",
-        "CertificateVerify",
-        "TLS Finished",
-        "SNI ECH",
-        "0-RTT replay"
+        "certificateverify",
+        "tls finished",
+        "sni ech",
+        "0-rtt replay",
+        "certificate transparency",
+        "sct",
+        "padlock"
       ],
       "categories": [
         "fundamentals",
@@ -30202,19 +30288,18 @@
         "Layer 7 in TCP/IP implementations",
         "tls-sequence"
       ],
-      "summary": "Follow TLS 1.3 from ClientHello through certificate validation, key establishment, ALPN and protected application data.",
+      "summary": "TLS does two jobs at once. It checks that the website is the one named in the address, and it gives both sides a secret key, so that nobody on the way can read or change what they say.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Windows certificate stores",
-          "System and login Keychains",
+          "Cert:\\LocalMachine\\Root",
           "/etc/ssl/certs",
-          "Browser profile-backed ticket state and process memory"
-        ]
+          "The Keychain Access app"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -30238,22 +30323,40 @@
         "browser GET request"
       ],
       "keywords": [
-        "GET",
-        "Host",
-        ":authority",
+        "http request and response",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "Layer 7: Application",
+        "protocol comparison",
+        "get",
+        "post",
+        "host",
+        "authority",
         "headers",
         "cookies",
-        "status",
+        "status code",
         "redirect",
         "cache",
         "compression",
         "multiplexing",
-        "HTTP/2 frames",
-        "HTTP/2 frame header",
-        "HPACK",
-        "HTTP/3 streams",
-        "QPACK",
-        "HTTP caching semantics"
+        "http/1.1",
+        "http/2",
+        "http/3",
+        "http/2 frames",
+        "http/2 frame header",
+        "hpack",
+        "http/3 streams",
+        "qpack",
+        "http caching semantics",
+        "301",
+        "302",
+        "304",
+        "403",
+        "404"
       ],
       "categories": [
         "fundamentals",
@@ -30266,18 +30369,18 @@
         "Layer 7: Application",
         "protocol-comparison"
       ],
-      "summary": "Read the same HTTP semantics across text-based HTTP/1.1, framed HTTP/2 and QUIC-carried HTTP/3.",
+      "summary": "At last the browser asks for the page. A request is a few lines of text: what I want, from whom, and some notes. The answer has the same shape, with the page underneath.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Active browser profile",
-          "Configured logging destination",
-          "HTTP connection state"
-        ]
+          "F12, then Network",
+          "/var/log/nginx/access.log",
+          "%SystemDrive%\\inetpub\\logs\\LogFiles"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -30301,8 +30404,18 @@
         "web server document root"
       ],
       "keywords": [
-        "CDN",
-        "WAF",
+        "edge, origin and application processing",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "Layer 7: Application",
+        "Layer 4 where load balancing uses transport metadata",
+        "dependency map",
+        "cdn",
+        "waf",
         "reverse proxy",
         "load balancer",
         "origin",
@@ -30310,11 +30423,16 @@
         "application",
         "cache",
         "database",
-        "CDN cache key",
-        "WAF reverse proxy",
+        "cdn cache key",
+        "waf reverse proxy",
         "forwarded headers",
+        "x-forwarded-for",
         "web root",
-        "trace context",
+        "health check",
+        "502",
+        "503",
+        "504",
+        "bad gateway",
         "edge to origin"
       ],
       "categories": [
@@ -30329,19 +30447,18 @@
         "Layer 4 where load balancing uses transport metadata",
         "dependency-map"
       ],
-      "summary": "Follow a request through CDN, WAF, reverse proxy, load balancer, web server, application, cache and database components.",
+      "summary": "What looks like one website is usually a row of machines. The first one tries to answer by itself, and passes on only what it has to.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
           "/var/www/html",
           "%SystemDrive%\\inetpub\\wwwroot",
-          "Provider control plane and edge points of presence",
-          "Configured service, cache and database stores"
-        ]
+          "The S3 bucket that you chose"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -30365,21 +30482,34 @@
         "MIME sniffing"
       ],
       "keywords": [
+        "navigation commit and security boundaries",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "Layer 7: Application",
+        "trust boundaries",
         "commit",
         "redirect",
-        "MIME",
+        "mime",
         "origin",
-        "CSP",
-        "COOP",
-        "COEP",
+        "csp",
+        "coop",
+        "coep",
         "sandbox",
         "renderer",
         "site isolation",
         "browser process model",
         "navigation commit",
         "origin versus site",
-        "CSP COOP COEP",
-        "MIME sniffing"
+        "same-origin policy",
+        "csp coop coep",
+        "mime sniffing",
+        "nosniff",
+        "security headers",
+        "content security policy"
       ],
       "categories": [
         "fundamentals",
@@ -30392,18 +30522,18 @@
         "Layer 7: Application",
         "trust-boundaries"
       ],
-      "summary": "See how the browser accepts a response, chooses a renderer, commits a document and enforces origin and process boundaries.",
+      "summary": "The first lines of the answer have arrived. Before it draws anything, the browser decides what this is, whether to show it, and which process should run it.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Navigation controller and renderer state",
-          "Enterprise policy plus HTTP response headers",
-          "In-memory history with profile-backed records"
-        ]
+          "F12, then Console",
+          "chrome://process-internals",
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\JavaScriptBlockedForUrls"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -30427,22 +30557,34 @@
         "layout paint composite"
       ],
       "keywords": [
-        "HTML parser",
-        "DOM",
-        "CSSOM",
-        "JavaScript",
+        "browser rendering pipeline",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "kernel",
+        "hardware",
+        "render pipeline",
+        "html parser",
+        "dom",
+        "cssom",
+        "javascript",
         "layout",
+        "reflow",
         "paint",
         "raster",
         "composite",
-        "GPU",
+        "gpu",
         "event loop",
         "browser event loop",
         "tasks and microtasks",
         "critical rendering path",
-        "DOM CSSOM",
+        "dom cssom",
         "layout paint raster composite",
-        "GPU compositor"
+        "gpu compositor",
+        "preload scanner",
+        "defer",
+        "async",
+        "long task"
       ],
       "categories": [
         "fundamentals",
@@ -30453,18 +30595,18 @@
         "hardware",
         "render-pipeline"
       ],
-      "summary": "Turn streamed HTML, CSS, scripts and images into layout, paint records, rasterised tiles and composed pixels.",
+      "summary": "What arrived is only text. The browser turns it into boxes, works out where each one goes, and colours them in, many times a second while you scroll.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Sandboxed renderer memory",
-          "Process memory and GPU resources",
-          "HTTP cache where eligible"
-        ]
+          "F12, then Performance",
+          "F12, then Elements",
+          "chrome://gpu"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },
@@ -30488,21 +30630,33 @@
         "website not loading investigation"
       ],
       "keywords": [
-        "DevTools",
-        "HAR",
-        "DNS logs",
+        "evidence and troubleshooting",
+        "From URL to Pixels",
+        "browser request",
+        "user process",
+        "service",
+        "kernel",
+        "network device",
+        "All observed layers",
+        "evidence map",
+        "devtools",
+        "har",
+        "dns logs",
         "packet capture",
         "proxy logs",
         "firewall",
-        "CDN",
-        "WAF",
-        "trace ID",
-        "HAR evidence",
+        "cdn",
+        "waf",
+        "trace id",
+        "har evidence",
         "browser network timing",
+        "ttfb",
         "five tuple",
-        "NAT correlation",
+        "nat correlation",
         "clock skew",
-        "first divergent state"
+        "first divergent state",
+        "netlog",
+        "website not loading"
       ],
       "categories": [
         "fundamentals",
@@ -30515,19 +30669,18 @@
         "All observed layers",
         "evidence-map"
       ],
-      "summary": "Correlate browser, endpoint, DNS, network, proxy, edge and application records to find the stage that diverged.",
+      "summary": "One visit leaves a line in several logs, and no log has the whole story. Put side by side, in order of time, they show how far the visit got.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [],
-        "attackIds": [],
         "ports": [],
         "filenames": [],
+        "attackIds": [],
         "paths": [
-          "Network, Security, Application and Performance panels",
-          "DNS, proxy, firewall, CDN, WAF and SIEM platforms",
-          "Resolver cache, routes, neighbours and sockets",
-          "Access logs, structured application logs and distributed traces"
-        ]
+          "chrome://net-export",
+          "Microsoft-Windows-DNS-Client/Operational",
+          "pktmon start --capture"
+        ],
+        "implementations": []
       },
       "shard": "fundamentals"
     },

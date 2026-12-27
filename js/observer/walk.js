@@ -1,7 +1,8 @@
 /*
  * The drawings on an Observer page. The walk-through (attacks and services):
  * who takes part, an arrow for each step, and what that step leaves in the
- * logs. The inside of a file (artefacts): a sample whose parts can be opened
+ * logs. On a fundamentals page a step can say where to see it for yourself
+ * instead, or lead to a page of its own (openPage). The inside of a file (artefacts): a sample whose parts can be opened
  * one by one, and the record left when somebody reads it. They are made of
  * buttons, so they work with a keyboard and read in order. Everything is built
  * from observer/content/.
@@ -74,8 +75,8 @@ const renderLog = ({ record, phrase, fields }, place, then, wrong) => {
   return box;
 };
 
-export function renderWalk({ places, steps }) {
-  const root = el("div", "walk");
+export function renderWalk({ places, steps }, openPage) {
+  const root = el("div", steps.length > 8 ? "walk is-long" : "walk");
   root.style.setProperty("--places", places.length);
   const stage = el("div", "walk-stage");
   const head = el("ol", "walk-places");
@@ -132,6 +133,8 @@ export function renderWalk({ places, steps }) {
       parts.push(tries);
     }
     if (step.log) parts.push(el("p", "walk-leaves", "What it leaves behind"), renderLog(step.log, places[step.log.at].name, step.then, wrong));
+    else if (step.see) parts.push(el("p", "walk-leaves", "See it for yourself"), el("p", "walk-quiet", step.see));
+    else if (step.page) parts.push(openPage(step.page));
     else parts.push(el("p", "walk-leaves", "What it leaves behind: nothing"), el("p", "walk-quiet", wrong && step.odd ? step.odd : step.quiet));
     now.replaceChildren(...parts);
     back.disabled = index === 0;

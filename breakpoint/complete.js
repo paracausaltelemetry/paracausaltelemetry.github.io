@@ -104,6 +104,7 @@ const PYTHON = {
     dataclasses: classes that mostly hold data
     sqlite3: a small database
     textwrap: wrap and indent text
+    bisect: find a place in a sorted list fast
     time: the clock, and waiting`)
 };
 // What comes after a dot. The key is what the test tries it on.
