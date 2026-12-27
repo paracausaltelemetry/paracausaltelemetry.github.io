@@ -528,6 +528,10 @@ body.light-mode .observer-option:hover {
   line-height: 1.6;
 }
 
+/* A long path or registry key breaks where it has to, on a phone. */
+.observer-card-section > p,
+.observer-triage li { overflow-wrap: anywhere; }
+
 /* Examples / code */
 .observer-examples {
   display: grid;
@@ -1032,7 +1036,12 @@ body.light-mode .observer-chip {
 .walk-log .is-telling { border-left-color: var(--accent-blue); background: color-mix(in srgb, var(--accent-blue) 9%, transparent); }
 .walk-log .is-telling dd:not(.walk-why) { font-weight: 700; }
 .walk-log .walk-why { font-family: var(--font-body); }
+.walk-log .walk-means { color: var(--muted); }
+.walk-means strong { color: var(--text); }
+.walk-fields .walk-log { margin-top: 0; }
+.walk-fields dl > div { padding-block: .45rem; }
 .walk .walk-then { padding: .55rem .8rem .7rem; border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.5; }
+.walk .walk-log-head + .walk-then { border-top: 0; }
 .walk-tries { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .8rem !important; font: .84rem/1.5 var(--font-mono); color: var(--muted); }
 .walk-tries li { text-decoration: line-through; }
 .walk-tries .is-it { color: var(--accent-blue); font-weight: 700; text-decoration: none; }
@@ -1041,6 +1050,7 @@ body.light-mode .observer-chip {
   .walk-log dl > div { grid-template: auto 1fr / 10.5rem minmax(0, 1fr); }
   .walk-log dt { grid-row: 1 / span 2; }
   .walk-log .walk-why { grid-column: 2; }
+  .walk-fields .walk-log dl > div { grid-template-columns: 13rem minmax(0, 1fr); }
 }
 @container (min-width: 46rem) {
   .walk-stage { float: left; width: 54%; padding-right: 1.8rem; }

@@ -2,9 +2,9 @@
  * The drawings on an Observer page. The walk-through (attacks and services):
  * who takes part, an arrow for each step, and what that step leaves in the
  * logs. The inside of a file (artefacts): a sample whose parts can be opened
- * one by one, and the record left when somebody reads it. They are made of
- * buttons, so they work with a keyboard and read in order. Everything is built
- * from observer/content/.
+ * one by one, and the record left when somebody reads it. An event: the record
+ * itself, field by field. They are made of buttons, so they work with a
+ * keyboard and read in order. Everything is built from observer/content/.
  */
 
 const el = (tag, className, text) => {
@@ -40,11 +40,11 @@ const button = (className, text, onClick) => {
 };
 
 // Two views of the same records: an ordinary day, and the day somebody else is using it.
-const renderSwitch = (onChange) => {
+const renderSwitch = (onChange, labels = ["A normal day", "Something is wrong"]) => {
   const box = el("div", "walk-switch");
   box.setAttribute("role", "group");
   box.setAttribute("aria-label", "Which records to show");
-  const sides = ["A normal day", "Something is wrong"].map((label, side) => button("walk-side", label, () => set(side)));
+  const sides = labels.map((label, side) => button("walk-side", label, () => set(side)));
   const set = (side) => {
     sides.forEach((node, place) => node.setAttribute("aria-pressed", String(place === side)));
     onChange(side === 1);
@@ -58,7 +58,7 @@ const renderLog = ({ record, phrase, fields }, place, then, wrong) => {
   const box = el("div", "walk-log");
   box.append(el("p", "walk-log-head", `${record}, ${phrase || `on the ${inside(place)}`}`));
   const list = el("dl");
-  for (const { name, value, odd, why } of fields) {
+  for (const { name, value, odd, note, why } of fields) {
     // A value with two sides only gives itself away on the wrong one.
     const telling = why && (!odd || wrong);
     const row = el("div", telling ? "is-telling" : "");
@@ -66,10 +66,15 @@ const renderLog = ({ record, phrase, fields }, place, then, wrong) => {
     const term = el("dt");
     name.split(/(?<=\.)/).forEach((part, index) => term.append(...(index ? [el("wbr"), part] : [part])));
     row.append(term, el("dd", null, wrong && odd ? odd : value));
-    if (telling) row.append(el("dd", "walk-why", why));
+    // On an event page every field says what it means, whichever side is showing.
+    if (note) {
+      const means = el("dd", "walk-why walk-means", note);
+      if (telling) means.append(" ", el("strong", null, why));
+      row.append(means);
+    } else if (telling) row.append(el("dd", "walk-why", why));
     list.append(row);
   }
-  box.append(list);
+  if (fields.length) box.append(list);
   if (then) box.append(el("p", "walk-then", then));
   return box;
 };
@@ -194,6 +199,17 @@ export function renderOpened(opened) {
   now.setAttribute("aria-live", "polite");
   const show = (wrong) => now.replaceChildren(renderLog(opened, "", opened.then, wrong));
   root.append(renderSwitch(show), now);
+  show(false);
+  return root;
+}
+
+export function renderRecord(record) {
+  const root = el("div", "walk walk-fields");
+  const now = el("div", "walk-record");
+  now.setAttribute("aria-live", "polite");
+  const show = (wrong) => now.replaceChildren(renderLog(record, "", record.then, wrong));
+  if (record.fields.some((field) => field.odd)) root.append(renderSwitch(show, ["Normal", "Suspicious"]));
+  root.append(now);
   show(false);
   return root;
 }

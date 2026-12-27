@@ -92,7 +92,15 @@
           },
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
+          },
+          {
+            "id": "evt-4876",
+            "title": "4876: A backup of the certificate authority was started"
+          },
+          {
+            "id": "evt-5058",
+            "title": "5058 / 5059 / 5061: A private key was used, copied or deleted"
           }
         ],
         "learn": [
@@ -123,6 +131,8 @@
       "related": [
         "evt-4688",
         "evt-4768",
+        "evt-4876",
+        "evt-5058",
         "ref-windows-windows-event-logs-and-audit-policy",
         "attack-ad-cs-certificate-abuse",
         "service-active-directory-certificate-services",
@@ -3577,6 +3587,10 @@
           {
             "id": "sysmon-1",
             "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "evt-dpapi-16385",
+            "title": "DPAPI 16385: A program unlocked protected data"
           }
         ],
         "artefacts": [
@@ -3599,6 +3613,7 @@
       "related": [
         "ref-windows-windows-event-logs-and-audit-policy",
         "sysmon-1",
+        "evt-dpapi-16385",
         "artefact-browser-password-databases",
         "artefact-windows-credential-manager-and-vault",
         "attack-browser-credential-and-session-theft"
@@ -5155,11 +5170,11 @@
         "events": [
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
           },
           {
             "id": "sysmon-10",
@@ -7305,6 +7320,10 @@
           {
             "id": "evt-4688",
             "title": "4688: A new process has been created"
+          },
+          {
+            "id": "evt-esent-325",
+            "title": "ESENT 325 / 326 / 327: A database was made, opened or closed"
           }
         ],
         "learn": [
@@ -7340,6 +7359,7 @@
       },
       "related": [
         "evt-4688",
+        "evt-esent-325",
         "ref-windows-windows-event-logs-and-audit-policy",
         "attack-ntdsdit-theft",
         "attack-dcsync",
@@ -9631,7 +9651,7 @@
         "events": [
           {
             "id": "rdp-1149",
-            "title": "RDP 1149 / 21 / 25: Remote Desktop session events"
+            "title": "RDP 1149 / 261: Somebody connected to Remote Desktop"
           },
           {
             "id": "evt-4648",
@@ -13294,6 +13314,14 @@
           {
             "id": "evt-4688",
             "title": "4688: A new process has been created"
+          },
+          {
+            "id": "evt-5379",
+            "title": "5379 / 5381: Saved passwords were read"
+          },
+          {
+            "id": "evt-5376",
+            "title": "5376 / 5377: Saved passwords were backed up or restored"
           }
         ],
         "learn": [
@@ -13321,6 +13349,8 @@
       },
       "related": [
         "evt-4688",
+        "evt-5379",
+        "evt-5376",
         "ref-windows-windows-event-logs-and-audit-policy",
         "artefact-dpapi-master-keys-and-credential-blobs",
         "artefact-saved-rdp-credentials",

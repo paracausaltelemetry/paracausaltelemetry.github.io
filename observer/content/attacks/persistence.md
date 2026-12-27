@@ -57,7 +57,7 @@ All of it in one window | Autoruns, with "Hide Microsoft Entries" ticked | Windo
 
 ## startup-folder-persistence
 attack: T1547.001
-events: sysmon-13, sysmon-1
+events: sysmon-13, sysmon-1, sysmon-11
 links: attack-registry-run-key-persistence
 source: MITRE ATT&CK, Registry Run Keys / Startup Folder | https://attack.mitre.org/techniques/T1547/001/
 source: Microsoft, Autoruns | https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns
@@ -108,7 +108,7 @@ The folder for everyone | %PROGRAMDATA%\Microsoft\Windows\Start Menu\Programs\St
 ## scheduled-task-persistence
 attack: T1053.005
 tools: schtasks
-events: evt-4698, sysmon-1
+events: evt-4698, sysmon-1, evt-4699, evt-task-106
 links: attack-registry-run-key-persistence, attack-group-policy-abuse
 source: MITRE ATT&CK, Scheduled Task | https://attack.mitre.org/techniques/T1053/005/
 source: Microsoft, event 4698 | https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4698
@@ -554,7 +554,7 @@ Files that were changed | dpkg --verify libpam-modules | Linux | command | On Re
 
 ## web-shell
 attack: T1505.003
-events: evt-4688, sysmon-1
+events: evt-4688, sysmon-1, evt-app-1000
 links: service-http, attack-os-command-injection, attack-file-inclusion
 source: Microsoft, web shell attacks | https://www.microsoft.com/en-us/security/blog/2021/02/11/web-shell-attacks-continue-to-rise/
 source: MITRE ATT&CK, Web Shell | https://attack.mitre.org/techniques/T1505/003/
@@ -612,7 +612,7 @@ Website files | /var/www | Linux | path | Search for exec, system, eval and base
 ## bootkit
 attack: T1542.003
 tools: BlackLotus
-events: sysmon-3, sysmon-13, def-5001
+events: sysmon-3, sysmon-13, def-5001, sysmon-6, evt-3077, evt-4826, evt-5038
 links: attack-evil-maid, attack-log-clearing-and-defence-impairment
 source: Microsoft, investigating BlackLotus | https://www.microsoft.com/en-us/security/blog/2023/04/11/guidance-for-investigating-attacks-using-cve-2022-21894-the-blacklotus-campaign/
 source: Microsoft, how Windows protects its start-up | https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/secure-the-windows-10-boot-process

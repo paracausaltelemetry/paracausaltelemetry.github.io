@@ -82,10 +82,48 @@ def switch(browser: Browser, width: int, height: int) -> None:
     page.context.close()
 
 
+def record(browser: Browser, width: int, height: int) -> None:
+    page = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce").new_page()
+    problems: list[str] = []
+    page.on("pageerror", lambda error: problems.append(str(error)))
+
+    # An event shows its record field by field, and what changes when it is suspicious.
+    page.goto(f"{BASE}/observer/?id=evt-4688", wait_until="load")
+    normal, suspicious = page.get_by_role("button", name="Normal"), page.get_by_role("button", name="Suspicious")
+    expect(normal).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".walk-log-head")).to_contain_text("event 4688")
+    expect(page.locator(".walk-log .is-telling")).to_have_count(0)
+    suspicious.click()
+    expect(suspicious).to_be_focused()
+    expect(suspicious).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".walk-log")).to_contain_text("powershell.exe")
+    expect(page.locator(".walk-log .is-telling").first).to_be_visible()
+    normal.click()
+    expect(page.locator(".walk-log .is-telling")).to_have_count(0)
+
+    # Where nothing would look different there is no switch, and an empty record says so.
+    page.goto(f"{BASE}/observer/?id=evt-1100", wait_until="load")
+    expect(page.locator(".walk-then")).to_contain_text("nothing in it but the time")
+    expect(page.locator(".walk-side")).to_have_count(0)
+    expect(page.locator(".walk-log dl")).to_have_count(0)
+
+    # A long path or registry key in the text stays inside the page.
+    for event in ("sysmon-4", "evt-4699"):
+        page.goto(f"{BASE}/observer/?id={event}", wait_until="load")
+        card = page.locator(".observer-card").bounding_box()
+        for text in page.locator(".observer-card-section > p, .observer-triage li").all():
+            box = text.bounding_box()
+            assert box["x"] + box["width"] <= card["x"] + card["width"], (width, event, "text runs out of the card", box, card)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, event, "the page scrolls sideways")
+    assert problems == [], (width, problems)
+    page.context.close()
+
+
 with sync_playwright() as playwright:
     chromium = playwright.chromium.launch()
     for size in ((1366, 900), (390, 844)):
         walk(chromium, *size)
         switch(chromium, *size)
+        record(chromium, *size)
     chromium.close()
-print("observer: walk and switch ok")
+print("observer: walk, switch and record ok")

@@ -6,7 +6,7 @@ reviewed: 2026-12-24
 ports: 1433, 1434
 also: MSSQL, SQL Server, TDS, xp_cmdshell, sa account, linked server
 attack: T1505.001, T1110, T1213.006, T1190
-events: ref-windows-windows-event-logs-and-audit-policy, sysmon-1, evt-4688
+events: ref-windows-windows-event-logs-and-audit-policy, sysmon-1, evt-4688, evt-sql-18456
 links: attack-sql-injection, attack-brute-force-and-password-guessing, attack-kerberoasting, artefact-database-backups-and-dumps
 source: Microsoft, securing SQL Server | https://learn.microsoft.com/en-us/sql/relational-databases/security/securing-sql-server
 source: Microsoft, xp_cmdshell | https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/xp-cmdshell-transact-sql

@@ -224,7 +224,7 @@ On your own computer | ipconfig /all | Windows | command | Shows the server that
 ports: 123
 also: Network Time Protocol, chrony, w32time, NTS, monlist
 attack: T1124, T1498.002
-events: ref-network-telemetry-zeek
+events: ref-network-telemetry-zeek, evt-4616
 links: service-kerberos, service-syslog
 source: RFC 5905, NTP version 4 | https://www.rfc-editor.org/rfc/rfc5905
 source: RFC 8915, protected time | https://www.rfc-editor.org/rfc/rfc8915

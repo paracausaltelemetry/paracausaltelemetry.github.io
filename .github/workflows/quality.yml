@@ -49,6 +49,8 @@ jobs:
         run: node scripts/build-ports.mjs --check
       - name: Observer's attack, service and artefact pages match their source
         run: node scripts/build-observer-pages.mjs --check
+      - name: Observer's event pages match their source
+        run: node scripts/build-observer-events.mjs --check
       - name: Observer search index is current
         run: node scripts/build-observer-index.mjs --check
       - name: Watchfloor's list of pages is current

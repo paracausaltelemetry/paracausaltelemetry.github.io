@@ -14,21 +14,26 @@
       ],
       "title": "4624: An account was successfully logged on",
       "aliases": [
-        "Successful Logon",
-        "Account Logon Success"
-      ],
-      "keywords": [
-        "logon",
+        "Event 4624",
+        "successful logon",
         "sign in",
         "logon type",
-        "successful login",
         "who logged in",
-        "session start"
+        "session start",
+        "account logon success"
+      ],
+      "keywords": [
+        "successful logon",
+        "sign in",
+        "logon type",
+        "who logged in",
+        "session start",
+        "account logon success"
       ],
       "categories": [
         "authentication"
       ],
-      "summary": "Records every successful logon and, crucially, the LogonType that tells you whether it was someone at the keyboard, a network share, a service, or an RDP session.",
+      "summary": "Somebody, or something, signed in to this computer and a session was opened for them. It is written on the computer that was reached, not the one they came from.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -56,32 +61,38 @@
       ],
       "title": "4625: An account failed to log on",
       "aliases": [
-        "Failed Logon",
-        "Failed Logons",
-        "Logon Failure",
-        "Bad Password"
-      ],
-      "keywords": [
+        "Event 4625",
+        "failed logon",
         "failed login",
-        "failed logons",
+        "bad password",
+        "wrong password",
+        "logon failure",
         "brute force",
         "password spray",
+        "failed logons"
+      ],
+      "keywords": [
+        "failed logon",
+        "failed login",
+        "bad password",
         "wrong password",
-        "account locked",
-        "invalid credentials",
-        "logon failure"
+        "logon failure",
+        "brute force",
+        "password spray",
+        "failed logons"
       ],
       "categories": [
         "authentication"
       ],
-      "summary": "A logon attempt was rejected. The SubStatus code is the key field, it distinguishes a fat-fingered password from a disabled account or a locked-out user.",
+      "summary": "A sign-in to this computer was refused. SubStatus says why.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "4625"
         ],
         "attackIds": [
-          "T1110"
+          "T1110.001",
+          "T1110.003"
         ],
         "ports": [],
         "filenames": []
@@ -102,24 +113,32 @@
       ],
       "title": "4634 / 4647: An account was logged off",
       "aliases": [
-        "Logoff",
-        "Logon Session End",
-        "User Initiated Logoff"
-      ],
-      "keywords": [
+        "Event 4634",
+        "Event 4647",
+        "User initiated logoff",
         "logoff",
         "logout",
+        "sign out",
         "session end",
-        "sign out"
+        "logon session end"
+      ],
+      "keywords": [
+        "user initiated logoff",
+        "logoff",
+        "logout",
+        "sign out",
+        "session end",
+        "logon session end"
       ],
       "categories": [
         "authentication"
       ],
-      "summary": "Marks the end of a logon session. 4647 is a user-initiated logoff; 4634 is the session teardown. Pair with 4624 by LogonId to measure how long a session lasted.",
+      "summary": "A session ended (4634), or somebody chose to sign out (4647). A person who signs out normally leaves both.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4634 / 4647"
+          "4634",
+          "4647"
         ],
         "attackIds": [],
         "ports": [],
@@ -141,29 +160,37 @@
       ],
       "title": "4648: A logon was attempted using explicit credentials",
       "aliases": [
-        "Explicit Credential Logon",
-        "RunAs",
-        "Explicit Logon"
-      ],
-      "keywords": [
-        "runas",
+        "Event 4648",
         "explicit credentials",
+        "runas",
         "alternate credentials",
         "netonly",
         "lateral movement",
-        "pass the hash"
+        "explicit credential logon",
+        "explicit logon"
+      ],
+      "keywords": [
+        "explicit credentials",
+        "runas",
+        "alternate credentials",
+        "netonly",
+        "lateral movement",
+        "explicit credential logon",
+        "explicit logon"
       ],
       "categories": [
-        "authentication"
+        "authentication",
+        "lateral-movement"
       ],
-      "summary": "Someone logged on with credentials different from their current session, runas, a scheduled task, or a tool connecting to a remote host with alternate creds.",
+      "summary": "Somebody who was already signed in used a second account's name and password to start or reach something.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "4648"
         ],
         "attackIds": [
-          "T1078"
+          "T1078",
+          "T1021"
         ],
         "ports": [],
         "filenames": []
@@ -184,25 +211,29 @@
       ],
       "title": "4672: Special privileges assigned to new logon",
       "aliases": [
-        "Privileged User Logon",
-        "Privileged Logon",
-        "Special Logon",
-        "Special Privileges Assigned"
-      ],
-      "keywords": [
-        "privileged user",
+        "Event 4672",
         "privileged logon",
         "admin logon",
         "sensitive privileges",
         "SeDebugPrivilege",
-        "elevated logon",
-        "high privilege"
+        "administrator signed in",
+        "privileged user logon",
+        "special logon"
+      ],
+      "keywords": [
+        "privileged logon",
+        "admin logon",
+        "sensitive privileges",
+        "sedebugprivilege",
+        "administrator signed in",
+        "privileged user logon",
+        "special logon"
       ],
       "categories": [
         "authentication",
         "privilege"
       ],
-      "summary": "Fires when a logon is granted one or more sensitive/administrative privileges. It is logged at logon time, before the account has necessarily done anything.",
+      "summary": "A session was opened with powerful rights, such as an administrator's. It comes in the same second as its 4624.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -230,26 +261,40 @@
       ],
       "title": "4673 / 4674: A privileged service was called",
       "aliases": [
+        "Event 4673",
+        "Event 4674",
         "Sensitive Privilege Use",
-        "Privileged Service Called"
-      ],
-      "keywords": [
+        "An operation was attempted on a privileged object",
         "privilege use",
         "SeDebugPrivilege",
-        "sensitive privilege",
-        "privileged service"
+        "SeTcbPrivilege",
+        "SeLoadDriverPrivilege",
+        "privileged service",
+        "privileged service called"
+      ],
+      "keywords": [
+        "sensitive privilege use",
+        "an operation was attempted on a privileged object",
+        "privilege use",
+        "sedebugprivilege",
+        "setcbprivilege",
+        "seloaddriverprivilege",
+        "privileged service",
+        "privileged service called"
       ],
       "categories": [
         "privilege"
       ],
-      "summary": "Records the actual use of a sensitive privilege (4673) or an operation on a privileged object (4674), as opposed to 4672 which only records assignment.",
+      "summary": "A program used, or tried to use, one of the powerful rights: to act as Windows (4673), or to work on something protected (4674).",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4673 / 4674"
+          "4673",
+          "4674"
         ],
         "attackIds": [
-          "T1003"
+          "T1134",
+          "T1068"
         ],
         "ports": [],
         "filenames": []
@@ -270,22 +315,29 @@
       ],
       "title": "4720: A user account was created",
       "aliases": [
-        "User Account Created",
-        "New Account",
-        "Account Creation"
-      ],
-      "keywords": [
-        "account created",
+        "Event 4720",
+        "user account created",
         "new user",
-        "user creation",
+        "account creation",
         "rogue account",
         "backdoor account",
-        "persistence account"
+        "net user add",
+        "new account"
+      ],
+      "keywords": [
+        "user account created",
+        "new user",
+        "account creation",
+        "rogue account",
+        "backdoor account",
+        "net user add",
+        "new account"
       ],
       "categories": [
-        "account-management"
+        "account-management",
+        "persistence"
       ],
-      "summary": "A new local or domain user account was created. On endpoints this is rare and high-signal; on domain controllers it is routine but still worth baselining.",
+      "summary": "A new user account was made, on this computer or in the domain.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -311,30 +363,40 @@
       "domains": [
         "endpoint"
       ],
-      "title": "4722 / 4725 / 4726: Account enabled, disabled, or deleted",
+      "title": "4722 / 4725 / 4726: A user account was enabled, disabled or deleted",
       "aliases": [
-        "Account Enabled",
-        "Account Disabled",
-        "Account Deleted"
+        "Event 4722",
+        "Event 4725",
+        "Event 4726",
+        "account enabled",
+        "account disabled",
+        "account deleted",
+        "reactivated account",
+        "dormant account",
+        "net user active"
       ],
       "keywords": [
         "account enabled",
         "account disabled",
         "account deleted",
         "reactivated account",
-        "dormant account"
+        "dormant account",
+        "net user active"
       ],
       "categories": [
         "account-management"
       ],
-      "summary": "Lifecycle changes to an account: 4722 enabled, 4725 disabled, 4726 deleted. Re-enabling a dormant or previously disabled account is a common attacker move.",
+      "summary": "An account was switched on (4722), switched off (4725) or removed for good (4726).",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4722 / 4725 / 4726"
+          "4722",
+          "4725",
+          "4726"
         ],
         "attackIds": [
-          "T1098"
+          "T1098",
+          "T1531"
         ],
         "ports": [],
         "filenames": []
@@ -353,33 +415,46 @@
       "domains": [
         "endpoint"
       ],
-      "title": "4728 / 4732 / 4756: Member added to a privileged group",
+      "title": "4728 / 4732 / 4756: A member was added to a security group",
       "aliases": [
-        "Group Membership Change",
-        "Added to Administrators",
-        "Added to Domain Admins",
-        "Privileged Group Add"
+        "Event 4728",
+        "Event 4732",
+        "Event 4756",
+        "A member was added to a security-enabled global group",
+        "A member was added to a security-enabled local group",
+        "A member was added to a security-enabled universal group",
+        "group membership change",
+        "added to Administrators",
+        "added to Domain Admins",
+        "net localgroup administrators add",
+        "privileged group",
+        "privileged group add"
       ],
       "keywords": [
-        "group membership",
-        "domain admins",
-        "administrators group",
-        "privilege escalation",
-        "added to group",
-        "enterprise admins"
+        "a member was added to a security-enabled global group",
+        "a member was added to a security-enabled local group",
+        "a member was added to a security-enabled universal group",
+        "group membership change",
+        "added to administrators",
+        "added to domain admins",
+        "net localgroup administrators add",
+        "privileged group",
+        "privileged group add"
       ],
       "categories": [
         "account-management",
         "privilege"
       ],
-      "summary": "An account was added to a security group. When the group is a privileged one (Administrators, Domain Admins, Enterprise Admins), this is a direct privilege-escalation signal.",
+      "summary": "Somebody was added to a group. The number says which kind: 4728 for a global group, 4732 for a local one and 4756 for a universal one. Everything else in the three is the same.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4728 / 4732 / 4756"
+          "4728",
+          "4732",
+          "4756"
         ],
         "attackIds": [
-          "T1098"
+          "T1098.007"
         ],
         "ports": [],
         "filenames": []
@@ -400,22 +475,27 @@
       ],
       "title": "4740: A user account was locked out",
       "aliases": [
-        "Account Lockout",
-        "Locked Out",
-        "Account Locked"
+        "Event 4740",
+        "account lockout",
+        "locked out",
+        "too many failures",
+        "lockout source",
+        "caller computer name",
+        "account locked"
       ],
       "keywords": [
         "account lockout",
         "locked out",
-        "lockout",
         "too many failures",
-        "brute force lockout"
+        "lockout source",
+        "caller computer name",
+        "account locked"
       ],
       "categories": [
         "authentication",
         "account-management"
       ],
-      "summary": "An account crossed the failed-logon threshold and was locked. CallerComputerName points at the machine generating the failures.",
+      "summary": "Too many wrong passwords were typed for one account, so Windows locked it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -436,37 +516,52 @@
       "kind": "event",
       "section": "operational",
       "platforms": [
-        "windows"
+        "windows",
+        "identity"
       ],
       "domains": [
-        "endpoint"
+        "endpoint",
+        "identity"
       ],
-      "title": "4768: A Kerberos TGT was requested (AS-REQ)",
+      "title": "4768: A Kerberos authentication ticket (TGT) was requested",
       "aliases": [
-        "Kerberos TGT Request",
+        "Event 4768",
+        "Event 4772",
+        "TGT request",
         "AS-REQ",
-        "TGT Requested"
+        "authentication ticket",
+        "AS-REP roasting",
+        "asreproast",
+        "pre-authentication",
+        "A Kerberos authentication ticket request failed",
+        "TGT requested",
+        "Kerberos TGT request"
       ],
       "keywords": [
-        "kerberos",
-        "tgt",
+        "tgt request",
         "as-req",
         "authentication ticket",
+        "as-rep roasting",
         "asreproast",
-        "pre-authentication"
+        "pre-authentication",
+        "a kerberos authentication ticket request failed",
+        "tgt requested",
+        "kerberos tgt request"
       ],
       "categories": [
         "authentication",
         "kerberos"
       ],
-      "summary": "A domain account requested a Kerberos ticket-granting ticket, effectively the domain logon event, recorded on the DC.",
+      "summary": "A domain account asked for the ticket it needs before anything else. It happens when somebody signs in, and again every few hours.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4768"
+          "4768",
+          "4772"
         ],
         "attackIds": [
-          "T1558"
+          "T1558.004",
+          "T1078"
         ],
         "ports": [],
         "filenames": []
@@ -480,36 +575,42 @@
       "kind": "event",
       "section": "operational",
       "platforms": [
-        "windows"
+        "windows",
+        "identity"
       ],
       "domains": [
-        "endpoint"
+        "endpoint",
+        "identity"
       ],
-      "title": "4769: A Kerberos service ticket was requested (TGS-REQ)",
+      "title": "4769: A Kerberos service ticket was requested",
       "aliases": [
-        "Kerberos Service Ticket",
+        "Event 4769",
+        "Event 4773",
+        "service ticket",
         "TGS-REQ",
-        "Service Ticket Request",
-        "Kerberoasting"
+        "Kerberoasting",
+        "SPN",
+        "service principal name",
+        "A Kerberos service ticket request failed"
       ],
       "keywords": [
-        "kerberos",
         "service ticket",
-        "tgs",
+        "tgs-req",
         "kerberoasting",
         "spn",
         "service principal name",
-        "rc4 ticket"
+        "a kerberos service ticket request failed"
       ],
       "categories": [
         "authentication",
         "kerberos"
       ],
-      "summary": "An account requested a service ticket for a specific SPN. This is the event that exposes Kerberoasting (T1558.003).",
+      "summary": "An account asked for a ticket to use one particular service, such as a file server or a database.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4769"
+          "4769",
+          "4773"
         ],
         "attackIds": [
           "T1558.003"
@@ -526,35 +627,44 @@
       "kind": "event",
       "section": "operational",
       "platforms": [
-        "windows"
+        "windows",
+        "identity"
       ],
       "domains": [
-        "endpoint"
+        "endpoint",
+        "identity"
       ],
       "title": "4771: Kerberos pre-authentication failed",
       "aliases": [
-        "Kerberos Pre-Auth Failed",
-        "Kerberos Failure"
+        "Event 4771",
+        "Kerberos failure",
+        "wrong password on a domain account",
+        "0x18",
+        "password spraying",
+        "Kerberos brute force",
+        "Kerberos pre-auth failed"
       ],
       "keywords": [
         "kerberos failure",
-        "pre-authentication failed",
-        "bad password kerberos",
+        "wrong password on a domain account",
         "0x18",
-        "kerberos brute force"
+        "password spraying",
+        "kerberos brute force",
+        "kerberos pre-auth failed"
       ],
       "categories": [
         "authentication",
         "kerberos"
       ],
-      "summary": "The DC-side record of a failed Kerberos authentication, the domain equivalent of a 4625 for password guessing against domain accounts.",
+      "summary": "Somebody gave the wrong password for a domain account, and the domain controller refused them a ticket.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "4771"
         ],
         "attackIds": [
-          "T1110"
+          "T1110.001",
+          "T1110.003"
         ],
         "ports": [],
         "filenames": []
@@ -568,35 +678,43 @@
       "kind": "event",
       "section": "operational",
       "platforms": [
-        "windows"
+        "windows",
+        "identity"
       ],
       "domains": [
-        "endpoint"
+        "endpoint",
+        "identity"
       ],
-      "title": "4776: NTLM credential validation",
+      "title": "4776: A password was checked with NTLM",
       "aliases": [
-        "NTLM Authentication",
-        "Credential Validation",
-        "NTLM Logon"
+        "Event 4776",
+        "Event 4777",
+        "The computer attempted to validate the credentials for an account",
+        "credential validation",
+        "NTLM authentication",
+        "NTLM logon",
+        "The domain controller failed to validate the credentials for an account"
       ],
       "keywords": [
-        "ntlm",
+        "the computer attempted to validate the credentials for an account",
         "credential validation",
-        "mstsc ntlm",
-        "legacy authentication",
-        "0xC000006A"
+        "ntlm authentication",
+        "ntlm logon",
+        "the domain controller failed to validate the credentials for an account"
       ],
       "categories": [
         "authentication"
       ],
-      "summary": "Records NTLM authentication attempts (success and failure). The go-to event for tracking legacy NTLM auth and NTLM-based brute force.",
+      "summary": "A password was checked with NTLM, the older method. For a domain account it is written on the domain controller, and for a local account on the computer itself.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4776"
+          "4776",
+          "4777"
         ],
         "attackIds": [
-          "T1110"
+          "T1110.003",
+          "T1550.002"
         ],
         "ports": [],
         "filenames": []
@@ -617,28 +735,38 @@
       ],
       "title": "4688: A new process has been created",
       "aliases": [
-        "Process Creation",
-        "New Process",
-        "Process Create",
-        "Command Line Logging"
+        "Event 4688",
+        "Event 4696",
+        "process creation",
+        "new process",
+        "command line",
+        "command line logging",
+        "process tree",
+        "parent process",
+        "child process",
+        "A primary token was assigned to process",
+        "process create"
       ],
       "keywords": [
         "process creation",
         "new process",
         "command line",
+        "command line logging",
         "process tree",
         "parent process",
         "child process",
-        "execution"
+        "a primary token was assigned to process",
+        "process create"
       ],
       "categories": [
         "execution"
       ],
-      "summary": "The single most useful execution event: what ran, from where, with what command line, and under which parent. Turn on command-line capture or you lose most of its value.",
+      "summary": "A program was started. The record says which, by whom, what started it, and (once you turn it on) the full command.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4688"
+          "4688",
+          "4696"
         ],
         "attackIds": [
           "T1059"
@@ -662,32 +790,45 @@
       ],
       "title": "PowerShell 4104: Script block logging",
       "aliases": [
+        "Event 4104",
+        "Event 4105",
+        "Event 4106",
         "Script Block Logging",
-        "PowerShell Logging",
-        "Scriptblock 4104"
+        "PowerShell logging",
+        "Creating Scriptblock text",
+        "encoded command",
+        "obfuscation",
+        "deobfuscated",
+        "Invoke-Expression",
+        "iex",
+        "scriptblock 4104"
       ],
       "keywords": [
-        "powershell",
         "script block logging",
-        "4104",
+        "powershell logging",
+        "creating scriptblock text",
         "encoded command",
         "obfuscation",
         "deobfuscated",
         "invoke-expression",
-        "iex"
+        "iex",
+        "scriptblock 4104"
       ],
       "categories": [
         "execution",
         "powershell"
       ],
-      "summary": "Logs the full text of every script block PowerShell runs, after deobfuscation. This is the highest-fidelity view of what PowerShell actually did.",
+      "summary": "The text of a PowerShell script, written down at the moment that it ran.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4104"
+          "4104",
+          "4105",
+          "4106"
         ],
         "attackIds": [
-          "T1059.001"
+          "T1059.001",
+          "T1027"
         ],
         "ports": [],
         "filenames": []
@@ -708,31 +849,39 @@
       ],
       "title": "7045: A new service was installed",
       "aliases": [
-        "Service Installed",
-        "New Service",
-        "Service Creation"
-      ],
-      "keywords": [
-        "service installed",
+        "Event 7045",
+        "A service was installed in the system",
         "new service",
-        "7045",
+        "service creation",
         "psexec",
         "service persistence",
+        "service execution",
         "lateral movement service",
-        "service execution"
+        "service installed"
+      ],
+      "keywords": [
+        "a service was installed in the system",
+        "new service",
+        "service creation",
+        "psexec",
+        "service persistence",
+        "service execution",
+        "lateral movement service",
+        "service installed"
       ],
       "categories": [
         "execution",
         "persistence"
       ],
-      "summary": "The Service Control Manager installed a new service. This lands on both persistence (services survive reboot) and lateral movement (PsExec-style remote execution creates a temporary service).",
+      "summary": "A service was added to this computer. Services start without anybody signing in, and often run with the highest rights there are.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "7045"
         ],
         "attackIds": [
-          "T1543.003"
+          "T1543.003",
+          "T1569.002"
         ],
         "ports": [],
         "filenames": []
@@ -751,29 +900,35 @@
       "domains": [
         "endpoint"
       ],
-      "title": "4697: A service was installed in the system (Security log)",
+      "title": "4697: A service was installed in the system",
       "aliases": [
-        "Service Installed Security",
-        "Audit Service Install"
+        "Event 4697",
+        "service installed",
+        "audit service install",
+        "service persistence",
+        "Security System Extension",
+        "service installed security"
       ],
       "keywords": [
         "service installed",
-        "4697",
+        "audit service install",
         "service persistence",
-        "audit service"
+        "security system extension",
+        "service installed security"
       ],
       "categories": [
         "execution",
         "persistence"
       ],
-      "summary": "The Security-log counterpart to System-log 7045. Useful when you centralise on the Security channel and want service installs in the same stream as logons.",
+      "summary": "A service was added, as in 7045, but this record is in the Security log and says who did it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "4697"
         ],
         "attackIds": [
-          "T1543.003"
+          "T1543.003",
+          "T1569.002"
         ],
         "ports": [],
         "filenames": []
@@ -794,24 +949,31 @@
       ],
       "title": "4698: A scheduled task was created",
       "aliases": [
-        "Scheduled Task Created",
-        "Task Scheduler Persistence",
-        "schtasks"
+        "Event 4698",
+        "scheduled task",
+        "schtasks",
+        "Task Scheduler persistence",
+        "task created",
+        "cron windows",
+        "at job",
+        "task persistence",
+        "scheduled task created"
       ],
       "keywords": [
         "scheduled task",
         "schtasks",
+        "task scheduler persistence",
         "task created",
-        "4698",
         "cron windows",
+        "at job",
         "task persistence",
-        "at job"
+        "scheduled task created"
       ],
       "categories": [
         "execution",
         "persistence"
       ],
-      "summary": "A scheduled task was registered. Tasks are a top-tier persistence and execution mechanism (T1053.005), they survive reboot and can run as SYSTEM.",
+      "summary": "Somebody told Windows to run a program later, or again and again. The whole task is in the record: what it runs, when, and as whom.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -837,34 +999,47 @@
       "domains": [
         "endpoint"
       ],
-      "title": "WMI-Activity 5857–5861: WMI operations and subscriptions",
+      "title": "WMI-Activity 5857 to 5861: What WMI was used for",
       "aliases": [
+        "Event 5857",
+        "Event 5858",
+        "Event 5859",
+        "Event 5860",
+        "Event 5861",
         "WMI Activity",
-        "WMI Event Subscription",
-        "WMI Operational Log"
+        "WMI event subscription",
+        "permanent event subscription",
+        "WMI persistence",
+        "consumer",
+        "filter binding",
+        "WMI Operational log"
       ],
       "keywords": [
-        "wmi",
         "wmi activity",
-        "5861",
-        "5857",
+        "wmi event subscription",
         "permanent event subscription",
         "wmi persistence",
         "consumer",
-        "filter binding"
+        "filter binding",
+        "wmi operational log"
       ],
       "categories": [
         "execution",
         "persistence"
       ],
-      "summary": "The WMI-Activity/Operational log is the main native record of WMI abuse. Event 5861 in particular captures permanent event subscriptions used for stealthy persistence.",
+      "summary": "WMI is how Windows is managed by scripts. These records say what loaded (5857), what failed (5858), and who asked to be told when something happens (5859 to 5861).",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "5857 / 5858 / 5859 / 5860 / 5861"
+          "5857",
+          "5858",
+          "5859",
+          "5860",
+          "5861"
         ],
         "attackIds": [
-          "T1546.003"
+          "T1546.003",
+          "T1047"
         ],
         "ports": [],
         "filenames": []
@@ -883,31 +1058,35 @@
       "domains": [
         "endpoint"
       ],
-      "title": "RDP 1149 / 21 / 25: Remote Desktop session events",
+      "title": "RDP 1149 / 261: Somebody connected to Remote Desktop",
       "aliases": [
-        "RDP Logon",
-        "Remote Desktop",
-        "RemoteConnectionManager 1149",
-        "LocalSessionManager 21"
+        "Event 1149",
+        "Event 261",
+        "User authentication succeeded",
+        "RemoteConnectionManager",
+        "Remote Desktop connection",
+        "terminal services",
+        "RDP logon",
+        "RemoteConnectionManager 1149"
       ],
       "keywords": [
-        "rdp",
-        "remote desktop",
-        "1149",
+        "user authentication succeeded",
+        "remoteconnectionmanager",
+        "remote desktop connection",
         "terminal services",
-        "remote interactive",
-        "lateral movement rdp",
-        "session reconnect"
+        "rdp logon",
+        "remoteconnectionmanager 1149"
       ],
       "categories": [
-        "execution",
-        "lateral-movement"
+        "lateral-movement",
+        "network"
       ],
-      "summary": "The dedicated RDP session logs. Together with Security 4624 type 10, they reconstruct who connected over RDP, from where, and when they reconnected.",
+      "summary": "Remote Desktop on this computer was contacted. 261 says that a connection arrived, and 1149 names the user and the address behind it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "1149 / 21 / 25"
+          "1149",
+          "261"
         ],
         "attackIds": [
           "T1021.001"
@@ -931,29 +1110,37 @@
       ],
       "title": "4778 / 4779: A session was reconnected / disconnected",
       "aliases": [
-        "Session Reconnect",
-        "Session Disconnect",
-        "RDP Reconnect"
-      ],
-      "keywords": [
+        "Event 4778",
+        "Event 4779",
+        "A session was reconnected to a Window Station",
+        "A session was disconnected from a Window Station",
         "session reconnect",
         "session disconnect",
-        "4778",
-        "4779",
-        "rdp session",
-        "terminal services reconnect"
+        "fast user switching",
+        "RDP reconnect"
+      ],
+      "keywords": [
+        "a session was reconnected to a window station",
+        "a session was disconnected from a window station",
+        "session reconnect",
+        "session disconnect",
+        "fast user switching",
+        "rdp reconnect"
       ],
       "categories": [
-        "lateral-movement"
+        "lateral-movement",
+        "authentication"
       ],
-      "summary": "Records reconnection (4778) and disconnection (4779) of interactive sessions, typically RDP. Disconnect-without-logoff leaves a session alive in the background.",
+      "summary": "Somebody came back to a desktop that was still open (4778), or left one open and went away (4779).",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4778 / 4779"
+          "4778",
+          "4779"
         ],
         "attackIds": [
-          "T1021.001"
+          "T1021.001",
+          "T1563.002"
         ],
         "ports": [],
         "filenames": []
@@ -1236,26 +1423,28 @@
       ],
       "title": "1102: The audit log was cleared",
       "aliases": [
+        "Event 1102",
         "Security Log Cleared",
         "Cleared Logs",
         "Audit Log Cleared",
         "Log Wipe",
-        "T1070.001"
+        "T1070.001",
+        "wevtutil",
+        "Clear-EventLog"
       ],
       "keywords": [
+        "security log cleared",
         "cleared logs",
-        "log cleared",
-        "1102",
-        "anti-forensics",
-        "clear event log",
-        "wevtutil cl",
-        "log tampering",
-        "defense evasion"
+        "audit log cleared",
+        "log wipe",
+        "t1070.001",
+        "wevtutil",
+        "clear-eventlog"
       ],
       "categories": [
         "defense-evasion"
       ],
-      "summary": "The Security event log was cleared. Because Windows always logs this action (even as the log is wiped), 1102 is a near-guaranteed anti-forensics indicator.",
+      "summary": "Somebody emptied the Security log. This is the first record in the new, empty one.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -1283,24 +1472,26 @@
       ],
       "title": "104: An event log was cleared (non-Security logs)",
       "aliases": [
+        "Event 104",
         "Log Cleared 104",
         "System Log Cleared",
         "Application Log Cleared",
-        "T1070.001"
+        "PowerShell log cleared",
+        "T1070.001",
+        "log file was cleared"
       ],
       "keywords": [
-        "cleared logs",
-        "104",
-        "log cleared",
-        "wevtutil",
-        "clear-eventlog",
-        "anti-forensics",
-        "defense evasion"
+        "log cleared 104",
+        "system log cleared",
+        "application log cleared",
+        "powershell log cleared",
+        "t1070.001",
+        "log file was cleared"
       ],
       "categories": [
         "defense-evasion"
       ],
-      "summary": "The 104 counterpart to 1102 for logs other than Security. Attackers clear System, PowerShell, and Sysmon logs to erase execution and service-install evidence.",
+      "summary": "A log other than Security was emptied: System, Application, PowerShell or any of the hundreds of smaller ones. The record is always in System.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -1328,26 +1519,34 @@
       ],
       "title": "4719: System audit policy was changed",
       "aliases": [
+        "Event 4719",
+        "Event 4902",
+        "Event 4912",
         "Audit Policy Changed",
         "Audit Policy Tampering",
-        "T1562.002"
+        "T1562.002",
+        "auditpol",
+        "Per User Audit Policy was changed",
+        "audit subcategory disabled"
       ],
       "keywords": [
-        "audit policy",
-        "4719",
+        "audit policy changed",
+        "audit policy tampering",
+        "t1562.002",
         "auditpol",
-        "disable auditing",
-        "defense evasion",
-        "logging disabled"
+        "per user audit policy was changed",
+        "audit subcategory disabled"
       ],
       "categories": [
         "defense-evasion"
       ],
-      "summary": "The audit policy was modified. Attackers disable specific auditing subcategories to go dark before acting, and the disable itself is logged here.",
+      "summary": "Somebody changed what this computer writes down. It is quieter than emptying a log: the log is still there, and goes on filling, without the part that matters.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4719"
+          "4719",
+          "4902",
+          "4912"
         ],
         "attackIds": [
           "T1685.001"
@@ -1371,30 +1570,33 @@
       ],
       "title": "4657: A registry value was modified",
       "aliases": [
-        "Registry Modified",
-        "Registry Auditing",
-        "Audit Registry"
-      ],
-      "keywords": [
+        "Event 4657",
         "registry modified",
-        "4657",
         "audit registry",
         "registry change",
         "value set",
-        "persistence detection"
+        "registry auditing"
+      ],
+      "keywords": [
+        "registry modified",
+        "audit registry",
+        "registry change",
+        "value set",
+        "registry auditing"
       ],
       "categories": [
         "defense-evasion",
         "persistence"
       ],
-      "summary": "A native way to watch specific registry keys change without Sysmon. Because it needs a SACL and is noisy, you enable it only on high-value keys.",
+      "summary": "A value was changed in a part of the registry that you chose to watch. It has the old value and the new one, side by side.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "4657"
         ],
         "attackIds": [
-          "T1112"
+          "T1112",
+          "T1547.001"
         ],
         "ports": [],
         "filenames": []
@@ -1413,34 +1615,60 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Defender 5001 / 5007 / 1116 / 1117: Microsoft Defender events",
+      "title": "Defender 5001 / 5007 / 5013: Protection was switched off or changed",
       "aliases": [
+        "Event 5001",
+        "Event 5000",
+        "Event 5004",
+        "Event 5007",
+        "Event 5008",
+        "Event 5010",
+        "Event 5012",
+        "Event 5013",
+        "Event 2001",
+        "Event 3002",
+        "Event 1013",
         "Defender Disabled",
         "Antivirus Disabled",
-        "Defender Detection",
         "Windows Defender Events",
-        "T1562.001"
+        "T1562.001",
+        "Tamper Protection",
+        "Defender exclusion",
+        "real-time protection disabled",
+        "exclusion added",
+        "Set-MpPreference",
+        "Add-MpPreference"
       ],
       "keywords": [
-        "defender",
+        "defender disabled",
         "antivirus disabled",
-        "5001",
-        "5007",
-        "1116",
-        "1117",
-        "real-time protection",
-        "tamper",
-        "malware detected",
-        "defense evasion"
+        "windows defender events",
+        "t1562.001",
+        "tamper protection",
+        "defender exclusion",
+        "real-time protection disabled",
+        "exclusion added",
+        "set-mppreference",
+        "add-mppreference"
       ],
       "categories": [
         "defense-evasion"
       ],
-      "summary": "The Defender operational events that reveal both real detections (1116/1117) and tampering (5001 disable, 5007 config/exclusion changes).",
+      "summary": "Real-time protection was turned off (5001), a setting was changed (5007), or somebody tried and Tamper Protection stopped them (5013).",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "5001 / 5007 / 1116 / 1117"
+          "5001",
+          "5000",
+          "5004",
+          "5007",
+          "5008",
+          "5010",
+          "5012",
+          "5013",
+          "2001",
+          "3002",
+          "1013"
         ],
         "attackIds": [
           "T1685"
@@ -1464,24 +1692,30 @@
       ],
       "title": "Sysmon 1: Process creation",
       "aliases": [
+        "Sysmon 1",
+        "Sysmon event 1",
         "Sysmon Process Create",
-        "Sysmon EventID 1"
+        "Sysmon EventID 1",
+        "process tree",
+        "parent process",
+        "OriginalFileName",
+        "command line",
+        "hashes"
       ],
       "keywords": [
-        "sysmon",
-        "process creation",
-        "sysmon 1",
-        "hashes",
+        "sysmon process create",
+        "sysmon eventid 1",
+        "process tree",
         "parent process",
-        "command line",
         "originalfilename",
-        "execution"
+        "command line",
+        "hashes"
       ],
       "categories": [
-        "execution",
-        "sysmon"
+        "sysmon",
+        "execution"
       ],
-      "summary": "Sysmon's process-creation event, the richest native execution telemetry available, with hashes, full parent/child command lines, and the binary's original filename.",
+      "summary": "A program was started. It is 4688 with the gaps filled in: the whole command, the command of whatever started it, and a fingerprint of the file.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -1502,32 +1736,35 @@
       "kind": "sysmon",
       "section": "operational",
       "platforms": [
-        "windows"
+        "windows",
+        "network"
       ],
       "domains": [
-        "endpoint"
+        "endpoint",
+        "network"
       ],
       "title": "Sysmon 3: Network connection",
       "aliases": [
+        "Sysmon 3",
+        "Sysmon event 3",
         "Sysmon Network Connection",
-        "Sysmon EventID 3"
+        "Sysmon EventID 3",
+        "NetworkConnect",
+        "outbound connection",
+        "beaconing"
       ],
       "keywords": [
-        "sysmon",
-        "network connection",
-        "sysmon 3",
-        "c2",
-        "beaconing",
+        "sysmon network connection",
+        "sysmon eventid 3",
+        "networkconnect",
         "outbound connection",
-        "destination ip",
-        "command and control"
+        "beaconing"
       ],
       "categories": [
-        "execution",
         "sysmon",
-        "network"
+        "command-and-control"
       ],
-      "summary": "Maps processes to their network connections. The key event for tying an outbound C2 connection back to the exact process that made it.",
+      "summary": "A program made or received a connection, with the program, both addresses and both ports.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -1555,33 +1792,38 @@
       ],
       "title": "Sysmon 10: Process access (LSASS)",
       "aliases": [
+        "Sysmon 10",
+        "Sysmon event 10",
         "Sysmon Process Access",
         "Sysmon EventID 10",
-        "LSASS Access"
+        "LSASS Access",
+        "GrantedAccess",
+        "CallTrace",
+        "credential dumping",
+        "mimikatz"
       ],
       "keywords": [
-        "sysmon",
-        "process access",
-        "sysmon 10",
-        "lsass",
+        "sysmon process access",
+        "sysmon eventid 10",
+        "lsass access",
+        "grantedaccess",
+        "calltrace",
         "credential dumping",
-        "mimikatz",
-        "granted access",
-        "0x1010",
-        "0x1410"
+        "mimikatz"
       ],
       "categories": [
-        "credential-access",
-        "sysmon"
+        "sysmon",
+        "credential-access"
       ],
-      "summary": "Records one process opening a handle to another. Scoped to LSASS, it is the premier detection for credential dumping (T1003.001).",
+      "summary": "One program opened another, and this says what it asked to be allowed to do there.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "10"
         ],
         "attackIds": [
-          "T1003.001"
+          "T1003.001",
+          "T1055"
         ],
         "ports": [],
         "filenames": []
@@ -1600,36 +1842,47 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Sysmon 11 / 12 / 13 / 14: File and registry events",
+      "title": "Sysmon 12 / 13 / 14: The registry was changed",
       "aliases": [
+        "Sysmon 13",
+        "Sysmon event 13",
+        "Sysmon 12",
+        "Sysmon event 12",
+        "Sysmon 14",
+        "Sysmon event 14",
         "Sysmon Registry",
-        "Sysmon File Create",
         "Sysmon EventID 13",
-        "Registry Value Set"
+        "Registry Value Set",
+        "RegistryEvent",
+        "registry key created",
+        "registry key deleted",
+        "registry rename"
       ],
       "keywords": [
-        "sysmon",
-        "registry",
-        "sysmon 13",
-        "file create",
-        "sysmon 11",
+        "sysmon registry",
+        "sysmon eventid 13",
         "registry value set",
-        "persistence detection",
-        "run key monitoring"
+        "registryevent",
+        "registry key created",
+        "registry key deleted",
+        "registry rename"
       ],
       "categories": [
-        "persistence",
         "sysmon",
-        "registry"
+        "persistence",
+        "defense-evasion"
       ],
-      "summary": "Sysmon's file- and registry-monitoring family. Event 13 (registry value set) is the low-friction way to watch autostart keys and catch persistence as it is written.",
+      "summary": "A registry key was made or deleted (12), a value was set (13), or one of them was renamed (14).",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "11 / 12 / 13 / 14"
+          "13",
+          "12",
+          "14"
         ],
         "attackIds": [
-          "T1547.001"
+          "T1547.001",
+          "T1112"
         ],
         "ports": [],
         "filenames": []
@@ -1643,33 +1896,37 @@
       "kind": "sysmon",
       "section": "operational",
       "platforms": [
-        "windows"
+        "windows",
+        "network"
       ],
       "domains": [
-        "endpoint"
+        "endpoint",
+        "network"
       ],
       "title": "Sysmon 22: DNS query",
       "aliases": [
+        "Sysmon 22",
+        "Sysmon event 22",
         "Sysmon DNS",
         "Sysmon EventID 22",
-        "DNS Query Logging"
+        "DNS Query Logging",
+        "DnsQuery",
+        "name lookup",
+        "QueryName"
       ],
       "keywords": [
-        "sysmon",
-        "dns",
-        "sysmon 22",
-        "dns query",
-        "domain resolution",
-        "dns tunneling",
-        "c2 domain",
-        "beaconing"
+        "sysmon dns",
+        "sysmon eventid 22",
+        "dns query logging",
+        "dnsquery",
+        "name lookup",
+        "queryname"
       ],
       "categories": [
-        "execution",
         "sysmon",
-        "network"
+        "command-and-control"
       ],
-      "summary": "Attributes DNS lookups to the process that made them, filling the gap where network logs show the resolver but not the originating process.",
+      "summary": "A program looked up a name, such as www.example.com. You get the name, the answer and the program.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -1697,29 +1954,41 @@
       ],
       "title": "Sysmon 19 / 20 / 21: WMI event monitoring",
       "aliases": [
+        "Sysmon 19",
+        "Sysmon event 19",
+        "Sysmon 20",
+        "Sysmon event 20",
+        "Sysmon 21",
+        "Sysmon event 21",
         "Sysmon WMI",
         "Sysmon EventID 19",
-        "WMI Filter Consumer Binding"
+        "WMI Filter Consumer Binding",
+        "WmiEvent",
+        "WmiEventFilter",
+        "WmiEventConsumer",
+        "WmiEventConsumerToFilter"
       ],
       "keywords": [
-        "sysmon",
-        "wmi",
-        "sysmon 19",
-        "wmi filter",
-        "wmi consumer",
-        "wmi binding",
-        "wmi persistence",
-        "fileless persistence"
+        "sysmon wmi",
+        "sysmon eventid 19",
+        "wmi filter consumer binding",
+        "wmievent",
+        "wmieventfilter",
+        "wmieventconsumer",
+        "wmieventconsumertofilter"
       ],
       "categories": [
+        "sysmon",
         "persistence",
-        "sysmon"
+        "execution"
       ],
-      "summary": "Sysmon's dedicated WMI-persistence events. Together, 19/20/21 capture the trigger, action, and binding of a permanent WMI event subscription as they are created.",
+      "summary": "Somebody told WMI to do something whenever a certain thing happens. The trigger is 19, what to do is 20, and tying the two together is 21.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "19 / 20 / 21"
+          "19",
+          "20",
+          "21"
         ],
         "attackIds": [
           "T1546.003"
@@ -2116,25 +2385,30 @@
       ],
       "title": "4767: A user account was unlocked",
       "aliases": [
-        "Account Unlocked",
-        "Unlock Account"
+        "Event 4767",
+        "account unlocked",
+        "unlock account",
+        "lockout cleared",
+        "Unlock-ADAccount"
       ],
       "keywords": [
         "account unlocked",
-        "4767",
-        "unlock",
-        "lockout cleared"
+        "unlock account",
+        "lockout cleared",
+        "unlock-adaccount"
       ],
       "categories": [
         "account-management"
       ],
-      "summary": "An account that was locked out (see 4740) has been unlocked. Pairs with lockout events to show the response side of a brute-force incident.",
+      "summary": "Somebody unlocked an account that had been locked for too many wrong passwords.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "4767"
         ],
-        "attackIds": [],
+        "attackIds": [
+          "T1098"
+        ],
         "ports": [],
         "filenames": []
       },
@@ -2154,26 +2428,38 @@
       ],
       "title": "1100: The event logging service was shut down",
       "aliases": [
+        "Event 1100",
+        "Event 1101",
+        "Event 1104",
+        "Event 1105",
+        "Event 1108",
         "Event Log Service Shutdown",
         "Logging Stopped",
-        "T1562.002"
+        "T1562.002",
+        "security log is now full",
+        "Event log automatic backup",
+        "audit events have been dropped by the transport"
       ],
       "keywords": [
-        "1100",
-        "event log service",
+        "event log service shutdown",
         "logging stopped",
-        "shutdown",
-        "anti-forensics",
-        "defense evasion"
+        "t1562.002",
+        "security log is now full",
+        "event log automatic backup",
+        "audit events have been dropped by the transport"
       ],
       "categories": [
         "defense-evasion"
       ],
-      "summary": "The Windows Event Log service stopped. Expected during a clean shutdown, but a 1100 with no corresponding reboot can mean an attacker stopped logging to go dark.",
+      "summary": "The part of Windows that writes logs has stopped. From here until it starts again, nothing is recorded.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "1100"
+          "1100",
+          "1101",
+          "1104",
+          "1105",
+          "1108"
         ],
         "attackIds": [
           "T1685.001"
@@ -3372,29 +3658,35 @@
       "domains": [
         "endpoint"
       ],
-      "title": "PowerShell 4103: Module / pipeline logging",
+      "title": "PowerShell 4103: Module logging",
       "aliases": [
+        "Event 4103",
+        "Event 4100",
         "Module Logging",
-        "PowerShell Pipeline Logging",
-        "4103"
+        "PowerShell pipeline logging",
+        "pipeline execution",
+        "CommandInvocation",
+        "ParameterBinding",
+        "cmdlet logging"
       ],
       "keywords": [
-        "powershell",
         "module logging",
-        "4103",
+        "powershell pipeline logging",
         "pipeline execution",
-        "cmdlet logging",
-        "invocation"
+        "commandinvocation",
+        "parameterbinding",
+        "cmdlet logging"
       ],
       "categories": [
         "execution",
         "powershell"
       ],
-      "summary": "Module logging records pipeline execution details (cmdlets and parameters). It complements 4104 script-block logging with per-invocation context.",
+      "summary": "Each PowerShell command as it ran, with the values it was given. 4100 is the same kind of record for an error.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "4103"
+          "4103",
+          "4100"
         ],
         "attackIds": [
           "T1059.001"
@@ -3418,24 +3710,27 @@
       ],
       "title": "Sysmon 8: CreateRemoteThread",
       "aliases": [
+        "Sysmon 8",
+        "Sysmon event 8",
         "Sysmon CreateRemoteThread",
         "Sysmon EventID 8",
-        "Remote Thread Injection"
+        "Remote Thread Injection",
+        "code injection",
+        "DLL injection"
       ],
       "keywords": [
-        "sysmon",
-        "createremotethread",
-        "sysmon 8",
-        "process injection",
+        "sysmon createremotethread",
+        "sysmon eventid 8",
+        "remote thread injection",
         "code injection",
-        "dll injection",
-        "shellcode"
+        "dll injection"
       ],
       "categories": [
+        "sysmon",
         "defense-evasion",
-        "sysmon"
+        "privilege-escalation"
       ],
-      "summary": "Records cross-process thread creation, the core primitive of code injection (T1055). Attackers inject into trusted processes to hide and to steal tokens.",
+      "summary": "One program started something running inside another.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
@@ -3463,35 +3758,41 @@
       ],
       "title": "Sysmon 7: Image (DLL) loaded",
       "aliases": [
+        "Sysmon 7",
+        "Sysmon event 7",
         "Sysmon Image Loaded",
         "Sysmon EventID 7",
         "DLL Load",
         "Unsigned DLL",
-        "T1574.002"
+        "T1574.002",
+        "DLL side-loading",
+        "DLL hijacking",
+        "ImageLoad"
       ],
       "keywords": [
-        "sysmon",
-        "image loaded",
-        "sysmon 7",
-        "dll",
-        "dll hijack",
-        "side-loading",
+        "sysmon image loaded",
+        "sysmon eventid 7",
+        "dll load",
         "unsigned dll",
-        "module load"
+        "t1574.002",
+        "dll side-loading",
+        "dll hijacking",
+        "imageload"
       ],
       "categories": [
-        "execution",
+        "sysmon",
         "defense-evasion",
-        "sysmon"
+        "persistence"
       ],
-      "summary": "Records DLLs and modules loaded by processes. Scoped well, it catches DLL search-order hijacking and side-loading (T1574.001).",
+      "summary": "A program loaded a library (a DLL): code in a separate file that then runs as part of it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "7"
         ],
         "attackIds": [
-          "T1574.001"
+          "T1574.001",
+          "T1129"
         ],
         "ports": [],
         "filenames": []
@@ -3512,35 +3813,41 @@
       ],
       "title": "Sysmon 15: File create stream hash (ADS / Mark-of-the-Web)",
       "aliases": [
+        "Sysmon 15",
+        "Sysmon event 15",
         "Sysmon ADS",
         "Sysmon EventID 15",
         "Alternate Data Stream",
         "Mark of the Web",
-        "Zone.Identifier"
+        "Zone.Identifier",
+        "FileCreateStreamHash",
+        "MOTW",
+        "HostUrl"
       ],
       "keywords": [
-        "sysmon",
+        "sysmon ads",
+        "sysmon eventid 15",
         "alternate data stream",
-        "ads",
-        "sysmon 15",
         "mark of the web",
-        "motw",
         "zone.identifier",
-        "downloaded file"
+        "filecreatestreamhash",
+        "motw",
+        "hosturl"
       ],
       "categories": [
-        "defense-evasion",
         "sysmon",
-        "forensics"
+        "defense-evasion",
+        "initial-access"
       ],
-      "summary": "Captures files created with NTFS alternate data streams, including the Zone.Identifier stream that marks internet-downloaded files (Mark-of-the-Web).",
+      "summary": "A file was given a second part that is hidden from view, called a stream. Browsers use one to note where a download came from.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "15"
         ],
         "attackIds": [
-          "T1564.004"
+          "T1564.004",
+          "T1553.005"
         ],
         "ports": [],
         "filenames": []
@@ -3561,34 +3868,597 @@
       ],
       "title": "Sysmon 17 / 18: Named pipe created / connected",
       "aliases": [
+        "Sysmon 17",
+        "Sysmon event 17",
+        "Sysmon 18",
+        "Sysmon event 18",
         "Sysmon Named Pipe",
         "Sysmon EventID 17",
-        "Named Pipe C2"
+        "Named Pipe C2",
+        "PipeEvent",
+        "pipe connected",
+        "psexesvc",
+        "Cobalt Strike",
+        "msagent",
+        "SMB beacon"
       ],
       "keywords": [
-        "sysmon",
-        "named pipe",
-        "sysmon 17",
-        "sysmon 18",
-        "pipe",
-        "c2 named pipe",
+        "sysmon named pipe",
+        "sysmon eventid 17",
+        "named pipe c2",
+        "pipeevent",
+        "pipe connected",
+        "psexesvc",
         "cobalt strike",
-        "smb pipe",
-        "lateral movement"
+        "msagent",
+        "smb beacon"
       ],
       "categories": [
-        "command-and-control",
         "sysmon",
+        "command-and-control",
         "lateral-movement"
       ],
-      "summary": "Records named-pipe creation and connection. Named pipes are used for local inter-process C2 (SMB beacons) and privilege-escalation via impersonation.",
+      "summary": "A pipe is a private line between two programs, on one computer or two. 17 is the line being opened, and 18 is somebody picking up at the other end.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "17 / 18"
+          "17",
+          "18"
         ],
         "attackIds": [
-          "T1055"
+          "T1021.002",
+          "T1570"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-25",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 25: Process tampering",
+      "aliases": [
+        "Sysmon 25",
+        "Sysmon event 25",
+        "ProcessTampering",
+        "process image change",
+        "process hollowing",
+        "herpaderping",
+        "Image is replaced"
+      ],
+      "keywords": [
+        "processtampering",
+        "process image change",
+        "process hollowing",
+        "herpaderping",
+        "image is replaced"
+      ],
+      "categories": [
+        "sysmon",
+        "defense-evasion"
+      ],
+      "summary": "The code of a running program no longer matches the file it was started from.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "25"
+        ],
+        "attackIds": [
+          "T1055.012"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-2",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 2: A file's creation time was changed",
+      "aliases": [
+        "Sysmon 2",
+        "Sysmon event 2",
+        "FileCreateTime",
+        "timestomping",
+        "timestomp",
+        "file creation time changed",
+        "creation date changed"
+      ],
+      "keywords": [
+        "filecreatetime",
+        "timestomping",
+        "timestomp",
+        "file creation time changed",
+        "creation date changed"
+      ],
+      "categories": [
+        "sysmon",
+        "defense-evasion"
+      ],
+      "summary": "A program gave a file a new birthday.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "2"
+        ],
+        "attackIds": [
+          "T1070.006"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-4",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 4 / 16: Sysmon stopped, started or was given new rules",
+      "aliases": [
+        "Sysmon 4",
+        "Sysmon event 4",
+        "Sysmon 16",
+        "Sysmon event 16",
+        "Sysmon service state changed",
+        "Sysmon config state changed",
+        "ServiceConfigurationChange",
+        "Sysmon stopped",
+        "Sysmon configuration changed"
+      ],
+      "keywords": [
+        "sysmon service state changed",
+        "sysmon config state changed",
+        "serviceconfigurationchange",
+        "sysmon stopped",
+        "sysmon configuration changed"
+      ],
+      "categories": [
+        "sysmon",
+        "defense-evasion"
+      ],
+      "summary": "These are about Sysmon itself: its service stopped or started (4), or somebody gave it a new configuration (16).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4",
+          "16"
+        ],
+        "attackIds": [
+          "T1685"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-5",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 5: A program ended",
+      "aliases": [
+        "Sysmon 5",
+        "Sysmon event 5",
+        "ProcessTerminate",
+        "process terminated",
+        "process ended",
+        "program stopped"
+      ],
+      "keywords": [
+        "processterminate",
+        "process terminated",
+        "process ended",
+        "program stopped"
+      ],
+      "categories": [
+        "sysmon",
+        "defense-evasion"
+      ],
+      "summary": "A program finished, or was made to.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5"
+        ],
+        "attackIds": [
+          "T1489"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-6",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 6: A driver was loaded",
+      "aliases": [
+        "Sysmon 6",
+        "Sysmon event 6",
+        "DriverLoad",
+        "driver loaded",
+        "kernel driver",
+        "vulnerable driver",
+        "BYOVD",
+        "bring your own vulnerable driver",
+        "rootkit",
+        "LOLDrivers"
+      ],
+      "keywords": [
+        "driverload",
+        "driver loaded",
+        "kernel driver",
+        "vulnerable driver",
+        "byovd",
+        "bring your own vulnerable driver",
+        "rootkit",
+        "loldrivers"
+      ],
+      "categories": [
+        "sysmon",
+        "privilege-escalation",
+        "defense-evasion"
+      ],
+      "summary": "A driver was loaded into the heart of Windows, where it can see and change everything, your security software included.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "6"
+        ],
+        "attackIds": [
+          "T1068",
+          "T1014",
+          "T1543.003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-9",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 9: The disk was read directly",
+      "aliases": [
+        "Sysmon 9",
+        "Sysmon event 9",
+        "RawAccessRead",
+        "raw disk access",
+        "direct volume access",
+        "reading ntds.dit from disk",
+        "ninjacopy"
+      ],
+      "keywords": [
+        "rawaccessread",
+        "raw disk access",
+        "direct volume access",
+        "reading ntds.dit from disk",
+        "ninjacopy"
+      ],
+      "categories": [
+        "sysmon",
+        "credential-access"
+      ],
+      "summary": "A program read the disk itself, instead of asking Windows for a file.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "9"
+        ],
+        "attackIds": [
+          "T1006",
+          "T1003.003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-11",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 11: A file was created",
+      "aliases": [
+        "Sysmon 11",
+        "Sysmon event 11",
+        "FileCreate",
+        "Sysmon File Create",
+        "Sysmon EventID 11",
+        "file dropped",
+        "new file",
+        "dropped file"
+      ],
+      "keywords": [
+        "filecreate",
+        "sysmon file create",
+        "sysmon eventid 11",
+        "file dropped",
+        "new file",
+        "dropped file"
+      ],
+      "categories": [
+        "sysmon",
+        "execution",
+        "persistence"
+      ],
+      "summary": "A file was made, or an old one written over.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "11"
+        ],
+        "attackIds": [
+          "T1105",
+          "T1547.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-23",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 23 / 26: A file was deleted",
+      "aliases": [
+        "Sysmon 23",
+        "Sysmon event 23",
+        "Sysmon 26",
+        "Sysmon event 26",
+        "FileDelete",
+        "FileDeleteDetected",
+        "file deleted",
+        "ArchiveDirectory",
+        "deleted file archived",
+        "ransomware deletion"
+      ],
+      "keywords": [
+        "filedelete",
+        "filedeletedetected",
+        "file deleted",
+        "archivedirectory",
+        "deleted file archived",
+        "ransomware deletion"
+      ],
+      "categories": [
+        "sysmon",
+        "impact",
+        "defense-evasion"
+      ],
+      "summary": "A program deleted a file. With 23, Sysmon keeps a copy. With 26, it only makes a note.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "23",
+          "26"
+        ],
+        "attackIds": [
+          "T1070.004",
+          "T1485"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-24",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 24: Something was copied to the clipboard",
+      "aliases": [
+        "Sysmon 24",
+        "Sysmon event 24",
+        "ClipboardChange",
+        "clipboard capture",
+        "copy and paste",
+        "clipboard monitoring",
+        "rdpclip"
+      ],
+      "keywords": [
+        "clipboardchange",
+        "clipboard capture",
+        "copy and paste",
+        "clipboard monitoring",
+        "rdpclip"
+      ],
+      "categories": [
+        "sysmon",
+        "collection"
+      ],
+      "summary": "Text was copied, and Sysmon kept it. The record has a fingerprint, and the text itself goes into a protected folder.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "24"
+        ],
+        "attackIds": [
+          "T1115"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-27",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 27 / 28 / 29: A new program file was blocked or noticed",
+      "aliases": [
+        "Sysmon 27",
+        "Sysmon event 27",
+        "Sysmon 28",
+        "Sysmon event 28",
+        "Sysmon 29",
+        "Sysmon event 29",
+        "FileBlockExecutable",
+        "FileBlockShredding",
+        "FileExecutableDetected",
+        "file block",
+        "SDelete",
+        "executable created",
+        "Sysmon blocking"
+      ],
+      "keywords": [
+        "fileblockexecutable",
+        "fileblockshredding",
+        "fileexecutabledetected",
+        "file block",
+        "sdelete",
+        "executable created",
+        "sysmon blocking"
+      ],
+      "categories": [
+        "sysmon",
+        "execution",
+        "defense-evasion"
+      ],
+      "summary": "Sysmon stopped a program file from being saved (27), stopped a file from being shredded (28), or only noted a new program file (29).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "27",
+          "28",
+          "29"
+        ],
+        "attackIds": [
+          "T1105",
+          "T1070.004"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "sysmon-255",
+      "kind": "sysmon",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sysmon 255: Sysmon itself has a problem",
+      "aliases": [
+        "Sysmon 255",
+        "Sysmon event 255",
+        "Sysmon error",
+        "Sysmon failure",
+        "Error report",
+        "driver unloaded",
+        "events dropped"
+      ],
+      "keywords": [
+        "sysmon error",
+        "sysmon failure",
+        "error report",
+        "driver unloaded",
+        "events dropped"
+      ],
+      "categories": [
+        "sysmon",
+        "defense-evasion"
+      ],
+      "summary": "Something went wrong inside Sysmon, so it may be missing things.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "255"
+        ],
+        "attackIds": [
+          "T1685"
         ],
         "ports": [],
         "filenames": []
@@ -3609,34 +4479,47 @@
       ],
       "title": "5140 / 5145: A network share object was accessed",
       "aliases": [
-        "Network Share Access",
-        "File Share Access",
-        "5140",
-        "5145",
-        "Admin Share Access"
+        "Event 5140",
+        "Event 5145",
+        "Event 5168",
+        "network share access",
+        "file share access",
+        "admin share",
+        "SMB access",
+        "C$",
+        "ADMIN$",
+        "IPC$",
+        "A network share object was checked to see whether client can be granted desired access",
+        "Spn check for SMB/SMB2 fails",
+        "admin share access"
       ],
       "keywords": [
-        "network share",
+        "network share access",
         "file share access",
-        "5140",
-        "5145",
         "admin share",
         "smb access",
-        "lateral movement",
         "c$",
-        "admin$"
+        "admin$",
+        "ipc$",
+        "a network share object was checked to see whether client can be granted desired access",
+        "spn check for smb/smb2 fails",
+        "admin share access"
       ],
       "categories": [
-        "lateral-movement"
+        "lateral-movement",
+        "discovery"
       ],
-      "summary": "Records access to SMB shares. Paired with network logons (4624 type 3), it exposes lateral movement over admin shares and tool staging.",
+      "summary": "Another computer opened a shared folder on this one. 5140 is written once for each visit, and 5145 for every file.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
-          "5140 / 5145"
+          "5140",
+          "5145",
+          "5168"
         ],
         "attackIds": [
-          "T1021.002"
+          "T1021.002",
+          "T1135"
         ],
         "ports": [],
         "filenames": []
@@ -3650,38 +4533,3943 @@
       "kind": "event",
       "section": "operational",
       "platforms": [
-        "windows"
+        "windows",
+        "identity"
       ],
       "domains": [
-        "endpoint"
+        "endpoint",
+        "identity"
       ],
-      "title": "4662: An operation was performed on a directory object (DCSync)",
+      "title": "4662: An operation was performed on an object",
       "aliases": [
-        "DS Object Access",
-        "4662",
-        "DCSync Detection",
-        "Directory Replication"
+        "Event 4662",
+        "directory access",
+        "DCSync",
+        "replication rights",
+        "DS-Replication-Get-Changes",
+        "1131f6ad",
+        "LAPS password read",
+        "BloodHound",
+        "DCSync detection",
+        "DS object access",
+        "directory replication"
       ],
       "keywords": [
-        "4662",
+        "directory access",
         "dcsync",
-        "directory replication",
+        "replication rights",
+        "ds-replication-get-changes",
+        "1131f6ad",
+        "laps password read",
+        "bloodhound",
+        "dcsync detection",
         "ds object access",
-        "getncchanges",
-        "credential access",
-        "domain controller"
+        "directory replication"
       ],
       "categories": [
-        "credential-access"
+        "credential-access",
+        "discovery"
       ],
-      "summary": "Records directory-object access on domain controllers. Filtered to the replication rights, it is the detection for DCSync, pulling password hashes by impersonating a DC.",
+      "summary": "Somebody read or used something in Active Directory that is being watched. The object can be an account, a folder of accounts or the domain itself.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [
           "4662"
         ],
         "attackIds": [
-          "T1003.006"
+          "T1003.006",
+          "T1087.002"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4799",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4798 / 4799: Local group membership was enumerated",
+      "aliases": [
+        "Event 4798",
+        "Event 4799",
+        "A security-enabled local group membership was enumerated",
+        "A user's local group membership was enumerated",
+        "local administrators listed",
+        "net localgroup",
+        "SharpHound"
+      ],
+      "keywords": [
+        "a security-enabled local group membership was enumerated",
+        "a user's local group membership was enumerated",
+        "local administrators listed",
+        "net localgroup",
+        "sharphound"
+      ],
+      "categories": [
+        "account-management"
+      ],
+      "summary": "A program asked who belongs to a group on this computer (4799), or which groups a user belongs to (4798).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4798",
+          "4799"
+        ],
+        "attackIds": [
+          "T1069.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5136",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "5136: A directory service object was modified",
+      "aliases": [
+        "Event 5136",
+        "Active Directory object changed",
+        "AD attribute changed",
+        "msDS-KeyCredentialLink",
+        "directory service changes"
+      ],
+      "keywords": [
+        "active directory object changed",
+        "ad attribute changed",
+        "msds-keycredentiallink",
+        "directory service changes"
+      ],
+      "categories": [
+        "account-management",
+        "persistence"
+      ],
+      "summary": "Somebody changed one setting on an object in Active Directory. The object can be a user, a group, a computer, a policy or the domain itself.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5136"
+        ],
+        "attackIds": [
+          "T1098",
+          "T1484.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4723",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4723 / 4724: A password was changed or reset",
+      "aliases": [
+        "Event 4723",
+        "Event 4724",
+        "An attempt was made to change an account's password",
+        "An attempt was made to reset an account's password",
+        "password reset",
+        "password change",
+        "net user password"
+      ],
+      "keywords": [
+        "an attempt was made to change an account's password",
+        "an attempt was made to reset an account's password",
+        "password reset",
+        "password change",
+        "net user password"
+      ],
+      "categories": [
+        "account-management"
+      ],
+      "summary": "With 4723, somebody typed the old password and chose a new one. With 4724, somebody set a new password for another account without knowing the old one.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4723",
+          "4724"
+        ],
+        "attackIds": [
+          "T1098"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4738",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4738: A user account was changed",
+      "aliases": [
+        "Event 4738",
+        "user account changed",
+        "userAccountControl changed",
+        "DONT_REQ_PREAUTH",
+        "password never expires",
+        "password not required"
+      ],
+      "keywords": [
+        "user account changed",
+        "useraccountcontrol changed",
+        "dont_req_preauth",
+        "password never expires",
+        "password not required"
+      ],
+      "categories": [
+        "account-management"
+      ],
+      "summary": "One or more settings of a user account were changed. The record lists the new values, and shows a dash for everything that stayed the same.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4738"
+        ],
+        "attackIds": [
+          "T1098",
+          "T1558.004"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4781",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4781: The name of an account was changed",
+      "aliases": [
+        "Event 4781",
+        "account renamed",
+        "sAMAccountName changed",
+        "sAMAccountName spoofing",
+        "noPac",
+        "CVE-2021-42278"
+      ],
+      "keywords": [
+        "account renamed",
+        "samaccountname changed",
+        "samaccountname spoofing",
+        "nopac",
+        "cve-2021-42278"
+      ],
+      "categories": [
+        "account-management",
+        "defense-evasion"
+      ],
+      "summary": "The sign-in name of a user or a computer was changed. The account itself, its rights and its fixed number stay the same.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4781"
+        ],
+        "attackIds": [
+          "T1098"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4729",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4729 / 4733 / 4757: A member was removed from a security group",
+      "aliases": [
+        "Event 4729",
+        "Event 4733",
+        "Event 4757",
+        "A member was removed from a security-enabled global group",
+        "A member was removed from a security-enabled local group",
+        "A member was removed from a security-enabled universal group",
+        "removed from group",
+        "removed from Domain Admins"
+      ],
+      "keywords": [
+        "a member was removed from a security-enabled global group",
+        "a member was removed from a security-enabled local group",
+        "a member was removed from a security-enabled universal group",
+        "removed from group",
+        "removed from domain admins"
+      ],
+      "categories": [
+        "account-management"
+      ],
+      "summary": "Somebody was taken out of a group: 4729 for a global group, 4733 for a local one and 4757 for a universal one.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4729",
+          "4733",
+          "4757"
+        ],
+        "attackIds": [
+          "T1098.007",
+          "T1531"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4727",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4727 / 4731 / 4754: A security group was created, changed or deleted",
+      "aliases": [
+        "Event 4727",
+        "Event 4730",
+        "Event 4731",
+        "Event 4734",
+        "Event 4735",
+        "Event 4737",
+        "Event 4754",
+        "Event 4755",
+        "Event 4758",
+        "Event 4764",
+        "A security-enabled global group was created",
+        "A security-enabled local group was created",
+        "A security-enabled universal group was created",
+        "A security-enabled local group was deleted",
+        "A security-enabled local group was changed",
+        "A group's type was changed",
+        "group created",
+        "group deleted",
+        "group changed"
+      ],
+      "keywords": [
+        "a security-enabled global group was created",
+        "a security-enabled local group was created",
+        "a security-enabled universal group was created",
+        "a security-enabled local group was deleted",
+        "a security-enabled local group was changed",
+        "a group's type was changed",
+        "group created",
+        "group deleted",
+        "group changed"
+      ],
+      "categories": [
+        "account-management"
+      ],
+      "summary": "A group itself was made, edited or removed, as opposed to somebody joining or leaving it. The ten numbers are one event in different versions, listed below.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4727",
+          "4730",
+          "4731",
+          "4734",
+          "4735",
+          "4737",
+          "4754",
+          "4755",
+          "4758",
+          "4764"
+        ],
+        "attackIds": [
+          "T1098"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4741",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4741 / 4742 / 4743: A computer account was created, changed or deleted",
+      "aliases": [
+        "Event 4741",
+        "Event 4742",
+        "Event 4743",
+        "A computer account was created",
+        "A computer account was changed",
+        "A computer account was deleted",
+        "new computer account",
+        "machine account",
+        "MachineAccountQuota",
+        "Zerologon",
+        "DCShadow"
+      ],
+      "keywords": [
+        "a computer account was created",
+        "a computer account was changed",
+        "a computer account was deleted",
+        "new computer account",
+        "machine account",
+        "machineaccountquota",
+        "zerologon",
+        "dcshadow"
+      ],
+      "categories": [
+        "account-management",
+        "persistence"
+      ],
+      "summary": "A computer joined the domain (4741), its account was edited (4742) or it was removed (4743).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4741",
+          "4742",
+          "4743"
+        ],
+        "attackIds": [
+          "T1136.002",
+          "T1207"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4765",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4765 / 4766: SID History was added to an account",
+      "aliases": [
+        "Event 4765",
+        "Event 4766",
+        "An attempt to add SID History to an account failed",
+        "SID History injection",
+        "sIDHistory"
+      ],
+      "keywords": [
+        "an attempt to add sid history to an account failed",
+        "sid history injection",
+        "sidhistory"
+      ],
+      "categories": [
+        "account-management",
+        "persistence"
+      ],
+      "summary": "An account was given an old identity to carry beside its own (4765), or somebody tried and failed (4766).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4765",
+          "4766"
+        ],
+        "attackIds": [
+          "T1134.005"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4780",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4780: The ACL was set on accounts which are members of administrators groups",
+      "aliases": [
+        "Event 4780",
+        "AdminSDHolder",
+        "SDProp",
+        "protected accounts",
+        "permissions reset on administrators"
+      ],
+      "keywords": [
+        "adminsdholder",
+        "sdprop",
+        "protected accounts",
+        "permissions reset on administrators"
+      ],
+      "categories": [
+        "account-management",
+        "persistence"
+      ],
+      "summary": "Windows found that the permissions on an administrator's account did not match the template, AdminSDHolder, and put them back.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4780"
+        ],
+        "attackIds": [
+          "T1098"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4782",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4782: The password hash of an account was accessed",
+      "aliases": [
+        "Event 4782",
+        "The password hash an account was accessed",
+        "password migration",
+        "ADMT",
+        "Active Directory Migration Tool"
+      ],
+      "keywords": [
+        "the password hash an account was accessed",
+        "password migration",
+        "admt",
+        "active directory migration tool"
+      ],
+      "categories": [
+        "credential-access",
+        "account-management"
+      ],
+      "summary": "The scrambled form of somebody's password was read, so that it could be copied to another domain.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4782"
+        ],
+        "attackIds": [
+          "T1003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4794",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4794: An attempt was made to set the Directory Services Restore Mode administrator password",
+      "aliases": [
+        "Event 4794",
+        "DSRM password",
+        "DSRM backdoor",
+        "DsrmAdminLogonBehavior",
+        "ntdsutil set dsrm password"
+      ],
+      "keywords": [
+        "dsrm password",
+        "dsrm backdoor",
+        "dsrmadminlogonbehavior",
+        "ntdsutil set dsrm password"
+      ],
+      "categories": [
+        "account-management",
+        "persistence"
+      ],
+      "summary": "Somebody set the password of a domain controller's own emergency administrator, the account that is used to repair the directory.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4794"
+        ],
+        "attackIds": [
+          "T1098"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4886",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4886 / 4887 / 4888: A certificate was asked for, issued or refused",
+      "aliases": [
+        "Event 4886",
+        "Event 4887",
+        "Event 4888",
+        "Event 4868",
+        "Event 4869",
+        "Certificate Services received a certificate request",
+        "Certificate Services approved a certificate request and issued a certificate",
+        "Certificate Services denied a certificate request",
+        "AD CS",
+        "ESC1",
+        "certificate abuse"
+      ],
+      "keywords": [
+        "certificate services received a certificate request",
+        "certificate services approved a certificate request and issued a certificate",
+        "certificate services denied a certificate request",
+        "ad cs",
+        "esc1",
+        "certificate abuse"
+      ],
+      "categories": [
+        "credential-access",
+        "privilege"
+      ],
+      "summary": "Somebody asked your certificate authority for a certificate (4886), and it was issued (4887) or refused (4888).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4886",
+          "4887",
+          "4888",
+          "4868",
+          "4869"
+        ],
+        "attackIds": [
+          "T1649"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4898",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4898 / 4899 / 4900: A certificate template was loaded or changed",
+      "aliases": [
+        "Event 4898",
+        "Event 4899",
+        "Event 4900",
+        "Event 4882",
+        "Event 4885",
+        "Event 4890",
+        "Certificate Services loaded a template",
+        "A Certificate Services template was updated",
+        "Certificate Services template security was updated",
+        "The security permissions for Certificate Services changed",
+        "ESC4",
+        "ENROLLEE_SUPPLIES_SUBJECT"
+      ],
+      "keywords": [
+        "certificate services loaded a template",
+        "a certificate services template was updated",
+        "certificate services template security was updated",
+        "the security permissions for certificate services changed",
+        "esc4",
+        "enrollee_supplies_subject"
+      ],
+      "categories": [
+        "persistence",
+        "privilege"
+      ],
+      "summary": "The certificate authority read a template (4898), or noticed that its settings (4899) or its permissions (4900) had changed.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4898",
+          "4899",
+          "4900",
+          "4882",
+          "4885",
+          "4890"
+        ],
+        "attackIds": [
+          "T1649",
+          "T1484"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4876",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4876: A backup of the certificate authority was started",
+      "aliases": [
+        "Event 4876",
+        "Event 4877",
+        "Certificate Services backup started",
+        "Certificate Services backup completed",
+        "CA key theft",
+        "golden certificate"
+      ],
+      "keywords": [
+        "certificate services backup started",
+        "certificate services backup completed",
+        "ca key theft",
+        "golden certificate"
+      ],
+      "categories": [
+        "credential-access"
+      ],
+      "summary": "Somebody began to back up the certificate authority. 4877 is the end of it.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4876",
+          "4877"
+        ],
+        "attackIds": [
+          "T1649",
+          "T1552.004"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-adfs-1200",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "AD FS 1200 to 1207: Sign-ins through your own sign-in server",
+      "aliases": [
+        "Event 1200",
+        "Event 1201",
+        "Event 1202",
+        "Event 1203",
+        "Event 1204",
+        "Event 1205",
+        "Event 1206",
+        "Event 1207",
+        "AD FS Auditing",
+        "federation",
+        "The Federation Service validated a new credential",
+        "The Federation Service issued a valid token",
+        "application token success",
+        "golden SAML"
+      ],
+      "keywords": [
+        "ad fs auditing",
+        "federation",
+        "the federation service validated a new credential",
+        "the federation service issued a valid token",
+        "application token success",
+        "golden saml"
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "summary": "AD FS lets people use their work password on websites such as Microsoft 365. These records say whose password was checked, and which site was then told to let them in.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "1200",
+          "1201",
+          "1202",
+          "1203",
+          "1204",
+          "1205",
+          "1206",
+          "1207"
+        ],
+        "attackIds": [
+          "T1606.002",
+          "T1110.003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-6272",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "network"
+      ],
+      "domains": [
+        "endpoint",
+        "network"
+      ],
+      "title": "6272 / 6273: Let in, or refused, by Network Policy Server",
+      "aliases": [
+        "Event 6272",
+        "Event 6273",
+        "Event 6274",
+        "Event 6275",
+        "Event 6276",
+        "Event 6277",
+        "Event 6278",
+        "Event 6279",
+        "Event 6280",
+        "Network Policy Server granted access to a user",
+        "Network Policy Server denied access to a user",
+        "NPS",
+        "RADIUS",
+        "802.1X",
+        "VPN sign-in",
+        "Wi-Fi sign-in",
+        "Network Policy Server locked the user account"
+      ],
+      "keywords": [
+        "network policy server granted access to a user",
+        "network policy server denied access to a user",
+        "nps",
+        "radius",
+        "802.1x",
+        "vpn sign-in",
+        "wi-fi sign-in",
+        "network policy server locked the user account"
+      ],
+      "categories": [
+        "authentication",
+        "network"
+      ],
+      "summary": "Somebody tried to join the Wi-Fi, the VPN or a network socket, and Microsoft's RADIUS server let them in (6272) or refused (6273).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "6272",
+          "6273",
+          "6274",
+          "6275",
+          "6276",
+          "6277",
+          "6278",
+          "6279",
+          "6280"
+        ],
+        "attackIds": [
+          "T1133",
+          "T1110"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5137",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "5137 / 5141: A directory object was created or deleted",
+      "aliases": [
+        "Event 5137",
+        "Event 5138",
+        "Event 5139",
+        "Event 5141",
+        "A directory service object was created",
+        "A directory service object was deleted",
+        "A directory service object was moved",
+        "A directory service object was undeleted",
+        "rogue domain controller",
+        "DCShadow"
+      ],
+      "keywords": [
+        "a directory service object was created",
+        "a directory service object was deleted",
+        "a directory service object was moved",
+        "a directory service object was undeleted",
+        "rogue domain controller",
+        "dcshadow"
+      ],
+      "categories": [
+        "account-management",
+        "persistence"
+      ],
+      "summary": "Something was added to Active Directory (5137) or removed from it (5141). It can be any kind of object: a policy, a printer, a site link or a server.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5137",
+          "5138",
+          "5139",
+          "5141"
+        ],
+        "attackIds": [
+          "T1484.001",
+          "T1207"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4928",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4928 / 4929: A domain controller started or stopped copying from another",
+      "aliases": [
+        "Event 4928",
+        "Event 4929",
+        "Event 4932",
+        "Event 4933",
+        "An Active Directory replica source naming context was established",
+        "An Active Directory replica source naming context was removed",
+        "replication partner",
+        "DCShadow"
+      ],
+      "keywords": [
+        "an active directory replica source naming context was established",
+        "an active directory replica source naming context was removed",
+        "replication partner",
+        "dcshadow"
+      ],
+      "categories": [
+        "persistence",
+        "defense-evasion"
+      ],
+      "summary": "A domain controller took on a new partner to copy changes from (4928), or let one go (4929).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4928",
+          "4929",
+          "4932",
+          "4933"
+        ],
+        "attackIds": [
+          "T1207"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4706",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4706 / 4707 / 4716: A trust with another domain changed",
+      "aliases": [
+        "Event 4706",
+        "Event 4707",
+        "Event 4716",
+        "Event 4865",
+        "Event 4866",
+        "Event 4867",
+        "A new trust was created to a domain",
+        "A trust to a domain was removed",
+        "Trusted domain information was modified",
+        "A trusted forest information entry was added",
+        "domain trust",
+        "forest trust"
+      ],
+      "keywords": [
+        "a new trust was created to a domain",
+        "a trust to a domain was removed",
+        "trusted domain information was modified",
+        "a trusted forest information entry was added",
+        "domain trust",
+        "forest trust"
+      ],
+      "categories": [
+        "persistence",
+        "privilege"
+      ],
+      "summary": "Your domain began to trust another one (4706), stopped (4707), or changed the terms (4716).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4706",
+          "4707",
+          "4716",
+          "4865",
+          "4866",
+          "4867"
+        ],
+        "attackIds": [
+          "T1484.002"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4713",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4713 / 4739: Password, lockout or Kerberos policy changed",
+      "aliases": [
+        "Event 4713",
+        "Event 4739",
+        "Kerberos policy was changed",
+        "Domain Policy was changed",
+        "password policy",
+        "lockout policy",
+        "MachineAccountQuota",
+        "ticket lifetime"
+      ],
+      "keywords": [
+        "kerberos policy was changed",
+        "domain policy was changed",
+        "password policy",
+        "lockout policy",
+        "machineaccountquota",
+        "ticket lifetime"
+      ],
+      "categories": [
+        "persistence",
+        "defense-evasion"
+      ],
+      "summary": "The rules for everybody's password changed (4739), or the rules for how long a Kerberos ticket lasts (4713).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4713",
+          "4739"
+        ],
+        "attackIds": [
+          "T1484.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4704",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4704 / 4717: Somebody was given a user right",
+      "aliases": [
+        "Event 4704",
+        "Event 4705",
+        "Event 4717",
+        "Event 4718",
+        "A user right was assigned",
+        "A user right was removed",
+        "System security access was granted to an account",
+        "System security access was removed from an account",
+        "SeDebugPrivilege",
+        "SeServiceLogonRight",
+        "SeRemoteInteractiveLogonRight"
+      ],
+      "keywords": [
+        "a user right was assigned",
+        "a user right was removed",
+        "system security access was granted to an account",
+        "system security access was removed from an account",
+        "sedebugprivilege",
+        "seservicelogonright",
+        "seremoteinteractivelogonright"
+      ],
+      "categories": [
+        "privilege",
+        "persistence"
+      ],
+      "summary": "An account was given a right on this computer. 4704 covers powers, such as reading any program's memory, and 4717 covers ways to sign in, such as Remote Desktop.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4704",
+          "4705",
+          "4717",
+          "4718"
+        ],
+        "attackIds": [
+          "T1098"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-ldap-2889",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "LDAP 2886 to 2889, 3039: Unprotected directory sign-ins",
+      "aliases": [
+        "Event 2886",
+        "Event 2887",
+        "Event 2888",
+        "Event 2889",
+        "Event 3039",
+        "Event 3040",
+        "Event 3041",
+        "Event 3074",
+        "Event 3075",
+        "LDAP signing",
+        "LDAP channel binding",
+        "unsigned LDAP bind",
+        "simple bind",
+        "clear text LDAP",
+        "Directory Service log"
+      ],
+      "keywords": [
+        "ldap signing",
+        "ldap channel binding",
+        "unsigned ldap bind",
+        "simple bind",
+        "clear text ldap",
+        "directory service log"
+      ],
+      "categories": [
+        "authentication",
+        "network"
+      ],
+      "summary": "Something signed in to the directory over LDAP without protecting the conversation. 2887 is a daily count, and 2889 names the device and the account.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "2886",
+          "2887",
+          "2888",
+          "2889",
+          "3039",
+          "3040",
+          "3041",
+          "3074",
+          "3075"
+        ],
+        "attackIds": [
+          "T1557.001",
+          "T1040"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-ldap-1644",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "LDAP 1644: A heavy search of the directory",
+      "aliases": [
+        "Event 1644",
+        "expensive LDAP query",
+        "LDAP reconnaissance",
+        "BloodHound",
+        "SharpHound",
+        "LDAP search logging"
+      ],
+      "keywords": [
+        "expensive ldap query",
+        "ldap reconnaissance",
+        "bloodhound",
+        "sharphound",
+        "ldap search logging"
+      ],
+      "categories": [
+        "discovery"
+      ],
+      "summary": "Somebody asked the directory a question that took a lot of work to answer. It keeps the question itself, and who asked it from where.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "1644"
+        ],
+        "attackIds": [
+          "T1087.002",
+          "T1069.002"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-esent-325",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "ESENT 325 / 326 / 327: A database was made, opened or closed",
+      "aliases": [
+        "Event 325",
+        "Event 326",
+        "Event 327",
+        "Event 216",
+        "ntdsutil",
+        "ntds.dit",
+        "database engine created a new database",
+        "database engine attached a database",
+        "IFM",
+        "install from media"
+      ],
+      "keywords": [
+        "ntdsutil",
+        "ntds.dit",
+        "database engine created a new database",
+        "database engine attached a database",
+        "ifm",
+        "install from media"
+      ],
+      "categories": [
+        "credential-access"
+      ],
+      "summary": "Windows has a small database engine, used by many programs, and it notes each file that it makes (325), opens (326) and closes (327).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "325",
+          "326",
+          "327",
+          "216"
+        ],
+        "attackIds": [
+          "T1003.003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4770",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4770: A Kerberos service ticket was renewed",
+      "aliases": [
+        "Event 4770",
+        "ticket renewal",
+        "renewed ticket",
+        "TGS renewal"
+      ],
+      "keywords": [
+        "ticket renewal",
+        "renewed ticket",
+        "tgs renewal"
+      ],
+      "categories": [
+        "authentication",
+        "kerberos"
+      ],
+      "summary": "A ticket was about to run out, and its owner asked for more time without giving the password again.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4770"
+        ],
+        "attackIds": [
+          "T1558"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-ntlm-8004",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "NTLM 8001 to 8004: Who still uses NTLM",
+      "aliases": [
+        "Event 8001",
+        "Event 8002",
+        "Event 8003",
+        "Event 8004",
+        "Event 8005",
+        "Event 8006",
+        "Event 4001",
+        "Event 4002",
+        "Event 4003",
+        "Event 4004",
+        "Audit NTLM authentication to this domain controller",
+        "NTLM auditing",
+        "restrict NTLM",
+        "NTLM server blocked audit",
+        "NTLM client blocked audit",
+        "disable NTLM"
+      ],
+      "keywords": [
+        "audit ntlm authentication to this domain controller",
+        "ntlm auditing",
+        "restrict ntlm",
+        "ntlm server blocked audit",
+        "ntlm client blocked audit",
+        "disable ntlm"
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "summary": "A sign-in used NTLM. These records say which user, which computer and which server, and they are written before you block anything.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "8001",
+          "8002",
+          "8003",
+          "8004",
+          "8005",
+          "8006",
+          "4001",
+          "4002",
+          "4003",
+          "4004"
+        ],
+        "attackIds": [
+          "T1550.002",
+          "T1557.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-kdc-201",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "KDCSVC 201 to 209: Kerberos tickets that still need RC4",
+      "aliases": [
+        "Event 201",
+        "Event 202",
+        "Event 203",
+        "Event 204",
+        "Event 205",
+        "Event 206",
+        "Event 207",
+        "Event 208",
+        "Event 209",
+        "Kdcsvc",
+        "RC4 Kerberos",
+        "CVE-2026-20833",
+        "DefaultDomainSupportedEncTypes",
+        "msds-SupportedEncryptionTypes",
+        "RC4 deprecation",
+        "Key Distribution Center blocked cipher usage"
+      ],
+      "keywords": [
+        "kdcsvc",
+        "rc4 kerberos",
+        "cve-2026-20833",
+        "defaultdomainsupportedenctypes",
+        "msds-supportedencryptiontypes",
+        "rc4 deprecation",
+        "key distribution center blocked cipher usage"
+      ],
+      "categories": [
+        "authentication",
+        "kerberos"
+      ],
+      "summary": "A service or a computer asked for a ticket locked with RC4, the old and weak way. The domain controller warned about it, or refused.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "201",
+          "202",
+          "203",
+          "204",
+          "205",
+          "206",
+          "207",
+          "208",
+          "209"
+        ],
+        "attackIds": [
+          "T1558.003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5827",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "Netlogon 5827 to 5831: Weak connections from a computer account",
+      "aliases": [
+        "Event 5827",
+        "Event 5828",
+        "Event 5829",
+        "Event 5830",
+        "Event 5831",
+        "Zerologon",
+        "CVE-2020-1472",
+        "vulnerable Netlogon secure channel connection",
+        "NETLOGON"
+      ],
+      "keywords": [
+        "zerologon",
+        "cve-2020-1472",
+        "vulnerable netlogon secure channel connection",
+        "netlogon"
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "summary": "A computer connected to a domain controller in the old, unprotected way that the Zerologon attack depends on. The domain controller refused it, or was told to allow it.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5827",
+          "5828",
+          "5829",
+          "5830",
+          "5831"
+        ],
+        "attackIds": [
+          "T1210"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4627",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4627: Group membership information",
+      "aliases": [
+        "Event 4627",
+        "groups at logon",
+        "group membership at sign in",
+        "token groups"
+      ],
+      "keywords": [
+        "groups at logon",
+        "group membership at sign in",
+        "token groups"
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "summary": "Every group that an account belonged to at the moment it signed in. It arrives beside 4624.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4627"
+        ],
+        "attackIds": [
+          "T1078"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4649",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4649: A replay attack was detected",
+      "aliases": [
+        "Event 4649",
+        "KRB_AP_ERR_REPEAT",
+        "Kerberos replay",
+        "replayed ticket"
+      ],
+      "keywords": [
+        "krb_ap_err_repeat",
+        "kerberos replay",
+        "replayed ticket"
+      ],
+      "categories": [
+        "authentication",
+        "kerberos"
+      ],
+      "summary": "A domain controller was given exactly the same Kerberos message twice, and refused the second one.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4649"
+        ],
+        "attackIds": [
+          "T1558"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4675",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4675: SIDs were filtered",
+      "aliases": [
+        "Event 4675",
+        "SID filtering",
+        "trust filtering",
+        "foreign SID removed"
+      ],
+      "keywords": [
+        "sid filtering",
+        "trust filtering",
+        "foreign sid removed"
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "summary": "Somebody from a trusted domain signed in with identities that their domain has no right to hand out, and Windows took those away.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4675"
+        ],
+        "attackIds": [
+          "T1134.005"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4964",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4964: Special groups have been assigned to a new logon",
+      "aliases": [
+        "Event 4964",
+        "special groups",
+        "SpecialGroups registry",
+        "watch a group sign in"
+      ],
+      "keywords": [
+        "special groups",
+        "specialgroups registry",
+        "watch a group sign in"
+      ],
+      "categories": [
+        "authentication",
+        "privilege"
+      ],
+      "summary": "A member of a group that you chose has signed in. Windows writes nothing until you give it a list of groups.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4964"
+        ],
+        "attackIds": [
+          "T1078"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4800",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4800 / 4801: The workstation was locked or unlocked",
+      "aliases": [
+        "Event 4800",
+        "Event 4801",
+        "Event 4802",
+        "Event 4803",
+        "The workstation was locked",
+        "The workstation was unlocked",
+        "The screen saver was invoked",
+        "The screen saver was dismissed",
+        "screen lock",
+        "screen unlock"
+      ],
+      "keywords": [
+        "the workstation was locked",
+        "the workstation was unlocked",
+        "the screen saver was invoked",
+        "the screen saver was dismissed",
+        "screen lock",
+        "screen unlock"
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "summary": "The screen was locked (4800) or unlocked (4801). With 4802 the screen saver came on, and with 4803 it went away.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4800",
+          "4801",
+          "4802",
+          "4803"
+        ],
+        "attackIds": [],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4825",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4825: A user was denied the access to Remote Desktop",
+      "aliases": [
+        "Event 4825",
+        "Remote Desktop denied",
+        "RDP access denied",
+        "not a member of Remote Desktop Users"
+      ],
+      "keywords": [
+        "remote desktop denied",
+        "rdp access denied",
+        "not a member of remote desktop users"
+      ],
+      "categories": [
+        "authentication",
+        "lateral-movement"
+      ],
+      "summary": "Somebody gave the right name and password for Remote Desktop, but the account is not allowed to use it on this computer.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4825"
+        ],
+        "attackIds": [
+          "T1021.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "rdp-21",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "RDP 21 / 23 / 24 / 25: Remote Desktop sessions",
+      "aliases": [
+        "Event 21",
+        "Event 22",
+        "Event 23",
+        "Event 24",
+        "Event 25",
+        "Event 39",
+        "Event 40",
+        "Session logon succeeded",
+        "Session logoff succeeded",
+        "Session has been disconnected",
+        "Session reconnection succeeded",
+        "LocalSessionManager",
+        "tscon",
+        "session hijacking",
+        "LocalSessionManager 21"
+      ],
+      "keywords": [
+        "session logon succeeded",
+        "session logoff succeeded",
+        "session has been disconnected",
+        "session reconnection succeeded",
+        "localsessionmanager",
+        "tscon",
+        "session hijacking",
+        "localsessionmanager 21"
+      ],
+      "categories": [
+        "lateral-movement",
+        "authentication"
+      ],
+      "summary": "The life of a desktop session: signed in, disconnected, reconnected and signed out. Each number is one of those steps.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "39",
+          "40"
+        ],
+        "attackIds": [
+          "T1021.001",
+          "T1563.002"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "rdp-1024",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "RDP 1024 / 1102: Somebody used Remote Desktop from this computer",
+      "aliases": [
+        "Event 1024",
+        "Event 1102",
+        "Event 1026",
+        "Event 1029",
+        "RDP ClientActiveX is trying to connect to the server",
+        "RDP client log",
+        "outgoing Remote Desktop",
+        "mstsc"
+      ],
+      "keywords": [
+        "rdp clientactivex is trying to connect to the server",
+        "rdp client log",
+        "outgoing remote desktop",
+        "mstsc"
+      ],
+      "categories": [
+        "lateral-movement"
+      ],
+      "summary": "The Remote Desktop program on this computer set out to reach another one. 1024 has the name that was typed, and 1102 the address.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "1024",
+          "1102",
+          "1026",
+          "1029"
+        ],
+        "attackIds": [
+          "T1021.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5379",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "5379 / 5381: Saved passwords were read",
+      "aliases": [
+        "Event 5379",
+        "Event 5380",
+        "Event 5381",
+        "Event 5382",
+        "Credential Manager credentials were read",
+        "Vault credentials were read",
+        "Vault Find Credential",
+        "Windows Vault",
+        "saved passwords"
+      ],
+      "keywords": [
+        "credential manager credentials were read",
+        "vault credentials were read",
+        "vault find credential",
+        "windows vault",
+        "saved passwords"
+      ],
+      "categories": [
+        "credential-access"
+      ],
+      "summary": "A program read what a person has saved in Credential Manager (5379), or in the newer store beside it that Windows calls the vault (5381, 5382).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5379",
+          "5380",
+          "5381",
+          "5382"
+        ],
+        "attackIds": [
+          "T1555.004"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5376",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "5376 / 5377: Saved passwords were backed up or restored",
+      "aliases": [
+        "Event 5376",
+        "Event 5377",
+        "Credential Manager credentials were backed up",
+        "Credential Manager credentials were restored from a backup",
+        "crd file"
+      ],
+      "keywords": [
+        "credential manager credentials were backed up",
+        "credential manager credentials were restored from a backup",
+        "crd file"
+      ],
+      "categories": [
+        "credential-access"
+      ],
+      "summary": "Somebody saved everything in Credential Manager to a file (5376), or loaded such a file (5377).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5376",
+          "5377"
+        ],
+        "attackIds": [
+          "T1555.004"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-dpapi-16385",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "DPAPI 16385: A program unlocked protected data",
+      "aliases": [
+        "Event 16385",
+        "DPAPIDefInformationEvent",
+        "DPAPI",
+        "browser password theft",
+        "cookie theft",
+        "CryptUnprotectData",
+        "4693",
+        "4695"
+      ],
+      "keywords": [
+        "dpapidefinformationevent",
+        "dpapi",
+        "browser password theft",
+        "cookie theft",
+        "cryptunprotectdata",
+        "4693",
+        "4695"
+      ],
+      "categories": [
+        "credential-access"
+      ],
+      "summary": "A program used DPAPI, the part of Windows that locks and unlocks secrets for a user. Browsers rely on it for saved passwords and cookies.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "16385"
+        ],
+        "attackIds": [
+          "T1555.003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5058",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "5058 / 5059 / 5061: A private key was used, copied or deleted",
+      "aliases": [
+        "Event 5058",
+        "Event 5059",
+        "Event 5061",
+        "Key file operation",
+        "Key migration operation",
+        "Cryptographic operation",
+        "private key export",
+        "certificate theft",
+        "machine key"
+      ],
+      "keywords": [
+        "key file operation",
+        "key migration operation",
+        "cryptographic operation",
+        "private key export",
+        "certificate theft",
+        "machine key"
+      ],
+      "categories": [
+        "credential-access"
+      ],
+      "summary": "Something touched a private key that Windows looks after: read its file (5058), exported or imported it (5059), or used it to sign or unlock (5061).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5058",
+          "5059",
+          "5061"
+        ],
+        "attackIds": [
+          "T1552.004",
+          "T1649"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "def-1116",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Defender 1116 / 1117: Malware was found",
+      "aliases": [
+        "Event 1006",
+        "Event 1007",
+        "Event 1015",
+        "Event 1116",
+        "Event 1117",
+        "Event 1118",
+        "Event 1119",
+        "Defender Detection",
+        "malware detected",
+        "antivirus alert",
+        "quarantine",
+        "threat detected",
+        "Windows Defender detection",
+        "remediation failed"
+      ],
+      "keywords": [
+        "defender detection",
+        "malware detected",
+        "antivirus alert",
+        "quarantine",
+        "threat detected",
+        "windows defender detection",
+        "remediation failed"
+      ],
+      "categories": [
+        "execution",
+        "malware"
+      ],
+      "summary": "Defender found something bad (1116), and then did something about it (1117). 1118 and 1119 mean that it tried and failed.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "1006",
+          "1007",
+          "1015",
+          "1116",
+          "1117",
+          "1118",
+          "1119"
+        ],
+        "attackIds": [
+          "T1204.002"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "def-1121",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Defender 1121 / 1122: An attack surface rule stepped in",
+      "aliases": [
+        "Event 1121",
+        "Event 1122",
+        "Event 1123",
+        "Event 1124",
+        "Event 1125",
+        "Event 1126",
+        "Event 1127",
+        "Event 1129",
+        "attack surface reduction",
+        "ASR rule",
+        "Exploit Guard",
+        "controlled folder access",
+        "blocked an operation that is not allowed by your IT administrator",
+        "network protection"
+      ],
+      "keywords": [
+        "attack surface reduction",
+        "asr rule",
+        "exploit guard",
+        "controlled folder access",
+        "blocked an operation that is not allowed by your it administrator",
+        "network protection"
+      ],
+      "categories": [
+        "execution",
+        "defense-evasion"
+      ],
+      "summary": "A rule stopped something that programs hardly ever need to do, such as Word starting another program (1121). In audit mode it only made a note (1122).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "1121",
+          "1122",
+          "1123",
+          "1124",
+          "1125",
+          "1126",
+          "1127",
+          "1129"
+        ],
+        "attackIds": [
+          "T1204.002",
+          "T1003.001",
+          "T1486"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-winrm-91",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "network"
+      ],
+      "domains": [
+        "endpoint",
+        "network"
+      ],
+      "title": "WinRM 6 / 91: PowerShell from another computer",
+      "aliases": [
+        "Event 6",
+        "Event 8",
+        "Event 33",
+        "Event 81",
+        "Event 91",
+        "Event 142",
+        "Event 161",
+        "Event 193",
+        "Creating WSMan Session",
+        "Creating WSMan shell on server",
+        "PowerShell Remoting",
+        "Enter-PSSession",
+        "Invoke-Command",
+        "winrs",
+        "Evil-WinRM",
+        "Windows Remote Management"
+      ],
+      "keywords": [
+        "creating wsman session",
+        "creating wsman shell on server",
+        "powershell remoting",
+        "enter-pssession",
+        "invoke-command",
+        "winrs",
+        "evil-winrm",
+        "windows remote management"
+      ],
+      "categories": [
+        "lateral-movement"
+      ],
+      "summary": "Somebody ran commands on one computer from another. 6 is on the computer they sat at, and 91 is on the one they reached.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "6",
+          "8",
+          "33",
+          "81",
+          "91",
+          "142",
+          "161",
+          "193"
+        ],
+        "attackIds": [
+          "T1021.006"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-sql-18456",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "SQL Server 18456 / 15457: A sign-in failed, or a setting changed",
+      "aliases": [
+        "Event 18456",
+        "Event 18453",
+        "Event 18454",
+        "Event 15457",
+        "Login failed for user",
+        "xp_cmdshell",
+        "Configuration option changed from 0 to 1",
+        "MSSQLSERVER",
+        "SQL brute force",
+        "sp_configure",
+        "SQL login"
+      ],
+      "keywords": [
+        "login failed for user",
+        "xp_cmdshell",
+        "configuration option changed from 0 to 1",
+        "mssqlserver",
+        "sql brute force",
+        "sp_configure",
+        "sql login"
+      ],
+      "categories": [
+        "credential-access",
+        "execution"
+      ],
+      "summary": "SQL Server refused a sign-in (18456), or one of its settings was changed (15457).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "18456",
+          "18453",
+          "18454",
+          "15457"
+        ],
+        "attackIds": [
+          "T1110",
+          "T1505.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4663",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4663 / 4656 / 4660: A file or key was opened, used or deleted",
+      "aliases": [
+        "Event 4663",
+        "Event 4656",
+        "Event 4658",
+        "Event 4660",
+        "Event 4690",
+        "An attempt was made to access an object",
+        "A handle to an object was requested",
+        "The handle to an object was closed",
+        "An object was deleted",
+        "file auditing",
+        "object access",
+        "SACL",
+        "file read",
+        "file deleted"
+      ],
+      "keywords": [
+        "an attempt was made to access an object",
+        "a handle to an object was requested",
+        "the handle to an object was closed",
+        "an object was deleted",
+        "file auditing",
+        "object access",
+        "sacl",
+        "file read",
+        "file deleted"
+      ],
+      "categories": [
+        "credential-access",
+        "collection"
+      ],
+      "summary": "Somebody opened a file, a folder or a registry key that you chose to watch, and this says what they did with it. 4656 is asking, 4663 is doing, and 4660 is deleting.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4663",
+          "4656",
+          "4658",
+          "4660",
+          "4690"
+        ],
+        "attackIds": [
+          "T1005",
+          "T1003.002",
+          "T1485"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4661",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "identity"
+      ],
+      "domains": [
+        "endpoint",
+        "identity"
+      ],
+      "title": "4661: Somebody looked at accounts and groups",
+      "aliases": [
+        "Event 4661",
+        "A handle to an object was requested",
+        "SAM_GROUP",
+        "SAM_USER",
+        "SAM_DOMAIN",
+        "group enumeration",
+        "net group",
+        "account discovery"
+      ],
+      "keywords": [
+        "a handle to an object was requested",
+        "sam_group",
+        "sam_user",
+        "sam_domain",
+        "group enumeration",
+        "net group",
+        "account discovery"
+      ],
+      "categories": [
+        "discovery"
+      ],
+      "summary": "Somebody asked a domain controller, in an older way, about one account or group. The \"net group\" and \"net user\" commands work like this.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4661"
+        ],
+        "attackIds": [
+          "T1087.002",
+          "T1069.002"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4670",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4670: Who may use something was changed",
+      "aliases": [
+        "Event 4670",
+        "Permissions on an object were changed",
+        "icacls",
+        "takeown",
+        "file permissions changed",
+        "DACL"
+      ],
+      "keywords": [
+        "permissions on an object were changed",
+        "icacls",
+        "takeown",
+        "file permissions changed",
+        "dacl"
+      ],
+      "categories": [
+        "defense-evasion",
+        "persistence"
+      ],
+      "summary": "The permissions on a file, a folder or a registry key were changed. You get the old list and the new one.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4670"
+        ],
+        "attackIds": [
+          "T1222.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4907",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4907: What is watched was changed",
+      "aliases": [
+        "Event 4907",
+        "Auditing settings on object were changed",
+        "SACL changed",
+        "auditing removed"
+      ],
+      "keywords": [
+        "auditing settings on object were changed",
+        "sacl changed",
+        "auditing removed"
+      ],
+      "categories": [
+        "defense-evasion"
+      ],
+      "summary": "Somebody changed the auditing entry on one file or registry key, which is what decides whether 4663 and 4657 are written for it.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4907"
+        ],
+        "attackIds": [
+          "T1685.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5142",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "5142 / 5143 / 5144: A shared folder was made, changed or removed",
+      "aliases": [
+        "Event 5142",
+        "Event 5143",
+        "Event 5144",
+        "A network share object was added",
+        "A network share object was modified",
+        "A network share object was deleted",
+        "new share",
+        "net share",
+        "share permissions"
+      ],
+      "keywords": [
+        "a network share object was added",
+        "a network share object was modified",
+        "a network share object was deleted",
+        "new share",
+        "net share",
+        "share permissions"
+      ],
+      "categories": [
+        "collection",
+        "lateral-movement"
+      ],
+      "summary": "Somebody shared a folder (5142), changed a share (5143) or stopped sharing one (5144).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5142",
+          "5143",
+          "5144"
+        ],
+        "attackIds": [
+          "T1021.002",
+          "T1074"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-6416",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "6416: A new device was plugged in",
+      "aliases": [
+        "Event 6416",
+        "Event 6419",
+        "Event 6420",
+        "Event 6421",
+        "Event 6422",
+        "Event 6423",
+        "Event 6424",
+        "A new external device was recognized by the system",
+        "USB",
+        "USB stick",
+        "removable media",
+        "A device was disabled",
+        "A device was enabled",
+        "The installation of this device is forbidden by system policy",
+        "plug and play"
+      ],
+      "keywords": [
+        "a new external device was recognized by the system",
+        "usb",
+        "usb stick",
+        "removable media",
+        "a device was disabled",
+        "a device was enabled",
+        "the installation of this device is forbidden by system policy",
+        "plug and play"
+      ],
+      "categories": [
+        "initial-access",
+        "collection"
+      ],
+      "summary": "Windows met a new device: a USB stick, a phone, a keyboard, a screen. The others cover one that was switched off, switched on or refused.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "6416",
+          "6419",
+          "6420",
+          "6421",
+          "6422",
+          "6423",
+          "6424"
+        ],
+        "attackIds": [
+          "T1091",
+          "T1200",
+          "T1052.001"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-fw-2097",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "network"
+      ],
+      "domains": [
+        "endpoint",
+        "network"
+      ],
+      "title": "Firewall 2097 / 4946: A firewall rule was added or changed",
+      "aliases": [
+        "Event 2004",
+        "Event 2005",
+        "Event 2006",
+        "Event 2071",
+        "Event 2097",
+        "Event 2099",
+        "Event 2052",
+        "Event 2033",
+        "Event 4946",
+        "Event 4947",
+        "Event 4948",
+        "Windows Firewall exception list",
+        "A rule was added",
+        "A rule was modified",
+        "A rule was deleted",
+        "All rules have been deleted",
+        "netsh advfirewall",
+        "New-NetFirewallRule",
+        "firewall rule added"
+      ],
+      "keywords": [
+        "windows firewall exception list",
+        "a rule was added",
+        "a rule was modified",
+        "a rule was deleted",
+        "all rules have been deleted",
+        "netsh advfirewall",
+        "new-netfirewallrule",
+        "firewall rule added"
+      ],
+      "categories": [
+        "defense-evasion"
+      ],
+      "summary": "Somebody opened or closed a hole in this computer's firewall.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "2004",
+          "2005",
+          "2006",
+          "2071",
+          "2097",
+          "2099",
+          "2052",
+          "2033",
+          "4946",
+          "4947",
+          "4948"
+        ],
+        "attackIds": [
+          "T1686.003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-fw-2003",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "network"
+      ],
+      "domains": [
+        "endpoint",
+        "network"
+      ],
+      "title": "Firewall 2003 / 5025: The firewall was switched off or changed",
+      "aliases": [
+        "Event 2002",
+        "Event 2003",
+        "Event 2010",
+        "Event 2082",
+        "Event 2083",
+        "Event 4949",
+        "Event 4950",
+        "Event 4956",
+        "Event 5024",
+        "Event 5025",
+        "Event 5027",
+        "Event 5030",
+        "Windows Firewall setting has changed",
+        "firewall disabled",
+        "firewall turned off",
+        "The Windows Firewall service was stopped",
+        "Windows Firewall settings were restored to the default values",
+        "network profile changed"
+      ],
+      "keywords": [
+        "windows firewall setting has changed",
+        "firewall disabled",
+        "firewall turned off",
+        "the windows firewall service was stopped",
+        "windows firewall settings were restored to the default values",
+        "network profile changed"
+      ],
+      "categories": [
+        "defense-evasion"
+      ],
+      "summary": "A setting for the whole firewall changed (2003), or the firewall itself stopped (5025). One rule opens one hole, and this can take down the wall.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "2002",
+          "2003",
+          "2010",
+          "2082",
+          "2083",
+          "4949",
+          "4950",
+          "4956",
+          "5024",
+          "5025",
+          "5027",
+          "5030"
+        ],
+        "attackIds": [
+          "T1686.003"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5156",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "network"
+      ],
+      "domains": [
+        "endpoint",
+        "network"
+      ],
+      "title": "5156 / 5158: A connection was allowed",
+      "aliases": [
+        "Event 5154",
+        "Event 5155",
+        "Event 5156",
+        "Event 5158",
+        "Event 5159",
+        "Windows Filtering Platform has permitted a connection",
+        "permitted a bind to a local port",
+        "permitted an application or service to listen on a port",
+        "WFP",
+        "network connection"
+      ],
+      "keywords": [
+        "windows filtering platform has permitted a connection",
+        "permitted a bind to a local port",
+        "permitted an application or service to listen on a port",
+        "wfp",
+        "network connection"
+      ],
+      "categories": [
+        "command-and-control",
+        "lateral-movement"
+      ],
+      "summary": "A program connected to another computer, or was connected to. The record has the program, both addresses and both ports.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5154",
+          "5155",
+          "5156",
+          "5158",
+          "5159"
+        ],
+        "attackIds": [
+          "T1071",
+          "T1049"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5157",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows",
+        "network"
+      ],
+      "domains": [
+        "endpoint",
+        "network"
+      ],
+      "title": "5157 / 5152: A connection was blocked",
+      "aliases": [
+        "Event 5152",
+        "Event 5153",
+        "Event 5157",
+        "Event 5031",
+        "Windows Filtering Platform has blocked a connection",
+        "blocked a packet",
+        "WFP drop",
+        "firewall block",
+        "Windows Firewall blocked an application from accepting incoming connections"
+      ],
+      "keywords": [
+        "windows filtering platform has blocked a connection",
+        "blocked a packet",
+        "wfp drop",
+        "firewall block",
+        "windows firewall blocked an application from accepting incoming connections"
+      ],
+      "categories": [
+        "discovery",
+        "lateral-movement"
+      ],
+      "summary": "The firewall on this computer refused a connection (5157), dropped a single packet (5152) or stopped a program from waiting for connections (5031).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5152",
+          "5153",
+          "5157",
+          "5031"
+        ],
+        "attackIds": [
+          "T1046"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4689",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4689: A process has exited",
+      "aliases": [
+        "Event 4689",
+        "process ended",
+        "process termination",
+        "process stopped",
+        "exit code"
+      ],
+      "keywords": [
+        "process ended",
+        "process termination",
+        "process stopped",
+        "exit code"
+      ],
+      "categories": [
+        "execution"
+      ],
+      "summary": "A program ended. With 4688 it tells you how long the program ran, and with what result.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4689"
+        ],
+        "attackIds": [],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4703",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4703: A program switched its rights on or off",
+      "aliases": [
+        "Event 4703",
+        "A token right was adjusted",
+        "A user right was adjusted",
+        "AdjustTokenPrivileges",
+        "SeDebugPrivilege enabled",
+        "token privileges"
+      ],
+      "keywords": [
+        "a token right was adjusted",
+        "a user right was adjusted",
+        "adjusttokenprivileges",
+        "sedebugprivilege enabled",
+        "token privileges"
+      ],
+      "categories": [
+        "privilege"
+      ],
+      "summary": "A running program switched on a power that it had but was not using, such as reading other programs' memory.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4703"
+        ],
+        "attackIds": [
+          "T1134"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-ps-400",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "PowerShell 400 / 403 / 600: PowerShell started or stopped",
+      "aliases": [
+        "Event 400",
+        "Event 403",
+        "Event 600",
+        "Event 800",
+        "Engine state is changed from None to Available",
+        "Windows PowerShell log",
+        "EngineVersion",
+        "HostApplication",
+        "PowerShell downgrade",
+        "PowerShell version 2"
+      ],
+      "keywords": [
+        "engine state is changed from none to available",
+        "windows powershell log",
+        "engineversion",
+        "hostapplication",
+        "powershell downgrade",
+        "powershell version 2"
+      ],
+      "categories": [
+        "execution",
+        "powershell"
+      ],
+      "summary": "PowerShell was opened (400) or closed (403). It is in an older log, and is kept on every computer without any setting.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "400",
+          "403",
+          "600",
+          "800"
+        ],
+        "attackIds": [
+          "T1059.001",
+          "T1689"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-3077",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Code Integrity 3076 / 3077: A file was not trusted",
+      "aliases": [
+        "Event 3076",
+        "Event 3077",
+        "Event 3033",
+        "Event 3063",
+        "Event 3065",
+        "Event 3066",
+        "Event 3089",
+        "Event 3099",
+        "Event 3001",
+        "Event 3004",
+        "Event 3023",
+        "App Control for Business",
+        "WDAC",
+        "Windows Defender Application Control",
+        "code integrity policy",
+        "vulnerable driver blocklist",
+        "unsigned driver",
+        "LSA protection",
+        "signing level"
+      ],
+      "keywords": [
+        "app control for business",
+        "wdac",
+        "windows defender application control",
+        "code integrity policy",
+        "vulnerable driver blocklist",
+        "unsigned driver",
+        "lsa protection",
+        "signing level"
+      ],
+      "categories": [
+        "execution",
+        "defense-evasion"
+      ],
+      "summary": "Windows checked a program, a library or a driver against the rules about who may be trusted. 3077 blocked it, and 3076 would have done.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "3076",
+          "3077",
+          "3033",
+          "3063",
+          "3065",
+          "3066",
+          "3089",
+          "3099",
+          "3001",
+          "3004",
+          "3023"
+        ],
+        "attackIds": [
+          "T1553",
+          "T1068"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-applocker-8004",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "AppLocker 8003 / 8004: A program was not on the list",
+      "aliases": [
+        "Event 8002",
+        "Event 8003",
+        "Event 8004",
+        "Event 8005",
+        "Event 8006",
+        "Event 8007",
+        "Event 8001",
+        "AppLocker",
+        "was prevented from running",
+        "was allowed to run but would have been prevented from running",
+        "application allow list",
+        "application control"
+      ],
+      "keywords": [
+        "applocker",
+        "was prevented from running",
+        "was allowed to run but would have been prevented from running",
+        "application allow list",
+        "application control"
+      ],
+      "categories": [
+        "execution",
+        "defense-evasion"
+      ],
+      "summary": "AppLocker stopped a program that is not allowed here (8004), or noted that it would have (8003).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "8002",
+          "8003",
+          "8004",
+          "8005",
+          "8006",
+          "8007",
+          "8001"
+        ],
+        "attackIds": [
+          "T1204.002",
+          "T1218"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-app-1000",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Application 1000 / 1001 / 1002: A program crashed or froze",
+      "aliases": [
+        "Event 1000",
+        "Event 1001",
+        "Event 1002",
+        "Event 1026",
+        "Application Error",
+        "Windows Error Reporting",
+        "Application Hang",
+        "faulting application name",
+        "faulting module name",
+        ".NET Runtime",
+        "crash",
+        "exploit attempt"
+      ],
+      "keywords": [
+        "application error",
+        "windows error reporting",
+        "application hang",
+        "faulting application name",
+        "faulting module name",
+        ".net runtime",
+        "crash",
+        "exploit attempt"
+      ],
+      "categories": [
+        "execution"
+      ],
+      "summary": "A program stopped because of a fault (1000), or stopped answering (1002). 1001 is the report that Windows made about it.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "1000",
+          "1001",
+          "1002",
+          "1026"
+        ],
+        "attackIds": [
+          "T1203",
+          "T1068"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-7040",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "7036 / 7040: A service stopped, started or changed how it starts",
+      "aliases": [
+        "Event 7036",
+        "Event 7040",
+        "Event 7035",
+        "The start type of the service was changed",
+        "entered the stopped state",
+        "entered the running state",
+        "service disabled",
+        "service stopped"
+      ],
+      "keywords": [
+        "the start type of the service was changed",
+        "entered the stopped state",
+        "entered the running state",
+        "service disabled",
+        "service stopped"
+      ],
+      "categories": [
+        "defense-evasion",
+        "impact"
+      ],
+      "summary": "A service went into another state (7036), or somebody changed whether it starts with Windows (7040).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "7036",
+          "7040",
+          "7035"
+        ],
+        "attackIds": [
+          "T1489",
+          "T1685"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-7031",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "7031 / 7034 / 7023: A service failed",
+      "aliases": [
+        "Event 7031",
+        "Event 7034",
+        "Event 7023",
+        "Event 7024",
+        "Event 7000",
+        "Event 7009",
+        "terminated unexpectedly",
+        "terminated with the following error",
+        "failed to start",
+        "service crash",
+        "service control manager error"
+      ],
+      "keywords": [
+        "terminated unexpectedly",
+        "terminated with the following error",
+        "failed to start",
+        "service crash",
+        "service control manager error"
+      ],
+      "categories": [
+        "impact",
+        "defense-evasion"
+      ],
+      "summary": "A service died without being asked to (7031, 7034), stopped with an error (7023, 7024) or never started (7000, 7009).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "7031",
+          "7034",
+          "7023",
+          "7024",
+          "7000",
+          "7009"
+        ],
+        "attackIds": [
+          "T1489",
+          "T1685"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4699",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4699 to 4702: A scheduled task was changed or deleted",
+      "aliases": [
+        "Event 4699",
+        "Event 4700",
+        "Event 4701",
+        "Event 4702",
+        "A scheduled task was deleted",
+        "A scheduled task was enabled",
+        "A scheduled task was disabled",
+        "A scheduled task was updated"
+      ],
+      "keywords": [
+        "a scheduled task was deleted",
+        "a scheduled task was enabled",
+        "a scheduled task was disabled",
+        "a scheduled task was updated"
+      ],
+      "categories": [
+        "persistence",
+        "defense-evasion"
+      ],
+      "summary": "A task was deleted (4699), switched on (4700), switched off (4701) or edited (4702).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4699",
+          "4700",
+          "4701",
+          "4702"
+        ],
+        "attackIds": [
+          "T1053.005",
+          "T1070"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-task-106",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Task Scheduler 106 / 140 / 141 / 200: What a task did",
+      "aliases": [
+        "Event 106",
+        "Event 140",
+        "Event 141",
+        "Event 142",
+        "Event 200",
+        "Event 201",
+        "Event 100",
+        "Event 102",
+        "Event 129",
+        "registered Task Scheduler task",
+        "updated Task Scheduler task",
+        "deleted Task Scheduler task",
+        "launched action",
+        "task history",
+        "TaskScheduler Operational"
+      ],
+      "keywords": [
+        "registered task scheduler task",
+        "updated task scheduler task",
+        "deleted task scheduler task",
+        "launched action",
+        "task history",
+        "taskscheduler operational"
+      ],
+      "categories": [
+        "execution",
+        "persistence"
+      ],
+      "summary": "The history of every scheduled task: made (106), edited (140), deleted (141), and each time that it ran something (200) and finished (201).",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "106",
+          "140",
+          "141",
+          "142",
+          "200",
+          "201",
+          "100",
+          "102",
+          "129"
+        ],
+        "attackIds": [
+          "T1053.005"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-bits-59",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "BITS 3 / 59 / 60: A download in the background",
+      "aliases": [
+        "Event 3",
+        "Event 4",
+        "Event 59",
+        "Event 60",
+        "Event 61",
+        "Event 16403",
+        "Background Intelligent Transfer Service",
+        "bitsadmin",
+        "Start-BitsTransfer",
+        "BITS created a new job",
+        "BITS started the transfer job",
+        "BITS persistence"
+      ],
+      "keywords": [
+        "background intelligent transfer service",
+        "bitsadmin",
+        "start-bitstransfer",
+        "bits created a new job",
+        "bits started the transfer job",
+        "bits persistence"
+      ],
+      "categories": [
+        "command-and-control",
+        "persistence",
+        "defense-evasion"
+      ],
+      "summary": "Windows' own download service was given a job (3), began to fetch a file (59) and finished or stopped (60). Windows Update and browsers use it.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "3",
+          "4",
+          "59",
+          "60",
+          "61",
+          "16403"
+        ],
+        "attackIds": [
+          "T1197",
+          "T1105"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4616",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4616: The clock was changed",
+      "aliases": [
+        "Event 4616",
+        "The system time was changed",
+        "time change",
+        "clock changed",
+        "timestomping",
+        "Kernel-General 1"
+      ],
+      "keywords": [
+        "the system time was changed",
+        "time change",
+        "clock changed",
+        "timestomping",
+        "kernel-general 1"
+      ],
+      "categories": [
+        "defense-evasion"
+      ],
+      "summary": "The computer's clock was set to another time. Windows does this itself, many times a day, by tiny amounts.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4616"
+        ],
+        "attackIds": [
+          "T1070.006"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-4826",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "4826: How Windows was told to start",
+      "aliases": [
+        "Event 4826",
+        "Boot Configuration Data loaded",
+        "bcdedit",
+        "test signing",
+        "testsigning",
+        "kernel debugging",
+        "nointegritychecks",
+        "boot settings"
+      ],
+      "keywords": [
+        "boot configuration data loaded",
+        "bcdedit",
+        "test signing",
+        "testsigning",
+        "kernel debugging",
+        "nointegritychecks",
+        "boot settings"
+      ],
+      "categories": [
+        "defense-evasion",
+        "persistence"
+      ],
+      "summary": "At each start, Windows writes down the settings that it started with. A few of them switch off the check on who signed a driver.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4826"
+        ],
+        "attackIds": [
+          "T1553.006",
+          "T1542"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-5038",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "5038 / 6281: A file is not what it was signed as",
+      "aliases": [
+        "Event 5038",
+        "Event 6281",
+        "Event 6410",
+        "Code integrity determined that the image hash of a file is not valid",
+        "page hashes of an image file are not valid",
+        "corrupt driver",
+        "tampered file"
+      ],
+      "keywords": [
+        "code integrity determined that the image hash of a file is not valid",
+        "page hashes of an image file are not valid",
+        "corrupt driver",
+        "tampered file"
+      ],
+      "categories": [
+        "defense-evasion"
+      ],
+      "summary": "A program or driver does not match its signature. Either it has been changed since it was signed, or the disk is failing.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "5038",
+          "6281",
+          "6410"
+        ],
+        "attackIds": [
+          "T1553",
+          "T1554"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-sys-1074",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "1074 / 6008 / 41: The computer stopped or restarted",
+      "aliases": [
+        "Event 1074",
+        "Event 1076",
+        "Event 6005",
+        "Event 6006",
+        "Event 6008",
+        "Event 6009",
+        "Event 6013",
+        "Event 41",
+        "Event 12",
+        "Event 13",
+        "Event 4608",
+        "Event 4609",
+        "Windows is starting up",
+        "unexpected shutdown",
+        "The previous system shutdown was unexpected",
+        "has initiated the restart of computer",
+        "The Event log service was started",
+        "Kernel-Power",
+        "reboot",
+        "uptime",
+        "Event log service was stopped"
+      ],
+      "keywords": [
+        "windows is starting up",
+        "unexpected shutdown",
+        "the previous system shutdown was unexpected",
+        "has initiated the restart of computer",
+        "the event log service was started",
+        "kernel-power",
+        "reboot",
+        "uptime",
+        "event log service was stopped"
+      ],
+      "categories": [
+        "impact"
+      ],
+      "summary": "Together these tell you when a computer went down, when it came back, and whether anybody asked it to.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "1074",
+          "1076",
+          "6005",
+          "6006",
+          "6008",
+          "6009",
+          "6013",
+          "41",
+          "12",
+          "13",
+          "4608",
+          "4609"
+        ],
+        "attackIds": [
+          "T1529"
+        ],
+        "ports": [],
+        "filenames": []
+      },
+      "shard": "operational",
+      "articleUrl": "",
+      "topicUrl": ""
+    },
+    {
+      "id": "evt-routine",
+      "kind": "event",
+      "section": "operational",
+      "platforms": [
+        "windows"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Events that rarely matter: 4904, 4985, 5447 and others",
+      "aliases": [
+        "Event 4904",
+        "Event 4905",
+        "Event 4985",
+        "Event 5447",
+        "Event 4793",
+        "Event 5378",
+        "Event 4664",
+        "Event 4614",
+        "Event 4610",
+        "Event 4611",
+        "Event 4622",
+        "Event 4691",
+        "An attempt was made to register a security event source",
+        "The state of a transaction has changed",
+        "A Windows Filtering Platform filter has been changed",
+        "The Password Policy Checking API was called",
+        "An attempt was made to create a hard link",
+        "notification package",
+        "authentication package",
+        "security package",
+        "credentials delegation was disallowed",
+        "noise events"
+      ],
+      "keywords": [
+        "an attempt was made to register a security event source",
+        "the state of a transaction has changed",
+        "a windows filtering platform filter has been changed",
+        "the password policy checking api was called",
+        "an attempt was made to create a hard link",
+        "notification package",
+        "authentication package",
+        "security package",
+        "credentials delegation was disallowed",
+        "noise events"
+      ],
+      "categories": [
+        "defense-evasion",
+        "persistence"
+      ],
+      "summary": "Some numbers fill the log and almost never tell you anything. This page is so that you can move on when you meet one, with a note of the few times when you should not.",
+      "commonImplementations": [],
+      "identifiers": {
+        "eventIds": [
+          "4904",
+          "4905",
+          "4985",
+          "5447",
+          "4793",
+          "5378",
+          "4664",
+          "4614",
+          "4610",
+          "4611",
+          "4622",
+          "4691"
+        ],
+        "attackIds": [
+          "T1547.002",
+          "T1547.005",
+          "T1556.002"
         ],
         "ports": [],
         "filenames": []

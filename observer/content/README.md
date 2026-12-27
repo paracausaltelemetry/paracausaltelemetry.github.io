@@ -13,3 +13,16 @@
 - `### Opened` (artefacts) is the record left when somebody reads it: `log: which record | on which place`, its fields, and `then:`.
 - `### Check` (three), `### Normal`, `### Stop` (two or three), `### Find` as `label | value | platform | kind | note`.
 - Every claim needs a source that has been opened, and every field the name its log really uses. No two pages share a sentence. Names, addresses and passwords are made up.
+
+## Events
+
+`events`: one file per group of logs, one entry per Windows or Sysmon event. `node scripts/build-observer-events.mjs` turns them into `observer/data/shards/operational.json` and `observer/data/catalog.json`.
+
+- A heading is the page's id: `evt-4688`, `rdp-1149`, `def-1116`, `sysmon-1`. One page can cover several numbers, listed in `ids`.
+- `on`: `windows`, `identity` or `network`. `also`: other names people search for, the event's own title included. `attack` and `links` as above. `ms`: numbers with a page in Microsoft's list of Security events. `source`: any other source.
+- `### Record` shows the event field by field. `log: which record | on which computer`, then `Name = normal ~ suspicious | what it means ! why the second one stands out`. Leave out the `~` and the `!` when both sides are the same. `then:` adds a closing line, and has to be there when the event has no fields.
+- `### Logged`: `Security | audit setting`, and the builder says whether it is on by default. Any other log is `log | provider`, with how to turn it on below.
+- `### Values` (optional): a heading, then `value | what it means`.
+- `### Check` (three), `### Normal`, and `### Queries`, each a fenced block that starts with `powershell`, `kql` or `xml` and a label. Write `$p[SubjectUserName]` and the builder puts in the field's place.
+- Field names are checked against `events/fields.json`, which `scripts/build-event-fields.ps1` reads from Windows. Run it after adding an event. Events from programs that are not part of Windows are added there by hand, from a real record.
+- Plain lookup pages only: no characters and no storylines. No two pages share a sentence.

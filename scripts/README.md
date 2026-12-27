@@ -14,6 +14,8 @@ Run after editing the source. CI runs them with `--check`.
 - `build-breakpoint.mjs`: Breakpoint game, manual, levels and ports bingo (then run `node tests/breakpoint/run.mjs`)
 - `build-ports.mjs`: Observer's port pages, from `observer/content/ports.md` (then run `build-observer-index.mjs` and `build-internet-weather.mjs`)
 - `build-observer-pages.mjs`: Observer's attack, service and artefact pages, from `observer/content/` (then run `build-ports.mjs` and `build-observer-index.mjs`)
+- `build-observer-events.mjs`: Observer's Windows and Sysmon event pages, from `observer/content/events/` (then run `build-observer-pages.mjs`, `build-ports.mjs` and `build-observer-index.mjs`)
+- `build-event-fields.ps1`: the real field names of each Windows event, read from Windows into `observer/content/events/fields.json` (Windows only, run by hand after adding an event)
 - `build-observer-index.mjs`: what Ctrl+K searches of Observer (after changing `observer/data/catalog.json`)
 - `build-outbreaks.mjs`: Outbreaks, the malware museum (then run `node tests/outbreaks/run.mjs`)
 - `build-space-desk.mjs`: Space desk, the live satellites (then run `node tests/space-desk/run.mjs`)

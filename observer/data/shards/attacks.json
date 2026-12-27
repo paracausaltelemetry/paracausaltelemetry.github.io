@@ -88,7 +88,23 @@
         "events": [
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
+          },
+          {
+            "id": "evt-4886",
+            "title": "4886 / 4887 / 4888: A certificate was asked for, issued or refused"
+          },
+          {
+            "id": "evt-4898",
+            "title": "4898 / 4899 / 4900: A certificate template was loaded or changed"
+          },
+          {
+            "id": "evt-4876",
+            "title": "4876: A backup of the certificate authority was started"
+          },
+          {
+            "id": "evt-5058",
+            "title": "5058 / 5059 / 5061: A private key was used, copied or deleted"
           }
         ],
         "services": [
@@ -116,6 +132,10 @@
       },
       "related": [
         "evt-4768",
+        "evt-4886",
+        "evt-4898",
+        "evt-4876",
+        "evt-5058",
         "service-active-directory-certificate-services",
         "artefact-ad-cs-ca-private-keys-and-certificates",
         "attack-ntlm-relay",
@@ -308,7 +328,19 @@
         "events": [
           {
             "id": "evt-4728",
-            "title": "4728 / 4732 / 4756: Member added to a privileged group"
+            "title": "4728 / 4732 / 4756: A member was added to a security group"
+          },
+          {
+            "id": "evt-5136",
+            "title": "5136: A directory service object was modified"
+          },
+          {
+            "id": "evt-4662",
+            "title": "4662: An operation was performed on an object"
+          },
+          {
+            "id": "evt-4780",
+            "title": "4780: The ACL was set on accounts which are members of administrators groups"
           }
         ],
         "attacks": [
@@ -330,6 +362,9 @@
       },
       "related": [
         "evt-4728",
+        "evt-5136",
+        "evt-4662",
+        "evt-4780",
         "attack-dcshadow",
         "attack-group-policy-abuse",
         "service-ldap"
@@ -1402,11 +1437,15 @@
         "events": [
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4738",
+            "title": "4738: A user account was changed"
           }
         ],
         "services": [
@@ -1425,6 +1464,7 @@
       "related": [
         "evt-4768",
         "evt-4624",
+        "evt-4738",
         "service-kerberos",
         "attack-kerberoasting"
       ],
@@ -2034,11 +2074,27 @@
           },
           {
             "id": "sysmon-13",
-            "title": "Sysmon 11 / 12 / 13 / 14: File and registry events"
+            "title": "Sysmon 12 / 13 / 14: The registry was changed"
           },
           {
             "id": "def-5001",
-            "title": "Defender 5001 / 5007 / 1116 / 1117: Microsoft Defender events"
+            "title": "Defender 5001 / 5007 / 5013: Protection was switched off or changed"
+          },
+          {
+            "id": "sysmon-6",
+            "title": "Sysmon 6: A driver was loaded"
+          },
+          {
+            "id": "evt-3077",
+            "title": "Code Integrity 3076 / 3077: A file was not trusted"
+          },
+          {
+            "id": "evt-4826",
+            "title": "4826: How Windows was told to start"
+          },
+          {
+            "id": "evt-5038",
+            "title": "5038 / 6281: A file is not what it was signed as"
           }
         ],
         "attacks": [
@@ -2056,6 +2112,10 @@
         "sysmon-3",
         "sysmon-13",
         "def-5001",
+        "sysmon-6",
+        "evt-3077",
+        "evt-4826",
+        "evt-5038",
         "attack-evil-maid",
         "attack-log-clearing-and-defence-impairment"
       ],
@@ -2262,6 +2322,10 @@
           {
             "id": "sysmon-1",
             "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "evt-dpapi-16385",
+            "title": "DPAPI 16385: A program unlocked protected data"
           }
         ],
         "artefacts": [
@@ -2288,6 +2352,7 @@
       "related": [
         "evt-4688",
         "sysmon-1",
+        "evt-dpapi-16385",
         "artefact-browser-cookies-and-session-stores",
         "artefact-browser-password-databases",
         "artefact-dpapi-master-keys-and-credential-blobs",
@@ -2508,6 +2573,10 @@
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4771",
+            "title": "4771: Kerberos pre-authentication failed"
           }
         ],
         "attacks": [
@@ -2535,6 +2604,7 @@
         "evt-4625",
         "evt-4740",
         "evt-4624",
+        "evt-4771",
         "attack-password-spraying",
         "attack-credential-stuffing",
         "service-rdp",
@@ -3048,6 +3118,14 @@
           {
             "id": "sysmon-22",
             "title": "Sysmon 22: DNS query"
+          },
+          {
+            "id": "sysmon-17",
+            "title": "Sysmon 17 / 18: Named pipe created / connected"
+          },
+          {
+            "id": "evt-5156",
+            "title": "5156 / 5158: A connection was allowed"
           }
         ],
         "attacks": [
@@ -3075,6 +3153,8 @@
         "ref-network-telemetry-zeek",
         "sysmon-3",
         "sysmon-22",
+        "sysmon-17",
+        "evt-5156",
         "attack-dns-tunnelling",
         "attack-process-injection",
         "attack-data-exfiltration",
@@ -7006,7 +7086,19 @@
         "events": [
           {
             "id": "evt-4662",
-            "title": "4662: An operation was performed on a directory object (DCSync)"
+            "title": "4662: An operation was performed on an object"
+          },
+          {
+            "id": "evt-4741",
+            "title": "4741 / 4742 / 4743: A computer account was created, changed or deleted"
+          },
+          {
+            "id": "evt-5137",
+            "title": "5137 / 5141: A directory object was created or deleted"
+          },
+          {
+            "id": "evt-4928",
+            "title": "4928 / 4929: A domain controller started or stopped copying from another"
           }
         ],
         "attacks": [
@@ -7028,6 +7120,9 @@
       },
       "related": [
         "evt-4662",
+        "evt-4741",
+        "evt-5137",
+        "evt-4928",
         "attack-dcsync",
         "attack-adminsdholder-and-sdprop-persistence",
         "service-ldap"
@@ -7231,11 +7326,23 @@
         "events": [
           {
             "id": "evt-4662",
-            "title": "4662: An operation was performed on a directory object (DCSync)"
+            "title": "4662: An operation was performed on an object"
           },
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4782",
+            "title": "4782: The password hash of an account was accessed"
+          },
+          {
+            "id": "evt-4928",
+            "title": "4928 / 4929: A domain controller started or stopped copying from another"
+          },
+          {
+            "id": "evt-5827",
+            "title": "Netlogon 5827 to 5831: Weak connections from a computer account"
           }
         ],
         "attacks": [
@@ -7262,6 +7369,9 @@
       "related": [
         "evt-4662",
         "evt-4624",
+        "evt-4782",
+        "evt-4928",
+        "evt-5827",
         "attack-golden-ticket",
         "attack-dcshadow",
         "attack-ntdsdit-theft",
@@ -8342,7 +8452,7 @@
         "events": [
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
           },
           {
             "id": "evt-4688",
@@ -8351,6 +8461,18 @@
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4765",
+            "title": "4765 / 4766: SID History was added to an account"
+          },
+          {
+            "id": "evt-4706",
+            "title": "4706 / 4707 / 4716: A trust with another domain changed"
+          },
+          {
+            "id": "evt-4675",
+            "title": "4675: SIDs were filtered"
           }
         ],
         "attacks": [
@@ -8378,6 +8500,9 @@
         "evt-4769",
         "evt-4688",
         "evt-4624",
+        "evt-4765",
+        "evt-4706",
+        "evt-4675",
         "attack-golden-ticket",
         "service-global-catalog",
         "service-ldap",
@@ -9248,6 +9373,12 @@
             "title": "Packet capture and Wireshark"
           }
         ],
+        "events": [
+          {
+            "id": "evt-6272",
+            "title": "6272 / 6273: Let in, or refused, by Network Policy Server"
+          }
+        ],
         "attacks": [
           {
             "id": "attack-wi-fi-deauthentication",
@@ -9265,6 +9396,7 @@
       },
       "related": [
         "ref-network-telemetry-packet-capture-and-wireshark",
+        "evt-6272",
         "attack-wi-fi-deauthentication",
         "attack-rogue-access-point",
         "attack-on-path-attack"
@@ -10177,6 +10309,12 @@
             "title": "Microsoft 365 and Entra telemetry"
           }
         ],
+        "events": [
+          {
+            "id": "evt-adfs-1200",
+            "title": "AD FS 1200 to 1207: Sign-ins through your own sign-in server"
+          }
+        ],
         "services": [
           {
             "id": "service-active-directory-federation-services",
@@ -10202,6 +10340,7 @@
       },
       "related": [
         "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
+        "evt-adfs-1200",
         "service-active-directory-federation-services",
         "service-saml-federation",
         "artefact-saml-oidc-signing-keys-and-federation-certificates",
@@ -10380,15 +10519,27 @@
         "events": [
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
           },
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4765",
+            "title": "4765 / 4766: SID History was added to an account"
+          },
+          {
+            "id": "evt-4770",
+            "title": "4770: A Kerberos service ticket was renewed"
+          },
+          {
+            "id": "evt-4627",
+            "title": "4627: Group membership information"
           }
         ],
         "attacks": [
@@ -10418,6 +10569,9 @@
         "evt-4769",
         "evt-4768",
         "evt-4624",
+        "evt-4765",
+        "evt-4770",
+        "evt-4627",
         "attack-silver-ticket",
         "attack-dcsync",
         "artefact-ntds-dit",
@@ -10817,6 +10971,18 @@
           {
             "id": "evt-4698",
             "title": "4698: A scheduled task was created"
+          },
+          {
+            "id": "evt-5136",
+            "title": "5136: A directory service object was modified"
+          },
+          {
+            "id": "evt-5137",
+            "title": "5137 / 5141: A directory object was created or deleted"
+          },
+          {
+            "id": "evt-4713",
+            "title": "4713 / 4739: Password, lockout or Kerberos policy changed"
           }
         ],
         "artefacts": [
@@ -10844,6 +11010,9 @@
       },
       "related": [
         "evt-4698",
+        "evt-5136",
+        "evt-5137",
+        "evt-4713",
         "artefact-group-policy-preferences-cpassword",
         "service-ldap",
         "service-smb",
@@ -12804,11 +12973,15 @@
         "events": [
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
           },
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-kdc-201",
+            "title": "KDCSVC 201 to 209: Kerberos tickets that still need RC4"
           }
         ],
         "services": [
@@ -12831,6 +13004,7 @@
       "related": [
         "evt-4769",
         "evt-4624",
+        "evt-kdc-201",
         "service-kerberos",
         "attack-as-rep-roasting",
         "attack-silver-ticket"
@@ -13055,11 +13229,23 @@
         "events": [
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
           },
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-5136",
+            "title": "5136: A directory service object was modified"
+          },
+          {
+            "id": "evt-4738",
+            "title": "4738: A user account was changed"
+          },
+          {
+            "id": "evt-4741",
+            "title": "4741 / 4742 / 4743: A computer account was created, changed or deleted"
           }
         ],
         "attacks": [
@@ -13086,6 +13272,9 @@
       "related": [
         "evt-4769",
         "evt-4624",
+        "evt-5136",
+        "evt-4738",
+        "evt-4741",
         "attack-ntlm-relay",
         "attack-shadow-credentials",
         "service-kerberos",
@@ -14511,6 +14700,14 @@
           {
             "id": "sysmon-3",
             "title": "Sysmon 3: Network connection"
+          },
+          {
+            "id": "evt-applocker-8004",
+            "title": "AppLocker 8003 / 8004: A program was not on the list"
+          },
+          {
+            "id": "evt-bits-59",
+            "title": "BITS 3 / 59 / 60: A download in the background"
           }
         ],
         "attacks": [
@@ -14528,6 +14725,8 @@
         "evt-4688",
         "sysmon-1",
         "sysmon-3",
+        "evt-applocker-8004",
+        "evt-bits-59",
         "attack-powershell-abuse",
         "attack-dll-search-order-hijacking-and-side-loading"
       ],
@@ -15035,7 +15234,27 @@
           },
           {
             "id": "def-5001",
-            "title": "Defender 5001 / 5007 / 1116 / 1117: Microsoft Defender events"
+            "title": "Defender 5001 / 5007 / 5013: Protection was switched off or changed"
+          },
+          {
+            "id": "sysmon-4",
+            "title": "Sysmon 4 / 16: Sysmon stopped, started or was given new rules"
+          },
+          {
+            "id": "sysmon-255",
+            "title": "Sysmon 255: Sysmon itself has a problem"
+          },
+          {
+            "id": "evt-fw-2097",
+            "title": "Firewall 2097 / 4946: A firewall rule was added or changed"
+          },
+          {
+            "id": "evt-7040",
+            "title": "7036 / 7040: A service stopped, started or changed how it starts"
+          },
+          {
+            "id": "evt-fw-2003",
+            "title": "Firewall 2003 / 5025: The firewall was switched off or changed"
           }
         ],
         "attacks": [
@@ -15054,6 +15273,11 @@
         "evt-104",
         "evt-4719",
         "def-5001",
+        "sysmon-4",
+        "sysmon-255",
+        "evt-fw-2097",
+        "evt-7040",
+        "evt-fw-2003",
         "attack-cloud-audit-log-tampering",
         "attack-inhibit-system-recovery"
       ],
@@ -15276,6 +15500,22 @@
           {
             "id": "evt-4688",
             "title": "4688: A new process has been created"
+          },
+          {
+            "id": "def-1116",
+            "title": "Defender 1116 / 1117: Malware was found"
+          },
+          {
+            "id": "def-1121",
+            "title": "Defender 1121 / 1122: An attack surface rule stepped in"
+          },
+          {
+            "id": "evt-4703",
+            "title": "4703: A program switched its rights on or off"
+          },
+          {
+            "id": "evt-3077",
+            "title": "Code Integrity 3076 / 3077: A file was not trusted"
           }
         ],
         "artefacts": [
@@ -15306,6 +15546,10 @@
       "related": [
         "sysmon-10",
         "evt-4688",
+        "def-1116",
+        "def-1121",
+        "evt-4703",
+        "evt-3077",
         "artefact-lsass-memory",
         "artefact-cached-domain-credentials",
         "artefact-windows-credential-manager-and-vault",
@@ -15510,6 +15754,14 @@
           {
             "id": "sysmon-22",
             "title": "Sysmon 22: DNS query"
+          },
+          {
+            "id": "sysmon-27",
+            "title": "Sysmon 27 / 28 / 29: A new program file was blocked or noticed"
+          },
+          {
+            "id": "def-1121",
+            "title": "Defender 1121 / 1122: An attack surface rule stepped in"
           }
         ],
         "attacks": [
@@ -15531,6 +15783,8 @@
         "evt-4688",
         "sysmon-1",
         "sysmon-22",
+        "sysmon-27",
+        "def-1121",
         "attack-spearphishing",
         "attack-powershell-abuse",
         "attack-living-off-the-land-binaries"
@@ -16396,6 +16650,14 @@
           {
             "id": "sysmon-1",
             "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "sysmon-9",
+            "title": "Sysmon 9: The disk was read directly"
+          },
+          {
+            "id": "evt-esent-325",
+            "title": "ESENT 325 / 326 / 327: A database was made, opened or closed"
           }
         ],
         "artefacts": [
@@ -16422,6 +16684,8 @@
       "related": [
         "evt-4688",
         "sysmon-1",
+        "sysmon-9",
+        "evt-esent-325",
         "artefact-ntds-dit",
         "artefact-system-hive-and-boot-key-material",
         "attack-dcsync",
@@ -16598,11 +16862,23 @@
         "events": [
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4776",
+            "title": "4776: A password was checked with NTLM"
+          },
+          {
+            "id": "evt-ldap-2889",
+            "title": "LDAP 2886 to 2889, 3039: Unprotected directory sign-ins"
+          },
+          {
+            "id": "evt-ntlm-8004",
+            "title": "NTLM 8001 to 8004: Who still uses NTLM"
           }
         ],
         "attacks": [
@@ -16629,6 +16905,9 @@
       "related": [
         "evt-4768",
         "evt-4624",
+        "evt-4776",
+        "evt-ldap-2889",
+        "evt-ntlm-8004",
         "attack-llmnr-nbt-ns-poisoning",
         "attack-ad-cs-certificate-abuse",
         "service-smb",
@@ -17724,11 +18003,15 @@
         "events": [
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4648",
+            "title": "4648: A logon was attempted using explicit credentials"
           }
         ],
         "attacks": [
@@ -17751,6 +18034,7 @@
       "related": [
         "evt-4768",
         "evt-4624",
+        "evt-4648",
         "attack-pass-the-hash",
         "attack-pass-the-ticket",
         "service-kerberos"
@@ -18202,11 +18486,15 @@
           },
           {
             "id": "evt-4776",
-            "title": "4776: NTLM credential validation"
+            "title": "4776: A password was checked with NTLM"
           },
           {
             "id": "evt-4672",
             "title": "4672: Special privileges assigned to new logon"
+          },
+          {
+            "id": "evt-ntlm-8004",
+            "title": "NTLM 8001 to 8004: Who still uses NTLM"
           }
         ],
         "artefacts": [
@@ -18240,6 +18528,7 @@
         "evt-4624",
         "evt-4776",
         "evt-4672",
+        "evt-ntlm-8004",
         "artefact-lsass-memory",
         "artefact-sam-hive",
         "attack-lsass-credential-dumping",
@@ -18466,15 +18755,23 @@
         "events": [
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
           },
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4770",
+            "title": "4770: A Kerberos service ticket was renewed"
+          },
+          {
+            "id": "evt-4649",
+            "title": "4649: A replay attack was detected"
           }
         ],
         "artefacts": [
@@ -18504,6 +18801,8 @@
         "evt-4769",
         "evt-4768",
         "evt-4624",
+        "evt-4770",
+        "evt-4649",
         "artefact-kerberos-ticket-cache",
         "artefact-lsass-memory",
         "attack-golden-ticket",
@@ -18681,11 +18980,27 @@
           },
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4625",
             "title": "4625: An account failed to log on"
+          },
+          {
+            "id": "evt-4740",
+            "title": "4740: A user account was locked out"
+          },
+          {
+            "id": "evt-4776",
+            "title": "4776: A password was checked with NTLM"
+          },
+          {
+            "id": "evt-adfs-1200",
+            "title": "AD FS 1200 to 1207: Sign-ins through your own sign-in server"
+          },
+          {
+            "id": "evt-sql-18456",
+            "title": "SQL Server 18456 / 15457: A sign-in failed, or a setting changed"
           }
         ],
         "attacks": [
@@ -18709,6 +19024,10 @@
         "evt-4771",
         "evt-4768",
         "evt-4625",
+        "evt-4740",
+        "evt-4776",
+        "evt-adfs-1200",
+        "evt-sql-18456",
         "attack-brute-force-and-password-guessing",
         "service-kerberos",
         "service-ldap"
@@ -19944,6 +20263,14 @@
           {
             "id": "sysmon-3",
             "title": "Sysmon 3: Network connection"
+          },
+          {
+            "id": "evt-4661",
+            "title": "4661: Somebody looked at accounts and groups"
+          },
+          {
+            "id": "evt-5157",
+            "title": "5157 / 5152: A connection was blocked"
           }
         ],
         "attacks": [
@@ -19960,6 +20287,8 @@
       "related": [
         "ref-network-telemetry-zeek",
         "sysmon-3",
+        "evt-4661",
+        "evt-5157",
         "attack-smb-and-admin-share-lateral-movement",
         "attack-snmp-abuse"
       ],
@@ -20166,7 +20495,15 @@
           },
           {
             "id": "evt-4103",
-            "title": "PowerShell 4103: Module / pipeline logging"
+            "title": "PowerShell 4103: Module logging"
+          },
+          {
+            "id": "evt-winrm-91",
+            "title": "WinRM 6 / 91: PowerShell from another computer"
+          },
+          {
+            "id": "evt-ps-400",
+            "title": "PowerShell 400 / 403 / 600: PowerShell started or stopped"
           }
         ],
         "attacks": [
@@ -20184,6 +20521,8 @@
         "evt-ps-4104",
         "evt-4688",
         "evt-4103",
+        "evt-winrm-91",
+        "evt-ps-400",
         "attack-living-off-the-land-binaries",
         "attack-malicious-documents-and-macros"
       ],
@@ -20397,6 +20736,10 @@
           {
             "id": "sysmon-3",
             "title": "Sysmon 3: Network connection"
+          },
+          {
+            "id": "sysmon-25",
+            "title": "Sysmon 25: Process tampering"
           }
         ],
         "attacks": [
@@ -20414,6 +20757,7 @@
         "sysmon-8",
         "sysmon-10",
         "sysmon-3",
+        "sysmon-25",
         "attack-dll-search-order-hijacking-and-side-loading",
         "attack-c2-beaconing"
       ],
@@ -20835,6 +21179,26 @@
           {
             "id": "evt-1102",
             "title": "1102: The audit log was cleared"
+          },
+          {
+            "id": "sysmon-5",
+            "title": "Sysmon 5: A program ended"
+          },
+          {
+            "id": "sysmon-23",
+            "title": "Sysmon 23 / 26: A file was deleted"
+          },
+          {
+            "id": "evt-4663",
+            "title": "4663 / 4656 / 4660: A file or key was opened, used or deleted"
+          },
+          {
+            "id": "evt-7040",
+            "title": "7036 / 7040: A service stopped, started or changed how it starts"
+          },
+          {
+            "id": "evt-sys-1074",
+            "title": "1074 / 6008 / 41: The computer stopped or restarted"
           }
         ],
         "attacks": [
@@ -20860,6 +21224,11 @@
         "evt-4688",
         "evt-5140",
         "evt-1102",
+        "sysmon-5",
+        "sysmon-23",
+        "evt-4663",
+        "evt-7040",
+        "evt-sys-1074",
         "attack-inhibit-system-recovery",
         "attack-data-exfiltration",
         "attack-group-policy-abuse",
@@ -21070,7 +21439,7 @@
         "events": [
           {
             "id": "rdp-1149",
-            "title": "RDP 1149 / 21 / 25: Remote Desktop session events"
+            "title": "RDP 1149 / 261: Somebody connected to Remote Desktop"
           },
           {
             "id": "rdp-4778",
@@ -21083,6 +21452,22 @@
           {
             "id": "evt-4625",
             "title": "4625: An account failed to log on"
+          },
+          {
+            "id": "sysmon-24",
+            "title": "Sysmon 24: Something was copied to the clipboard"
+          },
+          {
+            "id": "evt-4825",
+            "title": "4825: A user was denied the access to Remote Desktop"
+          },
+          {
+            "id": "rdp-21",
+            "title": "RDP 21 / 23 / 24 / 25: Remote Desktop sessions"
+          },
+          {
+            "id": "rdp-1024",
+            "title": "RDP 1024 / 1102: Somebody used Remote Desktop from this computer"
           }
         ],
         "services": [
@@ -21109,6 +21494,10 @@
         "rdp-4778",
         "evt-4624",
         "evt-4625",
+        "sysmon-24",
+        "evt-4825",
+        "rdp-21",
+        "rdp-1024",
         "service-rdp",
         "port-3389",
         "artefact-saved-rdp-credentials"
@@ -21341,7 +21730,7 @@
           },
           {
             "id": "sysmon-13",
-            "title": "Sysmon 11 / 12 / 13 / 14: File and registry events"
+            "title": "Sysmon 12 / 13 / 14: The registry was changed"
           },
           {
             "id": "evt-4657",
@@ -21975,6 +22364,14 @@
           {
             "id": "sysmon-1",
             "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "sysmon-9",
+            "title": "Sysmon 9: The disk was read directly"
+          },
+          {
+            "id": "evt-4663",
+            "title": "4663 / 4656 / 4660: A file or key was opened, used or deleted"
           }
         ],
         "artefacts": [
@@ -22001,6 +22398,8 @@
       "related": [
         "evt-4688",
         "sysmon-1",
+        "sysmon-9",
+        "evt-4663",
         "artefact-sam-hive",
         "artefact-security-hive-and-lsa-secrets",
         "artefact-system-hive-and-boot-key-material",
@@ -22191,6 +22590,14 @@
           {
             "id": "sysmon-1",
             "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "evt-4699",
+            "title": "4699 to 4702: A scheduled task was changed or deleted"
+          },
+          {
+            "id": "evt-task-106",
+            "title": "Task Scheduler 106 / 140 / 141 / 200: What a task did"
           }
         ],
         "attacks": [
@@ -22207,6 +22614,8 @@
       "related": [
         "evt-4698",
         "sysmon-1",
+        "evt-4699",
+        "evt-task-106",
         "attack-registry-run-key-persistence",
         "attack-group-policy-abuse"
       ],
@@ -23509,7 +23918,11 @@
         "events": [
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
+          },
+          {
+            "id": "evt-5136",
+            "title": "5136: A directory service object was modified"
           }
         ],
         "services": [
@@ -23535,6 +23948,7 @@
       },
       "related": [
         "evt-4768",
+        "evt-5136",
         "service-active-directory-certificate-services",
         "service-kerberos",
         "service-ldap",
@@ -23734,7 +24148,7 @@
           },
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
           },
           {
             "id": "evt-4672",
@@ -24186,11 +24600,15 @@
           },
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-7045",
             "title": "7045: A new service was installed"
+          },
+          {
+            "id": "evt-4794",
+            "title": "4794: An attempt was made to set the Directory Services Restore Mode administrator password"
           }
         ],
         "artefacts": [
@@ -24216,6 +24634,7 @@
         "sysmon-10",
         "evt-4768",
         "evt-7045",
+        "evt-4794",
         "artefact-lsass-memory",
         "attack-lsass-credential-dumping",
         "service-kerberos"
@@ -24424,6 +24843,10 @@
           {
             "id": "evt-7045",
             "title": "7045: A new service was installed"
+          },
+          {
+            "id": "sysmon-17",
+            "title": "Sysmon 17 / 18: Named pipe created / connected"
           }
         ],
         "services": [
@@ -24454,6 +24877,7 @@
         "evt-4648",
         "evt-5140",
         "evt-7045",
+        "sysmon-17",
         "service-smb",
         "port-445",
         "attack-windows-service-execution",
@@ -25896,11 +26320,15 @@
         "events": [
           {
             "id": "sysmon-13",
-            "title": "Sysmon 11 / 12 / 13 / 14: File and registry events"
+            "title": "Sysmon 12 / 13 / 14: The registry was changed"
           },
           {
             "id": "sysmon-1",
             "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "sysmon-11",
+            "title": "Sysmon 11: A file was created"
           }
         ],
         "attacks": [
@@ -25913,6 +26341,7 @@
       "related": [
         "sysmon-13",
         "sysmon-1",
+        "sysmon-11",
         "attack-registry-run-key-persistence"
       ],
       "attack": [
@@ -26591,6 +27020,10 @@
           {
             "id": "evt-4688",
             "title": "4688: A new process has been created"
+          },
+          {
+            "id": "evt-6416",
+            "title": "6416: A new device was plugged in"
           }
         ],
         "attacks": [
@@ -26607,6 +27040,7 @@
       "related": [
         "sysmon-1",
         "evt-4688",
+        "evt-6416",
         "attack-hardware-implant",
         "attack-powershell-abuse"
       ],
@@ -27035,6 +27469,10 @@
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-6272",
+            "title": "6272 / 6273: Let in, or refused, by Network Policy Server"
           }
         ],
         "services": [
@@ -27069,6 +27507,7 @@
       "related": [
         "evt-4625",
         "evt-4624",
+        "evt-6272",
         "service-ike-ipsec",
         "service-openvpn",
         "service-wireguard",
@@ -27285,6 +27724,10 @@
           {
             "id": "sysmon-1",
             "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "evt-app-1000",
+            "title": "Application 1000 / 1001 / 1002: A program crashed or froze"
           }
         ],
         "services": [
@@ -27307,6 +27750,7 @@
       "related": [
         "evt-4688",
         "sysmon-1",
+        "evt-app-1000",
         "service-http",
         "attack-os-command-injection",
         "attack-file-inclusion"
@@ -27693,7 +28137,7 @@
           },
           {
             "id": "evt-4697",
-            "title": "4697: A service was installed in the system (Security log)"
+            "title": "4697: A service was installed in the system"
           },
           {
             "id": "reg-services",
@@ -27953,6 +28397,14 @@
           {
             "id": "evt-7045",
             "title": "7045: A new service was installed"
+          },
+          {
+            "id": "evt-4722",
+            "title": "4722 / 4725 / 4726: A user account was enabled, disabled or deleted"
+          },
+          {
+            "id": "sysmon-23",
+            "title": "Sysmon 23 / 26: A file was deleted"
           }
         ],
         "attacks": [
@@ -27973,6 +28425,8 @@
       "related": [
         "sysmon-1",
         "evt-7045",
+        "evt-4722",
+        "sysmon-23",
         "attack-ransomware",
         "attack-inhibit-system-recovery",
         "attack-group-policy-abuse"
@@ -28178,7 +28632,7 @@
           },
           {
             "id": "evt-wmi-5861",
-            "title": "WMI-Activity 5857–5861: WMI operations and subscriptions"
+            "title": "WMI-Activity 5857 to 5861: What WMI was used for"
           }
         ],
         "attacks": [

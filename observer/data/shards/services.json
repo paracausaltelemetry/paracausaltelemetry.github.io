@@ -123,11 +123,15 @@
         "events": [
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
+          },
+          {
+            "id": "evt-4886",
+            "title": "4886 / 4887 / 4888: A certificate was asked for, issued or refused"
           }
         ],
         "attacks": [
@@ -159,6 +163,7 @@
         "port-49152-65535",
         "evt-4768",
         "evt-4769",
+        "evt-4886",
         "attack-ad-cs-certificate-abuse",
         "attack-ntlm-relay",
         "attack-shadow-credentials",
@@ -407,6 +412,12 @@
             "title": "Microsoft 365 and Entra telemetry"
           }
         ],
+        "events": [
+          {
+            "id": "evt-adfs-1200",
+            "title": "AD FS 1200 to 1207: Sign-ins through your own sign-in server"
+          }
+        ],
         "attacks": [
           {
             "id": "attack-golden-saml",
@@ -433,6 +444,7 @@
       "related": [
         "port-443",
         "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
+        "evt-adfs-1200",
         "attack-golden-saml",
         "attack-domain-trust-abuse",
         "service-saml-federation",
@@ -650,6 +662,12 @@
             "title": "PowerShell for defenders"
           }
         ],
+        "events": [
+          {
+            "id": "evt-ldap-1644",
+            "title": "LDAP 1644: A heavy search of the directory"
+          }
+        ],
         "services": [
           {
             "id": "service-ldap",
@@ -671,6 +689,7 @@
         "port-9389",
         "ref-network-telemetry-zeek",
         "ref-windows-powershell-for-defenders",
+        "evt-ldap-1644",
         "service-ldap",
         "attack-port-scanning-and-service-discovery",
         "attack-kerberos-delegation-abuse"
@@ -9344,11 +9363,11 @@
         "events": [
           {
             "id": "evt-4768",
-            "title": "4768: A Kerberos TGT was requested (AS-REQ)"
+            "title": "4768: A Kerberos authentication ticket (TGT) was requested"
           },
           {
             "id": "evt-4769",
-            "title": "4769: A Kerberos service ticket was requested (TGS-REQ)"
+            "title": "4769: A Kerberos service ticket was requested"
           },
           {
             "id": "evt-4771",
@@ -10177,7 +10196,15 @@
         "events": [
           {
             "id": "evt-4662",
-            "title": "4662: An operation was performed on a directory object (DCSync)"
+            "title": "4662: An operation was performed on an object"
+          },
+          {
+            "id": "evt-ldap-2889",
+            "title": "LDAP 2886 to 2889, 3039: Unprotected directory sign-ins"
+          },
+          {
+            "id": "evt-ldap-1644",
+            "title": "LDAP 1644: A heavy search of the directory"
           }
         ],
         "attacks": [
@@ -10202,6 +10229,8 @@
         "port-636",
         "ref-network-telemetry-zeek",
         "evt-4662",
+        "evt-ldap-2889",
+        "evt-ldap-1644",
         "attack-port-scanning-and-service-discovery",
         "attack-ntlm-relay",
         "service-global-catalog"
@@ -11120,6 +11149,10 @@
           {
             "id": "evt-4688",
             "title": "4688: A new process has been created"
+          },
+          {
+            "id": "evt-sql-18456",
+            "title": "SQL Server 18456 / 15457: A sign-in failed, or a setting changed"
           }
         ],
         "attacks": [
@@ -11149,6 +11182,7 @@
         "ref-windows-windows-event-logs-and-audit-policy",
         "sysmon-1",
         "evt-4688",
+        "evt-sql-18456",
         "attack-sql-injection",
         "attack-brute-force-and-password-guessing",
         "attack-kerberoasting",
@@ -13175,6 +13209,12 @@
             "title": "Zeek"
           }
         ],
+        "events": [
+          {
+            "id": "evt-4616",
+            "title": "4616: The clock was changed"
+          }
+        ],
         "services": [
           {
             "id": "service-kerberos",
@@ -13189,6 +13229,7 @@
       "related": [
         "port-123",
         "ref-network-telemetry-zeek",
+        "evt-4616",
         "service-kerberos",
         "service-syslog"
       ],
@@ -15526,6 +15567,12 @@
             "title": "Zeek"
           }
         ],
+        "events": [
+          {
+            "id": "evt-6272",
+            "title": "6272 / 6273: Let in, or refused, by Network Policy Server"
+          }
+        ],
         "attacks": [
           {
             "id": "attack-evil-twin",
@@ -15550,6 +15597,7 @@
         "port-1813",
         "ref-windows-windows-event-logs-and-audit-policy",
         "ref-network-telemetry-zeek",
+        "evt-6272",
         "attack-evil-twin",
         "attack-vpn-account-abuse",
         "service-tacacs-plus"
@@ -15797,7 +15845,7 @@
           },
           {
             "id": "rdp-1149",
-            "title": "RDP 1149 / 21 / 25: Remote Desktop session events"
+            "title": "RDP 1149 / 261: Somebody connected to Remote Desktop"
           },
           {
             "id": "rdp-4778",
@@ -18100,6 +18148,14 @@
           {
             "id": "evt-4624",
             "title": "4624: An account was successfully logged on"
+          },
+          {
+            "id": "evt-4799",
+            "title": "4798 / 4799: Local group membership was enumerated"
+          },
+          {
+            "id": "evt-5142",
+            "title": "5142 / 5143 / 5144: A shared folder was made, changed or removed"
           }
         ],
         "learn": [
@@ -18133,6 +18189,8 @@
         "port-445",
         "evt-5140",
         "evt-4624",
+        "evt-4799",
+        "evt-5142",
         "ref-network-telemetry-zeek",
         "attack-ntlm-relay",
         "attack-smb-and-admin-share-lateral-movement",
@@ -20458,6 +20516,10 @@
           {
             "id": "sysmon-1",
             "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "evt-winrm-91",
+            "title": "WinRM 6 / 91: PowerShell from another computer"
           }
         ],
         "learn": [
@@ -20489,6 +20551,7 @@
         "evt-4624",
         "evt-ps-4104",
         "sysmon-1",
+        "evt-winrm-91",
         "ref-windows-powershell-for-defenders",
         "attack-powershell-abuse",
         "attack-pass-the-hash",

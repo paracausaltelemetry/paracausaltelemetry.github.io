@@ -1,7 +1,7 @@
 import { createFacets } from "./facets.js?v=276fa973-1";
 import { search, suggest } from "./search.js?v=276fa973-1";
 import { highlightElement } from "../highlight.js?v=276fa973";
-import { renderInside, renderOpened, renderWalk } from "./walk.js?v=ow5";
+import { renderInside, renderOpened, renderRecord, renderWalk } from "./walk.js?v=ow6";
 
 const KIND_LABEL = {
   event: "Event", sysmon: "Sysmon", registry: "Registry", artifact: "Artefact", technique: "ATT&CK",
@@ -263,17 +263,18 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     else if (entry.inside) card.append(section("What is inside", renderInside(entry.inside)));
     else card.append(where);
     if (entry.significance) card.append(section("Why it matters", el("p", null, entry.significance)));
+    if (entry.record) card.append(section("What the record says", renderRecord(entry.record)));
     if (entry.opened) card.append(section("What is recorded when somebody opens it", renderOpened(entry.opened)));
     const detection = entry.detection || {};
     const detail = el("dl", "observer-detail");
-    for (const [label, value] of [["Channel", detection.channel], ["Provider", detection.provider], ["Event ID", detection.eventId], ["Telemetry / audit", detection.telemetry]]) {
+    for (const [label, value] of [["Channel", detection.channel], ["Provider", detection.provider], ["Event ID", detection.eventId], [entry.record ? "Turn it on" : "Telemetry / audit", detection.telemetry]]) {
       if (value) detail.append(el("dt", null, label), el("dd", null, value));
     }
     if (detail.children.length) card.append(section("Where it is logged", detail));
     if (entry.fields?.length) {
       const list = el("ul", "observer-fields");
       for (const field of entry.fields) { const item = el("li"); item.append(el("strong", "observer-field-name", field.name), el("span", null, ` ${field.note}`)); list.append(item); }
-      card.append(section("Fields to inspect", list));
+      card.append(section(entry.fieldsTitle || "Fields to inspect", list));
     }
     if (entry.triage?.length) card.append(section("What to check", renderList("ol", "observer-triage", entry.triage)));
     if (entry.examples?.length) { const wrap = el("div", "observer-examples"); for (const example of entry.examples) wrap.append(renderExample(example)); card.append(section("Queries and commands", wrap)); }

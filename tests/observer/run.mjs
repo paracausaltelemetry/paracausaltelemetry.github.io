@@ -21,10 +21,10 @@ const ids = (query) => results(query).map((entry) => entry.id);
 
 test("catalogue publishes schema v5 with contextual implementations and the expected record counts", () => {
   assert(catalogDocument.schemaVersion === 5, `expected schema v5, got ${catalogDocument.schemaVersion}`);
-  assert(catalogue.length === 640, `expected 640 entries, got ${catalogue.length}`);
+  assert(catalogue.length === 722, `expected 722 entries, got ${catalogue.length}`);
   assert(new Set(catalogue.map((entry) => entry.id)).size === catalogue.length, "duplicate catalogue id");
   assert(catalogue.every((entry) => entry.section && Array.isArray(entry.platforms) && entry.identifiers), "structured fields missing");
-  const expected = { services: 83, ports: 247, attacks: 125, artefacts: 51, "tool-hunting": 1, operational: 133 };
+  const expected = { services: 83, ports: 247, attacks: 125, artefacts: 51, "tool-hunting": 1, operational: 215 };
   for (const [section, count] of Object.entries(expected)) {
     assert(catalogue.filter((entry) => entry.section === section).length === count, `${section} count mismatch`);
   }
@@ -202,6 +202,32 @@ test("every rewritten page says something of its own", () => {
     assert(!/[\u2013\u2014]/.test(JSON.stringify([entry.walk, entry.inside, entry.opened])), `${entry.id}: has a long dash`);
     for (const step of entry.walk?.steps || []) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && Boolean(step.log) !== Boolean(step.quiet), `${entry.id}: "${step.label}" is not finished`);
   }
+});
+
+const events = full.filter((entry) => ["event", "sysmon"].includes(entry.kind));
+
+test("every event page shows a record, and says something of its own", () => {
+  const seen = new Map();
+  for (const entry of events) {
+    assert(entry.record, `${entry.id}: does not show the record`);
+    const { fields } = entry.record;
+    assert(fields.length || entry.record.then, `${entry.id}: the record is empty`);
+    for (const line of [entry.summary, entry.significance, entry.caveats, ...entry.triage]) {
+      assert(line?.length > 20, `${entry.id}: a line is missing or too short`);
+      const owner = seen.get(line);
+      assert(!owner || owner === entry.id, `${entry.id} and ${owner} share "${line}"`);
+      seen.set(line, entry.id);
+    }
+    assert(entry.triage.length === 3, `${entry.id}: needs three checks`);
+    assert(entry.sources.length, `${entry.id}: needs a source`);
+    assert(!/[\u2013\u2014]/.test(JSON.stringify(entry)), `${entry.id}: has a long dash`);
+    for (const field of fields) assert(field.note, `${entry.id}: ${field.name} is not explained`);
+  }
+});
+
+test("an event is found by its number", () => {
+  for (const number of ["4624", "4688", "4720", "4768", "4776", "5136", "4104", "7045", "4698", "1102", "1116"]) assert(ids(number)[0].endsWith(`-${number}`), `${number} gave ${ids(number)[0]}`);
+  for (const number of [1, 3, 10, 22, 25]) assert(ids(`Sysmon ${number}`)[0] === `sysmon-${number}`, `Sysmon ${number} gave ${ids(`Sysmon ${number}`)[0]}`);
 });
 
 test("a Sentinel query only names columns that SecurityEvent has", () => {

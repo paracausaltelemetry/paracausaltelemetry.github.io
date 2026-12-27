@@ -290,7 +290,7 @@ Who is signed in | query user | Windows | command | "Disc" means that they close
 ## ntds-dit
 also: ntds, nttds.dit, Active Directory database, domain controller hashes, krbtgt
 attack: T1003.003, T1003.006, T1558.001
-events: evt-4688, ref-windows-windows-event-logs-and-audit-policy
+events: evt-4688, ref-windows-windows-event-logs-and-audit-policy, evt-esent-325
 links: attack-ntdsdit-theft, attack-dcsync, attack-golden-ticket, artefact-system-hive-and-boot-key-material, artefact-system-state-and-directory-backups
 source: MITRE ATT&CK, NTDS | https://attack.mitre.org/techniques/T1003/003/
 source: Impacket, what a dump tool reads | https://github.com/fortra/impacket/blob/master/impacket/examples/secretsdump.py
@@ -414,7 +414,7 @@ Throw them away | klist purge | Windows | command | On Linux, kdestroy.
 ## dpapi-master-keys-and-credential-blobs
 also: DPAPI, master key, CryptProtectData, Protect folder, credential blob
 attack: T1555, T1555.003, T1555.004
-events: ref-windows-windows-event-logs-and-audit-policy, sysmon-1
+events: ref-windows-windows-event-logs-and-audit-policy, sysmon-1, evt-dpapi-16385
 links: artefact-browser-password-databases, artefact-windows-credential-manager-and-vault, attack-browser-credential-and-session-theft
 source: Microsoft, CryptProtectData | https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata
 source: Microsoft, the domain's backup key | https://learn.microsoft.com/en-us/windows/win32/seccng/cng-dpapi-backup-keys-on-ad-domain-controllers
@@ -473,7 +473,7 @@ The log | Microsoft-Windows-Crypto-DPAPI/Debug | Windows | log | Turn it on with
 ## windows-credential-manager-and-vault
 also: Credential Manager, Windows Vault, cmdkey, saved passwords, vaultcmd
 attack: T1555.004
-events: evt-4688, ref-windows-windows-event-logs-and-audit-policy
+events: evt-4688, ref-windows-windows-event-logs-and-audit-policy, evt-5379, evt-5376
 links: artefact-dpapi-master-keys-and-credential-blobs, artefact-saved-rdp-credentials, attack-browser-credential-and-session-theft
 source: MITRE ATT&CK, Windows Credential Manager | https://attack.mitre.org/techniques/T1555/004/
 source: Microsoft, cmdkey | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmdkey
@@ -780,7 +780,7 @@ A copy meant for a new domain controller | A folder with "Active Directory" and 
 ## ad-cs-ca-private-keys-and-certificates
 also: CA private key, golden certificate, CAPI, HSM, .p12, certificate authority backup
 attack: T1649, T1552.004
-events: evt-4688, evt-4768, ref-windows-windows-event-logs-and-audit-policy
+events: evt-4688, evt-4768, ref-windows-windows-event-logs-and-audit-policy, evt-4876, evt-5058
 links: attack-ad-cs-certificate-abuse, service-active-directory-certificate-services, artefact-code-signing-certificates-and-private-keys
 source: SpecterOps, Certified Pre-Owned | https://posts.specterops.io/certified-pre-owned-d95910965cd2
 source: Microsoft, moving a certificate authority | https://learn.microsoft.com/en-us/troubleshoot/windows-server/certificates-and-public-key-infrastructure-pki/move-certification-authority-to-another-server

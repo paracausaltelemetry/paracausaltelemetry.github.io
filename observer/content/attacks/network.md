@@ -336,7 +336,7 @@ Bad certificates across the network | ssl.log, where validation_status is not "o
 ## port-scanning-and-service-discovery
 attack: T1046
 tools: Nmap, Masscan, RustScan
-events: ref-network-telemetry-zeek, sysmon-3
+events: ref-network-telemetry-zeek, sysmon-3, evt-4661, evt-5157
 links: attack-smb-and-admin-share-lateral-movement, attack-snmp-abuse
 source: Nmap, how each scan works | https://nmap.org/book/man-port-scanning-techniques.html
 source: MITRE ATT&CK, Network Service Discovery | https://attack.mitre.org/techniques/T1046/
@@ -391,7 +391,7 @@ Your own open doors | nmap -sV 10.0.8.0/24 | Network | command | Scan your own n
 ## c2-beaconing
 attack: T1071.001, T1573
 tools: *Cobalt Strike, Sliver, Havoc, Mythic
-events: ref-network-telemetry-zeek, sysmon-3, sysmon-22
+events: ref-network-telemetry-zeek, sysmon-3, sysmon-22, sysmon-17, evt-5156
 links: attack-dns-tunnelling, attack-process-injection, attack-data-exfiltration, service-https-tls
 source: MITRE ATT&CK, web traffic as a command channel | https://attack.mitre.org/techniques/T1071/001/
 source: MITRE ATT&CK, Cobalt Strike | https://attack.mitre.org/software/S0154/
@@ -509,7 +509,7 @@ Ports that carry everything | show interfaces trunk | Network | command | On Cis
 ## smb-and-admin-share-lateral-movement
 attack: T1021.002
 tools: PsExec, NetExec
-events: evt-4624, evt-4648, evt-5140, evt-7045
+events: evt-4624, evt-4648, evt-5140, evt-7045, sysmon-17
 links: service-smb, port-445, attack-windows-service-execution, attack-pass-the-hash
 source: MITRE ATT&CK, SMB/Windows Admin Shares | https://attack.mitre.org/techniques/T1021/002/
 source: Microsoft, keeping SMB traffic apart | https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-secure-traffic
@@ -572,7 +572,7 @@ Files from the drop | C:\Windows\Temp and C:\Windows | Windows | path | Look for
 ## rdp-abuse-and-session-hijacking
 attack: T1021.001, T1563.002
 tools: tscon
-events: rdp-1149, rdp-4778, evt-4624, evt-4625
+events: rdp-1149, rdp-4778, evt-4624, evt-4625, sysmon-24, evt-4825, rdp-21, rdp-1024
 links: service-rdp, port-3389, artefact-saved-rdp-credentials
 source: MITRE ATT&CK, Remote Desktop Protocol | https://attack.mitre.org/techniques/T1021/001/
 source: MITRE ATT&CK, RDP Hijacking | https://attack.mitre.org/techniques/T1563/002/
@@ -694,7 +694,7 @@ Tunnels open now | ss -tnp | Linux | command | Look for connections owned by ssh
 
 ## vpn-account-abuse
 attack: T1133, T1078
-events: evt-4625, evt-4624
+events: evt-4625, evt-4624, evt-6272
 links: service-ike-ipsec, service-openvpn, service-wireguard, service-radius, attack-credential-stuffing, attack-ransomware
 source: NCSC, virtual private networks | https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks
 source: MITRE ATT&CK, External Remote Services | https://attack.mitre.org/techniques/T1133/

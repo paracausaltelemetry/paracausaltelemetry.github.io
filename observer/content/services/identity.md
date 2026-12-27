@@ -69,7 +69,7 @@ Its key on Linux | /etc/krb5.keytab | Linux | path | Works like a saved password
 ports: 389, 636
 also: LDAPS, Active Directory, directory service, OpenLDAP, LDAP signing
 attack: T1087.002, T1018, T1482
-events: ref-network-telemetry-zeek, evt-4662
+events: ref-network-telemetry-zeek, evt-4662, evt-ldap-2889, evt-ldap-1644
 links: attack-port-scanning-and-service-discovery, attack-ntlm-relay, service-global-catalog
 source: RFC 4511, LDAP | https://www.rfc-editor.org/rfc/rfc4511
 source: RFC 4513, signing in to LDAP | https://www.rfc-editor.org/rfc/rfc4513
@@ -181,7 +181,7 @@ All of them | Get-ADForest, then GlobalCatalogs | Windows | command | Needs the 
 ports: 9389
 also: ADWS, Get-ADUser, SOAPHound, SoaPy
 attack: T1087.002, T1018
-events: ref-network-telemetry-zeek, ref-windows-powershell-for-defenders
+events: ref-network-telemetry-zeek, ref-windows-powershell-for-defenders, evt-ldap-1644
 links: service-ldap, attack-port-scanning-and-service-discovery, attack-kerberos-delegation-abuse
 source: Microsoft, service and port list | https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements
 source: IBM X-Force, searching a domain through ADWS | https://www.ibm.com/think/x-force/stealthy-enumeration-of-active-directory-environments-through-adws
@@ -234,7 +234,7 @@ Its settings | %SystemRoot%\ADWS\Microsoft.ActiveDirectory.WebServices.exe.confi
 ports: 80, 135, 443, 445, 49152-65535
 also: AD CS, ADCS, PKI, certificate authority, enrolment, ESC1, ESC8
 attack: T1649, T1557.001
-events: evt-4768, evt-4769
+events: evt-4768, evt-4769, evt-4886
 links: attack-ad-cs-certificate-abuse, attack-ntlm-relay, artefact-ad-cs-ca-private-keys-and-certificates, attack-shadow-credentials
 source: Microsoft, certificate services | https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/active-directory-certificate-services-overview
 source: Microsoft, auditing certificate services | https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-certification-services
@@ -292,7 +292,7 @@ Requests and answers | Security log, events 4886 to 4888 | Windows | log | Turn 
 ports: 443
 also: AD FS, ADFS, single sign-on, WS-Federation, claims
 attack: T1606.002, T1556.007
-events: ref-cloud-saas-email-microsoft-365-and-entra-telemetry
+events: ref-cloud-saas-email-microsoft-365-and-entra-telemetry, evt-adfs-1200
 links: attack-golden-saml, service-saml-federation, artefact-saml-oidc-signing-keys-and-federation-certificates, attack-domain-trust-abuse
 source: Microsoft, AD FS overview | https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview
 source: Microsoft, securing AD FS | https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs
@@ -459,7 +459,7 @@ The provider's details | Federation metadata XML | Any | file | Names its addres
 ports: 1645, 1646, 1812, 1813
 also: NPS, FreeRADIUS, 802.1X, AAA, Blast-RADIUS, Wi-Fi sign-in
 attack: T1110, T1557, T1133
-events: ref-windows-windows-event-logs-and-audit-policy, ref-network-telemetry-zeek
+events: ref-windows-windows-event-logs-and-audit-policy, ref-network-telemetry-zeek, evt-6272
 links: attack-evil-twin, attack-vpn-account-abuse, service-tacacs-plus
 source: RFC 2865, RADIUS | https://www.rfc-editor.org/rfc/rfc2865
 source: Blast-RADIUS, forging an answer | https://www.blastradius.fail/

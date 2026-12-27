@@ -5,7 +5,7 @@ reviewed: 2026-12-23
 ## pass-the-hash
 attack: T1550.002
 tools: Mimikatz, Impacket, NetExec
-events: evt-4624, evt-4776, evt-4672
+events: evt-4624, evt-4776, evt-4672, evt-ntlm-8004
 links: artefact-lsass-memory, artefact-sam-hive, attack-lsass-credential-dumping, attack-overpass-the-hash, service-smb
 source: MITRE ATT&CK, Pass the Hash | https://attack.mitre.org/techniques/T1550/002/
 source: Sigma, pass the hash rule | https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/account_management/win_security_pass_the_hash_2.yml
@@ -69,7 +69,7 @@ Is the local admin limit in place? | HKLM\SOFTWARE\Microsoft\Windows\CurrentVers
 ## overpass-the-hash
 attack: T1550.002
 tools: Rubeus, Mimikatz
-events: evt-4768, evt-4624
+events: evt-4768, evt-4624, evt-4648
 links: attack-pass-the-hash, attack-pass-the-ticket, service-kerberos
 source: MITRE ATT&CK, Pass the Hash | https://attack.mitre.org/techniques/T1550/002/
 source: Rubeus, asktgt | https://github.com/GhostPack/Rubeus#asktgt
@@ -129,7 +129,7 @@ Accounts with extra protection | Get-ADGroupMember "Protected Users" | Windows |
 ## pass-the-ticket
 attack: T1550.003
 tools: Rubeus, Mimikatz
-events: evt-4769, evt-4768, evt-4624
+events: evt-4769, evt-4768, evt-4624, evt-4770, evt-4649
 links: artefact-kerberos-ticket-cache, artefact-lsass-memory, attack-golden-ticket, service-kerberos
 source: MITRE ATT&CK, Pass the Ticket | https://attack.mitre.org/techniques/T1550/003/
 source: Rubeus, dump and ptt | https://github.com/GhostPack/Rubeus
@@ -180,7 +180,7 @@ Tickets on this computer | klist sessions | Windows | command | Shows who is sig
 ## golden-ticket
 attack: T1558.001
 tools: Mimikatz, *Impacket ticketer, Rubeus
-events: evt-4769, evt-4768, evt-4624
+events: evt-4769, evt-4768, evt-4624, evt-4765, evt-4770, evt-4627
 links: attack-silver-ticket, attack-dcsync, artefact-ntds-dit, service-kerberos
 source: MITRE ATT&CK, Golden Ticket | https://attack.mitre.org/techniques/T1558/001/
 source: Microsoft, resetting the krbtgt password | https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password
@@ -286,7 +286,7 @@ Age of computer passwords | Get-ADComputer -Filter * -Properties PasswordLastSet
 ## dcsync
 attack: T1003.006
 tools: Mimikatz, *Impacket secretsdump
-events: evt-4662, evt-4624
+events: evt-4662, evt-4624, evt-4782, evt-4928, evt-5827
 links: attack-golden-ticket, attack-dcshadow, attack-ntdsdit-theft, artefact-ntds-dit
 source: MITRE ATT&CK, DCSync | https://attack.mitre.org/techniques/T1003/006/
 source: ADSecurity, DCSync and how to spot it | https://adsecurity.org/?p=1729
@@ -340,7 +340,7 @@ Who may copy the directory? | (Get-Acl "AD:DC=corp,DC=example").Access | Windows
 ## dcshadow
 attack: T1207
 tools: Mimikatz
-events: evt-4662
+events: evt-4662, evt-4741, evt-5137, evt-4928
 links: attack-dcsync, attack-adminsdholder-and-sdprop-persistence, service-ldap
 source: DCShadow, by its authors | https://www.dcshadow.com/
 source: MITRE ATT&CK, Rogue Domain Controller | https://attack.mitre.org/techniques/T1207/
@@ -397,7 +397,7 @@ Your real domain controllers | Get-ADDomainController -Filter * | Windows | comm
 ## adminsdholder-and-sdprop-persistence
 attack: T1098
 tools: PowerView
-events: evt-4728
+events: evt-4728, evt-5136, evt-4662, evt-4780
 links: attack-dcshadow, attack-group-policy-abuse, service-ldap
 source: Microsoft, protected accounts and AdminSDHolder | https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory
 source: Ultimate Windows Security, event 4780 | https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventid=4780
@@ -450,7 +450,7 @@ Accounts it covers | Get-ADObject -LDAPFilter "(adminCount=1)" | Windows | comma
 ## domain-trust-abuse
 attack: T1482, T1134.005
 tools: *BloodHound, Mimikatz, Nltest
-events: evt-4769, evt-4688, evt-4624
+events: evt-4769, evt-4688, evt-4624, evt-4765, evt-4706, evt-4675
 links: attack-golden-ticket, service-global-catalog, service-ldap, service-kerberos
 source: MITRE ATT&CK, SID-History Injection | https://attack.mitre.org/techniques/T1134/005/
 source: MITRE ATT&CK, Domain Trust Discovery | https://attack.mitre.org/techniques/T1482/
@@ -504,7 +504,7 @@ Accounts carrying SID history | Get-ADUser -Filter 'SIDHistory -like "*"' -Prope
 ## kerberos-delegation-abuse
 attack: T1558
 tools: Rubeus, Impacket getST
-events: evt-4769, evt-4624
+events: evt-4769, evt-4624, evt-5136, evt-4738, evt-4741
 links: attack-ntlm-relay, attack-shadow-credentials, service-kerberos, service-ldap
 source: The Hacker Recipes, resource-based delegation | https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd
 source: The Hacker Recipes, unconstrained delegation | https://www.thehacker.recipes/ad/movement/kerberos/delegations/unconstrained
@@ -568,7 +568,7 @@ Servers trusted with everyone's tickets | Get-ADComputer -Filter 'TrustedForDele
 ## ad-cs-certificate-abuse
 attack: T1649
 tools: *Certipy, Certify
-events: evt-4768
+events: evt-4768, evt-4886, evt-4898, evt-4876, evt-5058
 links: service-active-directory-certificate-services, artefact-ad-cs-ca-private-keys-and-certificates, attack-ntlm-relay, attack-shadow-credentials
 source: Certipy, the escalation paths | https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation
 source: Microsoft, certificate findings to fix | https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates
@@ -624,7 +624,7 @@ Requests with their names | certsrv.msc, Issued Certificates | Windows | store |
 ## shadow-credentials
 attack: T1098
 tools: Certipy, Whisker, pyWhisker
-events: evt-4768
+events: evt-4768, evt-5136
 links: service-active-directory-certificate-services, service-kerberos, service-ldap, attack-ad-cs-certificate-abuse
 source: SpecterOps, Shadow Credentials | https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab
 source: Sigma, a key added to an account | https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_susp_possible_shadow_credentials_added.yml
@@ -681,7 +681,7 @@ Keys being added | Security log, event 5136 | Windows | log | Needs Audit Direct
 ## ntlm-relay
 attack: T1557.001
 tools: Impacket ntlmrelayx, Coercer
-events: evt-4768, evt-4624
+events: evt-4768, evt-4624, evt-4776, evt-ldap-2889, evt-ntlm-8004
 links: attack-llmnr-nbt-ns-poisoning, attack-ad-cs-certificate-abuse, service-smb, service-ldap
 source: MITRE ATT&CK, Poisoning and SMB Relay | https://attack.mitre.org/techniques/T1557/001/
 source: Microsoft, relay to certificate services | https://support.microsoft.com/en-us/topic/kb5005413-mitigating-ntlm-relay-attacks-on-active-directory-certificate-services-ad-cs-3612b773-4043-4aa9-b23d-b87910cd3429

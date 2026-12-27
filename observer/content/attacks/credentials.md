@@ -5,7 +5,7 @@ reviewed: 2026-12-23
 ## kerberoasting
 attack: T1558.003
 tools: *Rubeus, Impacket GetUserSPNs
-events: evt-4769, evt-4624
+events: evt-4769, evt-4624, evt-kdc-201
 links: service-kerberos, attack-as-rep-roasting, attack-silver-ticket
 source: MITRE ATT&CK, Kerberoasting | https://attack.mitre.org/techniques/T1558/003/
 source: Microsoft, guidance on Kerberoasting | https://www.microsoft.com/en-us/security/blog/2024/10/11/microsofts-guidance-to-help-mitigate-kerberoasting/
@@ -72,7 +72,7 @@ Accounts that can be roasted | Get-ADUser -Filter 'ServicePrincipalName -like "*
 ## as-rep-roasting
 attack: T1558.004
 tools: Rubeus, Impacket GetNPUsers
-events: evt-4768, evt-4624
+events: evt-4768, evt-4624, evt-4738
 links: service-kerberos, attack-kerberoasting
 source: MITRE ATT&CK, AS-REP Roasting | https://attack.mitre.org/techniques/T1558/004/
 source: Microsoft, event 4768 | https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768
@@ -131,7 +131,7 @@ Sign-in ticket requests | Security log, event 4768 | Windows | log | Kept by eac
 ## brute-force-and-password-guessing
 attack: T1110.001
 tools: Hydra, NetExec
-events: evt-4625, evt-4740, evt-4624
+events: evt-4625, evt-4740, evt-4624, evt-4771
 links: attack-password-spraying, attack-credential-stuffing, service-rdp, service-ssh
 source: MITRE ATT&CK, Password Guessing | https://attack.mitre.org/techniques/T1110/001/
 source: Microsoft, event 4625 | https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
@@ -194,7 +194,7 @@ Lockout rules | net accounts /domain | Windows | command | Shows how many failur
 ## password-spraying
 attack: T1110.003
 tools: *NetExec, Kerbrute
-events: evt-4771, evt-4768, evt-4625
+events: evt-4771, evt-4768, evt-4625, evt-4740, evt-4776, evt-adfs-1200, evt-sql-18456
 links: attack-brute-force-and-password-guessing, service-kerberos, service-ldap
 source: MITRE ATT&CK, Password Spraying | https://attack.mitre.org/techniques/T1110/003/
 source: Microsoft, event 4771 | https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
@@ -555,7 +555,7 @@ Open sessions | The application's session store | Any | store | Often Redis or a
 ## browser-credential-and-session-theft
 attack: T1555.003, T1539
 tools: Lumma, RedLine
-events: evt-4688, sysmon-1
+events: evt-4688, sysmon-1, evt-dpapi-16385
 links: artefact-browser-cookies-and-session-stores, artefact-browser-password-databases, artefact-dpapi-master-keys-and-credential-blobs, attack-session-hijacking
 source: MITRE ATT&CK, Credentials from Web Browsers | https://attack.mitre.org/techniques/T1555/003/
 source: Google, spotting browser data theft in event logs | https://security.googleblog.com/2024/04/detecting-browser-data-theft-using.html

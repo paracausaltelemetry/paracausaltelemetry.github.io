@@ -5,7 +5,7 @@ reviewed: 2026-12-23
 ## evil-twin
 attack: T1557.004
 tools: WiFi Pineapple, airgeddon
-events: ref-network-telemetry-packet-capture-and-wireshark
+events: ref-network-telemetry-packet-capture-and-wireshark, evt-6272
 links: attack-wi-fi-deauthentication, attack-rogue-access-point, attack-on-path-attack
 source: MITRE ATT&CK, Evil Twin | https://attack.mitre.org/techniques/T1557/004/
 source: Kismet, its list of alerts | https://github.com/kismetwireless/kismet/blob/master/conf/kismet_alerts.conf
@@ -319,7 +319,7 @@ What is plugged in | lsusb and lspci | Linux | command | Compare with another co
 ## usb-drop-and-baiting
 attack: T1091, T1674
 tools: USB Rubber Ducky
-events: sysmon-1, evt-4688
+events: sysmon-1, evt-4688, evt-6416
 links: attack-hardware-implant, attack-powershell-abuse
 source: University of Illinois and others, the USB study | https://elie.net/publication/users-really-do-plug-in-usb-drives-they-find
 source: Microsoft, event 6416 | https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-6416

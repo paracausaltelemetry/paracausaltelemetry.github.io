@@ -5,7 +5,7 @@ reviewed: 2026-12-23
 ## lsass-credential-dumping
 attack: T1003.001
 tools: *Mimikatz, ProcDump, Lsassy
-events: sysmon-10, evt-4688
+events: sysmon-10, evt-4688, def-1116, def-1121, evt-4703, evt-3077
 links: artefact-lsass-memory, artefact-cached-domain-credentials, artefact-windows-credential-manager-and-vault, attack-pass-the-hash, attack-pass-the-ticket
 source: MITRE ATT&CK, LSASS Memory | https://attack.mitre.org/techniques/T1003/001/
 source: Microsoft, extra protection for LSA | https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
@@ -63,7 +63,7 @@ Is LSA protection on? | HKLM\SYSTEM\CurrentControlSet\Control\Lsa\RunAsPPL | Win
 ## sam-and-lsa-secrets-dumping
 attack: T1003.002, T1003.004
 tools: Impacket secretsdump, Mimikatz, NetExec
-events: evt-4688, sysmon-1
+events: evt-4688, sysmon-1, sysmon-9, evt-4663
 links: artefact-sam-hive, artefact-security-hive-and-lsa-secrets, artefact-system-hive-and-boot-key-material, attack-pass-the-hash
 source: MITRE ATT&CK, Security Account Manager | https://attack.mitre.org/techniques/T1003/002/
 source: MITRE ATT&CK, LSA Secrets | https://attack.mitre.org/techniques/T1003/004/
@@ -115,7 +115,7 @@ The files themselves | C:\Windows\System32\config | Windows | path | SAM, SECURI
 ## ntdsdit-theft
 attack: T1003.003
 tools: ntdsutil, vssadmin, Impacket secretsdump
-events: evt-4688, sysmon-1
+events: evt-4688, sysmon-1, sysmon-9, evt-esent-325
 links: artefact-ntds-dit, artefact-system-hive-and-boot-key-material, attack-dcsync, attack-golden-ticket
 source: MITRE ATT&CK, NTDS | https://attack.mitre.org/techniques/T1003/003/
 source: Microsoft, how Volt Typhoon did it | https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/
@@ -165,7 +165,7 @@ The database | C:\Windows\NTDS\ntds.dit | Windows | path | Useless without the S
 ## group-policy-abuse
 attack: T1484.001
 tools: BloodHound, SharpGPOAbuse
-events: evt-4698
+events: evt-4698, evt-5136, evt-5137, evt-4713
 links: artefact-group-policy-preferences-cpassword, service-ldap, service-smb, attack-scheduled-task-persistence
 source: MITRE ATT&CK, Group Policy Modification | https://attack.mitre.org/techniques/T1484/001/
 source: Sigma, a script added to a policy | https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_susp_group_policy_startup_script_added_to_gpo.yml
@@ -221,7 +221,7 @@ Who may edit a policy | Get-GPPermission -Name "Desktop wallpaper" -All | Window
 ## skeleton-key
 attack: T1556.001
 tools: Mimikatz
-events: sysmon-10, evt-4768, evt-7045
+events: sysmon-10, evt-4768, evt-7045, evt-4794
 links: artefact-lsass-memory, attack-lsass-credential-dumping, service-kerberos
 source: MITRE ATT&CK, Domain Controller Authentication | https://attack.mitre.org/techniques/T1556/001/
 source: The Hacker Recipes, Skeleton Key | https://www.thehacker.recipes/ad/persistence/skeleton-key
@@ -275,7 +275,7 @@ Drivers added | System log, event 7045 | Windows | log | Look for Service Type "
 ## golden-saml
 attack: T1606.002
 tools: ADFSDump, ADFSpoof, AADInternals
-events: ref-cloud-saas-email-microsoft-365-and-entra-telemetry
+events: ref-cloud-saas-email-microsoft-365-and-entra-telemetry, evt-adfs-1200
 links: service-active-directory-federation-services, service-saml-federation, artefact-saml-oidc-signing-keys-and-federation-certificates, attack-golden-ticket
 source: MITRE ATT&CK, SAML Tokens | https://attack.mitre.org/techniques/T1606/002/
 source: Microsoft, how it was used in 2020 | https://www.microsoft.com/en-us/security/blog/2020/12/28/using-microsoft-365-defender-to-coordinate-protection-against-solorigate/

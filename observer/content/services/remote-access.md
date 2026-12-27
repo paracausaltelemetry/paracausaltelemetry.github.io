@@ -138,7 +138,7 @@ Connections out | HKCU\Software\Microsoft\Terminal Server Client\Servers | Windo
 ports: 5985, 5986
 also: Windows Remote Management, PowerShell Remoting, Enter-PSSession, Invoke-Command, Evil-WinRM, WS-Management
 attack: T1021.006, T1059.001
-events: evt-4624, evt-ps-4104, sysmon-1, ref-windows-powershell-for-defenders
+events: evt-4624, evt-ps-4104, sysmon-1, ref-windows-powershell-for-defenders, evt-winrm-91
 links: attack-powershell-abuse, attack-pass-the-hash, service-rdp
 source: Microsoft, setting up WinRM | https://learn.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management
 source: Microsoft, how it is protected | https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security
