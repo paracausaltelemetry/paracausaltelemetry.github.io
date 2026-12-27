@@ -1,12 +1,12 @@
 {
   "name": "BAUXITE: ICS ATT&CK",
   "versions": {
-    "attack": "17",
+    "attack": "20",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
   "domain": "ics-attack",
-  "description": "Review-dated ics ATT&CK layer for BAUXITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-23.",
+  "description": "Review-dated ics ATT&CK layer for BAUXITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
   "filters": {
     "platforms": []
   },
@@ -24,12 +24,12 @@
     {
       "techniqueID": "T0883",
       "color": "#09bac9",
-      "comment": "The Unitronics campaign reached PLC/HMI and supporting network devices directly exposed to the public internet. Scope: CyberAv3ngers overlap activity. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "comment": "Found controllers that anybody on the internet could reach. Scope: BAUXITE. Sources: CISA and partner agencies, MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
+          "value": "BAUXITE"
         },
         {
           "name": "Confidence",
@@ -37,19 +37,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T1694.001",
       "color": "#09bac9",
-      "comment": "Affected devices used the Unitronics default password or no password, allowing remote authentication. Scope: CyberAv3ngers overlap activity. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "comment": "Signed in with the maker's password, 1111, or with none. Scope: BAUXITE. Sources: CISA and partner agencies, MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
+          "value": "BAUXITE"
         },
         {
           "name": "Confidence",
@@ -57,19 +57,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T0814",
       "color": "#09bac9",
-      "comment": "Controller defacement and logic changes prevented normal operation and contributed to communications failures. Scope: CyberAv3ngers overlap activity. Sources: MITRE ATT&CK.",
+      "comment": "Took over the screens, so the devices stopped working normally. Scope: BAUXITE. Sources: MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
+          "value": "BAUXITE"
         },
         {
           "name": "Confidence",
@@ -77,59 +77,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0826",
-      "color": "#09bac9",
-      "comment": "Compromised PLC/HMI devices became unavailable for normal business and operational use. Scope: CyberAv3ngers overlap activity. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0828",
-      "color": "#09bac9",
-      "comment": "Victims halted or constrained industrial activity while affected controllers were unavailable. Scope: CyberAv3ngers overlap activity. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T0829",
       "color": "#09bac9",
-      "comment": "Replacement HMI graphics prevented operators from viewing legitimate controller information. Scope: CyberAv3ngers overlap activity. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "comment": "Replaced the picture on the screen, so staff couldn't see what the controller was doing. Scope: BAUXITE. Sources: MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
+          "value": "BAUXITE"
         },
         {
           "name": "Confidence",
@@ -137,7 +97,87 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1701.003",
+      "color": "#09bac9",
+      "comment": "Ran commands through the device's own Linux shell. Scope: BAUXITE. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0846.001",
+      "color": "#09bac9",
+      "comment": "Scanned the network around the device for open ports. Scope: BAUXITE. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0869.002",
+      "color": "#09bac9",
+      "comment": "Took orders over MQTT, on ports 1883 and 8883. Scope: BAUXITE. Sources: MITRE ATT&CK, Claroty Team82.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0869.001",
+      "color": "#09bac9",
+      "comment": "Found its server with encrypted DNS lookups. Scope: BAUXITE. Sources: MITRE ATT&CK, Claroty Team82.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
         }
       ]
     }
@@ -177,39 +217,71 @@
   "links": [
     {
       "label": "Dragos",
-      "url": "https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review"
-    },
-    {
-      "label": "Dragos",
-      "url": "https://hub.dragos.com/hubfs/2026_YIR_ExecutiveBriefingManufacturing_v0.2.pdf"
-    },
-    {
-      "label": "Dragos",
-      "url": "https://hub.dragos.com/hubfs/117-Webinar-Slides/2026/Dragos_Middle_East_Escalation_Assessing_Spillover_Threats_to_OT.pdf"
-    },
-    {
-      "label": "Dragos",
       "url": "https://www.dragos.com/threat/bauxite"
     },
     {
       "label": "Dragos",
-      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review"
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks"
     },
     {
-      "label": "MITRE ATT&CK",
-      "url": "https://attack.mitre.org/groups/G1027/"
+      "label": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy2072"
+    },
+    {
+      "label": "Claroty Team82",
+      "url": "https://claroty.com/team82/research/inside-a-new-ot-iot-cyber-weapon-iocontrol"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/water-outage-in-ireland-county-mayo"
+    },
+    {
+      "label": "Ammon News",
+      "url": "https://en.ammonnews.net/article/89477"
     },
     {
       "label": "CISA and partner agencies",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
     },
     {
-      "label": "Claroty Team82",
-      "url": "https://web-assets.claroty.com/resource-downloads/team82_iocontrol.pdf"
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0031/"
     },
     {
-      "label": "U.S. Department of the Treasury",
-      "url": "https://home.treasury.gov/news/press-releases/jy2072"
+      "label": "Dragos",
+      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review"
+    },
+    {
+      "label": "WaterWorld",
+      "url": "https://www.waterworld.com/water-utility-management/article/14302077/aliquippa-pennsylvania-suffers-cyberattack-on-booster-station-plc"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/resources/press-release/dragos-2026-year-in-review-new-ot-threats-ransomware"
+    },
+    {
+      "label": "Ammon News",
+      "url": "https://en.ammonnews.net/article/89591"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://hub.dragos.com/hubfs/117-Webinar-Slides/2026/Dragos_Middle_East_Escalation_Assessing_Spillover_Threats_to_OT.pdf"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S9046/"
+    },
+    {
+      "label": "CISA and partner agencies",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1027/"
     }
   ],
   "showTacticRowBackground": false,

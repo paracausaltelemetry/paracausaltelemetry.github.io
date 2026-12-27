@@ -3,35 +3,31 @@
   "id": "actor-bauxite",
   "slug": "bauxite",
   "name": "BAUXITE",
-  "summary": "A Dragos-designated, state-aligned OT threat group linked by substantial technical overlap to the IRGC-affiliated CyberAv3ngers persona.",
+  "summary": "BAUXITE breaks into industrial controllers that were left open to the internet. It began by writing slogans on screens and has since used malware that wipes computers. It overlaps with CyberAv3ngers.",
   "distribution": "TLP:CLEAR",
   "status": "active",
-  "actorType": "State-aligned OT threat group",
-  "primaryFocus": "Operational technology and industrial control systems",
-  "lastReviewed": "2026-12-23",
+  "actorType": "Pro-Iranian hackers, tracked by Dragos",
+  "primaryFocus": "Industrial controllers, fuel systems and wiping",
+  "lastReviewed": "2026-12-27",
   "overallConfidence": "high",
   "stateAffiliation": {
     "state": "Iran",
-    "assessment": "State-aligned; the strongest public attribution applies to the overlapping CyberAv3ngers activity rather than to the BAUXITE name in isolation.",
+    "assessment": "Dragos doesn't say which country is behind a group. The link to Iran comes from CyberAv3ngers, which the US ties to Iran's Revolutionary Guard.",
     "confidence": "high",
     "sourceIds": [
       "dragos-bauxite",
-      "cisa-aa23-335a",
+      "dragos-press-2025",
       "treasury-irgc-cec-2024"
     ]
   },
   "observedSince": [
     {
-      "label": "BAUXITE activity cluster",
+      "label": "Active since",
       "value": "2017",
-      "qualification": "Dragos lists BAUXITE activity as dating from 2017.",
-      "sourceIds": ["dragos-bauxite"]
-    },
-    {
-      "label": "CyberAv3ngers persona",
-      "value": "2020",
-      "qualification": "MITRE reports CyberAv3ngers as active since at least 2020.",
-      "sourceIds": ["mitre-g1027"]
+      "qualification": "Dragos dates the group to 2017.",
+      "sourceIds": [
+        "dragos-bauxite"
+      ]
     }
   ],
   "designations": [
@@ -40,212 +36,516 @@
       "name": "BAUXITE",
       "externalId": "",
       "relationship": "canonical",
-      "description": "The primary name for the activity cluster described in this profile.",
+      "description": "The name used on this page.",
       "confidence": "high",
-      "sourceIds": ["dragos-bauxite"]
+      "sourceIds": [
+        "dragos-bauxite"
+      ]
     },
     {
       "provider": "MITRE ATT&CK",
       "name": "CyberAv3ngers",
       "externalId": "G1027",
       "relationship": "overlap",
-      "description": "MITRE's group record for the persona whose activity substantially overlaps BAUXITE.",
+      "description": "The name the attackers use in public. Dragos reports substantial overlap in tools and servers.",
       "confidence": "high",
-      "sourceIds": ["mitre-g1027", "dragos-bauxite"]
+      "sourceIds": [
+        "mitre-g1027",
+        "dragos-press-2025"
+      ],
+      "page": "/threat-actors/cyberav3ngers/"
     },
     {
-      "provider": "CISA and partner agencies",
-      "name": "IRGC-affiliated cyber actors using the CyberAv3ngers persona",
+      "provider": "US government",
+      "name": "IRGC-CEC",
       "externalId": "AA23-335A",
       "relationship": "overlap",
-      "description": "Government reporting attributes the Unitronics activity to IRGC-affiliated actors using the CyberAv3ngers persona.",
+      "description": "The cyber command of Iran's Revolutionary Guard. The US says it is behind CyberAv3ngers.",
       "confidence": "high",
-      "sourceIds": ["cisa-aa23-335a", "treasury-irgc-cec-2024"]
-    },
-    {
-      "provider": "MITRE ATT&CK",
-      "name": "Soldiers of Solomon",
-      "externalId": "",
-      "relationship": "associated",
-      "description": "Reported as connected to CyberAv3ngers; not treated as an alias for BAUXITE.",
-      "confidence": "medium",
-      "sourceIds": ["mitre-g1027", "cisa-aa23-335a"]
+      "sourceIds": [
+        "cisa-aa23-335a",
+        "treasury-irgc-cec-2024"
+      ]
     }
   ],
   "assessment": [
     {
-      "text": "BAUXITE is an OT-focused activity cluster capable of reaching Stage 2 of the ICS Cyber Kill Chain. Public reporting describes PLC compromise, ladder-logic modification, internet-scale reconnaissance and custom Linux backdoor deployment against OT and IoT devices.",
+      "text": "BAUXITE and CyberAv3ngers are close to being the same thing. Dragos reports substantial overlap in their tools and servers, and has used both names for one campaign.",
       "confidence": "high",
-      "sourceIds": ["dragos-bauxite", "dragos-2025-yir"]
+      "sourceIds": [
+        "dragos-press-2025",
+        "dragos-2025-yir"
+      ]
     },
     {
-      "text": "The public evidence supports a strong overlap with CyberAv3ngers, but vendor and government labels represent different analytic scopes. This profile therefore keeps BAUXITE, CyberAv3ngers, G1027 and IRGC-affiliated reporting visibly separated.",
-      "confidence": "high",
-      "sourceIds": ["dragos-bauxite", "mitre-g1027", "cisa-aa23-335a"]
+      "text": "Two events here rest on Dragos alone: the research in 2024 and the wipers in 2025. It hasn't named the victims.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-2025-yir",
+        "dragos-press-2026"
+      ]
     },
     {
-      "text": "Observed operations favour exposed devices, default or absent credentials, publicly documented weaknesses and device-specific payloads. The resulting risk is disproportionate because modest access paths can produce loss of view, availability and operator control in physical processes.",
-      "confidence": "high",
-      "sourceIds": ["cisa-aa23-335a", "mitre-g1027", "dragos-bauxite"]
+      "text": "The accounts of the Jordan attack don't match. Dragos says BAUXITE claimed to have broken in. Jordan first said nothing was affected, then that the attackers had got through the whole company network.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-escalation-2026",
+        "ammon-silos",
+        "ammon-password"
+      ]
+    },
+    {
+      "text": "The attacks on US water companies in July 2026 are left out. Some reports linked them to CyberAv3ngers, but Dragos found no link and tracks those attackers under another name, STRUVITE.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-struvite"
+      ]
     }
   ],
   "targets": {
     "regions": [
-      { "name": "United States", "sourceIds": ["dragos-bauxite", "cisa-aa23-335a"] },
-      { "name": "Australia", "sourceIds": ["dragos-bauxite"] },
-      { "name": "United Kingdom and Europe", "sourceIds": ["dragos-bauxite", "cisa-aa23-335a"] },
-      { "name": "Israel and the Middle East", "sourceIds": ["dragos-bauxite", "cisa-aa23-335a"] }
+      {
+        "name": "United States",
+        "sourceIds": [
+          "dragos-bauxite"
+        ]
+      },
+      {
+        "name": "Israel",
+        "sourceIds": [
+          "dragos-bauxite",
+          "claroty-iocontrol"
+        ]
+      },
+      {
+        "name": "United Kingdom",
+        "sourceIds": [
+          "dragos-bauxite"
+        ]
+      },
+      {
+        "name": "Australia",
+        "sourceIds": [
+          "dragos-bauxite"
+        ]
+      },
+      {
+        "name": "Ireland",
+        "sourceIds": [
+          "record-mayo"
+        ]
+      },
+      {
+        "name": "Jordan",
+        "sourceIds": [
+          "ammon-silos"
+        ]
+      }
     ],
     "sectors": [
-      { "name": "Water and wastewater", "sourceIds": ["cisa-aa23-335a", "mitre-g1027"] },
-      { "name": "Energy and fuel distribution", "sourceIds": ["cisa-aa23-335a", "claroty-iocontrol"] },
-      { "name": "Food and beverage manufacturing", "sourceIds": ["cisa-aa23-335a", "mitre-g1027"] },
-      { "name": "Healthcare", "sourceIds": ["cisa-aa23-335a", "mitre-g1027"] },
-      { "name": "Industrial manufacturing", "sourceIds": ["dragos-bauxite", "dragos-2025-yir"] }
+      {
+        "name": "Water companies",
+        "sourceIds": [
+          "cisa-aa23-335a",
+          "dragos-press-2025"
+        ]
+      },
+      {
+        "name": "Energy",
+        "sourceIds": [
+          "dragos-press-2025"
+        ]
+      },
+      {
+        "name": "Petrol stations",
+        "sourceIds": [
+          "claroty-iocontrol"
+        ]
+      },
+      {
+        "name": "Food and drink",
+        "sourceIds": [
+          "dragos-press-2025"
+        ]
+      },
+      {
+        "name": "Chemical plants",
+        "sourceIds": [
+          "dragos-press-2025"
+        ]
+      }
     ],
     "technologies": [
-      { "name": "Unitronics Vision PLC/HMI", "sourceIds": ["cisa-aa23-335a", "mitre-g1027"] },
-      { "name": "Orpak and Gasboy fuel-management systems", "sourceIds": ["claroty-iocontrol", "dragos-2025-yir"] },
-      { "name": "Linux-based OT and IoT devices", "sourceIds": ["claroty-iocontrol", "dragos-2025-yir"] },
-      { "name": "Firewalls, routers, HMIs and embedded controllers", "sourceIds": ["claroty-iocontrol", "dragos-2025-yir"] }
+      {
+        "name": "Unitronics controllers with a screen",
+        "sourceIds": [
+          "cisa-aa23-335a",
+          "mitre-c0031"
+        ]
+      },
+      {
+        "name": "Orpak and Gasboy fuel systems",
+        "sourceIds": [
+          "claroty-iocontrol"
+        ]
+      },
+      {
+        "name": "Cameras, routers and firewalls that run Linux",
+        "sourceIds": [
+          "claroty-iocontrol",
+          "dragos-2025-yir"
+        ]
+      }
     ]
   },
   "campaigns": [
     {
-      "id": "unitronics-targeting",
-      "name": "Unitronics targeting waves",
-      "period": "November 2023 – January 2024",
-      "scope": "CyberAv3ngers overlap activity",
-      "summary": "IRGC-affiliated actors accessed internet-facing Unitronics PLC/HMI devices that used default or no passwords, replaced ladder logic and defaced operator displays. CISA reports at least 75 affected U.S. devices, including at least 34 in water and wastewater.",
-      "impact": "Loss of view, loss of availability, operational interruption and the potential for deeper cyber-physical effects.",
+      "id": "iocontrol-2024",
+      "name": "A back door in the petrol pumps",
+      "short": "Petrol stations",
+      "period": "Mid-October 2023 to August 2024",
+      "when": {
+        "from": "2023-10-15",
+        "to": "2024-08-31"
+      },
+      "scope": "BAUXITE, says Dragos. The group itself posted as CyberAv3ngers",
+      "summary": "Malware called IOCONTROL was planted in the payment terminals of petrol stations in Israel and the US, and in cameras, routers and controllers elsewhere.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not known.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. The malware sat in the payment terminal itself."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They could have stopped the pumps and perhaps read card details. Nobody has shown that they did.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "fuel",
+      "impact": "Several hundred fuel systems were taken over, says Claroty. Dragos counts about 400 victims in all.",
       "confidence": "high",
-      "sourceIds": ["cisa-aa23-335a", "mitre-g1027", "treasury-irgc-cec-2024"]
+      "sourceIds": [
+        "claroty-iocontrol",
+        "dragos-2025-yir"
+      ]
+    },
+    {
+      "id": "unitronics-targeting",
+      "name": "Slogans on the water controllers",
+      "short": "Unitronics",
+      "period": "22 November 2023 to January 2024",
+      "when": {
+        "from": "2023-11-22",
+        "to": "2024-01-31"
+      },
+      "scope": "CyberAv3ngers, which overlaps with BAUXITE",
+      "summary": "They searched the internet for one Israeli make of controller and tried the password it comes with.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The controllers faced the internet. The password was 1111, or there wasn't one.",
+          "scene": "exposed"
+        },
+        "office": {
+          "state": "none",
+          "text": "Skipped. The controllers could be reached without it."
+        },
+        "control": {
+          "state": "reached",
+          "text": "An anti-Israel message took over the screens, so staff couldn't see or work them.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "water",
+      "impact": "At least 75 devices were hit in the US, at least 34 of them in water systems. One Pennsylvania pumping station had to be run by hand. In County Mayo, Ireland, about 160 homes lost water for two days.",
+      "confidence": "high",
+      "sourceIds": [
+        "cisa-aa23-335a",
+        "mitre-c0031",
+        "waterworld-aliquippa",
+        "record-mayo"
+      ]
     },
     {
       "id": "ot-reconnaissance-2024",
-      "name": "OT reconnaissance and research",
-      "period": "June – July 2024",
+      "name": "Two months of homework",
+      "short": "Research",
+      "period": "June and July 2024",
+      "when": {
+        "from": "2024-06-01",
+        "to": "2024-07-31"
+      },
       "scope": "BAUXITE",
-      "summary": "Dragos observed reconnaissance and research against OT/ICS entities and devices. No follow-on activity was observed publicly, but the collection was assessed as useful preparation for later disruptive operations.",
-      "impact": "Reduced preparation cost for later attempts to manipulate control and view or cause loss of availability.",
-      "confidence": "high",
-      "sourceIds": ["dragos-2025-yir"]
-    },
-    {
-      "id": "iocontrol-2024",
-      "name": "IOCONTROL deployment",
-      "period": "2024; publicly detailed November – December",
-      "scope": "BAUXITE / CyberAv3ngers overlap",
-      "summary": "A custom Linux backdoor was compiled for multiple OT and IoT device families and communicated with command infrastructure over MQTT on TCP 8883 after resolving its domain through DNS over HTTPS. Dragos reported approximately 400 confirmed victims.",
-      "impact": "Persistent remote command execution, port scanning, self-deletion and potential lateral movement from embedded devices. Dragos notes that the malware itself contains no ICS-specific functionality.",
-      "confidence": "high",
-      "sourceIds": ["dragos-2025-yir", "claroty-iocontrol"]
+      "summary": "Dragos watched the group research industrial companies and the devices they use.",
+      "route": {
+        "in": {
+          "state": "none",
+          "text": "No break-in reported.",
+          "scene": "exposed"
+        },
+        "office": {
+          "state": "none",
+          "text": "Nothing reported."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "unknown",
+      "impact": "Dragos saw nothing come of it at the time. It expects the group to use what it learned in later attacks.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-2025-yir"
+      ]
     },
     {
       "id": "israel-wipers-2025",
-      "name": "Wipers used against Israeli organisations",
-      "period": "2025",
+      "name": "Two wipers in the war with Israel",
+      "short": "Wipers",
+      "period": "June 2025",
+      "when": {
+        "from": "2025-06-01",
+        "to": "2025-06-30"
+      },
       "scope": "BAUXITE",
-      "summary": "Dragos reports that BAUXITE used two wipers, covering Windows and Linux, against targets in Israel during the Iran-Israel conflict. Earlier public reporting covered defaced controllers and a backdoor.",
-      "impact": "A move from defacement to destroying data. Dragos names neither the wipers nor the victims.",
-      "confidence": "high",
-      "sourceIds": ["dragos-2026-yir", "dragos-2026-briefing"]
+      "summary": "During the fighting between Iran and Israel, the group used two wipers of its own against Israeli targets. Until then it had broken in and caused disruption. Now it meant to destroy.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "wiped",
+          "text": "Dragos hasn't said which networks were hit, or how widely."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "wiped",
+      "impact": "The victims haven't been named, and neither has the damage.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-press-2026"
+      ]
     },
     {
       "id": "jordan-silo-2026",
-      "name": "Claimed attack on a Jordanian wheat silo",
-      "period": "After 28 February 2026",
-      "scope": "BAUXITE",
-      "summary": "Dragos lists a wheat silo in Jordan among BAUXITE's activity during the 2026 Middle East conflict, and says the group claimed the compromise. It has published no technical detail.",
-      "impact": "Not confirmed publicly.",
-      "confidence": "low",
-      "sourceIds": ["dragos-2026-briefing", "dragos-2026-escalation"]
+      "name": "Jordan's wheat silos",
+      "short": "Wheat silos",
+      "period": "Reported 2 March 2026",
+      "when": {
+        "from": "2026-03-02"
+      },
+      "scope": "Iran, says Jordan. Dragos says BAUXITE claimed it",
+      "summary": "Hackers tried to change the temperature of the wheat that Jordan keeps in reserve.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "One member of staff had a weak password.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They could reach every part of the silo company's network."
+        },
+        "control": {
+          "state": "stopped",
+          "text": "They got to the power system, then Jordan's cyber security centre cut them off."
+        }
+      },
+      "outcome": "silo",
+      "impact": "Jordan says the silos kept working and the wheat wasn't harmed.",
+      "confidence": "medium",
+      "sourceIds": [
+        "ammon-silos",
+        "ammon-password",
+        "dragos-escalation-2026"
+      ]
     }
   ],
   "capabilities": [
     {
-      "name": "Destroy data with custom wipers",
-      "description": "Dragos saw two wipers used against Israeli targets in 2025, alongside threatening emails to security vendors, researchers and the press.",
+      "name": "They look for open doors",
+      "description": "Most victims were chosen because their controller could be reached from the internet. No clever flaw was needed.",
       "scope": "BAUXITE",
       "confidence": "high",
-      "sourceIds": ["dragos-2026-yir", "dragos-2026-briefing"]
+      "sourceIds": [
+        "cisa-aa23-335a",
+        "dragos-bauxite"
+      ]
     },
     {
-      "name": "Compromise exposed PLCs and modify ladder logic",
-      "description": "Public reporting documents authentication to exposed Unitronics devices, erasure of original ladder logic and download of actor-controlled logic.",
-      "scope": "CyberAv3ngers overlap activity",
-      "confidence": "high",
-      "sourceIds": ["cisa-aa23-335a", "mitre-g1027"]
-    },
-    {
-      "name": "Exploit public knowledge and weak device security",
-      "description": "BAUXITE tracks OEM and protocol advisories, uses publicly known exploits and benefits from default credentials and exposed management services.",
+      "name": "They read the security notices",
+      "description": "They follow the security advisories that makers publish, and use the flaws described there.",
       "scope": "BAUXITE",
       "confidence": "high",
-      "sourceIds": ["dragos-bauxite", "cisa-aa23-335a"]
+      "sourceIds": [
+        "dragos-bauxite"
+      ]
     },
     {
-      "name": "Deploy tailored Linux backdoors",
-      "description": "IOCONTROL is a modular embedded-Linux backdoor with MQTT command and control, command execution, port scanning and persistence functions.",
-      "scope": "BAUXITE / CyberAv3ngers overlap",
-      "confidence": "high",
-      "sourceIds": ["dragos-2025-yir", "claroty-iocontrol"]
-    },
-    {
-      "name": "Conduct internet-scale OT research",
-      "description": "The group researches exposed devices, OEM material and ICS protocol information to catalogue future opportunities.",
+      "name": "They pick targets for the story",
+      "description": "Israeli-made equipment and Israeli organisations come up again and again, wherever in the world they are.",
       "scope": "BAUXITE",
       "confidence": "high",
-      "sourceIds": ["dragos-bauxite", "dragos-2025-yir"]
+      "sourceIds": [
+        "cisa-aa23-335a",
+        "claroty-iocontrol"
+      ]
+    },
+    {
+      "name": "They are getting more destructive",
+      "description": "Slogans in 2023, a lasting back door in 2024, wipers in 2025.",
+      "scope": "BAUXITE",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-c0031",
+        "claroty-iocontrol",
+        "dragos-press-2026"
+      ]
     }
   ],
   "malware": [
     {
       "name": "IOCONTROL",
-      "type": "Embedded Linux backdoor",
-      "description": "A target-configurable backdoor for Linux-based OT and IoT devices. It uses encrypted MQTT communications, DNS over HTTPS for C2 resolution, daemon-based persistence and commands for execution, scanning and self-deletion.",
-      "caveat": "Dragos assesses that IOCONTROL has no ICS-specific functionality even though compromised devices can sit in or affect operational environments.",
+      "description": "A back door for small Linux devices. It sends its messages over MQTT, which many of these devices use anyway, and looks up its server over encrypted DNS. Dragos found nothing in it made for industrial controls.",
+      "scope": "BAUXITE",
+      "seenIn": [
+        "iocontrol-2024"
+      ],
       "confidence": "high",
-      "sourceIds": ["dragos-2025-yir", "claroty-iocontrol"]
+      "sourceIds": [
+        "claroty-iocontrol",
+        "mitre-s9046",
+        "dragos-2025-yir"
+      ]
+    },
+    {
+      "name": "Two wipers",
+      "description": "Dragos says the group wrote them itself. It hasn't named them or said how they work.",
+      "scope": "BAUXITE",
+      "seenIn": [
+        "israel-wipers-2025"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-press-2026"
+      ]
+    },
+    {
+      "name": "Kali Linux",
+      "description": "A free version of Linux that comes with hundreds of testing tools. They use what's already in it.",
+      "scope": "BAUXITE",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-bauxite"
+      ]
     }
   ],
   "ttps": {
     "enterprise": [
       {
-        "id": "T1110",
-        "name": "Brute Force",
-        "tactic": "Credential Access",
-        "behaviour": "CISA maps attempts against exposed Unitronics devices and their authentication paths to brute force activity.",
-        "scope": "CyberAv3ngers overlap activity",
+        "id": "T1037.004",
+        "name": "Boot or Logon Initialization Scripts: RC Scripts",
+        "tactic": "Persistence / Privilege Escalation",
+        "behaviour": "Added a start-up script, so the malware came back after a restart.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "iocontrol-2024"
+        ],
         "confidence": "high",
-        "sourceIds": ["cisa-aa23-335a"]
+        "sourceIds": [
+          "mitre-s9046",
+          "claroty-iocontrol"
+        ]
       },
       {
-        "id": "T1078.001",
-        "name": "Valid Accounts: Default Accounts",
+        "id": "T1082",
+        "name": "System Information Discovery",
+        "tactic": "Discovery",
+        "behaviour": "Asked each device for its name and Linux version.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "iocontrol-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046"
+        ]
+      },
+      {
+        "id": "T1027.002",
+        "name": "Obfuscated Files or Information: Software Packing",
+        "tactic": "Stealth",
+        "behaviour": "Packed the malware to make it harder to read.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "iocontrol-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046"
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
         "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth",
-        "behaviour": "Actors authenticated to internet-connected PLC/HMI devices that retained default credentials or had no password configured.",
-        "scope": "CyberAv3ngers overlap activity",
-        "confidence": "high",
-        "sourceIds": ["cisa-aa23-335a"]
-      },
-      {
-        "id": "T1565.001",
-        "name": "Data Manipulation: Stored Data Manipulation",
-        "tactic": "Impact",
-        "behaviour": "The actors erased original ladder-logic files and downloaded replacement logic intended to disrupt operation and frustrate recovery.",
-        "scope": "CyberAv3ngers overlap activity",
-        "confidence": "high",
-        "sourceIds": ["cisa-aa23-335a"]
+        "behaviour": "Signed in with a staff password that was easy to guess.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "jordan-silo-2026"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "ammon-password"
+        ]
       },
       {
         "id": "T1485",
         "name": "Data Destruction",
         "tactic": "Impact",
-        "behaviour": "Two wipers, for Windows and Linux, were used against Israeli organisations in 2025.",
+        "behaviour": "Wiped data on the computers of Israeli organisations.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "israel-wipers-2025"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "dragos-press-2026"
+        ]
+      },
+      {
+        "id": "T1588.006",
+        "name": "Obtain Capabilities: Vulnerabilities",
+        "tactic": "Resource Development",
+        "behaviour": "Collected known flaws from the makers' own security notices.",
         "scope": "BAUXITE",
         "confidence": "high",
-        "sourceIds": ["dragos-2026-yir", "dragos-2026-briefing"]
+        "sourceIds": [
+          "dragos-bauxite"
+        ]
+      },
+      {
+        "id": "T1588.002",
+        "name": "Obtain Capabilities: Tool",
+        "tactic": "Resource Development",
+        "behaviour": "Used the free tools that come with Kali Linux.",
+        "scope": "BAUXITE",
+        "confidence": "high",
+        "sourceIds": [
+          "dragos-bauxite"
+        ]
       }
     ],
     "ics": [
@@ -253,222 +553,403 @@
         "id": "T0883",
         "name": "Internet Accessible Device",
         "tactic": "Initial Access",
-        "behaviour": "The Unitronics campaign reached PLC/HMI and supporting network devices directly exposed to the public internet.",
-        "scope": "CyberAv3ngers overlap activity",
+        "behaviour": "Found controllers that anybody on the internet could reach.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "unitronics-targeting"
+        ],
         "confidence": "high",
-        "sourceIds": ["mitre-g1027", "cisa-aa23-335a"]
+        "sourceIds": [
+          "cisa-aa23-335a",
+          "mitre-c0031"
+        ]
       },
       {
         "id": "T1694.001",
         "name": "Insecure Credentials: Default Credentials",
         "tactic": "Lateral Movement / Persistence",
-        "behaviour": "Affected devices used the Unitronics default password or no password, allowing remote authentication.",
-        "scope": "CyberAv3ngers overlap activity",
+        "behaviour": "Signed in with the maker's password, 1111, or with none.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "unitronics-targeting"
+        ],
         "confidence": "high",
-        "sourceIds": ["mitre-g1027", "cisa-aa23-335a"]
+        "sourceIds": [
+          "cisa-aa23-335a",
+          "mitre-c0031"
+        ]
       },
       {
         "id": "T0814",
         "name": "Denial of Service",
         "tactic": "Inhibit Response Function",
-        "behaviour": "Controller defacement and logic changes prevented normal operation and contributed to communications failures.",
-        "scope": "CyberAv3ngers overlap activity",
+        "behaviour": "Took over the screens, so the devices stopped working normally.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "unitronics-targeting"
+        ],
         "confidence": "high",
-        "sourceIds": ["mitre-g1027"]
-      },
-      {
-        "id": "T0826",
-        "name": "Loss of Availability",
-        "tactic": "Impact",
-        "behaviour": "Compromised PLC/HMI devices became unavailable for normal business and operational use.",
-        "scope": "CyberAv3ngers overlap activity",
-        "confidence": "high",
-        "sourceIds": ["mitre-g1027"]
-      },
-      {
-        "id": "T0828",
-        "name": "Loss of Productivity and Revenue",
-        "tactic": "Impact",
-        "behaviour": "Victims halted or constrained industrial activity while affected controllers were unavailable.",
-        "scope": "CyberAv3ngers overlap activity",
-        "confidence": "high",
-        "sourceIds": ["mitre-g1027"]
+        "sourceIds": [
+          "mitre-c0031"
+        ]
       },
       {
         "id": "T0829",
         "name": "Loss of View",
         "tactic": "Impact",
-        "behaviour": "Replacement HMI graphics prevented operators from viewing legitimate controller information.",
-        "scope": "CyberAv3ngers overlap activity",
+        "behaviour": "Replaced the picture on the screen, so staff couldn't see what the controller was doing.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "unitronics-targeting"
+        ],
         "confidence": "high",
-        "sourceIds": ["mitre-g1027", "cisa-aa23-335a"]
+        "sourceIds": [
+          "mitre-c0031"
+        ]
+      },
+      {
+        "id": "T1701.003",
+        "name": "Command and Scripting Interpreter: Unix Shell",
+        "tactic": "Execution",
+        "behaviour": "Ran commands through the device's own Linux shell.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "iocontrol-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046"
+        ]
+      },
+      {
+        "id": "T0846.001",
+        "name": "Remote System Discovery: Port Scan",
+        "tactic": "Discovery",
+        "behaviour": "Scanned the network around the device for open ports.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "iocontrol-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046"
+        ]
+      },
+      {
+        "id": "T0869.002",
+        "name": "Standard Application Layer Protocol: Publish/Subscribe Protocols",
+        "tactic": "Command and Control",
+        "behaviour": "Took orders over MQTT, on ports 1883 and 8883.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "iocontrol-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046",
+          "claroty-iocontrol"
+        ]
+      },
+      {
+        "id": "T0869.001",
+        "name": "Standard Application Layer Protocol: DNS",
+        "tactic": "Command and Control",
+        "behaviour": "Found its server with encrypted DNS lookups.",
+        "scope": "BAUXITE",
+        "seenIn": [
+          "iocontrol-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046",
+          "claroty-iocontrol"
+        ]
       }
     ]
   },
-  "indicatorNotice": "These IOCONTROL indicators were published in December 2024 and are retained for historical hunting and retrospective review. CISA removed its original Unitronics indicators after they became outdated. Do not treat any value as current infrastructure without fresh validation.",
+  "indicatorNotice": "These belong to IOCONTROL and were published in December 2024. Use them to look back through old records, not as a list of what is live today.",
   "indicators": [
     {
       "type": "ipv4",
       "value": "159.100.6.69",
-      "description": "IOCONTROL command-and-control address at the time of Claroty's research.",
+      "description": "The server the malware took its orders from.",
       "status": "historical",
-      "reported": "2024-12-11",
-      "sourceIds": ["claroty-iocontrol"]
+      "reported": "2024-12-10",
+      "sourceIds": [
+        "claroty-iocontrol"
+      ]
     },
     {
       "type": "domain",
       "value": "uuokhhfsdlk.tylarion867mino.com",
-      "description": "Hard-coded IOCONTROL command-and-control hostname resolved through DNS over HTTPS.",
+      "description": "The server's name, built into the malware.",
       "status": "historical",
-      "reported": "2024-12-11",
-      "sourceIds": ["claroty-iocontrol"]
+      "reported": "2024-12-10",
+      "sourceIds": [
+        "claroty-iocontrol"
+      ]
     },
     {
       "type": "domain",
       "value": "ocferda.com",
-      "description": "Older domain reported as sharing the IOCONTROL command infrastructure address.",
+      "description": "An older name for the same server, from around 2023.",
       "status": "historical",
-      "reported": "2024-12-11",
-      "sourceIds": ["claroty-iocontrol"]
+      "reported": "2024-12-10",
+      "sourceIds": [
+        "claroty-iocontrol"
+      ]
     },
     {
       "type": "sha256",
       "value": "1b39f9b2b96a6586c4a11ab2fdbff8fdf16ba5a0ac7603149023d73f33b84498",
-      "description": "SHA-256 of the IOCONTROL sample analysed by Claroty Team82.",
+      "description": "The sample Claroty took apart (SHA-256).",
       "status": "historical",
-      "reported": "2024-12-11",
-      "sourceIds": ["claroty-iocontrol"]
+      "reported": "2024-12-10",
+      "sourceIds": [
+        "claroty-iocontrol"
+      ]
     },
     {
       "type": "path",
       "value": "/usr/bin/iocontrol",
-      "description": "Initial IOCONTROL sample path.",
+      "description": "Where the malware sat on the device.",
       "status": "historical",
-      "reported": "2024-12-11",
-      "sourceIds": ["claroty-iocontrol"]
+      "reported": "2024-12-10",
+      "sourceIds": [
+        "claroty-iocontrol"
+      ]
     },
     {
       "type": "path",
       "value": "/etc/rc3.d/S93InitSystemd.sh",
-      "description": "Service path used for IOCONTROL persistence in the analysed sample.",
+      "description": "The start-up script that brought it back after a restart.",
       "status": "historical",
-      "reported": "2024-12-11",
-      "sourceIds": ["claroty-iocontrol"]
+      "reported": "2024-12-10",
+      "sourceIds": [
+        "claroty-iocontrol"
+      ]
     }
   ],
   "defensivePriorities": [
     {
-      "title": "Plan for wipers as well as defacement",
-      "description": "Keep tested offline backups of engineering workstations, HMIs and project files, so a wiped Windows or Linux host can be rebuilt without the network.",
-      "sourceIds": ["dragos-2026-yir", "dragos-2026-briefing"]
+      "name": "Take controllers off the internet",
+      "description": "Search for your own addresses the way an attacker would. Put anything you find behind a VPN, and don't forget the modems at small sites.",
+      "links": [
+        {
+          "label": "Unitronics, port 20256",
+          "href": "/observer/?id=port-20256"
+        },
+        {
+          "label": "EtherNet/IP",
+          "href": "/observer/?id=service-ethernet-ip"
+        },
+        {
+          "label": "Siemens S7comm",
+          "href": "/observer/?id=service-siemens-s7comm"
+        }
+      ],
+      "sourceIds": [
+        "cisa-aa26-097a",
+        "dragos-struvite"
+      ]
     },
     {
-      "title": "Remove direct internet exposure",
-      "description": "Place PLCs, HMIs and embedded management interfaces behind controlled remote-access paths and verify that default service ports are not publicly reachable.",
-      "sourceIds": ["cisa-aa23-335a"]
+      "name": "Change the maker's password",
+      "description": "Give every controller, screen and modem a password of its own before it goes on the network.",
+      "links": [
+        {
+          "label": "Password guessing",
+          "href": "/observer/?id=attack-brute-force-and-password-guessing"
+        }
+      ],
+      "sourceIds": [
+        "cisa-aa23-335a",
+        "mitre-c0031"
+      ]
     },
     {
-      "title": "Eliminate default and absent credentials",
-      "description": "Set strong unique passwords, enable multifactor authentication where supported and inventory devices that cannot meet the control.",
-      "sourceIds": ["cisa-aa23-335a", "mitre-g1027"]
+      "name": "Look for devices that talk to strangers",
+      "description": "A payment terminal or camera should only speak to its maker or your servers. MQTT or encrypted DNS going anywhere else is worth a look.",
+      "links": [
+        {
+          "label": "MQTT over TLS, port 8883",
+          "href": "/observer/?id=port-8883"
+        },
+        {
+          "label": "Encrypted DNS",
+          "href": "/observer/?id=service-encrypted-dns"
+        }
+      ],
+      "sourceIds": [
+        "claroty-iocontrol"
+      ]
     },
     {
-      "title": "Monitor logic and configuration integrity",
-      "description": "Alert on PLC program downloads, ladder-logic changes, HMI graphic replacement, port changes and disabled upload or download functions.",
-      "sourceIds": ["cisa-aa23-335a"]
-    },
-    {
-      "title": "Hunt IOCONTROL behaviour, not only old indicators",
-      "description": "Correlate embedded-Linux persistence, DNS over HTTPS, MQTT over TCP 8883, unexpected port scanning and remote command execution from OT-adjacent devices.",
-      "sourceIds": ["claroty-iocontrol", "dragos-2025-yir"]
-    },
-    {
-      "title": "Segment and preserve operator visibility",
-      "description": "Restrict conduits between IT, IoT and OT zones, retain independent engineering backups and ensure operators can recover trusted logic and display state.",
-      "sourceIds": ["cisa-aa23-335a", "dragos-bauxite"]
+      "name": "Keep a copy of every program",
+      "description": "Store the controller's program somewhere offline. After an attack, it's the quickest way back.",
+      "links": [
+        {
+          "label": "PLC logic modification",
+          "href": "/observer/?id=attack-plc-logic-modification"
+        },
+        {
+          "label": "Wipers",
+          "href": "/observer/?id=attack-wiper-and-destructive-malware"
+        }
+      ],
+      "sourceIds": [
+        "cisa-aa23-335a",
+        "dragos-press-2026"
+      ]
     }
   ],
   "sources": [
     {
-      "id": "dragos-2026-yir",
-      "publisher": "Dragos",
-      "title": "Dragos 2026 OT Cybersecurity Year in Review",
-      "url": "https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review",
-      "published": "2026-03-09",
-      "updated": "",
-      "type": "Annual threat report"
-    },
-    {
-      "id": "dragos-2026-briefing",
-      "publisher": "Dragos",
-      "title": "2026 OT Cybersecurity Report, manufacturing briefing (PDF)",
-      "url": "https://hub.dragos.com/hubfs/2026_YIR_ExecutiveBriefingManufacturing_v0.2.pdf",
-      "published": "2026-04-08",
-      "updated": "",
-      "type": "Vendor briefing"
-    },
-    {
-      "id": "dragos-2026-escalation",
-      "publisher": "Dragos",
-      "title": "Middle East Escalation: Assessing Spillover Threats to OT/ICS (PDF)",
-      "url": "https://hub.dragos.com/hubfs/117-Webinar-Slides/2026/Dragos_Middle_East_Escalation_Assessing_Spillover_Threats_to_OT.pdf",
-      "published": "2026-03-12",
-      "updated": "",
-      "type": "Vendor briefing"
-    },
-    {
       "id": "dragos-bauxite",
       "publisher": "Dragos",
-      "title": "BAUXITE threat group profile",
+      "title": "BAUXITE threat group",
       "url": "https://www.dragos.com/threat/bauxite",
-      "published": "2026-03-09",
-      "updated": "",
-      "type": "Vendor threat profile"
+      "published": "2025-09-03",
+      "updated": "2026-12-15",
+      "type": "threat-profile"
     },
     {
-      "id": "dragos-2025-yir",
+      "id": "dragos-press-2025",
       "publisher": "Dragos",
-      "title": "2025 OT Cybersecurity Report: A Year in Review",
-      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review",
+      "title": "OT and ICS cyber threats escalate amid geopolitical conflicts and increasing ransomware attacks",
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks",
       "published": "2025-02-25",
-      "updated": "",
-      "type": "Annual threat report"
+      "updated": "2026-11-12",
+      "type": "annual-report"
     },
     {
-      "id": "mitre-g1027",
-      "publisher": "MITRE ATT&CK",
-      "title": "CyberAv3ngers, Group G1027",
-      "url": "https://attack.mitre.org/groups/G1027/",
-      "published": "2024-03-25",
-      "updated": "2026-10-07",
-      "type": "ATT&CK group profile"
-    },
-    {
-      "id": "cisa-aa23-335a",
-      "publisher": "CISA and partner agencies",
-      "title": "IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors",
-      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a",
-      "published": "2023-12-01",
-      "updated": "2024-12-18",
-      "type": "Joint cybersecurity advisory"
+      "id": "treasury-irgc-cec-2024",
+      "publisher": "US Treasury",
+      "title": "Treasury sanctions actors responsible for malicious cyber activities on critical infrastructure",
+      "url": "https://home.treasury.gov/news/press-releases/jy2072",
+      "published": "2024-02-02",
+      "type": "government"
     },
     {
       "id": "claroty-iocontrol",
       "publisher": "Claroty Team82",
-      "title": "Inside a New OT/IoT Cyberweapon: IOCONTROL",
-      "url": "https://web-assets.claroty.com/resource-downloads/team82_iocontrol.pdf",
-      "published": "2024-12-11",
-      "updated": "",
-      "type": "Malware research report"
+      "title": "Inside a new OT/IoT cyberweapon: IOCONTROL",
+      "url": "https://claroty.com/team82/research/inside-a-new-ot-iot-cyber-weapon-iocontrol",
+      "published": "2024-12-10",
+      "updated": "2024-12-16",
+      "type": "research"
     },
     {
-      "id": "treasury-irgc-cec-2024",
-      "publisher": "U.S. Department of the Treasury",
-      "title": "Treasury Sanctions Actors Responsible for Malicious Cyber Activities on Critical Infrastructure",
-      "url": "https://home.treasury.gov/news/press-releases/jy2072",
-      "published": "2024-02-02",
-      "updated": "",
-      "type": "Government attribution and sanctions notice"
+      "id": "record-mayo",
+      "publisher": "The Record",
+      "title": "Two-day water outage in remote Irish region caused by pro-Iran hackers",
+      "url": "https://therecord.media/water-outage-in-ireland-county-mayo",
+      "published": "2023-12-11",
+      "type": "news"
+    },
+    {
+      "id": "ammon-silos",
+      "publisher": "Ammon News",
+      "title": "Jordan foils Iranian cyberattack targeting national wheat silos system",
+      "url": "https://en.ammonnews.net/article/89477",
+      "published": "2026-03-02",
+      "type": "news"
+    },
+    {
+      "id": "cisa-aa23-335a",
+      "publisher": "CISA and partner agencies",
+      "title": "IRGC-affiliated cyber actors exploit PLCs in multiple sectors, AA23-335A",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a",
+      "published": "2023-12-01",
+      "updated": "2024-12-18",
+      "type": "government-advisory"
+    },
+    {
+      "id": "mitre-c0031",
+      "publisher": "MITRE ATT&CK",
+      "title": "Unitronics defacement campaign, C0031",
+      "url": "https://attack.mitre.org/campaigns/C0031/",
+      "published": "2024-03-25",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "dragos-2025-yir",
+      "publisher": "Dragos",
+      "title": "2025 OT cybersecurity report: a year in review",
+      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review",
+      "published": "2025-02-25",
+      "updated": "2026-12-15",
+      "type": "annual-report"
+    },
+    {
+      "id": "waterworld-aliquippa",
+      "publisher": "WaterWorld",
+      "title": "Aliquippa, Pennsylvania suffers cyberattack on booster station PLC",
+      "url": "https://www.waterworld.com/water-utility-management/article/14302077/aliquippa-pennsylvania-suffers-cyberattack-on-booster-station-plc",
+      "published": "2023-11-30",
+      "type": "news"
+    },
+    {
+      "id": "dragos-press-2026",
+      "publisher": "Dragos",
+      "title": "2026 year in review: new OT threats and ransomware",
+      "url": "https://www.dragos.com/resources/press-release/dragos-2026-year-in-review-new-ot-threats-ransomware",
+      "published": "2026-02-17",
+      "updated": "2026-11-05",
+      "type": "annual-report"
+    },
+    {
+      "id": "ammon-password",
+      "publisher": "Ammon News",
+      "title": "Weak password leads to attempted Iranian hack on silos company",
+      "url": "https://en.ammonnews.net/article/89591",
+      "published": "2026-03-05",
+      "type": "news"
+    },
+    {
+      "id": "dragos-escalation-2026",
+      "publisher": "Dragos",
+      "title": "Middle East escalation: spillover threats to OT (slides)",
+      "url": "https://hub.dragos.com/hubfs/117-Webinar-Slides/2026/Dragos_Middle_East_Escalation_Assessing_Spillover_Threats_to_OT.pdf",
+      "published": "2026-03-12",
+      "type": "briefing"
+    },
+    {
+      "id": "mitre-s9046",
+      "publisher": "MITRE ATT&CK",
+      "title": "IOCONTROL, S9046",
+      "url": "https://attack.mitre.org/software/S9046/",
+      "published": "2026-09-02",
+      "updated": "2026-10-20",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "cisa-aa26-097a",
+      "publisher": "CISA and partner agencies",
+      "title": "Iranian-affiliated cyber actors exploit PLCs across US critical infrastructure, AA26-097A",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
+      "published": "2026-04-07",
+      "updated": "2026-07-22",
+      "type": "government-advisory"
+    },
+    {
+      "id": "dragos-struvite",
+      "publisher": "Dragos",
+      "title": "TURNTAG ICS malware: what asset owners should do",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite",
+      "published": "2026-12-09",
+      "updated": "2026-12-10",
+      "type": "research"
+    },
+    {
+      "id": "mitre-g1027",
+      "publisher": "MITRE ATT&CK",
+      "title": "CyberAv3ngers, G1027",
+      "url": "https://attack.mitre.org/groups/G1027/",
+      "published": "2024-03-25",
+      "updated": "2026-12-23",
+      "type": "knowledge-base"
     }
   ]
 }

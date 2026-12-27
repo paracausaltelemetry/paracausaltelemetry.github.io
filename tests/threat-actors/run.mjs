@@ -47,16 +47,19 @@ test("public actor export preserves the authored schema and artifact links", () 
 });
 
 test("designation relationships do not flatten overlap into aliases", () => {
-  assert.deepEqual(actor.designations.map((entry) => entry.relationship), ["canonical", "overlap", "overlap", "associated"]);
+  assert.deepEqual(actor.designations.map((entry) => entry.relationship), ["canonical", "overlap", "overlap"]);
   assert.equal(actor.designations.find((entry) => entry.externalId === "G1027")?.name, "CyberAv3ngers");
-  assert(!actor.designations.some((entry) => entry.relationship === "canonical" && entry.name === "CyberAv3ngers"));
+  assert(actorHtml.includes('Overlaps with <strong><a href="/threat-actors/cyberav3ngers/">CyberAv3ngers</a></strong>'));
+  assert(!actorHtml.includes("Also called"));
+  for (const profile of actors) {
+    assert.deepEqual(profile.designations.filter((entry) => entry.relationship === "canonical").map((entry) => entry.name), [profile.name]);
+    for (const { page } of profile.designations) if (page) assert(expectedSlugs.includes(page.split("/")[2]) && page !== profile.url, `${profile.slug}: ${page}`);
+  }
 });
 
-test("observation dates retain provider scope", () => {
-  assert.deepEqual(actor.observedSince.map((entry) => [entry.label, entry.value]), [
-    ["BAUXITE activity cluster", "2017"],
-    ["CyberAv3ngers persona", "2020"]
-  ]);
+test("every actor says since when, and who says so", () => {
+  assert.deepEqual(actors.map((profile) => profile.observedSince.map((entry) => entry.value).join()), ["2017", "2020", "2022", "2014", "2009"]);
+  for (const profile of actors) assert(profile.observedSince.every((entry) => entry.qualification && entry.sourceIds.length));
 });
 
 test("every claim source resolves to its actor source register", () => {
@@ -114,23 +117,66 @@ test("homepage section is the entry point into the dossiers", () => {
   assert.equal(index.actors.filter((entry) => entry.url && entry.name && entry.summary).length, 5);
 });
 
-test("dossiers carry the Microsoft family row", () => {
-  assert(actorHtml.includes(">Microsoft family<"));
-});
-
-test("actor page exposes the complete dossier and structured metadata", () => {
-  for (const id of ["identity", "assessment", "campaigns", "ttps", "indicators", "sources"]) assert(actorHtml.includes(`id="${id}"`));
-  assert(actorHtml.includes('"@type":"TechArticle"'));
-  assert(actorHtml.includes("Aliases and related groups"));
-  assert(actorHtml.includes("Mapped ATT&amp;CK techniques"));
-  assert(actorHtml.includes("Historical, not current infrastructure."));
+test("actor pages expose the complete dossier and structured metadata", () => {
   for (const profile of actors) {
     const html = read(`threat-actors/${profile.slug}/index.html`);
+    for (const id of ["campaigns", "ttps", "techniques-enterprise", "techniques-ics", "tools", "defend", "indicators", "assessment", "names", "sources"]) assert(html.includes(`id="${id}"`), `${profile.slug}: ${id}`);
     assert(html.includes(`https://paracausaltelemetry.com/threat-actors/${profile.slug}/`));
     assert(html.includes('"@type":"TechArticle"'));
     assert(html.includes(`>${profile.name}</h1>`));
     assert(html.includes(`/threat-actors/data/${profile.slug}.json`));
   }
+});
+
+// Every event is drawn as the same four places, and links between the parts of the page have to land.
+test("a dossier shows every event, and every link inside it lands", () => {
+  for (const profile of actors) {
+    const html = read(`threat-actors/${profile.slug}/index.html`);
+    const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]));
+    assert.equal(ids.size, [...html.matchAll(/ id="([^"]+)"/g)].length, `${profile.slug}: an id is used twice`);
+    for (const [, target] of html.matchAll(/ href="#([^"]+)"/g)) assert(ids.has(target), `${profile.slug}: nothing on the page is called ${target}`);
+    assert.equal(html.match(/class="event"/g).length, profile.campaigns.length);
+    assert.equal(html.match(/<li class="stop is-/g).length, profile.campaigns.length * 4);
+    assert.equal(html.match(/class="technique"/g).length, profile.ttps.enterprise.length + profile.ttps.ics.length);
+    for (const item of [...profile.defensivePriorities, ...profile.capabilities, ...profile.malware]) assert(html.includes(`>${item.name.replaceAll("'", "&#39;")}</h3>`), `${profile.slug}: ${item.name} is not on the page`);
+    profile.campaigns.forEach((event, i) => assert(!i || event.when.from >= profile.campaigns[i - 1].when.from, `${event.id} is out of order`));
+  }
+});
+
+// If nobody has said how they got in, the page says that and draws a question mark.
+test("a way in that nobody knows is never drawn as if it were known", () => {
+  for (const profile of actors) for (const event of profile.campaigns) {
+    assert.equal(event.route.in.state === "unknown", event.route.in.scene === "unknown", `${profile.slug}: ${event.id}`);
+    if (event.route.in.state === "unknown") assert.match(event.route.in.text, /^Not (known|said|confirmed)/, event.id);
+  }
+});
+
+// Two pages can hold the same event, so they must tell it the same way.
+test("an event on two pages is told the same way on both", () => {
+  const told = new Map();
+  for (const profile of actors) for (const { name, period, when, route, impact } of profile.campaigns) {
+    const telling = JSON.stringify([period, when, route, impact]);
+    if (told.has(name)) assert.equal(telling, told.get(name), name);
+    told.set(name, telling);
+  }
+});
+
+test("the text keeps to the house style", () => {
+  for (const profile of actors) {
+    const { sources, ...text } = profile;
+    assert(!/[\u2013\u2014]/.test(JSON.stringify(text)), `${profile.slug}: a dash`);
+  }
+});
+
+test("Observer pages a dossier points to exist", () => {
+  const pages = new Set(json("observer/data/catalog.json").entries.map((entry) => entry.id));
+  for (const profile of actors) for (const item of profile.defensivePriorities) for (const link of item.links || []) assert(pages.has(link.href.replace("/observer/?id=", "")), `${profile.slug}: ${link.href}`);
+});
+
+test("every technique is a current ATT&CK number", () => {
+  const attack = json("data/attack.json").techniques;
+  for (const profile of actors) for (const item of Object.values(profile.ttps).flat()) assert(attack[item.id], `${profile.slug}: ${item.id}`);
+  assert.equal(enterprise.versions.attack, "20");
 });
 
 test("site integration includes global search and sitemap routes", () => {

@@ -1,12 +1,12 @@
 {
   "name": "BAUXITE: Enterprise ATT&CK",
   "versions": {
-    "attack": "17",
+    "attack": "20",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Review-dated enterprise ATT&CK layer for BAUXITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-23.",
+  "description": "Review-dated enterprise ATT&CK layer for BAUXITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
   "filters": {
     "platforms": []
   },
@@ -22,69 +22,9 @@
   "hideDisabled": false,
   "techniques": [
     {
-      "techniqueID": "T1110",
+      "techniqueID": "T1037.004",
       "color": "#09bac9",
-      "comment": "CISA maps attempts against exposed Unitronics devices and their authentication paths to brute force activity. Scope: CyberAv3ngers overlap activity. Sources: CISA and partner agencies.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1078.001",
-      "color": "#09bac9",
-      "comment": "Actors authenticated to internet-connected PLC/HMI devices that retained default credentials or had no password configured. Scope: CyberAv3ngers overlap activity. Sources: CISA and partner agencies.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1565.001",
-      "color": "#09bac9",
-      "comment": "The actors erased original ladder-logic files and downloaded replacement logic intended to disrupt operation and frustrate recovery. Scope: CyberAv3ngers overlap activity. Sources: CISA and partner agencies.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers overlap activity"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1485",
-      "color": "#09bac9",
-      "comment": "Two wipers, for Windows and Linux, were used against Israeli organisations in 2025. Scope: BAUXITE. Sources: Dragos, Dragos.",
+      "comment": "Added a start-up script, so the malware came back after a restart. Scope: BAUXITE. Sources: MITRE ATT&CK, Claroty Team82.",
       "enabled": true,
       "metadata": [
         {
@@ -97,7 +37,127 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1082",
+      "color": "#09bac9",
+      "comment": "Asked each device for its name and Linux version. Scope: BAUXITE. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1027.002",
+      "color": "#09bac9",
+      "comment": "Packed the malware to make it harder to read. Scope: BAUXITE. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078",
+      "color": "#dcbb50",
+      "comment": "Signed in with a staff password that was easy to guess. Scope: BAUXITE. Sources: Ammon News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1485",
+      "color": "#dcbb50",
+      "comment": "Wiped data on the computers of Israeli organisations. Scope: BAUXITE. Sources: Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1588.006",
+      "color": "#09bac9",
+      "comment": "Collected known flaws from the makers' own security notices. Scope: BAUXITE. Sources: Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1588.002",
+      "color": "#09bac9",
+      "comment": "Used the free tools that come with Kali Linux. Scope: BAUXITE. Sources: Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "BAUXITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
         }
       ]
     }
@@ -137,39 +197,71 @@
   "links": [
     {
       "label": "Dragos",
-      "url": "https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review"
-    },
-    {
-      "label": "Dragos",
-      "url": "https://hub.dragos.com/hubfs/2026_YIR_ExecutiveBriefingManufacturing_v0.2.pdf"
-    },
-    {
-      "label": "Dragos",
-      "url": "https://hub.dragos.com/hubfs/117-Webinar-Slides/2026/Dragos_Middle_East_Escalation_Assessing_Spillover_Threats_to_OT.pdf"
-    },
-    {
-      "label": "Dragos",
       "url": "https://www.dragos.com/threat/bauxite"
     },
     {
       "label": "Dragos",
-      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review"
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks"
     },
     {
-      "label": "MITRE ATT&CK",
-      "url": "https://attack.mitre.org/groups/G1027/"
+      "label": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy2072"
+    },
+    {
+      "label": "Claroty Team82",
+      "url": "https://claroty.com/team82/research/inside-a-new-ot-iot-cyber-weapon-iocontrol"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/water-outage-in-ireland-county-mayo"
+    },
+    {
+      "label": "Ammon News",
+      "url": "https://en.ammonnews.net/article/89477"
     },
     {
       "label": "CISA and partner agencies",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
     },
     {
-      "label": "Claroty Team82",
-      "url": "https://web-assets.claroty.com/resource-downloads/team82_iocontrol.pdf"
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0031/"
     },
     {
-      "label": "U.S. Department of the Treasury",
-      "url": "https://home.treasury.gov/news/press-releases/jy2072"
+      "label": "Dragos",
+      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review"
+    },
+    {
+      "label": "WaterWorld",
+      "url": "https://www.waterworld.com/water-utility-management/article/14302077/aliquippa-pennsylvania-suffers-cyberattack-on-booster-station-plc"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/resources/press-release/dragos-2026-year-in-review-new-ot-threats-ransomware"
+    },
+    {
+      "label": "Ammon News",
+      "url": "https://en.ammonnews.net/article/89591"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://hub.dragos.com/hubfs/117-Webinar-Slides/2026/Dragos_Middle_East_Escalation_Assessing_Spillover_Threats_to_OT.pdf"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S9046/"
+    },
+    {
+      "label": "CISA and partner agencies",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1027/"
     }
   ],
   "showTacticRowBackground": false,

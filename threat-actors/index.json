@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-27",
   "actors": [
     {
       "id": "actor-bauxite",
       "slug": "bauxite",
       "name": "BAUXITE",
-      "summary": "A Dragos-designated, state-aligned OT threat group linked by substantial technical overlap to the IRGC-affiliated CyberAv3ngers persona.",
+      "summary": "BAUXITE breaks into industrial controllers that were left open to the internet. It began by writing slogans on screens and has since used malware that wipes computers. It overlaps with CyberAv3ngers.",
       "status": "active",
-      "actorType": "State-aligned OT threat group",
+      "actorType": "Pro-Iranian hackers, tracked by Dragos",
       "state": "Iran",
       "sectors": [
-        "Water and wastewater",
-        "Energy and fuel distribution",
-        "Food and beverage manufacturing",
-        "Healthcare",
-        "Industrial manufacturing"
+        "Water companies",
+        "Energy",
+        "Petrol stations",
+        "Food and drink",
+        "Chemical plants"
       ],
       "designations": [
         {
@@ -31,36 +31,28 @@
           "relationship": "overlap"
         },
         {
-          "provider": "CISA and partner agencies",
-          "name": "IRGC-affiliated cyber actors using the CyberAv3ngers persona",
+          "provider": "US government",
+          "name": "IRGC-CEC",
           "externalId": "AA23-335A",
           "relationship": "overlap"
-        },
-        {
-          "provider": "MITRE ATT&CK",
-          "name": "Soldiers of Solomon",
-          "externalId": "",
-          "relationship": "associated"
         }
       ],
-      "lastReviewed": "2026-12-23",
+      "lastReviewed": "2026-12-27",
       "url": "/threat-actors/bauxite/"
     },
     {
       "id": "actor-cyberav3ngers",
       "slug": "cyberav3ngers",
       "name": "CyberAv3ngers",
-      "summary": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, best known for the 2023 Unitronics campaign. MITRE now links it to the 2026 attacks on US water systems, although other sources disagree.",
+      "summary": "CyberAv3ngers is the public face of an Iranian military hacking unit. It takes over controllers left open to the internet, in water works, petrol stations and supermarkets. Some of what it boasts about never happened.",
       "status": "active",
-      "actorType": "State-sponsored OT threat group",
+      "actorType": "A unit of Iran's Revolutionary Guard",
       "state": "Iran",
       "sectors": [
-        "Water and wastewater",
-        "Energy and fuel distribution",
-        "Food and beverage manufacturing",
-        "Healthcare",
-        "Industrial manufacturing",
-        "Government services and facilities"
+        "Water companies",
+        "Energy",
+        "Petrol stations",
+        "Supermarkets"
       ],
       "designations": [
         {
@@ -70,20 +62,8 @@
           "relationship": "canonical"
         },
         {
-          "provider": "CISA and partner agencies",
-          "name": "IRGC-affiliated cyber actors using the CyberAv3ngers persona",
-          "externalId": "AA23-335A",
-          "relationship": "overlap"
-        },
-        {
-          "provider": "Dragos",
-          "name": "BAUXITE",
-          "externalId": "",
-          "relationship": "overlap"
-        },
-        {
-          "provider": "MITRE ATT&CK",
-          "name": "Soldiers of Solomon",
+          "provider": "France and MITRE",
+          "name": "Shahid Kaveh",
           "externalId": "",
           "relationship": "associated"
         },
@@ -94,27 +74,50 @@
           "relationship": "associated"
         },
         {
-          "provider": "Palo Alto Networks Unit 42",
+          "provider": "CrowdStrike",
+          "name": "HYDRO KITTEN",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Google",
+          "name": "UNC5691",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Palo Alto Networks",
           "name": "TGR-STA-1128",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CISA and MITRE",
+          "name": "Soldiers of Solomon",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Dragos",
+          "name": "BAUXITE",
           "externalId": "",
           "relationship": "overlap"
         }
       ],
-      "lastReviewed": "2026-12-23",
+      "lastReviewed": "2026-12-27",
       "url": "/threat-actors/cyberav3ngers/"
     },
     {
       "id": "actor-graphite",
       "slug": "graphite",
       "name": "GRAPHITE",
-      "summary": "A Dragos-designated Stage 1 OT threat group conducting credential theft and espionage against energy, logistics and industrial organisations, with reported overlap to APT28.",
+      "summary": "GRAPHITE steals passwords from energy, transport and government organisations linked to the war in Ukraine. It hasn't disrupted anything yet. It overlaps with APT28, better known as Fancy Bear.",
       "status": "active",
-      "actorType": "State-aligned OT espionage group",
+      "actorType": "Russian spies, tracked by Dragos",
       "state": "Russia",
       "sectors": [
-        "Energy and electric infrastructure",
-        "Oil and natural gas",
-        "Logistics and transportation",
+        "Power and gas",
+        "Transport and logistics",
         "Government and defence"
       ],
       "designations": [
@@ -131,34 +134,39 @@
           "relationship": "overlap"
         },
         {
+          "provider": "CrowdStrike",
+          "name": "Fancy Bear",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
           "provider": "Microsoft",
           "name": "Forest Blizzard",
           "externalId": "",
-          "relationship": "associated"
+          "relationship": "overlap"
         },
         {
-          "provider": "U.S. Department of Justice",
-          "name": "GRU Military Unit 26165",
+          "provider": "US and UK governments",
+          "name": "GRU Unit 26165",
           "externalId": "",
           "relationship": "overlap"
         }
       ],
-      "lastReviewed": "2026-07-16",
+      "lastReviewed": "2026-12-27",
       "url": "/threat-actors/graphite/"
     },
     {
       "id": "actor-kamacite",
       "slug": "kamacite",
       "name": "KAMACITE",
-      "summary": "A Dragos-designated access-development group that penetrates industrial organisations, steals and replays credentials, and enables follow-on ICS operations by teams such as ELECTRUM.",
+      "summary": "KAMACITE breaks in, then hands over to a team that does the damage. It opened the way for the power cuts in Ukraine in 2015 and 2016. In 2025 it was studying the United States. It overlaps with Sandworm.",
       "status": "active",
-      "actorType": "State-aligned OT access group",
+      "actorType": "Russian break-in team, tracked by Dragos",
       "state": "Russia",
       "sectors": [
-        "Electric utilities",
-        "Oil and natural gas",
-        "Manufacturing",
-        "Defence industrial base"
+        "Power companies",
+        "Oil and gas",
+        "Manufacturing"
       ],
       "designations": [
         {
@@ -168,41 +176,27 @@
           "relationship": "canonical"
         },
         {
-          "provider": "Dragos",
-          "name": "ELECTRUM",
-          "externalId": "",
-          "relationship": "associated"
-        },
-        {
           "provider": "MITRE ATT&CK",
           "name": "Sandworm Team",
           "externalId": "G0034",
           "relationship": "overlap"
-        },
-        {
-          "provider": "Microsoft",
-          "name": "Seashell Blizzard",
-          "externalId": "",
-          "relationship": "associated"
         }
       ],
-      "lastReviewed": "2026-07-16",
+      "lastReviewed": "2026-12-27",
       "url": "/threat-actors/kamacite/"
     },
     {
       "id": "actor-sandworm-team",
       "slug": "sandworm-team",
       "name": "Sandworm Team",
-      "summary": "A Russian GRU Unit 74455 threat group responsible for destructive global operations and multiple attacks that produced or attempted operational effects in Ukraine's electric grid.",
+      "summary": "Sandworm is a unit of Russian military intelligence that attacks to destroy. It has cut the power in Ukraine three times, and NotPetya, its fake ransomware, stopped companies around the world.",
       "status": "active",
-      "actorType": "State-sponsored destructive threat group",
+      "actorType": "Russian military intelligence unit",
       "state": "Russia",
       "sectors": [
-        "Electric power and energy",
-        "Government and defence",
-        "Telecommunications",
-        "Transportation, logistics and manufacturing",
-        "Technology and managed infrastructure"
+        "Electricity and heating",
+        "Phone networks",
+        "Government and defence"
       ],
       "designations": [
         {
@@ -212,7 +206,7 @@
           "relationship": "canonical"
         },
         {
-          "provider": "Google Threat Intelligence",
+          "provider": "Google",
           "name": "APT44 / FROZENBARENTS",
           "externalId": "",
           "relationship": "associated"
@@ -224,148 +218,165 @@
           "relationship": "associated"
         },
         {
+          "provider": "ESET",
+          "name": "TeleBots / BlackEnergy",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Voodoo Bear",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "US and UK governments",
+          "name": "GRU Unit 74455",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
           "provider": "Dragos",
           "name": "ELECTRUM",
           "externalId": "",
           "relationship": "overlap"
         },
         {
-          "provider": "U.S. Department of Justice",
-          "name": "GRU Military Unit 74455",
+          "provider": "Dragos",
+          "name": "KAMACITE",
           "externalId": "",
           "relationship": "overlap"
         }
       ],
-      "lastReviewed": "2026-12-23",
+      "lastReviewed": "2026-12-27",
       "url": "/threat-actors/sandworm-team/"
     }
   ],
   "entries": [
     {
       "label": "BAUXITE",
-      "detail": "A Dragos-designated, state-aligned OT threat group linked by substantial technical overlap to the IRGC-affiliated CyberAv3ngers persona.",
+      "detail": "BAUXITE breaks into industrial controllers that were left open to the internet. It began by writing slogans on screens and has since used malware that wipes computers. It overlaps with CyberAv3ngers.",
       "href": "/threat-actors/bauxite/",
       "type": "Threat Actor",
       "terms": [
-        "State-aligned OT threat group",
+        "Pro-Iranian hackers, tracked by Dragos",
         "Iran",
-        "Water and wastewater",
-        "Energy and fuel distribution",
-        "Food and beverage manufacturing",
-        "Healthcare",
-        "Industrial manufacturing",
+        "Water companies",
+        "Energy",
+        "Petrol stations",
+        "Food and drink",
+        "Chemical plants",
         "Dragos",
         "BAUXITE",
         "MITRE ATT&CK",
         "CyberAv3ngers",
         "G1027",
-        "CISA and partner agencies",
-        "IRGC-affiliated cyber actors using the CyberAv3ngers persona",
-        "AA23-335A",
-        "MITRE ATT&CK",
-        "Soldiers of Solomon"
+        "US government",
+        "IRGC-CEC",
+        "AA23-335A"
       ]
     },
     {
       "label": "CyberAv3ngers",
-      "detail": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, best known for the 2023 Unitronics campaign. MITRE now links it to the 2026 attacks on US water systems, although other sources disagree.",
+      "detail": "CyberAv3ngers is the public face of an Iranian military hacking unit. It takes over controllers left open to the internet, in water works, petrol stations and supermarkets. Some of what it boasts about never happened.",
       "href": "/threat-actors/cyberav3ngers/",
       "type": "Threat Actor",
       "terms": [
-        "State-sponsored OT threat group",
+        "A unit of Iran's Revolutionary Guard",
         "Iran",
-        "Water and wastewater",
-        "Energy and fuel distribution",
-        "Food and beverage manufacturing",
-        "Healthcare",
-        "Industrial manufacturing",
-        "Government services and facilities",
+        "Water companies",
+        "Energy",
+        "Petrol stations",
+        "Supermarkets",
         "MITRE ATT&CK",
         "CyberAv3ngers",
         "G1027",
-        "CISA and partner agencies",
-        "IRGC-affiliated cyber actors using the CyberAv3ngers persona",
-        "AA23-335A",
-        "Dragos",
-        "BAUXITE",
-        "MITRE ATT&CK",
-        "Soldiers of Solomon",
+        "France and MITRE",
+        "Shahid Kaveh",
         "Microsoft",
         "Storm-0784",
-        "Palo Alto Networks Unit 42",
-        "TGR-STA-1128"
+        "CrowdStrike",
+        "HYDRO KITTEN",
+        "Google",
+        "UNC5691",
+        "Palo Alto Networks",
+        "TGR-STA-1128",
+        "CISA and MITRE",
+        "Soldiers of Solomon",
+        "Dragos",
+        "BAUXITE"
       ]
     },
     {
       "label": "GRAPHITE",
-      "detail": "A Dragos-designated Stage 1 OT threat group conducting credential theft and espionage against energy, logistics and industrial organisations, with reported overlap to APT28.",
+      "detail": "GRAPHITE steals passwords from energy, transport and government organisations linked to the war in Ukraine. It hasn't disrupted anything yet. It overlaps with APT28, better known as Fancy Bear.",
       "href": "/threat-actors/graphite/",
       "type": "Threat Actor",
       "terms": [
-        "State-aligned OT espionage group",
+        "Russian spies, tracked by Dragos",
         "Russia",
-        "Energy and electric infrastructure",
-        "Oil and natural gas",
-        "Logistics and transportation",
+        "Power and gas",
+        "Transport and logistics",
         "Government and defence",
         "Dragos",
         "GRAPHITE",
         "MITRE ATT&CK",
         "APT28",
         "G0007",
+        "CrowdStrike",
+        "Fancy Bear",
         "Microsoft",
         "Forest Blizzard",
-        "U.S. Department of Justice",
-        "GRU Military Unit 26165"
+        "US and UK governments",
+        "GRU Unit 26165"
       ]
     },
     {
       "label": "KAMACITE",
-      "detail": "A Dragos-designated access-development group that penetrates industrial organisations, steals and replays credentials, and enables follow-on ICS operations by teams such as ELECTRUM.",
+      "detail": "KAMACITE breaks in, then hands over to a team that does the damage. It opened the way for the power cuts in Ukraine in 2015 and 2016. In 2025 it was studying the United States. It overlaps with Sandworm.",
       "href": "/threat-actors/kamacite/",
       "type": "Threat Actor",
       "terms": [
-        "State-aligned OT access group",
+        "Russian break-in team, tracked by Dragos",
         "Russia",
-        "Electric utilities",
-        "Oil and natural gas",
+        "Power companies",
+        "Oil and gas",
         "Manufacturing",
-        "Defence industrial base",
         "Dragos",
         "KAMACITE",
-        "Dragos",
-        "ELECTRUM",
         "MITRE ATT&CK",
         "Sandworm Team",
-        "G0034",
-        "Microsoft",
-        "Seashell Blizzard"
+        "G0034"
       ]
     },
     {
       "label": "Sandworm Team",
-      "detail": "A Russian GRU Unit 74455 threat group responsible for destructive global operations and multiple attacks that produced or attempted operational effects in Ukraine's electric grid.",
+      "detail": "Sandworm is a unit of Russian military intelligence that attacks to destroy. It has cut the power in Ukraine three times, and NotPetya, its fake ransomware, stopped companies around the world.",
       "href": "/threat-actors/sandworm-team/",
       "type": "Threat Actor",
       "terms": [
-        "State-sponsored destructive threat group",
+        "Russian military intelligence unit",
         "Russia",
-        "Electric power and energy",
+        "Electricity and heating",
+        "Phone networks",
         "Government and defence",
-        "Telecommunications",
-        "Transportation, logistics and manufacturing",
-        "Technology and managed infrastructure",
         "MITRE ATT&CK",
         "Sandworm Team",
         "G0034",
-        "Google Threat Intelligence",
+        "Google",
         "APT44 / FROZENBARENTS",
         "Microsoft",
         "Seashell Blizzard",
+        "ESET",
+        "TeleBots / BlackEnergy",
+        "CrowdStrike",
+        "Voodoo Bear",
+        "US and UK governments",
+        "GRU Unit 74455",
         "Dragos",
         "ELECTRUM",
-        "U.S. Department of Justice",
-        "GRU Military Unit 74455"
+        "Dragos",
+        "KAMACITE"
       ]
     }
   ]

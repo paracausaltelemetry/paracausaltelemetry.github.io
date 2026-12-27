@@ -3,91 +3,836 @@
   "id": "actor-graphite",
   "slug": "graphite",
   "name": "GRAPHITE",
-  "summary": "A Dragos-designated Stage 1 OT threat group conducting credential theft and espionage against energy, logistics and industrial organisations, with reported overlap to APT28.",
+  "summary": "GRAPHITE steals passwords from energy, transport and government organisations linked to the war in Ukraine. It hasn't disrupted anything yet. It overlaps with APT28, better known as Fancy Bear.",
   "distribution": "TLP:CLEAR",
   "status": "active",
-  "actorType": "State-aligned OT espionage group",
-  "primaryFocus": "Industrial-sector credential access, reconnaissance and persistent intelligence collection",
-  "lastReviewed": "2026-07-16",
+  "actorType": "Russian spies, tracked by Dragos",
+  "primaryFocus": "Stealing passwords from energy and transport companies",
+  "lastReviewed": "2026-12-27",
   "overallConfidence": "high",
   "stateAffiliation": {
     "state": "Russia",
-    "assessment": "The Russia nexus is derived from Dragos's reported technical overlap with APT28 and corroborating reporting on APT28 infrastructure; Dragos does not make political attribution for the GRAPHITE cluster itself.",
+    "assessment": "Dragos doesn't say which country is behind a group. The link to Russia comes from APT28, which the US and UK say is Unit 26165 of Russian military intelligence, the GRU.",
     "confidence": "high",
-    "sourceIds": ["dragos-graphite", "mitre-apt28", "doj-edgerouter-2024"]
+    "sourceIds": [
+      "dragos-press-2025",
+      "mitre-apt28",
+      "ncsc-gru"
+    ]
   },
   "observedSince": [
-    { "label": "GRAPHITE activity cluster", "value": "2023", "qualification": "Dragos currently dates the public GRAPHITE profile from 2023 while describing campaigns since 2022.", "sourceIds": ["dragos-graphite"] },
-    { "label": "Underlying campaign activity", "value": "2022", "qualification": "Dragos reports spearphishing and credential-focused operations since 2022.", "sourceIds": ["dragos-graphite"] }
+    {
+      "label": "Active since",
+      "value": "2022",
+      "qualification": "Dragos has seen it since Russia invaded Ukraine in February 2022. APT28 goes back to at least 2004.",
+      "sourceIds": [
+        "dragos-press-2025",
+        "dragos-graphite"
+      ]
+    }
   ],
   "designations": [
-    { "provider": "Dragos", "name": "GRAPHITE", "externalId": "", "relationship": "canonical", "description": "The primary industrial threat activity cluster described in this dossier.", "confidence": "high", "sourceIds": ["dragos-graphite"] },
-    { "provider": "MITRE ATT&CK", "name": "APT28", "externalId": "G0007", "relationship": "overlap", "description": "A broader Russian military intelligence cluster reported by Dragos as overlapping GRAPHITE.", "confidence": "high", "sourceIds": ["dragos-graphite", "mitre-apt28"] },
-    { "provider": "Microsoft", "name": "Forest Blizzard", "externalId": "", "relationship": "associated", "description": "Microsoft's designation for APT28 activity; included as provider context rather than a direct GRAPHITE alias.", "confidence": "high", "sourceIds": ["mitre-apt28", "microsoft-outlook-2023"] },
-    { "provider": "U.S. Department of Justice", "name": "GRU Military Unit 26165", "externalId": "", "relationship": "overlap", "description": "Government attribution scope for the APT28-operated EdgeRouter botnet disrupted in 2024.", "confidence": "high", "sourceIds": ["doj-edgerouter-2024"] }
+    {
+      "provider": "Dragos",
+      "name": "GRAPHITE",
+      "externalId": "",
+      "relationship": "canonical",
+      "description": "The name used on this page.",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-graphite"
+      ]
+    },
+    {
+      "provider": "MITRE ATT&CK",
+      "name": "APT28",
+      "externalId": "G0007",
+      "relationship": "overlap",
+      "description": "A much older and larger group, active since at least 2004. GRAPHITE may be one team inside it.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28",
+        "dragos-press-2025"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Fancy Bear",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "CrowdStrike's name for APT28.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Forest Blizzard",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Microsoft's name for APT28. Its older name was STRONTIUM.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28",
+        "microsoft-dns-2026"
+      ]
+    },
+    {
+      "provider": "US and UK governments",
+      "name": "GRU Unit 26165",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "The military unit behind APT28.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28",
+        "ncsc-gru"
+      ]
+    }
   ],
   "assessment": [
-    { "text": "GRAPHITE is positioned in Stage 1 of the ICS Cyber Kill Chain: it steals credentials, inventories targets and maintains access, but Dragos has not reported disruptive ICS effects for this cluster.", "confidence": "high", "sourceIds": ["dragos-graphite"] },
-    { "text": "The group has exploited high-value client vulnerabilities, used compromised Ubiquiti EdgeRouters and shifted towards legitimate internet services and code-hosting platforms after the 2024 botnet disruption.", "confidence": "high", "sourceIds": ["dragos-graphite", "doj-edgerouter-2024", "microsoft-outlook-2023"] },
-    { "text": "GRAPHITE's industrial relevance is preparatory: credential capture and intelligence collection can enable later operations, but evidence should not be inflated into an unobserved process-manipulation capability.", "confidence": "high", "sourceIds": ["dragos-graphite"] }
+    {
+      "text": "GRAPHITE is probably part of APT28. Dragos sees strong technical overlap, and thinks it may be a specialist team or a wider set of orders.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-press-2025"
+      ]
+    },
+    {
+      "text": "Three events here are blamed on APT28 or Unit 26165: the supply lines, the email to a Ukrainian energy site and the DNS changes. Dragos hasn't said whether GRAPHITE was involved, so they are marked medium.",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-gru",
+        "ncsc-gru",
+        "record-energy",
+        "microsoft-dns-2026"
+      ]
+    },
+    {
+      "text": "There is no sign that GRAPHITE has changed or stopped any industrial equipment. Dragos rates it as able to spy and prepare, not yet to attack.",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-graphite"
+      ]
+    },
+    {
+      "text": "One maker of railway control parts was looked over as part of the supply line campaign. Whether they got in was never confirmed.",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-gru"
+      ]
+    }
   ],
   "targets": {
     "regions": [
-      { "name": "Ukraine and Eastern Europe", "sourceIds": ["dragos-graphite"] },
-      { "name": "West Asia and the Middle East", "sourceIds": ["dragos-graphite"] },
-      { "name": "Organisations supporting Ukraine", "sourceIds": ["dragos-graphite", "mitre-apt28"] }
+      {
+        "name": "Ukraine",
+        "sourceIds": [
+          "dragos-graphite"
+        ]
+      },
+      {
+        "name": "Eastern Europe",
+        "sourceIds": [
+          "dragos-graphite",
+          "dragos-press-2025"
+        ]
+      },
+      {
+        "name": "Middle East",
+        "sourceIds": [
+          "dragos-press-2025"
+        ]
+      },
+      {
+        "name": "NATO countries",
+        "sourceIds": [
+          "unit42-outlook",
+          "securityweek-gru"
+        ]
+      }
     ],
     "sectors": [
-      { "name": "Energy and electric infrastructure", "sourceIds": ["dragos-graphite", "microsoft-outlook-2023"] },
-      { "name": "Oil and natural gas", "sourceIds": ["dragos-graphite"] },
-      { "name": "Logistics and transportation", "sourceIds": ["dragos-graphite", "microsoft-outlook-2023"] },
-      { "name": "Government and defence", "sourceIds": ["mitre-apt28", "doj-edgerouter-2024"] }
+      {
+        "name": "Power and gas",
+        "sourceIds": [
+          "dragos-press-2025",
+          "unit42-outlook"
+        ]
+      },
+      {
+        "name": "Transport and logistics",
+        "sourceIds": [
+          "dragos-press-2025",
+          "ncsc-gru"
+        ]
+      },
+      {
+        "name": "Government and defence",
+        "sourceIds": [
+          "dragos-press-2025",
+          "securityweek-gru"
+        ]
+      }
     ],
     "technologies": [
-      { "name": "Microsoft Outlook and Exchange environments", "sourceIds": ["dragos-graphite", "microsoft-outlook-2023"] },
-      { "name": "Ubiquiti EdgeRouter infrastructure", "sourceIds": ["dragos-graphite", "doj-edgerouter-2024"] },
-      { "name": "Legitimate API testing and code-hosting services", "sourceIds": ["dragos-graphite"] }
+      {
+        "name": "Microsoft Outlook and Exchange",
+        "sourceIds": [
+          "microsoft-outlook-2023",
+          "ncsc-gru"
+        ]
+      },
+      {
+        "name": "Small office and home routers",
+        "sourceIds": [
+          "bleeping-moobot",
+          "microsoft-dns-2026"
+        ]
+      },
+      {
+        "name": "Internet cameras",
+        "sourceIds": [
+          "ncsc-gru"
+        ]
+      }
     ]
   },
   "campaigns": [
-    { "id": "graphite-credential-campaigns", "name": "Industrial credential-theft campaigns", "period": "2022 onward", "scope": "GRAPHITE", "summary": "Targeted spearphishing and exploitation collected credentials from energy, logistics and industrial organisations connected to the conflict in Ukraine.", "impact": "Persistent access and intelligence collection can expose industrial network knowledge and create options for follow-on operations.", "confidence": "high", "sourceIds": ["dragos-graphite", "microsoft-outlook-2023"] },
-    { "id": "graphite-edgerouter-infrastructure", "name": "Compromised EdgeRouter infrastructure", "period": "Before January 2024", "scope": "GRAPHITE / APT28 overlap", "summary": "Compromised Ubiquiti EdgeRouters were used to distribute malware and conceal command-and-control activity; a U.S.-led operation disrupted an APT28-operated botnet in January 2024.", "impact": "Third-party router infrastructure obscured attribution and separated actor traffic from direct command infrastructure.", "confidence": "high", "sourceIds": ["dragos-graphite", "doj-edgerouter-2024"] },
-    { "id": "graphite-post-takedown-staging", "name": "Post-takedown legitimate-service staging", "period": "2024 onward", "scope": "GRAPHITE", "summary": "Following the router-botnet disruption, GRAPHITE shifted staging and delivery towards legitimate internet services, API testing platforms and GitHub.", "impact": "Abuse of trusted services reduces the value of domain-only blocking and demands behavioural monitoring.", "confidence": "high", "sourceIds": ["dragos-graphite"] }
+    {
+      "id": "western-supply-lines-2022",
+      "name": "Watching the supply lines to Ukraine",
+      "short": "Supply lines",
+      "period": "Early 2022 to May 2025",
+      "when": {
+        "from": "2022-02-24",
+        "to": "2025-05-21"
+      },
+      "scope": "GRU Unit 26165, say the US, UK and allies",
+      "summary": "They spied on the companies that carry aid to Ukraine, from shipping agents and railways to ports and air traffic control.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Guessed passwords, trick emails and known flaws in Outlook and other mail software.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They read staff email, which told them what was being sent and when."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported. They did look into a maker of railway control parts."
+        }
+      },
+      "outcome": "lorry",
+      "impact": "Victims in at least 13 NATO countries, the US and Ukraine. They also broke into cameras at border crossings to watch the convoys.",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-gru",
+        "ncsc-gru"
+      ]
+    },
+    {
+      "id": "graphite-credential-campaigns",
+      "name": "An Outlook flaw that needed no click",
+      "short": "Outlook flaw",
+      "period": "March 2022 to October 2023",
+      "when": {
+        "from": "2022-03-18",
+        "to": "2023-10-31"
+      },
+      "scope": "GRAPHITE, says Dragos. APT28, say Microsoft and Palo Alto Networks",
+      "summary": "They found a flaw in Outlook that nobody else knew about, and used it for a year before it was fixed.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A message that made Outlook give away a scrambled password. The person didn't have to open it.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The scrambled password let them sign in as that person and read their mail."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "passwords",
+      "impact": "At least 30 organisations in 14 countries were targeted, including power, pipeline and hydroelectric companies. Microsoft fixed the flaw in March 2023, but they kept using it on anyone who hadn't updated.",
+      "confidence": "high",
+      "sourceIds": [
+        "unit42-outlook",
+        "microsoft-outlook-2023",
+        "bankinfosecurity-2025",
+        "dragos-graphite"
+      ]
+    },
+    {
+      "id": "ukraine-energy-email-2023",
+      "name": "An energy site that was ready",
+      "short": "Email blocked",
+      "period": "Reported 5 September 2023",
+      "when": {
+        "from": "2023-09-05"
+      },
+      "scope": "APT28, says CERT-UA",
+      "summary": "An email reached a critical energy site in Ukraine. It got no further.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A link to a ZIP file with three photos and a hidden script.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "stopped",
+          "text": "The script couldn't run. Staff had blocked the tools and the website it needed."
+        },
+        "control": {
+          "state": "none",
+          "text": "Never reached."
+        }
+      },
+      "outcome": "lit",
+      "impact": "Nothing was lost. Two simple settings were enough to stop it.",
+      "confidence": "medium",
+      "sourceIds": [
+        "record-energy",
+        "hackernews-energy"
+      ]
+    },
+    {
+      "id": "graphite-edgerouter-infrastructure",
+      "name": "The FBI cleans the routers",
+      "short": "Router clean-up",
+      "period": "January 2024",
+      "when": {
+        "from": "2024-01-20"
+      },
+      "scope": "GRAPHITE, says Dragos. GRU Unit 26165, says the US",
+      "summary": "The group had been hiding behind hundreds of small routers that belonged to other people. A US court let the FBI take them back.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Criminals had broken in first, using the maker's password. The Russian group took over what they had built.",
+          "scene": "router"
+        },
+        "office": {
+          "state": "none",
+          "text": "The routers were a place to hide, not the target."
+        },
+        "control": {
+          "state": "none",
+          "text": "Not the target."
+        }
+      },
+      "outcome": "routers",
+      "impact": "The FBI used the criminals' own malware to delete the stolen files and lock the group out. The group moved to GitHub and free web testing sites.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-moobot",
+        "doj-edgerouter-2024",
+        "dragos-graphite"
+      ]
+    },
+    {
+      "id": "router-dns-hijacking-2025",
+      "name": "Routers that send you the wrong way",
+      "short": "DNS hijack",
+      "period": "August 2025 to April 2026",
+      "when": {
+        "from": "2025-08-01",
+        "to": "2026-04-07"
+      },
+      "scope": "APT28, say Microsoft and the UK",
+      "summary": "They changed one setting on small routers, the address book that turns names into numbers. Everyone behind the router then asked the attackers for directions.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Known flaws in home and small office routers, such as TP-Link's.",
+          "scene": "router"
+        },
+        "office": {
+          "state": "reached",
+          "text": "A few chosen victims were sent to a fake Outlook sign-in, which gave away passwords and sign-in tokens."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "passwords",
+      "impact": "More than 200 organisations and 5,000 home devices were caught up in it. Energy was one of the sectors.",
+      "confidence": "medium",
+      "sourceIds": [
+        "microsoft-dns-2026",
+        "ncsc-dns-2026"
+      ]
+    }
   ],
   "capabilities": [
-    { "name": "Exploit client and edge vulnerabilities", "description": "Use high-impact vulnerabilities, including no-click Outlook credential theft, to acquire access and authentication material.", "scope": "GRAPHITE / APT28 overlap", "confidence": "high", "sourceIds": ["dragos-graphite", "microsoft-outlook-2023"] },
-    { "name": "Steal credentials and conduct reconnaissance", "description": "Collect identity material and information about industrial targets without publicly observed process disruption.", "scope": "GRAPHITE", "confidence": "high", "sourceIds": ["dragos-graphite"] },
-    { "name": "Operate through compromised routers and legitimate services", "description": "Relay traffic through SOHO routers and stage payloads through trusted web services.", "scope": "GRAPHITE / APT28 overlap", "confidence": "high", "sourceIds": ["dragos-graphite", "doj-edgerouter-2024"] }
+    {
+      "name": "They want passwords",
+      "description": "Nearly everything they do ends in a stolen password. From there they read email, quietly and for a long time.",
+      "scope": "GRAPHITE",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-graphite",
+        "ncsc-gru"
+      ]
+    },
+    {
+      "name": "They follow the war",
+      "description": "Their targets matter to the fighting in Ukraine: who has power, and what is on the way.",
+      "scope": "GRAPHITE",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-press-2025",
+        "ncsc-gru"
+      ]
+    },
+    {
+      "name": "They hide in ordinary places",
+      "description": "Home routers, GitHub and free web testing sites don't look like an attack in the records.",
+      "scope": "GRAPHITE",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-graphite",
+        "bleeping-moobot"
+      ]
+    },
+    {
+      "name": "They try again",
+      "description": "When a flaw is fixed or a network is taken away, they are back within months with another way in.",
+      "scope": "GRAPHITE",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-graphite",
+        "unit42-outlook"
+      ]
+    }
   ],
   "malware": [
-    { "name": "OCEANMAP", "description": "One of several custom capabilities Dragos associates with GRAPHITE operations.", "scope": "GRAPHITE", "confidence": "high", "sourceIds": ["dragos-graphite"] },
-    { "name": "HEADLACE / MASEPIE / STEELHOOK", "description": "Custom payload families named by Dragos in the public GRAPHITE capability set.", "scope": "GRAPHITE", "confidence": "high", "sourceIds": ["dragos-graphite"] }
+    {
+      "name": "Moobot",
+      "description": "Criminal malware that was already on the routers. They used it to add tools of their own.",
+      "scope": "GRAPHITE",
+      "seenIn": [
+        "graphite-edgerouter-infrastructure"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-moobot"
+      ]
+    },
+    {
+      "name": "HEADLACE",
+      "description": "Malware that keeps their way in open and sends stolen data out.",
+      "scope": "GRAPHITE",
+      "seenIn": [
+        "western-supply-lines-2022"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-graphite",
+        "securityweek-gru"
+      ]
+    },
+    {
+      "name": "MASEPIE",
+      "description": "Copies files in both directions and runs commands. It is written in Python.",
+      "scope": "GRAPHITE",
+      "seenIn": [
+        "western-supply-lines-2022"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-oceanmap",
+        "securityweek-gru"
+      ]
+    },
+    {
+      "name": "OCEANMAP",
+      "description": "Takes its orders from the drafts folder of a mailbox, so it looks like somebody using email.",
+      "scope": "GRAPHITE",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-oceanmap",
+        "dragos-graphite"
+      ]
+    },
+    {
+      "name": "STEELHOOK",
+      "description": "A PowerShell script that steals what a web browser has saved.",
+      "scope": "GRAPHITE",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-oceanmap",
+        "dragos-graphite"
+      ]
+    }
   ],
   "ttps": {
     "enterprise": [
-      { "id": "T1566.001", "name": "Phishing: Spearphishing Attachment", "tactic": "Initial Access", "behaviour": "Targeted attachments and lures supported access to organisations linked to Ukraine.", "scope": "GRAPHITE / APT28 overlap", "confidence": "high", "sourceIds": ["dragos-graphite", "mitre-apt28"] },
-      { "id": "T1187", "name": "Forced Authentication", "tactic": "Credential Access", "behaviour": "CVE-2023-23397 caused Outlook clients to send Net-NTLMv2 material to actor-controlled infrastructure without user interaction.", "scope": "APT28 overlap evidence", "confidence": "high", "sourceIds": ["microsoft-outlook-2023", "dragos-graphite"] },
-      { "id": "T1203", "name": "Exploitation for Client Execution", "tactic": "Execution", "behaviour": "Client-side vulnerabilities were used to gain code execution or credential access.", "scope": "GRAPHITE", "confidence": "high", "sourceIds": ["dragos-graphite"] },
-      { "id": "T1584.008", "name": "Compromise Infrastructure: Network Devices", "tactic": "Resource Development", "behaviour": "Compromised Ubiquiti EdgeRouters provided relay and concealment infrastructure.", "scope": "APT28 overlap evidence", "confidence": "high", "sourceIds": ["doj-edgerouter-2024", "dragos-graphite"] }
+      {
+        "id": "T1566.002",
+        "name": "Phishing: Spearphishing Link",
+        "tactic": "Initial Access",
+        "behaviour": "Emailed a link to a ZIP file with a script inside.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "ukraine-energy-email-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "record-energy",
+          "hackernews-energy"
+        ]
+      },
+      {
+        "id": "T1187",
+        "name": "Forced Authentication",
+        "tactic": "Credential Access",
+        "behaviour": "Made Outlook sign in to their server, which gave them a scrambled password.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "graphite-credential-campaigns"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-outlook-2023",
+          "unit42-outlook"
+        ]
+      },
+      {
+        "id": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "tactic": "Credential Access",
+        "behaviour": "Tried a few common passwords against many accounts.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "western-supply-lines-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "securityweek-gru"
+        ]
+      },
+      {
+        "id": "T1098.002",
+        "name": "Account Manipulation: Additional Email Delegate Permissions",
+        "tactic": "Persistence / Privilege Escalation",
+        "behaviour": "Changed who could open a mailbox, so they could keep reading it.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "graphite-credential-campaigns",
+          "western-supply-lines-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-outlook-2023",
+          "ncsc-gru"
+        ]
+      },
+      {
+        "id": "T1114.002",
+        "name": "Email Collection: Remote Email Collection",
+        "tactic": "Collection",
+        "behaviour": "Collected email straight from the mail server.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "graphite-credential-campaigns",
+          "western-supply-lines-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "ncsc-gru",
+          "securityweek-gru"
+        ]
+      },
+      {
+        "id": "T1584.008",
+        "name": "Compromise Infrastructure: Network Devices",
+        "tactic": "Resource Development",
+        "behaviour": "Took over other people's routers and worked from there.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "graphite-edgerouter-infrastructure",
+          "router-dns-hijacking-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-moobot",
+          "ncsc-dns-2026"
+        ]
+      },
+      {
+        "id": "T1557",
+        "name": "Adversary-in-the-Middle",
+        "tactic": "Collection / Credential Access",
+        "behaviour": "Sat between the victim and the real Outlook sign-in.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "router-dns-hijacking-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-dns-2026",
+          "ncsc-dns-2026"
+        ]
+      },
+      {
+        "id": "T1125",
+        "name": "Video Capture",
+        "tactic": "Collection",
+        "behaviour": "Watched border crossings through hacked cameras.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "western-supply-lines-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "ncsc-gru",
+          "securityweek-gru"
+        ]
+      },
+      {
+        "id": "T1102",
+        "name": "Web Service",
+        "tactic": "Command and Control",
+        "behaviour": "Used GitHub and free web testing sites to deliver tools and collect results.",
+        "scope": "GRAPHITE",
+        "seenIn": [
+          "ukraine-energy-email-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "dragos-graphite",
+          "hackernews-energy"
+        ]
+      },
+      {
+        "id": "T1071.003",
+        "name": "Application Layer Protocol: Mail Protocols",
+        "tactic": "Command and Control",
+        "behaviour": "Passed orders through a mailbox.",
+        "scope": "GRAPHITE",
+        "confidence": "high",
+        "sourceIds": [
+          "hackernews-oceanmap"
+        ]
+      }
     ],
     "ics": [
-      { "id": "T0865", "name": "Spearphishing Attachment", "tactic": "Initial Access", "behaviour": "Industrial-sector spearphishing is mapped as a Stage 1 access path; no ICS process effect is asserted.", "scope": "GRAPHITE cross-domain mapping", "confidence": "high", "sourceIds": ["dragos-graphite"] },
-      { "id": "T0822", "name": "External Remote Services", "tactic": "Initial Access", "behaviour": "Captured credentials and external access services create a route towards industrial environments.", "scope": "Defensive exposure mapping", "confidence": "medium", "sourceIds": ["dragos-graphite", "microsoft-outlook-2023"] },
-      { "id": "T0883", "name": "Internet Accessible Device", "tactic": "Initial Access", "behaviour": "The public record emphasises internet-facing edge infrastructure and industrial organisations rather than direct controller manipulation.", "scope": "Defensive exposure mapping", "confidence": "medium", "sourceIds": ["dragos-graphite", "doj-edgerouter-2024"] }
+      {
+        "id": "T0865",
+        "name": "Spearphishing Attachment",
+        "tactic": "Initial Access",
+        "behaviour": "Emailed staff at power stations and gas pipeline companies.",
+        "scope": "GRAPHITE",
+        "confidence": "high",
+        "sourceIds": [
+          "dragos-press-2025"
+        ]
+      }
     ]
   },
-  "indicatorNotice": "No point-in-time indicators are published in this dossier. Router, hosting and legitimate-service infrastructure is shared and dynamic; hunt the access chain and credential behaviour instead of blocking broad provider ranges.",
+  "indicatorNotice": "No addresses or hashes are listed. GRAPHITE hides behind other people's routers and popular websites, so blocking them would do little good.",
   "indicators": [],
   "defensivePriorities": [
-    { "name": "Patch credential-leaking client flaws", "description": "Prioritise Outlook CVE-2023-23397 remediation and restrict outbound SMB to untrusted networks.", "sourceIds": ["microsoft-outlook-2023"] },
-    { "name": "Protect and monitor edge routers", "description": "Remove default credentials, update SOHO/edge devices and alert on unexplained administrative scripts or firewall changes.", "sourceIds": ["doj-edgerouter-2024"] },
-    { "name": "Detect credential replay", "description": "Correlate new remote access, mailbox permission changes and authentication from relay infrastructure after suspected credential capture.", "sourceIds": ["microsoft-outlook-2023", "dragos-graphite"] },
-    { "name": "Constrain legitimate-service abuse", "description": "Inspect payload retrieval and unusual automation involving API testing, code hosting and newly introduced web services.", "sourceIds": ["dragos-graphite"] }
+    {
+      "name": "Update Outlook, and block port 445 on the way out",
+      "description": "The flaw only works if a computer can reach the attacker's file server. Very few offices need that.",
+      "links": [
+        {
+          "label": "NTLM relay",
+          "href": "/observer/?id=attack-ntlm-relay"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-outlook-2023"
+      ]
+    },
+    {
+      "name": "Turn off scripts nobody uses",
+      "description": "Blocking Windows Script Host stopped the attack on the Ukrainian energy site.",
+      "links": [
+        {
+          "label": "Spear phishing",
+          "href": "/observer/?id=attack-spearphishing"
+        }
+      ],
+      "sourceIds": [
+        "hackernews-energy"
+      ]
+    },
+    {
+      "name": "Check the routers people work from",
+      "description": "Change the maker's password, replace old models, and check that the DNS setting is the one you chose.",
+      "links": [
+        {
+          "label": "DNS cache poisoning",
+          "href": "/observer/?id=attack-dns-cache-poisoning"
+        },
+        {
+          "label": "On-path attack",
+          "href": "/observer/?id=attack-on-path-attack"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-dns-2026",
+        "ncsc-dns-2026",
+        "bleeping-moobot"
+      ]
+    },
+    {
+      "name": "Use sign-ins that can't be passed on",
+      "description": "A passkey or security key won't work on a fake page. Codes and app prompts can be stolen.",
+      "links": [
+        {
+          "label": "Stolen sessions",
+          "href": "/observer/?id=attack-adversary-in-the-middle-phishing-and-cookie-theft"
+        },
+        {
+          "label": "Password spraying",
+          "href": "/observer/?id=attack-password-spraying"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-dns-2026"
+      ]
+    }
   ],
   "sources": [
-    { "id": "dragos-graphite", "publisher": "Dragos", "title": "GRAPHITE threat group profile", "url": "https://www.dragos.com/threat/graphite", "published": "2025-09-04", "type": "threat group profile" },
-    { "id": "mitre-apt28", "publisher": "MITRE ATT&CK", "title": "APT28, Group G0007", "url": "https://attack.mitre.org/groups/G0007/", "published": "2017-05-31", "updated": "2025-04-14", "type": "knowledge base" },
-    { "id": "microsoft-outlook-2023", "publisher": "Microsoft", "title": "Guidance for investigating attacks using CVE-2023-23397", "url": "https://www.microsoft.com/en-us/security/blog/2023/03/24/guidance-for-investigating-attacks-using-cve-2023-23397/", "published": "2023-03-24", "type": "technical research" },
-    { "id": "doj-edgerouter-2024", "publisher": "U.S. Department of Justice", "title": "Justice Department Disrupts Botnet Controlled by the Russian GRU", "url": "https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian", "published": "2024-02-15", "type": "government disruption notice" }
+    {
+      "id": "dragos-press-2025",
+      "publisher": "Dragos",
+      "title": "OT and ICS cyber threats escalate amid geopolitical conflicts and increasing ransomware attacks",
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks",
+      "published": "2025-02-25",
+      "updated": "2026-11-12",
+      "type": "annual-report"
+    },
+    {
+      "id": "mitre-apt28",
+      "publisher": "MITRE ATT&CK",
+      "title": "APT28, G0007",
+      "url": "https://attack.mitre.org/groups/G0007/",
+      "published": "2017-05-31",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "ncsc-gru",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "UK and allies expose Russian intelligence campaign targeting western logistics and technology organisations",
+      "url": "https://www.ncsc.gov.uk/news/uk-partners-expose-russian-intelligence-campaign",
+      "published": "2025-05-21",
+      "updated": "2025-05-22",
+      "type": "government"
+    },
+    {
+      "id": "dragos-graphite",
+      "publisher": "Dragos",
+      "title": "GRAPHITE threat group",
+      "url": "https://www.dragos.com/threat/graphite",
+      "published": "2025-09-04",
+      "updated": "2026-10-30",
+      "type": "threat-profile"
+    },
+    {
+      "id": "unit42-outlook",
+      "publisher": "Palo Alto Networks Unit 42",
+      "title": "Fighting Ursa aka APT28: illuminating a covert campaign",
+      "url": "https://unit42.paloaltonetworks.com/russian-apt-fighting-ursa-exploits-cve-2023-233397/",
+      "published": "2023-12-07",
+      "type": "research"
+    },
+    {
+      "id": "securityweek-gru",
+      "publisher": "SecurityWeek",
+      "title": "CISA says Russian hackers targeting Western supply lines to Ukraine",
+      "url": "https://www.securityweek.com/cisa-says-russian-hackers-targeting-western-supply-lines-to-ukraine/",
+      "published": "2025-05-21",
+      "type": "news"
+    },
+    {
+      "id": "microsoft-outlook-2023",
+      "publisher": "Microsoft",
+      "title": "Guidance for investigating attacks using CVE-2023-23397",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/03/24/guidance-for-investigating-attacks-using-cve-2023-23397/",
+      "published": "2023-03-24",
+      "updated": "2026-08-19",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-moobot",
+      "publisher": "BleepingComputer",
+      "title": "FBI disrupts Russian Moobot botnet infecting Ubiquiti routers",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-disrupts-russian-moobot-botnet-infecting-ubiquiti-routers/",
+      "published": "2024-02-15",
+      "updated": "2024-02-17",
+      "type": "news"
+    },
+    {
+      "id": "microsoft-dns-2026",
+      "publisher": "Microsoft",
+      "title": "SOHO router compromise leads to DNS hijacking and adversary-in-the-middle attacks",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/04/07/soho-router-compromise-leads-to-dns-hijacking-and-adversary-in-the-middle-attacks/",
+      "published": "2026-04-07",
+      "updated": "2026-04-10",
+      "type": "research"
+    },
+    {
+      "id": "bankinfosecurity-2025",
+      "publisher": "BankInfoSecurity",
+      "title": "Groups from China, Russia, Iran hitting OT systems worldwide",
+      "url": "https://www.bankinfosecurity.com/groups-from-china-russia-iran-hitting-ot-systems-worldwide-a-27722",
+      "published": "2025-03-13",
+      "type": "news"
+    },
+    {
+      "id": "record-energy",
+      "publisher": "The Record",
+      "title": "Ukraine says an energy facility disrupted a Fancy Bear intrusion",
+      "url": "https://therecord.media/ukraine-energy-facility-cyberattack-fancy-bear-email",
+      "published": "2023-09-05",
+      "type": "news"
+    },
+    {
+      "id": "hackernews-energy",
+      "publisher": "The Hacker News",
+      "title": "Ukraine's CERT thwarts APT28's cyberattack on critical energy infrastructure",
+      "url": "https://thehackernews.com/2023/09/ukraines-cert-thwarts-apt28s.html",
+      "published": "2023-09-06",
+      "type": "news"
+    },
+    {
+      "id": "doj-edgerouter-2024",
+      "publisher": "US Department of Justice",
+      "title": "Court-authorised disruption of a botnet controlled by the GRU",
+      "url": "https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian",
+      "published": "2024-02-15",
+      "type": "government"
+    },
+    {
+      "id": "ncsc-dns-2026",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "APT28 exploit routers to enable DNS hijacking operations",
+      "url": "https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-dns-hijacking-operations",
+      "published": "2026-04-07",
+      "updated": "2026-05-13",
+      "type": "government-advisory"
+    },
+    {
+      "id": "hackernews-oceanmap",
+      "publisher": "The Hacker News",
+      "title": "CERT-UA uncovers new malware wave distributing OCEANMAP, MASEPIE, STEELHOOK",
+      "url": "https://thehackernews.com/2023/12/cert-ua-uncovers-new-malware-wave.html",
+      "published": "2023-12-29",
+      "type": "news"
+    }
   ]
 }

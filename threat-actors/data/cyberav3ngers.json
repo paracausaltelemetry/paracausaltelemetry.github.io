@@ -3,47 +3,30 @@
   "id": "actor-cyberav3ngers",
   "slug": "cyberav3ngers",
   "name": "CyberAv3ngers",
-  "summary": "An IRGC-affiliated threat persona associated with disruptive targeting of exposed operational technology, best known for the 2023 Unitronics campaign. MITRE now links it to the 2026 attacks on US water systems, although other sources disagree.",
+  "summary": "CyberAv3ngers is the public face of an Iranian military hacking unit. It takes over controllers left open to the internet, in water works, petrol stations and supermarkets. Some of what it boasts about never happened.",
   "distribution": "TLP:CLEAR",
   "status": "active",
-  "actorType": "State-sponsored OT threat group",
-  "primaryFocus": "Internet-exposed operational technology and critical infrastructure",
-  "lastReviewed": "2026-12-23",
+  "actorType": "A unit of Iran's Revolutionary Guard",
+  "primaryFocus": "Controllers left open to the internet",
+  "lastReviewed": "2026-12-27",
   "overallConfidence": "high",
   "stateAffiliation": {
     "state": "Iran",
-    "assessment": "U.S. government reporting attributes the Unitronics activity to IRGC-affiliated actors using the CyberAv3ngers persona; MITRE records the group as suspected IRGC-affiliated.",
+    "assessment": "The US put sanctions on six officials of the Revolutionary Guard's cyber command in February 2024, over the Unitronics attacks. France blamed a unit of the same command for the supermarket attacks in November 2026.",
     "confidence": "high",
     "sourceIds": [
-      "cisa-aa23-335a",
       "treasury-irgc-cec-2024",
+      "france-attribution",
       "mitre-g1027"
     ]
   },
   "observedSince": [
     {
-      "label": "CyberAv3ngers persona",
+      "label": "Active since",
       "value": "2020",
-      "qualification": "MITRE reports activity since at least 2020.",
+      "qualification": "MITRE has the group active since at least 2020, and calls several of its early claims false.",
       "sourceIds": [
         "mitre-g1027"
-      ]
-    },
-    {
-      "label": "Global Unitronics campaign",
-      "value": "2023",
-      "qualification": "Government reporting documents global PLC/HMI targeting beginning in November 2023.",
-      "sourceIds": [
-        "cisa-aa23-335a",
-        "mitre-g1027"
-      ]
-    },
-    {
-      "label": "Latest reported activity",
-      "value": "2026",
-      "qualification": "Unit 42 follows the group's servers from February 2025 to August 2026.",
-      "sourceIds": [
-        "unit42-2026"
       ]
     }
   ],
@@ -53,45 +36,22 @@
       "name": "CyberAv3ngers",
       "externalId": "G1027",
       "relationship": "canonical",
-      "description": "MITRE's group record for the persona and its Unitronics defacement campaign.",
+      "description": "The name used on this page, and the one the group gives itself.",
       "confidence": "high",
       "sourceIds": [
         "mitre-g1027"
       ]
     },
     {
-      "provider": "CISA and partner agencies",
-      "name": "IRGC-affiliated cyber actors using the CyberAv3ngers persona",
-      "externalId": "AA23-335A",
-      "relationship": "overlap",
-      "description": "Government attribution scope for the actors responsible for the Unitronics targeting.",
-      "confidence": "high",
-      "sourceIds": [
-        "cisa-aa23-335a",
-        "treasury-irgc-cec-2024"
-      ]
-    },
-    {
-      "provider": "Dragos",
-      "name": "BAUXITE",
-      "externalId": "",
-      "relationship": "overlap",
-      "description": "Dragos reports substantial technical overlap; BAUXITE remains a separate vendor-defined activity cluster.",
-      "confidence": "high",
-      "sourceIds": [
-        "dragos-bauxite"
-      ]
-    },
-    {
-      "provider": "MITRE ATT&CK",
-      "name": "Soldiers of Solomon",
+      "provider": "France and MITRE",
+      "name": "Shahid Kaveh",
       "externalId": "",
       "relationship": "associated",
-      "description": "Reported as connected to CyberAv3ngers, not treated as a proven alias.",
-      "confidence": "medium",
+      "description": "The unit behind the name. It belongs to the Revolutionary Guard's cyber command, the IRGC-CEC.",
+      "confidence": "high",
       "sourceIds": [
-        "mitre-g1027",
-        "cisa-aa23-335a"
+        "france-attribution",
+        "mitre-g1027"
       ]
     },
     {
@@ -99,36 +59,52 @@
       "name": "Storm-0784",
       "externalId": "",
       "relationship": "associated",
-      "description": "One of the other names CISA and Unit 42 give for the group.",
+      "description": "The whole group.",
       "confidence": "high",
       "sourceIds": [
-        "cisa-aa26-097a",
-        "unit42-2026"
-      ]
-    },
-    {
-      "provider": "Palo Alto Networks Unit 42",
-      "name": "TGR-STA-1128",
-      "externalId": "",
-      "relationship": "overlap",
-      "description": "Unit 42's name for the group in its November 2026 report on water and energy targets.",
-      "confidence": "high",
-      "sourceIds": [
-        "unit42-2026"
-      ]
-    }
-  ],
-  "assessment": [
-    {
-      "text": "CyberAv3ngers achieved operational disruption through low-complexity access paths: exposed Unitronics controllers, default or absent credentials, replacement of ladder logic and defacement of HMI displays.",
-      "confidence": "high",
-      "sourceIds": [
-        "cisa-aa23-335a",
         "mitre-g1027"
       ]
     },
     {
-      "text": "The persona has mixed verified intrusions with disputed or false claims of Israeli critical-infrastructure compromise, so public claims require independent technical corroboration.",
+      "provider": "CrowdStrike",
+      "name": "HYDRO KITTEN",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The whole group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-g1027"
+      ]
+    },
+    {
+      "provider": "Google",
+      "name": "UNC5691",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The whole group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-g1027"
+      ]
+    },
+    {
+      "provider": "Palo Alto Networks",
+      "name": "TGR-STA-1128",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The attacks on controllers in 2025 and 2026.",
+      "confidence": "high",
+      "sourceIds": [
+        "unit42-2026",
+        "mitre-g1027"
+      ]
+    },
+    {
+      "provider": "CISA and MITRE",
+      "name": "Soldiers of Solomon",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Another name the group has used in public.",
       "confidence": "high",
       "sourceIds": [
         "mitre-g1027",
@@ -136,29 +112,59 @@
       ]
     },
     {
-      "text": "IOCONTROL expands the overlap activity from opportunistic PLC defacement to persistent Linux access across OT and IoT device families, but the malware itself contains no ICS-specific process logic.",
+      "provider": "Dragos",
+      "name": "BAUXITE",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Dragos reports substantial overlap in tools and servers, but keeps its own name.",
       "confidence": "high",
       "sourceIds": [
-        "claroty-iocontrol",
-        "dragos-bauxite"
+        "dragos-bauxite",
+        "dragos-press-2025"
+      ],
+      "page": "/threat-actors/bauxite/"
+    }
+  ],
+  "assessment": [
+    {
+      "text": "The group exaggerates. In 2023 it said it had hacked an Israeli power station, using pictures from somebody else's leak. Wait for a second source before you believe a claim.",
+      "confidence": "high",
+      "sourceIds": [
+        "domaintools-cyberav3ngers",
+        "mitre-g1027"
       ]
     },
     {
-      "text": "The method has moved from defacing screens to changing how a plant runs. In 2026, actors used the makers' own programming software to alter control and safety logic, with no custom malware needed.",
-      "confidence": "high",
+      "text": "The US hasn't named CyberAv3ngers over the 2026 attacks on American controllers. It says Iran-linked hackers, and points out the likeness. Palo Alto Networks goes further and says it is the same group.",
+      "confidence": "medium",
       "sourceIds": [
-        "cisa-aa26-097a",
+        "darkreading-plcs",
         "unit42-2026"
       ]
     },
     {
-      "text": "Who is behind the 2026 attacks is not settled. MITRE and Unit 42 name CyberAv3ngers. CISA says only that the actors are Iranian-affiliated. Dragos tracks the July attacks on water utilities as STRUVITE and has found no confirmed link.",
+      "text": "Nobody has shown that this group locked out the US water companies in July 2026. MITRE says the attacks have no formal attribution. Dragos found no link, and calls the attackers STRUVITE.",
+      "confidence": "low",
+      "sourceIds": [
+        "mitre-c0066",
+        "dragos-struvite"
+      ]
+    },
+    {
+      "text": "The British government confirmed that a power plant was attacked, but hasn't said who did it. The name comes from press reports.",
       "confidence": "medium",
       "sourceIds": [
-        "mitre-g1027",
-        "unit42-2026",
-        "cisa-aa26-097a",
-        "dragos-struvite"
+        "national-uk",
+        "securityweek-uk"
+      ]
+    },
+    {
+      "text": "France is the only one to have blamed the supermarket attacks on Shahid Kaveh. That covers October only, not the attacks in other countries that November.",
+      "confidence": "medium",
+      "sourceIds": [
+        "france-attribution",
+        "domaintools-cold",
+        "mitre-c0067"
       ]
     }
   ],
@@ -168,206 +174,377 @@
         "name": "United States",
         "sourceIds": [
           "cisa-aa23-335a",
-          "mitre-g1027"
+          "cisa-aa26-097a"
         ]
       },
       {
         "name": "Israel",
         "sourceIds": [
-          "mitre-g1027",
           "claroty-iocontrol"
         ]
       },
       {
-        "name": "Europe and Australia",
+        "name": "France",
         "sourceIds": [
-          "cisa-aa23-335a",
-          "dragos-bauxite"
+          "france-attribution"
+        ]
+      },
+      {
+        "name": "United Kingdom",
+        "sourceIds": [
+          "mitre-g1027"
+        ]
+      },
+      {
+        "name": "Ireland",
+        "sourceIds": [
+          "record-mayo"
         ]
       }
     ],
     "sectors": [
       {
-        "name": "Water and wastewater",
+        "name": "Water companies",
         "sourceIds": [
           "cisa-aa23-335a",
-          "mitre-g1027"
+          "unit42-2026"
         ]
       },
       {
-        "name": "Energy and fuel distribution",
+        "name": "Energy",
         "sourceIds": [
-          "cisa-aa23-335a",
+          "mitre-g1027",
+          "unit42-2026"
+        ]
+      },
+      {
+        "name": "Petrol stations",
+        "sourceIds": [
           "claroty-iocontrol"
         ]
       },
       {
-        "name": "Food and beverage manufacturing",
+        "name": "Supermarkets",
         "sourceIds": [
-          "cisa-aa23-335a",
-          "mitre-g1027"
-        ]
-      },
-      {
-        "name": "Healthcare",
-        "sourceIds": [
-          "cisa-aa23-335a",
-          "mitre-g1027"
-        ]
-      },
-      {
-        "name": "Industrial manufacturing",
-        "sourceIds": [
-          "dragos-bauxite"
-        ]
-      },
-      {
-        "name": "Government services and facilities",
-        "sourceIds": [
-          "cisa-aa26-097a"
+          "france-attribution"
         ]
       }
     ],
     "technologies": [
       {
-        "name": "Unitronics Vision PLC/HMI",
+        "name": "Unitronics controllers with a screen",
         "sourceIds": [
           "cisa-aa23-335a",
-          "mitre-g1027"
+          "mitre-c0031"
         ]
       },
       {
-        "name": "Orpak and Gasboy fuel-management systems",
+        "name": "Rockwell, Siemens and Schneider controllers",
+        "sourceIds": [
+          "cisa-aa26-097a",
+          "ioactive-2026"
+        ]
+      },
+      {
+        "name": "Danfoss and Copeland fridge controllers",
+        "sourceIds": [
+          "mitre-c0067"
+        ]
+      },
+      {
+        "name": "Orpak and Gasboy fuel systems",
         "sourceIds": [
           "claroty-iocontrol"
-        ]
-      },
-      {
-        "name": "Linux-based OT and IoT devices",
-        "sourceIds": [
-          "claroty-iocontrol",
-          "dragos-bauxite"
-        ]
-      },
-      {
-        "name": "Rockwell Automation CompactLogix and Micro850 PLCs",
-        "sourceIds": [
-          "cisa-aa26-097a"
-        ]
-      },
-      {
-        "name": "Schneider Electric Modicon M340 and Siemens S7-1200 PLCs",
-        "sourceIds": [
-          "cisa-aa26-097a"
         ]
       }
     ]
   },
   "campaigns": [
     {
-      "id": "unitronics-defacement-2023",
-      "name": "Unitronics defacement campaign",
-      "period": "November 2023 - January 2024",
-      "scope": "CyberAv3ngers / government-attributed activity",
-      "summary": "IRGC-affiliated actors accessed internet-facing Unitronics PLC/HMI devices using default or absent passwords, replaced ladder logic and changed operator displays.",
-      "impact": "At least 75 U.S. devices were affected, including at least 34 water and wastewater facilities; consequences included loss of view, availability and normal operation.",
-      "confidence": "high",
-      "sourceIds": [
-        "cisa-aa23-335a",
-        "mitre-g1027",
-        "treasury-irgc-cec-2024"
-      ]
-    },
-    {
       "id": "disputed-israel-claims",
-      "name": "Disputed Israeli infrastructure claims",
-      "period": "2020 onward",
-      "scope": "CyberAv3ngers public persona",
-      "summary": "The group has publicized claims of critical-infrastructure compromise in Israel, some of which government reporting describes as false or disputed.",
-      "impact": "Information effects can exaggerate technical reach and complicate attribution and incident validation.",
+      "name": "The power station they didn't hack",
+      "short": "False claim",
+      "period": "8 October 2023",
+      "when": {
+        "from": "2023-10-08"
+      },
+      "scope": "CyberAv3ngers",
+      "summary": "The day after Hamas attacked Israel, the group said it had hacked Dorad, a private power station there. It hadn't.",
+      "route": {
+        "in": {
+          "state": "none",
+          "text": "The proof was old pictures, taken from a leak by another group in 2022.",
+          "scene": "fake"
+        },
+        "office": {
+          "state": "none",
+          "text": "No sign they were ever inside."
+        },
+        "control": {
+          "state": "none",
+          "text": "No sign they were ever inside."
+        }
+      },
+      "outcome": "lit",
+      "impact": "The lights stayed on. All that really happened was a flood of traffic at the power station's website.",
       "confidence": "high",
       "sourceIds": [
-        "mitre-g1027",
-        "cisa-aa23-335a"
+        "domaintools-cyberav3ngers"
       ]
     },
     {
       "id": "iocontrol-overlap-2024",
-      "name": "IOCONTROL deployment",
-      "period": "2024; publicly detailed November - December",
-      "scope": "BAUXITE / CyberAv3ngers overlap",
-      "summary": "Custom Linux payloads established MQTT-based remote access across multiple OT and IoT device families.",
-      "impact": "Persistent command execution and potential lateral movement from embedded devices; no ICS-specific process capability was identified in the malware.",
+      "name": "A back door in the petrol pumps",
+      "short": "Petrol stations",
+      "period": "Mid-October 2023 to August 2024",
+      "when": {
+        "from": "2023-10-15",
+        "to": "2024-08-31"
+      },
+      "scope": "CyberAv3ngers",
+      "summary": "Malware called IOCONTROL was planted in the payment terminals of petrol stations in Israel and the US, and in cameras, routers and controllers elsewhere.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not known.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. The malware sat in the payment terminal itself."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They could have stopped the pumps and perhaps read card details. Nobody has shown that they did.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "fuel",
+      "impact": "Several hundred fuel systems were taken over, says Claroty. Dragos counts about 400 victims in all.",
       "confidence": "high",
       "sourceIds": [
         "claroty-iocontrol",
-        "dragos-bauxite"
+        "dragos-2025-yir"
+      ]
+    },
+    {
+      "id": "unitronics-defacement-2023",
+      "name": "Slogans on the water controllers",
+      "short": "Unitronics",
+      "period": "22 November 2023 to January 2024",
+      "when": {
+        "from": "2023-11-22",
+        "to": "2024-01-31"
+      },
+      "scope": "CyberAv3ngers",
+      "summary": "They searched the internet for one Israeli make of controller and tried the password it comes with.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The controllers faced the internet. The password was 1111, or there wasn't one.",
+          "scene": "exposed"
+        },
+        "office": {
+          "state": "none",
+          "text": "Skipped. The controllers could be reached without it."
+        },
+        "control": {
+          "state": "reached",
+          "text": "An anti-Israel message took over the screens, so staff couldn't see or work them.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "water",
+      "impact": "At least 75 devices were hit in the US, at least 34 of them in water systems. One Pennsylvania pumping station had to be run by hand. In County Mayo, Ireland, about 160 homes lost water for two days.",
+      "confidence": "high",
+      "sourceIds": [
+        "cisa-aa23-335a",
+        "mitre-c0031",
+        "waterworld-aliquippa",
+        "record-mayo"
       ]
     },
     {
       "id": "exposed-plcs-2026",
-      "name": "Exposed controllers across US infrastructure",
-      "period": "February 2025 - August 2026",
-      "scope": "Iranian-affiliated actors; Unit 42 names CyberAv3ngers",
-      "summary": "Actors reached internet-facing Rockwell Automation, Schneider Electric and Siemens controllers with the makers' own software. They copied project files, then changed control logic and operator displays. Unit 42 traces about 18 months of preparation, scanning and attacks.",
-      "impact": "Disruption at government, water and energy sites, with financial loss in a few cases. At one victim the changes switched off shutdown and alarm logic.",
-      "confidence": "high",
+      "name": "Controllers across the United States",
+      "short": "US controllers",
+      "period": "March to July 2026",
+      "when": {
+        "from": "2026-03-01",
+        "to": "2026-07-22"
+      },
+      "scope": "Iran-linked hackers, says the US. CyberAv3ngers, says Palo Alto Networks",
+      "summary": "This time there were no slogans. They connected with the makers' own software and changed how the controllers worked.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Rockwell, Siemens and Schneider controllers that faced the internet, often through a mobile modem.",
+          "scene": "exposed"
+        },
+        "office": {
+          "state": "none",
+          "text": "Skipped. The controllers could be reached without it."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They copied the programs and sent back altered ones. At one site they switched off the alarms and the safety shutdown.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "unknown",
+      "impact": "Work stopped and money was lost in a few cases, says the US. It hasn't said where. Government, water and energy were hit.",
+      "confidence": "medium",
       "sourceIds": [
         "cisa-aa26-097a",
+        "darkreading-plcs",
+        "ioactive-2026",
         "unit42-2026"
       ]
     },
     {
-      "id": "water-lockouts-2026",
-      "name": "Water utility lockouts",
+      "id": "uk-power-plant-2026",
+      "name": "A British power plant stops for four days",
+      "short": "UK power plant",
       "period": "July 2026",
-      "scope": "Attribution disputed",
-      "summary": "Attackers changed the addresses and passwords of exposed controllers, so operators could not reach them. MITRE credits CyberAv3ngers. Dragos calls the group STRUVITE and has found no confirmed link to CyberAv3ngers.",
-      "impact": "MITRE records incidents in at least seven US states, with lost water pressure and flooding. Dragos counts nearly 2,000 locked controllers at more than 100 US water utilities, then a second wave that used malware named TURNTAG.",
+      "when": {
+        "from": "2026-07-01"
+      },
+      "scope": "CyberAv3ngers, say press reports. The government hasn't said",
+      "summary": "A small gas plant went offline. It took a month for the news to come out.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Not said."
+        },
+        "control": {
+          "state": "unknown",
+          "text": "Not said, but they were able to stop the plant.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "plant",
+      "impact": "The plant was off for four days. The government says the wider energy system was never at risk.",
       "confidence": "medium",
       "sourceIds": [
-        "mitre-g1027",
+        "securityweek-uk",
+        "national-uk",
+        "mitre-g1027"
+      ]
+    },
+    {
+      "id": "water-lockouts-2026",
+      "name": "Locked out of the water works",
+      "short": "Water lockouts",
+      "period": "26 to 31 July 2026",
+      "when": {
+        "from": "2026-07-26",
+        "to": "2026-07-31"
+      },
+      "scope": "Nobody, formally. Dragos calls the attackers STRUVITE",
+      "summary": "Water companies across the US lost control of their pumps and towers in one weekend. Many people blamed CyberAv3ngers, but nobody has shown a link.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Small controllers behind mobile modems, some still with the maker's password.",
+          "scene": "exposed"
+        },
+        "office": {
+          "state": "none",
+          "text": "Skipped. The controllers could be reached without it."
+        },
+        "control": {
+          "state": "reached",
+          "text": "Passwords and addresses were changed to lock staff out. Days later, malware called TURNTAG altered nearly 300 more controllers.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "water",
+      "impact": "More than 100 water companies were hit. Some worked by hand, and some told people to boil their water.",
+      "confidence": "low",
+      "sourceIds": [
+        "mitre-c0066",
         "dragos-struvite"
+      ]
+    },
+    {
+      "id": "french-fridges-2026",
+      "name": "The night the fridges defrosted",
+      "short": "French fridges",
+      "period": "Night of 11 to 12 October 2026",
+      "when": {
+        "from": "2026-10-11"
+      },
+      "scope": "Shahid Kaveh, says France",
+      "summary": "Fridges and freezers in hundreds of French supermarkets were told to heat up, all in one night.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The fridges' control pages were open to the internet, with weak or standard passwords.",
+          "scene": "exposed"
+        },
+        "office": {
+          "state": "none",
+          "text": "Skipped. The controllers could be reached without it."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They turned up the defrost settings and switched off the alarms, so nobody noticed for hours.",
+          "scene": "panel"
+        }
+      },
+      "outcome": "fridge",
+      "impact": "About 700 shops lost food worth tens of millions of euros. At least 15 had fires.",
+      "confidence": "medium",
+      "sourceIds": [
+        "france-attribution",
+        "record-france",
+        "mitre-c0067"
       ]
     }
   ],
   "capabilities": [
     {
-      "name": "Access exposed PLC/HMI devices",
-      "description": "Authenticate to publicly reachable Unitronics devices through default or absent credentials.",
+      "name": "They look for open doors",
+      "description": "They use search engines that list devices on the internet, then try the password the device came with.",
       "scope": "CyberAv3ngers",
       "confidence": "high",
       "sourceIds": [
         "cisa-aa23-335a",
-        "mitre-g1027"
+        "mitre-c0067"
       ]
     },
     {
-      "name": "Replace ladder logic and operator graphics",
-      "description": "Erase original logic, download actor-controlled logic and replace the HMI display.",
+      "name": "They use the makers' own software",
+      "description": "Engineers use these programs every day, so the connection looks like normal work.",
       "scope": "CyberAv3ngers",
       "confidence": "high",
       "sourceIds": [
-        "cisa-aa23-335a",
-        "mitre-g1027"
+        "darkreading-plcs",
+        "ioactive-2026"
       ]
     },
     {
-      "name": "Change control and safety logic with legitimate tools",
-      "description": "Use the makers' own engineering software to upload project files, alter them and download them again, including the logic that shuts a process down or raises an alarm.",
-      "scope": "2026 activity",
+      "name": "They turn the alarms off first",
+      "description": "At a US site and in the French shops, the alarms were silenced so that nobody would notice in time.",
+      "scope": "CyberAv3ngers",
       "confidence": "high",
       "sourceIds": [
-        "cisa-aa26-097a",
-        "unit42-2026"
+        "ioactive-2026",
+        "mitre-c0067"
       ]
     },
     {
-      "name": "Maintain Linux device access",
-      "description": "Deploy IOCONTROL for remote command execution and persistence over encrypted MQTT communications.",
-      "scope": "Overlap activity",
+      "name": "They boast",
+      "description": "Claims go out on Telegram with screenshots. Some are true, some are old pictures from other people.",
+      "scope": "CyberAv3ngers",
       "confidence": "high",
       "sourceIds": [
+        "domaintools-cyberav3ngers",
         "claroty-iocontrol"
       ]
     }
@@ -375,48 +552,156 @@
   "malware": [
     {
       "name": "IOCONTROL",
-      "description": "A device-specific Linux backdoor using MQTT over TCP 8883 for command and control; public analysis found no ICS-specific logic.",
-      "scope": "BAUXITE / CyberAv3ngers overlap",
+      "description": "A back door for small Linux devices. It sends its messages over MQTT, which many of these devices use anyway, and looks up its server over encrypted DNS.",
+      "scope": "CyberAv3ngers",
+      "seenIn": [
+        "iocontrol-overlap-2024"
+      ],
       "confidence": "high",
       "sourceIds": [
         "claroty-iocontrol",
-        "dragos-bauxite"
+        "mitre-s9046"
+      ]
+    },
+    {
+      "name": "Engineering software",
+      "description": "Programs such as Rockwell's Studio 5000, made for setting up controllers. They use them to copy and change what a controller does.",
+      "scope": "CyberAv3ngers",
+      "seenIn": [
+        "exposed-plcs-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "darkreading-plcs",
+        "ioactive-2026"
+      ]
+    },
+    {
+      "name": "FOFA",
+      "description": "A search engine for devices on the internet. It showed them which fridge controllers could be reached.",
+      "scope": "CyberAv3ngers",
+      "seenIn": [
+        "french-fridges-2026"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "mitre-c0067"
       ]
     }
   ],
   "ttps": {
     "enterprise": [
       {
-        "id": "T1110",
-        "name": "Brute Force",
-        "tactic": "Credential Access",
-        "behaviour": "Actors attempted password access against exposed devices and services.",
-        "scope": "Government-attributed Unitronics activity",
-        "confidence": "high",
+        "id": "T1595",
+        "name": "Active Scanning",
+        "tactic": "Reconnaissance",
+        "behaviour": "Checked which fridge controllers would answer, more than a week before the attack.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "french-fridges-2026"
+        ],
+        "confidence": "medium",
         "sourceIds": [
-          "cisa-aa23-335a"
+          "mitre-c0067"
         ]
       },
       {
-        "id": "T1078.001",
-        "name": "Valid Accounts: Default Accounts",
-        "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth",
-        "behaviour": "Default Unitronics password 1111 and absent authentication enabled access.",
-        "scope": "Government-attributed Unitronics activity",
-        "confidence": "high",
+        "id": "T1596.005",
+        "name": "Search Open Technical Databases: Scan Databases",
+        "tactic": "Reconnaissance",
+        "behaviour": "Used the FOFA search engine to find fridge controllers.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "french-fridges-2026"
+        ],
+        "confidence": "medium",
         "sourceIds": [
-          "cisa-aa23-335a"
+          "mitre-c0067"
         ]
       },
       {
-        "id": "T1565.001",
-        "name": "Data Manipulation: Stored Data Manipulation",
+        "id": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "tactic": "Exfiltration",
+        "behaviour": "Copied the programs out of controllers.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "exposed-plcs-2026"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "ioactive-2026"
+        ]
+      },
+      {
+        "id": "T1491",
+        "name": "Defacement",
         "tactic": "Impact",
-        "behaviour": "The actors replaced ladder logic and HMI content stored on affected controllers.",
-        "scope": "Government-attributed Unitronics activity",
+        "behaviour": "Put slogans on websites and screens.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "unitronics-defacement-2023"
+        ],
         "confidence": "high",
         "sourceIds": [
-          "cisa-aa23-335a"
+          "mitre-g1027"
+        ]
+      },
+      {
+        "id": "T1498",
+        "name": "Network Denial of Service",
+        "tactic": "Impact",
+        "behaviour": "Flooded a power station's website with traffic.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "disputed-israel-claims"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "domaintools-cyberav3ngers"
+        ]
+      },
+      {
+        "id": "T1037.004",
+        "name": "Boot or Logon Initialization Scripts: RC Scripts",
+        "tactic": "Persistence / Privilege Escalation",
+        "behaviour": "Added a start-up script, so the malware came back after a restart.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "iocontrol-overlap-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046",
+          "claroty-iocontrol"
+        ]
+      },
+      {
+        "id": "T1082",
+        "name": "System Information Discovery",
+        "tactic": "Discovery",
+        "behaviour": "Asked each device for its name and Linux version.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "iocontrol-overlap-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046"
+        ]
+      },
+      {
+        "id": "T1027.002",
+        "name": "Obfuscated Files or Information: Software Packing",
+        "tactic": "Stealth",
+        "behaviour": "Packed the malware to make it harder to read.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "iocontrol-overlap-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046"
         ]
       }
     ],
@@ -425,219 +710,327 @@
         "id": "T0883",
         "name": "Internet Accessible Device",
         "tactic": "Initial Access",
-        "behaviour": "Publicly reachable Unitronics PLC/HMI devices and cellular equipment were targeted.",
+        "behaviour": "Found controllers that anybody on the internet could reach.",
         "scope": "CyberAv3ngers",
+        "seenIn": [
+          "unitronics-defacement-2023",
+          "exposed-plcs-2026",
+          "french-fridges-2026"
+        ],
         "confidence": "high",
         "sourceIds": [
-          "mitre-g1027"
+          "mitre-g1027",
+          "cisa-aa26-097a",
+          "mitre-c0067"
         ]
       },
       {
         "id": "T1694.001",
         "name": "Insecure Credentials: Default Credentials",
-        "tactic": "Lateral Movement",
-        "behaviour": "Factory-set credentials were used to access exposed controllers.",
+        "tactic": "Lateral Movement / Persistence",
+        "behaviour": "Signed in with the password the device came with.",
         "scope": "CyberAv3ngers",
+        "seenIn": [
+          "unitronics-defacement-2023",
+          "french-fridges-2026"
+        ],
         "confidence": "high",
         "sourceIds": [
           "mitre-g1027",
-          "cisa-aa23-335a"
-        ]
-      },
-      {
-        "id": "T0814",
-        "name": "Denial of Service",
-        "tactic": "Inhibit Response Function",
-        "behaviour": "Controller defacement and communication failure prevented normal device operation.",
-        "scope": "CyberAv3ngers",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g1027"
-        ]
-      },
-      {
-        "id": "T0826",
-        "name": "Loss of Availability",
-        "tactic": "Impact",
-        "behaviour": "Affected organisations halted operations when PLC/HMI functions became unavailable.",
-        "scope": "CyberAv3ngers",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g1027"
-        ]
-      },
-      {
-        "id": "T0828",
-        "name": "Loss of Productivity and Revenue",
-        "tactic": "Impact",
-        "behaviour": "Industrial disruption interfered with normal business operations.",
-        "scope": "CyberAv3ngers",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g1027"
-        ]
-      },
-      {
-        "id": "T0829",
-        "name": "Loss of View",
-        "tactic": "Impact",
-        "behaviour": "Replacement graphics prevented operators from viewing PLC information on the HMI.",
-        "scope": "CyberAv3ngers",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g1027"
+          "mitre-c0067"
         ]
       },
       {
         "id": "T0885",
         "name": "Commonly Used Port",
         "tactic": "Command and Control",
-        "behaviour": "Traffic used the controllers' usual ports: 44818, 2222, 102 and 502, with SSH on 22 for modems.",
-        "scope": "2026 campaign, as MITRE attributes it",
+        "behaviour": "Connected on the ports that controllers normally use, such as 44818, 102 and 502.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "exposed-plcs-2026"
+        ],
         "confidence": "medium",
         "sourceIds": [
-          "mitre-g1027",
-          "cisa-aa26-097a"
+          "cisa-aa26-097a",
+          "darkreading-plcs"
         ]
       },
       {
         "id": "T0845",
         "name": "Program Upload",
         "tactic": "Collection",
-        "behaviour": "Project files were copied out of victims' controllers.",
-        "scope": "2026 campaign, as MITRE attributes it",
+        "behaviour": "Copied the program from a controller.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "exposed-plcs-2026"
+        ],
         "confidence": "medium",
         "sourceIds": [
-          "mitre-g1027",
-          "cisa-aa26-097a"
+          "cisa-aa26-097a",
+          "ioactive-2026"
         ]
       },
       {
         "id": "T0843",
         "name": "Program Download",
         "tactic": "Lateral Movement",
-        "behaviour": "Changed project files were pushed to controllers with the makers' own software.",
-        "scope": "2026 campaign, as MITRE attributes it",
+        "behaviour": "Sent an altered program back to it.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "exposed-plcs-2026"
+        ],
         "confidence": "medium",
         "sourceIds": [
-          "mitre-g1027",
-          "cisa-aa26-097a"
+          "cisa-aa26-097a",
+          "ioactive-2026"
         ]
       },
       {
         "id": "T0889",
         "name": "Modify Program",
         "tactic": "Persistence",
-        "behaviour": "Control logic, including add-on instructions, was altered inside project files.",
-        "scope": "2026 campaign, as MITRE attributes it",
+        "behaviour": "Changed the program so the safety steps no longer ran.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "exposed-plcs-2026"
+        ],
         "confidence": "medium",
         "sourceIds": [
-          "mitre-g1027",
-          "cisa-aa26-097a"
+          "cisa-aa26-097a",
+          "ioactive-2026"
         ]
       },
       {
         "id": "T0838",
         "name": "Modify Alarm Settings",
         "tactic": "Inhibit Response Function",
-        "behaviour": "Alarm and shutdown logic was changed so that operators would not be warned.",
-        "scope": "2026 campaign, as MITRE attributes it",
+        "behaviour": "Switched off alarms, or moved the point where they sound.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "exposed-plcs-2026",
+          "french-fridges-2026"
+        ],
         "confidence": "medium",
         "sourceIds": [
-          "mitre-g1027",
-          "cisa-aa26-097a"
-        ]
-      },
-      {
-        "id": "T0892",
-        "name": "Change Credential",
-        "tactic": "Inhibit Response Function",
-        "behaviour": "Controller passwords were changed to lock operators out.",
-        "scope": "2026 campaign, as MITRE attributes it",
-        "confidence": "medium",
-        "sourceIds": [
-          "mitre-g1027"
-        ]
-      },
-      {
-        "id": "T1692.001",
-        "name": "Unauthorized Message: Command Message",
-        "tactic": "Impair Process Control / Evasion",
-        "behaviour": "Commands were sent to controllers through legitimate programming and maintenance software.",
-        "scope": "2026 campaign, as MITRE attributes it",
-        "confidence": "medium",
-        "sourceIds": [
-          "mitre-g1027"
-        ]
-      },
-      {
-        "id": "T0827",
-        "name": "Loss of Control",
-        "tactic": "Impact",
-        "behaviour": "Operators lost control when logic, displays and passwords were changed.",
-        "scope": "2026 campaign, as MITRE attributes it",
-        "confidence": "medium",
-        "sourceIds": [
-          "mitre-g1027"
+          "ioactive-2026",
+          "mitre-c0067"
         ]
       },
       {
         "id": "T0880",
         "name": "Loss of Safety",
         "tactic": "Impact",
-        "behaviour": "Changes to shutdown and alarm logic could let a process become unsafe without warning.",
-        "scope": "2026 campaign, as MITRE attributes it",
+        "behaviour": "Disabled the automatic shutdown that keeps a site safe.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "exposed-plcs-2026"
+        ],
         "confidence": "medium",
         "sourceIds": [
-          "mitre-g1027"
+          "ioactive-2026"
+        ]
+      },
+      {
+        "id": "T0836",
+        "name": "Modify Parameter",
+        "tactic": "Impair Process Control",
+        "behaviour": "Raised the temperature and defrost settings.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "french-fridges-2026"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-c0067"
+        ]
+      },
+      {
+        "id": "T0831",
+        "name": "Manipulation of Control",
+        "tactic": "Impact",
+        "behaviour": "Made fridges heat up, in one case to about 50°C.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "french-fridges-2026"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-c0067"
+        ]
+      },
+      {
+        "id": "T0879",
+        "name": "Damage to Property",
+        "tactic": "Impact",
+        "behaviour": "Spoiled food and caused fires.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "french-fridges-2026"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "mitre-c0067",
+          "record-france"
+        ]
+      },
+      {
+        "id": "T0814",
+        "name": "Denial of Service",
+        "tactic": "Inhibit Response Function",
+        "behaviour": "Took over the screens, so the devices stopped working normally.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "unitronics-defacement-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0031"
+        ]
+      },
+      {
+        "id": "T0829",
+        "name": "Loss of View",
+        "tactic": "Impact",
+        "behaviour": "Replaced the picture on the screen, so staff couldn't see what the controller was doing.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "unitronics-defacement-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0031"
+        ]
+      },
+      {
+        "id": "T1701.003",
+        "name": "Command and Scripting Interpreter: Unix Shell",
+        "tactic": "Execution",
+        "behaviour": "Ran commands through the device's own Linux shell.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "iocontrol-overlap-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046"
+        ]
+      },
+      {
+        "id": "T0846.001",
+        "name": "Remote System Discovery: Port Scan",
+        "tactic": "Discovery",
+        "behaviour": "Scanned the network around the device for open ports.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "iocontrol-overlap-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046"
+        ]
+      },
+      {
+        "id": "T0869.002",
+        "name": "Standard Application Layer Protocol: Publish/Subscribe Protocols",
+        "tactic": "Command and Control",
+        "behaviour": "Took orders over MQTT, on ports 1883 and 8883.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "iocontrol-overlap-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046",
+          "claroty-iocontrol"
+        ]
+      },
+      {
+        "id": "T0869.001",
+        "name": "Standard Application Layer Protocol: DNS",
+        "tactic": "Command and Control",
+        "behaviour": "Found its server with encrypted DNS lookups.",
+        "scope": "CyberAv3ngers",
+        "seenIn": [
+          "iocontrol-overlap-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-s9046",
+          "claroty-iocontrol"
         ]
       }
     ]
   },
-  "indicatorNotice": "Indicators associated with the 2024 IOCONTROL reporting are historical and may now be reassigned, sinkholed or benign. Use them only with source date, enrichment and behavioural context.",
+  "indicatorNotice": "IOCONTROL's addresses and file names are listed on the BAUXITE page, as Dragos tracks that malware under its own name.",
   "indicators": [],
   "defensivePriorities": [
     {
-      "name": "Close controller ports to the internet",
-      "description": "Block Unitronics PCOM on 20256, EtherNet/IP on 44818 and 2222, S7 on 102 and Modbus on 502 at the edge. Then check cellular modems, which often sit outside the firewall.",
+      "name": "Take controllers off the internet",
+      "description": "Search for your own addresses the way an attacker would. Put anything you find behind a VPN, and don't forget the modems at small sites.",
+      "links": [
+        {
+          "label": "Unitronics, port 20256",
+          "href": "/observer/?id=port-20256"
+        },
+        {
+          "label": "EtherNet/IP",
+          "href": "/observer/?id=service-ethernet-ip"
+        },
+        {
+          "label": "Siemens S7comm",
+          "href": "/observer/?id=service-siemens-s7comm"
+        }
+      ],
+      "sourceIds": [
+        "cisa-aa26-097a",
+        "dragos-struvite"
+      ]
+    },
+    {
+      "name": "Change the maker's password",
+      "description": "Give every controller, screen and modem a password of its own before it goes on the network.",
+      "links": [
+        {
+          "label": "Password guessing",
+          "href": "/observer/?id=attack-brute-force-and-password-guessing"
+        }
+      ],
       "sourceIds": [
         "cisa-aa23-335a",
-        "cisa-aa26-097a"
+        "mitre-c0031"
       ]
     },
     {
-      "name": "Compare running logic with a trusted copy",
-      "description": "Keep project files offline, set mode switches to run, and check add-on instructions, alarms and shutdown logic for changes nobody planned.",
+      "name": "Compare the program with your copy",
+      "description": "Keep a known good copy offline and check the controller against it. Look hardest at alarms and shutdowns.",
+      "links": [
+        {
+          "label": "PLC logic modification",
+          "href": "/observer/?id=attack-plc-logic-modification"
+        },
+        {
+          "label": "Unauthorised control commands",
+          "href": "/observer/?id=attack-unauthorised-control-commands-and-safety-system-manipulation"
+        }
+      ],
       "sourceIds": [
-        "cisa-aa26-097a"
+        "cisa-aa26-097a",
+        "ioactive-2026"
       ]
     },
     {
-      "name": "Remove direct internet exposure",
-      "description": "Inventory and isolate internet-reachable PLCs, HMIs, cellular gateways and embedded management interfaces.",
-      "sourceIds": [
-        "cisa-aa23-335a",
-        "mitre-g1027"
-      ]
-    },
-    {
-      "name": "Eliminate default credentials",
-      "description": "Change factory passwords, require strong unique authentication and verify every Unitronics deployment.",
-      "sourceIds": [
-        "cisa-aa23-335a"
-      ]
-    },
-    {
-      "name": "Monitor logic and HMI integrity",
-      "description": "Alert on unauthorised downloads, graphic changes, configuration drift and unexpected controller restarts.",
-      "sourceIds": [
-        "cisa-aa23-335a",
-        "mitre-g1027"
-      ]
-    },
-    {
-      "name": "Hunt the IOCONTROL behaviour",
-      "description": "Prioritise unexpected MQTT 8883, DoH resolution, new startup scripts and binaries on embedded Linux devices over historical indicator-only matches.",
+      "name": "Look for devices that talk to strangers",
+      "description": "A payment terminal or camera should only speak to its maker or your servers. MQTT or encrypted DNS going anywhere else is worth a look.",
+      "links": [
+        {
+          "label": "MQTT over TLS, port 8883",
+          "href": "/observer/?id=port-8883"
+        },
+        {
+          "label": "Encrypted DNS",
+          "href": "/observer/?id=service-encrypted-dns"
+        }
+      ],
       "sourceIds": [
         "claroty-iocontrol"
       ]
@@ -645,71 +1038,210 @@
   ],
   "sources": [
     {
+      "id": "treasury-irgc-cec-2024",
+      "publisher": "US Treasury",
+      "title": "Treasury sanctions actors responsible for malicious cyber activities on critical infrastructure",
+      "url": "https://home.treasury.gov/news/press-releases/jy2072",
+      "published": "2024-02-02",
+      "type": "government"
+    },
+    {
+      "id": "france-attribution",
+      "publisher": "French foreign ministry",
+      "title": "Declaration of attribution to Iran of cyber attacks against France",
+      "url": "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france",
+      "published": "2026-11-09",
+      "type": "government"
+    },
+    {
       "id": "mitre-g1027",
       "publisher": "MITRE ATT&CK",
-      "title": "CyberAv3ngers, Group G1027",
+      "title": "CyberAv3ngers, G1027",
       "url": "https://attack.mitre.org/groups/G1027/",
       "published": "2024-03-25",
-      "updated": "2026-10-07",
-      "type": "knowledge base"
+      "updated": "2026-12-23",
+      "type": "knowledge-base"
     },
     {
       "id": "cisa-aa23-335a",
-      "publisher": "CISA",
-      "title": "IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors",
+      "publisher": "CISA and partner agencies",
+      "title": "IRGC-affiliated cyber actors exploit PLCs in multiple sectors, AA23-335A",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a",
       "published": "2023-12-01",
       "updated": "2024-12-18",
-      "type": "government advisory"
-    },
-    {
-      "id": "treasury-irgc-cec-2024",
-      "publisher": "U.S. Treasury",
-      "title": "Treasury Sanctions Actors Responsible for Malicious Cyber Activities on Critical Infrastructure",
-      "url": "https://home.treasury.gov/news/press-releases/jy2072",
-      "published": "2024-02-02",
-      "type": "government attribution"
-    },
-    {
-      "id": "dragos-bauxite",
-      "publisher": "Dragos",
-      "title": "BAUXITE threat group profile",
-      "url": "https://www.dragos.com/threat/bauxite",
-      "published": "2025-09-03",
-      "type": "threat group profile"
-    },
-    {
-      "id": "claroty-iocontrol",
-      "publisher": "Claroty Team82",
-      "title": "Inside a New OT/IoT Cyberweapon: IOCONTROL",
-      "url": "https://web-assets.claroty.com/resource-downloads/team82_iocontrol.pdf",
-      "published": "2024-12-11",
-      "type": "malware research"
+      "type": "government-advisory"
     },
     {
       "id": "cisa-aa26-097a",
       "publisher": "CISA and partner agencies",
-      "title": "Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure",
+      "title": "Iranian-affiliated cyber actors exploit PLCs across US critical infrastructure, AA26-097A",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
       "published": "2026-04-07",
       "updated": "2026-07-22",
-      "type": "government advisory"
+      "type": "government-advisory"
+    },
+    {
+      "id": "claroty-iocontrol",
+      "publisher": "Claroty Team82",
+      "title": "Inside a new OT/IoT cyberweapon: IOCONTROL",
+      "url": "https://claroty.com/team82/research/inside-a-new-ot-iot-cyber-weapon-iocontrol",
+      "published": "2024-12-10",
+      "updated": "2024-12-16",
+      "type": "research"
+    },
+    {
+      "id": "record-mayo",
+      "publisher": "The Record",
+      "title": "Two-day water outage in remote Irish region caused by pro-Iran hackers",
+      "url": "https://therecord.media/water-outage-in-ireland-county-mayo",
+      "published": "2023-12-11",
+      "type": "news"
     },
     {
       "id": "unit42-2026",
       "publisher": "Palo Alto Networks Unit 42",
-      "title": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
+      "title": "The evolution of CyberAv3ngers water and wastewater systems targeting",
       "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
       "published": "2026-11-30",
-      "type": "threat research"
+      "type": "research"
+    },
+    {
+      "id": "mitre-c0031",
+      "publisher": "MITRE ATT&CK",
+      "title": "Unitronics defacement campaign, C0031",
+      "url": "https://attack.mitre.org/campaigns/C0031/",
+      "published": "2024-03-25",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "ioactive-2026",
+      "publisher": "IOActive",
+      "title": "Iranian-affiliated actors expand PLC targeting to Siemens and Schneider Electric",
+      "url": "https://www.ioactive.com/iranian-affiliated-actors-expand-plc-targeting-to-siemens-and-schneider-electric-what-cisas-updated-advisory-means-for-cni/",
+      "published": "2026-07-27",
+      "updated": "2026-11-17",
+      "type": "research"
+    },
+    {
+      "id": "mitre-c0067",
+      "publisher": "MITRE ATT&CK",
+      "title": "2026 attacks on refrigeration systems, C0067",
+      "url": "https://attack.mitre.org/campaigns/C0067/",
+      "published": "2026-12-11",
+      "updated": "2026-12-22",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "domaintools-cyberav3ngers",
+      "publisher": "DomainTools",
+      "title": "CyberAv3ngers: from infrastructure hacks to propaganda machines",
+      "url": "https://dti.domaintools.com/research/cyberav3ngers-from-infrastructure-hacks-to-propaganda-machines-in-the-iran-israel-cyber-war",
+      "published": "2026-01-06",
+      "type": "research"
+    },
+    {
+      "id": "dragos-2025-yir",
+      "publisher": "Dragos",
+      "title": "2025 OT cybersecurity report: a year in review",
+      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review",
+      "published": "2025-02-25",
+      "updated": "2026-12-15",
+      "type": "annual-report"
+    },
+    {
+      "id": "waterworld-aliquippa",
+      "publisher": "WaterWorld",
+      "title": "Aliquippa, Pennsylvania suffers cyberattack on booster station PLC",
+      "url": "https://www.waterworld.com/water-utility-management/article/14302077/aliquippa-pennsylvania-suffers-cyberattack-on-booster-station-plc",
+      "published": "2023-11-30",
+      "type": "news"
+    },
+    {
+      "id": "darkreading-plcs",
+      "publisher": "Dark Reading",
+      "title": "Iranian threat actors disrupt US critical infrastructure via exposed PLCs",
+      "url": "https://www.darkreading.com/ics-ot-security/iranian-threat-actors-us-critical-infrastructure-exposed-plcs",
+      "published": "2026-04-08",
+      "updated": "2026-04-09",
+      "type": "news"
+    },
+    {
+      "id": "securityweek-uk",
+      "publisher": "SecurityWeek",
+      "title": "Iran-linked hackers shut down UK power plant for four days",
+      "url": "https://www.securityweek.com/iran-linked-hackers-shut-down-uk-power-plant-for-four-days/",
+      "published": "2026-08-24",
+      "type": "news"
+    },
+    {
+      "id": "national-uk",
+      "publisher": "The National",
+      "title": "UK energy alert issued after Iranian cyber attack on power plant",
+      "url": "https://www.thenationalnews.com/news/uk/2026/08/24/uk-energy-alert-issued-after-iranian-cyber-attack-on-power-plant/",
+      "published": "2026-08-24",
+      "type": "news"
+    },
+    {
+      "id": "mitre-c0066",
+      "publisher": "MITRE ATT&CK",
+      "title": "2026 U.S. water utilities attacks, C0066",
+      "url": "https://attack.mitre.org/campaigns/C0066/",
+      "published": "2026-10-08",
+      "updated": "2026-10-13",
+      "type": "knowledge-base"
     },
     {
       "id": "dragos-struvite",
       "publisher": "Dragos",
-      "title": "TURNTAG ICS malware and the STRUVITE threat group",
+      "title": "TURNTAG ICS malware: what asset owners should do",
       "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite",
       "published": "2026-12-09",
-      "type": "malware research"
+      "updated": "2026-12-10",
+      "type": "research"
+    },
+    {
+      "id": "record-france",
+      "publisher": "The Record",
+      "title": "France blames Iran for fridge cyberattacks, says some caused fires",
+      "url": "https://therecord.media/france-blames-iran-for-fridge-cyberattacks",
+      "published": "2026-11-09",
+      "type": "news"
+    },
+    {
+      "id": "mitre-s9046",
+      "publisher": "MITRE ATT&CK",
+      "title": "IOCONTROL, S9046",
+      "url": "https://attack.mitre.org/software/S9046/",
+      "published": "2026-09-02",
+      "updated": "2026-10-20",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "domaintools-cold",
+      "publisher": "DomainTools",
+      "title": "Cold trajectory: the risks and vulnerabilities of OT and ICS",
+      "url": "https://dti.domaintools.com/research/cold-trajectory-risks-and-vulnerabilities-to-ot-ics",
+      "published": "2026-12-08",
+      "type": "research"
+    },
+    {
+      "id": "dragos-bauxite",
+      "publisher": "Dragos",
+      "title": "BAUXITE threat group",
+      "url": "https://www.dragos.com/threat/bauxite",
+      "published": "2025-09-03",
+      "updated": "2026-12-15",
+      "type": "threat-profile"
+    },
+    {
+      "id": "dragos-press-2025",
+      "publisher": "Dragos",
+      "title": "OT and ICS cyber threats escalate amid geopolitical conflicts and increasing ransomware attacks",
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks",
+      "published": "2025-02-25",
+      "updated": "2026-11-12",
+      "type": "annual-report"
     }
   ],
   "url": "/threat-actors/cyberav3ngers/",

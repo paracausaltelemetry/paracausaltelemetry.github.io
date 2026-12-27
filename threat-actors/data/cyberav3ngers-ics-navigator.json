@@ -1,12 +1,12 @@
 {
   "name": "CyberAv3ngers: ICS ATT&CK",
   "versions": {
-    "attack": "17",
+    "attack": "20",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
   "domain": "ics-attack",
-  "description": "Review-dated ics ATT&CK layer for CyberAv3ngers. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-23.",
+  "description": "Review-dated ics ATT&CK layer for CyberAv3ngers. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
   "filters": {
     "platforms": []
   },
@@ -24,7 +24,7 @@
     {
       "techniqueID": "T0883",
       "color": "#09bac9",
-      "comment": "Publicly reachable Unitronics PLC/HMI devices and cellular equipment were targeted. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "comment": "Found controllers that anybody on the internet could reach. Scope: CyberAv3ngers. Sources: MITRE ATT&CK, CISA and partner agencies, MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
@@ -37,14 +37,14 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T1694.001",
       "color": "#09bac9",
-      "comment": "Factory-set credentials were used to access exposed controllers. Scope: CyberAv3ngers. Sources: MITRE ATT&CK, CISA.",
+      "comment": "Signed in with the password the device came with. Scope: CyberAv3ngers. Sources: MITRE ATT&CK, MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
@@ -57,99 +57,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0814",
-      "color": "#09bac9",
-      "comment": "Controller defacement and communication failure prevented normal device operation. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0826",
-      "color": "#09bac9",
-      "comment": "Affected organisations halted operations when PLC/HMI functions became unavailable. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0828",
-      "color": "#09bac9",
-      "comment": "Industrial disruption interfered with normal business operations. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0829",
-      "color": "#09bac9",
-      "comment": "Replacement graphics prevented operators from viewing PLC information on the HMI. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "CyberAv3ngers"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T0885",
       "color": "#dcbb50",
-      "comment": "Traffic used the controllers' usual ports: 44818, 2222, 102 and 502, with SSH on 22 for modems. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "comment": "Connected on the ports that controllers normally use, such as 44818, 102 and 502. Scope: CyberAv3ngers. Sources: CISA and partner agencies, Dark Reading.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
@@ -157,19 +77,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T0845",
       "color": "#dcbb50",
-      "comment": "Project files were copied out of victims' controllers. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "comment": "Copied the program from a controller. Scope: CyberAv3ngers. Sources: CISA and partner agencies, IOActive.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
@@ -177,19 +97,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T0843",
       "color": "#dcbb50",
-      "comment": "Changed project files were pushed to controllers with the makers' own software. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "comment": "Sent an altered program back to it. Scope: CyberAv3ngers. Sources: CISA and partner agencies, IOActive.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
@@ -197,19 +117,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T0889",
       "color": "#dcbb50",
-      "comment": "Control logic, including add-on instructions, was altered inside project files. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "comment": "Changed the program so the safety steps no longer ran. Scope: CyberAv3ngers. Sources: CISA and partner agencies, IOActive.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
@@ -217,19 +137,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T0838",
       "color": "#dcbb50",
-      "comment": "Alarm and shutdown logic was changed so that operators would not be warned. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK, CISA and partner agencies.",
+      "comment": "Switched off alarms, or moved the point where they sound. Scope: CyberAv3ngers. Sources: IOActive, MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
@@ -237,79 +157,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0892",
-      "color": "#dcbb50",
-      "comment": "Controller passwords were changed to lock operators out. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
-        },
-        {
-          "name": "Confidence",
-          "value": "medium"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1692.001",
-      "color": "#dcbb50",
-      "comment": "Commands were sent to controllers through legitimate programming and maintenance software. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
-        },
-        {
-          "name": "Confidence",
-          "value": "medium"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0827",
-      "color": "#dcbb50",
-      "comment": "Operators lost control when logic, displays and passwords were changed. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
-        },
-        {
-          "name": "Confidence",
-          "value": "medium"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T0880",
       "color": "#dcbb50",
-      "comment": "Changes to shutdown and alarm logic could let a process become unsafe without warning. Scope: 2026 campaign, as MITRE attributes it. Sources: MITRE ATT&CK.",
+      "comment": "Disabled the automatic shutdown that keeps a site safe. Scope: CyberAv3ngers. Sources: IOActive.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "2026 campaign, as MITRE attributes it"
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
@@ -317,7 +177,187 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0836",
+      "color": "#dcbb50",
+      "comment": "Raised the temperature and defrost settings. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0831",
+      "color": "#dcbb50",
+      "comment": "Made fridges heat up, in one case to about 50°C. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0879",
+      "color": "#dcbb50",
+      "comment": "Spoiled food and caused fires. Scope: CyberAv3ngers. Sources: MITRE ATT&CK, The Record.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0814",
+      "color": "#09bac9",
+      "comment": "Took over the screens, so the devices stopped working normally. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0829",
+      "color": "#09bac9",
+      "comment": "Replaced the picture on the screen, so staff couldn't see what the controller was doing. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1701.003",
+      "color": "#09bac9",
+      "comment": "Ran commands through the device's own Linux shell. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0846.001",
+      "color": "#09bac9",
+      "comment": "Scanned the network around the device for open ports. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0869.002",
+      "color": "#09bac9",
+      "comment": "Took orders over MQTT, on ports 1883 and 8883. Scope: CyberAv3ngers. Sources: MITRE ATT&CK, Claroty Team82.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T0869.001",
+      "color": "#09bac9",
+      "comment": "Found its server with encrypted DNS lookups. Scope: CyberAv3ngers. Sources: MITRE ATT&CK, Claroty Team82.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
         }
       ]
     }
@@ -356,36 +396,100 @@
   ],
   "links": [
     {
+      "label": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy2072"
+    },
+    {
+      "label": "French foreign ministry",
+      "url": "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france"
+    },
+    {
       "label": "MITRE ATT&CK",
       "url": "https://attack.mitre.org/groups/G1027/"
     },
     {
-      "label": "CISA",
+      "label": "CISA and partner agencies",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
-    },
-    {
-      "label": "U.S. Treasury",
-      "url": "https://home.treasury.gov/news/press-releases/jy2072"
-    },
-    {
-      "label": "Dragos",
-      "url": "https://www.dragos.com/threat/bauxite"
-    },
-    {
-      "label": "Claroty Team82",
-      "url": "https://web-assets.claroty.com/resource-downloads/team82_iocontrol.pdf"
     },
     {
       "label": "CISA and partner agencies",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a"
     },
     {
+      "label": "Claroty Team82",
+      "url": "https://claroty.com/team82/research/inside-a-new-ot-iot-cyber-weapon-iocontrol"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/water-outage-in-ireland-county-mayo"
+    },
+    {
       "label": "Palo Alto Networks Unit 42",
       "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/"
     },
     {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0031/"
+    },
+    {
+      "label": "IOActive",
+      "url": "https://www.ioactive.com/iranian-affiliated-actors-expand-plc-targeting-to-siemens-and-schneider-electric-what-cisas-updated-advisory-means-for-cni/"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0067/"
+    },
+    {
+      "label": "DomainTools",
+      "url": "https://dti.domaintools.com/research/cyberav3ngers-from-infrastructure-hacks-to-propaganda-machines-in-the-iran-israel-cyber-war"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review"
+    },
+    {
+      "label": "WaterWorld",
+      "url": "https://www.waterworld.com/water-utility-management/article/14302077/aliquippa-pennsylvania-suffers-cyberattack-on-booster-station-plc"
+    },
+    {
+      "label": "Dark Reading",
+      "url": "https://www.darkreading.com/ics-ot-security/iranian-threat-actors-us-critical-infrastructure-exposed-plcs"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/iran-linked-hackers-shut-down-uk-power-plant-for-four-days/"
+    },
+    {
+      "label": "The National",
+      "url": "https://www.thenationalnews.com/news/uk/2026/08/24/uk-energy-alert-issued-after-iranian-cyber-attack-on-power-plant/"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0066/"
+    },
+    {
       "label": "Dragos",
       "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/france-blames-iran-for-fridge-cyberattacks"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S9046/"
+    },
+    {
+      "label": "DomainTools",
+      "url": "https://dti.domaintools.com/research/cold-trajectory-risks-and-vulnerabilities-to-ot-ics"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/threat/bauxite"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks"
     }
   ],
   "showTacticRowBackground": false,

@@ -3,40 +3,30 @@
   "id": "actor-sandworm-team",
   "slug": "sandworm-team",
   "name": "Sandworm Team",
-  "summary": "A Russian GRU Unit 74455 threat group responsible for destructive global operations and multiple attacks that produced or attempted operational effects in Ukraine's electric grid.",
+  "summary": "Sandworm is a unit of Russian military intelligence that attacks to destroy. It has cut the power in Ukraine three times, and NotPetya, its fake ransomware, stopped companies around the world.",
   "distribution": "TLP:CLEAR",
   "status": "active",
-  "actorType": "State-sponsored destructive threat group",
-  "primaryFocus": "Espionage, disruption, destructive operations and cyber-physical effects",
-  "lastReviewed": "2026-12-23",
+  "actorType": "Russian military intelligence unit",
+  "primaryFocus": "Power cuts, wiping and spying",
+  "lastReviewed": "2026-12-27",
   "overallConfidence": "high",
   "stateAffiliation": {
     "state": "Russia",
-    "assessment": "The United States attributes Sandworm operations to the Russian General Staff Main Intelligence Directorate Main Center for Special Technologies, Military Unit 74455.",
+    "assessment": "The US charged six officers of GRU Unit 74455 in 2020, and the UK named the same unit on the same day.",
     "confidence": "high",
     "sourceIds": [
-      "mitre-g0034",
       "doj-sandworm-2020",
-      "cisa-aa22-110a"
+      "uk-gru-2020",
+      "mitre-g0034"
     ]
   },
   "observedSince": [
     {
-      "label": "Sandworm Team",
+      "label": "Active since",
       "value": "2009",
-      "qualification": "MITRE reports the group active since at least 2009.",
+      "qualification": "MITRE has the group active since at least 2009.",
       "sourceIds": [
         "mitre-g0034"
-      ]
-    },
-    {
-      "label": "Publicly attributed OT disruption",
-      "value": "2015",
-      "qualification": "The 2015 Ukraine electric-power attack produced the first widely recognised cyber-induced power outage.",
-      "sourceIds": [
-        "mitre-g0034",
-        "doj-sandworm-2020",
-        "cisa-aa22-110a"
       ]
     }
   ],
@@ -46,18 +36,18 @@
       "name": "Sandworm Team",
       "externalId": "G0034",
       "relationship": "canonical",
-      "description": "The primary public group record used for this dossier.",
+      "description": "The name used on this page.",
       "confidence": "high",
       "sourceIds": [
         "mitre-g0034"
       ]
     },
     {
-      "provider": "Google Threat Intelligence",
+      "provider": "Google",
       "name": "APT44 / FROZENBARENTS",
       "externalId": "",
       "relationship": "associated",
-      "description": "Google/Mandiant designations for the broader Russian military cyber-sabotage organisation.",
+      "description": "The whole unit.",
       "confidence": "high",
       "sourceIds": [
         "mandiant-apt44",
@@ -69,11 +59,47 @@
       "name": "Seashell Blizzard",
       "externalId": "",
       "relationship": "associated",
-      "description": "Microsoft's designation for the broader organisation and its access subgroup.",
+      "description": "The whole unit. Its older name was IRIDIUM.",
       "confidence": "high",
       "sourceIds": [
         "microsoft-badpilot",
         "mitre-g0034"
+      ]
+    },
+    {
+      "provider": "ESET",
+      "name": "TeleBots / BlackEnergy",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Earlier names, from before the attacks were tied together.",
+      "confidence": "high",
+      "sourceIds": [
+        "eset-exaramel-2018",
+        "mitre-g0034"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Voodoo Bear",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The whole unit.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-g0034",
+        "uk-gru-2020"
+      ]
+    },
+    {
+      "provider": "US and UK governments",
+      "name": "GRU Unit 74455",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The military unit itself, also called the GTsST.",
+      "confidence": "high",
+      "sourceIds": [
+        "doj-sandworm-2020",
+        "uk-gru-2020"
       ]
     },
     {
@@ -81,142 +107,106 @@
       "name": "ELECTRUM",
       "externalId": "",
       "relationship": "overlap",
-      "description": "A Dragos cluster for ICS-specific operations that overlaps Sandworm activity; kept distinct from access-enabling KAMACITE.",
+      "description": "Only the attacks on industrial systems.",
       "confidence": "high",
       "sourceIds": [
-        "mitre-g0034",
-        "cisa-aa22-110a"
+        "dragos-poland-2026",
+        "dragos-kamacite-blog"
       ]
     },
     {
-      "provider": "U.S. Department of Justice",
-      "name": "GRU Military Unit 74455",
+      "provider": "Dragos",
+      "name": "KAMACITE",
       "externalId": "",
       "relationship": "overlap",
-      "description": "Government attribution scope for officers charged over destructive and disruptive operations.",
+      "description": "The team that gets them in.",
       "confidence": "high",
       "sourceIds": [
-        "doj-sandworm-2020"
-      ]
+        "dragos-kamacite-blog"
+      ],
+      "page": "/threat-actors/kamacite/"
     }
   ],
   "assessment": [
     {
-      "text": "Sandworm has demonstrated the full path from enterprise intrusion to deliberate physical-process disruption, combining patient access, legitimate operator functionality, purpose-built ICS malware and destructive recovery inhibition.",
+      "text": "One group is behind both the power cuts and NotPetya. In 2018 ESET found that a new Sandworm backdoor, Exaramel, shared code with Industroyer, the malware from the 2016 power cut.",
       "confidence": "high",
       "sourceIds": [
-        "mitre-g0034",
-        "doj-sandworm-2020",
-        "eset-industroyer2"
+        "eset-exaramel-2018"
       ]
     },
     {
-      "text": "The group's operations are global, but Ukraine remains the central proving ground for electric-grid attacks, wipers and operationally coordinated cyber activity supporting Russian military objectives.",
-      "confidence": "high",
+      "text": "How they get in is the weakest part of the story. Of the four attacks on Ukraine's grid, only 2015 has a confirmed way in.",
+      "confidence": "medium",
       "sourceIds": [
-        "mandiant-apt44",
-        "cisa-aa22-110a",
-        "doj-sandworm-2020"
-      ]
-    },
-    {
-      "text": "BadPilot illustrates the access layer behind destructive capability: scalable perimeter exploitation and persistent access may precede a later high-impact operation by months or years.",
-      "confidence": "high",
-      "sourceIds": [
-        "microsoft-badpilot",
-        "mitre-g0034"
-      ]
-    },
-    {
-      "text": "Sandworm's OT effect tooling is trending toward less code and faster deployment: a four-protocol framework in 2016, a single IEC-104 binary with hardcoded targets in 2022, then native SCADA functionality with no custom ICS malware in October 2022.",
-      "confidence": "high",
-      "sourceIds": [
-        "eset-industroyer-whitepaper",
+        "dragos-crashoverride-2018",
         "eset-industroyer2",
         "mandiant-microscada-2022"
       ]
     },
     {
-      "text": "Initial access is the least evidenced phase of the grid campaigns. Only 2015 has a confirmed vector (spearphishing with macro-bearing Office documents); 2016 is assessed as likely phishing, and neither 2022 intrusion has a publicly identified vector. Dossier claims about entry for those campaigns are inference, not confirmation.",
+      "text": "Poland is disputed. ESET and Dragos point to Sandworm, with medium and moderate confidence. CERT Polska found the servers and habits of another Russia-linked group, Static Tundra.",
       "confidence": "medium",
       "sourceIds": [
-        "dragos-crashoverride-2018",
-        "certua-4435",
-        "mandiant-microscada-2022"
+        "eset-poland-2026",
+        "dragos-poland-2026",
+        "certpl-2026"
       ]
     },
     {
-      "text": "Every documented grid intrusion entered through the enterprise IT estate and worked toward OT, typically via dual-homed hosts, shared Active Directory identity or remote access paths. The IT-to-OT pivot, not the PLC or RTU, is the decisive detection point.",
-      "confidence": "high",
-      "sourceIds": [
-        "dragos-crashoverride-2018",
-        "cisa-aa22-110a",
-        "mandiant-microscada-2022"
-      ]
-    },
-    {
-      "text": "Dwell time between enterprise access and OT impact is measured in months: roughly six months in 2015, between two and eleven months in 2016, and around four months in October 2022, where Mandiant assessed the attacker may have held SCADA access for up to three months and developed the OT capability as late as three weeks before the outage.",
+      "text": "The link to Kyivstar rests on the word of Ukraine's security service.",
       "confidence": "medium",
       "sourceIds": [
-        "dragos-crashoverride-2018",
-        "mandiant-microscada-2022",
-        "mitre-g0034"
-      ]
-    },
-    {
-      "text": "ESET's 2018 discovery of the Exaramel backdoor supplied the first code-level link between Industroyer and the TeleBots activity behind BlackEnergy and NotPetya, consolidating separate campaigns under one operator.",
-      "confidence": "high",
-      "sourceIds": [
-        "eset-exaramel-2018"
+        "cyberscoop-kyivstar"
       ]
     }
   ],
   "targets": {
     "regions": [
       {
-        "name": "Ukraine",
+        "name": "Ukraine above all",
         "sourceIds": [
-          "mitre-g0034",
-          "mandiant-apt44",
-          "cisa-aa22-110a"
+          "mandiant-apt44"
         ]
       },
       {
-        "name": "Europe and NATO member states",
+        "name": "Europe",
         "sourceIds": [
-          "cisa-aa22-110a",
-          "microsoft-badpilot"
-        ]
-      },
-      {
-        "name": "United States, Canada and Australia",
-        "sourceIds": [
-          "microsoft-badpilot"
-        ]
-      },
-      {
-        "name": "Poland (attribution disputed)",
-        "sourceIds": [
-          "eset-poland-2026",
-          "dragos-poland-2026",
+          "microsoft-badpilot",
           "certpl-2026"
         ]
       },
       {
-        "name": "Global organisations tied to Russian strategic interests",
+        "name": "North America",
         "sourceIds": [
-          "mandiant-apt44",
-          "doj-sandworm-2020"
+          "microsoft-badpilot"
+        ]
+      },
+      {
+        "name": "Australia",
+        "sourceIds": [
+          "microsoft-badpilot"
+        ]
+      },
+      {
+        "name": "South Korea",
+        "sourceIds": [
+          "uk-gru-2020"
         ]
       }
     ],
     "sectors": [
       {
-        "name": "Electric power and energy",
+        "name": "Electricity and heating",
         "sourceIds": [
           "mitre-g0034",
-          "cisa-aa22-110a",
-          "eset-industroyer2"
+          "certpl-2026"
+        ]
+      },
+      {
+        "name": "Phone networks",
+        "sourceIds": [
+          "cyberscoop-kyivstar"
         ]
       },
       {
@@ -225,71 +215,27 @@
           "doj-sandworm-2020",
           "mandiant-apt44"
         ]
-      },
-      {
-        "name": "Telecommunications",
-        "sourceIds": [
-          "microsoft-badpilot",
-          "mandiant-apt44"
-        ]
-      },
-      {
-        "name": "Transportation, logistics and manufacturing",
-        "sourceIds": [
-          "doj-sandworm-2020",
-          "cisa-aa22-110a"
-        ]
-      },
-      {
-        "name": "Technology and managed infrastructure",
-        "sourceIds": [
-          "microsoft-badpilot"
-        ]
       }
     ],
     "technologies": [
       {
-        "name": "Electric substation SCADA and IEC-104 systems",
-        "sourceIds": [
-          "mitre-g0034",
-          "eset-industroyer2"
-        ]
-      },
-      {
-        "name": "Microsoft Exchange, Outlook and enterprise perimeter servers",
-        "sourceIds": [
-          "microsoft-badpilot"
-        ]
-      },
-      {
-        "name": "Fortinet, Zimbra, OpenFire, TeamCity and ScreenConnect",
-        "sourceIds": [
-          "microsoft-badpilot"
-        ]
-      },
-      {
-        "name": "Windows, Linux and Solaris infrastructure",
+        "name": "Substation control systems",
         "sourceIds": [
           "eset-industroyer2",
-          "mitre-g0034"
-        ]
-      },
-      {
-        "name": "Hitachi Energy MicroSCADA control platforms and their native utilities",
-        "sourceIds": [
           "mandiant-microscada-2022"
         ]
       },
       {
-        "name": "Hypervisors hosting SCADA management virtual machines",
+        "name": "Mail servers and remote support tools facing the internet",
         "sourceIds": [
-          "mandiant-microscada-2022"
+          "microsoft-badpilot"
         ]
       },
       {
-        "name": "Dual-homed historians and engineering workstations bridging IT and OT",
+        "name": "Firewalls with a VPN sign-in",
         "sourceIds": [
-          "dragos-crashoverride-2018"
+          "certpl-2026",
+          "helpnet-poland"
         ]
       }
     ]
@@ -297,250 +243,507 @@
   "campaigns": [
     {
       "id": "ukraine-power-2015",
-      "name": "2015 Ukraine electric-power attack",
-      "period": "December 2015",
-      "scope": "Sandworm / associated Ukraine operation",
-      "summary": "Spearphishing emails carrying macro-bearing Microsoft Office documents installed the BlackEnergy 3 toolkit at three electricity distribution companies. Months of enterprise access and credential harvesting culminated on 23 December in remote use of operator workstations to open breakers at roughly 30 substations, overwrite serial-to-Ethernet device firmware and inhibit recovery. This is the only grid campaign with a publicly confirmed initial access vector.",
-      "impact": "Approximately 225,000 customers lost power; operators restored service manually while call centers and remote control were disrupted.",
+      "name": "The first power cut by hackers",
+      "short": "Ukraine blackout",
+      "period": "23 December 2015",
+      "when": {
+        "from": "2015-12-23"
+      },
+      "scope": "Sandworm",
+      "summary": "They took over the controls at three electricity companies in Ukraine and switched substations off one by one, while the operators watched.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Staff opened a Word file sent by email and allowed its macros.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "BlackEnergy 3 gave them months to look around and collect passwords."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They used those passwords on the operators' own VPN, then opened the breakers by mouse."
+        }
+      },
+      "outcome": "dark",
+      "impact": "About 225,000 customers lost power, for up to six hours. The attackers had broken so much that crews were still working the breakers by hand two months later.",
       "confidence": "high",
       "sourceIds": [
-        "mitre-g0034",
-        "doj-sandworm-2020",
-        "cisa-aa22-110a"
+        "powermag-2016",
+        "wired-2016",
+        "mitre-c0028"
       ]
     },
     {
       "id": "ukraine-power-2016",
-      "name": "2016 Ukraine electric-power attack",
-      "period": "December 2016",
-      "scope": "Sandworm / ELECTRUM overlap",
-      "summary": "Industroyer/CrashOverride automated interaction with electric-grid protocols and issued commands to a transmission substation in Kyiv on 17 December. Initial access was never publicly confirmed; the intrusion may have begun with phishing as early as January 2016, with IT network access evidenced no later than October 2016. The attackers used valid accounts, living-off-the-land techniques, PsExec and Mimikatz to traverse the enterprise, pivoted into the ICS network via a likely dual-homed host, and reached Windows Server 2003 SQL Server systems assessed as data historians before reaching equipment-facing hosts.",
-      "impact": "Part of Kyiv lost power for roughly an hour, and the operation demonstrated reusable, protocol-aware ICS attack capability.",
+      "name": "Kyiv goes dark",
+      "short": "Kyiv blackout",
+      "period": "17 December 2016",
+      "when": {
+        "from": "2016-12-17"
+      },
+      "scope": "Sandworm (Dragos: ELECTRUM)",
+      "summary": "A year later malware opened the breakers. Industroyer spoke the grid's own protocols, so nobody had to work the controls.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not confirmed. It may have been email, as early as January 2016.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They copied passwords with Mimikatz and moved around with Windows' own tools."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They probably crossed on a machine joined to both networks, then ran Industroyer."
+        }
+      },
+      "outcome": "dark",
+      "impact": "Part of Kyiv lost power for about an hour.",
       "confidence": "high",
       "sourceIds": [
-        "mitre-g0034",
-        "doj-sandworm-2020",
-        "cisa-aa22-110a",
         "dragos-crashoverride-2018",
+        "eset-industroyer-2017",
         "eset-industroyer-whitepaper"
       ]
     },
     {
       "id": "notpetya-2017",
       "name": "NotPetya",
-      "period": "June 2017",
-      "scope": "GRU Unit 74455 attributed operation",
-      "summary": "A compromised M.E.Doc update distributed a destructive wiper disguised as ransomware, which propagated rapidly through enterprise networks.",
-      "impact": "Global collateral damage disrupted shipping, logistics, pharmaceuticals and other sectors; the U.S. indictment cites nearly one billion dollars in losses among three victims alone.",
+      "short": "NotPetya",
+      "period": "27 June 2017",
+      "when": {
+        "from": "2017-06-27"
+      },
+      "scope": "Sandworm (ESET: TeleBots)",
+      "summary": "It looked like ransomware, but it was built to destroy. It was aimed at Ukraine and spread around the world.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A poisoned update to M.E.Doc, accounting software used across Ukraine.",
+          "scene": "update"
+        },
+        "office": {
+          "state": "wiped",
+          "text": "It passed from computer to computer by itself and scrambled their disks."
+        },
+        "control": {
+          "state": "none",
+          "text": "Not the target."
+        }
+      },
+      "outcome": "port",
+      "impact": "Maersk could not load or unload ships in dozens of ports. Three other victims lost nearly a billion dollars between them.",
       "confidence": "high",
       "sourceIds": [
+        "eset-telebots-2017",
+        "mitre-notpetya",
+        "maersk-2017",
+        "doj-sandworm-2020"
+      ]
+    },
+    {
+      "id": "olympics-2018",
+      "name": "The Winter Olympics opening ceremony",
+      "short": "Winter Olympics",
+      "period": "9 February 2018",
+      "when": {
+        "from": "2018-02-09"
+      },
+      "scope": "Sandworm",
+      "summary": "Olympic Destroyer wiped computers as the Games in South Korea began. It was dressed up to look like the work of North Korea and China.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Emails and fake phone apps, aimed at officials, athletes and partners from December 2017.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "wiped",
+          "text": "The malware spread across the network, wiping files as it went."
+        },
+        "control": {
+          "state": "none",
+          "text": "Not the target."
+        }
+      },
+      "outcome": "stadium",
+      "impact": "Computers behind the Games were wiped as they began. Staff cut the malware off and swapped the damaged machines, which kept the harm down.",
+      "confidence": "high",
+      "sourceIds": [
+        "uk-gru-2020",
         "doj-sandworm-2020",
-        "cisa-aa22-110a",
-        "mitre-g0034"
-      ]
-    },
-    {
-      "id": "industroyer2-2022",
-      "name": "Industroyer2 attempt",
-      "period": "April 2022",
-      "scope": "Sandworm",
-      "summary": "A targeted IEC-104 payload built from the original Industroyer source was scheduled against Ukrainian high-voltage substations alongside Windows, Linux and Solaris wipers. Target IP addresses, ASDU addresses and information object addresses were hardcoded into the binary rather than read from a configuration file. CERT-UA reported the initial compromise occurred no later than February 2022; the entry vector was not identified publicly.",
-      "impact": "Defenders disrupted the attempt before the planned power interruption; the operation showed refined, target-specific ICS execution.",
-      "confidence": "high",
-      "sourceIds": [
-        "eset-industroyer2",
-        "certua-4435",
-        "mitre-g0034"
-      ]
-    },
-    {
-      "id": "ukraine-power-2022-microscada",
-      "name": "October 2022 MicroSCADA living-off-the-land outage",
-      "period": "October 2022",
-      "scope": "Sandworm",
-      "summary": "No custom ICS malware was used. The attacker executed a native MicroSCADA binary, scilc.exe, from an ISO image mounted on the hypervisor hosting the victim's SCADA management instance, issuing commands that opened breakers. The intrusion began on or before June 2022, with SCADA access assessed as possibly held for up to three months and the OT capability potentially developed as late as three weeks before execution. Mandiant could not identify the initial access vector.",
-      "impact": "An unscheduled power outage at a Ukrainian substation, timed to coincide with Russian missile strikes on Ukrainian cities; CaddyWiper was deployed across the IT estate two days later to compound disruption and destroy forensic evidence.",
-      "confidence": "high",
-      "sourceIds": [
-        "mandiant-microscada-2022"
+        "mitre-olympic-destroyer"
       ]
     },
     {
       "id": "badpilot-access",
-      "name": "BadPilot global access operation",
-      "period": "Late 2021 onward",
-      "scope": "Seashell Blizzard access subgroup",
-      "summary": "A multiyear access campaign exploited perimeter products at scale, established persistence, harvested credentials and expanded from Ukraine to organisations across several continents.",
-      "impact": "Long-lived access provides espionage value and can establish the conditions for later destructive operations.",
+      "name": "BadPilot: collecting ways in",
+      "short": "BadPilot",
+      "period": "Late 2021 onwards",
+      "when": {
+        "from": "2021-11-01",
+        "to": "2025-02-12"
+      },
+      "scope": "A team inside Sandworm",
+      "summary": "One team does nothing but break in and keep the door open, so that others can use it later.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Known flaws in mail servers, remote support tools and other systems facing the internet.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Web shells, remote access tools and stolen passwords keep them inside."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "world",
+      "impact": "Lasting access almost everywhere. Microsoft thinks it led to at least three destructive attacks in Ukraine.",
       "confidence": "high",
       "sourceIds": [
-        "microsoft-badpilot",
-        "mitre-g0034"
+        "microsoft-badpilot"
+      ]
+    },
+    {
+      "id": "industroyer2-2022",
+      "name": "Industroyer2, stopped in time",
+      "short": "Industroyer2",
+      "period": "8 April 2022",
+      "when": {
+        "from": "2022-04-08"
+      },
+      "scope": "Sandworm",
+      "summary": "A new version of the 2016 malware was set to cut the power on a Friday evening. Ukraine's response team stopped it, with help from ESET.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not known.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Inside by February 2022. Wipers for Windows, Linux and Solaris were let loose on the day."
+        },
+        "control": {
+          "state": "stopped",
+          "text": "Industroyer2 was timed for 16:10 UTC, with the substations' addresses built in."
+        }
+      },
+      "outcome": "lit",
+      "impact": "The lights stayed on.",
+      "confidence": "high",
+      "sourceIds": [
+        "eset-industroyer2",
+        "certua-4435"
+      ]
+    },
+    {
+      "id": "ukraine-power-2022-microscada",
+      "name": "A power cut with the company's own tool",
+      "short": "Own-tool blackout",
+      "period": "10 October 2022",
+      "when": {
+        "from": "2022-10-10"
+      },
+      "scope": "Sandworm",
+      "summary": "No special malware this time. They gave a list of commands to a program that came with the control software.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not known. By June 2022 they had a web shell on a server facing the internet.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "A hidden tunnel kept them connected."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They got in through the server that the control system ran on, and loaded their commands from a disc image."
+        }
+      },
+      "outcome": "dark",
+      "impact": "The power went off as missiles began to hit Ukrainian cities. Two days later they wiped computers on the office network.",
+      "confidence": "high",
+      "sourceIds": [
+        "mandiant-microscada-2022",
+        "mitre-c0034"
+      ]
+    },
+    {
+      "id": "kyivstar-2023",
+      "name": "Ukraine's biggest phone company",
+      "short": "Kyivstar",
+      "period": "12 December 2023",
+      "when": {
+        "from": "2023-12-12"
+      },
+      "scope": "Sandworm, says Ukraine's security service",
+      "summary": "Kyivstar's phone and internet service went down across Ukraine. The security service says the attackers had been inside for months.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not known.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "wiped",
+          "text": "Inside since May 2023, says the security service. Thousands of virtual servers and PCs were wiped."
+        },
+        "control": {
+          "state": "none",
+          "text": "No control network here. The phone network was the target."
+        }
+      },
+      "outcome": "phone",
+      "impact": "About 24 million people lost service. It took a week to bring everything back.",
+      "confidence": "medium",
+      "sourceIds": [
+        "cyberscoop-kyivstar",
+        "infosecurity-kyivstar",
+        "pravda-kyivstar"
       ]
     },
     {
       "id": "poland-energy-2025",
-      "name": "Attack on Polish energy sites",
+      "name": "Poland's wind farms and heating plants",
+      "short": "Poland",
       "period": "29 December 2025",
-      "scope": "Attribution disputed",
-      "summary": "Attackers damaged controller firmware and ran wipers at more than 30 wind and solar farms in Poland. The same day they hit a manufacturer and tried to wipe a power plant that heats almost half a million customers. ESET credits Sandworm with medium confidence, and Dragos names ELECTRUM with moderate confidence. CERT Polska instead found a strong overlap with another cluster, known as Static Tundra or Berserk Bear.",
-      "impact": "The farms lost contact with the grid operator and could not be controlled remotely. Power kept flowing, and security software stopped the wiper at the heating plant.",
+      "when": {
+        "from": "2025-12-29"
+      },
+      "scope": "Sandworm or Static Tundra: the reports disagree",
+      "summary": "At least 30 wind and solar farms and two heating plants were attacked during snowstorms, just before New Year.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Firewalls whose VPN sign-in faced the internet and asked only for a password.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "At the larger heating plant, security software blocked the wiper."
+        },
+        "control": {
+          "state": "reached",
+          "text": "Bad firmware broke controllers at the farms. At the smaller plant, a turbine was shut down."
+        }
+      },
+      "outcome": "wind",
+      "impact": "The farms kept making power, but nobody could control them from afar. No homes lost their heating.",
       "confidence": "medium",
       "sourceIds": [
         "certpl-2026",
-        "eset-poland-2026",
-        "dragos-poland-2026"
+        "certpl-2026-followup",
+        "helpnet-poland"
+      ]
+    },
+    {
+      "id": "fake-jobs-2026",
+      "name": "Fake job interviews",
+      "short": "Fake job interviews",
+      "period": "May 2026 onwards",
+      "when": {
+        "from": "2026-05-01",
+        "to": "2026-08-08"
+      },
+      "scope": "Sandworm, says CERT-UA",
+      "summary": "Fake recruiters interview Ukrainian IT staff on Zoom, then ask them to install a VPN app for the technical test.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The app, SopraVPN, is real open-source code with hidden commands added.",
+          "scene": "call"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It lets the attackers run commands on the computers of system administrators."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "unknown",
+      "impact": "CERT-UA hasn't said how many people were caught, or what the attackers wanted.",
+      "confidence": "medium",
+      "sourceIds": [
+        "record-recruiters-2026"
       ]
     }
   ],
   "capabilities": [
     {
-      "name": "Operate industrial processes through intended functionality",
-      "description": "Use SCADA interfaces and protocol-valid commands to manipulate breakers and deny operator control.",
-      "scope": "Sandworm / ELECTRUM overlap",
-      "confidence": "high",
-      "sourceIds": [
-        "mitre-g0034",
-        "eset-industroyer2"
-      ]
-    },
-    {
-      "name": "Develop purpose-built ICS malware",
-      "description": "Create reusable frameworks and target-specific payloads that communicate with electric-power equipment.",
-      "scope": "Sandworm / ELECTRUM overlap",
-      "confidence": "high",
-      "sourceIds": [
-        "eset-industroyer2",
-        "doj-sandworm-2020"
-      ]
-    },
-    {
-      "name": "Destroy enterprise and recovery infrastructure",
-      "description": "Deploy wipers, modify firmware, disable tooling and coordinate data destruction with operational effects.",
+      "name": "They start far from the controls",
+      "description": "The attacks on Ukraine's grid began well outside the control network. The attackers then looked for a way across.",
       "scope": "Sandworm",
       "confidence": "high",
       "sourceIds": [
-        "doj-sandworm-2020",
-        "cisa-aa22-110a",
-        "eset-industroyer2"
-      ]
-    },
-    {
-      "name": "Cause OT impact with native platform tooling",
-      "description": "Execute vendor-supplied SCADA binaries and scripting interfaces already present on control hosts, removing the need for custom ICS malware and shrinking the detectable footprint.",
-      "scope": "October 2022 Ukraine campaign",
-      "confidence": "high",
-      "sourceIds": [
+        "mitre-c0028",
+        "dragos-crashoverride-2018",
         "mandiant-microscada-2022"
       ]
     },
     {
-      "name": "Pivot from enterprise IT into control networks",
-      "description": "Traverse the corporate estate with valid accounts, credential dumping and living-off-the-land tooling, then cross into OT through dual-homed hosts, shared domain identity or remote access paths.",
-      "scope": "Ukraine electric-power campaigns",
+      "name": "They sign in rather than break in",
+      "description": "Once inside they steal real passwords and use the company's own remote access, so they look like staff at work.",
+      "scope": "Sandworm",
       "confidence": "high",
       "sourceIds": [
-        "dragos-crashoverride-2018",
-        "cisa-aa22-110a"
-      ]
-    },
-    {
-      "name": "Sustain long pre-impact dwell in OT environments",
-      "description": "Hold access for months while learning the process environment and equipment addressing, then build or configure an effect capability specific to the plant shortly before execution.",
-      "scope": "Sandworm",
-      "confidence": "medium",
-      "sourceIds": [
-        "mandiant-microscada-2022",
+        "mitre-c0028",
         "dragos-crashoverride-2018"
       ]
     },
     {
-      "name": "Acquire persistent access at scale",
-      "description": "Exploit exposed perimeter products, deploy web shells and remote tools, and collect credentials for later tasking.",
-      "scope": "Seashell Blizzard access subgroup",
+      "name": "They wait",
+      "description": "Months can pass between getting in and doing damage: spring to December in 2015, June to October in 2022.",
+      "scope": "Sandworm",
       "confidence": "high",
       "sourceIds": [
-        "microsoft-badpilot"
+        "wired-2016",
+        "mandiant-microscada-2022"
+      ]
+    },
+    {
+      "name": "They need less each time",
+      "description": "In 2016 they wrote a toolkit for four grid protocols. In April 2022 it was one file for one protocol. By October 2022 they used the control software's own program.",
+      "scope": "Sandworm",
+      "confidence": "high",
+      "sourceIds": [
+        "eset-industroyer-2017",
+        "eset-industroyer2",
+        "mandiant-microscada-2022"
+      ]
+    },
+    {
+      "name": "They wipe on the way out",
+      "description": "A wiper often comes with the main attack or just after it. It slows the repair and destroys the evidence.",
+      "scope": "Sandworm",
+      "confidence": "high",
+      "sourceIds": [
+        "eset-industroyer2",
+        "mandiant-microscada-2022"
       ]
     }
   ],
   "malware": [
     {
-      "name": "DynoWiper",
-      "description": "The wiper ESET found in the December 2025 attack on Polish energy sites. ESET links it to Sandworm because it overlaps strongly with the group's earlier wiper attacks.",
-      "scope": "Poland, December 2025; attribution disputed",
-      "confidence": "medium",
-      "sourceIds": [
-        "eset-poland-2026"
-      ]
-    },
-    {
       "name": "BlackEnergy 3 and KillDisk",
-      "description": "Enterprise intrusion and destructive components used around the 2015 Ukraine power operation.",
-      "scope": "Sandworm-associated activity",
+      "description": "A back door for getting around the office network, and a wiper to finish with.",
+      "scope": "Sandworm",
+      "seenIn": [
+        "ukraine-power-2015"
+      ],
       "confidence": "high",
       "sourceIds": [
-        "mitre-g0034",
-        "cisa-aa22-110a"
+        "mitre-c0028",
+        "wired-2016"
       ]
     },
     {
-      "name": "Industroyer / CrashOverride",
-      "description": "A modular ICS framework with four protocol payloads (IEC-101, IEC-104, IEC-61850 and OPC DA), a main backdoor, a second backdoor hidden in a trojanised Notepad application and a wiper component, capable of automating operational disruption at substation equipment.",
-      "scope": "Sandworm / ELECTRUM overlap",
+      "name": "Industroyer (CrashOverride)",
+      "description": "A toolkit that opens breakers by speaking four grid protocols. It hides a second back door in a fake Notepad and carries its own wiper.",
+      "scope": "Sandworm",
+      "seenIn": [
+        "ukraine-power-2016"
+      ],
       "confidence": "high",
       "sourceIds": [
-        "doj-sandworm-2020",
-        "cisa-aa22-110a",
+        "eset-industroyer-2017",
         "eset-industroyer-whitepaper"
       ]
     },
     {
+      "name": "NotPetya",
+      "description": "A wiper dressed as ransomware. It spreads by itself with stolen passwords and the EternalBlue flaw.",
+      "scope": "Sandworm",
+      "seenIn": [
+        "notpetya-2017"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-notpetya",
+        "eset-telebots-2017"
+      ]
+    },
+    {
+      "name": "Olympic Destroyer",
+      "description": "Wipes files on the computer and on shared drives, then stops Windows repairing itself.",
+      "scope": "Sandworm",
+      "seenIn": [
+        "olympics-2018"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-olympic-destroyer"
+      ]
+    },
+    {
       "name": "Exaramel",
-      "description": "A backdoor whose code-level similarity to Industroyer's main backdoor gave the first public evidence tying Industroyer to the TeleBots group behind BlackEnergy and NotPetya.",
-      "scope": "Sandworm / TeleBots overlap",
+      "description": "A back door found in 2018. Its code links Industroyer to NotPetya.",
+      "scope": "Sandworm",
+      "seenIn": [],
       "confidence": "high",
       "sourceIds": [
         "eset-exaramel-2018"
       ]
     },
     {
-      "name": "scilc.exe (native MicroSCADA utility)",
-      "description": "A legitimate vendor binary abused to run SCIL commands against substation equipment in October 2022, delivered via an ISO mounted on the SCADA host's hypervisor.",
-      "scope": "October 2022 Ukraine campaign",
-      "confidence": "high",
-      "caveat": "Not attacker-authored. Detection must key on anomalous invocation of trusted platform tooling rather than file reputation.",
-      "sourceIds": [
-        "mandiant-microscada-2022"
-      ]
-    },
-    {
-      "name": "NotPetya",
-      "description": "A destructive wiper masquerading as ransomware that spread globally from a compromised Ukrainian software update.",
-      "scope": "GRU Unit 74455 attributed operation",
-      "confidence": "high",
-      "sourceIds": [
-        "doj-sandworm-2020",
-        "cisa-aa22-110a"
-      ]
-    },
-    {
       "name": "Industroyer2",
-      "description": "A streamlined IEC-104 payload configured for a targeted 2022 attempt against Ukrainian substations.",
+      "description": "A smaller Industroyer for one protocol (IEC-104), with its targets built in.",
       "scope": "Sandworm",
+      "seenIn": [
+        "industroyer2-2022"
+      ],
       "confidence": "high",
       "sourceIds": [
         "eset-industroyer2"
       ]
     },
     {
-      "name": "CaddyWiper / ORCSHRED / SOLOSHRED / AWFULSHRED",
-      "description": "Destructive payloads for Windows, Linux and Solaris coordinated with the Industroyer2 attempt, with CaddyWiper reused across the IT estate two days after the October 2022 outage to compound disruption and destroy forensic evidence.",
+      "name": "CaddyWiper",
+      "description": "A Windows wiper, sent to many computers at once through Group Policy.",
       "scope": "Sandworm",
+      "seenIn": [
+        "industroyer2-2022",
+        "ukraine-power-2022-microscada"
+      ],
       "confidence": "high",
       "sourceIds": [
         "eset-industroyer2",
         "mandiant-microscada-2022"
+      ]
+    },
+    {
+      "name": "scilc.exe",
+      "description": "Not malware. It is part of the MicroSCADA control software, and it runs whatever commands it is given.",
+      "scope": "Sandworm",
+      "seenIn": [
+        "ukraine-power-2022-microscada"
+      ],
+      "confidence": "high",
+      "caveat": "A trusted file, so look for when and how it runs, not for the file itself.",
+      "sourceIds": [
+        "mandiant-microscada-2022"
+      ]
+    },
+    {
+      "name": "DynoWiper",
+      "description": "The wiper used in Poland. ESET ties it to Sandworm, with medium confidence.",
+      "scope": "Sandworm",
+      "seenIn": [
+        "poland-energy-2025"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "eset-poland-2026"
       ]
     }
   ],
@@ -550,104 +753,169 @@
         "id": "T1566.001",
         "name": "Phishing: Spearphishing Attachment",
         "tactic": "Initial Access",
-        "behaviour": "Malicious Office and archive attachments established footholds, including in the 2015 power campaign. Lures are tailored to the recipient's role and to current events, and the 2020 indictment records the same pattern against election, Olympic, Novichok-investigation and Georgian government targets.",
+        "behaviour": "Sent Office and ZIP files by email.",
         "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
         "confidence": "high",
         "sourceIds": [
           "mitre-g0034",
-          "doj-sandworm-2020"
+          "mitre-c0028"
         ]
       },
       {
         "id": "T1204.002",
         "name": "User Execution: Malicious File",
         "tactic": "Execution",
-        "behaviour": "Recipients opened weaponised Word documents and enabled macros, which downloaded and installed the BlackEnergy 3 backdoor.",
-        "scope": "2015 Ukraine campaign",
+        "behaviour": "Relied on somebody opening the file and allowing its macros.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0028"
+        ]
+      },
+      {
+        "id": "T1195.002",
+        "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+        "tactic": "Initial Access",
+        "behaviour": "Swapped a real M.E.Doc update for a poisoned one.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "notpetya-2017"
+        ],
         "confidence": "high",
         "sourceIds": [
           "mitre-g0034",
-          "cisa-aa22-110a"
-        ]
-      },
-      {
-        "id": "T1078",
-        "name": "Valid Accounts",
-        "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth",
-        "behaviour": "Harvested credentials were reused for months of low-signal movement through the enterprise estate and for reaching systems bridging IT and OT.",
-        "scope": "Ukraine electric-power campaigns",
-        "confidence": "high",
-        "sourceIds": [
-          "dragos-crashoverride-2018",
-          "mitre-g0034"
-        ]
-      },
-      {
-        "id": "T1003",
-        "name": "OS Credential Dumping",
-        "tactic": "Credential Access",
-        "behaviour": "Mimikatz and comparable tooling harvested credentials to expand access toward control-network paths.",
-        "scope": "2016 Ukraine campaign",
-        "confidence": "high",
-        "sourceIds": [
-          "dragos-crashoverride-2018"
-        ]
-      },
-      {
-        "id": "T1569.002",
-        "name": "System Services: Service Execution",
-        "tactic": "Execution",
-        "behaviour": "PsExec and similar administrative utilities executed payloads remotely, keeping activity within expected administrative behaviour.",
-        "scope": "2016 Ukraine campaign",
-        "confidence": "high",
-        "sourceIds": [
-          "dragos-crashoverride-2018"
-        ]
-      },
-      {
-        "id": "T1059.001",
-        "name": "Command and Scripting Interpreter: PowerShell",
-        "tactic": "Execution",
-        "behaviour": "PowerShell supported credential harvesting, deployment and destructive tooling.",
-        "scope": "Sandworm",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g0034"
-        ]
-      },
-      {
-        "id": "T1021.002",
-        "name": "Remote Services: SMB/Windows Admin Shares",
-        "tactic": "Lateral Movement",
-        "behaviour": "Administrative shares and remote services moved payloads through enterprise networks.",
-        "scope": "Sandworm",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g0034"
-        ]
-      },
-      {
-        "id": "T1485",
-        "name": "Data Destruction",
-        "tactic": "Impact",
-        "behaviour": "NotPetya and coordinated wipers rendered systems and recovery infrastructure inoperable.",
-        "scope": "Sandworm",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g0034",
-          "doj-sandworm-2020",
-          "eset-industroyer2"
+          "eset-telebots-2017"
         ]
       },
       {
         "id": "T1190",
         "name": "Exploit Public-Facing Application",
         "tactic": "Initial Access",
-        "behaviour": "BadPilot exploited multiple enterprise perimeter products to establish scalable, persistent access.",
-        "scope": "Seashell Blizzard access subgroup",
+        "behaviour": "Used known flaws in mail servers, remote support tools and other systems facing the internet.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "badpilot-access"
+        ],
         "confidence": "high",
         "sourceIds": [
-          "microsoft-badpilot"
+          "microsoft-badpilot",
+          "mitre-g0034"
+        ]
+      },
+      {
+        "id": "T1505.003",
+        "name": "Server Software Component: Web Shell",
+        "tactic": "Persistence",
+        "behaviour": "Left a web page on the server that runs their commands.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "badpilot-access",
+          "ukraine-power-2022-microscada"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-g0034",
+          "mandiant-microscada-2022"
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth",
+        "behaviour": "Signed in with real, stolen accounts.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015",
+          "ukraine-power-2016"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0028",
+          "dragos-crashoverride-2018"
+        ]
+      },
+      {
+        "id": "T1003.001",
+        "name": "OS Credential Dumping: LSASS Memory",
+        "tactic": "Credential Access",
+        "behaviour": "Copied passwords out of Windows memory with Mimikatz.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2016"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-g0034",
+          "dragos-crashoverride-2018"
+        ]
+      },
+      {
+        "id": "T1021.002",
+        "name": "Remote Services: SMB/Windows Admin Shares",
+        "tactic": "Lateral Movement",
+        "behaviour": "Copied files to other computers over admin shares.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2016"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-g0034"
+        ]
+      },
+      {
+        "id": "T1059.001",
+        "name": "Command and Scripting Interpreter: PowerShell",
+        "tactic": "Execution",
+        "behaviour": "Used scripts to steal passwords and to spread a wiper.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2016",
+          "ukraine-power-2022-microscada"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-g0034"
+        ]
+      },
+      {
+        "id": "T1484.001",
+        "name": "Domain or Tenant Policy Modification: Group Policy Modification",
+        "tactic": "Defense Impairment / Privilege Escalation",
+        "behaviour": "Sent a wiper to many computers at once through Group Policy.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2022-microscada"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0034",
+          "mandiant-microscada-2022"
+        ]
+      },
+      {
+        "id": "T1485",
+        "name": "Data Destruction",
+        "tactic": "Impact",
+        "behaviour": "Wiped computers so they could not be repaired quickly.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "notpetya-2017",
+          "olympics-2018",
+          "industroyer2-2022",
+          "ukraine-power-2022-microscada"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-g0034",
+          "mitre-olympic-destroyer",
+          "eset-industroyer2"
         ]
       }
     ],
@@ -656,8 +924,26 @@
         "id": "T0822",
         "name": "External Remote Services",
         "tactic": "Initial Access",
-        "behaviour": "Valid accounts and remote services provided access to operator and control environments.",
+        "behaviour": "Used the operators' VPN to reach the control network.",
         "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0028"
+        ]
+      },
+      {
+        "id": "T0859",
+        "name": "Valid Accounts",
+        "tactic": "Lateral Movement / Persistence",
+        "behaviour": "Signed in to control computers with staff accounts.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015",
+          "ukraine-power-2016"
+        ],
         "confidence": "high",
         "sourceIds": [
           "mitre-g0034"
@@ -667,192 +953,423 @@
         "id": "T0823",
         "name": "Graphical User Interface",
         "tactic": "Execution",
-        "behaviour": "Attackers operated SCADA/HMI interfaces to issue breaker commands during the 2015 attack.",
-        "scope": "2015 Ukraine campaign",
+        "behaviour": "Worked the operators' screens, by mouse.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
         "confidence": "high",
         "sourceIds": [
-          "mitre-g0034"
-        ]
-      },
-      {
-        "id": "T1695.001",
-        "name": "Block Communications: Serial COM",
-        "tactic": "Inhibit Response Function",
-        "behaviour": "Firmware on serial-to-Ethernet converters was overwritten to sever downstream communications.",
-        "scope": "2015 Ukraine campaign",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g0034"
+          "mitre-c0028",
+          "wired-2016"
         ]
       },
       {
         "id": "T0894",
         "name": "System Binary Proxy Execution",
         "tactic": "Evasion",
-        "behaviour": "A native MicroSCADA utility ran attacker-supplied SCIL commands from an ISO mounted on the hosting hypervisor, achieving process impact without custom ICS malware.",
-        "scope": "October 2022 Ukraine campaign",
-        "confidence": "high",
-        "sourceIds": [
-          "mandiant-microscada-2022"
-        ]
-      },
-      {
-        "id": "T0859",
-        "name": "Valid Accounts",
-        "tactic": "Lateral Movement",
-        "behaviour": "Weak boundaries between enterprise and control identity, including shared domain accounts and flat segmentation, eased the pivot into process networks.",
-        "scope": "Ukraine electric-power campaigns",
-        "confidence": "medium",
-        "sourceIds": [
-          "dragos-crashoverride-2018",
-          "cisa-aa22-110a"
-        ]
-      },
-      {
-        "id": "T0809",
-        "name": "Data Destruction",
-        "tactic": "Inhibit Response Function",
-        "behaviour": "Wipers were deployed after or alongside process impact to obstruct recovery and destroy forensic evidence, including CaddyWiper two days after the October 2022 outage.",
+        "behaviour": "Made the control software's own program run their commands.",
         "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2022-microscada"
+        ],
         "confidence": "high",
         "sourceIds": [
-          "mandiant-microscada-2022",
-          "eset-industroyer2"
+          "mitre-c0034",
+          "mandiant-microscada-2022"
         ]
       },
       {
         "id": "T1692.001",
         "name": "Unauthorized Message: Command Message",
-        "tactic": "Impair Process Control / Evasion",
-        "behaviour": "Protocol-valid commands were issued to electric substation equipment.",
-        "scope": "Ukraine electric-power campaigns",
+        "tactic": "Evasion / Impair Process Control",
+        "behaviour": "Sent equipment real commands that nobody had asked for.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015",
+          "ukraine-power-2016",
+          "ukraine-power-2022-microscada"
+        ],
         "confidence": "high",
         "sourceIds": [
           "mitre-g0034",
-          "eset-industroyer2"
-        ]
-      },
-      {
-        "id": "T0813",
-        "name": "Denial of Control",
-        "tactic": "Impact",
-        "behaviour": "Device and communication sabotage denied operators reliable downstream control.",
-        "scope": "2015 Ukraine campaign",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g0034"
-        ]
-      },
-      {
-        "id": "T0826",
-        "name": "Loss of Availability",
-        "tactic": "Impact",
-        "behaviour": "Breaker operations and destructive actions interrupted electric service and system availability.",
-        "scope": "Ukraine electric-power campaigns",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g0034"
-        ]
-      },
-      {
-        "id": "T0827",
-        "name": "Loss of Control",
-        "tactic": "Impact",
-        "behaviour": "Operators lost remote control and relied on manual restoration procedures.",
-        "scope": "2015 Ukraine campaign",
-        "confidence": "high",
-        "sourceIds": [
-          "mitre-g0034"
+          "eset-industroyer-2017"
         ]
       },
       {
         "id": "T0831",
         "name": "Manipulation of Control",
         "tactic": "Impact",
-        "behaviour": "Breaker states and operational commands were deliberately altered to disrupt the grid.",
-        "scope": "Ukraine electric-power campaigns",
+        "behaviour": "Opened live breakers from afar.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
         "confidence": "high",
         "sourceIds": [
-          "mitre-g0034",
+          "mitre-c0028"
+        ]
+      },
+      {
+        "id": "T1695.001",
+        "name": "Block Communications: Serial COM",
+        "tactic": "Inhibit Response Function",
+        "behaviour": "Overwrote the converters that carry commands to the substations.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0028"
+        ]
+      },
+      {
+        "id": "T0813",
+        "name": "Denial of Control",
+        "tactic": "Impact",
+        "behaviour": "Left operators unable to work their own equipment.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0028"
+        ]
+      },
+      {
+        "id": "T0827",
+        "name": "Loss of Control",
+        "tactic": "Impact",
+        "behaviour": "Forced crews to switch the power back on by hand.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0028"
+        ]
+      },
+      {
+        "id": "T0826",
+        "name": "Loss of Availability",
+        "tactic": "Impact",
+        "behaviour": "Cut the power to homes and businesses.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-c0028"
+        ]
+      },
+      {
+        "id": "T0809",
+        "name": "Data Destruction",
+        "tactic": "Inhibit Response Function",
+        "behaviour": "Wiped control computers, to slow the repair or hide what had run.",
+        "scope": "Sandworm",
+        "seenIn": [
+          "ukraine-power-2016",
+          "industroyer2-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "eset-industroyer-2017",
           "eset-industroyer2"
         ]
       }
     ]
   },
-  "indicatorNotice": "This dossier prioritises durable behaviour over historical campaign infrastructure. Sandworm routinely changes access infrastructure and reuses legitimate services; point-in-time indicators should remain tied to the source campaign and collection date.",
+  "indicatorNotice": "No addresses or hashes are listed. Sandworm changes them often, so they go out of date quickly. The behaviour above lasts longer.",
   "indicators": [],
   "defensivePriorities": [
     {
-      "name": "Separate process control from enterprise identity failure",
-      "description": "Enforce strong segmentation, dedicated OT identities, controlled jump paths and independent operator authentication.",
-      "sourceIds": [
-        "cisa-aa22-110a",
-        "mitre-g0034"
-      ]
-    },
-    {
-      "name": "Detect valid but abnormal control actions",
-      "description": "Baseline breaker operations, engineering changes and IEC-104 command sequences; alert on commands that are technically valid but operationally unexpected.",
-      "sourceIds": [
-        "eset-industroyer2",
-        "mitre-g0034"
-      ]
-    },
-    {
-      "name": "Protect restoration and manual operations",
-      "description": "Maintain offline recovery, tested manual control, independent communications and rehearsed black-start or degraded-mode procedures.",
-      "sourceIds": [
-        "cisa-aa22-110a",
-        "mitre-g0034"
-      ]
-    },
-    {
-      "name": "Hunt perimeter access as pre-attack activity",
-      "description": "Treat exploitation, web shells, OWA credential collection and new remote tools as potential preparation for later destructive tasking.",
-      "sourceIds": [
-        "microsoft-badpilot"
-      ]
-    },
-    {
-      "name": "Instrument the IT-to-OT pivot as the primary chokepoint",
-      "description": "Inventory dual-homed hosts, historians and engineering workstations, separate OT identity from the corporate domain, and alert on any enterprise-originated authentication or file transfer crossing into the control network.",
+      "name": "Watch the crossing point",
+      "description": "List every machine that sits on both the office and control networks. Alert on any sign-in or file copy that goes across.",
+      "links": [
+        {
+          "label": "Engineering workstation compromise",
+          "href": "/observer/?id=attack-engineering-workstation-compromise"
+        }
+      ],
       "sourceIds": [
         "dragos-crashoverride-2018",
-        "cisa-aa22-110a"
+        "mandiant-microscada-2022"
       ]
     },
     {
-      "name": "Alert on native SCADA tooling used outside normal operations",
-      "description": "Baseline execution of vendor utilities on control hosts, and treat unexpected invocation, mounted ISO or removable images on SCADA hypervisors, and out-of-band scripting as high-severity events even when the binary is signed and legitimate.",
+      "name": "Give the control network its own passwords",
+      "description": "Don't let an office account open the control network, and ask for a second factor on every VPN.",
+      "links": [
+        {
+          "label": "VPN account abuse",
+          "href": "/observer/?id=attack-vpn-account-abuse"
+        }
+      ],
+      "sourceIds": [
+        "mitre-c0028",
+        "helpnet-poland"
+      ]
+    },
+    {
+      "name": "Question commands that look normal",
+      "description": "Learn which breakers move, and when. A valid command at the wrong time is the warning.",
+      "links": [
+        {
+          "label": "Unauthorised control commands",
+          "href": "/observer/?id=attack-unauthorised-control-commands-and-safety-system-manipulation"
+        },
+        {
+          "label": "IEC 60870-5-104",
+          "href": "/observer/?id=service-iec-60870-5-104"
+        }
+      ],
+      "sourceIds": [
+        "eset-industroyer2",
+        "mandiant-microscada-2022"
+      ]
+    },
+    {
+      "name": "Alert on control software used oddly",
+      "description": "A disc image mounted on a control server, or its own tools started by a script, should wake somebody up.",
+      "links": [],
       "sourceIds": [
         "mandiant-microscada-2022"
       ]
     },
     {
-      "name": "Harden and monitor the phishing entry path for OT-adjacent staff",
-      "description": "Block or restrict macros in documents from the internet, apply attachment detonation, and prioritise engineers, control-room staff and anyone handling operational documentation for phishing-resistant authentication and targeted awareness.",
+      "name": "Treat a web shell as the start",
+      "description": "For this group, a break-in at the edge can be the first step towards damage months later.",
+      "links": [
+        {
+          "label": "Web shell",
+          "href": "/observer/?id=attack-web-shell"
+        }
+      ],
       "sourceIds": [
-        "mitre-g0034",
-        "doj-sandworm-2020"
+        "microsoft-badpilot"
       ]
     },
     {
-      "name": "Contain coordinated wiper deployment",
-      "description": "Protect domain controllers, software distribution, hypervisors and backups from shared administrative paths and Group Policy abuse.",
+      "name": "Plan for wiped computers",
+      "description": "Protect domain controllers, Group Policy and backups. Practise running the equipment by hand.",
+      "links": [
+        {
+          "label": "Group Policy abuse",
+          "href": "/observer/?id=attack-group-policy-abuse"
+        },
+        {
+          "label": "Wipers",
+          "href": "/observer/?id=attack-wiper-and-destructive-malware"
+        }
+      ],
       "sourceIds": [
-        "eset-industroyer2",
-        "mitre-g0034"
+        "mandiant-microscada-2022",
+        "powermag-2016"
       ]
     }
   ],
   "sources": [
     {
-      "id": "certpl-2026",
-      "publisher": "CERT Polska",
-      "title": "Energy Sector Incident Report, 29 December 2025",
-      "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/",
-      "published": "2026-01-30",
-      "type": "national CERT report"
+      "id": "powermag-2016",
+      "publisher": "POWER magazine",
+      "title": "U.S. Cybersecurity Super Team Reveals How Attackers Prompted Ukraine Blackouts",
+      "url": "https://www.powermag.com/u-s-cybersecurity-super-team-reveals-how-attackers-caused-ukraine-blackouts/",
+      "published": "2016-02-29",
+      "type": "News report"
+    },
+    {
+      "id": "wired-2016",
+      "publisher": "WIRED",
+      "title": "Inside the Cunning, Unprecedented Hack of Ukraine's Power Grid",
+      "url": "https://www.wired.com/2016/03/inside-cunning-unprecedented-hack-ukraines-power-grid/",
+      "published": "2016-03-03",
+      "type": "News report"
+    },
+    {
+      "id": "mitre-g0034",
+      "publisher": "MITRE ATT&CK",
+      "title": "Sandworm Team (G0034)",
+      "url": "https://attack.mitre.org/groups/G0034/",
+      "published": "2017-05-31",
+      "updated": "2026-07-31",
+      "type": "knowledge base"
+    },
+    {
+      "id": "eset-industroyer-2017",
+      "publisher": "ESET Research",
+      "title": "Industroyer: Biggest threat to industrial control systems since Stuxnet",
+      "url": "https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/",
+      "published": "2017-06-12",
+      "type": "Technical analysis"
+    },
+    {
+      "id": "eset-industroyer-whitepaper",
+      "publisher": "ESET Research",
+      "title": "Win32/Industroyer: A new threat for industrial control systems",
+      "url": "https://www.welivesecurity.com/wp-content/uploads/2017/06/Win32_Industroyer.pdf",
+      "published": "2017-06-12",
+      "type": "incident and malware research"
+    },
+    {
+      "id": "eset-telebots-2017",
+      "publisher": "ESET Research",
+      "title": "TeleBots are back: supply-chain attacks against Ukraine",
+      "url": "https://www.welivesecurity.com/2017/06/30/telebots-back-supply-chain-attacks-against-ukraine/",
+      "published": "2017-06-30",
+      "type": "Technical analysis"
+    },
+    {
+      "id": "maersk-2017",
+      "publisher": "BankInfoSecurity",
+      "title": "Maersk Previews NotPetya Impact: At Least $200 Million",
+      "url": "https://www.bankinfosecurity.com/maersk-previews-notpetya-impact-up-to-300-million-a-10203",
+      "published": "2017-08-17",
+      "type": "News report"
+    },
+    {
+      "id": "dragos-crashoverride-2018",
+      "publisher": "Joe Slowik, Dragos (VB2018)",
+      "title": "Anatomy of an Attack: Detecting and Defeating CRASHOVERRIDE",
+      "url": "https://www.virusbulletin.com/uploads/pdf/magazine/2018/VB2018-Slowik.pdf",
+      "published": "2018-10-04",
+      "type": "incident analysis"
+    },
+    {
+      "id": "eset-exaramel-2018",
+      "publisher": "ESET Research",
+      "title": "New TeleBots backdoor: First evidence linking Industroyer to NotPetya",
+      "url": "https://www.welivesecurity.com/2018/10/11/new-telebots-backdoor-linking-industroyer-notpetya/",
+      "published": "2018-10-11",
+      "type": "threat research"
+    },
+    {
+      "id": "mitre-olympic-destroyer",
+      "publisher": "MITRE ATT&CK",
+      "title": "Olympic Destroyer (S0365)",
+      "url": "https://attack.mitre.org/software/S0365/",
+      "published": "2019-03-25",
+      "updated": "2025-04-25",
+      "type": "Knowledge base"
+    },
+    {
+      "id": "mitre-notpetya",
+      "publisher": "MITRE ATT&CK",
+      "title": "NotPetya (S0368)",
+      "url": "https://attack.mitre.org/software/S0368/",
+      "published": "2019-03-26",
+      "updated": "2025-04-16",
+      "type": "Knowledge base"
+    },
+    {
+      "id": "doj-sandworm-2020",
+      "publisher": "U.S. Department of Justice",
+      "title": "Six Russian GRU Officers Charged in Connection with Destructive Malware",
+      "url": "https://www.justice.gov/usao-wdpa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware",
+      "published": "2020-10-19",
+      "type": "government attribution"
+    },
+    {
+      "id": "uk-gru-2020",
+      "publisher": "UK government",
+      "title": "UK exposes series of Russian cyber attacks against Olympic and Paralympic Games",
+      "url": "https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games",
+      "published": "2020-10-19",
+      "type": "Government attribution"
+    },
+    {
+      "id": "dragos-kamacite-blog",
+      "publisher": "Dragos",
+      "title": "New ICS Threat Activity Group: KAMACITE",
+      "url": "https://www.dragos.com/blog/new-ics-threat-activity-group-kamacite/",
+      "published": "2021-02-25",
+      "type": "Threat research"
+    },
+    {
+      "id": "certua-4435",
+      "publisher": "CERT-UA",
+      "title": "Cyberattack of Sandworm group on Ukrainian energy facilities (CERT-UA#4435)",
+      "url": "https://cert.gov.ua/article/39518",
+      "published": "2022-04-12",
+      "type": "national CERT advisory"
+    },
+    {
+      "id": "eset-industroyer2",
+      "publisher": "ESET Research",
+      "title": "Industroyer2: Industroyer reloaded",
+      "url": "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/",
+      "published": "2022-04-12",
+      "type": "incident and malware research"
+    },
+    {
+      "id": "mitre-c0028",
+      "publisher": "MITRE ATT&CK",
+      "title": "2015 Ukraine Electric Power Attack (C0028)",
+      "url": "https://attack.mitre.org/campaigns/C0028/",
+      "published": "2023-09-27",
+      "updated": "2026-08-04",
+      "type": "Knowledge base"
+    },
+    {
+      "id": "mandiant-microscada-2022",
+      "publisher": "Mandiant / Google Cloud",
+      "title": "Sandworm Disrupts Power in Ukraine Using a Novel Attack Against Operational Technology",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/sandworm-disrupts-power-ukraine-operational-technology",
+      "published": "2023-11-09",
+      "type": "incident response report"
+    },
+    {
+      "id": "pravda-kyivstar",
+      "publisher": "Ukrainska Pravda",
+      "title": "Kyivstar mobile operator restores 100% of services",
+      "url": "https://www.pravda.com.ua/eng/news/2023/12/20/7433886/",
+      "published": "2023-12-20",
+      "type": "News report"
+    },
+    {
+      "id": "cyberscoop-kyivstar",
+      "publisher": "CyberScoop",
+      "title": "Russian hackers reportedly breached telecom network months before attack",
+      "url": "https://cyberscoop.com/russia-ukraine-kyivstar-vitiuk/",
+      "published": "2024-01-04",
+      "type": "News report"
+    },
+    {
+      "id": "infosecurity-kyivstar",
+      "publisher": "Infosecurity Magazine",
+      "title": "Ukraine Blames Russian Sandworm Hackers for Kyivstar Attack",
+      "url": "https://www.infosecurity-magazine.com/news/ukraine-russian-sandworm-kyivstar/",
+      "published": "2024-01-04",
+      "type": "News report"
+    },
+    {
+      "id": "mitre-c0034",
+      "publisher": "MITRE ATT&CK",
+      "title": "2022 Ukraine Electric Power Attack (C0034)",
+      "url": "https://attack.mitre.org/campaigns/C0034/",
+      "published": "2024-03-27",
+      "updated": "2026-07-31",
+      "type": "Knowledge base"
+    },
+    {
+      "id": "mandiant-apt44",
+      "publisher": "Google Threat Intelligence Group",
+      "title": "Unearthing APT44: Russia's Notorious Cyber Sabotage Unit Sandworm",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt44-unearthing-sandworm",
+      "published": "2024-04-17",
+      "type": "threat research"
+    },
+    {
+      "id": "microsoft-badpilot",
+      "publisher": "Microsoft Threat Intelligence",
+      "title": "The BadPilot campaign: Seashell Blizzard subgroup conducts multiyear global access operation",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/02/12/the-badpilot-campaign-seashell-blizzard-subgroup-conducts-multiyear-global-access-operation/",
+      "published": "2025-02-12",
+      "type": "threat research"
     },
     {
       "id": "eset-poland-2026",
@@ -872,93 +1389,36 @@
       "type": "incident analysis"
     },
     {
-      "id": "mitre-g0034",
-      "publisher": "MITRE ATT&CK",
-      "title": "Sandworm Team, Group G0034",
-      "url": "https://attack.mitre.org/groups/G0034/",
-      "published": "2017-05-31",
-      "updated": "2024-12-04",
-      "type": "knowledge base"
+      "id": "certpl-2026",
+      "publisher": "CERT Polska",
+      "title": "Energy Sector Incident Report, 29 December 2025",
+      "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/",
+      "published": "2026-01-30",
+      "type": "national CERT report"
     },
     {
-      "id": "doj-sandworm-2020",
-      "publisher": "U.S. Department of Justice",
-      "title": "Six Russian GRU Officers Charged in Connection with Destructive Malware",
-      "url": "https://www.justice.gov/usao-wdpa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware",
-      "published": "2020-10-19",
-      "type": "government attribution"
+      "id": "helpnet-poland",
+      "publisher": "Help Net Security",
+      "title": "Poland's energy control systems were breached through exposed VPN access",
+      "url": "https://www.helpnetsecurity.com/2026/02/06/poland-cyberattacks-energy-sector-industrial-organizations/",
+      "published": "2026-02-06",
+      "type": "News report"
     },
     {
-      "id": "cisa-aa22-110a",
-      "publisher": "CISA and partner agencies",
-      "title": "Russian State-Sponsored and Criminal Cyber Threats to Critical Infrastructure",
-      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-110a",
-      "published": "2022-04-20",
-      "type": "government advisory"
+      "id": "certpl-2026-followup",
+      "publisher": "CERT Polska",
+      "title": "Follow-Up Report of the December 2025 Energy Sector Incident",
+      "url": "https://cert.pl/en/posts/2026/08/incident-follow-up-report-energy-sector-2025/",
+      "published": "2026-08-08",
+      "type": "Incident report"
     },
     {
-      "id": "eset-industroyer2",
-      "publisher": "ESET Research",
-      "title": "Industroyer2: Industroyer reloaded",
-      "url": "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/",
-      "published": "2022-04-12",
-      "type": "incident and malware research"
-    },
-    {
-      "id": "mandiant-apt44",
-      "publisher": "Google Threat Intelligence Group",
-      "title": "Unearthing APT44: Russia's Notorious Cyber Sabotage Unit Sandworm",
-      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt44-unearthing-sandworm",
-      "published": "2024-04-17",
-      "type": "threat research"
-    },
-    {
-      "id": "microsoft-badpilot",
-      "publisher": "Microsoft Threat Intelligence",
-      "title": "The BadPilot campaign: Seashell Blizzard subgroup conducts multiyear global access operation",
-      "url": "https://www.microsoft.com/en-us/security/blog/2025/02/12/the-badpilot-campaign-seashell-blizzard-subgroup-conducts-multiyear-global-access-operation/",
-      "published": "2025-02-12",
-      "type": "threat research"
-    },
-    {
-      "id": "eset-industroyer-whitepaper",
-      "publisher": "ESET Research",
-      "title": "Win32/Industroyer: A new threat for industrial control systems",
-      "url": "https://www.welivesecurity.com/wp-content/uploads/2017/06/Win32_Industroyer.pdf",
-      "published": "2017-06-12",
-      "type": "incident and malware research"
-    },
-    {
-      "id": "eset-exaramel-2018",
-      "publisher": "ESET Research",
-      "title": "New TeleBots backdoor: First evidence linking Industroyer to NotPetya",
-      "url": "https://www.welivesecurity.com/2018/10/11/new-telebots-backdoor-linking-industroyer-notpetya/",
-      "published": "2018-10-11",
-      "type": "threat research"
-    },
-    {
-      "id": "dragos-crashoverride-2018",
-      "publisher": "Joe Slowik, Dragos (VB2018)",
-      "title": "Anatomy of an Attack: Detecting and Defeating CRASHOVERRIDE",
-      "url": "https://www.virusbulletin.com/uploads/pdf/magazine/2018/VB2018-Slowik.pdf",
-      "published": "2018-10-04",
-      "type": "incident analysis"
-    },
-    {
-      "id": "certua-4435",
-      "publisher": "CERT-UA",
-      "title": "Cyberattack of Sandworm group on Ukrainian energy facilities (CERT-UA#4435)",
-      "url": "https://cert.gov.ua/article/39518",
-      "published": "2022-04-12",
-      "type": "national CERT advisory"
-    },
-    {
-      "id": "mandiant-microscada-2022",
-      "publisher": "Mandiant / Google Cloud",
-      "title": "Sandworm Disrupts Power in Ukraine Using a Novel Attack Against Operational Technology",
-      "url": "https://cloud.google.com/blog/topics/threat-intelligence/sandworm-disrupts-power-ukraine-operational-technology",
-      "published": "2023-11-09",
-      "type": "incident response report"
+      "id": "record-recruiters-2026",
+      "publisher": "The Record",
+      "title": "Russian military hackers pose as recruiters to target Ukrainian IT workers",
+      "url": "https://therecord.media/russian-military-hackers-pose-as-recruiters-ukraine-it-workers",
+      "published": "2026-08-10",
+      "type": "News report"
     }
   ],
   "url": "/threat-actors/sandworm-team/",

@@ -46,6 +46,7 @@
               "provider": { "type": "string", "minLength": 1 },
               "name": { "type": "string", "minLength": 1 },
               "externalId": { "type": "string" },
+              "page": { "type": "string", "pattern": "^/threat-actors/[a-z0-9-]+/$" },
               "relationship": { "$ref": "#/$defs/relationship" },
               "confidence": { "$ref": "#/$defs/confidence" }
             }
@@ -63,7 +64,7 @@
         "technologies": { "$ref": "#/$defs/claimArray" }
       }
     },
-    "campaigns": { "$ref": "#/$defs/claimArray" },
+    "campaigns": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/event" } },
     "capabilities": { "$ref": "#/$defs/claimArray" },
     "malware": { "$ref": "#/$defs/claimArray" },
     "ttps": {
@@ -146,6 +147,39 @@
       "type": "object",
       "required": ["sourceIds"],
       "properties": { "sourceIds": { "$ref": "#/$defs/sourceIds" } }
+    },
+    "stop": {
+      "type": "object",
+      "required": ["state", "text"],
+      "properties": {
+        "state": { "type": "string", "enum": ["reached", "wiped", "stopped", "unknown", "none"] },
+        "text": { "type": "string", "minLength": 1 },
+        "scene": { "type": "string" }
+      }
+    },
+    "event": {
+      "allOf": [
+        { "$ref": "#/$defs/sourcedClaim" },
+        {
+          "type": "object",
+          "required": ["id", "name", "short", "period", "when", "scope", "summary", "route", "outcome", "impact", "confidence"],
+          "properties": {
+            "short": { "type": "string", "minLength": 1 },
+            "when": {
+              "type": "object",
+              "required": ["from"],
+              "properties": { "from": { "$ref": "#/$defs/date" }, "to": { "$ref": "#/$defs/date" } }
+            },
+            "route": {
+              "type": "object",
+              "required": ["in", "office", "control"],
+              "properties": { "in": { "$ref": "#/$defs/stop" }, "office": { "$ref": "#/$defs/stop" }, "control": { "$ref": "#/$defs/stop" } }
+            },
+            "outcome": { "type": "string" },
+            "confidence": { "$ref": "#/$defs/confidence" }
+          }
+        }
+      ]
     },
     "claimArray": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourcedClaim" } }
   }

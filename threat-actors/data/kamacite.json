@@ -3,40 +3,30 @@
   "id": "actor-kamacite",
   "slug": "kamacite",
   "name": "KAMACITE",
-  "summary": "A Dragos-designated access-development group that penetrates industrial organisations, steals and replays credentials, and enables follow-on ICS operations by teams such as ELECTRUM.",
+  "summary": "KAMACITE breaks in, then hands over to a team that does the damage. It opened the way for the power cuts in Ukraine in 2015 and 2016. In 2025 it was studying the United States. It overlaps with Sandworm.",
   "distribution": "TLP:CLEAR",
   "status": "active",
-  "actorType": "State-aligned OT access group",
-  "primaryFocus": "Initial access, credential capture and handoff into industrial environments",
-  "lastReviewed": "2026-07-16",
+  "actorType": "Russian break-in team, tracked by Dragos",
+  "primaryFocus": "Getting into energy companies for others to attack",
+  "lastReviewed": "2026-12-27",
   "overallConfidence": "high",
   "stateAffiliation": {
     "state": "Russia",
-    "assessment": "KAMACITE is a Dragos behavioural cluster with overlap to Sandworm activity and an operational relationship with ELECTRUM; political attribution is inherited from those overlaps rather than asserted by Dragos for the name alone.",
+    "assessment": "Dragos doesn't say which country is behind a group. The link to Russia comes from Sandworm, a unit of Russian military intelligence, the GRU.",
     "confidence": "high",
     "sourceIds": [
       "dragos-kamacite",
-      "dragos-kamacite-blog",
       "mitre-sandworm"
     ]
   },
   "observedSince": [
     {
-      "label": "KAMACITE activity cluster",
+      "label": "Active since",
       "value": "2014",
-      "qualification": "Dragos describes related behaviour targeting industrial organisations since at least 2014.",
+      "qualification": "Dragos has the group active since at least 2014.",
       "sourceIds": [
         "dragos-kamacite",
         "dragos-kamacite-blog"
-      ]
-    },
-    {
-      "label": "Current expansion",
-      "value": "2025",
-      "qualification": "Dragos reports renewed European and U.S. activity and systematic mapping of exposed U.S. industrial devices during 2025.",
-      "sourceIds": [
-        "dragos-2026-yir",
-        "dragos-electric-grid-2026"
       ]
     }
   ],
@@ -46,23 +36,10 @@
       "name": "KAMACITE",
       "externalId": "",
       "relationship": "canonical",
-      "description": "The access-development and Stage 1/early Stage 2 activity cluster profiled here.",
+      "description": "The name used on this page.",
       "confidence": "high",
       "sourceIds": [
-        "dragos-kamacite",
-        "dragos-kamacite-blog"
-      ]
-    },
-    {
-      "provider": "Dragos",
-      "name": "ELECTRUM",
-      "externalId": "",
-      "relationship": "associated",
-      "description": "A follow-on team that has received KAMACITE-enabled access and executed ICS-specific operations.",
-      "confidence": "high",
-      "sourceIds": [
-        "dragos-kamacite-blog",
-        "dragos-ukraine-lessons-2025"
+        "dragos-kamacite"
       ]
     },
     {
@@ -70,48 +47,53 @@
       "name": "Sandworm Team",
       "externalId": "G0034",
       "relationship": "overlap",
-      "description": "The broader public cluster with which Dragos reports KAMACITE activity overlaps.",
+      "description": "The larger group. Dragos splits it in two: KAMACITE gets in, and ELECTRUM does the damage.",
       "confidence": "high",
       "sourceIds": [
+        "mitre-sandworm",
         "dragos-kamacite",
-        "mitre-sandworm"
-      ]
-    },
-    {
-      "provider": "Microsoft",
-      "name": "Seashell Blizzard",
-      "externalId": "",
-      "relationship": "associated",
-      "description": "A provider designation recorded by MITRE for the broader Sandworm cluster, not a direct KAMACITE alias.",
-      "confidence": "medium",
-      "sourceIds": [
-        "mitre-sandworm"
-      ]
+        "dragos-2025-yir"
+      ],
+      "page": "/threat-actors/sandworm-team/"
     }
   ],
   "assessment": [
     {
-      "text": "KAMACITE specialises in gaining and maintaining access, capturing credentials and positioning follow-on teams. Dragos distinguishes this role from the teams that execute the final ICS-specific disruptive action.",
+      "text": "KAMACITE hasn't cut the power itself. Dragos says others gave the final orders in 2015 and 2016, after KAMACITE had got them in.",
       "confidence": "high",
       "sourceIds": [
-        "dragos-kamacite",
+        "dragos-kamacite-blog",
+        "dragos-kamacite"
+      ]
+    },
+    {
+      "text": "Nobody has said who took over in 2015. Dragos names ELECTRUM for 2016, but only calls the 2015 team unknown.",
+      "confidence": "high",
+      "sourceIds": [
         "dragos-kamacite-blog"
       ]
     },
     {
-      "text": "The group's enduring tradecraft combines malicious attachments, credential replay, compromised third-party infrastructure, custom implants, criminal malware and native administrative tools.",
-      "confidence": "high",
+      "text": "Most of this page rests on Dragos, which rarely publishes the details. For the attacks since 2019 it hasn't named a victim.",
+      "confidence": "medium",
       "sourceIds": [
         "dragos-kamacite-blog",
-        "dragos-2025-yir"
+        "dragos-2025-yir",
+        "dragos-press-2026"
       ]
     },
     {
-      "text": "In 2025, KAMACITE moved beyond generic perimeter reconnaissance to sequential scanning of HMIs, drives, meters and cellular gateways, behaviour Dragos assesses as mapping control loops across U.S. infrastructure.",
-      "confidence": "high",
+      "text": "A campaign against German power companies in 2017 looks like KAMACITE's work, but little is known about it, so it isn't on the timeline.",
+      "confidence": "low",
       "sourceIds": [
-        "dragos-2026-yir",
-        "dragos-electric-grid-2026"
+        "dragos-kamacite-blog"
+      ]
+    },
+    {
+      "text": "The partnership still works. Dragos says KAMACITE makes ELECTRUM's operations possible, and blames ELECTRUM for the attack on Poland's energy sites in December 2025.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-press-2026"
       ]
     }
   ],
@@ -120,12 +102,11 @@
       {
         "name": "Ukraine",
         "sourceIds": [
-          "dragos-kamacite",
-          "dragos-kamacite-blog"
+          "dragos-kamacite"
         ]
       },
       {
-        "name": "Eastern and Western Europe",
+        "name": "Europe",
         "sourceIds": [
           "dragos-kamacite",
           "dragos-2025-yir"
@@ -134,21 +115,20 @@
       {
         "name": "United States",
         "sourceIds": [
-          "dragos-kamacite-blog",
+          "dragos-kamacite",
           "dragos-electric-grid-2026"
         ]
       }
     ],
     "sectors": [
       {
-        "name": "Electric utilities",
+        "name": "Power companies",
         "sourceIds": [
-          "dragos-kamacite-blog",
-          "dragos-ukraine-lessons-2025"
+          "dragos-kamacite-blog"
         ]
       },
       {
-        "name": "Oil and natural gas",
+        "name": "Oil and gas",
         "sourceIds": [
           "dragos-kamacite-blog",
           "dragos-2025-yir"
@@ -159,44 +139,92 @@
         "sourceIds": [
           "dragos-kamacite-blog"
         ]
-      },
-      {
-        "name": "Defence industrial base",
-        "sourceIds": [
-          "dragos-2026-yir"
-        ]
       }
     ],
     "technologies": [
       {
-        "name": "Enterprise email and remote-access services",
+        "name": "Operator screens facing the internet",
         "sourceIds": [
-          "dragos-kamacite-blog"
+          "infosecurity-blackenergy",
+          "dragos-electric-grid-2026"
         ]
       },
       {
-        "name": "SOHO routers and compromised third-party servers",
-        "sourceIds": [
-          "dragos-kamacite",
-          "dragos-kamacite-blog"
-        ]
-      },
-      {
-        "name": "HMIs, variable frequency drives, meters and cellular gateways",
+        "name": "Motor drives, meters and mobile gateways",
         "sourceIds": [
           "dragos-electric-grid-2026"
+        ]
+      },
+      {
+        "name": "Remote access for staff",
+        "sourceIds": [
+          "dragos-kamacite-blog"
         ]
       }
     ]
   },
   "campaigns": [
     {
+      "id": "blackenergy-2014",
+      "name": "Malware on the operators' screens",
+      "short": "BlackEnergy 2",
+      "period": "Found October 2014",
+      "when": {
+        "from": "2014-10-28"
+      },
+      "scope": "KAMACITE, says Dragos. The US linked it to Sandworm's servers",
+      "summary": "US officials found malware on the screens that operators use to run machinery. Some of it had been there for up to three years.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Screens that could be reached from the internet: Siemens WinCC, GE Cimplicity and Advantech WebAccess.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. The screens faced the internet."
+        },
+        "control": {
+          "state": "reached",
+          "text": "The malware sat on the screens. Officials saw no attempt to change anything.",
+          "scene": "screens"
+        }
+      },
+      "outcome": "world",
+      "impact": "Companies in the US and Europe were infected. No damage was found.",
+      "confidence": "high",
+      "sourceIds": [
+        "infosecurity-blackenergy",
+        "dragos-kamacite-blog"
+      ]
+    },
+    {
       "id": "kamacite-ukraine-power-access",
-      "name": "Ukraine power access development",
-      "period": "2014 - 2016",
-      "scope": "KAMACITE enabling activity",
-      "summary": "Phishing, BLACKENERGY-family malware, credential theft and network penetration established access that supported the 2015 and 2016 Ukraine electric-power operations.",
-      "impact": "KAMACITE facilitated conditions for physical disruption while Dragos attributes at least the 2016 ICS execution to ELECTRUM.",
+      "name": "Opening the door for the first blackout",
+      "short": "Ukraine blackout",
+      "period": "23 December 2015",
+      "when": {
+        "from": "2015-12-23"
+      },
+      "scope": "KAMACITE got in. Another team, never named, cut the power",
+      "summary": "KAMACITE broke into electricity companies in Ukraine and got as far as the controls. Then somebody else took over.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Emails with BlackEnergy 3 attached.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They mapped the network, and probably copied passwords as they went."
+        },
+        "control": {
+          "state": "reached",
+          "text": "Once inside the control network they handed over. The next team opened the breakers."
+        }
+      },
+      "outcome": "dark",
+      "impact": "About 225,000 people lost power.",
       "confidence": "high",
       "sourceIds": [
         "dragos-kamacite-blog",
@@ -204,108 +232,268 @@
       ]
     },
     {
-      "id": "kamacite-us-energy-access",
-      "name": "U.S. energy intrusion activity",
-      "period": "2019 - 2020",
-      "scope": "KAMACITE",
-      "summary": "Persistent intrusion attempts against U.S. energy companies used compromised infrastructure, credential capture and replay.",
-      "impact": "Access into industrial organisations created options for later operational handoff even where no public disruptive event followed.",
+      "id": "kamacite-kyiv-2016",
+      "name": "The same again in Kyiv",
+      "short": "Kyiv blackout",
+      "period": "17 December 2016",
+      "when": {
+        "from": "2016-12-17"
+      },
+      "scope": "KAMACITE got in. ELECTRUM cut the power",
+      "summary": "A year later they opened the way for ELECTRUM, which brought malware that could work the breakers by itself.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not confirmed.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They probably copied passwords and moved around with Windows' own tools."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They handed over to ELECTRUM here, which ran CrashOverride, also called Industroyer."
+        }
+      },
+      "outcome": "dark",
+      "impact": "Part of Kyiv went dark.",
       "confidence": "high",
       "sourceIds": [
         "dragos-kamacite-blog"
       ]
     },
     {
-      "id": "kamacite-gie-lures-2024",
-      "name": "European oil and gas conference lures",
-      "period": "2024",
+      "id": "kamacite-us-energy-access",
+      "name": "Trying the door at US energy companies",
+      "short": "US energy",
+      "period": "2019 to 2020",
+      "when": {
+        "from": "2019-06-01",
+        "to": "2020-12-31"
+      },
       "scope": "KAMACITE",
-      "summary": "Spearphishing themed around the Gas Infrastructure Europe conference delivered commodity and custom malware against European oil and natural gas organisations.",
-      "impact": "Credential theft and endpoint access increased supply-chain and IT-to-OT pivot risk.",
-      "confidence": "high",
+      "summary": "A long campaign against several American energy companies, possibly including electricity suppliers.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Stolen passwords, used on the companies' real remote access.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Not said."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "lit",
+      "impact": "No disruption followed. Dragos hasn't named the companies.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-kamacite-blog"
+      ]
+    },
+    {
+      "id": "kamacite-dcrat-2023",
+      "name": "A ready-made tool in Ukraine",
+      "short": "DCRat",
+      "period": "June and July 2023",
+      "when": {
+        "from": "2023-06-01",
+        "to": "2023-07-15"
+      },
+      "scope": "KAMACITE",
+      "summary": "They used Dark Crystal, a remote control tool that they hadn't written themselves, against organisations in Ukraine.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Dark Crystal lets them work a computer from far away."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "unknown",
+      "impact": "Dragos hasn't said who was hit, or what came of it.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-2025-yir"
+      ]
+    },
+    {
+      "id": "kamacite-gie-lures-2024",
+      "name": "Invitations to a gas conference",
+      "short": "Gas conference",
+      "period": "October and November 2024",
+      "when": {
+        "from": "2024-10-01",
+        "to": "2024-11-30"
+      },
+      "scope": "KAMACITE",
+      "summary": "They wrote to European oil and gas companies about a real event, the Gas Infrastructure Europe conference.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Emails that looked like they were about the conference.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Rented malware and at least three programs of their own. Nobody has said how many people opened them."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "unknown",
+      "impact": "Dragos hasn't said whether it worked.",
+      "confidence": "medium",
       "sourceIds": [
         "dragos-2025-yir"
       ]
     },
     {
       "id": "kamacite-control-loop-mapping-2025",
-      "name": "U.S. control-loop mapping",
-      "period": "2025",
+      "name": "Learning how American sites work",
+      "short": "US mapping",
+      "period": "March to July 2025",
+      "when": {
+        "from": "2025-03-01",
+        "to": "2025-07-31"
+      },
       "scope": "KAMACITE",
-      "summary": "Dragos observed four months of sequential scanning across exposed HMIs, variable frequency drives, meters and cellular gateways in U.S. infrastructure.",
-      "impact": "The sequence could reveal process relationships and operational dependencies useful for later disruption.",
-      "confidence": "high",
+      "summary": "For four months they scanned industrial devices that faced the internet, one kind after another.",
+      "route": {
+        "in": {
+          "state": "none",
+          "text": "No break-in reported.",
+          "scene": "exposed"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not the target."
+        },
+        "control": {
+          "state": "none",
+          "text": "No changes reported."
+        }
+      },
+      "outcome": "mapped",
+      "impact": "They looked at screens, motor drives, meters and mobile gateways in turn. Together, those show how a whole process is run.",
+      "confidence": "medium",
       "sourceIds": [
-        "dragos-2026-yir",
-        "dragos-electric-grid-2026"
+        "dragos-electric-grid-2026",
+        "dragos-press-2026"
       ]
     }
   ],
   "capabilities": [
     {
-      "name": "Phish and replay captured credentials",
-      "description": "Use malicious attachments and legitimate external services to gain access, then reuse captured credentials for remote entry and movement.",
+      "name": "They hand over",
+      "description": "They get in and stay in. A different team, such as ELECTRUM, does the damage.",
       "scope": "KAMACITE",
       "confidence": "high",
       "sourceIds": [
-        "dragos-kamacite",
         "dragos-kamacite-blog"
       ]
     },
     {
-      "name": "Develop and modify malware",
-      "description": "Deploy custom implants and adapt criminal malware while blending them with native tools and administration frameworks.",
+      "name": "They sign in with real passwords",
+      "description": "They steal passwords, then use them on the company's own remote access. Dragos says they rely on this more than they used to.",
+      "scope": "KAMACITE",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-kamacite-blog"
+      ]
+    },
+    {
+      "name": "They borrow other people's servers",
+      "description": "They work from servers and Tor nodes that belong to somebody else, and rarely use a web address of their own.",
+      "scope": "KAMACITE",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-kamacite-blog"
+      ]
+    },
+    {
+      "name": "They mix their own malware with rented",
+      "description": "Some tools they write. Others come from criminals, and they change them to suit.",
       "scope": "KAMACITE",
       "confidence": "high",
       "sourceIds": [
         "dragos-kamacite",
         "dragos-2025-yir"
-      ]
-    },
-    {
-      "name": "Enable follow-on ICS operators",
-      "description": "Maintain access and transfer operational control to teams such as ELECTRUM for ICS-specific effects.",
-      "scope": "KAMACITE-to-ELECTRUM handoff",
-      "confidence": "high",
-      "sourceIds": [
-        "dragos-kamacite-blog",
-        "dragos-ukraine-lessons-2025"
-      ]
-    },
-    {
-      "name": "Map exposed control-loop components",
-      "description": "Scan industrial device classes in deliberate sequence to understand process relationships.",
-      "scope": "KAMACITE",
-      "confidence": "high",
-      "sourceIds": [
-        "dragos-electric-grid-2026"
       ]
     }
   ],
   "malware": [
     {
-      "name": "BLACKENERGY2 / BLACKENERGY3 / GREYENERGY",
-      "description": "Historical malware families associated with access, credential collection and network penetration supporting Ukraine power operations.",
+      "name": "BlackEnergy 2 and 3",
+      "description": "Malware that began with criminals. Version 2 had add-ons for industrial screens, and version 3 got them into Ukraine's power companies.",
+      "scope": "KAMACITE",
+      "seenIn": [
+        "blackenergy-2014",
+        "kamacite-ukraine-power-access"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-kamacite-blog",
+        "infosecurity-blackenergy"
+      ]
+    },
+    {
+      "name": "GreyEnergy",
+      "description": "A back door thought to have replaced BlackEnergy.",
       "scope": "KAMACITE",
       "confidence": "high",
+      "sourceIds": [
+        "dragos-kamacite-blog",
+        "mitre-greyenergy"
+      ]
+    },
+    {
+      "name": "Mimikatz",
+      "description": "A free tool that copies passwords out of Windows. Dragos has moderate confidence that they use it.",
+      "scope": "KAMACITE",
+      "seenIn": [
+        "kamacite-ukraine-power-access",
+        "kamacite-kyiv-2016"
+      ],
+      "confidence": "medium",
       "sourceIds": [
         "dragos-kamacite-blog"
       ]
     },
     {
-      "name": "Kapeka",
-      "description": "A backdoor used in 2024 activity against European oil and natural gas organisations.",
+      "name": "Dark Crystal (DCRat)",
+      "description": "A ready-made tool for controlling a computer from afar.",
       "scope": "KAMACITE",
-      "confidence": "high",
+      "seenIn": [
+        "kamacite-dcrat-2023"
+      ],
+      "confidence": "medium",
       "sourceIds": [
         "dragos-2025-yir"
       ]
     },
     {
-      "name": "LummaStealer and custom Windows implants",
-      "description": "Rented commodity infrastructure and custom payloads used in conference-themed access campaigns.",
+      "name": "The 2024 set",
+      "description": "At least three Windows programs of their own, sent alongside rented malware. Dragos hasn't named them.",
       "scope": "KAMACITE",
-      "confidence": "high",
+      "seenIn": [
+        "kamacite-gie-lures-2024"
+      ],
+      "confidence": "medium",
       "sourceIds": [
         "dragos-2025-yir"
       ]
@@ -317,20 +505,39 @@
         "id": "T1566.001",
         "name": "Phishing: Spearphishing Attachment",
         "tactic": "Initial Access",
-        "behaviour": "Malicious attachments and conference-themed lures delivered custom and commodity malware.",
+        "behaviour": "Sent emails with malware attached.",
         "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-ukraine-power-access"
+        ],
         "confidence": "high",
         "sourceIds": [
-          "dragos-kamacite-blog",
-          "dragos-2025-yir"
+          "dragos-kamacite-blog"
         ]
       },
       {
         "id": "T1078",
         "name": "Valid Accounts",
         "tactic": "Initial Access / Persistence / Privilege Escalation / Stealth",
-        "behaviour": "Captured credentials were replayed through legitimate external services and remote access paths.",
+        "behaviour": "Signed in with stolen passwords.",
         "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-us-energy-access"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "dragos-kamacite-blog"
+        ]
+      },
+      {
+        "id": "T1133",
+        "name": "External Remote Services",
+        "tactic": "Initial Access / Persistence",
+        "behaviour": "Got in through the company's own remote access.",
+        "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-us-energy-access"
+        ],
         "confidence": "high",
         "sourceIds": [
           "dragos-kamacite-blog"
@@ -340,8 +547,12 @@
         "id": "T1003",
         "name": "OS Credential Dumping",
         "tactic": "Credential Access",
-        "behaviour": "Dragos assesses with moderate confidence that KAMACITE uses tools such as Mimikatz to capture credentials.",
+        "behaviour": "Copied passwords out of Windows, probably with Mimikatz.",
         "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-ukraine-power-access",
+          "kamacite-kyiv-2016"
+        ],
         "confidence": "medium",
         "sourceIds": [
           "dragos-kamacite-blog"
@@ -351,21 +562,109 @@
         "id": "T1021.002",
         "name": "Remote Services: SMB/Windows Admin Shares",
         "tactic": "Lateral Movement",
-        "behaviour": "Administrative frameworks such as PsExec supported remote execution and movement.",
+        "behaviour": "Moved between computers with admin tools such as PsExec.",
         "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-ukraine-power-access",
+          "kamacite-kyiv-2016"
+        ],
         "confidence": "medium",
         "sourceIds": [
           "dragos-kamacite-blog"
+        ]
+      },
+      {
+        "id": "T1584.004",
+        "name": "Compromise Infrastructure: Server",
+        "tactic": "Resource Development",
+        "behaviour": "Worked from servers they had broken into.",
+        "scope": "KAMACITE",
+        "confidence": "high",
+        "sourceIds": [
+          "dragos-kamacite",
+          "dragos-kamacite-blog"
+        ]
+      },
+      {
+        "id": "T1090.003",
+        "name": "Proxy: Multi-hop Proxy",
+        "tactic": "Command and Control",
+        "behaviour": "Hid behind Tor.",
+        "scope": "KAMACITE",
+        "confidence": "high",
+        "sourceIds": [
+          "dragos-kamacite-blog"
+        ]
+      },
+      {
+        "id": "T1587.001",
+        "name": "Develop Capabilities: Malware",
+        "tactic": "Resource Development",
+        "behaviour": "Wrote their own malware for Windows.",
+        "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-gie-lures-2024"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "dragos-2025-yir"
+        ]
+      },
+      {
+        "id": "T1588.001",
+        "name": "Obtain Capabilities: Malware",
+        "tactic": "Resource Development",
+        "behaviour": "Rented or bought malware from criminals.",
+        "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-dcrat-2023",
+          "kamacite-gie-lures-2024"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "dragos-2025-yir"
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "tactic": "Reconnaissance",
+        "behaviour": "Scanned American industrial devices in a set order.",
+        "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-control-loop-mapping-2025"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "dragos-electric-grid-2026",
+          "dragos-press-2026"
         ]
       }
     ],
     "ics": [
       {
+        "id": "T0883",
+        "name": "Internet Accessible Device",
+        "tactic": "Initial Access",
+        "behaviour": "Reached operator screens that faced the internet.",
+        "scope": "KAMACITE",
+        "seenIn": [
+          "blackenergy-2014"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "infosecurity-blackenergy"
+        ]
+      },
+      {
         "id": "T0865",
         "name": "Spearphishing Attachment",
         "tactic": "Initial Access",
-        "behaviour": "Targeted attachments established enterprise footholds that could be developed towards ICS networks.",
+        "behaviour": "Got into power companies with an email attachment.",
         "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-ukraine-power-access"
+        ],
         "confidence": "high",
         "sourceIds": [
           "dragos-kamacite-blog"
@@ -374,10 +673,14 @@
       {
         "id": "T0859",
         "name": "Valid Accounts",
-        "tactic": "Persistence / Lateral Movement",
-        "behaviour": "Credential replay enabled remote entry and maintained access around industrial environments.",
+        "tactic": "Lateral Movement / Persistence",
+        "behaviour": "Used stolen passwords to get around inside.",
         "scope": "KAMACITE",
-        "confidence": "high",
+        "seenIn": [
+          "kamacite-ukraine-power-access",
+          "kamacite-kyiv-2016"
+        ],
+        "confidence": "medium",
         "sourceIds": [
           "dragos-kamacite-blog"
         ]
@@ -385,68 +688,86 @@
       {
         "id": "T0886",
         "name": "Remote Services",
-        "tactic": "Lateral Movement",
-        "behaviour": "Legitimate remote access and administration paths supported movement towards control networks.",
+        "tactic": "Initial Access / Lateral Movement",
+        "behaviour": "Used remote access tools to reach the control network.",
         "scope": "KAMACITE",
+        "seenIn": [
+          "kamacite-ukraine-power-access",
+          "kamacite-kyiv-2016"
+        ],
         "confidence": "medium",
         "sourceIds": [
           "dragos-kamacite-blog"
-        ]
-      },
-      {
-        "id": "T0867",
-        "name": "Lateral Tool Transfer",
-        "tactic": "Lateral Movement",
-        "behaviour": "Custom malware, criminal tools and native utilities were transferred during access development.",
-        "scope": "KAMACITE",
-        "confidence": "medium",
-        "sourceIds": [
-          "dragos-kamacite-blog"
-        ]
-      },
-      {
-        "id": "T0883",
-        "name": "Internet Accessible Device",
-        "tactic": "Initial Access",
-        "behaviour": "Sequential scanning targeted exposed HMIs, drives, meters and cellular gateways during 2025.",
-        "scope": "KAMACITE",
-        "confidence": "high",
-        "sourceIds": [
-          "dragos-electric-grid-2026"
         ]
       }
     ]
   },
-  "indicatorNotice": "No historical infrastructure is reproduced here. KAMACITE routinely uses compromised third-party servers, Tor relays and criminal hosting, so isolated IP matches have low durability without authentication and execution context.",
+  "indicatorNotice": "No addresses or hashes are listed. KAMACITE works from other people's servers and changes them often. The behaviour above lasts longer.",
   "indicators": [],
   "defensivePriorities": [
     {
-      "name": "Harden the identity path into OT",
-      "description": "Require MFA for remote access, remove shared/local administrator credentials and alert on credential replay across IT and OT boundaries.",
+      "name": "Ask for a second factor on remote access",
+      "description": "A stolen password shouldn't be enough to get in. Start with the accounts that suppliers and engineers use.",
+      "links": [
+        {
+          "label": "VPN account abuse",
+          "href": "/observer/?id=attack-vpn-account-abuse"
+        },
+        {
+          "label": "Reused passwords",
+          "href": "/observer/?id=attack-credential-stuffing"
+        }
+      ],
       "sourceIds": [
         "dragos-kamacite-blog"
       ]
     },
     {
-      "name": "Detect the handoff before process access",
-      "description": "Treat KAMACITE-style access as preparation for a follow-on ICS operator and escalate containment before operational credentials or diagrams are exposed.",
+      "name": "Take a small break-in seriously",
+      "description": "One stolen password at an energy company can be the first step of a power cut. Look for what they were after.",
+      "links": [
+        {
+          "label": "Engineering workstation compromise",
+          "href": "/observer/?id=attack-engineering-workstation-compromise"
+        },
+        {
+          "label": "Password theft from Windows",
+          "href": "/observer/?id=attack-lsass-credential-dumping"
+        }
+      ],
       "sourceIds": [
-        "dragos-kamacite",
-        "dragos-ukraine-lessons-2025"
-      ]
-    },
-    {
-      "name": "Monitor sequential industrial scanning",
-      "description": "Correlate probes across HMIs, drives, meters and gateways rather than triaging each exposed device independently.",
-      "sourceIds": [
+        "dragos-kamacite-blog",
         "dragos-electric-grid-2026"
       ]
     },
     {
-      "name": "Control unsigned execution and remote tools",
-      "description": "Restrict PsExec-like administration, unsigned payloads and unexpected software execution in sensitive environments.",
+      "name": "Look for connections with no name",
+      "description": "They often connect straight to a number, with no DNS lookup first. Test this alert, as normal software does it too.",
+      "links": [
+        {
+          "label": "Command and control traffic",
+          "href": "/observer/?id=attack-c2-beaconing"
+        }
+      ],
       "sourceIds": [
         "dragos-kamacite-blog"
+      ]
+    },
+    {
+      "name": "See what the internet can see",
+      "description": "List your screens, drives, meters and modems that answer from outside. That is the list they were making.",
+      "links": [
+        {
+          "label": "Port scanning",
+          "href": "/observer/?id=attack-port-scanning-and-service-discovery"
+        },
+        {
+          "label": "Modbus TCP",
+          "href": "/observer/?id=service-modbus-tcp"
+        }
+      ],
+      "sourceIds": [
+        "dragos-electric-grid-2026"
       ]
     }
   ],
@@ -454,59 +775,82 @@
     {
       "id": "dragos-kamacite",
       "publisher": "Dragos",
-      "title": "KAMACITE threat group profile",
+      "title": "KAMACITE threat group",
       "url": "https://www.dragos.com/threat/kamacite",
       "published": "2025-09-04",
-      "type": "threat group profile"
-    },
-    {
-      "id": "dragos-kamacite-blog",
-      "publisher": "Dragos",
-      "title": "New ICS Threat Activity Group: KAMACITE",
-      "url": "https://www.dragos.com/blog/new-ics-threat-activity-group-kamacite/",
-      "published": "2021-02-25",
-      "type": "threat research"
-    },
-    {
-      "id": "dragos-2025-yir",
-      "publisher": "Dragos",
-      "title": "2025 OT Cybersecurity Report: A Year in Review",
-      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review",
-      "published": "2025-02-25",
-      "type": "annual threat report"
-    },
-    {
-      "id": "dragos-2026-yir",
-      "publisher": "Dragos",
-      "title": "Dragos 2026 OT Cybersecurity Year in Review",
-      "url": "https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review",
-      "published": "2026-03-09",
-      "type": "annual threat report"
-    },
-    {
-      "id": "dragos-electric-grid-2026",
-      "publisher": "Dragos",
-      "title": "Electric Grid Cybersecurity: 2026 OT Threat Insights",
-      "url": "https://www.dragos.com/blog/electric-grid-cybersecurity-threats",
-      "published": "2026-04-14",
-      "type": "sector threat research"
-    },
-    {
-      "id": "dragos-ukraine-lessons-2025",
-      "publisher": "Dragos",
-      "title": "10 Years Since the First Ukraine Power Grid Attack",
-      "url": "https://www.dragos.com/blog/2015-ukraine-power-grid-attack-lessons-in-defense",
-      "published": "2025-12-22",
-      "type": "incident retrospective"
+      "updated": "2026-10-30",
+      "type": "threat-profile"
     },
     {
       "id": "mitre-sandworm",
       "publisher": "MITRE ATT&CK",
-      "title": "Sandworm Team, Group G0034",
+      "title": "Sandworm Team, G0034",
       "url": "https://attack.mitre.org/groups/G0034/",
       "published": "2017-05-31",
-      "updated": "2024-12-04",
-      "type": "knowledge base"
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "dragos-kamacite-blog",
+      "publisher": "Dragos",
+      "title": "New ICS threat activity group: KAMACITE",
+      "url": "https://www.dragos.com/blog/new-ics-threat-activity-group-kamacite/",
+      "published": "2021-03-01",
+      "updated": "2026-11-05",
+      "type": "research"
+    },
+    {
+      "id": "dragos-2025-yir",
+      "publisher": "Dragos",
+      "title": "2025 OT cybersecurity report: a year in review",
+      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review",
+      "published": "2025-02-25",
+      "updated": "2026-12-15",
+      "type": "annual-report"
+    },
+    {
+      "id": "dragos-electric-grid-2026",
+      "publisher": "Dragos",
+      "title": "Electric grid cybersecurity: 2026 OT threat insights",
+      "url": "https://www.dragos.com/blog/electric-grid-cybersecurity-threats",
+      "published": "2026-04-07",
+      "updated": "2026-12-22",
+      "type": "research"
+    },
+    {
+      "id": "infosecurity-blackenergy",
+      "publisher": "Infosecurity Magazine",
+      "title": "ICS-CERT: three-year BlackEnergy attack on industrial control systems",
+      "url": "https://www.infosecurity-magazine.com/news/icscert-blackenergy-attack/",
+      "published": "2014-10-29",
+      "type": "news"
+    },
+    {
+      "id": "dragos-ukraine-lessons-2025",
+      "publisher": "Dragos",
+      "title": "Ukraine power grid attack: ten years of lessons",
+      "url": "https://www.dragos.com/blog/2015-ukraine-power-grid-attack-lessons-in-defense",
+      "published": "2025-12-22",
+      "updated": "2026-11-05",
+      "type": "research"
+    },
+    {
+      "id": "dragos-press-2026",
+      "publisher": "Dragos",
+      "title": "2026 year in review: new OT threats and ransomware",
+      "url": "https://www.dragos.com/resources/press-release/dragos-2026-year-in-review-new-ot-threats-ransomware",
+      "published": "2026-02-17",
+      "updated": "2026-11-05",
+      "type": "annual-report"
+    },
+    {
+      "id": "mitre-greyenergy",
+      "publisher": "MITRE ATT&CK",
+      "title": "GreyEnergy, S0342",
+      "url": "https://attack.mitre.org/software/S0342/",
+      "published": "2019-01-30",
+      "updated": "2024-04-11",
+      "type": "knowledge-base"
     }
   ],
   "url": "/threat-actors/kamacite/",

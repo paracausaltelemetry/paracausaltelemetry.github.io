@@ -39,40 +39,75 @@ with sync_playwright() as playwright:
     expect(page.get_by_role("option", name=re.compile(r"^BAUXITE"))).to_be_visible()
     command_input.press("Escape")
 
-    # Every expansion profile renders its own identity scope and paired Navigator layers.
-    profile_expectations = {
-        "cyberav3ngers": ("CyberAv3ngers", 6, 3, 15),
-        "graphite": ("GRAPHITE", 4, 4, 3),
-        "kamacite": ("KAMACITE", 4, 4, 5),
-        "sandworm-team": ("Sandworm Team", 5, 9, 11),
+    # Every dossier opens on its first event, with its names, its techniques and both Navigator layers.
+    dossiers = {
+        # slug: (name, events, names, enterprise techniques, ICS techniques)
+        "bauxite": ("BAUXITE", 5, 3, 7, 8),
+        "cyberav3ngers": ("CyberAv3ngers", 7, 8, 8, 17),
+        "graphite": ("GRAPHITE", 5, 5, 10, 1),
+        "kamacite": ("KAMACITE", 7, 2, 10, 4),
+        "sandworm-team": ("Sandworm Team", 10, 8, 11, 11),
     }
-    for slug, (name, designations, enterprise_rows, ics_rows) in profile_expectations.items():
+    for slug, (name, events, names, enterprise, ics) in dossiers.items():
         settle(page, f"/threat-actors/{slug}/")
-        expect(page.locator("h1", has_text=name)).to_be_visible()
-        # One provider line per designation, canonical included.
-        expect(page.locator(".actor-resolution-provider")).to_have_count(designations)
-        expect(page.locator(".actor-ttp-domain").nth(0).locator(".actor-ttp-card")).to_have_count(enterprise_rows)
-        expect(page.locator(".actor-ttp-domain").nth(1).locator(".actor-ttp-card")).to_have_count(ics_rows)
-        expect(page.get_by_role("link", name="Download Navigator layer")).to_have_count(2)
+        expect(page.locator("h1")).to_have_text(name)
+        expect(page.locator(".event")).to_have_count(events)
+        expect(page.locator(".event:visible")).to_have_count(1)
+        expect(page.locator(".axis a")).to_have_count(events)
+        expect(page.locator(".name")).to_have_count(names)
+        expect(page.locator("#techniques-enterprise .technique")).to_have_count(enterprise)
+        expect(page.locator("#techniques-ics .technique")).to_have_count(ics)
+        for group in ("enterprise", "ics"):
+            page.locator(f"#techniques-{group} summary").click()
+            expect(page.locator(f"#techniques-{group}").get_by_role("link", name="Download Navigator layer")).to_have_attribute("href", f"/threat-actors/data/{slug}-{group}-navigator.json")
+        expect(page.get_by_role("link", name="Download actor JSON")).to_have_attribute("href", f"/threat-actors/data/{slug}.json")
         expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", f"https://paracausaltelemetry.com/threat-actors/{slug}/")
 
-    # The BAUXITE dossier preserves identity scopes, evidence, ATT&CK domains, and historical IOC handling.
+    # A dossier with a timeline: one event at a time, from the buttons, the dots, a link elsewhere on the page, or the address.
+    settle(page, "/threat-actors/sandworm-team/")
+    expect(page.locator("h1", has_text="Sandworm Team")).to_be_visible()
+    shown = page.locator(".event:visible")
+    expect(page.locator(".event")).to_have_count(10)
+    expect(shown).to_have_count(1)
+    expect(shown).to_have_id("ukraine-power-2015")
+    expect(page.get_by_role("button", name="Back", exact=True)).to_be_disabled()
+    page.get_by_role("button", name="Next", exact=True).click()
+    expect(shown).to_have_id("ukraine-power-2016")
+    expect(page).to_have_url(f"{BASE}/threat-actors/sandworm-team/#ukraine-power-2016")
+    expect(page.locator(".steps [role=status]")).to_have_text("2 of 10")
+    last = page.locator(".axis a").last
+    last.focus()
+    page.keyboard.press("Enter")
+    expect(shown).to_have_id("fake-jobs-2026")
+    expect(last).to_have_attribute("aria-current", "true")
+    expect(page.locator(".axis a[aria-current]")).to_have_count(1)
+    expect(page.get_by_role("button", name="Next", exact=True)).to_be_disabled()
+    page.locator("#tool-notpetya .seen a").click()
+    expect(shown).to_have_id("notpetya-2017")
+    expect(shown.locator("h3")).to_be_in_viewport()
+    expect(page.locator(".technique:visible")).to_have_count(0)
+    page.locator("#techniques-ics summary").click()
+    expect(page.locator(".technique:visible")).to_have_count(11)
+    expect(page.locator("#techniques-ics").get_by_role("link", name="Download Navigator layer")).to_be_visible()
+    # An address with an event in it opens there, and a reload keeps the reader's place.
+    linked = context.new_page()
+    settle(linked, "/threat-actors/sandworm-team/#industroyer2-2022")
+    expect(linked.locator(".event:visible")).to_have_id("industroyer2-2022")
+    expect(linked.locator(".event:visible h3")).to_be_in_viewport()
+    linked.locator("#names").evaluate("(node) => node.scrollIntoView({ behavior: 'instant' })")
+    linked.reload(wait_until="networkidle")
+    expect(linked.locator(".event:visible")).to_have_id("industroyer2-2022")
+    expect(linked.locator("#names-title")).to_be_in_viewport()
+    linked.close()
+
+    # BAUXITE only overlaps with CyberAv3ngers, and its old indicators can't be clicked or copied as live addresses.
     settle(page, "/threat-actors/bauxite/")
-    expect(page.locator("h1", has_text="BAUXITE")).to_be_visible()
-    expect(page.locator(".actor-resolution-provider")).to_have_count(4)
-    expect(page.locator(".actor-resolution-primary")).to_contain_text("BAUXITE")
-    expect(page.locator(".actor-resolution-overlap").first).to_contain_text("G1027")
-    expect(page.get_by_text("not treated as an alias for BAUXITE", exact=False)).to_be_visible()
-    expect(page.locator("#ttp-enterprise-title")).to_be_visible()
-    expect(page.locator("#ttp-ics-title")).to_be_visible()
-    expect(page.locator(".actor-ttp-domain").nth(0).locator(".actor-ttp-card")).to_have_count(4)
-    expect(page.locator(".actor-ttp-domain").nth(1).locator(".actor-ttp-card")).to_have_count(6)
-    expect(page.locator(".actor-indicator-card")).to_have_count(6)
+    expect(page.locator(".dossier-aka")).to_contain_text("Overlaps with CyberAv3ngers")
+    expect(page.locator(".indicator")).to_have_count(6)
     expect(page.get_by_text("159[.]100[.]6[.]69", exact=True)).to_be_visible()
     expect(page.get_by_text("159.100.6.69", exact=True)).to_have_count(0)
-    expect(page.get_by_role("link", name="Download actor JSON")).to_have_attribute("href", "/threat-actors/data/bauxite.json")
-    expect(page.get_by_role("link", name="Download Navigator layer")).to_have_count(2)
-    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", "https://paracausaltelemetry.com/threat-actors/bauxite/")
+    page.locator(".dossier-aka").get_by_role("link", name="CyberAv3ngers").click()
+    expect(page).to_have_url(f"{BASE}/threat-actors/cyberav3ngers/")
 
     # Theme and keyboard-visible controls remain wired through the shared shell.
     page.locator("#theme-toggle").click()
@@ -80,13 +115,20 @@ with sync_playwright() as playwright:
     page.locator(".actor-dossier-nav a").first.focus()
     expect(page.locator(".actor-dossier-nav a").first).to_be_focused()
 
-    # Mobile layouts stack the identity resolution chain without creating body-level horizontal overflow.
+    # Nothing runs off the side of a phone.
     mobile = context.new_page()
     mobile.set_viewport_size({"width": 390, "height": 844})
-    settle(mobile, "/threat-actors/bauxite/")
-    expect(mobile.locator(".actor-resolution-provider")).to_have_count(4)
-    assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "actor dossier overflows the mobile viewport"
+    for slug in dossiers:
+        settle(mobile, f"/threat-actors/{slug}/")
+        assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"{slug} overflows the mobile viewport"
     mobile.close()
+
+    # Without JavaScript every event is on the page, and the dots still lead to them.
+    plain = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    plain_page = plain.new_page()
+    settle(plain_page, "/threat-actors/sandworm-team/")
+    expect(plain_page.locator(".event:visible")).to_have_count(10)
+    plain.close()
 
     assert not console_errors, f"console errors: {console_errors}"
     context.close()
@@ -94,7 +136,7 @@ with sync_playwright() as playwright:
     reduced = browser.new_context(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
     reduced_page = reduced.new_page()
     settle(reduced_page, "/threat-actors/bauxite/")
-    expect(reduced_page.locator(".actor-resolution-primary")).to_be_visible()
+    expect(reduced_page.locator(".event:visible")).to_have_count(1)
     reduced.close()
     browser.close()
 

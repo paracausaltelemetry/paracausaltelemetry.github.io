@@ -1,12 +1,12 @@
 {
   "name": "GRAPHITE: Enterprise ATT&CK",
   "versions": {
-    "attack": "17",
+    "attack": "20",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Review-dated enterprise ATT&CK layer for GRAPHITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-07-16.",
+  "description": "Review-dated enterprise ATT&CK layer for GRAPHITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
   "filters": {
     "platforms": []
   },
@@ -22,49 +22,9 @@
   "hideDisabled": false,
   "techniques": [
     {
-      "techniqueID": "T1566.001",
+      "techniqueID": "T1566.002",
       "color": "#09bac9",
-      "comment": "Targeted attachments and lures supported access to organisations linked to Ukraine. Scope: GRAPHITE / APT28 overlap. Sources: Dragos, MITRE ATT&CK.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "GRAPHITE / APT28 overlap"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-07-16"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1187",
-      "color": "#09bac9",
-      "comment": "CVE-2023-23397 caused Outlook clients to send Net-NTLMv2 material to actor-controlled infrastructure without user interaction. Scope: APT28 overlap evidence. Sources: Microsoft, Dragos.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "APT28 overlap evidence"
-        },
-        {
-          "name": "Confidence",
-          "value": "high"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-07-16"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1203",
-      "color": "#09bac9",
-      "comment": "Client-side vulnerabilities were used to gain code execution or credential access. Scope: GRAPHITE. Sources: Dragos.",
+      "comment": "Emailed a link to a ZIP file with a script inside. Scope: GRAPHITE. Sources: The Record, The Hacker News.",
       "enabled": true,
       "metadata": [
         {
@@ -77,19 +37,19 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-27"
         }
       ]
     },
     {
-      "techniqueID": "T1584.008",
+      "techniqueID": "T1187",
       "color": "#09bac9",
-      "comment": "Compromised Ubiquiti EdgeRouters provided relay and concealment infrastructure. Scope: APT28 overlap evidence. Sources: U.S. Department of Justice, Dragos.",
+      "comment": "Made Outlook sign in to their server, which gave them a scrambled password. Scope: GRAPHITE. Sources: Microsoft, Palo Alto Networks Unit 42.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "APT28 overlap evidence"
+          "value": "GRAPHITE"
         },
         {
           "name": "Confidence",
@@ -97,7 +57,167 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1110.003",
+      "color": "#09bac9",
+      "comment": "Tried a few common passwords against many accounts. Scope: GRAPHITE. Sources: SecurityWeek.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "GRAPHITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.002",
+      "color": "#09bac9",
+      "comment": "Changed who could open a mailbox, so they could keep reading it. Scope: GRAPHITE. Sources: Microsoft, UK National Cyber Security Centre.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "GRAPHITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1114.002",
+      "color": "#09bac9",
+      "comment": "Collected email straight from the mail server. Scope: GRAPHITE. Sources: UK National Cyber Security Centre, SecurityWeek.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "GRAPHITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1584.008",
+      "color": "#09bac9",
+      "comment": "Took over other people's routers and worked from there. Scope: GRAPHITE. Sources: BleepingComputer, UK National Cyber Security Centre.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "GRAPHITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1557",
+      "color": "#09bac9",
+      "comment": "Sat between the victim and the real Outlook sign-in. Scope: GRAPHITE. Sources: Microsoft, UK National Cyber Security Centre.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "GRAPHITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1125",
+      "color": "#09bac9",
+      "comment": "Watched border crossings through hacked cameras. Scope: GRAPHITE. Sources: UK National Cyber Security Centre, SecurityWeek.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "GRAPHITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1102",
+      "color": "#09bac9",
+      "comment": "Used GitHub and free web testing sites to deliver tools and collect results. Scope: GRAPHITE. Sources: Dragos, The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "GRAPHITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.003",
+      "color": "#09bac9",
+      "comment": "Passed orders through a mailbox. Scope: GRAPHITE. Sources: The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "GRAPHITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
         }
       ]
     }
@@ -137,19 +257,63 @@
   "links": [
     {
       "label": "Dragos",
-      "url": "https://www.dragos.com/threat/graphite"
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks"
     },
     {
       "label": "MITRE ATT&CK",
       "url": "https://attack.mitre.org/groups/G0007/"
     },
     {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/uk-partners-expose-russian-intelligence-campaign"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/threat/graphite"
+    },
+    {
+      "label": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/russian-apt-fighting-ursa-exploits-cve-2023-233397/"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/cisa-says-russian-hackers-targeting-western-supply-lines-to-ukraine/"
+    },
+    {
       "label": "Microsoft",
       "url": "https://www.microsoft.com/en-us/security/blog/2023/03/24/guidance-for-investigating-attacks-using-cve-2023-23397/"
     },
     {
-      "label": "U.S. Department of Justice",
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-disrupts-russian-moobot-botnet-infecting-ubiquiti-routers/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/04/07/soho-router-compromise-leads-to-dns-hijacking-and-adversary-in-the-middle-attacks/"
+    },
+    {
+      "label": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/groups-from-china-russia-iran-hitting-ot-systems-worldwide-a-27722"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/ukraine-energy-facility-cyberattack-fancy-bear-email"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2023/09/ukraines-cert-thwarts-apt28s.html"
+    },
+    {
+      "label": "US Department of Justice",
       "url": "https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-dns-hijacking-operations"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2023/12/cert-ua-uncovers-new-malware-wave.html"
     }
   ],
   "showTacticRowBackground": false,

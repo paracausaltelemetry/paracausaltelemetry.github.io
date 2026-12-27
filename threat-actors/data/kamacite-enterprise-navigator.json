@@ -1,12 +1,12 @@
 {
   "name": "KAMACITE: Enterprise ATT&CK",
   "versions": {
-    "attack": "17",
+    "attack": "20",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Review-dated enterprise ATT&CK layer for KAMACITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-07-16.",
+  "description": "Review-dated enterprise ATT&CK layer for KAMACITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
   "filters": {
     "platforms": []
   },
@@ -24,7 +24,7 @@
     {
       "techniqueID": "T1566.001",
       "color": "#09bac9",
-      "comment": "Malicious attachments and conference-themed lures delivered custom and commodity malware. Scope: KAMACITE. Sources: Dragos, Dragos.",
+      "comment": "Sent emails with malware attached. Scope: KAMACITE. Sources: Dragos.",
       "enabled": true,
       "metadata": [
         {
@@ -37,14 +37,14 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T1078",
       "color": "#09bac9",
-      "comment": "Captured credentials were replayed through legitimate external services and remote access paths. Scope: KAMACITE. Sources: Dragos.",
+      "comment": "Signed in with stolen passwords. Scope: KAMACITE. Sources: Dragos.",
       "enabled": true,
       "metadata": [
         {
@@ -57,14 +57,34 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1133",
+      "color": "#09bac9",
+      "comment": "Got in through the company's own remote access. Scope: KAMACITE. Sources: Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "KAMACITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T1003",
       "color": "#dcbb50",
-      "comment": "Dragos assesses with moderate confidence that KAMACITE uses tools such as Mimikatz to capture credentials. Scope: KAMACITE. Sources: Dragos.",
+      "comment": "Copied passwords out of Windows, probably with Mimikatz. Scope: KAMACITE. Sources: Dragos.",
       "enabled": true,
       "metadata": [
         {
@@ -77,14 +97,14 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-27"
         }
       ]
     },
     {
       "techniqueID": "T1021.002",
       "color": "#dcbb50",
-      "comment": "Administrative frameworks such as PsExec supported remote execution and movement. Scope: KAMACITE. Sources: Dragos.",
+      "comment": "Moved between computers with admin tools such as PsExec. Scope: KAMACITE. Sources: Dragos.",
       "enabled": true,
       "metadata": [
         {
@@ -97,7 +117,107 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1584.004",
+      "color": "#09bac9",
+      "comment": "Worked from servers they had broken into. Scope: KAMACITE. Sources: Dragos, Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "KAMACITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1090.003",
+      "color": "#09bac9",
+      "comment": "Hid behind Tor. Scope: KAMACITE. Sources: Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "KAMACITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1587.001",
+      "color": "#dcbb50",
+      "comment": "Wrote their own malware for Windows. Scope: KAMACITE. Sources: Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "KAMACITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1588.001",
+      "color": "#dcbb50",
+      "comment": "Rented or bought malware from criminals. Scope: KAMACITE. Sources: Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "KAMACITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1595",
+      "color": "#dcbb50",
+      "comment": "Scanned American industrial devices in a set order. Scope: KAMACITE. Sources: Dragos, Dragos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "KAMACITE"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
         }
       ]
     }
@@ -140,6 +260,10 @@
       "url": "https://www.dragos.com/threat/kamacite"
     },
     {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0034/"
+    },
+    {
       "label": "Dragos",
       "url": "https://www.dragos.com/blog/new-ics-threat-activity-group-kamacite/"
     },
@@ -149,19 +273,23 @@
     },
     {
       "label": "Dragos",
-      "url": "https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review"
+      "url": "https://www.dragos.com/blog/electric-grid-cybersecurity-threats"
     },
     {
-      "label": "Dragos",
-      "url": "https://www.dragos.com/blog/electric-grid-cybersecurity-threats"
+      "label": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/icscert-blackenergy-attack/"
     },
     {
       "label": "Dragos",
       "url": "https://www.dragos.com/blog/2015-ukraine-power-grid-attack-lessons-in-defense"
     },
     {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/resources/press-release/dragos-2026-year-in-review-new-ot-threats-ransomware"
+    },
+    {
       "label": "MITRE ATT&CK",
-      "url": "https://attack.mitre.org/groups/G0034/"
+      "url": "https://attack.mitre.org/software/S0342/"
     }
   ],
   "showTacticRowBackground": false,

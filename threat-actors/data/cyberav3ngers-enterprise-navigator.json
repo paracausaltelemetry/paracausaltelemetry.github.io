@@ -1,12 +1,12 @@
 {
   "name": "CyberAv3ngers: Enterprise ATT&CK",
   "versions": {
-    "attack": "17",
+    "attack": "20",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Review-dated enterprise ATT&CK layer for CyberAv3ngers. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-23.",
+  "description": "Review-dated enterprise ATT&CK layer for CyberAv3ngers. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
   "filters": {
     "platforms": []
   },
@@ -22,54 +22,74 @@
   "hideDisabled": false,
   "techniques": [
     {
-      "techniqueID": "T1110",
-      "color": "#09bac9",
-      "comment": "Actors attempted password access against exposed devices and services. Scope: Government-attributed Unitronics activity. Sources: CISA.",
+      "techniqueID": "T1595",
+      "color": "#dcbb50",
+      "comment": "Checked which fridge controllers would answer, more than a week before the attack. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "Government-attributed Unitronics activity"
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
-          "value": "high"
+          "value": "medium"
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
-      "techniqueID": "T1078.001",
-      "color": "#09bac9",
-      "comment": "Default Unitronics password 1111 and absent authentication enabled access. Scope: Government-attributed Unitronics activity. Sources: CISA.",
+      "techniqueID": "T1596.005",
+      "color": "#dcbb50",
+      "comment": "Used the FOFA search engine to find fridge controllers. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "Government-attributed Unitronics activity"
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
-          "value": "high"
+          "value": "medium"
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
         }
       ]
     },
     {
-      "techniqueID": "T1565.001",
-      "color": "#09bac9",
-      "comment": "The actors replaced ladder logic and HMI content stored on affected controllers. Scope: Government-attributed Unitronics activity. Sources: CISA.",
+      "techniqueID": "T1041",
+      "color": "#dcbb50",
+      "comment": "Copied the programs out of controllers. Scope: CyberAv3ngers. Sources: IOActive.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "Government-attributed Unitronics activity"
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1491",
+      "color": "#09bac9",
+      "comment": "Put slogans on websites and screens. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
         },
         {
           "name": "Confidence",
@@ -77,7 +97,87 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-12-23"
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1498",
+      "color": "#09bac9",
+      "comment": "Flooded a power station's website with traffic. Scope: CyberAv3ngers. Sources: DomainTools.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1037.004",
+      "color": "#09bac9",
+      "comment": "Added a start-up script, so the malware came back after a restart. Scope: CyberAv3ngers. Sources: MITRE ATT&CK, Claroty Team82.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1082",
+      "color": "#09bac9",
+      "comment": "Asked each device for its name and Linux version. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1027.002",
+      "color": "#09bac9",
+      "comment": "Packed the malware to make it harder to read. Scope: CyberAv3ngers. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "CyberAv3ngers"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
         }
       ]
     }
@@ -116,36 +216,100 @@
   ],
   "links": [
     {
+      "label": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy2072"
+    },
+    {
+      "label": "French foreign ministry",
+      "url": "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france"
+    },
+    {
       "label": "MITRE ATT&CK",
       "url": "https://attack.mitre.org/groups/G1027/"
     },
     {
-      "label": "CISA",
+      "label": "CISA and partner agencies",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
-    },
-    {
-      "label": "U.S. Treasury",
-      "url": "https://home.treasury.gov/news/press-releases/jy2072"
-    },
-    {
-      "label": "Dragos",
-      "url": "https://www.dragos.com/threat/bauxite"
-    },
-    {
-      "label": "Claroty Team82",
-      "url": "https://web-assets.claroty.com/resource-downloads/team82_iocontrol.pdf"
     },
     {
       "label": "CISA and partner agencies",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a"
     },
     {
+      "label": "Claroty Team82",
+      "url": "https://claroty.com/team82/research/inside-a-new-ot-iot-cyber-weapon-iocontrol"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/water-outage-in-ireland-county-mayo"
+    },
+    {
       "label": "Palo Alto Networks Unit 42",
       "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/"
     },
     {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0031/"
+    },
+    {
+      "label": "IOActive",
+      "url": "https://www.ioactive.com/iranian-affiliated-actors-expand-plc-targeting-to-siemens-and-schneider-electric-what-cisas-updated-advisory-means-for-cni/"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0067/"
+    },
+    {
+      "label": "DomainTools",
+      "url": "https://dti.domaintools.com/research/cyberav3ngers-from-infrastructure-hacks-to-propaganda-machines-in-the-iran-israel-cyber-war"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/dragos-2025-ot-cybersecurity-report-a-year-in-review"
+    },
+    {
+      "label": "WaterWorld",
+      "url": "https://www.waterworld.com/water-utility-management/article/14302077/aliquippa-pennsylvania-suffers-cyberattack-on-booster-station-plc"
+    },
+    {
+      "label": "Dark Reading",
+      "url": "https://www.darkreading.com/ics-ot-security/iranian-threat-actors-us-critical-infrastructure-exposed-plcs"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/iran-linked-hackers-shut-down-uk-power-plant-for-four-days/"
+    },
+    {
+      "label": "The National",
+      "url": "https://www.thenationalnews.com/news/uk/2026/08/24/uk-energy-alert-issued-after-iranian-cyber-attack-on-power-plant/"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0066/"
+    },
+    {
       "label": "Dragos",
       "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/france-blames-iran-for-fridge-cyberattacks"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S9046/"
+    },
+    {
+      "label": "DomainTools",
+      "url": "https://dti.domaintools.com/research/cold-trajectory-risks-and-vulnerabilities-to-ot-ics"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/threat/bauxite"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks"
     }
   ],
   "showTacticRowBackground": false,

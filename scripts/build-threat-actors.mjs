@@ -3,6 +3,7 @@ import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderFooter, renderHeader } from "./lib/site-shell.mjs";
 import { SHARE_IMAGE } from "./lib/share-image.mjs";
+import { checkTimeline, renderDossier } from "./lib/actor-dossier.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_ROOT = resolve(ROOT, "threat-actors", "content");
@@ -33,7 +34,6 @@ const esc = (value = "") => String(value)
   .replaceAll("'", "&#39;");
 
 const jsonForHtml = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
-const titleCase = (value = "") => String(value).replaceAll("-", " ").replace(/\b\w/g, (character) => character.toUpperCase());
 const isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(String(value || ""));
 
 const writeOutput = (file, content) => {
@@ -155,31 +155,10 @@ const validateActor = (actor) => {
     if (!Array.isArray(technique.sourceIds) || !technique.sourceIds.length) errors.push(`${actor.sourceFile}: TTP[${index}] needs sourceIds`);
   });
   validateSourceReferences(actor, sourceIds, actor);
+  for (const problem of checkTimeline(actor)) errors.push(`${actor.sourceFile}: ${problem}`);
 };
 
 const sourceMapFor = (actor) => new Map(actor.sources.map((source) => [source.id, source]));
-const sourcesFor = (actor, ids = []) => {
-  const sourceMap = sourceMapFor(actor);
-  const chips = ids.map((id) => sourceMap.get(id)).filter(Boolean).map((source) => `<a class="actor-source-chip" href="#source-${esc(source.id)}">${esc(source.publisher)}</a>`).join("");
-  if (!chips) return "";
-  return `<span class="actor-claim-sources"><span class="actor-claim-sources-label">Sources</span>${chips}</span>`;
-};
-const domainLabel = (domain) => (domain === "ics" ? "ICS" : titleCase(domain));
-const confidence = (value) => `<span class="actor-confidence actor-confidence-${esc(value)}">${esc(titleCase(value))} confidence</span>`;
-const dateDisplay = (value) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
-const attackUrl = (id) => `https://attack.mitre.org/techniques/${id.replace(".", "/")}/`;
-
-// Microsoft Security "weather" naming taxonomy, keyed by nation-state origin.
-// Icons are original minimal hex glyphs in the site line style (not Microsoft artwork).
-const MS_FAMILIES = {
-  russia: { name: "Blizzard", glyph: `<path d="M22 11v22M12.5 16.5 31.5 27.5M12.5 27.5 31.5 16.5"/>` },
-  iran: { name: "Sandstorm", glyph: `<path d="M14 18c2.7-2 5.3-2 8 0s5.3 2 8 0M14 22c2.7-2 5.3-2 8 0s5.3 2 8 0M14 26c2.7-2 5.3-2 8 0s5.3 2 8 0"/>` },
-  china: { name: "Typhoon", glyph: `<path d="M28 16a8.5 8.5 0 1 0 2.5 6M22 22a4.2 4.2 0 1 1 4.5-3.4"/>` },
-  "north korea": { name: "Sleet", glyph: `<path d="M17 15l-2 5.5M23 14l-2 5.5M29 15l-2 5.5"/><circle cx="18.5" cy="28.5" r="1.1"/><circle cx="24" cy="30.5" r="1.1"/><circle cx="29" cy="27.5" r="1.1"/>` }
-};
-const STORM_FAMILY = { name: "Storm", glyph: `<path d="M22 15l6 3.5v7l-6 3.5-6-3.5v-7z"/>` };
-const familyFor = (actor) => MS_FAMILIES[String(actor.stateAffiliation.state || "").toLowerCase()] || STORM_FAMILY;
-
 const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();`;
 const csp = "default-src 'self'; script-src 'self' 'sha256-E78K00z4s7Xzzc3wFOrVriwQJVuws7A0CUbiVkRYqBQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self';";
 
@@ -209,7 +188,7 @@ const documentHead = ({ title, description, path, type = "website", jsonLd }) =>
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
-    <link rel="stylesheet" href="/threat-actors/threat-actors.css?v=276fa973-lean2" />
+    <link rel="stylesheet" href="/threat-actors/dossier.css?v=dossier2" />
     <script type="application/ld+json">${jsonForHtml(jsonLd)}</script>`;
 
 const actorSummary = (actor) => ({
@@ -225,64 +204,6 @@ const actorSummary = (actor) => ({
   lastReviewed: actor.lastReviewed,
   url: `/threat-actors/${actor.slug}/`
 });
-
-const designationCard = (actor, item, kind) => {
-  const badge = kind === "primary"
-    ? `<span class="actor-resolution-badge actor-resolution-badge-primary">Primary</span>`
-    : `<span class="actor-resolution-badge actor-resolution-badge-${esc(item.relationship)}">${esc(item.relationship)}</span>`;
-  return `<div class="actor-resolution-card-head">${badge}${confidence(item.confidence)}</div>
-      <p class="actor-resolution-provider">${esc(item.provider)}</p>
-      <h3>${esc(item.name)}</h3>${item.externalId ? `<code>${esc(item.externalId)}</code>` : ""}
-      <p class="actor-resolution-desc">${esc(item.description)}</p>
-      ${sourcesFor(actor, item.sourceIds)}`;
-};
-
-const sourceResolution = (actor) => {
-  const [primary, ...related] = actor.designations;
-  return `<section class="actor-resolution" id="identity" aria-labelledby="identity-title">
-  <header><p class="eyebrow">Designations</p><h2 id="identity-title">Aliases and related groups</h2><p>The same activity is tracked under several vendor names. Each designation is listed separately below.</p></header>
-  <div class="actor-resolution-map">
-    <article class="actor-resolution-primary">${designationCard(actor, primary, "primary")}</article>
-    <ol class="actor-resolution-related">
-      ${related.map((item) => `<li class="actor-resolution-card actor-resolution-${esc(item.relationship)}">${designationCard(actor, item)}</li>`).join("")}
-    </ol>
-  </div>
-  <p class="actor-resolution-note"><strong>Note:</strong> overlapping names are not proof that two vendors track exactly the same people, infrastructure or operations.</p>
-</section>`;
-};
-
-const listWithSources = (actor, items, className) => `<ul class="${className}">${items.map((item) => `<li><strong>${esc(item.name || item.title)}</strong>${item.description ? `<p>${esc(item.description)}</p>` : ""}${sourcesFor(actor, item.sourceIds)}</li>`).join("")}</ul>`;
-
-const ttpTable = (actor, domain, techniques) => `<section class="actor-ttp-domain" aria-labelledby="ttp-${domain}-title">
-  <div class="actor-section-heading"><div><p class="eyebrow">${esc(domainLabel(domain))} ATT&amp;CK</p><h3 id="ttp-${domain}-title">${esc(domain === "ics" ? "ICS effects and access" : "Enterprise access and manipulation")}</h3></div><a class="action" href="/threat-actors/data/${esc(actor.slug)}-${esc(domain)}-navigator.json">Download Navigator layer</a></div>
-  <ul class="actor-ttp-grid" aria-label="${esc(domainLabel(domain))} ATT&amp;CK techniques">
-    ${techniques.map((technique) => `<li class="actor-ttp-card">
-      <a class="actor-ttp-card-head" href="${attackUrl(technique.id)}" target="_blank" rel="noreferrer"><code>${esc(technique.id)}</code><strong>${esc(technique.name)}</strong></a>
-      <div class="actor-ttp-card-meta"><span class="actor-ttp-tactic">${esc(technique.tactic)}</span><span class="actor-ttp-scope">${esc(technique.scope)}</span></div>
-      <p>${esc(technique.behaviour)}</p>
-      <div class="actor-ttp-card-foot">${confidence(technique.confidence)}${sourcesFor(actor, technique.sourceIds)}</div>
-    </li>`).join("")}
-  </ul>
-</section>`;
-
-const defang = (indicator) => {
-  if (indicator.type === "domain") return indicator.value.replaceAll(".", "[.]");
-  if (indicator.type === "ipv4") return indicator.value.replaceAll(".", "[.]");
-  return indicator.value;
-};
-
-const indicatorsSection = (actor) => {
-  const cards = actor.indicators.map((indicator) => `<li class="actor-indicator-card">
-      <div class="actor-indicator-card-head"><span class="actor-indicator-type">${esc(indicator.type.toUpperCase())}</span><span class="actor-indicator-status">${esc(indicator.status)}</span></div>
-      <code>${esc(defang(indicator))}</code>
-      <p>${esc(indicator.description)}</p>
-      <div class="actor-indicator-card-foot"><span class="actor-indicator-reported">Reported ${esc(indicator.reported)}</span>${sourcesFor(actor, indicator.sourceIds)}</div>
-    </li>`).join("");
-  const evidence = actor.indicators.length
-    ? `<ul class="actor-indicator-grid" aria-label="Historical indicators">${cards}</ul>`
-    : `<div class="actor-indicator-empty"><strong>No point-in-time indicators published.</strong><p>This profile intentionally prioritises sourced behaviour, access paths and operational context.</p></div>`;
-  return `<section class="actor-indicators" id="indicators" aria-labelledby="indicators-title"><header><p class="eyebrow">Indicator handling</p><h2 id="indicators-title">Historical indicators</h2></header><div class="actor-indicator-warning"><strong>Historical, not current infrastructure.</strong><p>${esc(actor.indicatorNotice)}</p></div>${evidence}</section>`;
-};
 
 const actorPage = (actor) => {
   const jsonLd = {
@@ -307,7 +228,6 @@ const actorPage = (actor) => {
       }
     ]
   };
-  const sourceMap = sourceMapFor(actor);
   return `<!DOCTYPE html>
 <html lang="en">
   <head>${documentHead({ title: `${actor.name} Threat Actor Profile | Paracausal Telemetry`, description: actor.summary, path: `/threat-actors/${actor.slug}/`, type: "article", jsonLd })}
@@ -320,36 +240,19 @@ const actorPage = (actor) => {
       <main id="actor-profile" class="actor-profile-main">
         <nav class="actor-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#threat-actors">Threat actors</a><span>/</span><span aria-current="page">${esc(actor.name)}</span></nav>
         <article class="actor-dossier">
-          <header class="actor-profile-hero">
-            <div class="actor-profile-copy"><div class="actor-profile-kicker"><span>${esc(actor.status)}</span><span>${esc(actor.distribution)}</span>${confidence(actor.overallConfidence)}</div><p class="eyebrow">${esc(actor.actorType)}</p><h1>${esc(actor.name)}</h1><p>${esc(actor.summary)}</p><div class="actor-profile-actions"><a class="action primary" href="#identity">Resolve designations</a><a class="action" href="/threat-actors/data/${esc(actor.slug)}.json">Download actor JSON</a></div></div>
-            <dl class="actor-fact-rail"><div><dt>Primary focus</dt><dd>${esc(actor.primaryFocus)}</dd></div><div><dt>State alignment</dt><dd>${esc(actor.stateAffiliation.state)}</dd></div><div><dt>Microsoft family</dt><dd>${esc(familyFor(actor).name)}</dd></div>${actor.observedSince.map((item) => `<div><dt>${esc(item.label)}</dt><dd>${esc(item.value)}</dd></div>`).join("")}<div><dt>Last reviewed</dt><dd>${esc(actor.lastReviewed)}</dd></div></dl>
-          </header>
-          <nav class="actor-dossier-nav" aria-label="Dossier sections"><a href="#identity">Identity</a><a href="#assessment">Assessment</a><a href="#campaigns">Campaigns</a><a href="#ttps">TTPs</a><a href="#indicators">Indicators</a><a href="#sources">Sources</a></nav>
-          ${sourceResolution(actor)}
-          <section class="actor-assessment" id="assessment" aria-labelledby="assessment-title">
-            <header><p class="eyebrow">Key assessment</p><h2 id="assessment-title">Key judgements</h2></header>
-            <div class="actor-assessment-grid">${actor.assessment.map((item) => `<article><div>${confidence(item.confidence)}</div><p>${esc(item.text)}</p>${sourcesFor(actor, item.sourceIds)}</article>`).join("")}</div>
-            <aside class="actor-affiliation"><div><p class="eyebrow">Affiliation judgement</p><h3>${esc(actor.stateAffiliation.state)}</h3></div><p>${esc(actor.stateAffiliation.assessment)}</p><div>${confidence(actor.stateAffiliation.confidence)}${sourcesFor(actor, actor.stateAffiliation.sourceIds)}</div></aside>
-          </section>
-          <section class="actor-targeting" aria-labelledby="targeting-title"><header><p class="eyebrow">Targeting</p><h2 id="targeting-title">Regions, sectors and technology</h2></header><div class="actor-target-grid"><article><h3>Regions</h3>${listWithSources(actor, actor.targets.regions, "actor-compact-list")}</article><article><h3>Sectors</h3>${listWithSources(actor, actor.targets.sectors, "actor-compact-list")}</article><article><h3>Technology</h3>${listWithSources(actor, actor.targets.technologies, "actor-compact-list")}</article></div></section>
-          <section class="actor-campaigns" id="campaigns" aria-labelledby="campaigns-title"><header><p class="eyebrow">Campaign chronology</p><h2 id="campaigns-title">Timeline</h2></header><ol>${actor.campaigns.map((campaign) => `<li><div class="actor-campaign-period"><span>${esc(campaign.period)}</span>${confidence(campaign.confidence)}</div><article><p class="eyebrow">${esc(campaign.scope)}</p><h3>${esc(campaign.name)}</h3><p>${esc(campaign.summary)}</p><p class="actor-campaign-impact"><strong>Operational consequence:</strong> ${esc(campaign.impact)}</p>${sourcesFor(actor, campaign.sourceIds)}</article></li>`).join("")}</ol></section>
-          <section class="actor-capabilities" aria-labelledby="capabilities-title"><header><p class="eyebrow">Capabilities and malware</p><h2 id="capabilities-title">Capabilities and tooling</h2></header><div class="actor-capability-grid">${actor.capabilities.map((item) => `<article><div>${confidence(item.confidence)}<span>${esc(item.scope)}</span></div><h3>${esc(item.name)}</h3><p>${esc(item.description)}</p>${sourcesFor(actor, item.sourceIds)}</article>`).join("")}</div><div class="actor-malware">${actor.malware.map((item) => `<article class="actor-malware-card"><div class="actor-malware-head"><p class="eyebrow">${esc(item.type || item.scope || "Malware")}</p>${confidence(item.confidence)}</div><h3>${esc(item.name)}</h3><p>${esc(item.description)}</p>${item.caveat ? `<p class="actor-malware-caveat"><strong>Scope caveat:</strong> ${esc(item.caveat)}</p>` : ""}${sourcesFor(actor, item.sourceIds)}</article>`).join("")}</div></section>
-          <section class="actor-ttps" id="ttps" aria-labelledby="ttps-title"><header><p class="eyebrow">Tactics, techniques and procedures</p><h2 id="ttps-title">Mapped ATT&amp;CK techniques</h2><p>Each mapping names the provider or activity scope that supports it. Overlap is not treated as proof that every designation describes an identical operation.</p></header>${ttpTable(actor, "enterprise", actor.ttps.enterprise)}${ttpTable(actor, "ics", actor.ttps.ics)}</section>
-          ${indicatorsSection(actor)}
-          <section class="actor-sources" id="sources" aria-labelledby="sources-title"><header><p class="eyebrow">Source register</p><h2 id="sources-title">Sources</h2><p>Publication and update dates preserve the point-in-time context used for this review.</p></header><ol>${actor.sources.map((source) => `<li id="source-${esc(source.id)}"><div><span>${esc(source.publisher)}</span><span>${esc(source.type)}</span></div><h3><a href="${esc(source.url)}" target="_blank" rel="noreferrer">${esc(source.title)}</a></h3><p>Published ${esc(dateDisplay(source.published))}${source.updated ? ` · Updated ${esc(dateDisplay(source.updated))}` : ""}</p></li>`).join("")}</ol></section>
-          <footer class="actor-dossier-footer"><div><span>Last reviewed</span><strong>${esc(dateDisplay(actor.lastReviewed))}</strong></div><div><span>Distribution</span><strong>${esc(actor.distribution)}</strong></div><a class="action" href="/#threat-actors">Back to all actors</a></footer>
+          ${renderDossier(actor)}
         </article>
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/threat-actors/threat-actors-page.js?v=search8"></script>
+    <script type="module" src="/threat-actors/threat-actors-page.js?v=dossier2"></script>
   </body>
 </html>\n`;
 };
 
 const navigatorLayer = (actor, domain, techniques) => ({
   name: `${actor.name}: ${domain === "ics" ? "ICS" : "Enterprise"} ATT&CK`,
-  versions: { attack: "17", navigator: "5.1.0", layer: "4.5" },
+  versions: { attack: "20", navigator: "5.1.0", layer: "4.5" },
   domain: domain === "ics" ? "ics-attack" : "enterprise-attack",
   description: `Review-dated ${domain} ATT&CK layer for ${actor.name}. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed ${actor.lastReviewed}.`,
   filters: { platforms: [] },

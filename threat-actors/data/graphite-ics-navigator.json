@@ -1,12 +1,12 @@
 {
   "name": "GRAPHITE: ICS ATT&CK",
   "versions": {
-    "attack": "17",
+    "attack": "20",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
   "domain": "ics-attack",
-  "description": "Review-dated ics ATT&CK layer for GRAPHITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-07-16.",
+  "description": "Review-dated ics ATT&CK layer for GRAPHITE. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
   "filters": {
     "platforms": []
   },
@@ -24,12 +24,12 @@
     {
       "techniqueID": "T0865",
       "color": "#09bac9",
-      "comment": "Industrial-sector spearphishing is mapped as a Stage 1 access path; no ICS process effect is asserted. Scope: GRAPHITE cross-domain mapping. Sources: Dragos.",
+      "comment": "Emailed staff at power stations and gas pipeline companies. Scope: GRAPHITE. Sources: Dragos.",
       "enabled": true,
       "metadata": [
         {
           "name": "Scope",
-          "value": "GRAPHITE cross-domain mapping"
+          "value": "GRAPHITE"
         },
         {
           "name": "Confidence",
@@ -37,47 +37,7 @@
         },
         {
           "name": "Last reviewed",
-          "value": "2026-07-16"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0822",
-      "color": "#dcbb50",
-      "comment": "Captured credentials and external access services create a route towards industrial environments. Scope: Defensive exposure mapping. Sources: Dragos, Microsoft.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "Defensive exposure mapping"
-        },
-        {
-          "name": "Confidence",
-          "value": "medium"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-07-16"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T0883",
-      "color": "#dcbb50",
-      "comment": "The public record emphasises internet-facing edge infrastructure and industrial organisations rather than direct controller manipulation. Scope: Defensive exposure mapping. Sources: Dragos, U.S. Department of Justice.",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "Scope",
-          "value": "Defensive exposure mapping"
-        },
-        {
-          "name": "Confidence",
-          "value": "medium"
-        },
-        {
-          "name": "Last reviewed",
-          "value": "2026-07-16"
+          "value": "2026-12-27"
         }
       ]
     }
@@ -117,19 +77,63 @@
   "links": [
     {
       "label": "Dragos",
-      "url": "https://www.dragos.com/threat/graphite"
+      "url": "https://www.dragos.com/resources/press-release/dragos-reports-ot-ics-cyber-threats-escalate-amid-geopolitical-conflicts-and-increasing-ransomware-attacks"
     },
     {
       "label": "MITRE ATT&CK",
       "url": "https://attack.mitre.org/groups/G0007/"
     },
     {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/uk-partners-expose-russian-intelligence-campaign"
+    },
+    {
+      "label": "Dragos",
+      "url": "https://www.dragos.com/threat/graphite"
+    },
+    {
+      "label": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/russian-apt-fighting-ursa-exploits-cve-2023-233397/"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/cisa-says-russian-hackers-targeting-western-supply-lines-to-ukraine/"
+    },
+    {
       "label": "Microsoft",
       "url": "https://www.microsoft.com/en-us/security/blog/2023/03/24/guidance-for-investigating-attacks-using-cve-2023-23397/"
     },
     {
-      "label": "U.S. Department of Justice",
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-disrupts-russian-moobot-botnet-infecting-ubiquiti-routers/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/04/07/soho-router-compromise-leads-to-dns-hijacking-and-adversary-in-the-middle-attacks/"
+    },
+    {
+      "label": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/groups-from-china-russia-iran-hitting-ot-systems-worldwide-a-27722"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/ukraine-energy-facility-cyberattack-fancy-bear-email"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2023/09/ukraines-cert-thwarts-apt28s.html"
+    },
+    {
+      "label": "US Department of Justice",
       "url": "https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-dns-hijacking-operations"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2023/12/cert-ua-uncovers-new-malware-wave.html"
     }
   ],
   "showTacticRowBackground": false,

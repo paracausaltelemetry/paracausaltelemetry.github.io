@@ -1,0 +1,985 @@
+/*
+ * A threat actor's page: scripts/lib/actor-dossier.mjs writes it, and
+ * threat-actors-page.js turns the list of events into a timeline to step
+ * through. The night scenes stay dark in both themes.
+ */
+.actor-profile-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.actor-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.actor-breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.actor-breadcrumbs a:hover,
+.actor-breadcrumbs a:focus-visible {
+  color: var(--text);
+}
+
+.actor-dossier {
+  line-height: 1.6;
+}
+
+.actor-dossier :is(p, h1, h2, h3, h4, ul, ol, dl, dd) {
+  margin: 0;
+}
+
+.actor-dossier :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- who they are ---------- */
+.dossier-hero {
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.dossier-hero h1 {
+  font: 650 clamp(2.8rem, 7vw, 5.2rem)/0.95 var(--font-display);
+  letter-spacing: -0.055em;
+}
+
+.dossier-lede {
+  max-width: 44rem;
+  margin-top: 1.25rem !important;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+}
+
+.dossier-aka {
+  max-width: 44rem;
+  margin-top: 0.9rem !important;
+  color: var(--muted);
+}
+
+.dossier-aka strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.dossier-aka a {
+  display: inline-block;
+  min-height: 24px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dossier-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 2.5rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem) !important;
+}
+
+.dossier-facts dt,
+.label {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.dossier-facts dd {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ---------- the numbered sources ---------- */
+.refs {
+  white-space: nowrap;
+}
+
+.refs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  margin-block: -3px;
+  border-radius: 4px;
+  color: var(--muted);
+  font: 500 0.78rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+}
+
+.refs a:hover,
+.refs a:focus-visible {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+/* ---------- the links that follow the reader down ---------- */
+.dossier-nav {
+  position: sticky;
+  z-index: 15;
+  top: var(--header-height);
+  display: flex;
+  gap: 1.6rem;
+  overflow-x: auto;
+  padding: 0.55rem 0;
+  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(14px);
+  scrollbar-width: none;
+}
+
+.dossier-nav a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 32px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+
+.dossier-nav a:hover,
+.dossier-nav a:focus-visible,
+.dossier-nav a[aria-current] {
+  color: var(--text);
+}
+
+.dossier-nav a[aria-current] {
+  box-shadow: inset 0 -2px 0 var(--accent-blue);
+}
+
+.dossier-section {
+  scroll-margin-top: calc(var(--header-height) + 2.5rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dossier-section > h2 {
+  font: 650 clamp(1.9rem, 3.4vw, 2.7rem)/1.05 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.dossier-intro {
+  max-width: 44rem;
+  margin-top: 0.8rem !important;
+  color: var(--muted);
+}
+
+/* ---------- the timeline's axis ---------- */
+.axis {
+  margin-top: 1.75rem;
+}
+
+.axis ol {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  max-width: 34rem;
+}
+
+.axis ol::before {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  left: 12px;
+  height: 2px;
+  background: var(--line-strong);
+  content: "";
+}
+
+.axis li {
+  position: relative;
+  display: flex;
+}
+
+.axis a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 26px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.axis a::before {
+  width: 12px;
+  height: 12px;
+  margin: 6px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  background: var(--bg);
+  box-sizing: border-box;
+  content: "";
+}
+
+.axis a:hover::before,
+.axis a:focus-visible::before {
+  border-color: var(--text);
+}
+
+.axis a:hover,
+.axis a:focus-visible,
+.axis a[aria-current] {
+  color: var(--text);
+}
+
+.axis a[aria-current]::before {
+  border-color: var(--signal);
+  background: var(--signal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 25%, transparent);
+}
+
+.axis-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.axis-years {
+  display: none;
+}
+
+/* Wide enough for a real scale: the gaps between the dots are the gaps in time. */
+@media (min-width: 1080px) {
+  .axis {
+    padding-right: 170px;
+  }
+
+  .axis ol {
+    display: block;
+    isolation: isolate;
+    max-width: none;
+    height: calc(38px + var(--rows) * 25px);
+  }
+
+  .axis ol::before {
+    right: -170px;
+    left: 0;
+  }
+
+  .axis li {
+    position: absolute;
+    top: 0;
+    left: var(--at);
+  }
+
+  .axis li.is-long::before {
+    position: absolute;
+    top: 9px;
+    left: 6px;
+    width: var(--long);
+    height: 6px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--text) 45%, var(--bg)) 60%, transparent);
+    content: "";
+  }
+
+  .axis li.is-long {
+    width: calc(100% - var(--at));
+    pointer-events: none;
+  }
+
+  .axis a {
+    display: block;
+    flex: none;
+    min-width: 0;
+    margin-left: -6px;
+    pointer-events: auto;
+  }
+
+  .axis li.is-long a {
+    width: max-content;
+  }
+
+  .axis a::before {
+    display: block;
+  }
+
+  .axis-year {
+    display: none;
+  }
+
+  .axis-name {
+    position: static;
+    display: block;
+    width: auto;
+    height: 24px;
+    margin-top: calc(6px + var(--row) * 25px);
+    padding: 0 6px;
+    clip-path: none;
+    font-size: 0.88rem;
+    line-height: 24px;
+  }
+
+  .axis a::after {
+    position: absolute;
+    z-index: -1;
+    top: 18px;
+    left: 11px;
+    width: 1px;
+    height: calc(6px + var(--row) * 25px);
+    background: var(--line-strong);
+    content: "";
+  }
+
+  .axis-years {
+    position: relative;
+    display: block;
+    height: 1.4rem;
+    margin-right: 0 !important;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .axis-years span {
+    position: absolute;
+    left: var(--at);
+    padding-left: 5px;
+    border-left: 1px solid var(--line-strong);
+    line-height: 1.2;
+  }
+}
+
+/* ---------- moving between events ---------- */
+.steps {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.steps button {
+  min-height: 40px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--text);
+  font: 600 0.95rem/1 var(--font-body);
+  background: transparent;
+  cursor: pointer;
+}
+
+.steps button:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.steps button:disabled {
+  color: var(--muted);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.steps p {
+  margin-left: 0.4rem !important;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.events {
+  display: grid;
+  gap: 3rem;
+  margin-top: 1.25rem;
+}
+
+.is-live .events {
+  display: block;
+}
+
+.is-live .event:not(.is-on) {
+  display: none;
+}
+
+.event {
+  scroll-margin-top: calc(var(--header-height) + 4rem);
+}
+
+.event header {
+  max-width: 44rem;
+}
+
+.event-when {
+  color: var(--muted);
+}
+
+.timeline .event h3 {
+  margin: 0.1rem 0 0.5rem !important;
+  font: 650 clamp(1.4rem, 2.4vw, 1.9rem)/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.event footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 2rem;
+  align-items: baseline;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.event footer .label,
+.seen {
+  margin-right: 0.35rem;
+}
+
+.event footer p > a,
+.seen a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-right: 0.8rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+
+.event footer p > a:hover,
+.seen a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- the four places ---------- */
+.route {
+  --night: #0d1217;
+  --taken: #e14759;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.4rem !important;
+  overflow: hidden;
+  border-radius: 10px;
+  color: #dfe5ea;
+  background: var(--night);
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.stop > div {
+  padding: 1rem 1.25rem 1.3rem;
+}
+
+.stop h4 {
+  font: 600 1.02rem/1.3 var(--font-body);
+}
+
+.stop p {
+  margin-top: 0.25rem;
+  color: #aeb9c3;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.stop.is-end p {
+  color: #dfe5ea;
+}
+
+.stop.is-none .scene {
+  opacity: 0.32;
+}
+
+/* The red line along the ground, as far as they got. */
+.stop::after {
+  position: absolute;
+  z-index: 1;
+  background: var(--taken);
+  content: "";
+}
+
+.stop.is-none::after,
+.stop.is-end::after {
+  display: none;
+}
+
+.stop.is-unknown::after {
+  background: repeating-linear-gradient(90deg, var(--taken) 0 6px, transparent 6px 12px);
+}
+
+@media (min-width: 761px) {
+  .stop .scene {
+    padding-top: 1.4rem;
+  }
+
+  .stop::after {
+    top: 1.4rem;
+    right: 0;
+    left: 0;
+    height: 3px;
+    margin-top: calc(100% * 116 / 240 - 1.5px);
+  }
+}
+
+/* ---------- the drawings ---------- */
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene :is(path, circle) {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.scene .f { fill: #1a2129; stroke: #5b6772; stroke-width: 1.3; }
+.scene .g { fill: #0c1116; stroke: #414c56; stroke-width: 1; }
+.scene .l { fill: none; stroke: #6d7a86; stroke-width: 1.3; }
+.scene .p { fill: #2b353f; stroke: #7e8b97; stroke-width: 1.2; }
+.scene .w { fill: #e9c46a; }
+.scene .d { fill: #1f262d; }
+.scene .h { fill: #e14759; }
+.scene .c { fill: #e9c46a; opacity: 0; }
+.scene .hl { fill: none; stroke: #ff6b7a; stroke-width: 2; }
+.scene .x { fill: none; stroke: #0c1116; stroke-width: 1.6; }
+.scene .q { fill: none; stroke: #9aa7b2; }
+.scene .ok { fill: #14281a; stroke: #6ed274; stroke-width: 1.6; }
+.scene .okl { fill: none; stroke: #6ed274; }
+
+/* One pass from left to right each time an event is opened. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing .stop {
+    --wait: calc(var(--n) * 0.75s);
+  }
+
+  .is-playing .stop::after {
+    animation: run-line 0.75s linear var(--wait) backwards;
+  }
+
+  .is-playing .scene :is(.h, .hl, .x, .ok, .okl) {
+    animation: take-over 0.3s ease-out calc(var(--wait) + 0.25s + var(--s, 0) * 0.16s) backwards;
+  }
+
+  .is-playing .scene .c {
+    animation: let-go 0.3s ease-out calc(var(--wait) + 0.25s + var(--s, 0) * 0.16s) backwards;
+  }
+
+  .is-playing .scene .d {
+    animation: go-dark 0.5s steps(3) calc(var(--wait) + 0.2s + var(--s, 0) * 0.35s) backwards;
+  }
+
+  .is-on .spin {
+    animation: turn var(--turn, 8s) linear infinite;
+  }
+}
+
+@keyframes run-line {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes take-over {
+  from { opacity: 0; }
+}
+
+@keyframes let-go {
+  from { opacity: 1; }
+}
+
+@keyframes go-dark {
+  from { fill: #e9c46a; }
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- short facts in columns ---------- */
+.plain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.75rem 2.75rem;
+  margin-top: 1.6rem !important;
+}
+
+/* A name that has a page of its own. */
+.dossier-aka strong a,
+.name dt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* Four sit two by two, not three and one. */
+.plain-grid:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.dossier-section h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.plain-grid p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+.plain-grid .seen,
+.tool .seen,
+.technique .seen {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.seen a {
+  margin: 0 0 0 0.6rem;
+  color: var(--text);
+}
+
+.technique-groups {
+  display: grid;
+  gap: 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.techniques {
+  border-bottom: 1px solid var(--line);
+}
+
+.techniques summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: center;
+  min-height: 56px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.techniques summary::-webkit-details-marker {
+  display: none;
+}
+
+.techniques summary::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  content: "";
+}
+
+.techniques[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.techniques-count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.techniques ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.4rem 2.75rem;
+  padding: 0.5rem 0 1.5rem;
+}
+
+.techniques > p {
+  padding-bottom: 1.6rem;
+}
+
+.technique-name {
+  font-size: 0.95rem;
+}
+
+.technique-name a {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  min-height: 24px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+
+.technique-name a:hover {
+  color: var(--text);
+}
+
+.technique-name code,
+.names code {
+  color: inherit;
+  font: 500 0.86em/1 var(--font-mono);
+}
+
+/* ---------- tools, names, judgements ---------- */
+.tools,
+.names,
+.judgements {
+  margin-top: 1.4rem !important;
+}
+
+.tool,
+.name,
+.judgements li {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 46rem);
+  gap: 0.2rem 2.5rem;
+  scroll-margin-top: calc(var(--header-height) + 4rem);
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.tool p,
+.name dd,
+.judgements p {
+  color: var(--muted);
+}
+
+.name dt {
+  font-weight: 600;
+}
+
+.name-by {
+  color: var(--text);
+}
+
+.name-by::after {
+  content: ".";
+}
+
+.judgements li {
+  grid-template-columns: 11rem minmax(0, 46rem);
+  align-items: baseline;
+}
+
+.judgements p {
+  color: var(--text);
+}
+
+.sure {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.sure::before {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2px solid var(--ok);
+  border-radius: 50%;
+  background: var(--ok);
+  box-sizing: border-box;
+  content: "";
+}
+
+.sure-medium::before {
+  border-color: var(--warn);
+  background: linear-gradient(90deg, var(--warn) 50%, transparent 50%);
+}
+
+.sure-low::before {
+  border-color: var(--signal);
+  background: transparent;
+}
+
+.dossier-note {
+  max-width: 44rem;
+  margin-top: 2rem !important;
+  color: var(--muted);
+}
+
+.indicators {
+  margin-top: 2.25rem;
+}
+
+.indicators > p {
+  max-width: 44rem;
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+.indicators ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.2rem 2.75rem;
+  margin-top: 1.2rem;
+}
+
+.indicator code {
+  overflow-wrap: anywhere;
+}
+
+.indicator p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- sources ---------- */
+.sources {
+  counter-reset: source;
+  columns: 2;
+  column-gap: 3rem;
+  margin-top: 1.4rem !important;
+}
+
+.sources li {
+  position: relative;
+  break-inside: avoid;
+  scroll-margin-top: calc(var(--header-height) + 4rem);
+  padding: 0.45rem 0.6rem 0.45rem 2.4rem;
+  border-radius: 6px;
+  counter-increment: source;
+}
+
+.sources li::before {
+  position: absolute;
+  left: 0.3rem;
+  width: 1.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  content: counter(source);
+}
+
+.sources li:target,
+.tool:target {
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+
+.sources a {
+  display: inline-block;
+  min-height: 24px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+
+.sources a:hover {
+  text-decoration-color: currentColor;
+}
+
+.sources p + p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dossier-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 0 3.5rem;
+  color: var(--muted);
+}
+
+.dossier-end p + p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ---------- narrower screens ---------- */
+@media (max-width: 1000px) {
+  .dossier-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* The four places run down the page instead, joined by the red line. */
+  .route {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.5rem 0;
+  }
+
+  .stop {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: start;
+    padding: 0.7rem 0;
+  }
+
+  .stop .scene {
+    padding-left: 0.9rem;
+    box-sizing: border-box;
+  }
+
+  .stop > div {
+    padding: 0 1rem;
+  }
+
+  .stop::after {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+  }
+
+  .stop.is-unknown::after {
+    background: repeating-linear-gradient(180deg, var(--taken) 0 6px, transparent 6px 12px);
+  }
+
+  @keyframes run-line {
+    from { clip-path: inset(0 0 100%); }
+    to { clip-path: inset(0); }
+  }
+
+  .tool,
+  .name,
+  .judgements li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sources {
+    columns: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .dossier-nav {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+
+  .dossier-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .actor-breadcrumbs,
+  .dossier-nav,
+  .axis,
+  .steps,
+  .dossier-end .action,
+  .techniques .action {
+    display: none !important;
+  }
+
+  .is-live .event:not(.is-on) {
+    display: block;
+  }
+
+  .event {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+  }
+}
