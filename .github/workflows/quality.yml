@@ -159,7 +159,7 @@ jobs:
           server=$!
           trap 'kill $server' EXIT
           export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
-          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /writeups/htb/htb-reactor/ /observer/ "/observer/?id=attack-kerberoasting" "/observer/?id=service-ssh" "/observer/?id=artefact-etc-shadow" "/observer/?id=fundamentals-tls" /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
+          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /writeups/htb/htb-reactor/ /observer/ "/observer/?id=attack-kerberoasting" "/observer/?id=service-ssh" "/observer/?id=artefact-etc-shadow" /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
             npx --yes pa11y "http://127.0.0.1:8765$url"
           done
 

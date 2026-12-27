@@ -460,7 +460,7 @@ ports: 1645, 1646, 1812, 1813
 also: NPS, FreeRADIUS, 802.1X, AAA, Blast-RADIUS, Wi-Fi sign-in
 attack: T1110, T1557, T1133
 events: ref-windows-windows-event-logs-and-audit-policy, ref-network-telemetry-zeek
-links: attack-evil-twin, attack-vpn-account-abuse, service-tacacs-plus, fundamentals-wifi-and-vpn-8021x-eap-radius
+links: attack-evil-twin, attack-vpn-account-abuse, service-tacacs-plus
 source: RFC 2865, RADIUS | https://www.rfc-editor.org/rfc/rfc2865
 source: Blast-RADIUS, forging an answer | https://www.blastradius.fail/
 source: Microsoft, events 6272 and 6273 | https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-network-policy-server

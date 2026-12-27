@@ -7,7 +7,7 @@ ports: 80, 8080
 also: web server, Apache, nginx, IIS, HTTP/1.1, HTTP/2, access log
 attack: T1190, T1071.001, T1505.003, T1040
 events: ref-network-telemetry-zeek, ref-network-telemetry-proxy-and-secure-web-gateway-logs
-links: attack-web-shell, attack-sql-injection, attack-path-traversal, service-https-tls, fundamentals-http
+links: attack-web-shell, attack-sql-injection, attack-path-traversal, service-https-tls
 source: RFC 9110, HTTP | https://www.rfc-editor.org/rfc/rfc9110
 source: Apache, its log files | https://httpd.apache.org/docs/2.4/logs.html
 source: nginx, its log format | https://nginx.org/en/docs/http/ngx_http_log_module.html
@@ -63,7 +63,7 @@ ports: 443
 also: TLS, SSL, certificate, SNI, HSTS, JA4, QUIC, HTTP/3
 attack: T1573.002, T1071.001, T1557, T1588.004
 events: ref-network-telemetry-zeek, sysmon-3
-links: attack-c2-beaconing, attack-on-path-attack, service-http, fundamentals-tls
+links: attack-c2-beaconing, attack-on-path-attack, service-http
 source: RFC 9846, TLS 1.3 | https://www.rfc-editor.org/rfc/rfc9846
 source: RFC 8996, the end of TLS 1.0 and 1.1 | https://www.rfc-editor.org/rfc/rfc8996
 source: RFC 6797, HSTS | https://www.rfc-editor.org/rfc/rfc6797

@@ -7,7 +7,7 @@ ports: 25, 465, 587
 also: email, mail server, Postfix, Exchange, open relay, submission, SPF, DKIM, DMARC
 attack: T1566, T1114, T1071.003, T1048.003
 events: ref-network-telemetry-zeek, ref-cloud-saas-email-microsoft-365-and-entra-telemetry
-links: attack-phishing, attack-business-email-compromise, fundamentals-email-delivery, service-imap
+links: attack-phishing, attack-business-email-compromise, service-imap
 source: RFC 5321, SMTP | https://www.rfc-editor.org/rfc/rfc5321
 source: RFC 6409, sending your own mail | https://www.rfc-editor.org/rfc/rfc6409
 source: Postfix, who may send through you | https://www.postfix.org/SMTPD_ACCESS_README.html

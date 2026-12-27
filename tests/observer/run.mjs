@@ -21,10 +21,10 @@ const ids = (query) => results(query).map((entry) => entry.id);
 
 test("catalogue publishes schema v5 with contextual implementations and the expected record counts", () => {
   assert(catalogDocument.schemaVersion === 5, `expected schema v5, got ${catalogDocument.schemaVersion}`);
-  assert(catalogue.length === 703, `expected 703 entries, got ${catalogue.length}`);
+  assert(catalogue.length === 640, `expected 640 entries, got ${catalogue.length}`);
   assert(new Set(catalogue.map((entry) => entry.id)).size === catalogue.length, "duplicate catalogue id");
   assert(catalogue.every((entry) => entry.section && Array.isArray(entry.platforms) && entry.identifiers), "structured fields missing");
-  const expected = { fundamentals: 63, services: 83, ports: 247, attacks: 125, artefacts: 51, "tool-hunting": 1, operational: 133 };
+  const expected = { services: 83, ports: 247, attacks: 125, artefacts: 51, "tool-hunting": 1, operational: 133 };
   for (const [section, count] of Object.entries(expected)) {
     assert(catalogue.filter((entry) => entry.section === section).length === count, `${section} count mismatch`);
   }
@@ -57,25 +57,9 @@ const exactFixtures = [
   ["/var/www/html", "service-http"],
   ["Cobalt Strike", "tool-hunt-cobalt-strike"],
   ["CS Beacon", "tool-hunt-cobalt-strike"],
-  ["what happens when you type a URL", "fundamentals-browser-request"],
-  ["browser request journey", "fundamentals-browser-request"],
-  ["URL parsing", "fundamentals-url-navigation"],
-  ["DNS resolution in a browser", "fundamentals-browser-dns"],
-  ["browser rendering pipeline", "fundamentals-rendering-pipeline"],
-  ["DNS header flags", "fundamentals-browser-dns"],
-  ["MTU MSS", "fundamentals-local-network"],
-  ["TCP state machine", "fundamentals-tcp-quic"],
-  ["TLS 1.3 key schedule", "fundamentals-tls"],
-  ["HTTP/2 frames", "fundamentals-http"],
-  ["certificate chain validation", "fundamentals-tls"],
-  ["browser event loop", "fundamentals-rendering-pipeline"],
-  ["what happens when I turn on my PC", "fundamentals-power-on-sign-in"],
-  ["Winlogon LSASS", "fundamentals-power-on-and-sign-in-lsass-authentication-and-access-token"],
-  ["802.1X RADIUS", "fundamentals-wifi-and-vpn-8021x-eap-radius"],
-  ["what happens when I send an email", "fundamentals-email-delivery"],
-  ["SMTP mail flow", "fundamentals-email-delivery-queues-dns-mx-recipient-routing"],
-  ["SMB session setup", "fundamentals-network-file-access-session-setup-spnego-kerberos-ntlm"],
-  ["what OSI layer is ARP", "fundamentals-wifi-and-vpn-arp-nd-routing-dns"],
+  ["802.1X RADIUS", "service-radius"],
+  ["SMB session setup", "service-smb"],
+  ["Winlogon LSASS", "attack-lsass-credential-dumping"],
   ["Mimikatz", "attack-lsass-credential-dumping"],
   ["Rubeus", "attack-kerberoasting"],
   ["Impacket psexec", "attack-windows-service-execution"],
@@ -206,34 +190,17 @@ test("every rewritten page says something of its own", () => {
   const rewritten = full.filter((entry) => entry.walk || entry.inside);
   for (const entry of full) {
     if (entry.kind === "attack" || entry.kind === "service") assert(entry.walk, `${entry.id}: has no walk-through`);
-    if (entry.kind === "artefact") assert(entry.inside && entry.opened, `${entry.id}: does not show what is inside`);
+    if (entry.section === "artefacts") assert(entry.inside && entry.opened, `${entry.id}: does not show what is inside`);
   }
   const seen = new Map();
   for (const entry of rewritten) {
-    const lesson = entry.section === "fundamentals";
-    for (const line of [entry.summary, entry.significance, ...(lesson ? entry.wrong.map((sign) => sign.cause) : [entry.caveats, ...entry.stop]), ...entry.triage, ...[...(entry.walk?.steps || []), ...(entry.inside?.parts || [])].map((part) => part.text)]) {
+    for (const line of [entry.summary, entry.significance, entry.caveats, ...entry.triage, ...entry.stop, ...(entry.walk?.steps || entry.inside.parts).map((part) => part.text)]) {
       const owner = seen.get(line);
       assert(!owner || owner === entry.id, `${entry.id} and ${owner} share "${line}"`);
       seen.set(line, entry.id);
     }
-    assert(!/[\u2013\u2014]/.test(JSON.stringify([entry.walk, entry.inside, entry.opened, lesson && entry])), `${entry.id}: has a long dash`);
-    const left = lesson ? ["log", "quiet", "see", "page"] : ["log", "quiet"];
-    for (const step of entry.walk?.steps || []) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && left.filter((key) => step[key]).length === 1, `${entry.id}: "${step.label}" is not finished`);
-  }
-});
-
-test("a journey leads through its pages in order, and back", () => {
-  const journeys = full.filter((entry) => entry.kind === "fundamental-module" && entry.walk);
-  assert(journeys.length, "no journey has been written");
-  for (const journey of journeys) {
-    const stops = journey.walk.steps.map((step) => findById(full, step.page.id));
-    const chapters = full.filter((entry) => entry.kind === "fundamental-chapter" && entry.categories.includes(journey.title));
-    assert(stops.length === chapters.length && chapters.every((chapter) => stops.includes(chapter)), `${journey.id}: leaves out a chapter`);
-    stops.forEach((stop, index) => {
-      const { id, step, of, back, next } = stop.journey;
-      assert(id === journey.id && step === index + 1 && of === stops.length && back?.id === stops[index - 1]?.id && next?.id === stops[index + 1]?.id, `${stop.id}: does not know its place`);
-      assert(stop.title === journey.walk.steps[index].page.title && stop.wrong.length >= 3, `${stop.id}: is not finished`);
-    });
+    assert(!/[\u2013\u2014]/.test(JSON.stringify([entry.walk, entry.inside, entry.opened])), `${entry.id}: has a long dash`);
+    for (const step of entry.walk?.steps || []) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && Boolean(step.log) !== Boolean(step.quiet), `${entry.id}: "${step.label}" is not finished`);
   }
 });
 

@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { ICONS } from "./lib/guide-visuals.mjs";
 
 /*
- * Observer's attack, service, artefact and fundamentals pages, from
- * observer/content/ (the format is in the README there). Writes them into observer/data/shards/ and
+ * Observer's attack, service and artefact pages, from observer/content/ (the
+ * format is in the README there). Writes them into observer/data/shards/ and
  * observer/data/catalog.json.
  *
  * Run `node scripts/build-observer-pages.mjs` after changing one, then
@@ -17,19 +17,17 @@ const CHECK = process.argv.includes("--check");
 const SOURCE = "observer/content";
 const SHARDS = "observer/data/shards";
 const CATALOG = "observer/data/catalog.json";
-const GROUPS = { service: "services", port: "ports", artefact: "artefacts", attack: "attacks", fundamentals: "learn", ref: "learn", evt: "events", sysmon: "events", rdp: "events", def: "events", reg: "events", tech: "events", tool: "learn" };
+const GROUPS = { service: "services", port: "ports", artefact: "artefacts", attack: "attacks", ref: "learn", evt: "events", sysmon: "events", rdp: "events", def: "events", reg: "events", tech: "events", tool: "learn" };
 const text = (path) => readFileSync(resolve(ROOT, path), "utf8").replace(/\r\n/g, "\n");
 const json = (path) => JSON.parse(text(path));
 const errors = [];
 
 const { techniques } = json("data/attack.json");
-// What each kind of page is made of.
-const EVERYDAY = ["Check", "Normal", "Stop", "Find"];
+// What each kind of page is made of, besides Check, Normal, Stop and Find.
 const KINDS = {
-  attacks: { prefix: "attack", parts: ["Steps", ...EVERYDAY] },
-  services: { prefix: "service", parts: ["Steps", ...EVERYDAY] },
-  artefacts: { prefix: "artefact", parts: ["Inside", "Opened", ...EVERYDAY] },
-  fundamentals: { prefix: "fundamentals", parts: ["Steps", "Check", "Wrong"], optional: ["Inside", "Find"] }
+  attacks: { prefix: "attack", parts: ["Steps"] },
+  services: { prefix: "service", parts: ["Steps"] },
+  artefacts: { prefix: "artefact", parts: ["Inside", "Opened"] }
 };
 const shards = Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, json(`${SHARDS}/${kind}.json`)]));
 const catalog = json(CATALOG);
@@ -54,11 +52,9 @@ const readField = (page, line) => {
 
 // A file with its parts marked, as {1:text}, and what each part is.
 const readInside = (page, block) => {
-  // The notes start at "1. ". A sample can have an empty line of its own.
-  const cut = block.search(/\n{2,}1\. /);
-  const sample = block.slice(0, cut).trim(); const notes = block.slice(cut).trim().split(/\n{2,}/);
+  const [sample, ...notes] = block.trim().split(/\n{2,}/);
   const [, title] = /^title: (.+)$/.exec(sample.split("\n")[0]) || [];
-  const lines = sample.split("\n").slice(1).map((line) => (line || " ").split(/(\{\d+:.+?\})/).filter(Boolean).map((piece) => {
+  const lines = sample.split("\n").slice(1).map((line) => line.split(/(\{\d+:.+?\})/).filter(Boolean).map((piece) => {
     const [, number, shown] = /^\{(\d+):(.+)\}$/.exec(piece) || [];
     return number ? { part: number - 1, text: shown } : { text: piece };
   }));
@@ -106,17 +102,15 @@ const readWalk = (page, block) => {
     if (label.length > 40) errors.push(`${page}: "${label}" is too long for the drawing`);
     const step = { from: at(from), to: at(to), label, text: "" };
     for (const line of lines) {
-      const [, key, value] = /^(log|quiet|see|page|tries|then): (.+)$/.exec(line) || [];
+      const [, key, value] = /^(log|quiet|tries|then): (.+)$/.exec(line) || [];
       if (key === "log") { const [where, record, phrase] = value.split(" | "); step.log = { at: at(where), record, ...(phrase && { phrase }), fields: [] }; }
-      else if (key === "page") { const id = `fundamentals-${value}`; if (!pages.has(id)) errors.push(`${page}: there is no Observer page called ${id}`); step.page = { id, title: pages.get(id)?.title }; }
       else if (key === "tries") step.tries = list(value);
       else if (key === "quiet") { const [usual, odd] = value.split(" ~ "); Object.assign(step, { quiet: usual, ...(odd && { odd }) }); }
       else if (key) step[key] = value;
       else if (step.log && line.includes(" = ")) step.log.fields.push(readField(page, line));
       else step.text = `${step.text} ${line}`.trim();
     }
-    const left = ["log", "quiet", ...(page.startsWith("fundamentals-") ? ["see", "page"] : [])];
-    if (!step.text || left.filter((key) => step[key]).length !== 1) errors.push(`${page}: "${label}" needs a sentence, and one of ${left.join(", ")}`);
+    if (!step.text || Boolean(step.log) === Boolean(step.quiet)) errors.push(`${page}: "${label}" needs a sentence, and either a log or a reason nothing is recorded`);
     return step;
   }).filter(Boolean);
   return { places: places.map(({ key, ...place }) => place), steps };
@@ -153,10 +147,8 @@ for (const { kind, block, reviewed } of blocks) {
     else if (key === "source") meta.source.push(value); else meta[key] = value;
   }
   const parts = Object.fromEntries(rest.map((part) => { const cut = part.indexOf("\n"); return [part.slice(0, cut).trim(), part.slice(cut + 1).trim()]; }));
-  const { parts: needed, optional = [] } = KINDS[kind];
-  for (const name of needed) if (!parts[name]) errors.push(`${page}: needs ### ${name}`);
-  for (const name of Object.keys(parts)) if (![...needed, ...optional].includes(name)) errors.push(`${page}: ### ${name} does not belong here`);
-  if (!what || !why || needed.some((name) => !parts[name])) { errors.push(`${page}: needs what it is and why it matters`); continue; }
+  for (const name of [...KINDS[kind].parts, "Check", "Normal", "Stop", "Find"]) if (!parts[name]) errors.push(`${page}: needs ### ${name}`);
+  if (!what || !why || KINDS[kind].parts.some((name) => !parts[name])) { errors.push(`${page}: needs what it is and why it matters`); continue; }
   const relationships = {};
   const ports = list(meta.ports);
   for (const port of ports) {
@@ -178,22 +170,14 @@ for (const { kind, block, reviewed } of blocks) {
   const tools = list(meta.tools);
   const checks = bullets(parts.Check);
   const stop = bullets(parts.Stop);
-  if (checks.length !== 3 || (parts.Stop && (stop.length < 2 || stop.length > 3))) errors.push(`${page}: needs three checks, and two or three ways to stop it`);
-  const wrong = bullets(parts.Wrong).map((line) => {
-    const [sign, cause] = line.split(" | ");
-    if (!cause) errors.push(`${page}: cannot read "${line}"`);
-    return { sign, cause };
-  });
-  if (parts.Wrong && (wrong.length < 3 || wrong.length > 4)) errors.push(`${page}: needs three or four ways it goes wrong`);
-  const items = (parts.Find || "").split("\n").filter(Boolean).map((line) => {
+  if (checks.length !== 3 || stop.length < 2 || stop.length > 3) errors.push(`${page}: needs three checks, and two or three ways to stop it`);
+  const items = (parts.Find || "").split("\n").map((line) => {
     const [label, value, platform, kind, note] = line.split(" | ");
     if (!note) errors.push(`${page}: cannot read "${line}"`);
     return { label, value, platform, kind, note };
   });
   Object.assign(entry, {
-    summary: what, significance: why, commonImplementations: tools.map(plain), triage: checks,
-    ...(parts.Normal && { caveats: parts.Normal, stop }),
-    ...(wrong.length && { wrong }),
+    summary: what, significance: why, commonImplementations: tools.map(plain), triage: checks, caveats: parts.Normal, stop,
     ...(parts.Steps && { walk: readWalk(page, parts.Steps) }),
     ...(parts.Inside && { inside: readInside(page, parts.Inside) }),
     ...(parts.Opened && { opened: readOpened(page, parts.Opened) }),
@@ -205,25 +189,8 @@ for (const { kind, block, reviewed } of blocks) {
     attack: list(meta.attack).map((id) => technique(page, id)).filter(Boolean),
     sources, lastReviewed: reviewed
   });
-  if (kind === "fundamentals") {
-    // A page can put its close-up before its steps. What the old hand-kept pages had is dropped.
-    entry.closeUpFirst = Object.keys(parts).indexOf("Inside") >= 0 && Object.keys(parts).indexOf("Inside") < Object.keys(parts).indexOf("Steps");
-    delete entry.caveats;
-  }
-  const listed = pages.get(entry.id);
-  for (const key of Object.keys(listed)) listed[key] = entry[key];
-}
-
-// A journey's steps are pages of their own: each one says where it stands, and what comes before and after.
-const card = ({ id, title }) => ({ id, title });
-for (const journey of shards.fundamentals.entries.filter((entry) => written.has(entry.id) && entry.kind === "fundamental-module")) {
-  const stops = journey.walk.steps.map((step) => step.page);
-  journey.related = [...new Set([...stops.map((stop) => stop?.id), ...journey.related])];
-  stops.forEach((stop, index) => {
-    const entry = shards.fundamentals.entries.find((item) => item.id === stop?.id);
-    if (!entry || !written.has(entry.id)) { errors.push(`${journey.id}: step ${index + 1} needs a page that is written`); return; }
-    entry.journey = { ...card(journey), step: index + 1, of: stops.length, ...(index && { back: card(stops[index - 1]) }), ...(index < stops.length - 1 && { next: card(stops[index + 1]) }) };
-  });
+  const card = pages.get(entry.id);
+  for (const key of Object.keys(card)) card[key] = entry[key];
 }
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }

@@ -5,7 +5,7 @@ reviewed: 2026-12-23
 ## arp-spoofing
 attack: T1557.002
 events: ref-network-telemetry-packet-capture-and-wireshark, ref-windows-windows-network-utilities-ipconfig-netstat-route-arp-and-nslookup
-links: attack-on-path-attack, attack-dhcp-spoofing, fundamentals-local-network
+links: attack-on-path-attack, attack-dhcp-spoofing
 source: MITRE ATT&CK, ARP Cache Poisoning | https://attack.mitre.org/techniques/T1557/002/
 source: arpwatch, its manual | https://man.archlinux.org/man/arpwatch.8.en
 source: Juniper, ARP spoofing and inspection | https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/topic-map/understanding-and-using-dai.html
@@ -110,7 +110,7 @@ Servers that answer | nmap --script broadcast-dhcp-discover | Network | command 
 
 ## dns-cache-poisoning
 events: ref-network-telemetry-zeek
-links: service-dns, port-53, fundamentals-browser-dns, attack-on-path-attack
+links: service-dns, port-53, attack-on-path-attack
 source: RFC 5452, making DNS harder to fool | https://www.rfc-editor.org/rfc/rfc5452.html
 source: Cloudflare, SAD DNS explained | https://blog.cloudflare.com/sad-dns-explained/
 source: Zeek, the DNS log | https://docs.zeek.org/en/master/scripts/base/protocols/dns/main.zeek.html
@@ -280,7 +280,7 @@ Questions and answers | udp.port == 5355 or udp.port == 137 | Network | command 
 ## on-path-attack
 attack: T1557, T1040
 events: ref-network-telemetry-zeek, ref-network-telemetry-packet-capture-and-wireshark
-links: attack-arp-spoofing, attack-dhcp-spoofing, attack-evil-twin, service-https-tls, fundamentals-tls
+links: attack-arp-spoofing, attack-dhcp-spoofing, attack-evil-twin, service-https-tls
 source: MITRE ATT&CK, Adversary-in-the-Middle | https://attack.mitre.org/techniques/T1557/
 source: MITRE CAPEC, adversary in the middle | https://capec.mitre.org/data/definitions/94.html
 source: Zeek, the TLS log | https://docs.zeek.org/en/master/scripts/base/protocols/ssl/main.zeek.html
@@ -337,7 +337,7 @@ Bad certificates across the network | ssl.log, where validation_status is not "o
 attack: T1046
 tools: Nmap, Masscan, RustScan
 events: ref-network-telemetry-zeek, sysmon-3
-links: attack-smb-and-admin-share-lateral-movement, attack-snmp-abuse, fundamentals-tcp-quic
+links: attack-smb-and-admin-share-lateral-movement, attack-snmp-abuse
 source: Nmap, how each scan works | https://nmap.org/book/man-port-scanning-techniques.html
 source: MITRE ATT&CK, Network Service Discovery | https://attack.mitre.org/techniques/T1046/
 source: Zeek, the connection log | https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html
@@ -455,7 +455,7 @@ Named pipes | Sysmon log, events 17 and 18 | Windows | log | Some tools pass ord
 attack: T1599
 tools: Yersinia
 events: ref-network-telemetry-zeek, ref-network-telemetry-packet-capture-and-wireshark
-links: fundamentals-local-network, attack-arp-spoofing
+links: attack-arp-spoofing
 source: Scapy, a VLAN hopping example | https://scapy.readthedocs.io/en/latest/usage.html
 source: Juniper, bridging and VLANs | https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html
 source: Kali, what Yersinia can do | https://www.kali.org/tools/yersinia/
@@ -695,7 +695,7 @@ Tunnels open now | ss -tnp | Linux | command | Look for connections owned by ssh
 ## vpn-account-abuse
 attack: T1133, T1078
 events: evt-4625, evt-4624
-links: fundamentals-wifi-vpn, service-ike-ipsec, service-openvpn, service-wireguard, service-radius, attack-credential-stuffing, attack-ransomware
+links: service-ike-ipsec, service-openvpn, service-wireguard, service-radius, attack-credential-stuffing, attack-ransomware
 source: NCSC, virtual private networks | https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks
 source: MITRE ATT&CK, External Remote Services | https://attack.mitre.org/techniques/T1133/
 source: Ultimate Windows Security, event 6272 | https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventid=6272

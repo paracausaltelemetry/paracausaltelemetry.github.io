@@ -682,7 +682,7 @@ Keys being added | Security log, event 5136 | Windows | log | Needs Audit Direct
 attack: T1557.001
 tools: Impacket ntlmrelayx, Coercer
 events: evt-4768, evt-4624
-links: attack-llmnr-nbt-ns-poisoning, attack-ad-cs-certificate-abuse, service-smb, service-ldap, fundamentals-network-file-access
+links: attack-llmnr-nbt-ns-poisoning, attack-ad-cs-certificate-abuse, service-smb, service-ldap
 source: MITRE ATT&CK, Poisoning and SMB Relay | https://attack.mitre.org/techniques/T1557/001/
 source: Microsoft, relay to certificate services | https://support.microsoft.com/en-us/topic/kb5005413-mitigating-ntlm-relay-attacks-on-active-directory-certificate-services-ad-cs-3612b773-4043-4aa9-b23d-b87910cd3429
 source: Microsoft, where SMB signing is required | https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing

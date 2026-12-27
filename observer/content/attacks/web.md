@@ -720,7 +720,7 @@ Common addresses | /graphql, /api/graphql, /graphiql, /v1/graphql | Any | path |
 
 ## http-request-smuggling
 attack: T1190
-links: service-http, service-http-proxy, attack-session-hijacking, fundamentals-edge-origin
+links: service-http, service-http-proxy, attack-session-hijacking
 source: PortSwigger, request smuggling | https://portswigger.net/web-security/request-smuggling
 source: nginx, what the access log can hold | https://nginx.org/en/docs/http/ngx_http_log_module.html
 

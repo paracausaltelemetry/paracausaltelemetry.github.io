@@ -82,50 +82,10 @@ def switch(browser: Browser, width: int, height: int) -> None:
     page.context.close()
 
 
-def journey(browser: Browser, width: int, height: int) -> None:
-    page = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce").new_page()
-    problems: list[str] = []
-    page.on("pageerror", lambda error: problems.append(str(error)))
-    page.goto(f"{BASE}/observer/?id=fundamentals-browser-request", wait_until="load")
-    title = page.locator(".observer-card-title")
-    expect(page.locator(".walk-step")).to_have_count(12)
-
-    # A step of the journey leads to its own page, which opens here with its title focused and in view.
-    page.locator(".walk-step").nth(2).click()
-    page.locator(".walk-open").click()
-    expect(title).to_have_text("DNS resolution in the browser")
-    expect(title).to_be_focused()
-    expect(page.locator(".observer-journey")).to_have_text("Step 3 of 12 in From URL to Pixels")
-    assert page.url.endswith("id=fundamentals-browser-dns"), (width, page.url)
-    top = title.bounding_box()
-    header = page.locator("header").first.bounding_box()
-    assert header["y"] + header["height"] <= top["y"] < height, (width, "the title is out of view", top, header)
-
-    # Next and Back, by keyboard, then the browser's own Back button.
-    page.locator(".observer-turn.is-next").focus()
-    page.keyboard.press("Enter")
-    expect(title).to_have_text("Local network and encapsulation")
-    page.locator(".observer-turn.is-back").click()
-    expect(title).to_have_text("DNS resolution in the browser")
-    page.go_back()
-    expect(title).to_have_text("Local network and encapsulation")
-
-    # The first page has nothing before it, and the last has nothing after it.
-    page.goto(f"{BASE}/observer/?id=fundamentals-url-navigation", wait_until="load")
-    expect(page.locator(".observer-turn")).to_have_count(1)
-    expect(page.locator(".observer-wrong dt")).to_have_count(3)
-    page.goto(f"{BASE}/observer/?id=fundamentals-browser-evidence", wait_until="load")
-    expect(page.locator(".observer-turn")).to_have_count(1)
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "the page scrolls sideways")
-    assert problems == [], (width, problems)
-    page.context.close()
-
-
 with sync_playwright() as playwright:
     chromium = playwright.chromium.launch()
     for size in ((1366, 900), (390, 844)):
         walk(chromium, *size)
         switch(chromium, *size)
-        journey(chromium, *size)
     chromium.close()
-print("observer: walk, switch and journey ok")
+print("observer: walk and switch ok")

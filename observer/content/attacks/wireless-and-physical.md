@@ -6,7 +6,7 @@ reviewed: 2026-12-23
 attack: T1557.004
 tools: WiFi Pineapple, airgeddon
 events: ref-network-telemetry-packet-capture-and-wireshark
-links: fundamentals-wifi-vpn, fundamentals-wifi-and-vpn-8021x-eap-radius, attack-wi-fi-deauthentication, attack-rogue-access-point, attack-on-path-attack
+links: attack-wi-fi-deauthentication, attack-rogue-access-point, attack-on-path-attack
 source: MITRE ATT&CK, Evil Twin | https://attack.mitre.org/techniques/T1557/004/
 source: Kismet, its list of alerts | https://github.com/kismetwireless/kismet/blob/master/conf/kismet_alerts.conf
 source: Microsoft, signing in to a network with EAP | https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access
@@ -59,7 +59,7 @@ Saved networks | netsh wlan show profiles | Windows | command | What this laptop
 ## rogue-access-point
 attack: T1200
 events: ref-network-telemetry-zeek
-links: fundamentals-wifi-vpn, service-dhcp, attack-evil-twin, attack-hardware-implant
+links: service-dhcp, attack-evil-twin, attack-hardware-implant
 source: Meraki, Air Marshal | https://documentation.meraki.com/Wireless/Operate_and_Maintain/User_Guides/Monitoring_and_Reporting/Air_Marshal
 source: Juniper, 802.1X on switches | https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/802-1x-authentication-switching-devices.html
 source: MITRE ATT&CK, Hardware Additions | https://attack.mitre.org/techniques/T1200/
@@ -112,7 +112,7 @@ Which port is it on? | show mac address-table address 50c7.bf3a.9011 | Network |
 attack: T1498
 tools: aireplay-ng, mdk4
 events: ref-network-telemetry-packet-capture-and-wireshark
-links: fundamentals-wifi-and-vpn-authentication-and-association, attack-evil-twin, artefact-wi-fi-profiles
+links: attack-evil-twin, artefact-wi-fi-profiles
 source: Kismet, its list of alerts | https://github.com/kismetwireless/kismet/blob/master/conf/kismet_alerts.conf
 source: Wi-Fi Alliance, WPA3 and protected management frames | https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-wpa3-security
 source: MITRE ATT&CK, Network Denial of Service | https://attack.mitre.org/techniques/T1498/
@@ -159,7 +159,7 @@ Is protection on? | netsh wlan show interfaces | Windows | command | Shows wheth
 ## evil-maid
 attack: T1542.003
 events: ref-windows-windows-event-logs-and-audit-policy
-links: attack-bootkit, attack-cold-boot-attack, attack-hardware-implant, fundamentals-power-on-and-sign-in-tpm-measured-boot-and-secure-boot
+links: attack-bootkit, attack-cold-boot-attack, attack-hardware-implant
 source: Bruce Schneier, "Evil Maid" attacks | https://www.schneier.com/blog/archives/2009/10/evil_maid_attac.html
 source: Microsoft, BitLocker countermeasures | https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/countermeasures
 source: Microsoft, when BitLocker asks for the recovery key | https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview

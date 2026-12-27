@@ -1,13 +1,12 @@
 import { createFacets } from "./facets.js?v=276fa973-1";
 import { search, suggest } from "./search.js?v=276fa973-1";
 import { highlightElement } from "../highlight.js?v=276fa973";
-import { renderInside, renderOpened, renderWalk } from "./walk.js?v=ow4";
+import { renderInside, renderOpened, renderWalk } from "./walk.js?v=ow5";
 
 const KIND_LABEL = {
   event: "Event", sysmon: "Sysmon", registry: "Registry", artifact: "Artefact", technique: "ATT&CK",
   concept: "Concept", protocol: "Protocol", utility: "Utility", command: "Command", "log-source": "Log source", "cloud-event": "Cloud",
-  service: "Service", port: "Port", attack: "Attack", "tool-guide": "Field guide",
-  artefact: "Artefact", "fundamental-module": "Journey", "fundamental-chapter": "Chapter"
+  service: "Service", port: "Port", attack: "Attack", "tool-guide": "Field guide"
 };
 const DOMAIN_LABEL = {
   endpoint: "Endpoint", identity: "Identity", network: "Network", detection: "Detection", "incident-response": "IR / DFIR",
@@ -15,7 +14,7 @@ const DOMAIN_LABEL = {
   "vulnerability-management": "Vulnerability", operations: "Operations", systems: "Systems / hardware",
   governance: "Governance / risk", "application-security": "Application security"
 };
-const SECTION_LABEL = { fundamentals: "Fundamentals", services: "Services", ports: "Ports", attacks: "Attacks", artefacts: "Artefacts", "tool-hunting": "Tool Hunting", operational: "Operational reference" };
+const SECTION_LABEL = { services: "Services", ports: "Ports", attacks: "Attacks", artefacts: "Artefacts", "tool-hunting": "Tool Hunting", operational: "Operational reference" };
 const PLATFORM_LABEL = {
   windows: "Windows", linux: "Linux", macos: "macOS", identity: "Identity", network: "Network",
   web: "Web", cloud: "Cloud", containers: "Containers", ot: "OT / ICS", physical: "Physical"
@@ -250,48 +249,6 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     return wrap;
   };
 
-  // A link to another page of a journey: it opens here, at its top, without loading everything again.
-  const pageLink = (className, { id, title }, words = title) => {
-    const link = el("a", className, words);
-    link.href = `/observer/?id=${encodeURIComponent(id)}`;
-    link.addEventListener("click", async (event) => {
-      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      await openEntry(id, { announce: false });
-      status.textContent = `Showing ${title}.`;
-      const heading = detail.querySelector(".observer-card-title");
-      if (!heading) return;
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-      detail.scrollIntoView({ block: "start", behavior: "instant" });
-    });
-    return link;
-  };
-
-  // Where a chapter stands in its journey, and the way to the ones beside it.
-  const renderPlace = (journey) => {
-    const line = el("p", "observer-journey");
-    line.append(`Step ${journey.step} of ${journey.of} in `, pageLink("observer-journey-link", journey));
-    return line;
-  };
-  const renderTurns = ({ back, next }) => {
-    const nav = el("nav", "observer-turns");
-    nav.setAttribute("aria-label", "Steps of this journey");
-    for (const [page, words] of [[back, "Back"], [next, "Next"]]) {
-      if (!page) continue;
-      const link = pageLink(`observer-turn is-${words.toLowerCase()}`, page, "");
-      link.append(el("span", null, words), el("strong", null, page.title));
-      nav.append(link);
-    }
-    return nav;
-  };
-
-  const renderWrong = (signs) => {
-    const list = el("dl", "observer-wrong");
-    for (const { sign, cause } of signs) { const row = el("div"); row.append(el("dt", null, sign), el("dd", null, cause)); list.append(row); }
-    return list;
-  };
-
   const renderCard = (entry) => {
     const card = el("article", "observer-card");
     const head = el("header", "observer-card-head");
@@ -300,13 +257,10 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     if (entry.section) badges.append(el("span", "observer-badge observer-badge-cat", SECTION_LABEL[entry.section] || entry.section));
     for (const domain of entry.domains || []) badges.append(el("span", "observer-badge observer-badge-cat", DOMAIN_LABEL[domain] || domain));
     head.append(badges, el("h2", "observer-card-title", entry.title));
-    if (entry.journey) head.append(renderPlace(entry.journey));
     card.append(head, section("What it is", el("p", null, entry.summary)));
     const where = entry.locationGuide?.items?.length ? section("Where to look", renderLocationGuide(entry.locationGuide)) : "";
-    const lesson = entry.section === "fundamentals" && entry.walk;
-    const steps = entry.walk ? section("How it works, step by step", renderWalk(entry.walk, (page) => pageLink("walk-open", page, `Read more: ${page.title}`))) : "";
-    const closeUp = entry.inside ? section(entry.walk ? "A closer look" : "What is inside", renderInside(entry.inside)) : "";
-    if (steps || closeUp) card.append(...(entry.closeUpFirst ? [closeUp, steps] : [steps, closeUp]));
+    if (entry.walk) card.append(section("How it works, step by step", renderWalk(entry.walk)));
+    else if (entry.inside) card.append(section("What is inside", renderInside(entry.inside)));
     else card.append(where);
     if (entry.significance) card.append(section("Why it matters", el("p", null, entry.significance)));
     if (entry.opened) card.append(section("What is recorded when somebody opens it", renderOpened(entry.opened)));
@@ -321,8 +275,7 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
       for (const field of entry.fields) { const item = el("li"); item.append(el("strong", "observer-field-name", field.name), el("span", null, ` ${field.note}`)); list.append(item); }
       card.append(section("Fields to inspect", list));
     }
-    if (entry.triage?.length) card.append(section(lesson ? "Try it yourself" : "What to check", renderList(lesson ? "ul" : "ol", "observer-triage", entry.triage)));
-    if (entry.wrong) card.append(section("When it goes wrong", renderWrong(entry.wrong)));
+    if (entry.triage?.length) card.append(section("What to check", renderList("ol", "observer-triage", entry.triage)));
     if (entry.examples?.length) { const wrap = el("div", "observer-examples"); for (const example of entry.examples) wrap.append(renderExample(example)); card.append(section("Queries and commands", wrap)); }
     if (Array.isArray(entry.caveats)) card.append(section("Easy mistakes", renderList("ul", "observer-triage", entry.caveats)));
     else if (entry.caveats) card.append(section("What is normal", el("p", null, entry.caveats)));
@@ -356,7 +309,6 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
       footer.append(sources);
     }
     if (entry.lastReviewed) footer.append(el("p", "observer-reviewed", `Last reviewed ${entry.lastReviewed}`));
-    if (entry.journey) card.append(renderTurns(entry.journey));
     card.append(footer);
     return card;
   };

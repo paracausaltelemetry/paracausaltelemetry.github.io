@@ -7,7 +7,7 @@ ports: 53
 also: Domain Name System, name resolution, BIND, resolver, NXDOMAIN
 attack: T1071.004, T1572, T1557, T1584.002
 events: sysmon-22, ref-network-telemetry-zeek
-links: attack-dns-tunnelling, attack-dns-cache-poisoning, service-encrypted-dns, fundamentals-browser-dns
+links: attack-dns-tunnelling, attack-dns-cache-poisoning, service-encrypted-dns
 source: RFC 1034, how names work | https://www.rfc-editor.org/rfc/rfc1034
 source: RFC 1035, its messages | https://www.rfc-editor.org/rfc/rfc1035
 source: Microsoft, DNS server logging | https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-logging-and-diagnostics
@@ -172,7 +172,7 @@ ports: 67, 68, 546, 547
 also: Dynamic Host Configuration Protocol, lease, DHCPv6, dhcpd, Kea
 attack: T1557.003, T1557
 events: ref-network-telemetry-zeek
-links: attack-dhcp-spoofing, attack-rogue-access-point, fundamentals-wifi-and-vpn-ipv4-ipv6-configuration
+links: attack-dhcp-spoofing, attack-rogue-access-point
 source: RFC 2131, DHCP | https://www.rfc-editor.org/rfc/rfc2131
 source: RFC 8415, DHCP for IPv6 | https://www.rfc-editor.org/rfc/rfc8415
 source: Zeek, the DHCP log | https://docs.zeek.org/en/master/scripts/base/protocols/dhcp/main.zeek.html
@@ -279,7 +279,7 @@ ports: 179
 also: Border Gateway Protocol, autonomous system, ASN, RPKI, route
 attack: T1557, T1583, T1584
 events: ref-network-telemetry-zeek
-links: attack-bgp-route-hijacking, service-ospf, fundamentals-network-path
+links: attack-bgp-route-hijacking, service-ospf
 source: RFC 4271, BGP-4 | https://www.rfc-editor.org/rfc/rfc4271
 source: RFC 6811, checking who may announce a route | https://www.rfc-editor.org/rfc/rfc6811
 source: FRRouting, BGP | https://docs.frrouting.org/en/latest/bgp.html
@@ -378,7 +378,7 @@ ports: 500, 4500
 also: IPsec, IKEv2, IKEv1, ESP, NAT-T, site-to-site VPN, strongSwan
 attack: T1133, T1572, T1110.002
 events: ref-network-telemetry-zeek
-links: attack-vpn-account-abuse, service-openvpn, service-wireguard, fundamentals-wifi-and-vpn-vpn-handshake-keys-adapter
+links: attack-vpn-account-abuse, service-openvpn, service-wireguard
 source: RFC 7296, IKEv2 | https://www.rfc-editor.org/rfc/rfc7296
 source: RFC 3948, IPsec through a home router | https://www.rfc-editor.org/rfc/rfc3948
 source: Zeek, the connection log | https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html

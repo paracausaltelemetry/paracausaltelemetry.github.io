@@ -1212,10 +1212,6 @@
           {
             "id": "ref-windows-windows-network-utilities-ipconfig-netstat-route-arp-and-nslookup",
             "title": "Windows network utilities: ipconfig, netstat, route, arp and nslookup"
-          },
-          {
-            "id": "fundamentals-local-network",
-            "title": "Local network and encapsulation"
           }
         ],
         "attacks": [
@@ -1232,7 +1228,6 @@
       "related": [
         "ref-network-telemetry-packet-capture-and-wireshark",
         "ref-windows-windows-network-utilities-ipconfig-netstat-route-arp-and-nslookup",
-        "fundamentals-local-network",
         "attack-on-path-attack",
         "attack-dhcp-spoofing"
       ],
@@ -7904,10 +7899,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-browser-dns",
-            "title": "DNS resolution in the browser"
           }
         ],
         "services": [
@@ -7931,7 +7922,6 @@
       },
       "related": [
         "ref-network-telemetry-zeek",
-        "fundamentals-browser-dns",
         "service-dns",
         "port-53",
         "attack-on-path-attack"
@@ -8597,12 +8587,6 @@
             "id": "attack-supply-chain-compromise",
             "title": "Supply-chain compromise"
           }
-        ],
-        "learn": [
-          {
-            "id": "fundamentals-url-navigation",
-            "title": "URL input and navigation"
-          }
         ]
       },
       "related": [
@@ -8610,8 +8594,7 @@
         "sysmon-15",
         "sysmon-22",
         "attack-malicious-documents-and-macros",
-        "attack-supply-chain-compromise",
-        "fundamentals-url-navigation"
+        "attack-supply-chain-compromise"
       ],
       "attack": [
         {
@@ -9079,10 +9062,6 @@
           {
             "id": "ref-windows-windows-event-logs-and-audit-policy",
             "title": "Windows Event Logs and audit policy"
-          },
-          {
-            "id": "fundamentals-power-on-and-sign-in-tpm-measured-boot-and-secure-boot",
-            "title": "TPM measured boot and Secure Boot"
           }
         ],
         "attacks": [
@@ -9102,7 +9081,6 @@
       },
       "related": [
         "ref-windows-windows-event-logs-and-audit-policy",
-        "fundamentals-power-on-and-sign-in-tpm-measured-boot-and-secure-boot",
         "attack-bootkit",
         "attack-cold-boot-attack",
         "attack-hardware-implant"
@@ -9268,14 +9246,6 @@
           {
             "id": "ref-network-telemetry-packet-capture-and-wireshark",
             "title": "Packet capture and Wireshark"
-          },
-          {
-            "id": "fundamentals-wifi-vpn",
-            "title": "From Wi-Fi to VPN"
-          },
-          {
-            "id": "fundamentals-wifi-and-vpn-8021x-eap-radius",
-            "title": "802.1X, EAP and RADIUS"
           }
         ],
         "attacks": [
@@ -9295,8 +9265,6 @@
       },
       "related": [
         "ref-network-telemetry-packet-capture-and-wireshark",
-        "fundamentals-wifi-vpn",
-        "fundamentals-wifi-and-vpn-8021x-eap-radius",
         "attack-wi-fi-deauthentication",
         "attack-rogue-access-point",
         "attack-on-path-attack"
@@ -11323,19 +11291,12 @@
             "id": "attack-session-hijacking",
             "title": "Session hijacking"
           }
-        ],
-        "learn": [
-          {
-            "id": "fundamentals-edge-origin",
-            "title": "Edge, origin and application processing"
-          }
         ]
       },
       "related": [
         "service-http",
         "service-http-proxy",
-        "attack-session-hijacking",
-        "fundamentals-edge-origin"
+        "attack-session-hijacking"
       ],
       "attack": [
         {
@@ -16663,12 +16624,6 @@
             "id": "service-ldap",
             "title": "LDAP"
           }
-        ],
-        "learn": [
-          {
-            "id": "fundamentals-network-file-access",
-            "title": "From Network Path to Open File"
-          }
         ]
       },
       "related": [
@@ -16677,8 +16632,7 @@
         "attack-llmnr-nbt-ns-poisoning",
         "attack-ad-cs-certificate-abuse",
         "service-smb",
-        "service-ldap",
-        "fundamentals-network-file-access"
+        "service-ldap"
       ],
       "attack": [
         {
@@ -17103,10 +17057,6 @@
           {
             "id": "ref-network-telemetry-packet-capture-and-wireshark",
             "title": "Packet capture and Wireshark"
-          },
-          {
-            "id": "fundamentals-tls",
-            "title": "TLS and certificate validation"
           }
         ],
         "attacks": [
@@ -17133,7 +17083,6 @@
       "related": [
         "ref-network-telemetry-zeek",
         "ref-network-telemetry-packet-capture-and-wireshark",
-        "fundamentals-tls",
         "attack-arp-spoofing",
         "attack-dhcp-spoofing",
         "attack-evil-twin",
@@ -19989,10 +19938,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-tcp-quic",
-            "title": "TCP or QUIC transport"
           }
         ],
         "events": [
@@ -20014,7 +19959,6 @@
       },
       "related": [
         "ref-network-telemetry-zeek",
-        "fundamentals-tcp-quic",
         "sysmon-3",
         "attack-smb-and-admin-share-lateral-movement",
         "attack-snmp-abuse"
@@ -21602,10 +21546,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-wifi-vpn",
-            "title": "From Wi-Fi to VPN"
           }
         ],
         "services": [
@@ -21627,7 +21567,6 @@
       },
       "related": [
         "ref-network-telemetry-zeek",
-        "fundamentals-wifi-vpn",
         "service-dhcp",
         "attack-evil-twin",
         "attack-hardware-implant"
@@ -26900,10 +26839,6 @@
           {
             "id": "ref-network-telemetry-packet-capture-and-wireshark",
             "title": "Packet capture and Wireshark"
-          },
-          {
-            "id": "fundamentals-local-network",
-            "title": "Local network and encapsulation"
           }
         ],
         "attacks": [
@@ -26916,7 +26851,6 @@
       "related": [
         "ref-network-telemetry-zeek",
         "ref-network-telemetry-packet-capture-and-wireshark",
-        "fundamentals-local-network",
         "attack-arp-spoofing"
       ],
       "attack": [
@@ -27103,12 +27037,6 @@
             "title": "4624: An account was successfully logged on"
           }
         ],
-        "learn": [
-          {
-            "id": "fundamentals-wifi-vpn",
-            "title": "From Wi-Fi to VPN"
-          }
-        ],
         "services": [
           {
             "id": "service-ike-ipsec",
@@ -27141,7 +27069,6 @@
       "related": [
         "evt-4625",
         "evt-4624",
-        "fundamentals-wifi-vpn",
         "service-ike-ipsec",
         "service-openvpn",
         "service-wireguard",
@@ -27586,10 +27513,6 @@
           {
             "id": "ref-network-telemetry-packet-capture-and-wireshark",
             "title": "Packet capture and Wireshark"
-          },
-          {
-            "id": "fundamentals-wifi-and-vpn-authentication-and-association",
-            "title": "802.11 authentication and association"
           }
         ],
         "attacks": [
@@ -27607,7 +27530,6 @@
       },
       "related": [
         "ref-network-telemetry-packet-capture-and-wireshark",
-        "fundamentals-wifi-and-vpn-authentication-and-association",
         "attack-evil-twin",
         "artefact-wi-fi-profiles"
       ],

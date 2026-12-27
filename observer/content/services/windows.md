@@ -7,7 +7,7 @@ ports: 445
 also: CIFS, Samba, file sharing, shared folder, SMB signing, administrative shares, ADMIN$, C$
 attack: T1021.002, T1557.001, T1570, T1486
 events: evt-5140, evt-4624, ref-network-telemetry-zeek
-links: attack-ntlm-relay, attack-smb-and-admin-share-lateral-movement, attack-ransomware, fundamentals-network-file-access, service-netbios
+links: attack-ntlm-relay, attack-smb-and-admin-share-lateral-movement, attack-ransomware, service-netbios
 source: Microsoft, SMB security | https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening
 source: Microsoft, finding and removing SMBv1 | https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3
 source: Microsoft, event 5145 | https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5145

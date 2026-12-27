@@ -20,7 +20,7 @@ const CHECK = process.argv.includes("--check");
 const KINDS = {
   event: "Windows event", sysmon: "Sysmon event", registry: "Registry", artifact: "Artefact", technique: "ATT&CK technique",
   concept: "Concept", utility: "Utility", "log-source": "Log source", service: "Service", port: "Port", attack: "Attack",
-  "tool-guide": "Tool guide", "fundamental-module": "Fundamentals", "fundamental-chapter": "Fundamentals"
+  "tool-guide": "Tool guide"
 };
 
 const shorten = (text, room) => (text.length <= room ? text : `${text.slice(0, room - 1).replace(/\s+\S*$/, "")}…`);

@@ -2566,10 +2566,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-network-path",
-            "title": "Network path and enterprise controls"
           }
         ],
         "attacks": [
@@ -2588,7 +2584,6 @@
       "related": [
         "port-179",
         "ref-network-telemetry-zeek",
-        "fundamentals-network-path",
         "attack-bgp-route-hijacking",
         "service-ospf"
       ],
@@ -3358,10 +3353,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-wifi-and-vpn-ipv4-ipv6-configuration",
-            "title": "IPv4 and IPv6 configuration"
           }
         ],
         "attacks": [
@@ -3381,7 +3372,6 @@
         "port-546",
         "port-547",
         "ref-network-telemetry-zeek",
-        "fundamentals-wifi-and-vpn-ipv4-ipv6-configuration",
         "attack-dhcp-spoofing",
         "attack-rogue-access-point"
       ],
@@ -3860,10 +3850,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-browser-dns",
-            "title": "DNS resolution in the browser"
           }
         ],
         "attacks": [
@@ -3887,7 +3873,6 @@
         "port-53",
         "sysmon-22",
         "ref-network-telemetry-zeek",
-        "fundamentals-browser-dns",
         "attack-dns-tunnelling",
         "attack-dns-cache-poisoning",
         "service-encrypted-dns"
@@ -7649,10 +7634,6 @@
           {
             "id": "ref-network-telemetry-proxy-and-secure-web-gateway-logs",
             "title": "Proxy and secure web gateway logs"
-          },
-          {
-            "id": "fundamentals-http",
-            "title": "HTTP request and response"
           }
         ],
         "attacks": [
@@ -7681,7 +7662,6 @@
         "port-8080",
         "ref-network-telemetry-zeek",
         "ref-network-telemetry-proxy-and-secure-web-gateway-logs",
-        "fundamentals-http",
         "attack-web-shell",
         "attack-sql-injection",
         "attack-path-traversal",
@@ -7915,10 +7895,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-tls",
-            "title": "TLS and certificate validation"
           }
         ],
         "events": [
@@ -7947,7 +7923,6 @@
       "related": [
         "port-443",
         "ref-network-telemetry-zeek",
-        "fundamentals-tls",
         "sysmon-3",
         "attack-c2-beaconing",
         "attack-on-path-attack",
@@ -8401,10 +8376,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-wifi-and-vpn-vpn-handshake-keys-adapter",
-            "title": "VPN handshake, keys and virtual adapter creation"
           }
         ],
         "attacks": [
@@ -8428,7 +8399,6 @@
         "port-500",
         "port-4500",
         "ref-network-telemetry-zeek",
-        "fundamentals-wifi-and-vpn-vpn-handshake-keys-adapter",
         "attack-vpn-account-abuse",
         "service-openvpn",
         "service-wireguard"
@@ -15554,10 +15524,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-wifi-and-vpn-8021x-eap-radius",
-            "title": "802.1X, EAP and RADIUS"
           }
         ],
         "attacks": [
@@ -15584,7 +15550,6 @@
         "port-1813",
         "ref-windows-windows-event-logs-and-audit-policy",
         "ref-network-telemetry-zeek",
-        "fundamentals-wifi-and-vpn-8021x-eap-radius",
         "attack-evil-twin",
         "attack-vpn-account-abuse",
         "service-tacacs-plus"
@@ -18141,10 +18106,6 @@
           {
             "id": "ref-network-telemetry-zeek",
             "title": "Zeek"
-          },
-          {
-            "id": "fundamentals-network-file-access",
-            "title": "From Network Path to Open File"
           }
         ],
         "attacks": [
@@ -18173,7 +18134,6 @@
         "evt-5140",
         "evt-4624",
         "ref-network-telemetry-zeek",
-        "fundamentals-network-file-access",
         "attack-ntlm-relay",
         "attack-smb-and-admin-share-lateral-movement",
         "attack-ransomware",
@@ -18467,10 +18427,6 @@
           {
             "id": "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
             "title": "Microsoft 365 and Entra telemetry"
-          },
-          {
-            "id": "fundamentals-email-delivery",
-            "title": "From Send to Inbox"
           }
         ],
         "attacks": [
@@ -18496,7 +18452,6 @@
         "port-587",
         "ref-network-telemetry-zeek",
         "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
-        "fundamentals-email-delivery",
         "attack-phishing",
         "attack-business-email-compromise",
         "service-imap"

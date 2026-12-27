@@ -887,30 +887,6 @@ body.light-mode .observer-chip {
   line-height: 1.6;
 }
 
-/* ── Fundamentals ────────────────────────────────────────────────────────────
-   Where a chapter stands in its journey, the way to its neighbours, and what a
-   fault looks like next to what causes it. */
-.observer-journey { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
-.observer-journey-link { display: inline-block; min-height: 24px; color: var(--text); font-weight: 600; text-underline-offset: 3px; }
-.observer-wrong { margin: 0; border-top: 1px solid var(--line-strong); }
-.observer-wrong > div { display: grid; gap: .15rem 1.6rem; padding: .75rem 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
-.observer-wrong dt { font-weight: 700; overflow-wrap: anywhere; }
-.observer-wrong dd { margin: 0; }
-.observer-turns { display: grid; gap: .6rem; }
-.observer-turn { display: grid; gap: .1rem; padding: .8rem 1rem; border: 1px solid var(--line-strong); color: var(--text); text-decoration: none; line-height: 1.4; }
-.observer-turn span { color: var(--muted); font-size: .85rem; }
-.observer-turn.is-next { text-align: right; }
-.observer-turn:hover { border-color: var(--text); }
-.observer-turn:focus-visible, .walk-open:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
-.observer-card-title:focus { outline: none; }
-.walk-open { display: inline-flex; align-items: center; min-height: 2.6rem; margin-top: 1.2rem; padding: .4rem 1rem; border: 1px solid var(--accent-blue); color: var(--text); font-weight: 600; line-height: 1.35; text-decoration: none; }
-.walk-open:hover { background: color-mix(in srgb, var(--accent-blue) 16%, transparent); }
-@media (min-width: 720px) {
-  .observer-wrong > div { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
-  .observer-turns { grid-template-columns: 1fr 1fr; }
-  .observer-turn.is-next { grid-column: 2; }
-}
-
 /* ── Walk-through ────────────────────────────────────────────────────────────
    One column per place, one row per step. Blue is the step being read. A round
    mark on a place's line means a record is left there. */
@@ -1069,9 +1045,6 @@ body.light-mode .observer-chip {
 @container (min-width: 46rem) {
   .walk-stage { float: left; width: 54%; padding-right: 1.8rem; }
   .walk-now { margin: 0 0 0 54%; padding: 0 0 0 1.8rem; border-top: 0; border-left: 1px solid var(--line-strong); min-height: 32rem; }
-  /* A long walk: the words follow the reader down the drawing. */
-  .is-long .walk-stage { border-right: 1px solid var(--line-strong); }
-  .is-long .walk-now { position: sticky; top: calc(var(--header-height) + 1.5rem); min-height: 0; border-left: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
