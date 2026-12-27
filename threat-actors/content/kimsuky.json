@@ -1,0 +1,1025 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-kimsuky",
+  "slug": "kimsuky",
+  "name": "Kimsuky",
+  "summary": "Kimsuky wants to know what the world plans to do about North Korea. Its favourite trick is to write to experts as a journalist or a colleague, and just ask them.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "North Korean government hackers",
+  "primaryFocus": "Finding out what other countries think about North Korea",
+  "knownFor": "Writes to experts, and just asks",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "North Korea",
+    "assessment": "The US says that Kimsuky is part of North Korea's military intelligence service, and put it under sanctions in 2023.",
+    "confidence": "high",
+    "sourceIds": [
+      "securityweek-dmarc",
+      "record-vendors",
+      "mitre-kimsuky"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2012",
+      "qualification": "The US and MITRE both date it to at least 2012.",
+      "sourceIds": [
+        "securityweek-dmarc",
+        "mitre-kimsuky"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "MITRE and the US",
+      "name": "Kimsuky",
+      "externalId": "G0094",
+      "relationship": "canonical",
+      "description": "The name used on this page.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-kimsuky",
+        "securityweek-dmarc"
+      ]
+    },
+    {
+      "provider": "Google",
+      "name": "APT43",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-apt43",
+        "mitre-kimsuky"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Emerald Sleet",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Microsoft used to call it THALLIUM.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-kimsuky"
+      ]
+    },
+    {
+      "provider": "Proofpoint",
+      "name": "TA427",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-ta427",
+        "mitre-kimsuky"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Velvet Chollima",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-kimsuky"
+      ]
+    },
+    {
+      "provider": "MITRE",
+      "name": "Lazarus Group",
+      "externalId": "G0032",
+      "relationship": "overlap",
+      "description": "Another North Korean group, with its own page here. Some companies use its name for all of North Korea's hackers.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-kimsuky"
+      ],
+      "page": "/threat-actors/lazarus/"
+    }
+  ],
+  "assessment": [
+    {
+      "text": "The US government, Google, Proofpoint and South Korean companies all describe the same group, with the same interests.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityweek-dmarc",
+        "google-apt43",
+        "proofpoint-ta427"
+      ]
+    },
+    {
+      "text": "South Korean prosecutors tied the 2014 nuclear leak to North Korea because the malware looked like Kimsuky's. North Korea denied it.",
+      "confidence": "medium",
+      "sourceIds": [
+        "power-khnp",
+        "koreatimes-khnp"
+      ]
+    },
+    {
+      "text": "The break-in at the German missile maker rests on one report, in the news magazine Der Spiegel.",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-diehl"
+      ]
+    },
+    {
+      "text": "In August 2025 two hackers published what they said was a Kimsuky member's computer. Intel 471 found signs in it that point to China instead.",
+      "confidence": "low",
+      "sourceIds": [
+        "intel471-leak"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "South Korea",
+        "sourceIds": [
+          "record-vendors",
+          "google-apt43"
+        ]
+      },
+      {
+        "name": "United States",
+        "sourceIds": [
+          "hackernews-qr",
+          "proofpoint-ta427"
+        ]
+      },
+      {
+        "name": "Japan",
+        "sourceIds": [
+          "techtimes-japan",
+          "google-apt43"
+        ]
+      },
+      {
+        "name": "Germany and Ukraine",
+        "sourceIds": [
+          "securityweek-diehl",
+          "octoprobe-gitpower"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Think tanks and universities",
+        "sourceIds": [
+          "proofpoint-ta427",
+          "hackernews-qr"
+        ]
+      },
+      {
+        "name": "Diplomats, governments and the military",
+        "sourceIds": [
+          "google-apt43",
+          "cybersignal-webex"
+        ]
+      },
+      {
+        "name": "Nuclear research and power",
+        "sourceIds": [
+          "securityweek-kaeri",
+          "power-khnp"
+        ]
+      },
+      {
+        "name": "Software and defence companies",
+        "sourceIds": [
+          "record-vendors",
+          "securityweek-diehl"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Email",
+        "sourceIds": [
+          "securityweek-dmarc"
+        ]
+      },
+      {
+        "name": "Phones",
+        "sourceIds": [
+          "hackernews-qr"
+        ]
+      },
+      {
+        "name": "Windows",
+        "sourceIds": [
+          "techtimes-japan"
+        ]
+      },
+      {
+        "name": "GitHub and AnyDesk",
+        "sourceIds": [
+          "octoprobe-gitpower",
+          "techtimes-japan"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "nuclear-2014",
+      "name": "Shut down your reactors",
+      "short": "Nuclear papers",
+      "period": "December 2014",
+      "when": {
+        "from": "2014-12-09",
+        "to": "2015-03-17"
+      },
+      "scope": "North Korea, say South Korean prosecutors",
+      "summary": "Somebody who claimed to be against nuclear power posted papers from the company that runs South Korea's reactors. They told it to shut three of them by Christmas.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Emails to staff and former staff, with malware like Kimsuky's.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "stopped",
+          "text": "Prosecutors said that the company's own network wasn't broken into."
+        },
+        "data": {
+          "state": "reached",
+          "text": "94 files, taken from people's email. Among them were plans of valves in a cooling system."
+        }
+      },
+      "outcome": "reactor",
+      "impact": "No reactor was touched, and none was shut. Prosecutors said most of the papers were for training, and that the aim was to frighten people.",
+      "confidence": "medium",
+      "sourceIds": [
+        "koreatimes-khnp",
+        "power-khnp",
+        "piie-khnp"
+      ]
+    },
+    {
+      "id": "atomic-2021",
+      "name": "Thirteen strange addresses",
+      "short": "Atomic institute",
+      "period": "May 2021",
+      "when": {
+        "from": "2021-05-14"
+      },
+      "scope": "Probably Kimsuky",
+      "summary": "South Korea's only nuclear research institute was broken into. It denied it when a newspaper asked, and then said sorry.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A flaw in its VPN, the system that lets staff work from home.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "13 addresses that shouldn't have been there got into the institute's network."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said. The institute was still working out the damage."
+        }
+      },
+      "outcome": "plans",
+      "impact": "One of the addresses had been used by Kimsuky before. The institute fixed the VPN and blocked them.",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-kaeri",
+        "malwarebytes-kaeri"
+      ]
+    },
+    {
+      "id": "just-asking-2023",
+      "name": "Could you give me your view?",
+      "short": "Just asking",
+      "period": "2023 and 2024",
+      "when": {
+        "from": "2023-01-15",
+        "to": "2024-05-02"
+      },
+      "scope": "TA427, says Proofpoint",
+      "summary": "Experts on North Korea got friendly emails from journalists, professors and think tanks. The questions were good ones. The senders were fake.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A polite email, with no link and no file. It could go on for weeks or months.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "none",
+          "text": "Often there was no malware at all. The answers were what they wanted."
+        },
+        "data": {
+          "state": "reached",
+          "text": "What experts think about sanctions, talks and nuclear weapons, in their own words."
+        }
+      },
+      "outcome": "letters",
+      "impact": "Some emails seemed to come from a real organisation, as it hadn't told mail systems to refuse fakes. The US put out a warning in May 2024.",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-ta427",
+        "securityweek-dmarc",
+        "hackernews-dmarc"
+      ]
+    },
+    {
+      "id": "diehl-2024",
+      "name": "The missile maker",
+      "short": "Diehl Defence",
+      "period": "Reported September 2024",
+      "when": {
+        "from": "2024-09-30"
+      },
+      "scope": "Kimsuky, says Der Spiegel",
+      "summary": "Diehl makes the Iris-T missile, and had agreed to sell some to South Korea. Its staff got job offers that seemed to come from American defence companies.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A PDF about the job, with a trap in it.",
+          "scene": "job"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The report says that they got in. They had learned a lot about the company first."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "missile",
+      "impact": "They named their server after the company's home town. It also held copies of the sign-in pages of two German email services.",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-diehl"
+      ]
+    },
+    {
+      "id": "qr-2025",
+      "name": "Scan this code",
+      "short": "QR codes",
+      "period": "May and June 2025",
+      "when": {
+        "from": "2025-05-10",
+        "to": "2025-06-30"
+      },
+      "scope": "Kimsuky, says the FBI",
+      "summary": "Think tanks in the US got emails with a square code to scan. That moves the attack from a watched work computer to somebody's own phone.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "It promised a survey, a safe folder or a place at a conference. The conference didn't exist.",
+          "scene": "qr"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The code led to a fake Google sign-in page."
+        },
+        "data": {
+          "state": "reached",
+          "text": "From a stolen mailbox they wrote to the next person."
+        }
+      },
+      "outcome": "passwords",
+      "impact": "The FBI warned that attacks like this often steal the sign-in itself. Then a code on your phone doesn't help.",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-qr"
+      ]
+    },
+    {
+      "id": "fake-id-2025",
+      "name": "An identity card from ChatGPT",
+      "short": "Fake army ID",
+      "period": "July 2025",
+      "when": {
+        "from": "2025-07-17"
+      },
+      "scope": "Kimsuky, says Genians",
+      "summary": "The emails seemed to come from the office that makes identity cards for South Korea's military. They showed a sample card, drawn by ChatGPT.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A picture of a card, with malware beside it.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It let them take files, and control the computer from far away."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "idcard",
+      "impact": "ChatGPT normally refuses to copy an identity card. The researchers think it was told that this was only a sample design.",
+      "confidence": "medium",
+      "sourceIds": [
+        "record-id"
+      ]
+    },
+    {
+      "id": "vendors-2026",
+      "name": "Through the office software",
+      "short": "Software makers",
+      "period": "2025 to early 2026",
+      "when": {
+        "from": "2025-09-01",
+        "to": "2026-03-31"
+      },
+      "scope": "Kimsuky, says ENKI",
+      "summary": "The group broke into South Korean companies that make software for offices to work together. Then it went after their customers.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "One had a flaw in its mail server. At another, somebody was tricked.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They changed the companies' own sign-in pages, to collect passwords."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Details of the customers' servers. They then turned up on one of those servers."
+        }
+      },
+      "outcome": "relay",
+      "impact": "The companies hadn't asked for a second check when people sign in. ENKI says that this opened the door.",
+      "confidence": "medium",
+      "sourceIds": [
+        "record-vendors"
+      ]
+    },
+    {
+      "id": "webex-2026",
+      "name": "The meeting was real",
+      "short": "Webex meeting",
+      "period": "March and April 2026",
+      "when": {
+        "from": "2026-03-10",
+        "to": "2026-04-30"
+      },
+      "scope": "Kimsuky, says ENKI",
+      "summary": "South Korea's military and some companies were sent to a page for a Webex meeting. The meeting was a real one, on the right day. The page wasn't.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A copy of the Webex page, and copies of pages for security software.",
+          "scene": "fake"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The page checked that its malware was running before it sent the next part."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "meeting",
+      "impact": "They must have seen the timetable first. A link that fits your diary isn't proof that it's safe.",
+      "confidence": "medium",
+      "sourceIds": [
+        "cybersignal-webex"
+      ]
+    },
+    {
+      "id": "ukraine-japan-2026",
+      "name": "Answer first, malware later",
+      "short": "Ukraine and Japan",
+      "period": "August to November 2026",
+      "when": {
+        "from": "2026-08-06",
+        "to": "2026-11-02"
+      },
+      "scope": "Kimsuky, say Genians and Japan's cyber agency",
+      "summary": "Ukrainian experts on diplomacy were asked to speak at a conference in Korea. Offices in Japan got emails with links to files.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "In Ukraine the first email had nothing in it. The malware went only to people who answered.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "In Japan it ended with AnyDesk, a real program for controlling a computer from far away."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Files and orders went through ordinary GitHub accounts."
+        }
+      },
+      "outcome": "embassy",
+      "impact": "Three weeks after the report, 25 of the GitHub accounts were still working. Both cases may be the same team, but that isn't proven.",
+      "confidence": "medium",
+      "sourceIds": [
+        "octoprobe-gitpower",
+        "securityonline-gitpower",
+        "techtimes-japan"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They pretend to be somebody you know",
+      "description": "A journalist, a professor or an embassy. They read the person's real work first, so the questions make sense.",
+      "scope": "Kimsuky",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-ta427",
+        "securityweek-dmarc",
+        "hackernews-qr"
+      ]
+    },
+    {
+      "name": "They are patient",
+      "description": "The first few emails are harmless. The trap comes later, or never.",
+      "scope": "Kimsuky",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-ta427",
+        "octoprobe-gitpower"
+      ]
+    },
+    {
+      "name": "They read your mail quietly",
+      "description": "In a mailbox they may add a rule that sends them a copy of everything. Changing the password doesn't remove it.",
+      "scope": "Kimsuky",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-kimsuky"
+      ]
+    },
+    {
+      "name": "They pay their own way",
+      "description": "The group steals crypto to pay for its servers. It even launders it by renting computers that make new coins.",
+      "scope": "Kimsuky",
+      "confidence": "high",
+      "sourceIds": [
+        "google-apt43"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "AnyDesk",
+      "description": "A real remote control program. They install it, hide its window, and use it as a back door.",
+      "scope": "Kimsuky",
+      "seenIn": [
+        "ukraine-japan-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "techtimes-japan"
+      ]
+    },
+    {
+      "name": "HTTPSpy",
+      "description": "A back door seen since 2022. It has been used against a German defence company and the South Korean military.",
+      "scope": "Kimsuky",
+      "seenIn": [
+        "webex-2026"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "cybersignal-webex"
+      ]
+    },
+    {
+      "name": "Gomir",
+      "description": "A back door for Linux servers.",
+      "scope": "Kimsuky",
+      "seenIn": [
+        "vendors-2026"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "record-vendors"
+      ]
+    },
+    {
+      "name": "TRANSLATEXT",
+      "description": "An add-on for the Chrome browser that takes passwords, cookies and pictures of the screen.",
+      "scope": "Kimsuky",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-kimsuky"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1598",
+        "name": "Phishing for Information",
+        "tactic": "Reconnaissance",
+        "behaviour": "Asked experts for their views and their contacts, by email.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "just-asking-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "proofpoint-ta427"
+        ]
+      },
+      {
+        "id": "T1684.001",
+        "name": "Social Engineering: Impersonation",
+        "tactic": "Stealth",
+        "behaviour": "Pretended to be journalists, advisers and embassy staff.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "just-asking-2023",
+          "qr-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "hackernews-qr"
+        ]
+      },
+      {
+        "id": "T1566.001",
+        "name": "Phishing: Spearphishing Attachment",
+        "tactic": "Initial Access",
+        "behaviour": "Sent files that people in Korea often use, with malware inside.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "nuclear-2014",
+          "diehl-2024",
+          "fake-id-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "securityweek-diehl"
+        ]
+      },
+      {
+        "id": "T1566.002",
+        "name": "Phishing: Spearphishing Link",
+        "tactic": "Initial Access",
+        "behaviour": "Sent links, some of them as QR codes.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "qr-2025",
+          "ukraine-japan-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "hackernews-qr",
+          "techtimes-japan"
+        ]
+      },
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used flaws in VPNs and mail servers.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "atomic-2021",
+          "vendors-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "securityweek-kaeri",
+          "record-vendors"
+        ]
+      },
+      {
+        "id": "T1056.003",
+        "name": "Input Capture: Web Portal Capture",
+        "tactic": "Credential Access",
+        "behaviour": "Copied sign-in pages, or changed the real ones.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "qr-2025",
+          "vendors-2026",
+          "diehl-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "record-vendors"
+        ]
+      },
+      {
+        "id": "T1114.003",
+        "name": "Email Collection: Email Forwarding Rule",
+        "tactic": "Collection",
+        "behaviour": "Set mailboxes to send them a copy of each email.",
+        "scope": "Kimsuky",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky"
+        ]
+      },
+      {
+        "id": "T1176.001",
+        "name": "Software Extensions: Browser Extensions",
+        "tactic": "Persistence",
+        "behaviour": "Installed browser add-ons that steal passwords.",
+        "scope": "Kimsuky",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky"
+        ]
+      },
+      {
+        "id": "T1219.002",
+        "name": "Remote Access Tools: Remote Desktop Software",
+        "tactic": "Command and Control",
+        "behaviour": "Used real remote control programs.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "ukraine-japan-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "techtimes-japan",
+          "mitre-kimsuky"
+        ]
+      },
+      {
+        "id": "T1053.005",
+        "name": "Scheduled Task/Job: Scheduled Task",
+        "tactic": "Persistence",
+        "behaviour": "Ran their script again every few minutes with a scheduled task.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "ukraine-japan-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "techtimes-japan"
+        ]
+      },
+      {
+        "id": "T1102.002",
+        "name": "Web Service: Bidirectional Communication",
+        "tactic": "Command and Control",
+        "behaviour": "Kept orders and stolen files on GitHub and blogs.",
+        "scope": "Kimsuky",
+        "seenIn": [
+          "ukraine-japan-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "octoprobe-gitpower"
+        ]
+      },
+      {
+        "id": "T1657",
+        "name": "Financial Theft",
+        "tactic": "Impact",
+        "behaviour": "Stole crypto to pay for their servers.",
+        "scope": "Kimsuky",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-kimsuky",
+          "google-apt43"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Check the person another way",
+      "description": "Before you answer a journalist or an embassy you don't know, find their number yourself and ring them.",
+      "links": [
+        {
+          "label": "Spearphishing",
+          "href": "/observer/?id=attack-spearphishing"
+        }
+      ],
+      "sourceIds": [
+        "proofpoint-ta427",
+        "hackernews-qr"
+      ]
+    },
+    {
+      "name": "Set DMARC to reject",
+      "description": "It's a setting for your own domain. It tells other mail systems to refuse emails that only pretend to come from you.",
+      "links": [
+        {
+          "label": "Phishing",
+          "href": "/observer/?id=attack-phishing"
+        },
+        {
+          "label": "Business email compromise",
+          "href": "/observer/?id=attack-business-email-compromise"
+        }
+      ],
+      "sourceIds": [
+        "securityweek-dmarc",
+        "hackernews-dmarc"
+      ]
+    },
+    {
+      "name": "Use passkeys",
+      "description": "A passkey doesn't work on a copy of the page. A code from your phone does, and can be stolen there.",
+      "links": [
+        {
+          "label": "Stolen sign-ins",
+          "href": "/observer/?id=attack-adversary-in-the-middle-phishing-and-cookie-theft"
+        }
+      ],
+      "sourceIds": [
+        "hackernews-qr",
+        "record-vendors"
+      ]
+    },
+    {
+      "name": "Look for AnyDesk that nobody installed",
+      "description": "Keep a list of the remote control programs you allow. Look at scheduled tasks, and at mailbox rules that forward everything.",
+      "links": [
+        {
+          "label": "Scheduled tasks",
+          "href": "/observer/?id=attack-scheduled-task-persistence"
+        },
+        {
+          "label": "Event 4698",
+          "href": "/observer/?id=evt-4698"
+        }
+      ],
+      "sourceIds": [
+        "techtimes-japan",
+        "mitre-kimsuky"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-kimsuky",
+      "publisher": "MITRE ATT&CK",
+      "title": "Kimsuky, G0094",
+      "url": "https://attack.mitre.org/groups/G0094/",
+      "published": "2019-08-26",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "piie-khnp",
+      "publisher": "Peterson Institute for International Economics",
+      "title": "More cyber: the Korea Hydro and Nuclear Power Company (KHNP) hacks",
+      "url": "https://www.piie.com/blogs/north-korea-witness-transformation/more-cyber-korea-hydro-and-nuclear-power-company-khnp-hacks",
+      "published": "2015-02-13",
+      "type": "research"
+    },
+    {
+      "id": "koreatimes-khnp",
+      "publisher": "The Korea Times",
+      "title": "N. Korea behind nuke power plant data leakage: investigators",
+      "url": "https://www.koreatimes.co.kr/southkorea/20150317/n-korea-behind-nuke-power-plant-data-leakage-investigators",
+      "published": "2015-03-17",
+      "type": "news"
+    },
+    {
+      "id": "power-khnp",
+      "publisher": "POWER magazine",
+      "title": "S. Korea points to N. Korea for nuclear plant hacking",
+      "url": "https://www.powermag.com/s-korea-points-to-n-korea-for-nuclear-plant-hacking/",
+      "published": "2015-03-18",
+      "type": "news"
+    },
+    {
+      "id": "securityweek-kaeri",
+      "publisher": "SecurityWeek",
+      "title": "South Korean Atomic Energy Research Institute confirms cyberattack",
+      "url": "https://www.securityweek.com/south-korean-atomic-energy-research-institute-confirms-cyberattack/",
+      "published": "2021-06-21",
+      "type": "news"
+    },
+    {
+      "id": "malwarebytes-kaeri",
+      "publisher": "Malwarebytes",
+      "title": "Atomic research institute breached via VPN vulnerability",
+      "url": "https://www.malwarebytes.com/blog/reports/2021/06/atomic-research-institute-breached-via-vpn-vulnerability",
+      "published": "2021-06-21",
+      "type": "research"
+    },
+    {
+      "id": "google-apt43",
+      "publisher": "Google",
+      "title": "APT43: North Korean group uses cybercrime to fund espionage operations",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt43-north-korea-cybercrime-espionage",
+      "published": "2023-03-28",
+      "type": "research"
+    },
+    {
+      "id": "proofpoint-ta427",
+      "publisher": "Proofpoint",
+      "title": "From social engineering to DMARC abuse: TA427's art of information gathering",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/social-engineering-dmarc-abuse-ta427s-art-information-gathering",
+      "published": "2024-04-16",
+      "type": "research"
+    },
+    {
+      "id": "securityweek-dmarc",
+      "publisher": "SecurityWeek",
+      "title": "US says North Korean hackers exploiting weak DMARC settings",
+      "url": "https://www.securityweek.com/us-says-north-korean-hackers-exploiting-weak-dmarc-settings/",
+      "published": "2024-05-03",
+      "type": "news"
+    },
+    {
+      "id": "hackernews-dmarc",
+      "publisher": "The Hacker News",
+      "title": "NSA, FBI alert on N. Korean hackers spoofing emails from trusted sources",
+      "url": "https://thehackernews.com/2024/05/nsa-fbi-alert-on-n-korean-hackers.html",
+      "published": "2024-05-03",
+      "type": "news"
+    },
+    {
+      "id": "securityweek-diehl",
+      "publisher": "SecurityWeek",
+      "title": "North Korea hackers linked to breach of German missile manufacturer",
+      "url": "https://www.securityweek.com/north-korea-hackers-linked-to-breach-of-german-missile-manufacturer/",
+      "published": "2024-09-30",
+      "type": "news"
+    },
+    {
+      "id": "intel471-leak",
+      "publisher": "Intel 471",
+      "title": "The Phrack leak: examining an APT's workstation",
+      "url": "https://www.intel471.com/blog/the-phrack-leak-examining-an-apts-workstation",
+      "published": "2025-09-04",
+      "type": "research"
+    },
+    {
+      "id": "record-id",
+      "publisher": "The Record",
+      "title": "North Korean operation uses ChatGPT to forge military IDs as part of cyberattack",
+      "url": "https://therecord.media/north-korea-kimsuky-hackers-phishing-fake-military-ids-chatgpt",
+      "published": "2025-09-17",
+      "type": "news"
+    },
+    {
+      "id": "hackernews-qr",
+      "publisher": "The Hacker News",
+      "title": "FBI warns North Korean hackers using malicious QR codes in spear-phishing",
+      "url": "https://thehackernews.com/2026/01/fbi-warns-north-korean-hackers-using.html",
+      "published": "2026-01-09",
+      "type": "news"
+    },
+    {
+      "id": "cybersignal-webex",
+      "publisher": "The CyberSignal",
+      "title": "Kimsuky used a fake Webex page to deliver an HTTPSpy variant to the South Korean military",
+      "url": "https://www.thecybersignal.com/kimsuky-httpspy-new-backdoor-south-korean-military-march-april-2026/",
+      "published": "2026-05-29",
+      "type": "news"
+    },
+    {
+      "id": "record-vendors",
+      "publisher": "The Record",
+      "title": "New Kimsuky campaign compromised South Korean software vendors",
+      "url": "https://therecord.media/kimsuky-north-korea-espionage-groupware-companies",
+      "published": "2026-07-22",
+      "type": "news"
+    },
+    {
+      "id": "octoprobe-gitpower",
+      "publisher": "OctoProbe",
+      "title": "Kimsuky's GitPower spy network still runs on GitHub, and its fake accounts leave a trail",
+      "url": "https://www.octoprobe.ai/blog/kimsuky-operation-gitpower-github-c2/",
+      "published": "2026-11-03",
+      "type": "research"
+    },
+    {
+      "id": "securityonline-gitpower",
+      "publisher": "SecurityOnline",
+      "title": "Kimsuky Operation GitPower staging infrastructure stays live on GitHub",
+      "url": "https://securityonline.info/kimsuky-operation-gitpower-github/",
+      "published": "2026-11-04",
+      "type": "news"
+    },
+    {
+      "id": "techtimes-japan",
+      "publisher": "Tech Times",
+      "title": "North Korean hackers target Japan with AnyDesk cyberattack; script names match 2025 campaign",
+      "url": "https://www.techtimes.com/articles/332390/20261209/north-korean-hackers-target-japan-anydesk-cyberattack-script-names-match-2025-campaign.htm",
+      "published": "2026-12-09",
+      "type": "news"
+    }
+  ]
+}

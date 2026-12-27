@@ -1,0 +1,383 @@
+{
+  "name": "APT29: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for APT29. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1195.002",
+      "color": "#09bac9",
+      "comment": "Hid a back door in a real update. Scope: APT29. Sources: Mandiant, Sekoia.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1110.003",
+      "color": "#09bac9",
+      "comment": "Tried a few common passwords, slowly, on many accounts. Scope: APT29. Sources: Microsoft, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1190",
+      "color": "#09bac9",
+      "comment": "Used known flaws in VPNs and mail servers. Scope: APT29. Sources: MITRE ATT&CK, CyberScoop.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "color": "#09bac9",
+      "comment": "Sent invitations with a link. Scope: APT29. Sources: Check Point, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.001",
+      "color": "#09bac9",
+      "comment": "Sent Remote Desktop files. Scope: APT29. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1606.002",
+      "color": "#09bac9",
+      "comment": "Made its own sign-in passes with a stolen certificate. Scope: APT29. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.001",
+      "color": "#09bac9",
+      "comment": "Added its own keys to apps in the cloud. Scope: APT29. Sources: MITRE ATT&CK, Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.005",
+      "color": "#09bac9",
+      "comment": "Added its own device to a victim's account. Scope: APT29. Sources: MITRE ATT&CK, Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1621",
+      "color": "#09bac9",
+      "comment": "Sent one sign-in request after another, until somebody pressed yes. Scope: APT29. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1114.002",
+      "color": "#09bac9",
+      "comment": "Read mail straight from the mail service. Scope: APT29. Sources: MITRE ATT&CK, Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1665",
+      "color": "#09bac9",
+      "comment": "Came from home connections near the victim. Scope: APT29. Sources: MITRE ATT&CK, Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1189",
+      "color": "#09bac9",
+      "comment": "Changed real websites, so that visitors were attacked. Scope: APT29. Sources: Sekoia, Amazon.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT29"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "APT29"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0016/"
+    },
+    {
+      "label": "NOS Nieuwsuur",
+      "url": "https://nos.nl/nieuwsuur/artikel/2213767-dutch-intelligence-first-to-alert-u-s-about-russian-hack-of-democratic-party"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/advisory-apt29-targets-covid-19-vaccine-development"
+    },
+    {
+      "label": "CyberScoop",
+      "url": "https://cyberscoop.com/coronavirus-vaccine-hacking-cozy-bear-apt29/"
+    },
+    {
+      "label": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor"
+    },
+    {
+      "label": "TechTarget",
+      "url": "https://www.techtarget.com/healthtechsecurity/news/366595164/White-House-SolarWinds-Hack-Impacted-9-Fed-Agencies-100-Entities"
+    },
+    {
+      "label": "UK government",
+      "url": "https://www.gov.uk/government/news/russia-uk-and-us-expose-global-campaigns-of-malign-activity-by-russian-intelligence-services"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2024/03/update-on-microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files/"
+    },
+    {
+      "label": "Check Point",
+      "url": "https://research.checkpoint.com/2025/apt29-phishing-campaign/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2025/04/apt29-deploys-grapeloader-malware.html"
+    },
+    {
+      "label": "Amazon",
+      "url": "https://aws.amazon.com/blogs/security/amazon-disrupts-watering-hole-campaign-by-russias-apt29/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/"
+    },
+    {
+      "label": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/08/04/midnight-blizzard-hotel-wi-fi-networks-hacking/"
+    },
+    {
+      "label": "Anthropic",
+      "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2026/09/russian-state-sponsored-hackers-use.html"
+    },
+    {
+      "label": "Sekoia",
+      "url": "https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/apt29-linked-hackers-hijack-web.html"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

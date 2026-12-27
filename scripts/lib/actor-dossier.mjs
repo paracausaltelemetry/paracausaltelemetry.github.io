@@ -10,26 +10,35 @@ const longDate = (value) => new Intl.DateTimeFormat("en-GB", { day: "numeric", m
 const names = (value) => value.split(" / ").join(", ");
 const sentence = (value) => value[0].toUpperCase() + value.slice(1);
 
-const STOPS = [["in", "Way in"], ["office", "Office network"], ["control", "Control network"], ["end", "What happened"]];
+// The third place is the control network for a group that goes after industry,
+// and servers and data for one that doesn't. Each event has a route.control or a
+// route.data, and every event on a page has the same one.
+const THIRD = { control: "Control network", data: "Servers and data" };
+const thirdOf = (actor) => (actor.campaigns[0]?.route?.data ? "data" : "control");
+const stopsOf = (actor) => [["in", "Way in"], ["office", "Office network"], [thirdOf(actor), THIRD[thirdOf(actor)]], ["end", "What happened"]];
 const STATES = ["reached", "wiped", "stopped", "unknown", "none"];
+const DATA_STATES = [...STATES, "locked"];
 
 // route.control.scene picks another drawing of the control network, see
 // actor-scenes.mjs.
 const controlScene = ({ scene, state }) => sceneFor(scene || "control", state === "unknown" ? "none" : state);
+const thirdScene = (place, stop) => (place === "data" ? sceneFor("data", stop.state === "unknown" ? "none" : stop.state) : controlScene(stop));
 
 // Anything wrong with the timeline.
 export const checkTimeline = (actor) => {
   const wrong = [];
   const events = new Set(actor.campaigns.map((event) => event.id));
+  const third = thirdOf(actor);
   for (const event of actor.campaigns) {
     if (!event.when || !event.route) { wrong.push(`${event.id}: needs a when and a route`); continue; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(event.when.from) || (event.when.to && !(event.when.to > event.when.from))) wrong.push(`${event.id}: when needs a from date, and a later to date if it has one`);
     if (!event.short) wrong.push(`${event.id}: needs a short name for the timeline`);
-    for (const [place] of STOPS.slice(0, 3)) {
-      const stop = event.route[place];
-      if (!stop?.text || !STATES.includes(stop.state)) wrong.push(`${event.id}: route.${place} needs a text and a state (${STATES.join(", ")})`);
+    for (const place of ["in", "office", third]) {
+      const stop = event.route[place], states = place === "data" ? DATA_STATES : STATES;
+      if (!stop?.text || !states.includes(stop.state)) wrong.push(`${event.id}: route.${place} needs a text and a state (${states.join(", ")})`);
     }
-    try { sceneFor("in", event.route.in.scene); controlScene(event.route.control); sceneFor("end", event.outcome); } catch { wrong.push(`${event.id}: unknown drawing`); }
+    if (event.route.control && event.route.data) wrong.push(`${event.id}: a route has a control or a data, not both`);
+    try { sceneFor("in", event.route.in.scene); thirdScene(third, event.route[third]); sceneFor("end", event.outcome); } catch { wrong.push(`${event.id}: unknown drawing`); }
   }
   actor.campaigns.forEach((event, i) => { if (event.when?.from < actor.campaigns[i - 1]?.when?.from) wrong.push(`${event.id}: events must be in date order`); });
   for (const item of [...actor.malware, ...Object.values(actor.ttps).flat()]) for (const id of item.seenIn || []) if (!events.has(id)) wrong.push(`${item.name}: seenIn names an unknown event, ${id}`);
@@ -96,14 +105,14 @@ export const renderDossier = (actor) => {
 
   const stop = (event, [place, label], i) => {
     const { state, text, scene } = place === "end" ? { state: "end", text: event.impact } : event.route[place];
-    const drawing = place === "in" ? sceneFor("in", scene) : place === "end" ? sceneFor("end", event.outcome) : place === "control" ? controlScene(event.route.control) : sceneFor("office", state === "unknown" ? "none" : state);
+    const drawing = place === "in" ? sceneFor("in", scene) : place === "end" ? sceneFor("end", event.outcome) : place in THIRD ? thirdScene(place, event.route[place]) : sceneFor("office", state === "unknown" ? "none" : state);
     return `<li class="stop is-${state}" style="--n:${i}">${drawing}<div><h4>${label}</h4><p>${esc(text)}</p></div></li>`;
   };
   const events = actor.campaigns.map((event) => {
     const tools = actor.malware.filter((item) => item.seenIn?.includes(event.id));
     return `<article class="event" id="${esc(event.id)}" aria-labelledby="${esc(event.id)}-title">
               <header><p class="event-when">${esc(event.period)}</p><h3 id="${esc(event.id)}-title">${esc(event.name)}</h3><p>${esc(event.summary)}</p></header>
-              <ol class="route">${STOPS.map((place, i) => stop(event, place, i)).join("")}</ol>
+              <ol class="route">${stopsOf(actor).map((place, i) => stop(event, place, i)).join("")}</ol>
               <footer><p><span class="label">Blamed on</span> ${esc(event.scope)}</p>${tools.length ? `<p><span class="label">Tools</span> ${tools.map((item) => `<a href="#tool-${slug(item.name)}">${esc(item.name)}</a>`).join("")}</p>` : ""}<p><span class="label">Sources</span> ${refs(event.sourceIds)}</p>${event.confidence === "high" ? "" : `<p>${sure(event.confidence)}</p>`}</footer>
             </article>`;
   }).join("\n            ");
@@ -134,8 +143,7 @@ export const renderDossier = (actor) => {
             <h2 id="ttps-title">How they work</h2>
             <ul class="plain-grid">${actor.capabilities.map((item) => `<li><h3>${esc(item.name)}</h3><p>${esc(item.description)} ${refs(item.sourceIds)}</p></li>`).join("")}</ul>
             <div class="technique-groups">
-            ${techniques("enterprise", "On the office network")}
-            ${techniques("ics", "On the control network")}
+            ${techniques("enterprise", actor.ttps.ics ? "On the office network" : "Matched to MITRE ATT&amp;CK")}${actor.ttps.ics ? `\n            ${techniques("ics", "On the control network")}` : ""}
             </div>
           </section>
           <section class="dossier-section" id="tools" aria-labelledby="tools-title">

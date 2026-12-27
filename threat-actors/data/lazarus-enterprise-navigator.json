@@ -1,0 +1,403 @@
+{
+  "name": "Lazarus Group: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Lazarus Group. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1566.003",
+      "color": "#09bac9",
+      "comment": "Contacted people through job sites and LinkedIn. Scope: Lazarus Group. Sources: MITRE ATT&CK, BleepingComputer.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1684.001",
+      "color": "#09bac9",
+      "comment": "Pretended to be recruiters, and held real interviews. Scope: Lazarus Group. Sources: MITRE ATT&CK, BleepingComputer.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "color": "#09bac9",
+      "comment": "Sent links to files, such as a CV. Scope: Lazarus Group. Sources: MITRE ATT&CK, The Daily Star.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.002",
+      "color": "#09bac9",
+      "comment": "Relied on somebody running a test, a form or a PDF reader. Scope: Lazarus Group. Sources: MITRE ATT&CK, BleepingComputer, ESET.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1195.002",
+      "color": "#09bac9",
+      "comment": "Hid their code in another company's program or web page. Scope: Lazarus Group. Sources: Google, BleepingComputer.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1189",
+      "color": "#09bac9",
+      "comment": "Left malware on real websites that the victims visit. Scope: Lazarus Group. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1210",
+      "color": "#09bac9",
+      "comment": "Spread through a flaw in Windows file sharing. Scope: Lazarus Group. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1574.001",
+      "color": "#09bac9",
+      "comment": "Had a real program load their code by mistake. Scope: Lazarus Group. Sources: MITRE ATT&CK, ESET, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1555.003",
+      "color": "#09bac9",
+      "comment": "Took passwords out of web browsers. Scope: Lazarus Group. Sources: SC Media, Symantec.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1561.002",
+      "color": "#09bac9",
+      "comment": "Wiped disks, so that computers couldn't start. Scope: Lazarus Group. Sources: MITRE ATT&CK, FBI.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "color": "#09bac9",
+      "comment": "Locked files and asked for money. Scope: Lazarus Group. Sources: MITRE ATT&CK, Symantec.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1657",
+      "color": "#09bac9",
+      "comment": "Sent money and crypto to themselves. Scope: Lazarus Group. Sources: FBI, BleepingComputer, ISACA.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Lazarus Group"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Lazarus Group"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0032/"
+    },
+    {
+      "label": "FBI",
+      "url": "https://www.fbi.gov/news/pressrel/press-releases/update-on-sony-investigation"
+    },
+    {
+      "label": "Fortune",
+      "url": "https://fortune.com/2015/01/07/fbi-director-sony/"
+    },
+    {
+      "label": "National Audit Office",
+      "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/"
+    },
+    {
+      "label": "UK government",
+      "url": "https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0366/"
+    },
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0094/"
+    },
+    {
+      "label": "The Daily Star",
+      "url": "https://www.thedailystar.net/tech-startup/news/when-north-korean-hackers-almost-pulled-billion-dollar-heist-bangladesh-bank-2115317"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise"
+    },
+    {
+      "label": "ESET",
+      "url": "https://www.welivesecurity.com/2023/04/20/linux-malware-strengthens-links-lazarus-3cx-supply-chain-attack/"
+    },
+    {
+      "label": "ISACA",
+      "url": "https://www.isaca.org/resources/isaca-journal/issues/2023/volume-6/lessons-learned-from-the-bangladesh-bank-heist"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/lazarus-hacked-bybit-via-breached-safe-wallet-developer-machine/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-confirms-lazarus-hackers-were-behind-15b-bybit-crypto-heist/"
+    },
+    {
+      "label": "ESET",
+      "url": "https://www.welivesecurity.com/en/eset-research/gotta-fly-lazarus-targets-uav-sector/"
+    },
+    {
+      "label": "Symantec",
+      "url": "https://www.security.com/blog-post/lazarus-medusa-ransomware"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/crypto-north-korea-theft-kelp"
+    },
+    {
+      "label": "TRM Labs",
+      "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history"
+    },
+    {
+      "label": "FBI",
+      "url": "https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack"
+    },
+    {
+      "label": "RTÉ",
+      "url": "https://www.rte.ie/news/2026/1101/1597504-fbi-crypyo/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/"
+    },
+    {
+      "label": "Cointelegraph",
+      "url": "https://cointelegraph.com/news/binance-fake-job-interviews-compromised-ai-tool-hack"
+    },
+    {
+      "label": "Associated Press, on NY1",
+      "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/12/fbi-says-us-has-seized-12-billion-worth-of-cryptocurrency-stolen-from-binance"
+    },
+    {
+      "label": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/11/15/north-korea-linked-lazarus-group-targets-30-servers-in-korea"
+    },
+    {
+      "label": "The Korea Times",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261218/north-korean-hackers-steal-8-bil-in-crypto-account-for-86-of-global-losses-report"
+    },
+    {
+      "label": "SC Media",
+      "url": "https://www.scworld.com/brief/north-korea-linked-lazarus-group-updates-blindingcan-backdoor"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

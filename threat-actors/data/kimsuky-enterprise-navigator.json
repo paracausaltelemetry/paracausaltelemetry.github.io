@@ -1,0 +1,379 @@
+{
+  "name": "Kimsuky: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Kimsuky. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1598",
+      "color": "#09bac9",
+      "comment": "Asked experts for their views and their contacts, by email. Scope: Kimsuky. Sources: MITRE ATT&CK, Proofpoint.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1684.001",
+      "color": "#09bac9",
+      "comment": "Pretended to be journalists, advisers and embassy staff. Scope: Kimsuky. Sources: MITRE ATT&CK, The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.001",
+      "color": "#09bac9",
+      "comment": "Sent files that people in Korea often use, with malware inside. Scope: Kimsuky. Sources: MITRE ATT&CK, SecurityWeek.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "color": "#09bac9",
+      "comment": "Sent links, some of them as QR codes. Scope: Kimsuky. Sources: MITRE ATT&CK, The Hacker News, Tech Times.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1190",
+      "color": "#09bac9",
+      "comment": "Used flaws in VPNs and mail servers. Scope: Kimsuky. Sources: MITRE ATT&CK, SecurityWeek, The Record.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1056.003",
+      "color": "#09bac9",
+      "comment": "Copied sign-in pages, or changed the real ones. Scope: Kimsuky. Sources: MITRE ATT&CK, The Record.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1114.003",
+      "color": "#09bac9",
+      "comment": "Set mailboxes to send them a copy of each email. Scope: Kimsuky. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1176.001",
+      "color": "#09bac9",
+      "comment": "Installed browser add-ons that steal passwords. Scope: Kimsuky. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1219.002",
+      "color": "#09bac9",
+      "comment": "Used real remote control programs. Scope: Kimsuky. Sources: Tech Times, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1053.005",
+      "color": "#09bac9",
+      "comment": "Ran their script again every few minutes with a scheduled task. Scope: Kimsuky. Sources: MITRE ATT&CK, Tech Times.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1102.002",
+      "color": "#09bac9",
+      "comment": "Kept orders and stolen files on GitHub and blogs. Scope: Kimsuky. Sources: MITRE ATT&CK, OctoProbe.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1657",
+      "color": "#09bac9",
+      "comment": "Stole crypto to pay for their servers. Scope: Kimsuky. Sources: MITRE ATT&CK, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Kimsuky"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Kimsuky"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0094/"
+    },
+    {
+      "label": "Peterson Institute for International Economics",
+      "url": "https://www.piie.com/blogs/north-korea-witness-transformation/more-cyber-korea-hydro-and-nuclear-power-company-khnp-hacks"
+    },
+    {
+      "label": "The Korea Times",
+      "url": "https://www.koreatimes.co.kr/southkorea/20150317/n-korea-behind-nuke-power-plant-data-leakage-investigators"
+    },
+    {
+      "label": "POWER magazine",
+      "url": "https://www.powermag.com/s-korea-points-to-n-korea-for-nuclear-plant-hacking/"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/south-korean-atomic-energy-research-institute-confirms-cyberattack/"
+    },
+    {
+      "label": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/reports/2021/06/atomic-research-institute-breached-via-vpn-vulnerability"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt43-north-korea-cybercrime-espionage"
+    },
+    {
+      "label": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/social-engineering-dmarc-abuse-ta427s-art-information-gathering"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/us-says-north-korean-hackers-exploiting-weak-dmarc-settings/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2024/05/nsa-fbi-alert-on-n-korean-hackers.html"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/north-korea-hackers-linked-to-breach-of-german-missile-manufacturer/"
+    },
+    {
+      "label": "Intel 471",
+      "url": "https://www.intel471.com/blog/the-phrack-leak-examining-an-apts-workstation"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/north-korea-kimsuky-hackers-phishing-fake-military-ids-chatgpt"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2026/01/fbi-warns-north-korean-hackers-using.html"
+    },
+    {
+      "label": "The CyberSignal",
+      "url": "https://www.thecybersignal.com/kimsuky-httpspy-new-backdoor-south-korean-military-march-april-2026/"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/kimsuky-north-korea-espionage-groupware-companies"
+    },
+    {
+      "label": "OctoProbe",
+      "url": "https://www.octoprobe.ai/blog/kimsuky-operation-gitpower-github-c2/"
+    },
+    {
+      "label": "SecurityOnline",
+      "url": "https://securityonline.info/kimsuky-operation-gitpower-github/"
+    },
+    {
+      "label": "Tech Times",
+      "url": "https://www.techtimes.com/articles/332390/20261209/north-korean-hackers-target-japan-anydesk-cyberattack-script-names-match-2025-campaign.htm"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

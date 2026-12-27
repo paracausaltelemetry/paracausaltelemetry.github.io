@@ -1,0 +1,367 @@
+{
+  "name": "APT41: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for APT41. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1195.002",
+      "color": "#09bac9",
+      "comment": "Hid malware in other companies' software and updates. Scope: APT41. Sources: MITRE ATT&CK, Kaspersky, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1190",
+      "color": "#09bac9",
+      "comment": "Used new and unknown flaws in websites and gateways. Scope: APT41. Sources: Google, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.001",
+      "color": "#09bac9",
+      "comment": "Sent emails with a malicious file attached. Scope: APT41. Sources: SecurityWeek, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "color": "#09bac9",
+      "comment": "Sent links to files on a real website that they had broken into. Scope: APT41. Sources: Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1505.003",
+      "color": "#09bac9",
+      "comment": "Left web pages on servers that ran their commands. Scope: APT41. Sources: Google, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1553.002",
+      "color": "#09bac9",
+      "comment": "Signed malware with certificates stolen from real companies. Scope: APT41. Sources: Kaspersky, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1574.001",
+      "color": "#09bac9",
+      "comment": "Had a real program load their code by mistake. Scope: APT41. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1102.002",
+      "color": "#09bac9",
+      "comment": "Sent orders and results through Google Calendar and cloud drives. Scope: APT41. Sources: Google, GBHackers.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1213.006",
+      "color": "#09bac9",
+      "comment": "Copied whole databases. Scope: APT41. Sources: Google, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1567.002",
+      "color": "#09bac9",
+      "comment": "Sent stolen files to Microsoft OneDrive. Scope: APT41. Sources: Google, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1542.003",
+      "color": "#09bac9",
+      "comment": "Put malware where it starts before Windows does. Scope: APT41. Sources: MITRE ATT&CK, Brandefense.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "color": "#09bac9",
+      "comment": "Locked computers for a ransom, to make money for themselves. Scope: APT41. Sources: MITRE ATT&CK, BleepingComputer.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT41"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "APT41"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0096/"
+    },
+    {
+      "label": "Kaspersky",
+      "url": "https://www.kaspersky.com/about/press-releases/2019_operation-shadowhammer-new-supply-chain-attack"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/asus-live-update-infected-with-backdoor-in-supply-chain-attack/"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-dual-espionage-and-cyber-crime-operation"
+    },
+    {
+      "label": "ESET",
+      "url": "https://www.welivesecurity.com/2020/01/31/winnti-group-targeting-universities-hong-kong/"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-initiates-global-intrusion-campaign-using-multiple-exploits"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/us-charges-chinese-winnti-hackers-for-attacking-100-plus-companies/"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-us-state-governments"
+    },
+    {
+      "label": "NBC News",
+      "url": "https://www.nbcnews.com/tech/security/chinese-hackers-covid-fraud-millions-rcna59636"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-arisen-from-dust"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/chinese-spies-impersonated-us-lawmaker-to-deliver-malware-to-trade-groups-report/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2025/09/china-linked-apt41-hackers-target-us.html"
+    },
+    {
+      "label": "CSO",
+      "url": "https://www.csoonline.com/article/4158396/china-linked-cloud-credential-heist-runs-on-typos-and-smtp.html"
+    },
+    {
+      "label": "GBHackers",
+      "url": "https://gbhackers.com/apt41-linked-bootkit-attack/"
+    },
+    {
+      "label": "Brandefense",
+      "url": "https://brandefense.io/security-news/blackx-uefi-bootkit-secure-boot-bypass/"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

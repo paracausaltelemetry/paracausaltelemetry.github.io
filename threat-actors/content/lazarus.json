@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-lazarus",
+  "slug": "lazarus",
+  "name": "Lazarus Group",
+  "summary": "Lazarus robs banks and crypto exchanges for North Korea. In October 2026 it took $6.3 billion from Binance in about 20 minutes. It began with a fake job interview.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "North Korean government hackers",
+  "primaryFocus": "Stealing money for the state, spying, and breaking things",
+  "knownFor": "Took $6.3 billion in 20 minutes",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "North Korea",
+    "assessment": "The US and the UK say that Lazarus works for the North Korean government. MITRE names its military intelligence service. North Korea denies the thefts.",
+    "confidence": "high",
+    "sourceIds": [
+      "mitre-lazarus",
+      "fbi-binance",
+      "uk-wannacry",
+      "cointelegraph-binance"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2009",
+      "qualification": "MITRE and ESET date the group to at least 2009.",
+      "sourceIds": [
+        "mitre-lazarus",
+        "eset-drones"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "MITRE and the UK",
+      "name": "Lazarus Group",
+      "externalId": "G0032",
+      "relationship": "canonical",
+      "description": "The name used on this page. Many people use it for all of North Korea's hackers.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-lazarus",
+        "uk-wannacry"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Diamond Sleet",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Microsoft used to call it ZINC.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-lazarus"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Labyrinth Chollima",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-lazarus"
+      ]
+    },
+    {
+      "provider": "The Sony attackers",
+      "name": "Guardians of Peace",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "What the group called itself when it attacked Sony.",
+      "confidence": "high",
+      "sourceIds": [
+        "fbi-sony",
+        "mitre-lazarus"
+      ]
+    },
+    {
+      "provider": "US government",
+      "name": "HIDDEN COBRA",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "The US name for all hacking by the North Korean government.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-lazarus"
+      ]
+    },
+    {
+      "provider": "FBI",
+      "name": "TraderTraitor",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "The team behind the biggest crypto thefts. It is thought to be a part of Lazarus.",
+      "confidence": "medium",
+      "sourceIds": [
+        "fbi-binance",
+        "rte-binance",
+        "record-kelp"
+      ]
+    },
+    {
+      "provider": "Symantec",
+      "name": "Stonefly, or Andariel",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "A part of Lazarus that spies, and pays its way with ransomware.",
+      "confidence": "medium",
+      "sourceIds": [
+        "symantec-medusa"
+      ]
+    },
+    {
+      "provider": "MITRE",
+      "name": "Kimsuky",
+      "externalId": "G0094",
+      "relationship": "overlap",
+      "description": "Another North Korean group, with its own page here. Some companies count it as Lazarus.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-lazarus",
+        "mitre-kimsuky"
+      ],
+      "page": "/threat-actors/kimsuky/"
+    }
+  ],
+  "assessment": [
+    {
+      "text": "The FBI blamed North Korea for the Sony, Bybit and Binance attacks by name. The UK blamed Lazarus for WannaCry.",
+      "confidence": "high",
+      "sourceIds": [
+        "fbi-sony",
+        "bleeping-bybit",
+        "fbi-binance",
+        "uk-wannacry"
+      ]
+    },
+    {
+      "text": "\"Lazarus\" is a loose name. North Korea's teams share people and tools, so it is often hard to say which team did what.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-lazarus"
+      ]
+    },
+    {
+      "text": "How Sony was broken into was never settled. The FBI's director thought that a fake email was the likely way in.",
+      "confidence": "medium",
+      "sourceIds": [
+        "fortune-sony"
+      ]
+    },
+    {
+      "text": "In April 2026 $290 million went from a service called KelpDAO. Its supplier LayerZero blamed TraderTraitor, but called that a first impression.",
+      "confidence": "medium",
+      "sourceIds": [
+        "record-kelp"
+      ]
+    },
+    {
+      "text": "In November 2026 the firm Cyfirma tied a list of 216 web servers to Lazarus. They were picked as targets, which doesn't mean that they were broken into.",
+      "confidence": "medium",
+      "sourceIds": [
+        "sedaily-php"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "Crypto companies anywhere",
+        "sourceIds": [
+          "fbi-binance",
+          "koreatimes-2026"
+        ]
+      },
+      {
+        "name": "South Korea and Japan",
+        "sourceIds": [
+          "sedaily-php",
+          "scworld-blinding"
+        ]
+      },
+      {
+        "name": "United States",
+        "sourceIds": [
+          "fbi-sony",
+          "symantec-medusa"
+        ]
+      },
+      {
+        "name": "Europe",
+        "sourceIds": [
+          "eset-drones"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Crypto exchanges and banks",
+        "sourceIds": [
+          "fbi-binance",
+          "isaca-bank"
+        ]
+      },
+      {
+        "name": "Defence and drones",
+        "sourceIds": [
+          "eset-drones"
+        ]
+      },
+      {
+        "name": "Software makers",
+        "sourceIds": [
+          "google-3cx"
+        ]
+      },
+      {
+        "name": "Healthcare",
+        "sourceIds": [
+          "symantec-medusa"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Developers' laptops",
+        "sourceIds": [
+          "bleeping-binance",
+          "bleeping-safe"
+        ]
+      },
+      {
+        "name": "Code from the internet",
+        "sourceIds": [
+          "bleeping-binance",
+          "google-3cx"
+        ]
+      },
+      {
+        "name": "Systems that sign payments",
+        "sourceIds": [
+          "bleeping-binance",
+          "isaca-bank"
+        ]
+      },
+      {
+        "name": "Windows",
+        "sourceIds": [
+          "mitre-wannacry",
+          "eset-drones"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "sony-2014",
+      "name": "A film about their leader",
+      "short": "Sony Pictures",
+      "period": "November 2014",
+      "when": {
+        "from": "2014-11-24"
+      },
+      "scope": "North Korea, says the FBI",
+      "summary": "Sony Pictures had made a comedy about North Korea's leader. Before it came out, the company's computers were robbed and then wiped.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Most likely an email made to look real. The FBI was still working that out in 2015.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "wiped",
+          "text": "Thousands of computers stopped working, and the whole network was switched off."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Large amounts of company data went, with staff's personal details and private messages."
+        }
+      },
+      "outcome": "film",
+      "impact": "The attackers called themselves the Guardians of Peace. They went on to threaten cinemas that show Sony's films.",
+      "confidence": "high",
+      "sourceIds": [
+        "fbi-sony",
+        "fortune-sony",
+        "rte-binance"
+      ]
+    },
+    {
+      "id": "bangladesh-2016",
+      "name": "The bank's long weekend",
+      "short": "Bangladesh Bank",
+      "period": "January 2015 to February 2016",
+      "when": {
+        "from": "2015-01-20",
+        "to": "2016-02-05"
+      },
+      "scope": "Lazarus Group, says the FBI",
+      "summary": "The group spent a year inside Bangladesh's central bank. It then asked for the money late on a Thursday, just before the bank's weekend.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A job application, with a link to a CV. Somebody at the bank opened it.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They worked their way to the computers that send payments, and waited."
+        },
+        "data": {
+          "state": "reached",
+          "text": "They sent 35 orders to the bank's account in New York, for almost $1 billion."
+        }
+      },
+      "outcome": "bank",
+      "impact": "Most were stopped, but $81 million was lost, much of it through casinos in the Philippines. The first sign was a printer that didn't work.",
+      "confidence": "high",
+      "sourceIds": [
+        "dailystar-bank",
+        "isaca-bank"
+      ]
+    },
+    {
+      "id": "wannacry-2017",
+      "name": "WannaCry",
+      "short": "WannaCry",
+      "period": "12 May 2017",
+      "when": {
+        "from": "2017-05-12"
+      },
+      "scope": "Lazarus Group, says the UK",
+      "summary": "A program that locks files and spreads by itself went round the world in a day. In five parts of England, patients had to go further for emergency care.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A flaw in the way Windows shares files. English hospitals had been told to fix it that March and April.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It went from one computer to the next by itself. Nobody had to click on anything."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Files were scrambled, with a note asking for money."
+        }
+      },
+      "outcome": "hospital",
+      "impact": "It reached 300,000 computers in 150 countries. In England it disrupted at least 81 of 236 hospital trusts, and thousands of appointments were cancelled.",
+      "confidence": "high",
+      "sourceIds": [
+        "uk-wannacry",
+        "nao-wannacry",
+        "mitre-wannacry"
+      ]
+    },
+    {
+      "id": "3cx-2023",
+      "name": "One poisoned program led to another",
+      "short": "3CX",
+      "period": "March 2023",
+      "when": {
+        "from": "2023-03-29"
+      },
+      "scope": "Lazarus, says ESET. UNC4736, says Google",
+      "summary": "3CX makes a phone program that many offices use. An update from its own website had malware inside.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The real update, from the real website.",
+          "scene": "update"
+        },
+        "office": {
+          "state": "reached",
+          "text": "3CX itself had been caught first, by malware hidden in a program for trading shares."
+        },
+        "data": {
+          "state": "reached",
+          "text": "The last part collected details from people's web browsers."
+        }
+      },
+      "outcome": "relay",
+      "impact": "It was the first time that Google's investigators had seen one poisoned program lead to another.",
+      "confidence": "medium",
+      "sourceIds": [
+        "google-3cx",
+        "eset-3cx"
+      ]
+    },
+    {
+      "id": "bybit-2025",
+      "name": "What you see isn't what you sign",
+      "short": "Bybit",
+      "period": "21 February 2025",
+      "when": {
+        "from": "2025-02-21"
+      },
+      "scope": "TraderTraitor, says the FBI",
+      "summary": "The staff of Bybit, a crypto exchange, approved what looked like an everyday payment. They had signed away the whole wallet.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They broke into a developer's computer at Safe, whose web page Bybit used to approve payments.",
+          "scene": "fake"
+        },
+        "office": {
+          "state": "none",
+          "text": "Investigators found no sign of a break-in on Bybit's own computers."
+        },
+        "data": {
+          "state": "reached",
+          "text": "The page had been changed for Bybit only. It showed one payment, and sent another to be signed."
+        }
+      },
+      "outcome": "coins",
+      "impact": "$1.5 billion went, a record then. Two minutes later the page was put back to normal.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-bybit",
+        "bleeping-safe"
+      ]
+    },
+    {
+      "id": "drones-2025",
+      "name": "Dream jobs for drone makers",
+      "short": "Drone makers",
+      "period": "From March 2025",
+      "when": {
+        "from": "2025-03-25"
+      },
+      "scope": "Lazarus, says ESET",
+      "summary": "Three European defence companies were attacked, one after another. At least two of them work on drones, which North Korea is trying to build.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Most likely a wonderful job offer. The program that came with it, to read the details, was malware.",
+          "scene": "job"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It gave them full control of the computer."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not known. ESET thinks that they were after designs, and the know-how to make them."
+        }
+      },
+      "outcome": "drone",
+      "impact": "The group has used the same trick since at least 2019, mostly on people who work on aircraft and weapons.",
+      "confidence": "high",
+      "sourceIds": [
+        "eset-drones",
+        "mitre-lazarus"
+      ]
+    },
+    {
+      "id": "medusa-2026",
+      "name": "Renting ransomware",
+      "short": "Ransomware",
+      "period": "Reported February 2026",
+      "when": {
+        "from": "2026-02-24"
+      },
+      "scope": "Lazarus, says Symantec",
+      "summary": "Medusa is ransomware that criminals rent out. Symantec found North Korea's hackers using it, and trying to use it on American healthcare.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They used their own back doors, next to tools that anybody can get."
+        },
+        "data": {
+          "state": "locked",
+          "text": "It worked on a target in the Middle East. On a US healthcare organisation it failed."
+        }
+      },
+      "outcome": "paid",
+      "impact": "The average demand was $260,000. A US indictment says that money like this pays for the group's spying.",
+      "confidence": "medium",
+      "sourceIds": [
+        "symantec-medusa"
+      ]
+    },
+    {
+      "id": "binance-2026",
+      "name": "Twenty minutes at Binance",
+      "short": "Binance",
+      "period": "September to 29 October 2026",
+      "when": {
+        "from": "2026-09-10",
+        "to": "2026-10-29"
+      },
+      "scope": "TraderTraitor, says the FBI",
+      "summary": "An engineer at the world's biggest crypto exchange had two interviews for a new job, one of them by video. The company offering it didn't exist.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The second interviewer set a coding test. The code was malware, and ran on a work computer.",
+          "scene": "job"
+        },
+        "office": {
+          "state": "reached",
+          "text": "From there they used Binance's own AI tool to get to two more engineers."
+        },
+        "data": {
+          "state": "reached",
+          "text": "One of the two could add programs to the system that signs payments. The attackers added theirs."
+        }
+      },
+      "outcome": "minutes",
+      "impact": "About $6.3 billion went, most of it in 20 minutes. It's the biggest crypto theft ever. $2.7 billion was frozen, and Binance made up its customers' losses.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-binance",
+        "fbi-binance",
+        "trm-binance",
+        "ap-binance",
+        "rte-binance"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They offer you a job",
+      "description": "Someone friendly gets in touch about a post that sounds too good. There may be real video calls. The \"test\" or the \"form\" is the malware.",
+      "scope": "Lazarus Group",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-binance",
+        "eset-drones",
+        "mitre-lazarus"
+      ]
+    },
+    {
+      "name": "They go through a supplier",
+      "description": "If a bank or exchange is hard to break into, they break into a company that it trusts.",
+      "scope": "Lazarus Group",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-safe",
+        "google-3cx"
+      ]
+    },
+    {
+      "name": "They wait, then move fast",
+      "description": "They may stay for months, and practise first. The theft itself takes minutes.",
+      "scope": "Lazarus Group",
+      "confidence": "high",
+      "sourceIds": [
+        "trm-binance",
+        "dailystar-bank"
+      ]
+    },
+    {
+      "name": "They steal for the state",
+      "description": "Chainalysis puts North Korea's crypto thefts in 2026 at almost $8 billion, 86% of what crypto services lost.",
+      "scope": "North Korean groups",
+      "confidence": "high",
+      "sourceIds": [
+        "koreatimes-2026"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "BLINDINGCAN",
+      "description": "A back door that was rebuilt from nothing in 2026. It can take passwords that Chrome and Edge try to protect.",
+      "scope": "Lazarus Group",
+      "seenIn": [
+        "medusa-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "scworld-blinding",
+        "symantec-medusa"
+      ]
+    },
+    {
+      "name": "ScoringMathTea",
+      "description": "The usual back door in the fake job attacks since 2022.",
+      "scope": "Lazarus Group",
+      "seenIn": [
+        "drones-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "eset-drones"
+      ]
+    },
+    {
+      "name": "WannaCry",
+      "description": "Ransomware that spreads by itself.",
+      "scope": "Lazarus Group",
+      "seenIn": [
+        "wannacry-2017"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-wannacry",
+        "uk-wannacry"
+      ]
+    },
+    {
+      "name": "Medusa",
+      "description": "Ransomware rented from a criminal gang. It isn't theirs, and others use it too.",
+      "scope": "Rented",
+      "seenIn": [
+        "medusa-2026"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "symantec-medusa"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1566.003",
+        "name": "Phishing: Spearphishing via Service",
+        "tactic": "Initial Access",
+        "behaviour": "Contacted people through job sites and LinkedIn.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "drones-2025",
+          "binance-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-lazarus",
+          "bleeping-binance"
+        ]
+      },
+      {
+        "id": "T1684.001",
+        "name": "Social Engineering: Impersonation",
+        "tactic": "Stealth",
+        "behaviour": "Pretended to be recruiters, and held real interviews.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "drones-2025",
+          "binance-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-lazarus",
+          "bleeping-binance"
+        ]
+      },
+      {
+        "id": "T1566.002",
+        "name": "Phishing: Spearphishing Link",
+        "tactic": "Initial Access",
+        "behaviour": "Sent links to files, such as a CV.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "bangladesh-2016"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-lazarus",
+          "dailystar-bank"
+        ]
+      },
+      {
+        "id": "T1204.002",
+        "name": "User Execution: Malicious File",
+        "tactic": "Execution",
+        "behaviour": "Relied on somebody running a test, a form or a PDF reader.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "drones-2025",
+          "binance-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-lazarus",
+          "bleeping-binance",
+          "eset-drones"
+        ]
+      },
+      {
+        "id": "T1195.002",
+        "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+        "tactic": "Initial Access",
+        "behaviour": "Hid their code in another company's program or web page.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "3cx-2023",
+          "bybit-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-3cx",
+          "bleeping-safe"
+        ]
+      },
+      {
+        "id": "T1189",
+        "name": "Drive-by Compromise",
+        "tactic": "Initial Access",
+        "behaviour": "Left malware on real websites that the victims visit.",
+        "scope": "Lazarus Group",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-lazarus"
+        ]
+      },
+      {
+        "id": "T1210",
+        "name": "Exploitation of Remote Services",
+        "tactic": "Lateral Movement",
+        "behaviour": "Spread through a flaw in Windows file sharing.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "wannacry-2017"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-wannacry"
+        ]
+      },
+      {
+        "id": "T1574.001",
+        "name": "Hijack Execution Flow: DLL",
+        "tactic": "Execution",
+        "behaviour": "Had a real program load their code by mistake.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "3cx-2023",
+          "drones-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-lazarus",
+          "eset-drones",
+          "google-3cx"
+        ]
+      },
+      {
+        "id": "T1555.003",
+        "name": "Credentials from Password Stores: Credentials from Web Browsers",
+        "tactic": "Credential Access",
+        "behaviour": "Took passwords out of web browsers.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "3cx-2023",
+          "medusa-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "scworld-blinding",
+          "symantec-medusa"
+        ]
+      },
+      {
+        "id": "T1561.002",
+        "name": "Disk Wipe: Disk Structure Wipe",
+        "tactic": "Impact",
+        "behaviour": "Wiped disks, so that computers couldn't start.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "sony-2014"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-lazarus",
+          "fbi-sony"
+        ]
+      },
+      {
+        "id": "T1486",
+        "name": "Data Encrypted for Impact",
+        "tactic": "Impact",
+        "behaviour": "Locked files and asked for money.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "wannacry-2017",
+          "medusa-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-wannacry",
+          "symantec-medusa"
+        ]
+      },
+      {
+        "id": "T1657",
+        "name": "Financial Theft",
+        "tactic": "Impact",
+        "behaviour": "Sent money and crypto to themselves.",
+        "scope": "Lazarus Group",
+        "seenIn": [
+          "bangladesh-2016",
+          "bybit-2025",
+          "binance-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "fbi-binance",
+          "bleeping-bybit",
+          "isaca-bank"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Never do a job test on a work computer",
+      "description": "Tell developers this plainly, and make it easy for them to say that they have been approached.",
+      "links": [
+        {
+          "label": "Spearphishing",
+          "href": "/observer/?id=attack-spearphishing"
+        },
+        {
+          "label": "Supply chain",
+          "href": "/observer/?id=attack-supply-chain-compromise"
+        }
+      ],
+      "sourceIds": [
+        "bleeping-binance"
+      ]
+    },
+    {
+      "name": "Check what you sign somewhere else",
+      "description": "Read the real payment on a second device that shares nothing with the first. A web page can lie.",
+      "sourceIds": [
+        "bleeping-safe"
+      ]
+    },
+    {
+      "name": "No single key to the money",
+      "description": "Nobody's laptop, and no one token, should be able to change the system that signs payments.",
+      "links": [
+        {
+          "label": "Cloud account takeover",
+          "href": "/observer/?id=attack-cloud-account-takeover"
+        }
+      ],
+      "sourceIds": [
+        "bleeping-binance",
+        "trm-binance"
+      ]
+    },
+    {
+      "name": "Fix Windows, and close file sharing",
+      "description": "WannaCry used a flaw that had a fix. Port 445 should never be open to the internet.",
+      "links": [
+        {
+          "label": "Ransomware",
+          "href": "/observer/?id=attack-ransomware"
+        },
+        {
+          "label": "Port 445",
+          "href": "/observer/?id=port-445"
+        }
+      ],
+      "sourceIds": [
+        "nao-wannacry",
+        "mitre-wannacry"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-lazarus",
+      "publisher": "MITRE ATT&CK",
+      "title": "Lazarus Group, G0032",
+      "url": "https://attack.mitre.org/groups/G0032/",
+      "published": "2017-05-31",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "fbi-sony",
+      "publisher": "FBI",
+      "title": "Update on Sony investigation",
+      "url": "https://www.fbi.gov/news/pressrel/press-releases/update-on-sony-investigation",
+      "published": "2014-12-19",
+      "type": "government-advisory"
+    },
+    {
+      "id": "fortune-sony",
+      "publisher": "Fortune",
+      "title": "FBI director: Sony hackers 'got sloppy'",
+      "url": "https://fortune.com/2015/01/07/fbi-director-sony/",
+      "published": "2015-01-07",
+      "type": "news"
+    },
+    {
+      "id": "nao-wannacry",
+      "publisher": "National Audit Office",
+      "title": "Investigation: WannaCry cyber attack and the NHS",
+      "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/",
+      "published": "2017-10-27",
+      "type": "government-advisory"
+    },
+    {
+      "id": "uk-wannacry",
+      "publisher": "UK government",
+      "title": "Foreign Office Minister condemns North Korean actor for WannaCry attacks",
+      "url": "https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks",
+      "published": "2017-12-19",
+      "type": "government-advisory"
+    },
+    {
+      "id": "mitre-wannacry",
+      "publisher": "MITRE ATT&CK",
+      "title": "WannaCry, S0366",
+      "url": "https://attack.mitre.org/software/S0366/",
+      "published": "2019-03-25",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "mitre-kimsuky",
+      "publisher": "MITRE ATT&CK",
+      "title": "Kimsuky, G0094",
+      "url": "https://attack.mitre.org/groups/G0094/",
+      "published": "2019-08-26",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "dailystar-bank",
+      "publisher": "The Daily Star",
+      "title": "When North Korean hackers almost pulled off a billion-dollar heist from Bangladesh Bank",
+      "url": "https://www.thedailystar.net/tech-startup/news/when-north-korean-hackers-almost-pulled-billion-dollar-heist-bangladesh-bank-2115317",
+      "published": "2021-06-21",
+      "type": "news"
+    },
+    {
+      "id": "google-3cx",
+      "publisher": "Google",
+      "title": "3CX software supply chain compromise initiated by a prior software supply chain compromise",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise",
+      "published": "2023-04-20",
+      "type": "research"
+    },
+    {
+      "id": "eset-3cx",
+      "publisher": "ESET",
+      "title": "Linux malware strengthens links between Lazarus and the 3CX supply-chain attack",
+      "url": "https://www.welivesecurity.com/2023/04/20/linux-malware-strengthens-links-lazarus-3cx-supply-chain-attack/",
+      "published": "2023-04-20",
+      "type": "research"
+    },
+    {
+      "id": "isaca-bank",
+      "publisher": "ISACA",
+      "title": "Lessons learned from the Bangladesh Bank heist",
+      "url": "https://www.isaca.org/resources/isaca-journal/issues/2023/volume-6/lessons-learned-from-the-bangladesh-bank-heist",
+      "published": "2023-12-06",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-safe",
+      "publisher": "BleepingComputer",
+      "title": "Lazarus hacked Bybit via breached Safe{Wallet} developer machine",
+      "url": "https://www.bleepingcomputer.com/news/security/lazarus-hacked-bybit-via-breached-safe-wallet-developer-machine/",
+      "published": "2025-02-26",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-bybit",
+      "publisher": "BleepingComputer",
+      "title": "FBI confirms Lazarus hackers were behind $1.5B Bybit crypto heist",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-confirms-lazarus-hackers-were-behind-15b-bybit-crypto-heist/",
+      "published": "2025-02-27",
+      "type": "news"
+    },
+    {
+      "id": "eset-drones",
+      "publisher": "ESET",
+      "title": "Gotta fly: Lazarus targets the UAV sector",
+      "url": "https://www.welivesecurity.com/en/eset-research/gotta-fly-lazarus-targets-uav-sector/",
+      "published": "2025-10-23",
+      "type": "research"
+    },
+    {
+      "id": "symantec-medusa",
+      "publisher": "Symantec",
+      "title": "North Korean Lazarus Group now working with Medusa ransomware",
+      "url": "https://www.security.com/blog-post/lazarus-medusa-ransomware",
+      "published": "2026-02-24",
+      "type": "research"
+    },
+    {
+      "id": "record-kelp",
+      "publisher": "The Record",
+      "title": "Crypto infrastructure company blames $290 million theft on North Korean hackers",
+      "url": "https://therecord.media/crypto-north-korea-theft-kelp",
+      "published": "2026-04-20",
+      "type": "news"
+    },
+    {
+      "id": "trm-binance",
+      "publisher": "TRM Labs",
+      "title": "North Korea steals USD 6.36 billion from Binance in the largest hack in history",
+      "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history",
+      "published": "2026-10-30",
+      "type": "research"
+    },
+    {
+      "id": "fbi-binance",
+      "publisher": "FBI",
+      "title": "North Korea responsible for $6 billion+ Binance attack",
+      "url": "https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack",
+      "published": "2026-10-31",
+      "type": "government-advisory"
+    },
+    {
+      "id": "rte-binance",
+      "publisher": "RTÉ",
+      "title": "FBI says North Korea behind $6 billion crypto theft from Binance",
+      "url": "https://www.rte.ie/news/2026/1101/1597504-fbi-crypyo/",
+      "published": "2026-11-02",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-binance",
+      "publisher": "BleepingComputer",
+      "title": "Binance says fake job interview led to $6.3 billion crypto heist",
+      "url": "https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/",
+      "published": "2026-11-03",
+      "type": "news"
+    },
+    {
+      "id": "cointelegraph-binance",
+      "publisher": "Cointelegraph",
+      "title": "Binance traces $6.3B hack to fake job interviews, compromised AI tool",
+      "url": "https://cointelegraph.com/news/binance-fake-job-interviews-compromised-ai-tool-hack",
+      "published": "2026-11-03",
+      "type": "news"
+    },
+    {
+      "id": "ap-binance",
+      "publisher": "Associated Press, on NY1",
+      "title": "FBI says US has seized $1.2 billion worth of cryptocurrency stolen from Binance",
+      "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/12/fbi-says-us-has-seized-12-billion-worth-of-cryptocurrency-stolen-from-binance",
+      "published": "2026-11-12",
+      "type": "news"
+    },
+    {
+      "id": "sedaily-php",
+      "publisher": "Seoul Economic Daily",
+      "title": "North Korea-linked Lazarus Group targets 30 servers in Korea",
+      "url": "https://en.sedaily.com/business/2026/11/15/north-korea-linked-lazarus-group-targets-30-servers-in-korea",
+      "published": "2026-11-15",
+      "type": "news"
+    },
+    {
+      "id": "koreatimes-2026",
+      "publisher": "The Korea Times",
+      "title": "North Korean hackers steal $8 bil. in crypto, account for 86% of global losses: report",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261218/north-korean-hackers-steal-8-bil-in-crypto-account-for-86-of-global-losses-report",
+      "published": "2026-12-18",
+      "type": "news"
+    },
+    {
+      "id": "scworld-blinding",
+      "publisher": "SC Media",
+      "title": "North Korea-linked Lazarus Group updates BLINDINGCAN backdoor",
+      "url": "https://www.scworld.com/brief/north-korea-linked-lazarus-group-updates-blindingcan-backdoor",
+      "published": "2026-12-26",
+      "type": "news"
+    }
+  ]
+}

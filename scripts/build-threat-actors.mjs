@@ -26,6 +26,15 @@ const REQUIRED_ARRAYS = [
   "indicators", "defensivePriorities", "sources"
 ];
 
+// The homepage lists every actor under the country it works for.
+const HOME_GROUPS = [
+  { state: "Russia", flag: "ru" },
+  { state: "China", flag: "cn" },
+  { state: "Iran", flag: "ir" },
+  { state: "North Korea", flag: "kp" },
+  { state: "Criminal", title: "Criminals" }
+];
+
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
@@ -85,13 +94,15 @@ const validateClaimCollection = (actor, name) => {
 };
 
 const validateActor = (actor) => {
-  for (const key of ["id", "slug", "name", "summary", "distribution", "status", "actorType", "primaryFocus", "lastReviewed", "overallConfidence", "stateAffiliation", "targets", "ttps", "indicatorNotice"]) {
+  for (const key of ["id", "slug", "name", "summary", "distribution", "status", "actorType", "primaryFocus", "knownFor", "lastReviewed", "overallConfidence", "stateAffiliation", "targets", "ttps", "indicatorNotice"]) {
     if (actor[key] === undefined || actor[key] === "") errors.push(`${actor.sourceFile}: missing ${key}`);
   }
   for (const key of REQUIRED_ARRAYS) if (!Array.isArray(actor[key])) errors.push(`${actor.sourceFile}: ${key} must be an array`);
   if (actor.schemaVersion !== SCHEMA_VERSION) errors.push(`${actor.sourceFile}: schemaVersion must be ${SCHEMA_VERSION}`);
   if (!/^actor-[a-z0-9-]+$/.test(actor.id || "")) errors.push(`${actor.sourceFile}: invalid actor id`);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(actor.slug || "")) errors.push(`${actor.sourceFile}: invalid slug`);
+  if ((actor.knownFor || "").length > 36) errors.push(`${actor.sourceFile}: knownFor is one short line on the homepage, 36 characters at most`);
+  if (!HOME_GROUPS.some((group) => group.state === actor.stateAffiliation?.state)) errors.push(`${actor.sourceFile}: no homepage group for ${actor.stateAffiliation?.state}`);
   if (!isDate(actor.lastReviewed)) errors.push(`${actor.sourceFile}: invalid lastReviewed date`);
   if (!CONFIDENCE.has(actor.overallConfidence)) errors.push(`${actor.sourceFile}: unsupported overall confidence`);
   if (!CONFIDENCE.has(actor.stateAffiliation?.confidence)) errors.push(`${actor.sourceFile}: unsupported affiliation confidence`);
@@ -125,6 +136,7 @@ const validateActor = (actor) => {
     campaignIds.add(campaign.id);
   }
 
+  if (!actor.ttps?.enterprise) errors.push(`${actor.sourceFile}: enterprise TTPs are required`);
   for (const [domain, techniques] of Object.entries(actor.ttps || {})) {
     if (!ATTACK_DOMAINS.has(domain)) errors.push(`${actor.sourceFile}: unsupported ATT&CK domain ${domain}`);
     if (!Array.isArray(techniques) || !techniques.length) errors.push(`${actor.sourceFile}: ${domain} TTPs must be a non-empty array`);
@@ -188,7 +200,7 @@ const documentHead = ({ title, description, path, type = "website", jsonLd }) =>
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
-    <link rel="stylesheet" href="/threat-actors/dossier.css?v=dossier2" />
+    <link rel="stylesheet" href="/threat-actors/dossier.css?v=dossier3" />
     <script type="application/ld+json">${jsonForHtml(jsonLd)}</script>`;
 
 const actorSummary = (actor) => ({
@@ -307,7 +319,7 @@ const publicActors = actors.map((actor) => ({
   artifacts: {
     json: `/threat-actors/data/${actor.slug}.json`,
     enterpriseNavigator: `/threat-actors/data/${actor.slug}-enterprise-navigator.json`,
-    icsNavigator: `/threat-actors/data/${actor.slug}-ics-navigator.json`
+    ...(actor.ttps.ics && { icsNavigator: `/threat-actors/data/${actor.slug}-ics-navigator.json` })
   }
 }));
 const latestReview = actors.map((actor) => actor.lastReviewed).sort().at(-1) || "";
@@ -324,12 +336,32 @@ const indexDocument = {
   }))
 };
 
+/* The homepage section, between the markers in index.html. */
+const homepage = () => {
+  const current = readFileSync(resolve(ROOT, "index.html"), "utf8").replace(/\r\n/g, "\n");
+  const marker = /(<!-- threat-actors:start -->)[\s\S]*?(\n *<!-- threat-actors:end -->)/;
+  if (!marker.test(current)) throw new Error("index.html: threat-actors markers not found");
+  const icon = (group) => group.flag
+    ? `<img src="./space-desk/flags/${group.flag}.webp" alt="" width="20" height="15" loading="lazy" decoding="async" />`
+    : '<svg viewBox="0 0 20 15" width="20" height="15" aria-hidden="true"><path d="M4 6.5h12V14H4zM6.5 6.5V4.5a3.5 3.5 0 0 1 7 0v2" /></svg>';
+  const row = (actor) => `                <li><a href="/threat-actors/${actor.slug}/"><strong>${esc(actor.name)}</strong><span>${esc(actor.knownFor)}</span></a></li>`;
+  const groups = HOME_GROUPS.map((group) => ({ ...group, actors: actors.filter((actor) => actor.stateAffiliation.state === group.state) })).filter((group) => group.actors.length);
+  const block = groups.map((group) => `            <section class="actor-group">
+              <h3>${icon(group)}${esc(group.title || group.state)}</h3>
+              <ul>
+${group.actors.map(row).join("\n")}
+              </ul>
+            </section>`).join("\n");
+  return current.replace(marker, (_match, start, end) => `${start}\n          <div class="actor-board" id="actor-list">\n${block}\n          </div>${end}`);
+};
+
+writeOutput(resolve(ROOT, "index.html"), homepage());
 writeOutput(resolve(OUTPUT_ROOT, "index.json"), `${JSON.stringify(indexDocument, null, 2)}\n`);
 for (const [index, actor] of actors.entries()) {
   writeOutput(resolve(OUTPUT_ROOT, actor.slug, "index.html"), actorPage(actor));
   writeOutput(resolve(OUTPUT_ROOT, "data", `${actor.slug}.json`), `${JSON.stringify(publicActors[index], null, 2)}\n`);
   writeOutput(resolve(OUTPUT_ROOT, "data", `${actor.slug}-enterprise-navigator.json`), `${JSON.stringify(navigatorLayer(actor, "enterprise", actor.ttps.enterprise), null, 2)}\n`);
-  writeOutput(resolve(OUTPUT_ROOT, "data", `${actor.slug}-ics-navigator.json`), `${JSON.stringify(navigatorLayer(actor, "ics", actor.ttps.ics), null, 2)}\n`);
+  if (actor.ttps.ics) writeOutput(resolve(OUTPUT_ROOT, "data", `${actor.slug}-ics-navigator.json`), `${JSON.stringify(navigatorLayer(actor, "ics", actor.ttps.ics), null, 2)}\n`);
 }
 
 if (errors.length) {

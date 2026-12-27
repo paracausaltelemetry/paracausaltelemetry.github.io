@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-apt28",
+  "slug": "apt28",
+  "name": "APT28",
+  "summary": "APT28 is a unit of Russia's military intelligence. It steals secrets, and sometimes puts them online to do harm. It has also come to a target's street to get into the wifi.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Russian government hackers",
+  "primaryFocus": "Governments, armies, and anybody who annoys Russia",
+  "knownFor": "Steals secrets, then leaks them",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Russia",
+    "assessment": "The US, the UK, France, Germany and the EU all say that APT28 is Unit 26165 of the GRU, Russia's military intelligence. Russia denies it.",
+    "confidence": "high",
+    "sourceIds": [
+      "mitre-apt28",
+      "ukgov-gru",
+      "securityweek-merkel",
+      "bbc-opcw"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2004",
+      "qualification": "MITRE dates it to at least 2004.",
+      "sourceIds": [
+        "mitre-apt28"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "MITRE",
+      "name": "APT28",
+      "externalId": "G0007",
+      "relationship": "canonical",
+      "description": "The name used on this page.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Fancy Bear",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Forest Blizzard",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Microsoft used to call it STRONTIUM.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28",
+        "cyberscoop-routers"
+      ]
+    },
+    {
+      "provider": "ESET",
+      "name": "Sednit",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Some reports call it Sofacy.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28",
+        "securityaffairs-beardshell"
+      ]
+    },
+    {
+      "provider": "UK and US governments",
+      "name": "GRU Unit 26165",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The military unit behind the group.",
+      "confidence": "high",
+      "sourceIds": [
+        "ukgov-gru",
+        "mitre-apt28"
+      ]
+    },
+    {
+      "provider": "Dragos",
+      "name": "GRAPHITE",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Probably one team inside APT28, which goes after energy. It has its own page here, with the Outlook flaw and the spying on aid for Ukraine.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28"
+      ],
+      "page": "/threat-actors/graphite/"
+    },
+    {
+      "provider": "MITRE",
+      "name": "Sandworm Team",
+      "externalId": "G0034",
+      "relationship": "overlap",
+      "description": "Another GRU unit, 74455, with its own page here. The two have worked together.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28"
+      ],
+      "page": "/threat-actors/sandworm-team/"
+    }
+  ],
+  "assessment": [
+    {
+      "text": "Several governments blame the same military unit, and have put its officers under sanctions.",
+      "confidence": "high",
+      "sourceIds": [
+        "ukgov-gru",
+        "ukgov-bundestag",
+        "ncsc-antics"
+      ]
+    },
+    {
+      "text": "Dutch officers caught the unit's people in The Hague with their equipment. Russia called the story a \"rich fantasy\".",
+      "confidence": "high",
+      "sourceIds": [
+        "bbc-opcw",
+        "ukgov-opcw"
+      ]
+    },
+    {
+      "text": "Ukraine is only fairly sure that the malware that asks an AI for orders was APT28's.",
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-lamehug"
+      ]
+    },
+    {
+      "text": "Nobody knows why a French TV station was chosen, or who gave the order.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bbc-tv5"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "Ukraine",
+        "sourceIds": [
+          "hackernews-lamehug",
+          "record-signal"
+        ]
+      },
+      {
+        "name": "Germany and France",
+        "sourceIds": [
+          "ukgov-bundestag",
+          "bbc-tv5"
+        ]
+      },
+      {
+        "name": "United States",
+        "sourceIds": [
+          "crowdstrike-dnc",
+          "volexity-neighbour"
+        ]
+      },
+      {
+        "name": "Central and eastern Europe",
+        "sourceIds": [
+          "zscaler-neusploit"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Governments and parliaments",
+        "sourceIds": [
+          "ukgov-bundestag",
+          "record-signal"
+        ]
+      },
+      {
+        "name": "Armies and defence companies",
+        "sourceIds": [
+          "hackernews-hookedge",
+          "securityaffairs-beardshell"
+        ]
+      },
+      {
+        "name": "Political parties",
+        "sourceIds": [
+          "crowdstrike-dnc"
+        ]
+      },
+      {
+        "name": "Sport and world bodies",
+        "sourceIds": [
+          "wada-breach",
+          "ukgov-opcw"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Email accounts",
+        "sourceIds": [
+          "ncsc-antics",
+          "boston-ap"
+        ]
+      },
+      {
+        "name": "Small routers",
+        "sourceIds": [
+          "cyberscoop-routers"
+        ]
+      },
+      {
+        "name": "Office wifi",
+        "sourceIds": [
+          "volexity-neighbour",
+          "bbc-opcw"
+        ]
+      },
+      {
+        "name": "Microsoft Office",
+        "sourceIds": [
+          "zscaler-neusploit"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "tv5-2015",
+      "name": "Twelve channels go dark",
+      "short": "TV5Monde",
+      "period": "January to April 2015",
+      "when": {
+        "from": "2015-01-23",
+        "to": "2015-04-09"
+      },
+      "scope": "APT28, says France",
+      "summary": "All 12 channels of the French broadcaster TV5Monde went off the air at 20:40. Its Facebook page said that Islamic State had done it. It was a cover story.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Seven different ways, one of them through a Dutch company that supplied studio cameras.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They were in for over two months, and learned how the station sends out its pictures."
+        },
+        "data": {
+          "state": "wiped",
+          "text": "Malware made just for this station broke the machines that send out its channels."
+        }
+      },
+      "outcome": "tv",
+      "impact": "An engineer found the machine that was doing it, and pulled the plug. The first channel was back by morning. The first year cost 5 million euros.",
+      "confidence": "high",
+      "sourceIds": [
+        "bbc-tv5",
+        "ukgov-gru"
+      ]
+    },
+    {
+      "id": "bundestag-2015",
+      "name": "News from the United Nations",
+      "short": "Bundestag",
+      "period": "April and May 2015",
+      "when": {
+        "from": "2015-04-30",
+        "to": "2015-05-20"
+      },
+      "scope": "GRU Unit 26165, say Germany, the UK and the EU",
+      "summary": "Members of Germany's parliament got an email that seemed to come from the United Nations. It was about Ukraine's economy.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A link that seemed to lead to a United Nations page.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They took full control of the parliament's network."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Thousands of emails. Two mailboxes from the office of Angela Merkel, who led Germany then, were reportedly copied."
+        }
+      },
+      "outcome": "parliament",
+      "impact": "Germany's chancellor said that there was \"hard evidence\" against Russia. The EU and the UK put the unit under sanctions in 2020.",
+      "confidence": "high",
+      "sourceIds": [
+        "ukgov-bundestag",
+        "bankinfo-bundestag",
+        "securityweek-merkel"
+      ]
+    },
+    {
+      "id": "democrats-2016",
+      "name": "Change your password",
+      "short": "US election",
+      "period": "March and April 2016",
+      "when": {
+        "from": "2016-03-10",
+        "to": "2016-04-30"
+      },
+      "scope": "The GRU, say the US and the UK",
+      "summary": "People who worked for Hillary Clinton's campaign got emails that seemed to come from Google. They were told to change their password.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A copy of the Google sign-in page.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "In April they were inside the Democratic Party's network. APT29 had been there since the summer before."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Emails and papers from the party."
+        }
+      },
+      "outcome": "letters",
+      "impact": "The papers were then put online in the middle of the election. Here the stolen goods weren't for reading in secret: they were a weapon.",
+      "confidence": "high",
+      "sourceIds": [
+        "boston-ap",
+        "crowdstrike-dnc",
+        "ukgov-exposes"
+      ]
+    },
+    {
+      "id": "doping-2016",
+      "name": "The athletes' medical files",
+      "short": "Anti-doping",
+      "period": "August and September 2016",
+      "when": {
+        "from": "2016-08-05",
+        "to": "2016-09-13"
+      },
+      "scope": "The GRU, says the UK",
+      "summary": "The World Anti-Doping Agency keeps the medical files of athletes. During the Rio Olympics, somebody signed in and helped themselves.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Fake emails got them the passwords, the agency believes.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "none",
+          "text": "They didn't need it. The password opened the database."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Medical files of athletes at the Rio games, in an account made for the Olympics."
+        }
+      },
+      "outcome": "medal",
+      "impact": "They put some of the files online, and said that more would come. The files showed medicines that athletes had permission to take.",
+      "confidence": "high",
+      "sourceIds": [
+        "wada-breach",
+        "ukgov-exposes"
+      ]
+    },
+    {
+      "id": "hague-2018",
+      "name": "Four men and a hired car",
+      "short": "The Hague",
+      "period": "April 2018",
+      "when": {
+        "from": "2018-04-10",
+        "to": "2018-04-13"
+      },
+      "scope": "GRU Unit 26165, say the Netherlands and the UK",
+      "summary": "The watchdog for chemical weapons was looking into a poisoning in England. Four Russians flew in, and parked next to its office in The Hague.",
+      "route": {
+        "in": {
+          "state": "stopped",
+          "text": "An aerial in the boot, under a coat, pointed at the office. It was there to catch wifi passwords.",
+          "scene": "wifi"
+        },
+        "office": {
+          "state": "none",
+          "text": "Never reached. The Dutch had been watching them all along."
+        },
+        "data": {
+          "state": "none",
+          "text": "Never reached."
+        }
+      },
+      "outcome": "car",
+      "impact": "They were put on a plane home. One of their laptops had been on hotel wifi in Switzerland, where a sports official was hacked.",
+      "confidence": "high",
+      "sourceIds": [
+        "bbc-opcw",
+        "ukgov-opcw"
+      ]
+    },
+    {
+      "id": "neighbour-2022",
+      "name": "In through the office across the street",
+      "short": "Next door's wifi",
+      "period": "February 2022",
+      "when": {
+        "from": "2022-02-04",
+        "to": "2022-03-20"
+      },
+      "scope": "APT28, says Volexity",
+      "summary": "They had a password, but every door on the internet also asked for a second check. The office wifi didn't. So they broke into the building across the street.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They used a neighbour's computer to join the wifi. They were thousands of miles away.",
+          "scene": "wifi"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They moved from computer to computer, and wiped their traces with a tool that's part of Windows."
+        },
+        "data": {
+          "state": "reached",
+          "text": "They were after people who knew about Ukraine, and their projects."
+        }
+      },
+      "outcome": "neighbour",
+      "impact": "It was days before Russia invaded Ukraine. More than one neighbour had been broken into. Wifi needs the same care as any other door.",
+      "confidence": "high",
+      "sourceIds": [
+        "volexity-neighbour"
+      ]
+    },
+    {
+      "id": "ask-an-ai-2025",
+      "name": "Malware that asks for advice",
+      "short": "Asking an AI",
+      "period": "July 2025",
+      "when": {
+        "from": "2025-07-10"
+      },
+      "scope": "Probably APT28, says Ukraine",
+      "summary": "Emails that seemed to come from a ministry carried a new kind of malware. It had no list of commands inside. It asked a chatbot for them.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A ZIP file, sent from accounts that had been broken into.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The malware sent a plain sentence to an AI on a public website, and ran the answer."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said. It was built to collect office files and PDFs."
+        }
+      },
+      "outcome": "asks",
+      "impact": "Ukraine named it LAMEHUG. It isn't known how well it worked.",
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-lamehug"
+      ]
+    },
+    {
+      "id": "router-dns-hijacking-2025",
+      "name": "Routers that send you the wrong way",
+      "short": "DNS hijack",
+      "period": "August 2025 to April 2026",
+      "when": {
+        "from": "2025-08-01",
+        "to": "2026-04-07"
+      },
+      "scope": "APT28, say Microsoft and the UK",
+      "summary": "They changed one setting on small routers, the address book that turns names into numbers. Everyone behind the router then asked the attackers for directions.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Known flaws in home and small office routers, such as TP-Link's.",
+          "scene": "router"
+        },
+        "office": {
+          "state": "reached",
+          "text": "A few chosen victims were sent to a fake Outlook sign-in, which gave away passwords and sign-in tokens."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Email, and other things that were kept in the cloud."
+        }
+      },
+      "outcome": "passwords",
+      "impact": "More than 200 organisations and 5,000 home devices were caught up in it. Energy was one of the sectors.",
+      "confidence": "medium",
+      "sourceIds": [
+        "microsoft-dns-2026",
+        "ncsc-dns-2026",
+        "cyberscoop-routers"
+      ]
+    },
+    {
+      "id": "shipyard-2026",
+      "name": "A window you can't see",
+      "short": "The shipyard",
+      "period": "July to September 2026",
+      "when": {
+        "from": "2026-07-24",
+        "to": "2026-09-24"
+      },
+      "scope": "APT28, says Symantec",
+      "summary": "Somebody at a naval shipyard in a NATO country opened a Word file. A maker of military aircraft engines and a police agency were hit too.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A Word file with a small program, a macro, inside.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The malware opened Microsoft Edge in a window one pixel wide, off the screen, and used it to fetch orders."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not known if anything was taken. They built a hidden tunnel into the network."
+        }
+      },
+      "outcome": "warship",
+      "impact": "They were in for at least two months. They had stolen passwords, so deleting the malware wouldn't have been enough.",
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-hookedge",
+        "securityonline-hookedge"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They go for the mailbox",
+      "description": "Fake sign-in pages, stolen passwords and flaws in mail programs. Most of their work ends with somebody's email.",
+      "scope": "APT28",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt28",
+        "ncsc-antics",
+        "boston-ap"
+      ]
+    },
+    {
+      "name": "They come in person if they have to",
+      "description": "If they can't get in from Moscow, they go near the building, or use a computer that is already near it.",
+      "scope": "APT28",
+      "confidence": "high",
+      "sourceIds": [
+        "ukgov-opcw",
+        "volexity-neighbour"
+      ]
+    },
+    {
+      "name": "They're quick with new flaws",
+      "description": "In January 2026 Microsoft fixed a flaw in Office. Three days later the group was using it on people who hadn't updated.",
+      "scope": "APT28",
+      "confidence": "high",
+      "sourceIds": [
+        "zscaler-neusploit"
+      ]
+    },
+    {
+      "name": "They sometimes publish what they steal",
+      "description": "Then they hide behind a made-up name, such as a group of activists or Islamic State.",
+      "scope": "APT28",
+      "confidence": "high",
+      "sourceIds": [
+        "bbc-tv5",
+        "ukgov-exposes",
+        "wada-breach"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "HOOKEDGE",
+      "description": "A small back door made of simple scripts. It fetches its orders with a hidden Edge window.",
+      "scope": "APT28",
+      "seenIn": [
+        "shipyard-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-hookedge",
+        "securityonline-hookedge"
+      ]
+    },
+    {
+      "name": "BeardShell",
+      "description": "A back door that takes its orders from an ordinary cloud storage service. Ukraine has seen it sent over Signal.",
+      "scope": "APT28",
+      "confidence": "high",
+      "sourceIds": [
+        "record-signal",
+        "securityaffairs-beardshell"
+      ]
+    },
+    {
+      "name": "LAMEHUG",
+      "description": "Malware that asks an AI which commands to run.",
+      "scope": "APT28",
+      "seenIn": [
+        "ask-an-ai-2025"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-lamehug"
+      ]
+    },
+    {
+      "name": "AUTHENTIC ANTICS",
+      "description": "It shows a sign-in window inside Outlook now and then, and keeps what you type.",
+      "scope": "APT28",
+      "confidence": "high",
+      "sourceIds": [
+        "ncsc-antics",
+        "hackernews-lamehug"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1598.003",
+        "name": "Phishing for Information: Spearphishing Link",
+        "tactic": "Reconnaissance",
+        "behaviour": "Sent links to copies of sign-in pages.",
+        "scope": "APT28",
+        "seenIn": [
+          "democrats-2016",
+          "bundestag-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "boston-ap"
+        ]
+      },
+      {
+        "id": "T1566.001",
+        "name": "Phishing: Spearphishing Attachment",
+        "tactic": "Initial Access",
+        "behaviour": "Sent Office files and ZIP files with malware.",
+        "scope": "APT28",
+        "seenIn": [
+          "ask-an-ai-2025",
+          "shipyard-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "hackernews-hookedge"
+        ]
+      },
+      {
+        "id": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "tactic": "Credential Access",
+        "behaviour": "Tried a few common passwords on many accounts.",
+        "scope": "APT28",
+        "seenIn": [
+          "neighbour-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "volexity-neighbour"
+        ]
+      },
+      {
+        "id": "T1557",
+        "name": "Adversary-in-the-Middle",
+        "tactic": "Credential Access",
+        "behaviour": "Got between people and the pages they asked for.",
+        "scope": "APT28",
+        "seenIn": [
+          "router-dns-hijacking-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "ncsc-dns-2026"
+        ]
+      },
+      {
+        "id": "T1584.008",
+        "name": "Compromise Infrastructure: Network Devices",
+        "tactic": "Resource Development",
+        "behaviour": "Took over small routers that belong to other people.",
+        "scope": "APT28",
+        "seenIn": [
+          "router-dns-hijacking-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "cyberscoop-routers"
+        ]
+      },
+      {
+        "id": "T1003.003",
+        "name": "OS Credential Dumping: NTDS",
+        "tactic": "Credential Access",
+        "behaviour": "Copied the file that holds every password hash in a Windows network.",
+        "scope": "APT28",
+        "seenIn": [
+          "neighbour-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28"
+        ]
+      },
+      {
+        "id": "T1021.001",
+        "name": "Remote Services: Remote Desktop Protocol",
+        "tactic": "Lateral Movement",
+        "behaviour": "Moved between computers with Remote Desktop.",
+        "scope": "APT28",
+        "seenIn": [
+          "neighbour-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "volexity-neighbour"
+        ]
+      },
+      {
+        "id": "T1561.001",
+        "name": "Disk Wipe: Disk Content Wipe",
+        "tactic": "Impact",
+        "behaviour": "Wrote over deleted files, so that nobody could get them back.",
+        "scope": "APT28",
+        "seenIn": [
+          "neighbour-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "volexity-neighbour"
+        ]
+      },
+      {
+        "id": "T1114.002",
+        "name": "Email Collection: Remote Email Collection",
+        "tactic": "Collection",
+        "behaviour": "Copied mail from the mail server.",
+        "scope": "APT28",
+        "seenIn": [
+          "bundestag-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "securityweek-merkel"
+        ]
+      },
+      {
+        "id": "T1564.003",
+        "name": "Hide Artifacts: Hidden Window",
+        "tactic": "Stealth",
+        "behaviour": "Ran programs in a window that nobody can see.",
+        "scope": "APT28",
+        "seenIn": [
+          "shipyard-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "securityonline-hookedge"
+        ]
+      },
+      {
+        "id": "T1588.007",
+        "name": "Obtain Capabilities: Artificial Intelligence",
+        "tactic": "Resource Development",
+        "behaviour": "Used an AI to write commands.",
+        "scope": "APT28",
+        "seenIn": [
+          "ask-an-ai-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt28",
+          "hackernews-lamehug"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Ask for a second check on the wifi too",
+      "description": "A password alone shouldn't open the office wifi. Use a certificate on each computer.",
+      "links": [
+        {
+          "label": "Password spraying",
+          "href": "/observer/?id=attack-password-spraying"
+        }
+      ],
+      "sourceIds": [
+        "volexity-neighbour"
+      ]
+    },
+    {
+      "name": "Use passkeys for email",
+      "description": "A passkey doesn't work on a copy of the sign-in page.",
+      "links": [
+        {
+          "label": "Stolen sign-ins",
+          "href": "/observer/?id=attack-adversary-in-the-middle-phishing-and-cookie-theft"
+        }
+      ],
+      "sourceIds": [
+        "ncsc-dns-2026",
+        "microsoft-dns-2026"
+      ]
+    },
+    {
+      "name": "Update Office at once, and block macros",
+      "description": "They use a new flaw within days. Macros in files from outside can be turned off for everybody.",
+      "links": [
+        {
+          "label": "Malicious documents",
+          "href": "/observer/?id=attack-malicious-documents-and-macros"
+        }
+      ],
+      "sourceIds": [
+        "zscaler-neusploit",
+        "hackernews-hookedge"
+      ]
+    },
+    {
+      "name": "Change the passwords after a break-in",
+      "description": "Look for tunnels and new keys as well. The malware is only the first thing they leave.",
+      "links": [
+        {
+          "label": "C2 beaconing",
+          "href": "/observer/?id=attack-c2-beaconing"
+        },
+        {
+          "label": "NTDS.dit theft",
+          "href": "/observer/?id=attack-ntdsdit-theft"
+        }
+      ],
+      "sourceIds": [
+        "securityonline-hookedge",
+        "volexity-neighbour"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-apt28",
+      "publisher": "MITRE ATT&CK",
+      "title": "APT28, G0007",
+      "url": "https://attack.mitre.org/groups/G0007/",
+      "published": "2017-05-31",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "wada-breach",
+      "publisher": "World Anti-Doping Agency",
+      "title": "WADA confirms attack by Russian cyber espionage group",
+      "url": "https://www.wada-ama.org/en/news/wada-confirms-attack-russian-cyber-espionage-group",
+      "published": "2016-09-13",
+      "type": "research"
+    },
+    {
+      "id": "bbc-tv5",
+      "publisher": "BBC News",
+      "title": "How France's TV5 was almost destroyed by 'Russian hackers'",
+      "url": "https://www.bbc.com/news/technology-37590375",
+      "published": "2016-10-10",
+      "type": "news"
+    },
+    {
+      "id": "boston-ap",
+      "publisher": "Associated Press, on Boston.com",
+      "title": "How Russian hackers pried into Clinton campaign emails",
+      "url": "https://www.boston.com/news/politics/2017/11/04/how-russian-hackers-pried-into-clinton-campaign-emails/",
+      "published": "2017-11-04",
+      "type": "news"
+    },
+    {
+      "id": "ukgov-exposes",
+      "publisher": "UK government",
+      "title": "UK exposes Russian cyber attacks",
+      "url": "https://www.gov.uk/government/news/uk-exposes-russian-cyber-attacks",
+      "published": "2018-10-04",
+      "type": "government-advisory"
+    },
+    {
+      "id": "ukgov-opcw",
+      "publisher": "UK government",
+      "title": "Minister for Europe statement: attempted hacking of the OPCW by Russian military intelligence",
+      "url": "https://www.gov.uk/government/speeches/minister-for-europe-statement-attempted-hacking-of-the-opcw-by-russian-military-intelligence",
+      "published": "2018-10-04",
+      "type": "government-advisory"
+    },
+    {
+      "id": "bbc-opcw",
+      "publisher": "BBC News",
+      "title": "How the Dutch foiled Russian 'cyber-attack' on OPCW",
+      "url": "https://www.bbc.com/news/world-europe-45747472",
+      "published": "2018-10-04",
+      "type": "news"
+    },
+    {
+      "id": "bankinfo-bundestag",
+      "publisher": "BankInfoSecurity",
+      "title": "Russian a suspect in German parliament hack: report",
+      "url": "https://www.bankinfosecurity.com/russian-suspect-in-german-parliament-hack-report-a-14236",
+      "published": "2020-05-06",
+      "type": "news"
+    },
+    {
+      "id": "securityweek-merkel",
+      "publisher": "SecurityWeek",
+      "title": "Merkel cites 'hard evidence' Russian hackers targeted her",
+      "url": "https://www.securityweek.com/merkel-cites-hard-evidence-russian-hackers-targeted-her/",
+      "published": "2020-05-13",
+      "type": "news"
+    },
+    {
+      "id": "crowdstrike-dnc",
+      "publisher": "CrowdStrike",
+      "title": "CrowdStrike's work with the Democratic National Committee: setting the record straight",
+      "url": "https://www.crowdstrike.com/en-us/blog/bears-midst-intrusion-democratic-national-committee/",
+      "published": "2020-06-05",
+      "type": "research"
+    },
+    {
+      "id": "ukgov-bundestag",
+      "publisher": "UK government",
+      "title": "UK enforces new sanctions against Russia for cyber attack on German Parliament",
+      "url": "https://www.gov.uk/government/news/uk-enforces-new-sanctions-against-russia-for-cyber-attack-on-german-parliament",
+      "published": "2020-10-22",
+      "type": "government-advisory"
+    },
+    {
+      "id": "volexity-neighbour",
+      "publisher": "Volexity",
+      "title": "The Nearest Neighbor Attack: how a Russian APT weaponized nearby Wi-Fi networks for covert access",
+      "url": "https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/",
+      "published": "2024-11-22",
+      "type": "research"
+    },
+    {
+      "id": "record-signal",
+      "publisher": "The Record",
+      "title": "Social engineering and Signal chats led to new Russian malware attacks, Ukraine says",
+      "url": "https://therecord.media/ukraine-new-russian-malware-social-engineering-signal-chats",
+      "published": "2025-06-24",
+      "type": "news"
+    },
+    {
+      "id": "ncsc-antics",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "UK calls out Russian military intelligence for use of espionage tool",
+      "url": "https://www.ncsc.gov.uk/news/uk-call-out-russian-military-intelligence-use-espionage-tool",
+      "published": "2025-07-18",
+      "updated": "2026-07-13",
+      "type": "government-advisory"
+    },
+    {
+      "id": "ukgov-gru",
+      "publisher": "UK government",
+      "title": "Profile: GRU cyber and hybrid threat operations",
+      "url": "https://www.gov.uk/government/publications/profile-gru-cyber-and-hybrid-threat-operations/profile-gru-cyber-and-hybrid-threat-operations",
+      "published": "2025-07-18",
+      "type": "government-advisory"
+    },
+    {
+      "id": "hackernews-lamehug",
+      "publisher": "The Hacker News",
+      "title": "CERT-UA discovers LAMEHUG malware linked to APT28, using LLM for phishing campaign",
+      "url": "https://thehackernews.com/2025/07/cert-ua-discovers-lamehug-malware.html",
+      "published": "2025-07-18",
+      "type": "news"
+    },
+    {
+      "id": "zscaler-neusploit",
+      "publisher": "Zscaler",
+      "title": "APT28 leverages CVE-2026-21509 in Operation Neusploit",
+      "url": "https://www.zscaler.com/blogs/security-research/apt28-leverages-cve-2026-21509-operation-neusploit",
+      "published": "2026-02-02",
+      "type": "research"
+    },
+    {
+      "id": "securityaffairs-beardshell",
+      "publisher": "Security Affairs",
+      "title": "APT28 conducts long-term espionage on Ukrainian forces using custom malware",
+      "url": "https://securityaffairs.com/189230/apt/apt28-conducts-long-term-espionage-on-ukrainian-forces-using-custom-malware.html",
+      "published": "2026-03-10",
+      "type": "news"
+    },
+    {
+      "id": "microsoft-dns-2026",
+      "publisher": "Microsoft",
+      "title": "SOHO router compromise leads to DNS hijacking and adversary-in-the-middle attacks",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/04/07/soho-router-compromise-leads-to-dns-hijacking-and-adversary-in-the-middle-attacks/",
+      "published": "2026-04-07",
+      "updated": "2026-04-10",
+      "type": "research"
+    },
+    {
+      "id": "ncsc-dns-2026",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "APT28 exploit routers to enable DNS hijacking operations",
+      "url": "https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-dns-hijacking-operations",
+      "published": "2026-04-07",
+      "updated": "2026-05-13",
+      "type": "government-advisory"
+    },
+    {
+      "id": "cyberscoop-routers",
+      "publisher": "CyberScoop",
+      "title": "Feds quash widespread Russia-backed espionage network spanning 18,000 devices",
+      "url": "https://cyberscoop.com/forest-blizzard-apt28-routers-espionage-campaign-operation-masquerade/",
+      "published": "2026-04-07",
+      "type": "news"
+    },
+    {
+      "id": "hackernews-hookedge",
+      "publisher": "The Hacker News",
+      "title": "Russian APT28 breaches NATO naval shipbuilder in NATO country, deploys new reflective loader",
+      "url": "https://thehackernews.com/2026/10/russian-apt28-breaches-nato-naval.html",
+      "published": "2026-10-20",
+      "type": "news"
+    },
+    {
+      "id": "securityonline-hookedge",
+      "publisher": "SecurityOnline",
+      "title": "APT28 uses Hookedge backdoor to spy on naval shipbuilder and defense firms in two NATO countries",
+      "url": "https://securityonline.info/apt28-hookedge-backdoor-nato/",
+      "published": "2026-10-22",
+      "type": "news"
+    }
+  ],
+  "url": "/threat-actors/apt28/",
+  "artifacts": {
+    "json": "/threat-actors/data/apt28.json",
+    "enterpriseNavigator": "/threat-actors/data/apt28-enterprise-navigator.json"
+  }
+}

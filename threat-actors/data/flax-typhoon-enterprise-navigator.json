@@ -1,0 +1,327 @@
+{
+  "name": "Flax Typhoon: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Flax Typhoon. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1190",
+      "color": "#09bac9",
+      "comment": "Used known flaws in websites, VPN gateways and firewalls. Scope: Flax Typhoon. Sources: Microsoft, Recorded Future.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1595.002",
+      "color": "#09bac9",
+      "comment": "Scanned networks for weak spots before attacking them. Scope: Flax Typhoon. Sources: Recorded Future, BleepingComputer.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1584.005",
+      "color": "#09bac9",
+      "comment": "Took over home routers and cameras, and attacked from there. Scope: Flax Typhoon. Sources: Lumen Black Lotus Labs, BleepingComputer.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1505.003",
+      "color": "#09bac9",
+      "comment": "Left a web page on the server that ran their commands. Scope: Flax Typhoon. Sources: Microsoft, Recorded Future, ReliaQuest.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1546.008",
+      "color": "#09bac9",
+      "comment": "Changed the Sticky Keys shortcut to open a tool with full control. Scope: Flax Typhoon. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1021.001",
+      "color": "#09bac9",
+      "comment": "Signed in with Windows' Remote Desktop, after turning off one of its checks. Scope: Flax Typhoon. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1543.003",
+      "color": "#09bac9",
+      "comment": "Set the VPN program up as a Windows service. Scope: Flax Typhoon. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1036.005",
+      "color": "#09bac9",
+      "comment": "Gave the VPN program the name of a part of Windows. Scope: Flax Typhoon. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1572",
+      "color": "#09bac9",
+      "comment": "Hid its traffic inside an ordinary encrypted web connection. Scope: Flax Typhoon. Sources: Microsoft, Recorded Future.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1003.001",
+      "color": "#09bac9",
+      "comment": "Copied passwords from Windows' memory. Scope: Flax Typhoon. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1110.003",
+      "color": "#09bac9",
+      "comment": "Tried a few common passwords on many email accounts. Scope: Flax Typhoon. Sources: BleepingComputer, eSecurity Planet.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Flax Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Flax Typhoon"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/08/24/flax-typhoon-using-legitimate-software-to-quietly-access-taiwanese-organizations/"
+    },
+    {
+      "label": "Recorded Future",
+      "url": "https://www.recordedfuture.com/research/redjuliett-intensifies-taiwanese-cyber-espionage-via-network-perimeter"
+    },
+    {
+      "label": "Lumen Black Lotus Labs",
+      "url": "https://blog.lumen.com/derailing-the-raptor-train/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/flax-typhoon-hackers-infect-260-000-routers-ip-cameras-with-botnet-malware/"
+    },
+    {
+      "label": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy2769"
+    },
+    {
+      "label": "ReliaQuest",
+      "url": "https://reliaquest.com/blog/threat-spotlight-inside-flax-typhoons-arcgis-compromise/"
+    },
+    {
+      "label": "CyberScoop",
+      "url": "https://cyberscoop.com/flax-typhoon-hinese-state-hackers-arcgis-backdoor-webshell/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-disrupts-chinese-hacking-tools-used-to-breach-critical-infrastructure/"
+    },
+    {
+      "label": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fbi-seizes-flax-typhoon-hacking-domains"
+    },
+    {
+      "label": "eSecurity Planet",
+      "url": "https://www.esecurityplanet.com/threats/news-fbi-seizes-domains-flax-typhoon-hacking-tools/"
+    },
+    {
+      "label": "Associated Press",
+      "url": "https://www.yahoo.com/news/beijing-based-cyber-group-protests-075216176.html"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

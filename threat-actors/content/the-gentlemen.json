@@ -1,0 +1,955 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-the-gentlemen",
+  "slug": "the-gentlemen",
+  "name": "The Gentlemen",
+  "summary": "The Gentlemen rent out ransomware, and let their customers keep 90% of the money. That made them one of the busiest gangs of 2026. Then somebody broke into their own server.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Criminals who rent out ransomware",
+  "primaryFocus": "Stealing and locking files for money, in more than 60 countries",
+  "knownFor": "Robbed others, then got robbed",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Criminal",
+    "assessment": "They do it for money. They speak Russian, and a small team of about nine people runs it.",
+    "confidence": "high",
+    "sourceIds": [
+      "acronis-gentlemen",
+      "checkpoint-blog"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2025",
+      "qualification": "Known by this name since the summer of 2025. Before that they were customers of other gangs.",
+      "sourceIds": [
+        "mitre-gentlemen",
+        "acronis-gentlemen"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "MITRE",
+      "name": "The Gentlemen",
+      "externalId": "G1058",
+      "relationship": "canonical",
+      "description": "The name used on this page, and the gang's own.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-gentlemen"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Storm-2697",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same gang.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-gentlemen"
+      ]
+    },
+    {
+      "provider": "Sophos",
+      "name": "GOLD SHERWOOD",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same gang.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-gentlemen"
+      ]
+    },
+    {
+      "provider": "The gang itself",
+      "name": "ArmCorp",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Its name before the summer of 2025.",
+      "confidence": "high",
+      "sourceIds": [
+        "acronis-gentlemen",
+        "comparitech-gentlemen"
+      ]
+    },
+    {
+      "provider": "PRODAFT",
+      "name": "Phantom Mantis",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same people, from the time before they had a gang of their own.",
+      "confidence": "high",
+      "sourceIds": [
+        "acronis-gentlemen"
+      ]
+    },
+    {
+      "provider": "The gang itself",
+      "name": "Qilin",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "A bigger gang. The leader of The Gentlemen used to be its customer, until a fight over money.",
+      "confidence": "medium",
+      "sourceIds": [
+        "checkpoint-blog",
+        "comparitech-gentlemen"
+      ],
+      "page": "/threat-actors/qilin/"
+    }
+  ],
+  "assessment": [
+    {
+      "text": "Much of this comes from the gang's own chats. They were stolen and published in May 2026, and several companies have studied them.",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-chats",
+        "socradar-leak",
+        "securityaffairs-kela"
+      ]
+    },
+    {
+      "text": "Of the 675 attacks that it claimed up to July 2026, only 72 were confirmed by the victim.",
+      "confidence": "high",
+      "sourceIds": [
+        "comparitech-gentlemen"
+      ]
+    },
+    {
+      "text": "The Romanian power company said itself that the ransomware was Gentlemen.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityaffairs-oltenia"
+      ]
+    },
+    {
+      "text": "The Gentlemen say that they attacked the AnMed hospitals. A ransom note seen on a screen there led to another gang, Interlock.",
+      "confidence": "low",
+      "sourceIds": [
+        "dysruptionhub-anmed",
+        "record-anmed"
+      ]
+    },
+    {
+      "text": "Nobody has said who broke into the gang's own server.",
+      "confidence": "low",
+      "sourceIds": [
+        "checkpoint-blog"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "United States",
+        "sourceIds": [
+          "comparitech-gentlemen"
+        ]
+      },
+      {
+        "name": "Thailand and India",
+        "sourceIds": [
+          "comparitech-gentlemen"
+        ]
+      },
+      {
+        "name": "Europe",
+        "sourceIds": [
+          "comparitech-gentlemen",
+          "securityaffairs-oltenia"
+        ]
+      },
+      {
+        "name": "Brazil and Japan",
+        "sourceIds": [
+          "comparitech-gentlemen"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Factories",
+        "sourceIds": [
+          "comparitech-gentlemen",
+          "checkpoint-april"
+        ]
+      },
+      {
+        "name": "Hospitals",
+        "sourceIds": [
+          "comparitech-gentlemen",
+          "checkpoint-april"
+        ]
+      },
+      {
+        "name": "Towns and public bodies",
+        "sourceIds": [
+          "comparitech-gentlemen"
+        ]
+      },
+      {
+        "name": "Software companies",
+        "sourceIds": [
+          "checkpoint-chats"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Fortinet and Cisco firewalls",
+        "sourceIds": [
+          "checkpoint-chats"
+        ]
+      },
+      {
+        "name": "Windows networks",
+        "sourceIds": [
+          "trendmicro-gentlemen",
+          "checkpoint-april"
+        ]
+      },
+      {
+        "name": "Backups and storage boxes",
+        "sourceIds": [
+          "checkpoint-blog",
+          "acronis-gentlemen"
+        ]
+      },
+      {
+        "name": "Microsoft 365 and Okta sign-ins",
+        "sourceIds": [
+          "checkpoint-blog"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "first-attacks-2025",
+      "name": "A tool made for this one victim",
+      "short": "First attacks",
+      "period": "August 2025",
+      "when": {
+        "from": "2025-08-01",
+        "to": "2025-09-09"
+      },
+      "scope": "The Gentlemen, says Trend Micro",
+      "summary": "Nobody had heard of this gang yet. When their first tool wasn't good enough, they looked at which security program was in use, and came back with one made for it.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Probably a firewall that anybody on the internet could reach.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They used the firewall's own administrator account, and looked up everybody with special rights."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Copied first. Then the network's main server handed the ransomware to every computer."
+        }
+      },
+      "outcome": "bowtie",
+      "impact": "Trend Micro counted victims in at least 17 countries. Many were factories, builders, hospitals and insurers.",
+      "confidence": "high",
+      "sourceIds": [
+        "trendmicro-gentlemen",
+        "acronis-gentlemen"
+      ]
+    },
+    {
+      "id": "oltenia-2025",
+      "name": "The night after Christmas",
+      "short": "Oltenia power",
+      "period": "26 December 2025",
+      "when": {
+        "from": "2025-12-26",
+        "to": "2025-12-31"
+      },
+      "scope": "The Gentlemen, says the company",
+      "summary": "The Oltenia Energy Complex digs up coal and burns it. No company in Romania makes more power from coal. At 01:40 it found that its files were locked.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Email, the website and the programs that run the business went down."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Documents and files were locked. It wasn't clear if any had been copied."
+        }
+      },
+      "outcome": "lit",
+      "impact": "The lights stayed on all over Romania. The company built its systems again from its backups.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityaffairs-oltenia",
+        "digwatch-oltenia"
+      ]
+    },
+    {
+      "id": "chain-2026",
+      "name": "One victim is used against the next",
+      "short": "Two for one",
+      "period": "April 2026",
+      "when": {
+        "from": "2026-04-01"
+      },
+      "scope": "The Gentlemen, from their own chats",
+      "summary": "First they robbed a British company that writes software for others. In its files they found passwords and plans of its customers' networks. One customer was in Turkey.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A VPN box with a known flaw, and the files of the British company.",
+          "scene": "partner"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The stolen files showed them around."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Both companies ended up on the gang's website."
+        }
+      },
+      "outcome": "handover",
+      "impact": "The gang thanked the British company in public for the way in, and told the one in Turkey to think about going to court.",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-chats",
+        "checkpoint-blog",
+        "socradar-leak"
+      ]
+    },
+    {
+      "id": "leak-2026",
+      "name": "The gang gets robbed",
+      "short": "Their own leak",
+      "period": "4 May 2026",
+      "when": {
+        "from": "2026-05-04",
+        "to": "2026-05-15"
+      },
+      "scope": "Done to The Gentlemen. Nobody has said by whom",
+      "summary": "The leader had to admit that somebody had been in their server, and had published what was on it. For once, everybody could read how a gang like this works.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Probably 4VPS, a company that rented servers to the gang.",
+          "scene": "partner"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Months of chats between the members."
+        },
+        "data": {
+          "state": "reached",
+          "text": "A database that they called Rocket."
+        }
+      },
+      "outcome": "spill",
+      "impact": "In one case they asked for $250,000 and got $190,000. The leader had built the customers' website in three days, with the help of AI.",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-chats",
+        "checkpoint-blog",
+        "socradar-leak"
+      ]
+    },
+    {
+      "id": "anmed-2026",
+      "name": "Ransom notes on the hospital's Facebook",
+      "short": "AnMed hospitals",
+      "period": "July to September 2026",
+      "when": {
+        "from": "2026-07-26",
+        "to": "2026-09-14"
+      },
+      "scope": "Disputed: some signs point to Interlock",
+      "summary": "AnMed runs four hospitals in the US. Two weeks after the attack, more than 100 posts on its own Facebook page told patients to pay to have their secrets deleted.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Phones, internet and computers were down. Staff went back to paper."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Files were locked and copied. The main patient records were kept somewhere else."
+        }
+      },
+      "outcome": "hospital",
+      "impact": "Clinics closed, operations were put off, and some patients went to other hospitals. It took seven weeks to get everything back.",
+      "confidence": "low",
+      "sourceIds": [
+        "record-anmed",
+        "healthexec-anmed",
+        "dysruptionhub-anmed",
+        "foxcarolina-anmed"
+      ]
+    },
+    {
+      "id": "double-cross-2026",
+      "name": "A thief who robbed the thieves",
+      "short": "Double-cross",
+      "period": "Reported October 2026",
+      "when": {
+        "from": "2026-10-06"
+      },
+      "scope": "One of their customers, says CloudSEK",
+      "summary": "One customer used the gang's ransom note and tools, but had a website of their own. The victims' money went there, and the gang never got its 10%.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Keys that programmers had left in old versions of their code.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "At one victim it went on for weeks. An AI helper passed the orders on."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Files from more than two dozen organisations in six countries."
+        }
+      },
+      "outcome": "skim",
+      "impact": "They were found out because two of their own servers could be reached by anybody.",
+      "confidence": "medium",
+      "sourceIds": [
+        "infosecurity-doublecross",
+        "itpro-doublecross"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They pay better",
+      "description": "Customers usually keep 80%. Here they keep 90%, and people from other gangs have come over for it.",
+      "scope": "The Gentlemen",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-blog",
+        "acronis-gentlemen"
+      ]
+    },
+    {
+      "name": "They come in by the firewall",
+      "description": "With a known flaw, or with a password that they guessed or bought.",
+      "scope": "The Gentlemen",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-chats",
+        "checkpoint-blog"
+      ]
+    },
+    {
+      "name": "They bring tools to switch off the guards",
+      "description": "Every customer gets programs that stop security software. They use a real driver that has a flaw.",
+      "scope": "The Gentlemen",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-gentlemen",
+        "acronis-gentlemen"
+      ]
+    },
+    {
+      "name": "They lock everything at once",
+      "description": "The server that gives every computer its rules is made to hand out the ransomware.",
+      "scope": "The Gentlemen",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-april",
+        "trendmicro-gentlemen"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "The Gentlemen ransomware",
+      "description": "Locks files on Windows, Linux and storage boxes. It can copy itself to other computers.",
+      "scope": "The Gentlemen",
+      "seenIn": [
+        "first-attacks-2025",
+        "oltenia-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "acronis-gentlemen",
+        "mitre-gentlemen"
+      ]
+    },
+    {
+      "name": "GentleKiller",
+      "description": "Stops security programs, with the help of a real driver that has a flaw.",
+      "scope": "The Gentlemen",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-gentlemen"
+      ]
+    },
+    {
+      "name": "AnyDesk",
+      "description": "A real remote control program, to come back later.",
+      "caveat": "Finding it doesn't mean The Gentlemen. Many companies use it, and so do many criminals.",
+      "scope": "A real product, misused",
+      "seenIn": [
+        "first-attacks-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "trendmicro-gentlemen",
+        "mitre-gentlemen"
+      ]
+    },
+    {
+      "name": "WinSCP",
+      "description": "A real program that copies files over a protected connection.",
+      "scope": "A real product, misused",
+      "seenIn": [
+        "first-attacks-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "trendmicro-gentlemen"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used known flaws in firewalls and VPN boxes.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "chain-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-gentlemen",
+          "checkpoint-chats"
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "tactic": "Initial Access",
+        "behaviour": "Signed in with passwords that were stolen or bought.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-gentlemen",
+          "checkpoint-blog"
+        ]
+      },
+      {
+        "id": "T1199",
+        "name": "Trusted Relationship",
+        "tactic": "Initial Access",
+        "behaviour": "Used what it had taken from one company to get into its customer.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "chain-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "checkpoint-blog",
+          "socradar-leak"
+        ]
+      },
+      {
+        "id": "T1018",
+        "name": "Remote System Discovery",
+        "tactic": "Discovery",
+        "behaviour": "Looked for other computers with Advanced IP Scanner.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-gentlemen",
+          "trendmicro-gentlemen"
+        ]
+      },
+      {
+        "id": "T1068",
+        "name": "Exploitation for Privilege Escalation",
+        "tactic": "Privilege Escalation",
+        "behaviour": "Used a driver with a flaw to get more rights.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-gentlemen",
+          "trendmicro-gentlemen"
+        ]
+      },
+      {
+        "id": "T1685",
+        "name": "Disable or Modify Tools",
+        "tactic": "Defense Impairment",
+        "behaviour": "Switched off security programs.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "trendmicro-gentlemen",
+          "acronis-gentlemen"
+        ]
+      },
+      {
+        "id": "T1036.005",
+        "name": "Masquerading: Match Legitimate Resource Name or Location",
+        "tactic": "Stealth",
+        "behaviour": "Named its files after well-known programs.",
+        "scope": "The Gentlemen",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-gentlemen"
+        ]
+      },
+      {
+        "id": "T1021.002",
+        "name": "Remote Services: SMB/Windows Admin Shares",
+        "tactic": "Lateral Movement",
+        "behaviour": "Ran programs on other computers with PsExec.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "trendmicro-gentlemen",
+          "acronis-gentlemen"
+        ]
+      },
+      {
+        "id": "T1484.001",
+        "name": "Domain or Tenant Policy Modification: Group Policy Modification",
+        "tactic": "Defense Impairment",
+        "behaviour": "Changed the rules that every computer follows.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "trendmicro-gentlemen",
+          "checkpoint-april"
+        ]
+      },
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "tactic": "Exfiltration",
+        "behaviour": "Copied files out with WinSCP.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "trendmicro-gentlemen"
+        ]
+      },
+      {
+        "id": "T1490",
+        "name": "Inhibit System Recovery",
+        "tactic": "Impact",
+        "behaviour": "Deleted the copies that Windows keeps of old files.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "trendmicro-gentlemen"
+        ]
+      },
+      {
+        "id": "T1685.005",
+        "name": "Disable or Modify Tools: Clear Windows Event Logs",
+        "tactic": "Defense Impairment",
+        "behaviour": "Cleared the Windows logs.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "trendmicro-gentlemen"
+        ]
+      },
+      {
+        "id": "T1486",
+        "name": "Data Encrypted for Impact",
+        "tactic": "Impact",
+        "behaviour": "Locked files and asked for money.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "first-attacks-2025",
+          "oltenia-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-gentlemen",
+          "securityaffairs-oltenia"
+        ]
+      },
+      {
+        "id": "T1588.007",
+        "name": "Obtain Capabilities: Artificial Intelligence",
+        "tactic": "Resource Development",
+        "behaviour": "Had AI help with its programs.",
+        "scope": "The Gentlemen",
+        "seenIn": [
+          "leak-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "checkpoint-blog",
+          "checkpoint-chats"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Fix firewalls and VPN boxes first",
+      "description": "They are the front door. Their settings page should never be open to the whole internet.",
+      "links": [
+        {
+          "label": "VPN account abuse",
+          "href": "/observer/?id=attack-vpn-account-abuse"
+        },
+        {
+          "label": "Event 4624",
+          "href": "/observer/?id=evt-4624"
+        }
+      ],
+      "sourceIds": [
+        "checkpoint-blog",
+        "trendmicro-gentlemen"
+      ]
+    },
+    {
+      "name": "Look at every new driver",
+      "description": "Windows can block drivers with known flaws. Turn that on, and find out when a new one is loaded.",
+      "links": [
+        {
+          "label": "Sysmon event 6",
+          "href": "/observer/?id=sysmon-6"
+        },
+        {
+          "label": "Event 7045",
+          "href": "/observer/?id=evt-7045"
+        },
+        {
+          "label": "Impaired defences",
+          "href": "/observer/?id=attack-log-clearing-and-defence-impairment"
+        }
+      ],
+      "sourceIds": [
+        "acronis-gentlemen"
+      ]
+    },
+    {
+      "name": "Guard the rules for the whole network",
+      "description": "If one change to a policy can reach every computer, somebody has to get an alert about it.",
+      "links": [
+        {
+          "label": "Group Policy abuse",
+          "href": "/observer/?id=attack-group-policy-abuse"
+        },
+        {
+          "label": "Event 5136",
+          "href": "/observer/?id=evt-5136"
+        }
+      ],
+      "sourceIds": [
+        "trendmicro-gentlemen",
+        "checkpoint-april"
+      ]
+    },
+    {
+      "name": "Keep your customers' passwords out of your files",
+      "description": "If you work for others, your files are their risk as well. The same goes for keys in old versions of code.",
+      "links": [
+        {
+          "label": "Leaked CI/CD secrets",
+          "href": "/observer/?id=attack-ci-cd-secret-leakage"
+        }
+      ],
+      "sourceIds": [
+        "checkpoint-blog",
+        "infosecurity-doublecross"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-gentlemen",
+      "publisher": "MITRE ATT&CK",
+      "title": "The Gentlemen, G1058",
+      "url": "https://attack.mitre.org/groups/G1058/",
+      "published": "2026-09-18",
+      "updated": "2026-09-30",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "trendmicro-gentlemen",
+      "publisher": "Trend Micro",
+      "title": "Unmasking The Gentlemen ransomware: tactics, techniques, and procedures revealed",
+      "url": "https://www.trendmicro.com/en_us/research/25/i/unmasking-the-gentlemen-ransomware.html",
+      "published": "2025-09-09",
+      "type": "research"
+    },
+    {
+      "id": "securityaffairs-oltenia",
+      "publisher": "Security Affairs",
+      "title": "Romania's Oltenia Energy Complex suffers major ransomware attack",
+      "url": "https://securityaffairs.com/186290/cyber-crime/romanias-oltenia-energy-complex-suffers-major-ransomware-attack.html",
+      "published": "2025-12-29",
+      "type": "news"
+    },
+    {
+      "id": "digwatch-oltenia",
+      "publisher": "Digital Watch Observatory",
+      "title": "Romania's Oltenia Energy Complex reports a serious ransomware breach",
+      "url": "https://dig.watch/updates/romanias-oltenia-energy-complex-reports-a-serious-ransomware-breach",
+      "published": "2025-12-31",
+      "type": "news"
+    },
+    {
+      "id": "checkpoint-april",
+      "publisher": "Check Point",
+      "title": "The Gentlemen: a new ransomware threat climbing the charts, fast",
+      "url": "https://blog.checkpoint.com/research/the-gentlemen-a-new-ransomware-threat-climbing-the-charts-fast/",
+      "published": "2026-04-20",
+      "type": "research"
+    },
+    {
+      "id": "checkpoint-chats",
+      "publisher": "Check Point",
+      "title": "Thus spoke... The Gentlemen",
+      "url": "https://research.checkpoint.com/2026/thus-spoke-the-gentlemen/",
+      "published": "2026-05-13",
+      "type": "research"
+    },
+    {
+      "id": "checkpoint-blog",
+      "publisher": "Check Point",
+      "title": "When the ransomware gang gets hacked: what The Gentlemen leak reveals about modern ransomware risk",
+      "url": "https://blog.checkpoint.com/research/when-the-ransomware-gang-gets-hacked-what-the-gentlemen-leak-reveals-about-modern-ransomware-risk/",
+      "published": "2026-05-13",
+      "type": "research"
+    },
+    {
+      "id": "socradar-leak",
+      "publisher": "SOCRadar",
+      "title": "Inside The Gentlemen ransomware leak: when the hunter becomes the hunted",
+      "url": "https://socradar.io/blog/gentlemen-ransomware-leak/",
+      "published": "2026-05-15",
+      "type": "research"
+    },
+    {
+      "id": "securityaffairs-kela",
+      "publisher": "Security Affairs",
+      "title": "Infostealers, AI, and a 90% affiliate cut fuel The Gentlemen group's rise",
+      "url": "https://securityaffairs.com/193622/malware/infostealers-ai-and-a-90-affiliate-cut-fuel-the-gentlemen-groups-rise.html",
+      "published": "2026-06-15",
+      "type": "news"
+    },
+    {
+      "id": "dysruptionhub-anmed",
+      "publisher": "DysruptionHub",
+      "title": "AnMed ransomware disrupts systems and patient care",
+      "url": "https://dysruptionhub.com/incidents/profiles/anmed-2026-01/",
+      "published": "2026-07-27",
+      "updated": "2026-10-27",
+      "type": "research"
+    },
+    {
+      "id": "record-anmed",
+      "publisher": "The Record",
+      "title": "Ransomware group hijacks hospital system's Facebook page amid ongoing cyberattack fallout",
+      "url": "https://therecord.media/ransomware-group-hijacks-hospital-facebook-amid-cyberattack-response",
+      "published": "2026-08-11",
+      "type": "news"
+    },
+    {
+      "id": "healthexec-anmed",
+      "publisher": "HealthExec",
+      "title": "The Gentlemen ransomware gang takes over hospital Facebook after cyberattack",
+      "url": "https://healthexec.com/topics/health-it/cybersecurity/gentlemen-ransomware-gang-takes-over-hospital-facebook-after-cyberattack",
+      "published": "2026-08-12",
+      "type": "news"
+    },
+    {
+      "id": "comparitech-gentlemen",
+      "publisher": "Comparitech",
+      "title": "The Gentlemen ransomware: stats on attacks, ransoms and data breaches",
+      "url": "https://www.comparitech.com/news/the-gentlemen-ransomware-stats-on-attacks-ransoms-data-breaches/",
+      "published": "2026-08-18",
+      "updated": "2026-08-20",
+      "type": "research"
+    },
+    {
+      "id": "foxcarolina-anmed",
+      "publisher": "FOX Carolina",
+      "title": "AnMed back to full operations after months-long cybersecurity incident",
+      "url": "https://www.foxcarolina.com/2026/09/15/anmed-back-full-operations-after-months-long-cybersecurity-incident/",
+      "published": "2026-09-15",
+      "type": "news"
+    },
+    {
+      "id": "infosecurity-doublecross",
+      "publisher": "Infosecurity Magazine",
+      "title": "Ransomware affiliate double-crosses operator to steal victim funds",
+      "url": "https://www.infosecurity-magazine.com/news/affiliate-doublecrosses-raas/",
+      "published": "2026-10-06",
+      "type": "news"
+    },
+    {
+      "id": "itpro-doublecross",
+      "publisher": "ITPro",
+      "title": "No honor amongst thieves, as hacker betrays his own gang",
+      "url": "https://www.itpro.com/security/cyber-crime/no-honor-amongst-thieves-as-hacker-betrays-his-own-gang",
+      "published": "2026-10-06",
+      "type": "news"
+    },
+    {
+      "id": "acronis-gentlemen",
+      "publisher": "Acronis",
+      "title": "The Gentlemen: a closer look at a not-so-gentle ransomware-as-a-service operation",
+      "url": "https://www.acronis.com/en/tru/posts/the-gentlemen-a-closer-look-at-a-not-so-gentle-ransomware-as-a-service-operation/",
+      "published": "2026-10-21",
+      "type": "research"
+    }
+  ]
+}

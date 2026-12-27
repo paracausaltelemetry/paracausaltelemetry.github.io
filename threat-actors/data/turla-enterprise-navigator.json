@@ -1,0 +1,347 @@
+{
+  "name": "Turla: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Turla. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1584.004",
+      "color": "#09bac9",
+      "comment": "Used servers that belong to other people, and to other hackers. Scope: Turla. Sources: MITRE ATT&CK, Lumen.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1588.001",
+      "color": "#09bac9",
+      "comment": "Used malware that other hackers had made. Scope: Turla. Sources: MITRE ATT&CK, UK National Cyber Security Centre.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1189",
+      "color": "#09bac9",
+      "comment": "Changed websites that the targets visit. Scope: Turla. Sources: MITRE ATT&CK, WIRED.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1091",
+      "color": "#09bac9",
+      "comment": "Spread on USB sticks. Scope: Turla. Sources: WIRED, Mandiant.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1557",
+      "color": "#09bac9",
+      "comment": "Got between diplomats and the internet. Scope: Turla. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1553.004",
+      "color": "#09bac9",
+      "comment": "Added its own certificate to the computer. Scope: Turla. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.003",
+      "color": "#09bac9",
+      "comment": "Sent orders and stolen files by email. Scope: Turla. Sources: MITRE ATT&CK, ESET.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1090.001",
+      "color": "#09bac9",
+      "comment": "Passed data through one infected computer inside the network. Scope: Turla. Sources: MITRE ATT&CK, Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1546.003",
+      "color": "#09bac9",
+      "comment": "Had Windows start the malware again when something happens. Scope: Turla. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "color": "#09bac9",
+      "comment": "Ran PowerShell scripts in memory. Scope: Turla. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1025",
+      "color": "#09bac9",
+      "comment": "Copied files from USB sticks. Scope: Turla. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Turla"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Turla"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0010/"
+    },
+    {
+      "label": "WIRED",
+      "url": "https://www.wired.com/2010/08/insiders-doubt-2008-pentagon-hack-was-foreign-spy-attack/"
+    },
+    {
+      "label": "Kaspersky",
+      "url": "https://usa.kaspersky.com/about/press-releases/turla-hiding-in-the-sky-russian-speaking-cyberespionage-group-exploits-satellites-to-reach-the-ultimate-level-of-anonymity"
+    },
+    {
+      "label": "ESET",
+      "url": "https://www.welivesecurity.com/2018/08/22/turla-unique-outlook-backdoor/"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/turla-group-exploits-iran-apt-to-expand-coverage-of-victims"
+    },
+    {
+      "label": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/turla-galaxy-opportunity"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/uk-and-allies-expose-snake-malware-threat-from-russian-cyber-actors"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2023/05/us-government-neutralizes-russias-most.html"
+    },
+    {
+      "label": "WIRED",
+      "url": "https://www.wired.com/story/turla-history-russia-fsb-hackers/"
+    },
+    {
+      "label": "Lumen",
+      "url": "https://blog.lumen.com/snowblind-the-invisible-hand-of-secret-blizzard/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/12/04/frequent-freeloader-part-i-secret-blizzard-compromising-storm-0156-infrastructure-for-espionage/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats/"
+    },
+    {
+      "label": "ESET",
+      "url": "https://www.welivesecurity.com/en/eset-research/gamaredon-x-turla-collab/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/05/14/kazuar-anatomy-of-a-nation-state-botnet/"
+    },
+    {
+      "label": "UK government",
+      "url": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

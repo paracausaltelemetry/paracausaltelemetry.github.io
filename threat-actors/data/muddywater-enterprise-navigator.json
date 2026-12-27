@@ -1,0 +1,347 @@
+{
+  "name": "MuddyWater: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for MuddyWater. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1566.001",
+      "color": "#09bac9",
+      "comment": "Sent Word files and PDFs by email. Scope: MuddyWater. Sources: MITRE ATT&CK, Group-IB.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1534",
+      "color": "#09bac9",
+      "comment": "Wrote to colleagues from a mailbox it had taken over. Scope: MuddyWater. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1190",
+      "color": "#09bac9",
+      "comment": "Used known flaws in systems that face the internet. Scope: MuddyWater. Sources: MITRE ATT&CK, Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1219.002",
+      "color": "#09bac9",
+      "comment": "Used real remote support tools. Scope: MuddyWater. Sources: MITRE ATT&CK, ESET, Rapid7.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "color": "#09bac9",
+      "comment": "Ran PowerShell scripts. Scope: MuddyWater. Sources: MITRE ATT&CK, Symantec.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1574.001",
+      "color": "#09bac9",
+      "comment": "Had a real program load a bad file. Scope: MuddyWater. Sources: MITRE ATT&CK, Symantec.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1555.003",
+      "color": "#09bac9",
+      "comment": "Took passwords out of the browser. Scope: MuddyWater. Sources: MITRE ATT&CK, ESET.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1056.002",
+      "color": "#09bac9",
+      "comment": "Showed a false Windows box that asks for a password. Scope: MuddyWater. Sources: Symantec.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1684.001",
+      "color": "#09bac9",
+      "comment": "Pretended to be IT support or Microsoft. Scope: MuddyWater. Sources: MITRE ATT&CK, Rapid7.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1567.002",
+      "color": "#09bac9",
+      "comment": "Copied files to storage in the cloud. Scope: MuddyWater. Sources: MITRE ATT&CK, Symantec.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1485",
+      "color": "#09bac9",
+      "comment": "Deleted servers and storage in the cloud, with a partner. Scope: MuddyWater. Sources: Microsoft.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "MuddyWater"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "MuddyWater"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0069/"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/joint-advisory-observes-muddywater-actors-conducting-cyber-espionage"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2022/08/25/mercury-leveraging-log4j-2-vulnerabilities-in-unpatched-systems-to-target-israeli-organizations/"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/israel-technion-ransomware-attack-iran-darkbit-muddywater"
+    },
+    {
+      "label": "CyberScoop",
+      "url": "https://cyberscoop.com/israel-technion-hack-muddy-water-iran-mois/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/04/07/mercury-and-dev-1084-destructive-attack-on-hybrid-environment/"
+    },
+    {
+      "label": "Group-IB",
+      "url": "https://www.group-ib.com/blog/muddywater-espionage/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2025/10/iran-linked-muddywater-targets-100.html"
+    },
+    {
+      "label": "Amazon",
+      "url": "https://aws.amazon.com/blogs/security/new-amazon-threat-intelligence-findings-nation-state-actors-bridging-cyber-and-kinetic-warfare"
+    },
+    {
+      "label": "ESET",
+      "url": "https://www.welivesecurity.com/en/eset-research/muddywater-snakes-riverbank/"
+    },
+    {
+      "label": "Symantec",
+      "url": "https://www.security.com/threat-intelligence/iran-cyber-threat-activity-us"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2026/03/iran-linked-muddywater-hackers-target.html"
+    },
+    {
+      "label": "Check Point",
+      "url": "https://research.checkpoint.com/2026/iranian-mois-actors-the-cyber-crime-connection/"
+    },
+    {
+      "label": "Rapid7",
+      "url": "https://www.rapid7.com/blog/post/tr-muddying-tracks-state-sponsored-shadow-behind-chaos-ransomware"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/iran-government-hackers-use-chaos-ransomware-as-cover"
+    },
+    {
+      "label": "Symantec",
+      "url": "https://www.security.com/threat-intelligence/iran-seedworm-electronics"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

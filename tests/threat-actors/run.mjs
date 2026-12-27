@@ -26,16 +26,20 @@ const enterprise = json("threat-actors/data/bauxite-enterprise-navigator.json");
 const ics = json("threat-actors/data/bauxite-ics-navigator.json");
 const homeHtml = read("index.html");
 const actorHtml = read("threat-actors/bauxite/index.html");
-const expectedSlugs = ["bauxite", "cyberav3ngers", "graphite", "kamacite", "sandworm-team"];
+const expectedSlugs = [
+  "akira", "apt28", "apt29", "apt41", "apt42", "bauxite", "cyberav3ngers",
+  "flax-typhoon", "graphite", "kamacite", "kimsuky", "lazarus", "muddywater", "mustang-panda",
+  "qilin", "salt-typhoon", "sandworm-team", "scattered-spider", "the-gentlemen", "turla", "volt-typhoon"
+];
 const actors = expectedSlugs.map((slug) => json(`threat-actors/data/${slug}.json`));
 
-test("directory publishes the five reviewed actor profiles", () => {
+test("directory publishes every reviewed actor profile", () => {
   assert.equal(schema.properties.schemaVersion.const, source.schemaVersion);
   assert.deepEqual(schema.$defs.relationship.enum, ["canonical", "overlap", "associated"]);
   assert.equal(index.schemaVersion, 1);
   assert.deepEqual(index.actors.map((entry) => entry.slug).sort(), expectedSlugs);
   assert.equal(index.entries[0].type, "Threat Actor");
-  assert.equal(index.entries.length, 5);
+  assert.equal(index.entries.length, expectedSlugs.length);
 });
 
 test("public actor export preserves the authored schema and artifact links", () => {
@@ -58,7 +62,12 @@ test("designation relationships do not flatten overlap into aliases", () => {
 });
 
 test("every actor says since when, and who says so", () => {
-  assert.deepEqual(actors.map((profile) => profile.observedSince.map((entry) => entry.value).join()), ["2017", "2020", "2022", "2014", "2009"]);
+  const since = { "akira": "2023", "bauxite": "2017", "sandworm-team": "2009", "the-gentlemen": "2025", "turla": "2004", "volt-typhoon": "2021" };
+  for (const profile of actors) {
+    assert.match(profile.observedSince[0].value, /^20\d\d$/, profile.slug);
+    if (since[profile.slug]) assert.equal(profile.observedSince[0].value, since[profile.slug], profile.slug);
+    assert(profile.campaigns[0].when.from.slice(0, 4) >= profile.observedSince[0].value, `${profile.slug}: an event from before they were first seen`);
+  }
   for (const profile of actors) assert(profile.observedSince.every((entry) => entry.qualification && entry.sourceIds.length));
 });
 
@@ -88,6 +97,7 @@ test("Navigator layers stay domain-correct and match the profile", () => {
   assert(ics.techniques.some((entry) => entry.techniqueID === "T1694.001"));
   for (const profile of actors) {
     for (const [domain, expectedDomain] of [["enterprise", "enterprise-attack"], ["ics", "ics-attack"]]) {
+      if (!profile.ttps[domain]) continue;
       const layer = json(`threat-actors/data/${profile.slug}-${domain}-navigator.json`);
       assert.equal(layer.domain, expectedDomain);
       assert.deepEqual(layer.techniques.map((entry) => entry.techniqueID).sort(), profile.ttps[domain].map((entry) => entry.id).sort());
@@ -105,22 +115,34 @@ test("historical indicators are typed, dated, and defanged in HTML", () => {
   assert(!actorHtml.includes(">159.100.6.69<"));
 });
 
-// There is no hub page: the homepage section is the only route into the
-// dossiers, and it renders its cards from threat-actors/index.json.
-test("homepage section is the entry point into the dossiers", () => {
-  assert(homeHtml.includes('id="threat-actors"'));
-  assert(homeHtml.includes('id="actor-list"'));
-  assert(!homeHtml.toLowerCase().includes("coming soon"));
-  const home = read("js/threat-actors-home.js");
-  assert(home.includes('"/threat-actors/index.json"'));
-  assert(home.includes('getElementById("actor-list")'));
-  assert.equal(index.actors.filter((entry) => entry.url && entry.name && entry.summary).length, 5);
+// There is no hub page: the homepage section is the only route into the dossiers.
+test("the homepage lists every dossier once, under who they work for", () => {
+  const section = homeHtml.slice(homeHtml.indexOf('id="actor-list"'), homeHtml.indexOf("<!-- threat-actors:end -->"));
+  assert.deepEqual([...section.matchAll(/href="\/threat-actors\/([^/]+)\/"/g)].map((match) => match[1]).sort(), expectedSlugs);
+  assert.deepEqual([...section.matchAll(/<h3>.*?<\/(?:svg|h3)>/g)].length, 5);
+  for (const profile of actors) {
+    assert(section.includes(`<strong>${profile.name}</strong><span>${profile.knownFor.replaceAll("'", "&#39;")}</span>`), profile.slug);
+    assert(profile.knownFor.length <= 36 && !/[.!]$/.test(profile.knownFor), `${profile.slug}: ${profile.knownFor}`);
+    const group = section.split('<section class="actor-group">').find((text) => text.includes(`/threat-actors/${profile.slug}/`));
+    assert(group.includes(profile.stateAffiliation.state), `${profile.slug}: in the wrong group`);
+  }
+});
+
+// A reader who meets a name that has its own page here can go straight to it.
+test("a name that has its own page links to it", () => {
+  const own = new Map(actors.flatMap((profile) => profile.designations.filter((entry) => entry.relationship !== "overlap").map((entry) => [entry.name.toLowerCase(), profile.url])));
+  for (const profile of actors) for (const entry of profile.designations.filter((item) => item.relationship === "overlap")) {
+    const page = own.get(entry.name.toLowerCase());
+    if (page) assert.equal(entry.page, page, `${profile.slug}: ${entry.name}`);
+  }
 });
 
 test("actor pages expose the complete dossier and structured metadata", () => {
   for (const profile of actors) {
     const html = read(`threat-actors/${profile.slug}/index.html`);
-    for (const id of ["campaigns", "ttps", "techniques-enterprise", "techniques-ics", "tools", "defend", "indicators", "assessment", "names", "sources"]) assert(html.includes(`id="${id}"`), `${profile.slug}: ${id}`);
+    for (const id of ["campaigns", "ttps", "techniques-enterprise", "tools", "defend", "indicators", "assessment", "names", "sources"]) assert(html.includes(`id="${id}"`), `${profile.slug}: ${id}`);
+    assert.equal(html.includes('id="techniques-ics"'), Boolean(profile.ttps.ics), `${profile.slug}: industrial techniques`);
+    assert.equal(Boolean(profile.artifacts.icsNavigator), Boolean(profile.ttps.ics), `${profile.slug}: industrial layer`);
     assert(html.includes(`https://paracausaltelemetry.com/threat-actors/${profile.slug}/`));
     assert(html.includes('"@type":"TechArticle"'));
     assert(html.includes(`>${profile.name}</h1>`));
@@ -137,9 +159,23 @@ test("a dossier shows every event, and every link inside it lands", () => {
     for (const [, target] of html.matchAll(/ href="#([^"]+)"/g)) assert(ids.has(target), `${profile.slug}: nothing on the page is called ${target}`);
     assert.equal(html.match(/class="event"/g).length, profile.campaigns.length);
     assert.equal(html.match(/<li class="stop is-/g).length, profile.campaigns.length * 4);
-    assert.equal(html.match(/class="technique"/g).length, profile.ttps.enterprise.length + profile.ttps.ics.length);
+    assert.equal(html.match(/class="technique"/g).length, profile.ttps.enterprise.length + (profile.ttps.ics?.length || 0));
     for (const item of [...profile.defensivePriorities, ...profile.capabilities, ...profile.malware]) assert(html.includes(`>${item.name.replaceAll("'", "&#39;")}</h3>`), `${profile.slug}: ${item.name} is not on the page`);
     profile.campaigns.forEach((event, i) => assert(!i || event.when.from >= profile.campaigns[i - 1].when.from, `${event.id} is out of order`));
+  }
+});
+
+// The third place is the control network, or the servers and data for a group that has nothing to do with industry.
+test("a page has one kind of third place, and the drawing says which", () => {
+  for (const profile of actors) {
+    const kinds = new Set(profile.campaigns.map(({ route }) => ["control", "data"].filter((key) => route[key]).join()));
+    assert.equal(kinds.size, 1, `${profile.slug}: ${[...kinds]}`);
+    const [kind] = kinds;
+    assert(["control", "data"].includes(kind), `${profile.slug}: ${kind}`);
+    if (kind === "data") assert(!profile.ttps.ics, `${profile.slug}: industrial techniques, but no control network`);
+    const html = read(`threat-actors/${profile.slug}/index.html`);
+    assert.equal(html.includes("Servers and data"), kind === "data", profile.slug);
+    assert.equal(html.includes("Control network"), kind === "control", profile.slug);
   }
 });
 
@@ -154,10 +190,13 @@ test("a way in that nobody knows is never drawn as if it were known", () => {
 // Two pages can hold the same event, so they must tell it the same way.
 test("an event on two pages is told the same way on both", () => {
   const told = new Map();
-  for (const profile of actors) for (const { name, period, when, route, impact } of profile.campaigns) {
-    const telling = JSON.stringify([period, when, route, impact]);
-    if (told.has(name)) assert.equal(telling, told.get(name), name);
-    told.set(name, telling);
+  // The third place is industry on one page and servers on another, so it is only compared like with like.
+  for (const profile of actors) for (const { name, period, when, route: { control, data, ...route }, impact } of profile.campaigns) {
+    for (const [key, telling] of [[name, [period, when, route, impact]], [`${name}, control`, control], [`${name}, data`, data]]) {
+      if (!telling) continue;
+      if (told.has(key)) assert.deepEqual(telling, told.get(key), key);
+      told.set(key, telling);
+    }
   }
 });
 

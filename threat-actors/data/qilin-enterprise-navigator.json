@@ -1,0 +1,431 @@
+{
+  "name": "Qilin: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Qilin. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1190",
+      "color": "#09bac9",
+      "comment": "Used a flaw in Palo Alto firewalls. Scope: Qilin. Sources: Arctic Wolf, The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078",
+      "color": "#09bac9",
+      "comment": "Signed in to VPNs with other people's passwords. Scope: Qilin. Sources: The Hacker News, MOXFIVE.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1199",
+      "color": "#09bac9",
+      "comment": "Came in through a company that its victims shared. Scope: Qilin. Sources: Bitdefender.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1484.001",
+      "color": "#09bac9",
+      "comment": "Changed the rules that every computer follows when somebody signs in. Scope: Qilin. Sources: The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1555.003",
+      "color": "#09bac9",
+      "comment": "Took the passwords saved in Chrome. Scope: Qilin. Sources: The Hacker News, Infosecurity Magazine.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1003.001",
+      "color": "#09bac9",
+      "comment": "Took passwords out of a computer's memory. Scope: Qilin. Sources: Arctic Wolf, MOXFIVE.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1003.003",
+      "color": "#09bac9",
+      "comment": "Copied the file that holds every password on the network. Scope: Qilin. Sources: Arctic Wolf, The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1021.002",
+      "color": "#09bac9",
+      "comment": "Went from computer to computer over Windows file sharing. Scope: Qilin. Sources: Arctic Wolf, The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1021.001",
+      "color": "#09bac9",
+      "comment": "Used Remote Desktop to reach backup and file servers. Scope: Qilin. Sources: Arctic Wolf, MOXFIVE.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685",
+      "color": "#09bac9",
+      "comment": "Switched off security programs. Scope: Qilin. Sources: MOXFIVE.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685.005",
+      "color": "#09bac9",
+      "comment": "Cleared the Windows logs before locking anything. Scope: Qilin. Sources: Arctic Wolf, MOXFIVE.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1567.002",
+      "color": "#09bac9",
+      "comment": "Copied files to storage in the cloud. Scope: Qilin. Sources: Arctic Wolf, MOXFIVE.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1490",
+      "color": "#09bac9",
+      "comment": "Deleted the copies that Windows keeps of old files. Scope: Qilin. Sources: MOXFIVE.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "color": "#09bac9",
+      "comment": "Locked files and asked for money. Scope: Qilin. Sources: The Hacker News, SecurityWeek, Arctic Wolf.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Qilin"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Qilin"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "SC Media",
+      "url": "https://www.scworld.com/brief/qilin-ransomware-attack-prompts-blood-shortage-at-london-hospitals"
+    },
+    {
+      "label": "heise",
+      "url": "https://www.heise.de/en/news/Cyberattack-on-London-laboratory-service-provider-clinics-need-blood-donations-9759776.html"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2024/07/scattered-spider-adopts-ransomhub-and.html"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2024/08/new-qilin-ransomware-attack-uses-vpn.html"
+    },
+    {
+      "label": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/qilin-steal-credentials-google/"
+    },
+    {
+      "label": "Security Affairs",
+      "url": "https://securityaffairs.com/175178/apt/north-korea-linked-apt-moonstone-used-qilin-ransomware.html"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/ransomware-attack-contributed-patient-death-uk-nhs"
+    },
+    {
+      "label": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/patient-death-linked-nhs-cyber/"
+    },
+    {
+      "label": "Iran International",
+      "url": "https://www.iranintl.com/en/202510225961"
+    },
+    {
+      "label": "Ynet",
+      "url": "https://www.ynetnews.com/tech-and-digital/article/rki5j78cxe"
+    },
+    {
+      "label": "Computer Weekly",
+      "url": "https://www.computerweekly.com/news/366634454/Synnovis-to-notify-NHS-of-data-breach-after-nearly-18-months"
+    },
+    {
+      "label": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/korean-leaks-campaign-targets-south-korean-financial-services-qilin-ransomware"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/asahi-data-breach-impacts-2-million-individuals/"
+    },
+    {
+      "label": "TechRepublic",
+      "url": "https://www.techrepublic.com/article/news-asahi-cyberattack-investigation/"
+    },
+    {
+      "label": "Check Point",
+      "url": "https://research.checkpoint.com/2026/iranian-mois-actors-the-cyber-crime-connection/"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/hackers-threaten-to-leak-german-political-party-data"
+    },
+    {
+      "label": "Check Point",
+      "url": "https://blog.checkpoint.com/research/when-the-ransomware-gang-gets-hacked-what-the-gentlemen-leak-reveals-about-modern-ransomware-risk/"
+    },
+    {
+      "label": "MOXFIVE",
+      "url": "https://www.moxfive.com/blog/qilin-ransomware-2026-ttps-victims-and-defense-guide"
+    },
+    {
+      "label": "Arctic Wolf",
+      "url": "https://arcticwolf.com/resources/blog/exploitation-of-cve-2026-0257-leads-to-qilin-ransomware/"
+    },
+    {
+      "label": "CybelAngel",
+      "url": "https://cybelangel.com/blog/qilin-ransomware-tactics-attack/"
+    },
+    {
+      "label": "Comparitech",
+      "url": "https://www.comparitech.com/news/the-gentlemen-ransomware-stats-on-attacks-ransoms-data-breaches/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2026/10/qilin-and-inc-ransomware-groups-exploit.html"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

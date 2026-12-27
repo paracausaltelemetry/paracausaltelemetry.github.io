@@ -1,0 +1,977 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-muddywater",
+  "slug": "muddywater",
+  "name": "MuddyWater",
+  "summary": "MuddyWater works for Iran's intelligence ministry. It often uses ordinary office tools that nobody thinks twice about, and it likes to pass as an ordinary criminal.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Iranian government hackers",
+  "primaryFocus": "Governments, telecoms and energy in the Middle East and beyond",
+  "knownFor": "Breaks in with ordinary office tools",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Iran",
+    "assessment": "The US says that MuddyWater is part of Iran's Ministry of Intelligence and Security. The UK put out the same warning.",
+    "confidence": "high",
+    "sourceIds": [
+      "mitre-muddywater",
+      "ncsc-muddywater",
+      "cyberscoop-technion"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2017",
+      "qualification": "MITRE and ESET date it to at least 2017.",
+      "sourceIds": [
+        "mitre-muddywater",
+        "eset-snake"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "MITRE",
+      "name": "MuddyWater",
+      "externalId": "G0069",
+      "relationship": "canonical",
+      "description": "The name used on this page.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-muddywater"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Mango Sandstorm",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Microsoft used to call it MERCURY.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-muddywater",
+        "microsoft-sysaid"
+      ]
+    },
+    {
+      "provider": "Symantec",
+      "name": "Seedworm",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "symantec-korea",
+        "mitre-muddywater"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Static Kitten",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-muddywater",
+        "symantec-korea"
+      ]
+    },
+    {
+      "provider": "Proofpoint",
+      "name": "TA450",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-muddywater",
+        "eset-snake"
+      ]
+    },
+    {
+      "provider": "Palo Alto Networks",
+      "name": "Boggy Serpens",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-mailbox"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "DEV-1084, or DarkBit",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "The people who did the damage in one attack, after MuddyWater had opened the door. They may be a team inside it, or a partner.",
+      "confidence": "medium",
+      "sourceIds": [
+        "microsoft-darkbit"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "The US tied MuddyWater to Iran's intelligence ministry in January 2022. The next month it warned about the group, together with the UK.",
+      "confidence": "high",
+      "sourceIds": [
+        "cyberscoop-technion",
+        "ncsc-muddywater"
+      ]
+    },
+    {
+      "text": "Israel says that MuddyWater attacked the Technion. Microsoft says that it probably opened the door, and that somebody else did the damage.",
+      "confidence": "medium",
+      "sourceIds": [
+        "cyberscoop-technion",
+        "microsoft-darkbit"
+      ]
+    },
+    {
+      "text": "Rapid7 has moderate confidence that the attack in the name of the Chaos gang was MuddyWater's.",
+      "confidence": "medium",
+      "sourceIds": [
+        "rapid7-chaos"
+      ]
+    },
+    {
+      "text": "MuddyWater uses tools bought from criminals too. Check Point warns that this has led to mistakes about who did what.",
+      "confidence": "medium",
+      "sourceIds": [
+        "checkpoint-crime"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "Israel",
+        "sourceIds": [
+          "eset-snake",
+          "microsoft-sysaid"
+        ]
+      },
+      {
+        "name": "The Middle East and North Africa",
+        "sourceIds": [
+          "groupib-mailbox",
+          "mitre-muddywater"
+        ]
+      },
+      {
+        "name": "United States and Canada",
+        "sourceIds": [
+          "symantec-us"
+        ]
+      },
+      {
+        "name": "Asia and Latin America",
+        "sourceIds": [
+          "symantec-korea"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Governments and embassies",
+        "sourceIds": [
+          "hackernews-mailbox",
+          "symantec-korea"
+        ]
+      },
+      {
+        "name": "Telecoms and energy",
+        "sourceIds": [
+          "mitre-muddywater",
+          "eset-snake"
+        ]
+      },
+      {
+        "name": "Banks and airports",
+        "sourceIds": [
+          "symantec-us",
+          "symantec-korea"
+        ]
+      },
+      {
+        "name": "Factories and engineering",
+        "sourceIds": [
+          "symantec-korea",
+          "eset-snake"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Remote support tools",
+        "sourceIds": [
+          "mitre-muddywater",
+          "rapid7-chaos"
+        ]
+      },
+      {
+        "name": "PowerShell",
+        "sourceIds": [
+          "symantec-korea",
+          "mitre-muddywater"
+        ]
+      },
+      {
+        "name": "Microsoft Teams",
+        "sourceIds": [
+          "rapid7-chaos"
+        ]
+      },
+      {
+        "name": "Office files",
+        "sourceIds": [
+          "groupib-mailbox"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "log4j-2022",
+      "name": "The famous flaw, half a year on",
+      "short": "Log4j",
+      "period": "July 2022",
+      "when": {
+        "from": "2022-07-23",
+        "to": "2022-08-25"
+      },
+      "scope": "MERCURY, says Microsoft",
+      "summary": "In December 2021 everybody was told to fix a flaw called Log4j. Months later, some companies in Israel still had a help desk program with the flaw in it.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Log4j, in a program called SysAid that faced the internet.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They made themselves an administrator, took passwords, and went from computer to computer."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "keyboard",
+      "impact": "The group mostly used what was there already: Windows' own tools, and programs that anybody can download.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-sysaid"
+      ]
+    },
+    {
+      "id": "technion-2023",
+      "name": "A ransom note with a speech in it",
+      "short": "The Technion",
+      "period": "February 2023",
+      "when": {
+        "from": "2023-02-12"
+      },
+      "scope": "MuddyWater, says Israel. Microsoft: with a partner",
+      "summary": "Exams at the Technion, a famous university in Israel, had to be put off. A new gang, DarkBit, wanted $1.7 million. Its note was mostly about politics.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Probably a known flaw that nobody had fixed, says Microsoft about DarkBit's attack.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "MuddyWater handed it over. The others then waited for weeks or months."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Files were locked. In the cloud, servers and storage were deleted."
+        }
+      },
+      "outcome": "mask",
+      "impact": "Microsoft says that the damage couldn't be undone, and that money was never the point.",
+      "confidence": "medium",
+      "sourceIds": [
+        "record-technion",
+        "cyberscoop-technion",
+        "microsoft-darkbit"
+      ]
+    },
+    {
+      "id": "snake-2024",
+      "name": "The old phone game",
+      "short": "The Snake game",
+      "period": "September 2024 to March 2025",
+      "when": {
+        "from": "2024-09-30",
+        "to": "2025-03-18"
+      },
+      "scope": "MuddyWater, says ESET",
+      "summary": "The malware pretended to be Snake, the game from old mobile phones. It even used the way the snake moves, step by step, to waste the time of security programs.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Mostly emails with a PDF. The PDF links to a real remote support tool.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "A new back door, MuddyViper, that is never saved to the disk."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Windows passwords, and what the browser had saved."
+        }
+      },
+      "outcome": "snake",
+      "impact": "Most victims were in Israel, and one was in Egypt. ESET says that it was unusually careful work for this group.",
+      "confidence": "high",
+      "sourceIds": [
+        "eset-snake"
+      ]
+    },
+    {
+      "id": "cameras-2025",
+      "name": "Live from Jerusalem",
+      "short": "Cameras",
+      "period": "June 2025",
+      "when": {
+        "from": "2025-06-17",
+        "to": "2025-06-23"
+      },
+      "scope": "MuddyWater, says Amazon",
+      "summary": "The group got into a server that carried live pictures from cameras in Jerusalem. Six days later Iran fired missiles at the city.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. The pictures were on a server that somebody had already broken into."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Live video of the streets."
+        }
+      },
+      "outcome": "cameras",
+      "impact": "Israel said that Iran used hacked cameras to correct its aim, and asked people to take theirs off the internet.",
+      "confidence": "medium",
+      "sourceIds": [
+        "amazon-cameras"
+      ]
+    },
+    {
+      "id": "mailbox-2025",
+      "name": "An email from somebody you know",
+      "short": "One mailbox",
+      "period": "Reported October 2025",
+      "when": {
+        "from": "2025-10-22"
+      },
+      "scope": "MuddyWater, says Group-IB",
+      "summary": "The group didn't have to invent a sender. It had the password to a real mailbox, and wrote from there to more than 100 government offices.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A Word file that asks you to turn on its content. It was sent from a real address.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "A back door called Phoenix, next to ordinary remote support tools."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said. The group's server had a tool on it that takes passwords out of the browser."
+        }
+      },
+      "outcome": "embassy",
+      "impact": "Three out of four targets were embassies, consulates and foreign ministries.",
+      "confidence": "high",
+      "sourceIds": [
+        "groupib-mailbox",
+        "hackernews-mailbox"
+      ]
+    },
+    {
+      "id": "us-2026",
+      "name": "Already inside when the war began",
+      "short": "US bank",
+      "period": "February and March 2026",
+      "when": {
+        "from": "2026-02-01",
+        "to": "2026-03-05"
+      },
+      "scope": "Seedworm, says Symantec",
+      "summary": "The US and Israel attacked Iran on 28 February 2026. By then the group was in the networks of a US bank, an airport and a software company.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Two new back doors. One runs in Deno, a tool that programmers use, so it looks harmless."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "They tried to copy the software company's backups to the cloud. It isn't clear if it worked."
+        }
+      },
+      "outcome": "bank",
+      "impact": "Symantec stopped these break-ins. It warned that spies who are inside already can just as well do damage.",
+      "confidence": "high",
+      "sourceIds": [
+        "symantec-us",
+        "hackernews-dindoor"
+      ]
+    },
+    {
+      "id": "korea-2026",
+      "name": "A week at an electronics maker",
+      "short": "Electronics maker",
+      "period": "20 to 27 February 2026",
+      "when": {
+        "from": "2026-02-20",
+        "to": "2026-02-27"
+      },
+      "scope": "Seedworm, says Symantec",
+      "summary": "Symantec watched the group at work inside a big South Korean electronics maker. It was one of nine victims in nine countries.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not known.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "A real, signed program was made to load a bad file beside it. One belonged to a security company."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Passwords, by showing a Windows box that asks for one. At one victim, files went out by a public sharing site."
+        }
+      },
+      "outcome": "chip",
+      "impact": "An airport in the Middle East, factories in Asia and a bank service in Latin America were among the others.",
+      "confidence": "high",
+      "sourceIds": [
+        "symantec-korea"
+      ]
+    },
+    {
+      "id": "chaos-2026",
+      "name": "Ransomware without the ransomware",
+      "short": "False flag",
+      "period": "Early 2026",
+      "when": {
+        "from": "2026-03-01",
+        "to": "2026-05-06"
+      },
+      "scope": "MuddyWater, says Rapid7",
+      "summary": "It looked like the work of Chaos, a criminal gang. There were threats, and stolen files on the gang's website. But nothing had been locked.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A chat on Microsoft Teams from outside the company. Then the victim shared their screen.",
+          "scene": "helpdesk"
+        },
+        "office": {
+          "state": "reached",
+          "text": "People were told to type their password into a text file, and to add the attacker's device as a second check."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Files were copied, and later published."
+        }
+      },
+      "outcome": "mask",
+      "impact": "The malware was signed with the same certificate that MuddyWater had used before.",
+      "confidence": "medium",
+      "sourceIds": [
+        "rapid7-chaos",
+        "record-chaos"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They use tools that you use too",
+      "description": "Programs for remote support are real and signed, so security software lets them through.",
+      "scope": "MuddyWater",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-muddywater",
+        "eset-snake"
+      ]
+    },
+    {
+      "name": "They write from real mailboxes",
+      "description": "First they take over one account. Then they write to everybody that person knows.",
+      "scope": "MuddyWater",
+      "confidence": "high",
+      "sourceIds": [
+        "groupib-mailbox",
+        "mitre-muddywater"
+      ]
+    },
+    {
+      "name": "They pass as criminals",
+      "description": "A ransom note makes people look for a gang and not for a government.",
+      "scope": "MuddyWater",
+      "confidence": "medium",
+      "sourceIds": [
+        "microsoft-darkbit",
+        "rapid7-chaos",
+        "checkpoint-crime"
+      ]
+    },
+    {
+      "name": "They open the door for others",
+      "description": "What they find is shared with other Iranian groups. In 2025 they got into a factory, and another team took over.",
+      "scope": "MuddyWater",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-muddywater",
+        "microsoft-darkbit",
+        "eset-snake"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "MuddyViper",
+      "description": "A back door that runs in memory only. It arrives dressed up as the game Snake.",
+      "scope": "MuddyWater",
+      "seenIn": [
+        "snake-2024"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "eset-snake"
+      ]
+    },
+    {
+      "name": "Phoenix",
+      "description": "A small back door that takes orders, and moves files in and out.",
+      "scope": "MuddyWater",
+      "seenIn": [
+        "mailbox-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "groupib-mailbox"
+      ]
+    },
+    {
+      "name": "Dindoor",
+      "description": "Its newest back door in the US. It runs in Deno.",
+      "scope": "MuddyWater",
+      "seenIn": [
+        "us-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "symantec-us"
+      ]
+    },
+    {
+      "name": "Remote support tools",
+      "description": "Atera, SimpleHelp, ScreenConnect, PDQ and others. All of them are real products.",
+      "caveat": "Finding one doesn't mean MuddyWater. Many companies use them, and so do many criminals.",
+      "scope": "Real products, misused",
+      "seenIn": [
+        "snake-2024",
+        "mailbox-2025",
+        "chaos-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-muddywater",
+        "eset-snake",
+        "rapid7-chaos"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1566.001",
+        "name": "Phishing: Spearphishing Attachment",
+        "tactic": "Initial Access",
+        "behaviour": "Sent Word files and PDFs by email.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "snake-2024",
+          "mailbox-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater",
+          "groupib-mailbox"
+        ]
+      },
+      {
+        "id": "T1534",
+        "name": "Internal Spearphishing",
+        "tactic": "Lateral Movement",
+        "behaviour": "Wrote to colleagues from a mailbox it had taken over.",
+        "scope": "MuddyWater",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater"
+        ]
+      },
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used known flaws in systems that face the internet.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "log4j-2022",
+          "technion-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater",
+          "microsoft-sysaid"
+        ]
+      },
+      {
+        "id": "T1219.002",
+        "name": "Remote Access Tools: Remote Desktop Software",
+        "tactic": "Command and Control",
+        "behaviour": "Used real remote support tools.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "snake-2024",
+          "mailbox-2025",
+          "chaos-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater",
+          "eset-snake",
+          "rapid7-chaos"
+        ]
+      },
+      {
+        "id": "T1059.001",
+        "name": "Command and Scripting Interpreter: PowerShell",
+        "tactic": "Execution",
+        "behaviour": "Ran PowerShell scripts.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "log4j-2022",
+          "korea-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater",
+          "symantec-korea"
+        ]
+      },
+      {
+        "id": "T1574.001",
+        "name": "Hijack Execution Flow: DLL",
+        "tactic": "Stealth",
+        "behaviour": "Had a real program load a bad file.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "korea-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater",
+          "symantec-korea"
+        ]
+      },
+      {
+        "id": "T1555.003",
+        "name": "Credentials from Password Stores: Credentials from Web Browsers",
+        "tactic": "Credential Access",
+        "behaviour": "Took passwords out of the browser.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "snake-2024",
+          "korea-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater",
+          "eset-snake"
+        ]
+      },
+      {
+        "id": "T1056.002",
+        "name": "Input Capture: GUI Input Capture",
+        "tactic": "Credential Access",
+        "behaviour": "Showed a false Windows box that asks for a password.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "korea-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "symantec-korea"
+        ]
+      },
+      {
+        "id": "T1684.001",
+        "name": "Social Engineering: Impersonation",
+        "tactic": "Stealth",
+        "behaviour": "Pretended to be IT support or Microsoft.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "chaos-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater",
+          "rapid7-chaos"
+        ]
+      },
+      {
+        "id": "T1567.002",
+        "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+        "tactic": "Exfiltration",
+        "behaviour": "Copied files to storage in the cloud.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "us-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-muddywater",
+          "symantec-us"
+        ]
+      },
+      {
+        "id": "T1485",
+        "name": "Data Destruction",
+        "tactic": "Impact",
+        "behaviour": "Deleted servers and storage in the cloud, with a partner.",
+        "scope": "MuddyWater",
+        "seenIn": [
+          "technion-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-darkbit"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Allow one remote support tool, and no others",
+      "description": "Pick the one your IT team uses. Block the rest, and look at once when one of them turns up.",
+      "links": [
+        {
+          "label": "Windows services",
+          "href": "/observer/?id=attack-windows-service-execution"
+        },
+        {
+          "label": "Event 7045",
+          "href": "/observer/?id=evt-7045"
+        }
+      ],
+      "sourceIds": [
+        "mitre-muddywater",
+        "rapid7-chaos"
+      ]
+    },
+    {
+      "name": "Close Teams to strangers",
+      "description": "Let only the companies you work with start a chat. IT support never needs your password in a text file.",
+      "links": [
+        {
+          "label": "Phishing",
+          "href": "/observer/?id=attack-phishing"
+        },
+        {
+          "label": "MFA method abuse",
+          "href": "/observer/?id=attack-mfa-method-registration-abuse"
+        }
+      ],
+      "sourceIds": [
+        "rapid7-chaos"
+      ]
+    },
+    {
+      "name": "Block macros in files from outside",
+      "description": "Office does this by itself now. Don't let a policy turn it off.",
+      "links": [
+        {
+          "label": "Malicious documents",
+          "href": "/observer/?id=attack-malicious-documents-and-macros"
+        }
+      ],
+      "sourceIds": [
+        "groupib-mailbox"
+      ]
+    },
+    {
+      "name": "Fix the old flaws first",
+      "description": "The group used Log4j when a fix had been out for half a year.",
+      "links": [
+        {
+          "label": "PowerShell abuse",
+          "href": "/observer/?id=attack-powershell-abuse"
+        },
+        {
+          "label": "Event 4104",
+          "href": "/observer/?id=evt-ps-4104"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-sysaid",
+        "microsoft-darkbit"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-muddywater",
+      "publisher": "MITRE ATT&CK",
+      "title": "MuddyWater, G0069",
+      "url": "https://attack.mitre.org/groups/G0069/",
+      "published": "2018-04-18",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "ncsc-muddywater",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "Joint advisory on MuddyWater actor",
+      "url": "https://www.ncsc.gov.uk/news/joint-advisory-observes-muddywater-actors-conducting-cyber-espionage",
+      "published": "2022-02-24",
+      "type": "government-advisory"
+    },
+    {
+      "id": "microsoft-sysaid",
+      "publisher": "Microsoft",
+      "title": "MERCURY leveraging Log4j 2 vulnerabilities in unpatched systems to target Israeli organizations",
+      "url": "https://www.microsoft.com/en-us/security/blog/2022/08/25/mercury-leveraging-log4j-2-vulnerabilities-in-unpatched-systems-to-target-israeli-organizations/",
+      "published": "2022-08-25",
+      "type": "research"
+    },
+    {
+      "id": "record-technion",
+      "publisher": "The Record",
+      "title": "Israel blames state-sponsored Iranian hackers for ransomware attack on university",
+      "url": "https://therecord.media/israel-technion-ransomware-attack-iran-darkbit-muddywater",
+      "published": "2023-03-07",
+      "type": "news"
+    },
+    {
+      "id": "cyberscoop-technion",
+      "publisher": "CyberScoop",
+      "title": "Israel blames prolific Iranian-linked hacking group for February university hack",
+      "url": "https://cyberscoop.com/israel-technion-hack-muddy-water-iran-mois/",
+      "published": "2023-03-08",
+      "type": "news"
+    },
+    {
+      "id": "microsoft-darkbit",
+      "publisher": "Microsoft",
+      "title": "MERCURY and DEV-1084: destructive attack on hybrid environment",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/04/07/mercury-and-dev-1084-destructive-attack-on-hybrid-environment/",
+      "published": "2023-04-07",
+      "type": "research"
+    },
+    {
+      "id": "groupib-mailbox",
+      "publisher": "Group-IB",
+      "title": "Unmasking MuddyWater's new malware toolkit driving international espionage",
+      "url": "https://www.group-ib.com/blog/muddywater-espionage/",
+      "published": "2025-10-22",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-mailbox",
+      "publisher": "The Hacker News",
+      "title": "Iran-linked MuddyWater targets 100+ organizations in global espionage campaign",
+      "url": "https://thehackernews.com/2025/10/iran-linked-muddywater-targets-100.html",
+      "published": "2025-10-22",
+      "type": "news"
+    },
+    {
+      "id": "amazon-cameras",
+      "publisher": "Amazon",
+      "title": "New Amazon threat intelligence findings: nation-state actors bridging cyber and kinetic warfare",
+      "url": "https://aws.amazon.com/blogs/security/new-amazon-threat-intelligence-findings-nation-state-actors-bridging-cyber-and-kinetic-warfare",
+      "published": "2025-11-19",
+      "type": "research"
+    },
+    {
+      "id": "eset-snake",
+      "publisher": "ESET",
+      "title": "MuddyWater: snakes by the riverbank",
+      "url": "https://www.welivesecurity.com/en/eset-research/muddywater-snakes-riverbank/",
+      "published": "2025-12-02",
+      "type": "research"
+    },
+    {
+      "id": "symantec-us",
+      "publisher": "Symantec",
+      "title": "Seedworm: Iranian APT on networks of U.S. bank, airport, software company",
+      "url": "https://www.security.com/threat-intelligence/iran-cyber-threat-activity-us",
+      "published": "2026-03-05",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-dindoor",
+      "publisher": "The Hacker News",
+      "title": "Iran-linked MuddyWater hackers target U.S. networks with new Dindoor backdoor",
+      "url": "https://thehackernews.com/2026/03/iran-linked-muddywater-hackers-target.html",
+      "published": "2026-03-06",
+      "type": "news"
+    },
+    {
+      "id": "checkpoint-crime",
+      "publisher": "Check Point",
+      "title": "Iranian MOIS actors and the cyber crime connection",
+      "url": "https://research.checkpoint.com/2026/iranian-mois-actors-the-cyber-crime-connection/",
+      "published": "2026-03-10",
+      "type": "research"
+    },
+    {
+      "id": "rapid7-chaos",
+      "publisher": "Rapid7",
+      "title": "Muddying the tracks: the state-sponsored shadow behind Chaos ransomware",
+      "url": "https://www.rapid7.com/blog/post/tr-muddying-tracks-state-sponsored-shadow-behind-chaos-ransomware",
+      "published": "2026-05-06",
+      "type": "research"
+    },
+    {
+      "id": "record-chaos",
+      "publisher": "The Record",
+      "title": "Iranian government hackers using Chaos ransomware as cover, researchers say",
+      "url": "https://therecord.media/iran-government-hackers-use-chaos-ransomware-as-cover",
+      "published": "2026-05-07",
+      "type": "news"
+    },
+    {
+      "id": "symantec-korea",
+      "publisher": "Symantec",
+      "title": "Seedworm: Iran-linked hackers breached Korean electronics maker in global spying campaign",
+      "url": "https://www.security.com/threat-intelligence/iran-seedworm-electronics",
+      "published": "2026-05-12",
+      "type": "research"
+    }
+  ]
+}

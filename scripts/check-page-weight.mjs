@@ -57,7 +57,7 @@ const FETCH_PAYLOADS = {
   "/internet-weather/": ["internet-weather/map.json", "internet-weather/ports.json", "internet-weather/data/scans.json", "internet-weather/data/weather.json"],
   "/space-desk/": ["space-desk/data/satellites.json", "space-desk/land.json"],
   "/watchfloor/wall/": ["watchfloor/data/kev.json", "watchfloor/data/latest.json"],
-  "/": ["writeups/index.json", "threat-actors/index.json"]
+  "/": ["writeups/index.json"]
 };
 
 const stripQuery = (url) => url.split("?")[0].split("#")[0];

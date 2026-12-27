@@ -654,7 +654,7 @@ const STATIC_PAGES = [
 const STATIC_LASTMOD = "2026-08-17";
 // Per-page lastmod for static pages that changed after the baseline date.
 const STATIC_LASTMOD_OVERRIDES = {
-  "/": "2026-12-23",
+  "/": "2026-12-27",
   "/links/": "2026-12-21",
   "/talks/": "2026-12-21",
   "/talks/fake-people-real-consequences/": "2026-11-06",

@@ -1,0 +1,359 @@
+{
+  "name": "Salt Typhoon: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Salt Typhoon. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1190",
+      "color": "#09bac9",
+      "comment": "Used known flaws in Cisco, Ivanti and Palo Alto Networks devices that face the internet. Scope: Salt Typhoon. Sources: MITRE ATT&CK, Recorded Future, BleepingComputer.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078",
+      "color": "#09bac9",
+      "comment": "Signed in to routers with real passwords. Scope: Salt Typhoon. Sources: Cisco Talos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1602.002",
+      "color": "#09bac9",
+      "comment": "Copied the settings of network devices, which often hold passwords. Scope: Salt Typhoon. Sources: Cisco Talos, CSO, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1110.002",
+      "color": "#09bac9",
+      "comment": "Worked out the passwords in those settings that were only weakly scrambled. Scope: Salt Typhoon. Sources: Cisco Talos, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1040",
+      "color": "#09bac9",
+      "comment": "Recorded traffic, including the sign-ins of the people who run the network. Scope: Salt Typhoon. Sources: Cisco Talos, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1020.001",
+      "color": "#09bac9",
+      "comment": "Had devices send on a copy of the traffic that went through them. Scope: Salt Typhoon. Sources: MITRE ATT&CK, BleepingComputer.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1136.001",
+      "color": "#09bac9",
+      "comment": "Made accounts of their own on routers and switches. Scope: Salt Typhoon. Sources: MITRE ATT&CK, Recorded Future.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.004",
+      "color": "#09bac9",
+      "comment": "Added their own SSH keys, to come back without a password. Scope: Salt Typhoon. Sources: Cisco Talos, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1095",
+      "color": "#09bac9",
+      "comment": "Moved data out through GRE and IPsec tunnels. Scope: Salt Typhoon. Sources: MITRE ATT&CK, Recorded Future.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1599",
+      "color": "#09bac9",
+      "comment": "Used the links between phone companies to get from one to the next. Scope: Salt Typhoon. Sources: MITRE ATT&CK, Cisco Talos.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685.006",
+      "color": "#09bac9",
+      "comment": "Wiped the logs and the command history on the devices. Scope: Salt Typhoon. Sources: Cisco Talos, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Salt Typhoon"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Salt Typhoon"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1045/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/atandt-verizon-reportedly-hacked-to-target-us-govt-wiretapping-platform/"
+    },
+    {
+      "label": "ITPro",
+      "url": "https://www.itpro.com/security/cyber-attacks/salt-typhoon-hacker-group-recorded-conversations-of-very-senior-us-political-figures"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/white-house-links-ninth-telecom-breach-to-chinese-hackers/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/atandt-and-verizon-say-networks-secure-after-salt-typhoon-breach/"
+    },
+    {
+      "label": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/24/k/earth-estries.html"
+    },
+    {
+      "label": "Recorded Future",
+      "url": "https://www.recordedfuture.com/research/redmike-salt-typhoon-exploits-vulnerable-devices"
+    },
+    {
+      "label": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/salt-typhoon-analysis/"
+    },
+    {
+      "label": "ESET",
+      "url": "https://www.welivesecurity.com/en/eset-research/you-will-always-remember-this-as-the-day-you-finally-caught-famoussparrow/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-salt-typhoon-hacked-telecom-firm-via-cisco-flaw/"
+    },
+    {
+      "label": "NBC News",
+      "url": "https://www.nbcnews.com/tech/security/national-guard-was-hacked-chinas-salt-typhoon-group-dhs-says-rcna218648"
+    },
+    {
+      "label": "CSO",
+      "url": "https://www.csoonline.com/article/4023313/salt-typhoon-hacked-the-us-national-guard-for-9-months-and-accessed-networks-in-every-state.html"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/global-salt-typhoon-hacking-campaigns-linked-to-chinese-tech-firms/"
+    },
+    {
+      "label": "TechCrunch",
+      "url": "https://techcrunch.com/2025/08/27/fbi-says-chinas-salt-typhoon-hacked-at-least-200-us-companies/"
+    },
+    {
+      "label": "SDxCentral",
+      "url": "https://www.sdxcentral.com/news/salt-typhoon-returns-breaches-congressional-staff-emails/"
+    },
+    {
+      "label": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/salt-typhoon-hackers-hit-congressional-emails-in-new-breach-a-30484"
+    },
+    {
+      "label": "TechCrunch",
+      "url": "https://techcrunch.com/2026/02/06/chinas-salt-typhoon-hackers-broke-into-norwegian-companies/"
+    },
+    {
+      "label": "TechCrunch",
+      "url": "https://techcrunch.com/2026/03/09/salt-typhoon-china-who-has-been-hacked-global-telecom-giants/"
+    },
+    {
+      "label": "ComplexDiscovery",
+      "url": "https://complexdiscovery.com/microsoft-salt-typhoon-artex-no-campaign-link/"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

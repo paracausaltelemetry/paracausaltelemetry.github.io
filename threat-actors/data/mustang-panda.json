@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-mustang-panda",
+  "slug": "mustang-panda",
+  "name": "Mustang Panda",
+  "summary": "Mustang Panda reads the news, then writes to diplomats about it. A summit, a war or a religious row becomes a file they will want to open. It has used much the same trick for years.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Chinese government hackers",
+  "primaryFocus": "Reading the files of diplomats, governments and churches",
+  "knownFor": "Writes to diplomats about the news",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "China",
+    "assessment": "The US says that the Chinese government paid the group to write its malware. China denies hacking of this kind.",
+    "confidence": "high",
+    "sourceIds": [
+      "techcrunch-plugx",
+      "bleeping-plugx",
+      "nbc-ships"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2012",
+      "qualification": "Palo Alto Networks and MITRE date the group to at least 2012.",
+      "sourceIds": [
+        "unit42-philippines",
+        "mitre-mustang"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "CrowdStrike",
+      "name": "Mustang Panda",
+      "externalId": "G0129",
+      "relationship": "canonical",
+      "description": "The name used on this page, by MITRE as well.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-mustang"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Twill Typhoon",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-mustang",
+        "bleeping-plugx"
+      ]
+    },
+    {
+      "provider": "Palo Alto Networks",
+      "name": "Stately Taurus",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "unit42-philippines",
+        "mitre-mustang"
+      ]
+    },
+    {
+      "provider": "Trend Micro",
+      "name": "Earth Preta",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-mustang",
+        "ibm-snakedisk"
+      ]
+    },
+    {
+      "provider": "Proofpoint",
+      "name": "TA416",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Proofpoint sees two teams behind the name Mustang Panda. This is the one that goes after Europe.",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-2026",
+        "mitre-mustang"
+      ]
+    },
+    {
+      "provider": "Recorded Future",
+      "name": "RedDelta",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Now taken to be the same group. When it was named in 2020, Recorded Future thought it was slightly different.",
+      "confidence": "medium",
+      "sourceIds": [
+        "rf-vatican",
+        "mitre-mustang",
+        "proofpoint-2026"
+      ]
+    },
+    {
+      "provider": "Google",
+      "name": "UNC6384",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Google says only that it is \"believed to be associated\" with the group. MITRE counts it as one of its names.",
+      "confidence": "medium",
+      "sourceIds": [
+        "google-portal",
+        "mitre-mustang"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "PlugX links most of these events. The group has its own version of it, so finding that version is a strong sign.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-plugx",
+        "proofpoint-2026",
+        "maritime-ships"
+      ]
+    },
+    {
+      "text": "It is probably more than one team. Different companies draw the line in different places, so read the older names with care.",
+      "confidence": "medium",
+      "sourceIds": [
+        "proofpoint-2026",
+        "ibm-snakedisk"
+      ]
+    },
+    {
+      "text": "Palo Alto Networks saw a Philippine government network call the group's server for five days. From that it judges that somebody there had been caught.",
+      "confidence": "medium",
+      "sourceIds": [
+        "unit42-philippines"
+      ]
+    },
+    {
+      "text": "China's embassy in Washington strongly denied spying on ships. ESET, which found the malware, couldn't say how it had got on board.",
+      "confidence": "medium",
+      "sourceIds": [
+        "nbc-ships"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "South East Asia",
+        "sourceIds": [
+          "unit42-philippines",
+          "google-portal",
+          "ibm-snakedisk"
+        ]
+      },
+      {
+        "name": "Europe",
+        "sourceIds": [
+          "proofpoint-2026",
+          "arcticwolf-lnk"
+        ]
+      },
+      {
+        "name": "Taiwan and Mongolia",
+        "sourceIds": [
+          "proofpoint-2026",
+          "bleeping-plugx"
+        ]
+      },
+      {
+        "name": "India and the Middle East",
+        "sourceIds": [
+          "gbhackers-india",
+          "proofpoint-2026"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Diplomats and governments",
+        "sourceIds": [
+          "proofpoint-2026",
+          "google-portal"
+        ]
+      },
+      {
+        "name": "Churches and campaigners",
+        "sourceIds": [
+          "rf-vatican",
+          "mitre-mustang"
+        ]
+      },
+      {
+        "name": "Shipping",
+        "sourceIds": [
+          "nbc-ships",
+          "eset-apt"
+        ]
+      },
+      {
+        "name": "Energy",
+        "sourceIds": [
+          "gbhackers-india"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Windows computers",
+        "sourceIds": [
+          "bleeping-plugx"
+        ]
+      },
+      {
+        "name": "USB sticks",
+        "sourceIds": [
+          "ibm-snakedisk",
+          "sekoia-plugx"
+        ]
+      },
+      {
+        "name": "Google Drive, Dropbox and Zoho WorkDrive",
+        "sourceIds": [
+          "unit42-philippines",
+          "gbhackers-india",
+          "mitre-mustang"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "vatican-2020",
+      "name": "Letters to the Vatican",
+      "short": "The Vatican",
+      "period": "May to July 2020",
+      "when": {
+        "from": "2020-05-10",
+        "to": "2020-07-21"
+      },
+      "scope": "RedDelta, says Recorded Future",
+      "summary": "The Vatican and China were about to renew a deal about the Church in China. For weeks beforehand, computers at the Vatican were in touch with the group's servers.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "One of the files was made for the head of the Church's mission to China, in Hong Kong.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Recorded Future saw the Vatican's network call the group's servers from the middle of May to at least 21 July."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not known. What they wanted, most likely, was the Vatican's side of the talks."
+        }
+      },
+      "outcome": "church",
+      "impact": "The diocese of Hong Kong and a mission in Italy were targets as well. The deal was due to be renewed that September.",
+      "confidence": "medium",
+      "sourceIds": [
+        "rf-vatican"
+      ]
+    },
+    {
+      "id": "philippines-2023",
+      "name": "Minutes of a meeting",
+      "short": "Philippines",
+      "period": "August 2023",
+      "when": {
+        "from": "2023-08-01",
+        "to": "2023-08-15"
+      },
+      "scope": "Stately Taurus, says Palo Alto Networks",
+      "summary": "China's coast guard had turned a water cannon on a Philippine boat. That same month, files that looked like meeting minutes went to governments and others in the region.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A zip file on Google Drive. It had a real PDF program in it, renamed to look like the minutes.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Opening it ran the real program, which then loaded a hidden file beside it."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not known. A government network was in touch with their server for five days."
+        }
+      },
+      "outcome": "embassy",
+      "impact": "The malware made its traffic look like Microsoft's, so that nobody would look twice at it.",
+      "confidence": "medium",
+      "sourceIds": [
+        "unit42-philippines"
+      ]
+    },
+    {
+      "id": "ships-2024",
+      "name": "Malware on board",
+      "short": "Cargo ships",
+      "period": "Early 2024",
+      "when": {
+        "from": "2024-01-15",
+        "to": "2024-05-14"
+      },
+      "scope": "Mustang Panda, says ESET",
+      "summary": "ESET found the group's malware at cargo shipping companies in Norway, Greece and the Netherlands. Some of it seemed to be on the ships.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Some of it came from USB sticks. Whether somebody planted them isn't known.",
+          "scene": "usb"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It gave them control of the computer, on shore or at sea."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "ship",
+      "impact": "ESET had never seen Chinese spies take an interest in cargo ships before. A year later they were still at it.",
+      "confidence": "high",
+      "sourceIds": [
+        "nbc-ships",
+        "maritime-ships",
+        "eset-apt"
+      ]
+    },
+    {
+      "id": "plugx-cleaned-2025",
+      "name": "Told to delete itself",
+      "short": "PlugX removed",
+      "period": "July 2024 to January 2025",
+      "when": {
+        "from": "2024-07-18",
+        "to": "2025-01-14"
+      },
+      "scope": "Mustang Panda, says the FBI",
+      "summary": "One version of PlugX copies itself to USB sticks, and had spread far beyond the people it was meant for. The group had given up the server that it called.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "From one USB stick to the next computer, by itself.",
+          "scene": "usb"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It started with Windows, and most owners never knew."
+        },
+        "data": {
+          "state": "stopped",
+          "text": "The company Sekoia took over the server's address for $7. It could then tell the malware to remove itself."
+        }
+      },
+      "outcome": "cleaned",
+      "impact": "The FBI cleaned about 4,258 computers in the US, and France did the same there. In six months, 2.5 million addresses in 170 countries had called in.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-plugx",
+        "sekoia-plugx"
+      ]
+    },
+    {
+      "id": "wifi-portal-2025",
+      "name": "The wifi sign-in page",
+      "short": "Fake wifi page",
+      "period": "Found March 2025",
+      "when": {
+        "from": "2025-03-15"
+      },
+      "scope": "UNC6384, says Google",
+      "summary": "When a browser joins a new network, it checks for a sign-in page. The group answered that check, and sent diplomats to a page of its own.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The page said that a plug-in needed an update. Google thinks they had broken into the network's own equipment.",
+          "scene": "wifi"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The update was properly signed, and loaded PlugX through a Canon printer program."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "embassy",
+      "impact": "Most of the targets were diplomats in South East Asia. Google warned everybody it could tell had been affected.",
+      "confidence": "medium",
+      "sourceIds": [
+        "google-portal"
+      ]
+    },
+    {
+      "id": "summits-2025",
+      "name": "An agenda for Brussels",
+      "short": "EU and NATO",
+      "period": "September and October 2025",
+      "when": {
+        "from": "2025-09-10",
+        "to": "2025-10-30"
+      },
+      "scope": "UNC6384, says Arctic Wolf",
+      "summary": "Diplomats in Hungary, Belgium and elsewhere in Europe got what looked like papers for real meetings of the European Commission and NATO.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A link to a shortcut file. Windows hid the part of it that ran commands, a flaw known since March.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "A real agenda opened. Behind it, a Canon printer program loaded PlugX."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "letters",
+      "impact": "The part that loads the malware shrank from 700 KB to 4 KB in a month. Somebody was working on it all the time.",
+      "confidence": "medium",
+      "sourceIds": [
+        "arcticwolf-lnk"
+      ]
+    },
+    {
+      "id": "greenland-2026",
+      "name": "First Greenland, then Iran",
+      "short": "Europe, Iran war",
+      "period": "January to March 2026",
+      "when": {
+        "from": "2026-01-10",
+        "to": "2026-03-31"
+      },
+      "scope": "TA416, says Proofpoint",
+      "summary": "In January European governments got emails about troops for Greenland. In March, weeks after war broke out in Iran, governments in the Middle East got them instead.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "First an email with one invisible picture, to see who opens it. Then a second one, with a link.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Some came from the real mailboxes of a European military body and an Asian diplomatic office, both broken into."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said. The aim was to load PlugX."
+        }
+      },
+      "outcome": "letters",
+      "impact": "From the middle of 2025 to early 2026 the group used three different ways to deliver PlugX. PlugX itself stayed.",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-2026"
+      ]
+    },
+    {
+      "id": "india-2026",
+      "name": "India's dams",
+      "short": "India",
+      "period": "May and June 2026",
+      "when": {
+        "from": "2026-05-10",
+        "to": "2026-06-30"
+      },
+      "scope": "Mustang Panda, says Acronis",
+      "summary": "Two campaigns ran side by side, against India's government and its hydropower. Both used malware that nobody had seen before.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Zip files, about hydropower projects and about India's work with Taiwan.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Again a real program loaded a hidden file. Acronis could watch the attackers look around by hand."
+        },
+        "data": {
+          "state": "reached",
+          "text": "One of the two used Zoho WorkDrive, an Indian file sharing service, to take orders and send files back."
+        }
+      },
+      "outcome": "dam",
+      "impact": "Traffic to Zoho looks normal in an Indian office. Acronis and India's cyber agency warned the victims.",
+      "confidence": "medium",
+      "sourceIds": [
+        "gbhackers-india",
+        "socradar-mustang"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They follow the news",
+      "description": "The bait is always about something real: a summit, a war, a disputed reef. It often arrives within days or weeks of it.",
+      "scope": "Mustang Panda",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-2026",
+        "unit42-philippines"
+      ]
+    },
+    {
+      "name": "Three files in a zip",
+      "description": "One real program, one hidden bad file next to it, and one scrambled file. The real program loads the bad one without knowing.",
+      "scope": "Mustang Panda",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-2026",
+        "arcticwolf-lnk",
+        "google-portal"
+      ]
+    },
+    {
+      "name": "They check that you are there",
+      "description": "An invisible picture in an email tells them who opened it, when, and from where.",
+      "scope": "Mustang Panda",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-2022",
+        "proofpoint-2026"
+      ]
+    },
+    {
+      "name": "They use USB sticks",
+      "description": "A stick can reach computers that are kept off the internet, and bring files back out.",
+      "scope": "Mustang Panda",
+      "confidence": "high",
+      "sourceIds": [
+        "ibm-snakedisk",
+        "mitre-mustang"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "PlugX",
+      "description": "Also called Korplug. A remote control program that Chinese groups have used since at least 2008. This group keeps its own version, and changes it often.",
+      "scope": "Mustang Panda",
+      "seenIn": [
+        "vatican-2020",
+        "ships-2024",
+        "plugx-cleaned-2025",
+        "wifi-portal-2025",
+        "summits-2025",
+        "greenland-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-plugx",
+        "proofpoint-2026"
+      ]
+    },
+    {
+      "name": "TONESHELL",
+      "description": "A newer back door, used mostly in Asia. The 2025 version can hide behind an office's own proxy.",
+      "scope": "Mustang Panda",
+      "confidence": "high",
+      "sourceIds": [
+        "ibm-snakedisk",
+        "mitre-mustang"
+      ]
+    },
+    {
+      "name": "SnakeDisk",
+      "description": "A USB worm that only runs in Thailand. It checks the internet address first.",
+      "scope": "Mustang Panda",
+      "confidence": "medium",
+      "sourceIds": [
+        "ibm-snakedisk"
+      ]
+    },
+    {
+      "name": "LOTUSLITE",
+      "description": "A small, simple back door. It was sent to people around the US government in a file about Venezuela.",
+      "scope": "Mustang Panda",
+      "confidence": "medium",
+      "sourceIds": [
+        "acronis-lotuslite"
+      ]
+    },
+    {
+      "name": "ZOHOMURK",
+      "description": "Takes its orders from a folder on Zoho WorkDrive.",
+      "scope": "Mustang Panda",
+      "seenIn": [
+        "india-2026"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "gbhackers-india",
+        "socradar-mustang"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1566.002",
+        "name": "Phishing: Spearphishing Link",
+        "tactic": "Initial Access",
+        "behaviour": "Sent links to files on cloud drives and on hijacked websites.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "philippines-2023",
+          "summits-2025",
+          "greenland-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "proofpoint-2026",
+          "arcticwolf-lnk"
+        ]
+      },
+      {
+        "id": "T1566.001",
+        "name": "Phishing: Spearphishing Attachment",
+        "tactic": "Initial Access",
+        "behaviour": "Sent zip files made for one person or office.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "vatican-2020",
+          "india-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-mustang",
+          "gbhackers-india"
+        ]
+      },
+      {
+        "id": "T1598.003",
+        "name": "Phishing for Information: Spearphishing Link",
+        "tactic": "Reconnaissance",
+        "behaviour": "Sent emails with an invisible picture, to see who opens them.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "greenland-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "proofpoint-2026",
+          "proofpoint-2022"
+        ]
+      },
+      {
+        "id": "T1204.002",
+        "name": "User Execution: Malicious File",
+        "tactic": "Execution",
+        "behaviour": "Relied on somebody opening a file that looked like a document.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "philippines-2023",
+          "summits-2025",
+          "india-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "unit42-philippines",
+          "arcticwolf-lnk"
+        ]
+      },
+      {
+        "id": "T1574.001",
+        "name": "Hijack Execution Flow: DLL",
+        "tactic": "Execution",
+        "behaviour": "Had a real, signed program load a hidden file beside it.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "philippines-2023",
+          "wifi-portal-2025",
+          "summits-2025",
+          "greenland-2026",
+          "india-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-mustang",
+          "google-portal",
+          "arcticwolf-lnk"
+        ]
+      },
+      {
+        "id": "T1091",
+        "name": "Replication Through Removable Media",
+        "tactic": "Initial Access",
+        "behaviour": "Spread from computer to computer on USB sticks.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "ships-2024",
+          "plugx-cleaned-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-mustang",
+          "bleeping-plugx",
+          "ibm-snakedisk"
+        ]
+      },
+      {
+        "id": "T1557",
+        "name": "Adversary-in-the-Middle",
+        "tactic": "Collection",
+        "behaviour": "Got between a browser and the network, and sent it to another page.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "wifi-portal-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-portal",
+          "mitre-mustang"
+        ]
+      },
+      {
+        "id": "T1553.002",
+        "name": "Subvert Trust Controls: Code Signing",
+        "tactic": "Defense Impairment",
+        "behaviour": "Signed malware with a real certificate.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "wifi-portal-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-portal",
+          "mitre-mustang"
+        ]
+      },
+      {
+        "id": "T1547.001",
+        "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+        "tactic": "Persistence",
+        "behaviour": "Added a line to the registry, so that the malware starts with Windows.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "plugx-cleaned-2025",
+          "summits-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-plugx",
+          "mitre-mustang"
+        ]
+      },
+      {
+        "id": "T1102",
+        "name": "Web Service",
+        "tactic": "Command and Control",
+        "behaviour": "Used Google Drive, Dropbox and Zoho WorkDrive to carry files and orders.",
+        "scope": "Mustang Panda",
+        "seenIn": [
+          "philippines-2023",
+          "india-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-mustang",
+          "gbhackers-india"
+        ]
+      },
+      {
+        "id": "T1052.001",
+        "name": "Exfiltration Over Physical Medium: Exfiltration over USB",
+        "tactic": "Exfiltration",
+        "behaviour": "Copied documents onto a USB stick, to get them out of a computer with no internet.",
+        "scope": "Mustang Panda",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-mustang"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Treat a zip with a program in it as an attack",
+      "description": "Meeting papers never come with an .exe or a .lnk. Block those inside zip files, and show file name endings in Windows.",
+      "links": [
+        {
+          "label": "Spearphishing",
+          "href": "/observer/?id=attack-spearphishing"
+        },
+        {
+          "label": "Malicious documents",
+          "href": "/observer/?id=attack-malicious-documents-and-macros"
+        }
+      ],
+      "sourceIds": [
+        "unit42-philippines",
+        "arcticwolf-lnk"
+      ]
+    },
+    {
+      "name": "Look for real programs in odd places",
+      "description": "A Canon printer tool or a PDF maker that runs from a Downloads or public folder is their favourite sign.",
+      "links": [
+        {
+          "label": "DLL side-loading",
+          "href": "/observer/?id=attack-dll-search-order-hijacking-and-side-loading"
+        }
+      ],
+      "sourceIds": [
+        "arcticwolf-lnk",
+        "google-portal"
+      ]
+    },
+    {
+      "name": "Stop pictures loading by themselves",
+      "description": "Mail programs can wait until you ask. Then the invisible picture tells them nothing.",
+      "links": [
+        {
+          "label": "Phishing",
+          "href": "/observer/?id=attack-phishing"
+        }
+      ],
+      "sourceIds": [
+        "proofpoint-2022",
+        "proofpoint-2026"
+      ]
+    },
+    {
+      "name": "Control USB sticks",
+      "description": "Allow only the ones you hand out, and scan them, above all on ships and on computers kept off the internet.",
+      "links": [
+        {
+          "label": "USB drops",
+          "href": "/observer/?id=attack-usb-drop-and-baiting"
+        }
+      ],
+      "sourceIds": [
+        "maritime-ships",
+        "ibm-snakedisk"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-mustang",
+      "publisher": "MITRE ATT&CK",
+      "title": "Mustang Panda, G0129",
+      "url": "https://attack.mitre.org/groups/G0129/",
+      "published": "2021-04-12",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "rf-vatican",
+      "publisher": "Recorded Future",
+      "title": "Chinese state-sponsored group 'RedDelta' targets the Vatican and Catholic organizations",
+      "url": "https://www.recordedfuture.com/research/reddelta-targets-catholic-organizations",
+      "published": "2020-07-28",
+      "type": "research"
+    },
+    {
+      "id": "proofpoint-2022",
+      "publisher": "Proofpoint",
+      "title": "The good, the bad, and the web bug: TA416 increases operational tempo against European governments as conflict in Ukraine escalates",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/good-bad-and-web-bug-ta416-increases-operational-tempo-against-european",
+      "published": "2022-03-07",
+      "type": "research"
+    },
+    {
+      "id": "unit42-philippines",
+      "publisher": "Palo Alto Networks Unit 42",
+      "title": "Stately Taurus targets the Philippines as tensions flare in the South Pacific",
+      "url": "https://unit42.paloaltonetworks.com/stately-taurus-targets-philippines-government-cyberespionage/",
+      "published": "2023-11-17",
+      "type": "research"
+    },
+    {
+      "id": "sekoia-plugx",
+      "publisher": "Sekoia",
+      "title": "Unplugging PlugX: sinkholing the PlugX USB worm botnet",
+      "url": "https://blog.sekoia.io/unplugging-plugx-sinkholing-the-plugx-usb-worm-botnet/",
+      "published": "2024-04-25",
+      "type": "research"
+    },
+    {
+      "id": "nbc-ships",
+      "publisher": "NBC News",
+      "title": "China-linked group uses malware to try to spy on commercial shipping, new report says",
+      "url": "https://www.nbcnews.com/news/world/china-linked-group-malware-spy-commercial-shipping-cargo-report-eset-rcna152129",
+      "published": "2024-05-14",
+      "type": "news"
+    },
+    {
+      "id": "maritime-ships",
+      "publisher": "The Maritime Executive",
+      "title": "Chinese spy malware found in European shipping companies' systems",
+      "url": "https://maritime-executive.com/article/chinese-spy-malware-found-in-european-shipping-companies-systems",
+      "published": "2024-05-15",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-plugx",
+      "publisher": "BleepingComputer",
+      "title": "FBI wipes Chinese PlugX malware from over 4,000 US computers",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-wipes-chinese-plugx-malware-from-over-4-000-us-computers/",
+      "published": "2025-01-14",
+      "type": "news"
+    },
+    {
+      "id": "techcrunch-plugx",
+      "publisher": "TechCrunch",
+      "title": "DOJ confirms FBI operation that mass-deleted Chinese malware from thousands of US computers",
+      "url": "https://techcrunch.com/2025/01/14/doj-confirms-fbi-operation-that-mass-deleted-chinese-malware-from-thousands-of-us-computers",
+      "published": "2025-01-14",
+      "type": "news"
+    },
+    {
+      "id": "eset-apt",
+      "publisher": "ESET",
+      "title": "ESET APT activity report Q4 2024 to Q1 2025",
+      "url": "https://www.welivesecurity.com/en/eset-research/eset-apt-activity-report-q4-2024-q1-2025/",
+      "published": "2025-05-19",
+      "type": "research"
+    },
+    {
+      "id": "google-portal",
+      "publisher": "Google",
+      "title": "Deception in depth: PRC-nexus espionage campaign hijacks web traffic to target diplomats",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/prc-nexus-espionage-targets-diplomats",
+      "published": "2025-08-25",
+      "type": "research"
+    },
+    {
+      "id": "ibm-snakedisk",
+      "publisher": "IBM X-Force",
+      "title": "Hive0154, aka Mustang Panda, drops updated Toneshell backdoor and novel SnakeDisk USB worm",
+      "url": "https://www.ibm.com/think/x-force/hive0154-drops-updated-toneshell-backdoor",
+      "published": "2025-09-10",
+      "type": "research"
+    },
+    {
+      "id": "arcticwolf-lnk",
+      "publisher": "Arctic Wolf",
+      "title": "UNC6384 weaponizes ZDI-CAN-25373 vulnerability to deploy PlugX against Hungarian and Belgian diplomatic entities",
+      "url": "https://arcticwolf.com/resources/blog/unc6384-weaponizes-zdi-can-25373-vulnerability-to-deploy-plugx/",
+      "published": "2025-10-30",
+      "type": "research"
+    },
+    {
+      "id": "acronis-lotuslite",
+      "publisher": "Acronis",
+      "title": "LOTUSLITE: targeted espionage leveraging geopolitical themes",
+      "url": "https://www.acronis.com/en/tru/posts/lotuslite-targeted-espionage-leveraging-geopolitical-themes/",
+      "published": "2026-01-15",
+      "type": "research"
+    },
+    {
+      "id": "proofpoint-2026",
+      "publisher": "Proofpoint",
+      "title": "I'd come running back to EU again: TA416 resumes European government espionage campaigns",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/id-come-running-back-eu-again-ta416-resumes-european-government-espionage",
+      "published": "2026-04-01",
+      "type": "research"
+    },
+    {
+      "id": "gbhackers-india",
+      "publisher": "GBHackers",
+      "title": "Mustang Panda targets India's government and energy sectors with ZOHOMURK and MINIRECON",
+      "url": "https://gbhackers.com/mustang-panda-targets-indias-government/",
+      "published": "2026-06-30",
+      "type": "news"
+    },
+    {
+      "id": "socradar-mustang",
+      "publisher": "SOCRadar",
+      "title": "Dark web profile: Mustang Panda",
+      "url": "https://socradar.io/blog/dark-web-profile-mustang-panda/",
+      "published": "2026-08-03",
+      "type": "threat-profile"
+    }
+  ],
+  "url": "/threat-actors/mustang-panda/",
+  "artifacts": {
+    "json": "/threat-actors/data/mustang-panda.json",
+    "enterpriseNavigator": "/threat-actors/data/mustang-panda-enterprise-navigator.json"
+  }
+}

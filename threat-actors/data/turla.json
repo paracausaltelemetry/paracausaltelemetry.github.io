@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-turla",
+  "slug": "turla",
+  "name": "Turla",
+  "summary": "Turla is one of the oldest and cleverest spy teams on the internet. When it can, it lets other hackers do the breaking in, and then helps itself.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Russian government hackers",
+  "primaryFocus": "Embassies, foreign ministries and armies",
+  "knownFor": "Lets other hackers break in first",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Russia",
+    "assessment": "The US says that Turla is part of Centre 16 of the FSB, Russia's main security service.",
+    "confidence": "high",
+    "sourceIds": [
+      "hackernews-snake",
+      "microsoft-kazuar",
+      "mitre-turla"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2004",
+      "qualification": "MITRE dates it to at least 2004. Some researchers think that the same team was behind break-ins in the US as early as 1996.",
+      "sourceIds": [
+        "mitre-turla",
+        "wired-history"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "MITRE",
+      "name": "Turla",
+      "externalId": "G0010",
+      "relationship": "canonical",
+      "description": "The name used on this page.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-turla"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Venomous Bear",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-turla",
+        "microsoft-embassies"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Secret Blizzard",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Microsoft used to call it KRYPTON.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-turla",
+        "microsoft-embassies"
+      ]
+    },
+    {
+      "provider": "Symantec",
+      "name": "Waterbug",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-turla"
+      ]
+    },
+    {
+      "provider": "Many companies",
+      "name": "Snake, or Uroburos",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Names of its best known malware, which are used for the group too.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-turla",
+        "hackernews-snake"
+      ]
+    },
+    {
+      "provider": "Mandiant",
+      "name": "UNC4210",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Mandiant's name for the people behind the attack with the old USB malware. It suspects that they are Turla.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mandiant-usb"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Storm-2453",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Probably a second team inside the group. It works mostly in Asia and the Middle East.",
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-shadowwraith"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "The US and its allies blame the FSB for Snake, and named the unit in 2023.",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-snake",
+        "ncsc-snake"
+      ]
+    },
+    {
+      "text": "Centre 16 has more than one team. The UK and the EU blame it for the attack on Poland's energy sites in December 2025, but they don't name Turla.",
+      "confidence": "medium",
+      "sourceIds": [
+        "ukgov-poland"
+      ]
+    },
+    {
+      "text": "The attack on the US military in 2008 is tied to Turla by its code. In 2010 some of the officers who dealt with it said that they were never sure.",
+      "confidence": "medium",
+      "sourceIds": [
+        "wired-history",
+        "wired-doubt"
+      ]
+    },
+    {
+      "text": "Kaspersky thinks that the attack in Ukraine with old USB malware may be the work of another group, Tomiris.",
+      "confidence": "medium",
+      "sourceIds": [
+        "wired-history",
+        "mandiant-usb"
+      ]
+    },
+    {
+      "text": "ESET is sure that Turla and Gamaredon work together. How that works in practice, nobody outside knows.",
+      "confidence": "medium",
+      "sourceIds": [
+        "eset-gamaredon"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "Ukraine",
+        "sourceIds": [
+          "eset-gamaredon",
+          "mandiant-usb"
+        ]
+      },
+      {
+        "name": "Europe",
+        "sourceIds": [
+          "eset-outlook",
+          "microsoft-kazuar"
+        ]
+      },
+      {
+        "name": "The Middle East and Asia",
+        "sourceIds": [
+          "ncsc-iran",
+          "hackernews-shadowwraith"
+        ]
+      },
+      {
+        "name": "United States",
+        "sourceIds": [
+          "wired-history"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Foreign ministries and embassies",
+        "sourceIds": [
+          "eset-outlook",
+          "microsoft-embassies"
+        ]
+      },
+      {
+        "name": "Armies and defence companies",
+        "sourceIds": [
+          "wired-history",
+          "eset-outlook"
+        ]
+      },
+      {
+        "name": "Research and universities",
+        "sourceIds": [
+          "ncsc-iran",
+          "kaspersky-satellites"
+        ]
+      },
+      {
+        "name": "Other hackers",
+        "sourceIds": [
+          "microsoft-freeloader",
+          "lumen-pakistan"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Windows",
+        "sourceIds": [
+          "microsoft-kazuar"
+        ]
+      },
+      {
+        "name": "Outlook",
+        "sourceIds": [
+          "eset-outlook"
+        ]
+      },
+      {
+        "name": "USB sticks",
+        "sourceIds": [
+          "mandiant-usb",
+          "wired-history"
+        ]
+      },
+      {
+        "name": "Satellite internet",
+        "sourceIds": [
+          "kaspersky-satellites"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "pentagon-2008",
+      "name": "A USB stick inside the Pentagon",
+      "short": "US military",
+      "period": "2008",
+      "when": {
+        "from": "2008-10-01"
+      },
+      "scope": "Turla, by its code. Not settled",
+      "summary": "The US military had a secret network with no link to the internet. In 2008 something inside it was trying to call out.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Somebody plugged in a USB stick. Nobody has ever found out where it came from.",
+          "scene": "usb"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The malware copied itself from computer to computer, and onto more sticks."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not known. The network had no way out, so it isn't clear if anything left."
+        }
+      },
+      "outcome": "airgap",
+      "impact": "It took nearly 14 months to clean up. It's one reason why the US set up its Cyber Command.",
+      "confidence": "medium",
+      "sourceIds": [
+        "wired-history",
+        "wired-doubt"
+      ]
+    },
+    {
+      "id": "satellites-2015",
+      "name": "Stolen data, sent through space",
+      "short": "Satellites",
+      "period": "Reported September 2015",
+      "when": {
+        "from": "2015-09-09"
+      },
+      "scope": "Turla, says Kaspersky",
+      "summary": "If you know where a spy's server is, you can shut it. So Turla sent its stolen data by satellite, where anybody in half a continent could be listening.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They changed real websites that their targets were likely to visit.",
+          "scene": "fake"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Hundreds of computers in more than 45 countries, at ministries and embassies among others."
+        },
+        "data": {
+          "state": "reached",
+          "text": "The satellite trick was kept for the most important victims only."
+        }
+      },
+      "outcome": "dish",
+      "impact": "The data was addressed to a satellite customer who knew nothing, and whose computer ignored it. Turla's own dish picked it up. It cost under $1,000 a year.",
+      "confidence": "high",
+      "sourceIds": [
+        "kaspersky-satellites",
+        "wired-history"
+      ]
+    },
+    {
+      "id": "berlin-2017",
+      "name": "The ministry's own Outlook",
+      "short": "German ministry",
+      "period": "March to December 2017",
+      "when": {
+        "from": "2017-03-01",
+        "to": "2017-12-31"
+      },
+      "scope": "Turla, says ESET",
+      "summary": "Turla was in Germany's foreign ministry for most of a year. Its malware lived inside Outlook, and looked like nothing at all.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They broke into a college for civil servants first, and went on from there.",
+          "scene": "partner"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Several of the ministry's computers."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Email. Orders came in, and stolen files went out, as PDF files in ordinary messages."
+        }
+      },
+      "outcome": "letters",
+      "impact": "Two more foreign ministries in Europe, and a large defence company, had the same back door.",
+      "confidence": "high",
+      "sourceIds": [
+        "eset-outlook"
+      ]
+    },
+    {
+      "id": "iran-2019",
+      "name": "Spies who rob spies",
+      "short": "Iran's hackers",
+      "period": "Reported October 2019",
+      "when": {
+        "from": "2019-10-21"
+      },
+      "scope": "Turla, say the UK and the US",
+      "summary": "Turla got into the servers of a group of Iranian hackers. It took their tools, and what they had stolen, and used the doors that they had opened.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "It scanned for back doors that the Iranians had left, and walked in.",
+          "scene": "partner"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Victims were mostly in the Middle East, where both groups wanted the same things."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Armies, government offices, scientists and universities."
+        }
+      },
+      "outcome": "strings",
+      "impact": "The Iranians almost certainly didn't know. To anybody who looked, it was Iran's work.",
+      "confidence": "high",
+      "sourceIds": [
+        "ncsc-iran",
+        "wired-history"
+      ]
+    },
+    {
+      "id": "old-malware-2022",
+      "name": "The address that ran out",
+      "short": "Old USB malware",
+      "period": "December 2021 to September 2022",
+      "when": {
+        "from": "2021-12-01",
+        "to": "2022-09-30"
+      },
+      "scope": "Probably Turla, says Mandiant",
+      "summary": "Ten-year-old malware still asks an old web address for orders. The criminals had stopped paying for the address. Turla bought it.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "An infected stick, plugged in at an organisation in Ukraine.",
+          "scene": "usb"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Months later, the old malware was told to fetch Turla's own."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Recent files, from one victim only. The others were looked at and left."
+        }
+      },
+      "outcome": "forsale",
+      "impact": "The criminals got nothing out of it. Turla got a list of computers that somebody else had already broken into.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mandiant-usb",
+        "wired-history"
+      ]
+    },
+    {
+      "id": "snake-2023",
+      "name": "The snake is told to bite itself",
+      "short": "Snake",
+      "period": "May 2023",
+      "when": {
+        "from": "2023-05-08"
+      },
+      "scope": "Turla, say the US and its allies",
+      "summary": "Snake was Turla's masterpiece. It ran for nearly 20 years. Then the FBI learned to speak its language.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said. It was put in place over many years, in many ways.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Hundreds of computers in at least 50 countries, NATO governments among them."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Secret papers, handed from one infected computer to the next until they reached Russia."
+        }
+      },
+      "outcome": "cleaned",
+      "impact": "With a court's permission, the FBI sent Snake an order that it understood: delete yourself. Turla went on with other tools.",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-snake",
+        "wired-history",
+        "ncsc-snake"
+      ]
+    },
+    {
+      "id": "moscow-2025",
+      "name": "In Moscow, the internet itself is the trap",
+      "short": "Embassies",
+      "period": "2024 to July 2025",
+      "when": {
+        "from": "2024-06-01",
+        "to": "2025-07-31"
+      },
+      "scope": "Secret Blizzard, says Microsoft",
+      "summary": "Diplomats in Moscow use Russian internet companies. Turla sits inside the connection. It can show them any page that it likes.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A page like the ones in hotels, that asks you to install something to get online.",
+          "scene": "wifi"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It pretended to be Kaspersky's security program, and made the computer trust Turla's pages."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Most of what they did on the web, sign-in passes included."
+        }
+      },
+      "outcome": "embassy",
+      "impact": "Microsoft's advice is to send everything through a tunnel to a country you trust, or to use a satellite link.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-embassies"
+      ]
+    },
+    {
+      "id": "gamaredon-2025",
+      "name": "One team opens, the other walks in",
+      "short": "Two teams",
+      "period": "February to June 2025",
+      "when": {
+        "from": "2025-02-01",
+        "to": "2025-06-30"
+      },
+      "scope": "Turla and Gamaredon, says ESET",
+      "summary": "Gamaredon is another FSB group. It breaks into huge numbers of computers in Ukraine, and makes a lot of noise. ESET caught it starting Turla's malware.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not known. Gamaredon was there first.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Gamaredon's tools started Turla's back door, Kazuar, again after it had stopped."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "handover",
+      "impact": "Turla was only on a few of the computers. It probably picks the ones that matter most.",
+      "confidence": "high",
+      "sourceIds": [
+        "eset-gamaredon"
+      ]
+    },
+    {
+      "id": "kazuar-2026",
+      "name": "Only one of them does the talking",
+      "short": "Kazuar",
+      "period": "May to December 2026",
+      "when": {
+        "from": "2026-05-14",
+        "to": "2026-12-11"
+      },
+      "scope": "Secret Blizzard, says Microsoft",
+      "summary": "Microsoft took apart the newest Kazuar. The infected computers in an office talk to each other, and choose a leader.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Only the leader talks to the outside, so there is far less to notice."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Papers, PDFs and email, collected in one place and sent out now and then."
+        }
+      },
+      "outcome": "leader",
+      "impact": "In December Microsoft wrote about a second back door, ShadowWraith. It has no skills of its own: the orders arrive as fresh code.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-kazuar",
+        "hackernews-shadowwraith"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They use other people's break-ins",
+      "description": "Microsoft counts at least six other groups whose tools or servers Turla has used in seven years. One was from Pakistan.",
+      "scope": "Turla",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-freeloader",
+        "lumen-pakistan"
+      ]
+    },
+    {
+      "name": "They keep the good tools for the few",
+      "description": "Many computers are looked at. The best malware goes only to the ones that matter.",
+      "scope": "Turla",
+      "confidence": "high",
+      "sourceIds": [
+        "kaspersky-satellites",
+        "mandiant-usb",
+        "eset-gamaredon"
+      ]
+    },
+    {
+      "name": "They talk in ways you wouldn't look at",
+      "description": "By satellite, inside PDF files, or from one infected computer to the next.",
+      "scope": "Turla",
+      "confidence": "high",
+      "sourceIds": [
+        "kaspersky-satellites",
+        "eset-outlook",
+        "hackernews-snake"
+      ]
+    },
+    {
+      "name": "They come back",
+      "description": "When a tool is found they build another. They have done it for more than 20 years.",
+      "scope": "Turla",
+      "confidence": "high",
+      "sourceIds": [
+        "wired-history",
+        "microsoft-kazuar"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "Snake",
+      "description": "The spying program that ran for nearly 20 years. It hides deep inside Windows.",
+      "scope": "Turla",
+      "seenIn": [
+        "snake-2023"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-snake",
+        "ncsc-snake"
+      ]
+    },
+    {
+      "name": "Kazuar",
+      "description": "Its main back door now. The infected computers work as a team.",
+      "scope": "Turla",
+      "seenIn": [
+        "gamaredon-2025",
+        "kazuar-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-kazuar",
+        "eset-gamaredon"
+      ]
+    },
+    {
+      "name": "ApolloShadow",
+      "description": "Used in Moscow. It adds a certificate, so that the computer trusts false pages.",
+      "scope": "Turla",
+      "seenIn": [
+        "moscow-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-embassies"
+      ]
+    },
+    {
+      "name": "ShadowWraith",
+      "description": "A back door that turns the text of a program into a running one, in memory.",
+      "scope": "Turla",
+      "seenIn": [
+        "kazuar-2026"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-shadowwraith"
+      ]
+    },
+    {
+      "name": "The Outlook back door",
+      "description": "It takes its orders from PDF files that arrive by email.",
+      "scope": "Turla",
+      "seenIn": [
+        "berlin-2017"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "eset-outlook"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1584.004",
+        "name": "Compromise Infrastructure: Server",
+        "tactic": "Resource Development",
+        "behaviour": "Used servers that belong to other people, and to other hackers.",
+        "scope": "Turla",
+        "seenIn": [
+          "iran-2019"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-turla",
+          "lumen-pakistan"
+        ]
+      },
+      {
+        "id": "T1588.001",
+        "name": "Obtain Capabilities: Malware",
+        "tactic": "Resource Development",
+        "behaviour": "Used malware that other hackers had made.",
+        "scope": "Turla",
+        "seenIn": [
+          "iran-2019",
+          "old-malware-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-turla",
+          "ncsc-iran"
+        ]
+      },
+      {
+        "id": "T1189",
+        "name": "Drive-by Compromise",
+        "tactic": "Initial Access",
+        "behaviour": "Changed websites that the targets visit.",
+        "scope": "Turla",
+        "seenIn": [
+          "satellites-2015"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-turla",
+          "wired-history"
+        ]
+      },
+      {
+        "id": "T1091",
+        "name": "Replication Through Removable Media",
+        "tactic": "Initial Access",
+        "behaviour": "Spread on USB sticks.",
+        "scope": "Turla",
+        "seenIn": [
+          "pentagon-2008",
+          "old-malware-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "wired-history",
+          "mandiant-usb"
+        ]
+      },
+      {
+        "id": "T1557",
+        "name": "Adversary-in-the-Middle",
+        "tactic": "Credential Access",
+        "behaviour": "Got between diplomats and the internet.",
+        "scope": "Turla",
+        "seenIn": [
+          "moscow-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-embassies"
+        ]
+      },
+      {
+        "id": "T1553.004",
+        "name": "Subvert Trust Controls: Install Root Certificate",
+        "tactic": "Defense Impairment",
+        "behaviour": "Added its own certificate to the computer.",
+        "scope": "Turla",
+        "seenIn": [
+          "moscow-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-embassies"
+        ]
+      },
+      {
+        "id": "T1071.003",
+        "name": "Application Layer Protocol: Mail Protocols",
+        "tactic": "Command and Control",
+        "behaviour": "Sent orders and stolen files by email.",
+        "scope": "Turla",
+        "seenIn": [
+          "berlin-2017"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-turla",
+          "eset-outlook"
+        ]
+      },
+      {
+        "id": "T1090.001",
+        "name": "Proxy: Internal Proxy",
+        "tactic": "Command and Control",
+        "behaviour": "Passed data through one infected computer inside the network.",
+        "scope": "Turla",
+        "seenIn": [
+          "snake-2023",
+          "kazuar-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-turla",
+          "microsoft-kazuar"
+        ]
+      },
+      {
+        "id": "T1546.003",
+        "name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
+        "tactic": "Persistence",
+        "behaviour": "Had Windows start the malware again when something happens.",
+        "scope": "Turla",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-turla"
+        ]
+      },
+      {
+        "id": "T1059.001",
+        "name": "Command and Scripting Interpreter: PowerShell",
+        "tactic": "Execution",
+        "behaviour": "Ran PowerShell scripts in memory.",
+        "scope": "Turla",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-turla"
+        ]
+      },
+      {
+        "id": "T1025",
+        "name": "Data from Removable Media",
+        "tactic": "Collection",
+        "behaviour": "Copied files from USB sticks.",
+        "scope": "Turla",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-turla"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Treat small malware as a big sign",
+      "description": "An old USB worm or a common criminal tool may be a door for somebody else. Clean it up, and ask what came after.",
+      "links": [
+        {
+          "label": "USB drops",
+          "href": "/observer/?id=attack-usb-drop-and-baiting"
+        }
+      ],
+      "sourceIds": [
+        "mandiant-usb",
+        "eset-gamaredon",
+        "microsoft-freeloader"
+      ]
+    },
+    {
+      "name": "Watch computers that talk to each other",
+      "description": "Office computers rarely need to. Look for one that collects from the others and then calls out.",
+      "links": [
+        {
+          "label": "C2 beaconing",
+          "href": "/observer/?id=attack-c2-beaconing"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-kazuar"
+      ]
+    },
+    {
+      "name": "Bring your own connection",
+      "description": "In a country you don't trust, send everything through an encrypted tunnel. Check which certificates your computers trust.",
+      "links": [
+        {
+          "label": "Stolen sign-ins",
+          "href": "/observer/?id=attack-adversary-in-the-middle-phishing-and-cookie-theft"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-embassies"
+      ]
+    },
+    {
+      "name": "Record what scripts do",
+      "description": "Turn on PowerShell script logging, and look at what Windows starts by itself.",
+      "links": [
+        {
+          "label": "Event 4104",
+          "href": "/observer/?id=evt-ps-4104"
+        },
+        {
+          "label": "WMI event 5861",
+          "href": "/observer/?id=evt-wmi-5861"
+        }
+      ],
+      "sourceIds": [
+        "mitre-turla"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-turla",
+      "publisher": "MITRE ATT&CK",
+      "title": "Turla, G0010",
+      "url": "https://attack.mitre.org/groups/G0010/",
+      "published": "2017-05-31",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "wired-doubt",
+      "publisher": "WIRED",
+      "title": "Insiders doubt 2008 Pentagon hack was foreign spy attack",
+      "url": "https://www.wired.com/2010/08/insiders-doubt-2008-pentagon-hack-was-foreign-spy-attack/",
+      "published": "2010-08-25",
+      "type": "news"
+    },
+    {
+      "id": "kaspersky-satellites",
+      "publisher": "Kaspersky",
+      "title": "Turla hiding in the sky: Russian speaking cyberespionage group exploits satellites to reach the ultimate level of anonymity",
+      "url": "https://usa.kaspersky.com/about/press-releases/turla-hiding-in-the-sky-russian-speaking-cyberespionage-group-exploits-satellites-to-reach-the-ultimate-level-of-anonymity",
+      "published": "2015-09-09",
+      "type": "research"
+    },
+    {
+      "id": "eset-outlook",
+      "publisher": "ESET",
+      "title": "Turla: in and out of its unique Outlook backdoor",
+      "url": "https://www.welivesecurity.com/2018/08/22/turla-unique-outlook-backdoor/",
+      "published": "2018-08-22",
+      "type": "research"
+    },
+    {
+      "id": "ncsc-iran",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "Advisory: Turla group exploits Iranian APT to expand coverage of victims",
+      "url": "https://www.ncsc.gov.uk/news/turla-group-exploits-iran-apt-to-expand-coverage-of-victims",
+      "published": "2019-10-21",
+      "type": "government-advisory"
+    },
+    {
+      "id": "mandiant-usb",
+      "publisher": "Mandiant",
+      "title": "Turla: a galaxy of opportunity",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/turla-galaxy-opportunity",
+      "published": "2023-01-05",
+      "type": "research"
+    },
+    {
+      "id": "ncsc-snake",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "NCSC and allies expose Snake malware threat",
+      "url": "https://www.ncsc.gov.uk/news/uk-and-allies-expose-snake-malware-threat-from-russian-cyber-actors",
+      "published": "2023-05-09",
+      "type": "government-advisory"
+    },
+    {
+      "id": "hackernews-snake",
+      "publisher": "The Hacker News",
+      "title": "U.S. government neutralizes Russia's most sophisticated Snake cyber espionage tool",
+      "url": "https://thehackernews.com/2023/05/us-government-neutralizes-russias-most.html",
+      "published": "2023-05-10",
+      "type": "news"
+    },
+    {
+      "id": "wired-history",
+      "publisher": "WIRED",
+      "title": "The underground history of Turla, Russia's most ingenious hacker group",
+      "url": "https://www.wired.com/story/turla-history-russia-fsb-hackers/",
+      "published": "2023-05-20",
+      "type": "news"
+    },
+    {
+      "id": "lumen-pakistan",
+      "publisher": "Lumen",
+      "title": "Snowblind malware: investigating Secret Blizzard operations",
+      "url": "https://blog.lumen.com/snowblind-the-invisible-hand-of-secret-blizzard/",
+      "published": "2024-12-04",
+      "type": "research"
+    },
+    {
+      "id": "microsoft-freeloader",
+      "publisher": "Microsoft",
+      "title": "Frequent freeloader part I: Secret Blizzard compromising Storm-0156 infrastructure for espionage",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/12/04/frequent-freeloader-part-i-secret-blizzard-compromising-storm-0156-infrastructure-for-espionage/",
+      "published": "2024-12-04",
+      "type": "research"
+    },
+    {
+      "id": "microsoft-embassies",
+      "publisher": "Microsoft",
+      "title": "Frozen in transit: Secret Blizzard's AiTM campaign against diplomats",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats/",
+      "published": "2025-07-31",
+      "type": "research"
+    },
+    {
+      "id": "eset-gamaredon",
+      "publisher": "ESET",
+      "title": "Gamaredon X Turla collab",
+      "url": "https://www.welivesecurity.com/en/eset-research/gamaredon-x-turla-collab/",
+      "published": "2025-09-19",
+      "type": "research"
+    },
+    {
+      "id": "microsoft-kazuar",
+      "publisher": "Microsoft",
+      "title": "Kazuar: anatomy of a nation-state botnet",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/05/14/kazuar-anatomy-of-a-nation-state-botnet/",
+      "published": "2026-05-14",
+      "type": "research"
+    },
+    {
+      "id": "ukgov-poland",
+      "publisher": "UK government",
+      "title": "UK and EU strike Russian cyber networks with new sanctions",
+      "url": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+      "published": "2026-07-13",
+      "type": "government-advisory"
+    },
+    {
+      "id": "hackernews-shadowwraith",
+      "publisher": "The Hacker News",
+      "title": "Microsoft details ShadowWraith Windows backdoor that compiles and runs C# in memory",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "published": "2026-12-12",
+      "type": "news"
+    }
+  ],
+  "url": "/threat-actors/turla/",
+  "artifacts": {
+    "json": "/threat-actors/data/turla.json",
+    "enterpriseNavigator": "/threat-actors/data/turla-enterprise-navigator.json"
+  }
+}

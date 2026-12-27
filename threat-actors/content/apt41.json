@@ -1,0 +1,962 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-apt41",
+  "slug": "apt41",
+  "name": "APT41",
+  "summary": "APT41 spies for China by day and steals for itself by night. The same people are blamed for a poisoned laptop update, for raids on US states, and for $20 million of Covid money.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Chinese government hackers, and thieves on the side",
+  "primaryFocus": "Spying for the state, and stealing for themselves",
+  "knownFor": "Spies by day, thieves by night",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "China",
+    "assessment": "The US has charged five people in China, some of them working for a security company in Chengdu. Google thinks that they are contractors: they spy for the state, and steal outside working hours.",
+    "confidence": "high",
+    "sourceIds": [
+      "google-dual",
+      "bleeping-charges",
+      "nbc-covid"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2012",
+      "qualification": "Google traces the crime back to 2012, and has seen spying alongside it since 2014.",
+      "sourceIds": [
+        "google-dual",
+        "mitre-apt41"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "Google",
+      "name": "APT41",
+      "externalId": "G0096",
+      "relationship": "canonical",
+      "description": "The name used on this page, by MITRE as well.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-dual",
+        "mitre-apt41"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Brass Typhoon",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Microsoft used to call it BARIUM.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt41"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Wicked Panda",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt41",
+        "bleeping-charges"
+      ]
+    },
+    {
+      "provider": "Kaspersky and ESET",
+      "name": "Winnti Group",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "An older and wider name. It covers APT41 and others who share the same malware.",
+      "confidence": "medium",
+      "sourceIds": [
+        "eset-hongkong",
+        "mitre-apt41"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "Google's Mandiant team worked inside several of these break-ins, so the state government, shipping and calendar events rest on first-hand evidence.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-states",
+        "google-dust",
+        "google-calendar"
+      ]
+    },
+    {
+      "text": "Kaspersky said the poisoned ASUS update was \"probably related\" to BARIUM. ESET later named the Winnti Group as well.",
+      "confidence": "medium",
+      "sourceIds": [
+        "kaspersky-asus",
+        "eset-hongkong"
+      ]
+    },
+    {
+      "text": "The Covid money rests on what the US Secret Service said. It hasn't published its evidence.",
+      "confidence": "medium",
+      "sourceIds": [
+        "nbc-covid"
+      ]
+    },
+    {
+      "text": "Kaspersky ties the 2026 attacks in Central Asia to APT41 with medium confidence, partly because of one odd word left in the code.",
+      "confidence": "medium",
+      "sourceIds": [
+        "gbhackers-blackx",
+        "brandefense-blackx"
+      ]
+    },
+    {
+      "text": "In April 2026 one small firm blamed APT41 for Linux malware that steals cloud passwords. Nobody else has confirmed it.",
+      "confidence": "low",
+      "sourceIds": [
+        "cso-elf"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "United States",
+        "sourceIds": [
+          "google-states",
+          "nbc-covid"
+        ]
+      },
+      {
+        "name": "Europe",
+        "sourceIds": [
+          "google-dust",
+          "google-2020"
+        ]
+      },
+      {
+        "name": "Taiwan and the rest of Asia",
+        "sourceIds": [
+          "google-dust",
+          "bleeping-charges"
+        ]
+      },
+      {
+        "name": "Central Asia",
+        "sourceIds": [
+          "brandefense-blackx"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Video games",
+        "sourceIds": [
+          "google-dual"
+        ]
+      },
+      {
+        "name": "Governments",
+        "sourceIds": [
+          "google-states",
+          "google-calendar"
+        ]
+      },
+      {
+        "name": "Shipping, cars and media",
+        "sourceIds": [
+          "google-dust"
+        ]
+      },
+      {
+        "name": "Healthcare, phone and technology companies",
+        "sourceIds": [
+          "google-dual"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Websites with known flaws",
+        "sourceIds": [
+          "google-states",
+          "google-2020"
+        ]
+      },
+      {
+        "name": "Software updates",
+        "sourceIds": [
+          "kaspersky-asus",
+          "google-dual"
+        ]
+      },
+      {
+        "name": "Google Calendar, Drive and OneDrive",
+        "sourceIds": [
+          "google-calendar",
+          "google-dust",
+          "gbhackers-blackx"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "asus-2018",
+      "name": "An update from your laptop's maker",
+      "short": "ASUS update",
+      "period": "June to November 2018",
+      "when": {
+        "from": "2018-06-01",
+        "to": "2018-11-30"
+      },
+      "scope": "Probably BARIUM, says Kaspersky",
+      "summary": "ASUS laptops fetch their updates by themselves. For five months some of those updates had a back door in them, signed with the company's own certificate.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The official update program, from ASUS's own servers.",
+          "scene": "update"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It looked at the address of the laptop's network card, and did nothing unless that address was on a list."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not known. The server that sent the next part had gone before anybody noticed."
+        }
+      },
+      "outcome": "chosen",
+      "impact": "Kaspersky thinks that over a million people may have had the update. The list had about 600 addresses on it, and nobody has said whose they were.",
+      "confidence": "medium",
+      "sourceIds": [
+        "kaspersky-asus",
+        "bleeping-asus",
+        "eset-hongkong"
+      ]
+    },
+    {
+      "id": "worldwide-2020",
+      "name": "Knocking on every door",
+      "short": "75 companies",
+      "period": "20 January to 11 March 2020",
+      "when": {
+        "from": "2020-01-20",
+        "to": "2020-03-11"
+      },
+      "scope": "APT41, says Google's Mandiant team",
+      "summary": "Soon after some new flaws became public, the group tried them on more than 75 of one security firm's customers, in 20 countries.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "New flaws in Citrix gateways, Cisco routers and a program for managing office computers.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Where it worked, they installed a remote control tool that anybody can get."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said. It isn't clear how many of the attempts worked."
+        }
+      },
+      "outcome": "world",
+      "impact": "Banks, hospitals, universities and governments were all tried. The firm called it one of the broadest campaigns by Chinese spies in years.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-2020"
+      ]
+    },
+    {
+      "id": "covid-2020",
+      "name": "Covid money",
+      "short": "Covid money",
+      "period": "From mid 2020",
+      "when": {
+        "from": "2020-06-15"
+      },
+      "scope": "APT41, says the US Secret Service",
+      "summary": "The US paid out money quickly to people and firms who had lost work to Covid. The group is said to have claimed at least $20 million of it.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Not said."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Claims through 2,000 accounts, with more than 40,000 payments, in over a dozen states."
+        }
+      },
+      "outcome": "paid",
+      "impact": "About half of the money was recovered. It was the first Covid fraud that the US blamed on hackers working for a state.",
+      "confidence": "medium",
+      "sourceIds": [
+        "nbc-covid"
+      ]
+    },
+    {
+      "id": "us-states-2021",
+      "name": "In through the farm animals",
+      "short": "Six US states",
+      "period": "May 2021 to February 2022",
+      "when": {
+        "from": "2021-05-01",
+        "to": "2022-02-28"
+      },
+      "scope": "APT41, says Google's Mandiant team",
+      "summary": "At least six US state governments were broken into. In three cases the way in was USAHerds, a program that 18 states use to look after the health of farm animals.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Every copy of USAHerds came with the same secret key. Whoever had one key could open them all.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "In December 2021 the Log4j flaw was announced. They were using it within hours."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Personal details were copied. Google couldn't say whether that was for the state or for themselves."
+        }
+      },
+      "outcome": "cow",
+      "impact": "Being thrown out didn't stop them. One network was broken into again after two weeks, and two of the states were hit a second time in February 2022.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-states",
+        "mitre-apt41"
+      ]
+    },
+    {
+      "id": "shipping-2023",
+      "name": "Following the ships",
+      "short": "Shipping firms",
+      "period": "2023 to July 2024",
+      "when": {
+        "from": "2023-01-15",
+        "to": "2024-07-18"
+      },
+      "scope": "APT41, says Google's Mandiant team",
+      "summary": "Shipping, media, technology and car companies were quietly robbed of data for more than a year. Most of them were in Europe, Turkey, Taiwan and Thailand.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said. The first sign was a web page, left on a company's server, that ran commands.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Their program ran only in memory, and some of its traffic went through a hijacked Google account."
+        },
+        "data": {
+          "state": "reached",
+          "text": "They copied whole databases, and sent them to Microsoft OneDrive."
+        }
+      },
+      "outcome": "ship",
+      "impact": "Nearly all of the shipping companies were in Europe or the Middle East. Google closed the hijacked accounts.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-dust",
+        "mitre-apt41"
+      ]
+    },
+    {
+      "id": "calendar-2024",
+      "name": "Orders in a calendar",
+      "short": "Google Calendar",
+      "period": "Found October 2024",
+      "when": {
+        "from": "2024-10-28"
+      },
+      "scope": "APT41, says Google",
+      "summary": "Government offices were sent a link to a file on another government's website. Inside was what looked like a customs form and photos of creepy-crawlies.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "An email, with a link to a real government site that had been broken into.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Opening the form started a program that ran only in memory."
+        },
+        "data": {
+          "state": "reached",
+          "text": "It wrote what it found into a Google Calendar event, and read its orders from two others."
+        }
+      },
+      "outcome": "calendar",
+      "impact": "To the network it looked like somebody checking their diary. Google shut the calendars down and warned the victims.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-calendar"
+      ]
+    },
+    {
+      "id": "trade-talks-2025",
+      "name": "A letter from the congressman",
+      "short": "Trade talks",
+      "period": "July 2025",
+      "when": {
+        "from": "2025-07-15"
+      },
+      "scope": "APT41, says the Wall Street Journal",
+      "summary": "Days before the US and China met to talk about trade, law firms, trade groups and government offices got an email. It seemed to come from the head of the China committee.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "It asked for views on a new law. The draft that was attached was malware.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Not known. Nobody has said whether anybody opened it."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not known. Mandiant said it could have given them deep access."
+        }
+      },
+      "outcome": "letters",
+      "impact": "The committee went public with a warning. China's embassy said that it opposes all hacking, and that people shouldn't be smeared without solid evidence.",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-trade",
+        "hackernews-trade"
+      ]
+    },
+    {
+      "id": "central-asia-2026",
+      "name": "Before Windows wakes up",
+      "short": "Central Asia",
+      "period": "Found early 2026",
+      "when": {
+        "from": "2026-02-01"
+      },
+      "scope": "APT41, says Kaspersky with medium confidence",
+      "summary": "Computers at the diplomatic agencies of three Central Asian countries had malware that starts before Windows does. They were fully up to date.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said. They were already administrators when they installed it.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The program, BlackX, uses a flaw fixed in 2022. The fix only works once somebody finishes it by hand."
+        },
+        "data": {
+          "state": "reached",
+          "text": "One part took its orders through Google Drive, OneDrive or Yandex Disk."
+        }
+      },
+      "outcome": "boot",
+      "impact": "It switched off the tools that watch for malware. The targets were in Tajikistan, Uzbekistan and Turkmenistan.",
+      "confidence": "medium",
+      "sourceIds": [
+        "gbhackers-blackx",
+        "brandefense-blackx"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They do two jobs",
+      "description": "The group steals secrets for the state, and money and game currency for itself. Google calls that unusual for Chinese spies.",
+      "scope": "APT41",
+      "confidence": "high",
+      "sourceIds": [
+        "google-dual"
+      ]
+    },
+    {
+      "name": "They poison software at the source",
+      "description": "They broke into companies that make games and programs, and hid malware in the real thing. Then they used it on only a few people.",
+      "scope": "APT41",
+      "confidence": "high",
+      "sourceIds": [
+        "google-dual",
+        "mitre-apt41"
+      ]
+    },
+    {
+      "name": "They are fast",
+      "description": "They have used a new flaw within hours of hearing about it.",
+      "scope": "APT41",
+      "confidence": "high",
+      "sourceIds": [
+        "google-states"
+      ]
+    },
+    {
+      "name": "They hide in services that everybody uses",
+      "description": "Google Calendar, Sheets and Drive, OneDrive and Cloudflare have all carried their orders or their stolen files.",
+      "scope": "APT41",
+      "confidence": "high",
+      "sourceIds": [
+        "google-calendar",
+        "google-dust",
+        "gbhackers-blackx"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "ShadowPad",
+      "description": "A back door made of parts that can be swapped. Several Chinese groups share it, so finding it doesn't prove that it was APT41.",
+      "scope": "Shared by Chinese groups",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt41",
+        "eset-hongkong"
+      ]
+    },
+    {
+      "name": "DUSTTRAP",
+      "description": "Unpacks its malware in memory only, so there is very little on the disk to find.",
+      "scope": "APT41",
+      "seenIn": [
+        "shipping-2023"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "google-dust"
+      ]
+    },
+    {
+      "name": "TOUGHPROGRESS",
+      "description": "Reads its orders from Google Calendar.",
+      "scope": "APT41",
+      "seenIn": [
+        "calendar-2024"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "google-calendar"
+      ]
+    },
+    {
+      "name": "BlackX",
+      "description": "Starts before Windows, and blinds its security tools. It is very like an older one called BlackLotus, that was sold on a forum.",
+      "scope": "APT41",
+      "seenIn": [
+        "central-asia-2026"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "gbhackers-blackx",
+        "brandefense-blackx"
+      ]
+    },
+    {
+      "name": "Cobalt Strike",
+      "description": "A tool sold to testers. They have used it for years, as many criminals do.",
+      "scope": "APT41",
+      "seenIn": [
+        "worldwide-2020",
+        "shipping-2023"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "google-2020",
+        "google-dust"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1195.002",
+        "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+        "tactic": "Initial Access",
+        "behaviour": "Hid malware in other companies' software and updates.",
+        "scope": "APT41",
+        "seenIn": [
+          "asus-2018"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt41",
+          "kaspersky-asus",
+          "google-dual"
+        ]
+      },
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used new and unknown flaws in websites and gateways.",
+        "scope": "APT41",
+        "seenIn": [
+          "worldwide-2020",
+          "us-states-2021"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-2020",
+          "google-states"
+        ]
+      },
+      {
+        "id": "T1566.001",
+        "name": "Phishing: Spearphishing Attachment",
+        "tactic": "Initial Access",
+        "behaviour": "Sent emails with a malicious file attached.",
+        "scope": "APT41",
+        "seenIn": [
+          "trade-talks-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "securityweek-trade",
+          "google-dual"
+        ]
+      },
+      {
+        "id": "T1566.002",
+        "name": "Phishing: Spearphishing Link",
+        "tactic": "Initial Access",
+        "behaviour": "Sent links to files on a real website that they had broken into.",
+        "scope": "APT41",
+        "seenIn": [
+          "calendar-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-calendar"
+        ]
+      },
+      {
+        "id": "T1505.003",
+        "name": "Server Software Component: Web Shell",
+        "tactic": "Persistence",
+        "behaviour": "Left web pages on servers that ran their commands.",
+        "scope": "APT41",
+        "seenIn": [
+          "us-states-2021",
+          "shipping-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-dust",
+          "mitre-apt41"
+        ]
+      },
+      {
+        "id": "T1553.002",
+        "name": "Subvert Trust Controls: Code Signing",
+        "tactic": "Defense Impairment",
+        "behaviour": "Signed malware with certificates stolen from real companies.",
+        "scope": "APT41",
+        "seenIn": [
+          "asus-2018",
+          "shipping-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "kaspersky-asus",
+          "mitre-apt41"
+        ]
+      },
+      {
+        "id": "T1574.001",
+        "name": "Hijack Execution Flow: DLL",
+        "tactic": "Execution",
+        "behaviour": "Had a real program load their code by mistake.",
+        "scope": "APT41",
+        "seenIn": [
+          "shipping-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt41"
+        ]
+      },
+      {
+        "id": "T1102.002",
+        "name": "Web Service: Bidirectional Communication",
+        "tactic": "Command and Control",
+        "behaviour": "Sent orders and results through Google Calendar and cloud drives.",
+        "scope": "APT41",
+        "seenIn": [
+          "calendar-2024",
+          "central-asia-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-calendar",
+          "gbhackers-blackx"
+        ]
+      },
+      {
+        "id": "T1213.006",
+        "name": "Data from Information Repositories: Databases",
+        "tactic": "Collection",
+        "behaviour": "Copied whole databases.",
+        "scope": "APT41",
+        "seenIn": [
+          "shipping-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-dust",
+          "mitre-apt41"
+        ]
+      },
+      {
+        "id": "T1567.002",
+        "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+        "tactic": "Exfiltration",
+        "behaviour": "Sent stolen files to Microsoft OneDrive.",
+        "scope": "APT41",
+        "seenIn": [
+          "shipping-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-dust",
+          "mitre-apt41"
+        ]
+      },
+      {
+        "id": "T1542.003",
+        "name": "Pre-OS Boot: Bootkit",
+        "tactic": "Persistence",
+        "behaviour": "Put malware where it starts before Windows does.",
+        "scope": "APT41",
+        "seenIn": [
+          "central-asia-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt41",
+          "brandefense-blackx"
+        ]
+      },
+      {
+        "id": "T1486",
+        "name": "Data Encrypted for Impact",
+        "tactic": "Impact",
+        "behaviour": "Locked computers for a ransom, to make money for themselves.",
+        "scope": "APT41",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt41",
+          "bleeping-charges"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Fix new flaws in hours, not weeks",
+      "description": "Start with websites and gateways. If you can't fix something at once, take it off the internet until you can.",
+      "links": [
+        {
+          "label": "Web shell",
+          "href": "/observer/?id=attack-web-shell"
+        },
+        {
+          "label": "Unsafe deserialisation",
+          "href": "/observer/?id=attack-insecure-deserialization"
+        }
+      ],
+      "sourceIds": [
+        "google-states",
+        "google-2020"
+      ]
+    },
+    {
+      "name": "Watch where servers send data",
+      "description": "A database server has no reason to talk to OneDrive or to somebody's calendar.",
+      "links": [
+        {
+          "label": "Data exfiltration",
+          "href": "/observer/?id=attack-data-exfiltration"
+        },
+        {
+          "label": "C2 beaconing",
+          "href": "/observer/?id=attack-c2-beaconing"
+        }
+      ],
+      "sourceIds": [
+        "google-dust",
+        "google-calendar"
+      ]
+    },
+    {
+      "name": "Finish the Secure Boot fix",
+      "description": "Microsoft leaves the last step of the 2022 fix to you. Follow its guide in stages, and test first: done wrongly, computers won't start.",
+      "links": [
+        {
+          "label": "Bootkit",
+          "href": "/observer/?id=attack-bootkit"
+        }
+      ],
+      "sourceIds": [
+        "gbhackers-blackx",
+        "brandefense-blackx"
+      ]
+    },
+    {
+      "name": "Ring back before you open a draft",
+      "description": "A letter from somebody important, asking for your views, is worth a phone call to their office.",
+      "links": [
+        {
+          "label": "Spearphishing",
+          "href": "/observer/?id=attack-spearphishing"
+        }
+      ],
+      "sourceIds": [
+        "hackernews-trade"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-apt41",
+      "publisher": "MITRE ATT&CK",
+      "title": "APT41, G0096",
+      "url": "https://attack.mitre.org/groups/G0096/",
+      "published": "2019-09-23",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "kaspersky-asus",
+      "publisher": "Kaspersky",
+      "title": "Operation ShadowHammer: new supply chain attack threatens hundreds of thousands of users worldwide",
+      "url": "https://www.kaspersky.com/about/press-releases/2019_operation-shadowhammer-new-supply-chain-attack",
+      "published": "2019-03-25",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-asus",
+      "publisher": "BleepingComputer",
+      "title": "ASUS Live Update infected with backdoor in supply chain attack",
+      "url": "https://www.bleepingcomputer.com/news/security/asus-live-update-infected-with-backdoor-in-supply-chain-attack/",
+      "published": "2019-03-25",
+      "type": "news"
+    },
+    {
+      "id": "google-dual",
+      "publisher": "Google",
+      "title": "APT41: a dual espionage and cyber crime operation",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-dual-espionage-and-cyber-crime-operation",
+      "published": "2019-08-07",
+      "type": "research"
+    },
+    {
+      "id": "eset-hongkong",
+      "publisher": "ESET",
+      "title": "Winnti Group targeting universities in Hong Kong",
+      "url": "https://www.welivesecurity.com/2020/01/31/winnti-group-targeting-universities-hong-kong/",
+      "published": "2020-01-31",
+      "type": "research"
+    },
+    {
+      "id": "google-2020",
+      "publisher": "Google",
+      "title": "This is not a test: APT41 initiates global intrusion campaign using multiple exploits",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-initiates-global-intrusion-campaign-using-multiple-exploits",
+      "published": "2020-03-25",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-charges",
+      "publisher": "BleepingComputer",
+      "title": "US charges Chinese Winnti hackers for attacking 100+ companies",
+      "url": "https://www.bleepingcomputer.com/news/security/us-charges-chinese-winnti-hackers-for-attacking-100-plus-companies/",
+      "published": "2020-09-17",
+      "type": "news"
+    },
+    {
+      "id": "google-states",
+      "publisher": "Google",
+      "title": "Does this look infected? A summary of APT41 targeting US state governments",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-us-state-governments",
+      "published": "2022-03-08",
+      "type": "research"
+    },
+    {
+      "id": "nbc-covid",
+      "publisher": "NBC News",
+      "title": "Hackers linked to Chinese government stole millions in Covid benefits, Secret Service says",
+      "url": "https://www.nbcnews.com/tech/security/chinese-hackers-covid-fraud-millions-rcna59636",
+      "published": "2022-12-05",
+      "type": "news"
+    },
+    {
+      "id": "google-dust",
+      "publisher": "Google",
+      "title": "APT41 has arisen from the DUST",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-arisen-from-dust",
+      "published": "2024-07-18",
+      "type": "research"
+    },
+    {
+      "id": "google-calendar",
+      "publisher": "Google",
+      "title": "Mark your calendar: APT41 innovative tactics",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics",
+      "published": "2025-05-28",
+      "type": "research"
+    },
+    {
+      "id": "securityweek-trade",
+      "publisher": "SecurityWeek",
+      "title": "Chinese spies impersonated US lawmaker to deliver malware to trade groups: report",
+      "url": "https://www.securityweek.com/chinese-spies-impersonated-us-lawmaker-to-deliver-malware-to-trade-groups-report/",
+      "published": "2025-09-08",
+      "type": "news"
+    },
+    {
+      "id": "hackernews-trade",
+      "publisher": "The Hacker News",
+      "title": "China-linked APT41 hackers target U.S. trade officials amid 2025 negotiations",
+      "url": "https://thehackernews.com/2025/09/china-linked-apt41-hackers-target-us.html",
+      "published": "2025-09-10",
+      "type": "news"
+    },
+    {
+      "id": "cso-elf",
+      "publisher": "CSO",
+      "title": "China-linked cloud credential heist runs on typos and SMTP",
+      "url": "https://www.csoonline.com/article/4158396/china-linked-cloud-credential-heist-runs-on-typos-and-smtp.html",
+      "published": "2026-04-14",
+      "type": "news"
+    },
+    {
+      "id": "gbhackers-blackx",
+      "publisher": "GBHackers",
+      "title": "Suspected Chinese APT41 hackers use BlackX bootkit to bypass Windows Secure Boot",
+      "url": "https://gbhackers.com/apt41-linked-bootkit-attack/",
+      "published": "2026-10-23",
+      "type": "news"
+    },
+    {
+      "id": "brandefense-blackx",
+      "publisher": "Brandefense",
+      "title": "BlackX UEFI bootkit bypasses Secure Boot on patched Windows PCs",
+      "url": "https://brandefense.io/security-news/blackx-uefi-bootkit-secure-boot-bypass/",
+      "published": "2026-10-25",
+      "updated": "2026-10-28",
+      "type": "research"
+    }
+  ]
+}

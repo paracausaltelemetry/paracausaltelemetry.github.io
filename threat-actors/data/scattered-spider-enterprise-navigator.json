@@ -1,0 +1,459 @@
+{
+  "name": "Scattered Spider: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Scattered Spider. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1684.001",
+      "color": "#09bac9",
+      "comment": "Pretended to be an employee on the phone to the help desk. Scope: Scattered Spider. Sources: Google, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1598.003",
+      "color": "#09bac9",
+      "comment": "Texted links to copies of a company's sign-in page. Scope: Scattered Spider. Sources: Group-IB, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.004",
+      "color": "#09bac9",
+      "comment": "Rang staff as the IT department and had them install a program. Scope: Scattered Spider. Sources: CrowdStrike, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1621",
+      "color": "#09bac9",
+      "comment": "Sent sign-in prompts to a phone until the person gave in and pressed yes. Scope: Scattered Spider. Sources: CrowdStrike, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1556.006",
+      "color": "#09bac9",
+      "comment": "Added their own phone to somebody's account, so the codes came to them. Scope: Scattered Spider. Sources: BleepingComputer, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1484.002",
+      "color": "#09bac9",
+      "comment": "Connected a second sign-in system of their own, so they could sign in as anybody. Scope: Scattered Spider. Sources: Microsoft, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1219.002",
+      "color": "#09bac9",
+      "comment": "Kept their way in with ordinary remote control programs. Scope: Scattered Spider. Sources: CrowdStrike, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1003.003",
+      "color": "#09bac9",
+      "comment": "Copied the database that holds everybody's scrambled passwords. Scope: Scattered Spider. Sources: BleepingComputer, BleepingComputer, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1213.005",
+      "color": "#09bac9",
+      "comment": "Searched Slack and Teams for what was being said about them. Scope: Scattered Spider. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1567.002",
+      "color": "#09bac9",
+      "comment": "Sent stolen files to ordinary file sharing and cloud sites. Scope: Scattered Spider. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "color": "#09bac9",
+      "comment": "Scrambled the VMware servers that everything else runs on. Scope: Scattered Spider. Sources: BleepingComputer, BleepingComputer, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1657",
+      "color": "#09bac9",
+      "comment": "Asked for money not to publish what they had taken. Scope: Scattered Spider. Sources: BleepingComputer, BBC News, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Scattered Spider"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Scattered Spider"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1015/"
+    },
+    {
+      "label": "Group-IB",
+      "url": "https://www.group-ib.com/blog/0ktapus/"
+    },
+    {
+      "label": "Cloudflare",
+      "url": "https://blog.cloudflare.com/2022-07-sms-phishing-attacks/"
+    },
+    {
+      "label": "Twilio",
+      "url": "https://www.twilio.com/en-us/blog/august-2022-social-engineering-attack"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/twilio-discloses-another-hack-from-june-blames-voice-phishing/"
+    },
+    {
+      "label": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/blog/analysis-of-intrusion-campaign-targeting-telecom-and-bpo-companies/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/10/25/octo-tempest-crosses-boundaries-to-facilitate-extortion-encryption-and-destruction/"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/caesars-confirms-ransomware-hack-stolen-loyalty-program-database/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/caesars-entertainment-confirms-ransom-payment-customer-data-theft/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mgm-casinos-esxi-servers-allegedly-encrypted-in-ransomware-attack/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/las-vegas-arrest-scattered-spider-suspect-turns-self-in"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/transport-for-london-confirms-customer-data-stolen-in-cyberattack/"
+    },
+    {
+      "label": "UK National Crime Agency",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/two-sentenced-for-hacking-transport-for-london-in-uk-s-biggest-ever-cyber-crime-case"
+    },
+    {
+      "label": "UK Crown Prosecution Service",
+      "url": "https://www.cps.gov.uk/national-news/news/cyberhackers-who-targeted-tfl-jailed-more-five-years-each"
+    },
+    {
+      "label": "Computer Weekly",
+      "url": "https://www.computerweekly.com/news/366645859/Scattered-Spider-hackers-sentenced-over-TfL-attack"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/marks-and-spencer-breach-linked-to-scattered-spider-ransomware-attack/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mands-confirms-social-engineering-led-to-massive-ransomware-attack/"
+    },
+    {
+      "label": "Insurance Journal",
+      "url": "https://www.insurancejournal.com/news/international/2025/07/10/831058.htm"
+    },
+    {
+      "label": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cr58pqjlnjlo"
+    },
+    {
+      "label": "RTÉ News",
+      "url": "https://www.rte.ie/news/business/2026/0520/1574261-marks-spencer-annual-results/"
+    },
+    {
+      "label": "Marks & Spencer",
+      "url": "https://corporate.marksandspencer.com/newsroom/press-releases/full-year-results-52-weeks-ended-28-march-2026"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/co-op-confirms-data-theft-after-dragonforce-ransomware-claims-attack/"
+    },
+    {
+      "label": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cwy382w9eglo"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/co-op-confirms-data-of-65-million-members-stolen-in-cyberattack/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/co-op-says-it-lost-107-million-after-scattered-spider-attack/"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/blog-post/incidents-impacting-retailers"
+    },
+    {
+      "label": "Cyber Monitoring Centre",
+      "url": "https://cybermonitoringcentre.com/2025/06/20/cyber-monitoring-centre-statement-on-ransomware-incidents-in-the-retail-sector-june-2025/"
+    },
+    {
+      "label": "UK National Crime Agency",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/retail-cyber-attacks-nca-arrest-four-for-attacks-on-m-s-co-op-and-harrods"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/google-warns-scattered-spider-hackers-now-target-us-insurance-companies/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/scattered-spider-hackers-shift-focus-to-aviation-transportation-firms/"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/westjet-confirms-recent-breach-exposed-customers-passports/"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/07/16/protecting-customers-from-octo-tempest-attacks-across-multiple-industries/"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/defending-vsphere-from-unc3944"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/scattered-spider-is-running-a-vmware-esxi-hacking-spree/"
+    },
+    {
+      "label": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/muddled-libra/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2025/07/scattered-spider-hacker-arrests-halt.html"
+    },
+    {
+      "label": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/scattered-spider-member-extradited/"
+    },
+    {
+      "label": "Trustwave SpiderLabs",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/scattered-lapsuss-hunters-anatomy-of-a-federated-cybercriminal-brand"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

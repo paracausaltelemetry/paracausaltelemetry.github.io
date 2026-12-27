@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-apt42",
+  "slug": "apt42",
+  "name": "APT42",
+  "summary": "APT42 spies on people more than on companies. It makes friends first, for days or weeks, with good manners and good questions. Then it sends a link.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Iranian government hackers",
+  "primaryFocus": "People: activists, journalists, professors and officials",
+  "knownFor": "Makes friends, then sends a link",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Iran",
+    "assessment": "Google, Check Point and Israel say that APT42 works for the intelligence arm of Iran's Revolutionary Guard.",
+    "confidence": "high",
+    "sourceIds": [
+      "google-elections",
+      "checkpoint-professors",
+      "hackernews-spearspecter"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2015",
+      "qualification": "Mandiant dates it to at least 2015.",
+      "sourceIds": [
+        "mandiant-charms",
+        "mitre-apt42"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "Mandiant, MITRE",
+      "name": "APT42",
+      "externalId": "G1044",
+      "relationship": "canonical",
+      "description": "The name used on this page.",
+      "confidence": "high",
+      "sourceIds": [
+        "mandiant-charms",
+        "mitre-apt42"
+      ]
+    },
+    {
+      "provider": "Proofpoint",
+      "name": "TA453",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Proofpoint uses it for the same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-mac"
+      ]
+    },
+    {
+      "provider": "Check Point",
+      "name": "Educated Manticore",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Check Point uses it for the same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-professors"
+      ]
+    },
+    {
+      "provider": "Google",
+      "name": "CALANQUE",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "An older name of Google's for the same activity.",
+      "confidence": "high",
+      "sourceIds": [
+        "mandiant-uncharmed"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Mint Sandstorm",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Covers APT42 and more. Microsoft used to call it Phosphorus.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mandiant-uncharmed",
+        "mandiant-charms"
+      ]
+    },
+    {
+      "provider": "ClearSky and others",
+      "name": "Charming Kitten",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "A loose name that is used for several Iranian teams.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mandiant-uncharmed",
+        "hrw-phishing"
+      ]
+    },
+    {
+      "provider": "MITRE",
+      "name": "Magic Hound, or APT35",
+      "externalId": "G0059",
+      "relationship": "overlap",
+      "description": "Another team that shares some habits and tools. MITRE keeps the two apart.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mitre-apt42"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "Google saw the group try to get into the accounts of people around both US presidential campaigns in 2024.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-elections"
+      ]
+    },
+    {
+      "text": "The US blames Iran for the papers stolen from Donald Trump's campaign. In its own report Google doesn't say that APT42 took them.",
+      "confidence": "medium",
+      "sourceIds": [
+        "google-elections",
+        "securityweek-elections"
+      ]
+    },
+    {
+      "text": "In 2022 Mandiant had moderate confidence that the group works for the Revolutionary Guard. Others have said the same since.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mandiant-charms",
+        "mandiant-uncharmed"
+      ]
+    },
+    {
+      "text": "It isn't one team. Israel says that two parts of APT42 ran the two attacks of 2025: one steals passwords, the other uses malware.",
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-spearspecter"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "Israel",
+        "sourceIds": [
+          "google-elections",
+          "checkpoint-professors"
+        ]
+      },
+      {
+        "name": "United States",
+        "sourceIds": [
+          "google-elections",
+          "proofpoint-war"
+        ]
+      },
+      {
+        "name": "Iran, and Iranians abroad",
+        "sourceIds": [
+          "mandiant-charms"
+        ]
+      },
+      {
+        "name": "Europe and the Gulf",
+        "sourceIds": [
+          "hrw-phishing",
+          "mandiant-uncharmed"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Human rights groups and activists",
+        "sourceIds": [
+          "hrw-phishing",
+          "mandiant-uncharmed"
+        ]
+      },
+      {
+        "name": "Journalists",
+        "sourceIds": [
+          "checkpoint-professors",
+          "hrw-phishing"
+        ]
+      },
+      {
+        "name": "Universities and think tanks",
+        "sourceIds": [
+          "checkpoint-professors",
+          "proofpoint-mac",
+          "proofpoint-war"
+        ]
+      },
+      {
+        "name": "Officials and politicians",
+        "sourceIds": [
+          "google-elections",
+          "hackernews-spearspecter"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Gmail and other private email",
+        "sourceIds": [
+          "google-elections",
+          "hrw-phishing"
+        ]
+      },
+      {
+        "name": "WhatsApp",
+        "sourceIds": [
+          "hrw-phishing",
+          "hackernews-spearspecter"
+        ]
+      },
+      {
+        "name": "Android phones",
+        "sourceIds": [
+          "mandiant-charms"
+        ]
+      },
+      {
+        "name": "Microsoft 365",
+        "sourceIds": [
+          "mandiant-uncharmed"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "phones-2015",
+      "name": "The phone that tells on you",
+      "short": "Phones",
+      "period": "From 2015",
+      "when": {
+        "from": "2015-11-01",
+        "to": "2022-09-07"
+      },
+      "scope": "APT42, says Mandiant",
+      "summary": "Activists inside Iran got an app on their Android phones that didn't belong there. It told the group where they were, and who they talked to.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A message written for one person. One of the apps said that it was a VPN.",
+          "scene": "text"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. It's about people, and their own phones."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Where the phone was, calls and messages."
+        }
+      },
+      "outcome": "followed",
+      "impact": "This isn't about secrets of state. It helps the authorities to keep an eye on the government's critics.",
+      "confidence": "high",
+      "sourceIds": [
+        "mandiant-charms",
+        "mitre-apt42"
+      ]
+    },
+    {
+      "id": "hrw-2022",
+      "name": "You're invited to a conference",
+      "short": "Human rights",
+      "period": "September to November 2022",
+      "when": {
+        "from": "2022-09-15",
+        "to": "2022-11-25"
+      },
+      "scope": "APT42, says Human Rights Watch",
+      "summary": "Somebody from a think tank in Lebanon wrote on WhatsApp to people who work on the Middle East. Two of them worked for Human Rights Watch.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A WhatsApp message with a link. The page looked like an email sign-in, and asked for the code too.",
+          "scene": "text"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. The mailbox was enough."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Everything three of them had in their Google accounts, copied in one go: emails, files, contacts."
+        }
+      },
+      "outcome": "calendar",
+      "impact": "They were in almost at once. The victims had no idea until the researchers told them.",
+      "confidence": "high",
+      "sourceIds": [
+        "hrw-phishing"
+      ]
+    },
+    {
+      "id": "nuclear-2023",
+      "name": "Many experts, one author",
+      "short": "Nuclear expert",
+      "period": "May 2023",
+      "when": {
+        "from": "2023-05-15"
+      },
+      "scope": "TA453, says Proofpoint",
+      "summary": "An expert on nuclear security got a polite email from a think tank in London. Other well-known experts joined in. The names were real. The accounts all belonged to the group.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Harmless at first. The link came later, when the talk was going well.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Not said if it worked. The first malware was for Windows, and the target used a Mac."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "personas",
+      "impact": "So the group sent new malware, made for the Mac. It had taken the trouble for one person.",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-mac",
+        "record-nuclear"
+      ]
+    },
+    {
+      "id": "elections-2024",
+      "name": "Both campaigns at once",
+      "short": "US election",
+      "period": "May to August 2024",
+      "when": {
+        "from": "2024-05-01",
+        "to": "2024-08-19"
+      },
+      "scope": "APT42, says Google",
+      "summary": "The group went after the private email of about a dozen people around Joe Biden and Donald Trump. Private accounts are easier than the campaign's own.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A copy of a Google sign-in page, after a friendly chat about a meeting.",
+          "scene": "fake"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. The accounts were private."
+        },
+        "data": {
+          "state": "reached",
+          "text": "One Gmail account that Google knows of. It belonged to a well-known political consultant."
+        }
+      },
+      "outcome": "ballot",
+      "impact": "Papers from Donald Trump's campaign were offered to newspapers that summer. The US said that Iran was behind it.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-elections",
+        "securityweek-elections"
+      ]
+    },
+    {
+      "id": "podcast-2024",
+      "name": "Come on our podcast",
+      "short": "Podcast",
+      "period": "July 2024",
+      "when": {
+        "from": "2024-07-22"
+      },
+      "scope": "TA453, says Proofpoint",
+      "summary": "A well-known Jewish religious figure was asked to speak on a podcast. The podcast was real. The invitation wasn't.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "First a harmless file with a password. It teaches you to click and type. The next one was bad.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Not said if it worked. The malware was built to look round the computer."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said. It could copy files and send them away."
+        }
+      },
+      "outcome": "podcast",
+      "impact": "They wrote to the private address and to the one at work, to be surer of an answer.",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-podcast"
+      ]
+    },
+    {
+      "id": "professors-2025",
+      "name": "Shall we meet in Tel Aviv?",
+      "short": "Professors",
+      "period": "June 2025",
+      "when": {
+        "from": "2025-06-15",
+        "to": "2025-06-25"
+      },
+      "scope": "Educated Manticore, says Check Point",
+      "summary": "Israel and Iran were at war. Professors who know a lot about hacking heard from a security company that urgently needed their help.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A Google sign-in page with the victim's own address already filled in.",
+          "scene": "fake"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed."
+        },
+        "data": {
+          "state": "reached",
+          "text": "The page passed on every key as it was pressed: the password, then the code."
+        }
+      },
+      "outcome": "cafe",
+      "impact": "One message offered to meet in person. Check Point says that it may have been meant to make a video call sound easier, but nobody can be sure.",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-professors"
+      ]
+    },
+    {
+      "id": "family-2025",
+      "name": "Then they wrote to the family",
+      "short": "Families",
+      "period": "From September 2025",
+      "when": {
+        "from": "2025-09-01",
+        "to": "2025-11-14"
+      },
+      "scope": "APT42, says Israel",
+      "summary": "Israel calls it SpearSpecter. The targets were senior people in defence and government. When they didn't answer, there was always somebody at home who might.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "WhatsApp messages from a name you know, about a meeting you've been invited to.",
+          "scene": "text"
+        },
+        "office": {
+          "state": "reached",
+          "text": "For the most important people, a back door called TAMECAT, which runs in memory."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Mailboxes, files, and what is saved in the browser. It also takes pictures of the screen."
+        }
+      },
+      "outcome": "family",
+      "impact": "It takes its orders through Telegram and Discord, so that it looks like somebody chatting.",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-spearspecter",
+        "ynet-spearspecter"
+      ]
+    },
+    {
+      "id": "thinktank-2026",
+      "name": "The war didn't stop the letters",
+      "short": "Think tank",
+      "period": "February and March 2026",
+      "when": {
+        "from": "2026-02-15",
+        "to": "2026-03-08"
+      },
+      "scope": "TA453, says Proofpoint",
+      "summary": "The group was writing to a US think tank when the war with Iran began, on 28 February 2026. A week later it simply carried on.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "An invitation to a round table on air defence. The first file was harmless, and on the real OneDrive.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. The second link led to a false sign-in page."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "letters",
+      "impact": "In July 2026 another company, DarkAtlas, wrote that APT42 uses AI to write its messages. Bad spelling is no longer a sign.",
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-war",
+        "securityonline-tamecat"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They make friends first",
+      "description": "The first messages have no link at all. It can go on for weeks.",
+      "scope": "APT42",
+      "confidence": "high",
+      "sourceIds": [
+        "mandiant-uncharmed",
+        "proofpoint-mac",
+        "hackernews-spearspecter"
+      ]
+    },
+    {
+      "name": "They borrow real names",
+      "description": "Journalists, professors and think tanks that exist. You can look them up, and that's the trap.",
+      "scope": "APT42",
+      "confidence": "high",
+      "sourceIds": [
+        "mandiant-uncharmed",
+        "google-elections",
+        "proofpoint-podcast"
+      ]
+    },
+    {
+      "name": "They steal the second check too",
+      "description": "The false page passes your code on while it's still good.",
+      "scope": "APT42",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-professors",
+        "hrw-phishing",
+        "mandiant-charms"
+      ]
+    },
+    {
+      "name": "They go round the office",
+      "description": "Your private mailbox, your phone and your family have no security team.",
+      "scope": "APT42",
+      "confidence": "high",
+      "sourceIds": [
+        "mandiant-charms",
+        "google-elections",
+        "ynet-spearspecter"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "TAMECAT",
+      "description": "A back door made of PowerShell. It loads only the parts it needs, and leaves little on the disk.",
+      "scope": "APT42",
+      "seenIn": [
+        "family-2025",
+        "thinktank-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "mandiant-uncharmed",
+        "hackernews-spearspecter",
+        "securityonline-tamecat"
+      ]
+    },
+    {
+      "name": "PINEFLOWER",
+      "description": "Spying software for Android.",
+      "scope": "APT42",
+      "seenIn": [
+        "phones-2015"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt42"
+      ]
+    },
+    {
+      "name": "AnvilEcho",
+      "description": "All its older spying tools, packed into one long script.",
+      "scope": "APT42",
+      "seenIn": [
+        "podcast-2024"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-podcast"
+      ]
+    },
+    {
+      "name": "NokNok",
+      "description": "The one that it made for the Mac.",
+      "scope": "APT42",
+      "seenIn": [
+        "nuclear-2023"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "proofpoint-mac"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1684.001",
+        "name": "Social Engineering: Impersonation",
+        "tactic": "Stealth",
+        "behaviour": "Pretended to be a journalist, a professor or a think tank.",
+        "scope": "APT42",
+        "seenIn": [
+          "hrw-2022",
+          "nuclear-2023",
+          "podcast-2024",
+          "professors-2025",
+          "thinktank-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42",
+          "mandiant-uncharmed"
+        ]
+      },
+      {
+        "id": "T1566.002",
+        "name": "Phishing: Spearphishing Link",
+        "tactic": "Initial Access",
+        "behaviour": "Sent links to false sign-in pages.",
+        "scope": "APT42",
+        "seenIn": [
+          "elections-2024",
+          "thinktank-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42",
+          "google-elections"
+        ]
+      },
+      {
+        "id": "T1566.003",
+        "name": "Phishing: Spearphishing via Service",
+        "tactic": "Initial Access",
+        "behaviour": "Sent links over WhatsApp.",
+        "scope": "APT42",
+        "seenIn": [
+          "hrw-2022",
+          "professors-2025",
+          "family-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "hrw-phishing",
+          "hackernews-spearspecter"
+        ]
+      },
+      {
+        "id": "T1111",
+        "name": "Multi-Factor Authentication Interception",
+        "tactic": "Credential Access",
+        "behaviour": "Caught the code of the second check.",
+        "scope": "APT42",
+        "seenIn": [
+          "hrw-2022",
+          "professors-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42",
+          "checkpoint-professors"
+        ]
+      },
+      {
+        "id": "T1585.002",
+        "name": "Establish Accounts: Email Accounts",
+        "tactic": "Resource Development",
+        "behaviour": "Opened mailboxes in the names of real people.",
+        "scope": "APT42",
+        "seenIn": [
+          "nuclear-2023",
+          "thinktank-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42",
+          "proofpoint-mac"
+        ]
+      },
+      {
+        "id": "T1583.001",
+        "name": "Acquire Infrastructure: Domains",
+        "tactic": "Resource Development",
+        "behaviour": "Bought web addresses that look like real ones.",
+        "scope": "APT42",
+        "seenIn": [
+          "elections-2024",
+          "podcast-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42",
+          "google-elections"
+        ]
+      },
+      {
+        "id": "T1059.001",
+        "name": "Command and Scripting Interpreter: PowerShell",
+        "tactic": "Execution",
+        "behaviour": "Ran PowerShell scripts in memory.",
+        "scope": "APT42",
+        "seenIn": [
+          "podcast-2024",
+          "family-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42",
+          "proofpoint-podcast"
+        ]
+      },
+      {
+        "id": "T1539",
+        "name": "Steal Web Session Cookie",
+        "tactic": "Credential Access",
+        "behaviour": "Took the cookies that keep you signed in.",
+        "scope": "APT42",
+        "seenIn": [
+          "family-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42",
+          "securityonline-tamecat"
+        ]
+      },
+      {
+        "id": "T1530",
+        "name": "Data from Cloud Storage",
+        "tactic": "Collection",
+        "behaviour": "Took files from Microsoft 365.",
+        "scope": "APT42",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42",
+          "mandiant-uncharmed"
+        ]
+      },
+      {
+        "id": "T1070.008",
+        "name": "Indicator Removal: Clear Mailbox Data",
+        "tactic": "Stealth",
+        "behaviour": "Deleted the emails that warn about a new sign-in.",
+        "scope": "APT42",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42"
+        ]
+      },
+      {
+        "id": "T1697",
+        "name": "Steal Application Specific Passwords",
+        "tactic": "Credential Access",
+        "behaviour": "Stole app passwords, which skip the second check.",
+        "scope": "APT42",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt42"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Use a passkey or a security key",
+      "description": "It works only on the real website. A false page gets nothing, however good it looks.",
+      "links": [
+        {
+          "label": "Stolen sign-ins",
+          "href": "/observer/?id=attack-adversary-in-the-middle-phishing-and-cookie-theft"
+        }
+      ],
+      "sourceIds": [
+        "checkpoint-professors",
+        "google-elections"
+      ]
+    },
+    {
+      "name": "Check the person, not the message",
+      "description": "Look up the phone number yourself, and call. A good expert won't mind.",
+      "links": [
+        {
+          "label": "Spearphishing",
+          "href": "/observer/?id=attack-spearphishing"
+        }
+      ],
+      "sourceIds": [
+        "securityonline-tamecat",
+        "proofpoint-podcast"
+      ]
+    },
+    {
+      "name": "Turn on Google's Advanced Protection",
+      "description": "It's free, and it's meant for journalists, activists and people in politics. Look now and then at which devices are signed in.",
+      "sourceIds": [
+        "google-elections",
+        "hrw-phishing"
+      ]
+    },
+    {
+      "name": "Protect private accounts as well",
+      "description": "The group starts there. Offer help to staff, and to their families too.",
+      "links": [
+        {
+          "label": "Cloud account takeover",
+          "href": "/observer/?id=attack-cloud-account-takeover"
+        }
+      ],
+      "sourceIds": [
+        "ynet-spearspecter",
+        "google-elections"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-apt42",
+      "publisher": "MITRE ATT&CK",
+      "title": "APT42, G1044",
+      "url": "https://attack.mitre.org/groups/G1044/",
+      "published": "2025-01-08",
+      "updated": "2026-09-22",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "mandiant-charms",
+      "publisher": "Mandiant",
+      "title": "APT42: crooked charms, cons and compromises",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt42-charms-cons-compromises",
+      "published": "2022-09-07",
+      "type": "research"
+    },
+    {
+      "id": "hrw-phishing",
+      "publisher": "Human Rights Watch",
+      "title": "Iran: state-backed hacking of activists, journalists, politicians",
+      "url": "https://www.hrw.org/news/2022/12/05/iran-state-backed-hacking-activists-journalists-politicians",
+      "published": "2022-12-05",
+      "type": "research"
+    },
+    {
+      "id": "proofpoint-mac",
+      "publisher": "Proofpoint",
+      "title": "Welcome to New York: exploring TA453's foray into LNKs and Mac malware",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/welcome-new-york-exploring-ta453s-foray-lnks-and-mac-malware",
+      "published": "2023-07-06",
+      "type": "research"
+    },
+    {
+      "id": "record-nuclear",
+      "publisher": "The Record",
+      "title": "Iran-based hackers targeting nuclear security experts through Mac, Windows malware",
+      "url": "https://therecord.media/iran-ta453-apt42-charming-kitten-espionage-nuclear-security-think-tanks",
+      "published": "2023-07-06",
+      "type": "news"
+    },
+    {
+      "id": "mandiant-uncharmed",
+      "publisher": "Mandiant",
+      "title": "Uncharmed: untangling Iran's APT42 operations",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+      "published": "2024-05-01",
+      "type": "research"
+    },
+    {
+      "id": "google-elections",
+      "publisher": "Google",
+      "title": "Iranian backed group steps up phishing campaigns against Israel, U.S.",
+      "url": "https://blog.google/threat-analysis-group/iranian-backed-group-steps-up-phishing-campaigns-against-israel-us/",
+      "published": "2024-08-14",
+      "type": "research"
+    },
+    {
+      "id": "securityweek-elections",
+      "publisher": "SecurityWeek",
+      "title": "US intelligence officials say Iran is to blame for hacks targeting Trump, Biden-Harris campaigns",
+      "url": "https://www.securityweek.com/us-intelligence-officials-say-iran-is-to-blame-for-hacks-targeting-trump-biden-harris-campaigns/",
+      "published": "2024-08-20",
+      "type": "news"
+    },
+    {
+      "id": "proofpoint-podcast",
+      "publisher": "Proofpoint",
+      "title": "Best laid plans: TA453 targets religious figure with fake podcast invite delivering new BlackSmith malware toolset",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/best-laid-plans-ta453-targets-religious-figure-fake-podcast-invite-delivering",
+      "published": "2024-08-20",
+      "type": "research"
+    },
+    {
+      "id": "checkpoint-professors",
+      "publisher": "Check Point",
+      "title": "Iranian Educated Manticore targets leading tech academics",
+      "url": "https://research.checkpoint.com/2025/iranian-educated-manticore-targets-leading-tech-academics/",
+      "published": "2025-06-25",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-spearspecter",
+      "publisher": "The Hacker News",
+      "title": "Iranian hackers launch 'SpearSpecter' spy operation on defense and government targets",
+      "url": "https://thehackernews.com/2025/11/iranian-hackers-launch-spearspecter-spy.html",
+      "published": "2025-11-14",
+      "type": "news"
+    },
+    {
+      "id": "ynet-spearspecter",
+      "publisher": "ynet",
+      "title": "New Iranian cyber campaign targets Israeli officials with deep social engineering",
+      "url": "https://www.ynetnews.com/tech-and-digital/article/rkltgcswbe",
+      "published": "2025-11-27",
+      "type": "news"
+    },
+    {
+      "id": "proofpoint-war",
+      "publisher": "Proofpoint",
+      "title": "Iran conflict drives heightened espionage activity against Middle East targets",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/iran-conflict-drives-heightened-espionage-activity-against-middle-east-targets",
+      "published": "2026-03-11",
+      "type": "research"
+    },
+    {
+      "id": "securityonline-tamecat",
+      "publisher": "SecurityOnline",
+      "title": "APT42 TAMECAT malware grows with AI-assisted phishing",
+      "url": "https://securityonline.info/apt42-tamecat-malware-ai-phishing/",
+      "published": "2026-07-27",
+      "type": "news"
+    }
+  ],
+  "url": "/threat-actors/apt42/",
+  "artifacts": {
+    "json": "/threat-actors/data/apt42.json",
+    "enterpriseNavigator": "/threat-actors/data/apt42-enterprise-navigator.json"
+  }
+}

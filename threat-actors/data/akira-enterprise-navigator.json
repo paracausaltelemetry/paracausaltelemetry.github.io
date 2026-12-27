@@ -1,0 +1,367 @@
+{
+  "name": "Akira: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Akira. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1133",
+      "color": "#09bac9",
+      "comment": "Came in by the VPN. Scope: Akira. Sources: MITRE ATT&CK, Arctic Wolf.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078",
+      "color": "#09bac9",
+      "comment": "Signed in with accounts that belonged to somebody else. Scope: Akira. Sources: MITRE ATT&CK, Arctic Wolf.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1110.001",
+      "color": "#dcbb50",
+      "comment": "Guessed a password. Scope: Akira. Sources: Weightmans, Tom's Hardware.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "medium"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1219",
+      "color": "#09bac9",
+      "comment": "Used AnyDesk to keep a way back in. Scope: Akira. Sources: MITRE ATT&CK, S-RM.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1021.001",
+      "color": "#09bac9",
+      "comment": "Used Remote Desktop to go from server to server. Scope: Akira. Sources: MITRE ATT&CK, S-RM.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1018",
+      "color": "#09bac9",
+      "comment": "Looked for every device on the network. Scope: Akira. Sources: MITRE ATT&CK, S-RM.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1482",
+      "color": "#09bac9",
+      "comment": "Looked up which networks trust each other. Scope: Akira. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1213.002",
+      "color": "#09bac9",
+      "comment": "Copied files from SharePoint. Scope: Akira. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1560.001",
+      "color": "#09bac9",
+      "comment": "Packed files with WinRAR. Scope: Akira. Sources: MITRE ATT&CK, The Record.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1567.002",
+      "color": "#09bac9",
+      "comment": "Copied files to storage in the cloud. Scope: Akira. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685",
+      "color": "#09bac9",
+      "comment": "Switched off security programs. Scope: Akira. Sources: MITRE ATT&CK, SecurityWeek.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1531",
+      "color": "#09bac9",
+      "comment": "Deleted administrators' accounts before locking files. Scope: Akira. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "color": "#09bac9",
+      "comment": "Locked files and asked for money. Scope: Akira. Sources: MITRE ATT&CK, Arctic Wolf.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Akira"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Akira"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1024/"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/knp-logistics-ransomware-insolvency-uk"
+    },
+    {
+      "label": "Security Affairs",
+      "url": "https://securityaffairs.com/158031/cyber-crime/tietoevry-akira-ransomware-attack.html"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/akira-ransomware-attacked-hundreds-millions"
+    },
+    {
+      "label": "S-RM",
+      "url": "https://www.s-rminform.com/latest-thinking/camera-off-akira-deploys-ransomware-via-webcam"
+    },
+    {
+      "label": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/cyber-security/158-year-old-company-forced-to-close-after-ransomware-attack-precipitated-by-a-single-guessed-password-700-jobs-lost-after-hackers-demand-unpayable-sum"
+    },
+    {
+      "label": "Weightmans",
+      "url": "https://www.weightmans.com/media-centre/news/how-ransomware-crippled-knp-logistics-group/"
+    },
+    {
+      "label": "Arctic Wolf",
+      "url": "https://arcticwolf.com/resources/blog/september-2025-update-ongoing-akira-ransomware-campaign/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/"
+    },
+    {
+      "label": "SOCRadar",
+      "url": "https://socradar.io/blog/operation-dystopia-akira-ransomware-takedown/"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

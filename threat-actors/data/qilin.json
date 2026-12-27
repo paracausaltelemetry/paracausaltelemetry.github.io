@@ -1,0 +1,1034 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-qilin",
+  "slug": "qilin",
+  "name": "Qilin",
+  "summary": "Qilin rents out ransomware, and its customers do the break-ins. One attack stopped blood tests at big hospitals in London. Another left Japan short of beer.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Criminals who rent out ransomware",
+  "primaryFocus": "Stealing and locking files for money, in any country except Russia's neighbours",
+  "knownFor": "Stopped London's blood tests",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Criminal",
+    "assessment": "They do it for money. They are probably Russian: they speak it, and they leave Russia's neighbours alone. No government has formally said who they are.",
+    "confidence": "medium",
+    "sourceIds": [
+      "cybelangel-qilin",
+      "bitdefender-korea"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2022",
+      "qualification": "First seen in the summer of 2022, under the name Agenda.",
+      "sourceIds": [
+        "cybelangel-qilin",
+        "moxfive-qilin"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "The gang itself",
+      "name": "Qilin",
+      "externalId": "",
+      "relationship": "canonical",
+      "description": "The name used on this page. The qilin is an animal from Chinese stories, but the gang isn't Chinese.",
+      "confidence": "high",
+      "sourceIds": [
+        "cybelangel-qilin",
+        "bitdefender-korea"
+      ]
+    },
+    {
+      "provider": "The gang itself",
+      "name": "Agenda",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Its first name, in 2022.",
+      "confidence": "high",
+      "sourceIds": [
+        "cybelangel-qilin",
+        "moxfive-qilin"
+      ]
+    },
+    {
+      "provider": "Palo Alto Networks",
+      "name": "Spikey Scorpius",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same gang.",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-paloalto"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Scattered Spider",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "A customer. Microsoft saw it use Qilin's ransomware in 2024.",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-octo"
+      ],
+      "page": "/threat-actors/scattered-spider/"
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Moonstone Sleet",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Another customer. These are hackers from North Korea, who used Qilin in a few attacks from February 2025.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityaffairs-moonstone",
+        "moxfive-qilin"
+      ]
+    },
+    {
+      "provider": "The gang itself",
+      "name": "The Gentlemen",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "A rival. It was started by a former customer, after a fight over money.",
+      "confidence": "medium",
+      "sourceIds": [
+        "checkpoint-gentlemen",
+        "comparitech-gentlemen"
+      ],
+      "page": "/threat-actors/the-gentlemen/"
+    }
+  ],
+  "assessment": [
+    {
+      "text": "Qilin said that it attacked the lab in London, and published the files. The NHS and the lab have confirmed what happened.",
+      "confidence": "high",
+      "sourceIds": [
+        "record-nhs",
+        "computerweekly-synnovis"
+      ]
+    },
+    {
+      "text": "Qilin says that it attacked the brewer Asahi. Asahi hasn't named anybody.",
+      "confidence": "medium",
+      "sourceIds": [
+        "techrepublic-asahi",
+        "securityweek-asahi"
+      ]
+    },
+    {
+      "text": "Qilin's name was on the attack on an Israeli hospital, but Israel says that Iran was behind it.",
+      "confidence": "medium",
+      "sourceIds": [
+        "iranintl-shamir",
+        "ynet-shamir"
+      ]
+    },
+    {
+      "text": "Bitdefender thinks that North Koreans may have been behind the attack on Korean fund managers. That isn't proven.",
+      "confidence": "low",
+      "sourceIds": [
+        "bitdefender-korea"
+      ]
+    },
+    {
+      "text": "About 1,500 victims are on the gang's website. That is its own count, and the victims haven't all confirmed it.",
+      "confidence": "medium",
+      "sourceIds": [
+        "moxfive-qilin"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "United States",
+        "sourceIds": [
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "name": "United Kingdom and Western Europe",
+        "sourceIds": [
+          "record-nhs",
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "name": "Japan and South Korea",
+        "sourceIds": [
+          "securityweek-asahi",
+          "bitdefender-korea"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Factories",
+        "sourceIds": [
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "name": "Hospitals and labs",
+        "sourceIds": [
+          "record-nhs",
+          "iranintl-shamir"
+        ]
+      },
+      {
+        "name": "Fund managers",
+        "sourceIds": [
+          "bitdefender-korea"
+        ]
+      },
+      {
+        "name": "Public bodies and politics",
+        "sourceIds": [
+          "record-linke",
+          "arcticwolf-qilin"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "VPNs and firewalls",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "hackernews-chrome"
+        ]
+      },
+      {
+        "name": "Windows networks",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "name": "VMware servers",
+        "sourceIds": [
+          "moxfive-qilin",
+          "hackernews-paloalto"
+        ]
+      },
+      {
+        "name": "Backups",
+        "sourceIds": [
+          "moxfive-qilin",
+          "hackernews-paloalto"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "synnovis-2024",
+      "name": "No blood tests in south-east London",
+      "short": "Blood tests",
+      "period": "June 2024",
+      "when": {
+        "from": "2024-06-03"
+      },
+      "scope": "Qilin says so itself",
+      "summary": "Synnovis tests blood for some of London's biggest hospitals. Without its computers nobody could match blood quickly. Hospitals used type O, which is safe for everybody, and it ran short.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "All of the lab's computer systems were hit."
+        },
+        "data": {
+          "state": "locked",
+          "text": "The system that matches blood was down. The gang also copied patients' data, and published 400 GB of it."
+        }
+      },
+      "outcome": "tubes",
+      "impact": "10,152 appointments and 1,710 operations were put off. One patient died, and a long wait for a blood test was one of several reasons.",
+      "confidence": "high",
+      "sourceIds": [
+        "infosecurity-nhs",
+        "record-nhs",
+        "computerweekly-synnovis",
+        "scmedia-blood",
+        "heise-synnovis"
+      ]
+    },
+    {
+      "id": "chrome-2024",
+      "name": "Everybody's browser passwords",
+      "short": "Chrome",
+      "period": "July 2024",
+      "when": {
+        "from": "2024-07-01"
+      },
+      "scope": "Qilin, says Sophos",
+      "summary": "Ransomware gangs lock files. This one also wanted the passwords that people at the company had saved in Google Chrome.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A VPN account with a password, and no second check.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They waited 18 days. Then they reached the server that tells every computer what to do."
+        },
+        "data": {
+          "state": "locked",
+          "text": "For three days, a script took the passwords in Chrome each time somebody signed in. Then the files were locked."
+        }
+      },
+      "outcome": "passwords",
+      "impact": "Anybody whose passwords were taken had to change them on every website they use, at work and at home.",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-chrome",
+        "infosecurity-chrome"
+      ]
+    },
+    {
+      "id": "korea-2025",
+      "name": "One supplier, dozens of fund managers",
+      "short": "Korean funds",
+      "period": "September 2025",
+      "when": {
+        "from": "2025-09-14"
+      },
+      "scope": "Qilin. Perhaps with North Koreans, says Bitdefender",
+      "summary": "In one month South Korea went from a rare target to the second most common. Nearly all of the new victims looked after other people's investments, and they shared one IT company.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "An IT company that looked after all of them.",
+          "scene": "partner"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Not said."
+        },
+        "data": {
+          "state": "reached",
+          "text": "More than a million files."
+        }
+      },
+      "outcome": "bank",
+      "impact": "The gang named 28 victims. It wrote that this was a reason to take your money out of the Korean stock market.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bitdefender-korea"
+      ]
+    },
+    {
+      "id": "asahi-2025",
+      "name": "Japan runs short of beer",
+      "short": "Asahi beer",
+      "period": "September to November 2025",
+      "when": {
+        "from": "2025-09-29",
+        "to": "2025-11-27"
+      },
+      "scope": "Qilin says so. Asahi hasn't said who did it",
+      "summary": "Asahi makes Japan's best known beer. Its factories weren't broken, but nobody could take an order or send out a lorry.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Network equipment at one of its sites.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "From there they went on into the company's data centre."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Servers and some PCs were all locked at the same time. Details of about 1.9 million people may have been taken."
+        }
+      },
+      "outcome": "beer",
+      "impact": "Orders were written by hand, and drinks ran short across Japan. It took nearly two months to clean up.",
+      "confidence": "medium",
+      "sourceIds": [
+        "techrepublic-asahi",
+        "securityweek-asahi"
+      ]
+    },
+    {
+      "id": "shamir-2025",
+      "name": "A gang's name on a country's attack",
+      "short": "Shamir hospital",
+      "period": "2 October 2025",
+      "when": {
+        "from": "2025-10-02",
+        "to": "2025-10-22"
+      },
+      "scope": "Qilin's name. Iran, says Israel",
+      "summary": "On Yom Kippur, when Israel stands still, a big hospital near Tel Aviv was attacked. Qilin asked for $700,000. Three weeks later Israel said that it was really Iran.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said. Stolen passwords were used in other attacks that month.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "stopped",
+          "text": "It was found early, and contained."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Some emails and medical details leaked."
+        }
+      },
+      "outcome": "mask",
+      "impact": "Patients were still looked after. Check Point thinks that the attackers were Iranians who had joined Qilin as customers.",
+      "confidence": "medium",
+      "sourceIds": [
+        "iranintl-shamir",
+        "ynet-shamir",
+        "checkpoint-crime"
+      ]
+    },
+    {
+      "id": "die-linke-2026",
+      "name": "A political party is told to pay",
+      "short": "Die Linke",
+      "period": "March and April 2026",
+      "when": {
+        "from": "2026-03-26",
+        "to": "2026-04-06"
+      },
+      "scope": "Qilin says so. The party thought so too",
+      "summary": "Die Linke is a left-wing party in the German parliament. The gang put the party's name on its website, and said that it would publish what it had if nobody paid.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The party switched parts of its network off to limit the damage."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "The list of members wasn't touched, says the party. Files about its staff may have been."
+        }
+      },
+      "outcome": "lectern",
+      "impact": "The party went to the police. It didn't think it was chance that somebody had picked a democratic party.",
+      "confidence": "medium",
+      "sourceIds": [
+        "record-linke",
+        "cybelangel-qilin"
+      ]
+    },
+    {
+      "id": "firewall-2026",
+      "name": "In through the firewall",
+      "short": "Firewall flaw",
+      "period": "June 2026",
+      "when": {
+        "from": "2026-06-01",
+        "to": "2026-10-20"
+      },
+      "scope": "Qilin, says Arctic Wolf",
+      "summary": "A firewall is there to keep people out. A flaw in Palo Alto's let anybody make a VPN connection without the second check. A fix had been out since May.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Palo Alto firewalls that hadn't been fixed yet.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They took administrators' passwords and used them everywhere."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Some victims were robbed first. Others were just locked, as fast as possible."
+        }
+      },
+      "outcome": "virtual",
+      "impact": "Qilin wasn't the only gang to use it. In one attack, a server's disk was read from the outside, where no security program could see it.",
+      "confidence": "high",
+      "sourceIds": [
+        "arcticwolf-qilin",
+        "hackernews-paloalto"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They rent it out",
+      "description": "Qilin makes the ransomware and runs the website. The customers break in, and keep 80 to 85% of the money.",
+      "scope": "Qilin",
+      "confidence": "high",
+      "sourceIds": [
+        "moxfive-qilin",
+        "bitdefender-korea"
+      ]
+    },
+    {
+      "name": "They go for the backups",
+      "description": "Copies are deleted, and backup servers attacked, before anything is locked.",
+      "scope": "Qilin",
+      "confidence": "high",
+      "sourceIds": [
+        "moxfive-qilin",
+        "hackernews-paloalto"
+      ]
+    },
+    {
+      "name": "They publish what they took",
+      "description": "First on a hidden website. Since 2024 also on an ordinary one that anybody can open.",
+      "scope": "Qilin",
+      "confidence": "high",
+      "sourceIds": [
+        "moxfive-qilin",
+        "arcticwolf-qilin"
+      ]
+    },
+    {
+      "name": "They offer you a lawyer",
+      "description": "Customers have a button called Call Lawyer. It brings somebody into the talks who warns the victim about fines.",
+      "scope": "Qilin",
+      "confidence": "medium",
+      "sourceIds": [
+        "moxfive-qilin"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "Qilin ransomware",
+      "description": "Locks files on Windows and Linux, and whole servers that run on VMware.",
+      "scope": "Qilin",
+      "seenIn": [
+        "synnovis-2024",
+        "chrome-2024",
+        "firewall-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "moxfive-qilin",
+        "arcticwolf-qilin"
+      ]
+    },
+    {
+      "name": "PsExec",
+      "description": "A real tool from Microsoft. It starts a program on another computer.",
+      "scope": "A real product, misused",
+      "seenIn": [
+        "firewall-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "arcticwolf-qilin",
+        "moxfive-qilin"
+      ]
+    },
+    {
+      "name": "Remote support tools",
+      "description": "AnyDesk, ScreenConnect, LogMeIn and others, to come back later.",
+      "caveat": "Finding one doesn't mean Qilin. Many companies use them, and so do many criminals.",
+      "scope": "Real products, misused",
+      "seenIn": [
+        "firewall-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "arcticwolf-qilin",
+        "moxfive-qilin"
+      ]
+    },
+    {
+      "name": "Rclone and FileZilla",
+      "description": "Real programs that copy files. Most of what they took went to MEGA, a storage service.",
+      "scope": "Real products, misused",
+      "seenIn": [
+        "firewall-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "arcticwolf-qilin"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used a flaw in Palo Alto firewalls.",
+        "scope": "Qilin",
+        "seenIn": [
+          "firewall-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "hackernews-paloalto"
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "tactic": "Initial Access",
+        "behaviour": "Signed in to VPNs with other people's passwords.",
+        "scope": "Qilin",
+        "seenIn": [
+          "chrome-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "hackernews-chrome",
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "id": "T1199",
+        "name": "Trusted Relationship",
+        "tactic": "Initial Access",
+        "behaviour": "Came in through a company that its victims shared.",
+        "scope": "Qilin",
+        "seenIn": [
+          "korea-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bitdefender-korea"
+        ]
+      },
+      {
+        "id": "T1484.001",
+        "name": "Domain or Tenant Policy Modification: Group Policy Modification",
+        "tactic": "Defense Impairment",
+        "behaviour": "Changed the rules that every computer follows when somebody signs in.",
+        "scope": "Qilin",
+        "seenIn": [
+          "chrome-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "hackernews-chrome"
+        ]
+      },
+      {
+        "id": "T1555.003",
+        "name": "Credentials from Password Stores: Credentials from Web Browsers",
+        "tactic": "Credential Access",
+        "behaviour": "Took the passwords saved in Chrome.",
+        "scope": "Qilin",
+        "seenIn": [
+          "chrome-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "hackernews-chrome",
+          "infosecurity-chrome"
+        ]
+      },
+      {
+        "id": "T1003.001",
+        "name": "OS Credential Dumping: LSASS Memory",
+        "tactic": "Credential Access",
+        "behaviour": "Took passwords out of a computer's memory.",
+        "scope": "Qilin",
+        "seenIn": [
+          "firewall-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "id": "T1003.003",
+        "name": "OS Credential Dumping: NTDS",
+        "tactic": "Credential Access",
+        "behaviour": "Copied the file that holds every password on the network.",
+        "scope": "Qilin",
+        "seenIn": [
+          "firewall-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "hackernews-paloalto"
+        ]
+      },
+      {
+        "id": "T1021.002",
+        "name": "Remote Services: SMB/Windows Admin Shares",
+        "tactic": "Lateral Movement",
+        "behaviour": "Went from computer to computer over Windows file sharing.",
+        "scope": "Qilin",
+        "seenIn": [
+          "firewall-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "hackernews-paloalto"
+        ]
+      },
+      {
+        "id": "T1021.001",
+        "name": "Remote Services: Remote Desktop Protocol",
+        "tactic": "Lateral Movement",
+        "behaviour": "Used Remote Desktop to reach backup and file servers.",
+        "scope": "Qilin",
+        "seenIn": [
+          "firewall-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "id": "T1685",
+        "name": "Disable or Modify Tools",
+        "tactic": "Defense Impairment",
+        "behaviour": "Switched off security programs.",
+        "scope": "Qilin",
+        "confidence": "high",
+        "sourceIds": [
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "id": "T1685.005",
+        "name": "Disable or Modify Tools: Clear Windows Event Logs",
+        "tactic": "Defense Impairment",
+        "behaviour": "Cleared the Windows logs before locking anything.",
+        "scope": "Qilin",
+        "seenIn": [
+          "firewall-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "id": "T1567.002",
+        "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+        "tactic": "Exfiltration",
+        "behaviour": "Copied files to storage in the cloud.",
+        "scope": "Qilin",
+        "seenIn": [
+          "firewall-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "arcticwolf-qilin",
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "id": "T1490",
+        "name": "Inhibit System Recovery",
+        "tactic": "Impact",
+        "behaviour": "Deleted the copies that Windows keeps of old files.",
+        "scope": "Qilin",
+        "confidence": "high",
+        "sourceIds": [
+          "moxfive-qilin"
+        ]
+      },
+      {
+        "id": "T1486",
+        "name": "Data Encrypted for Impact",
+        "tactic": "Impact",
+        "behaviour": "Locked files and asked for money.",
+        "scope": "Qilin",
+        "seenIn": [
+          "chrome-2024",
+          "asahi-2025",
+          "firewall-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "hackernews-chrome",
+          "securityweek-asahi",
+          "arcticwolf-qilin"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Put a second check on every VPN account",
+      "description": "And install fixes for the VPN itself in days, not weeks. Most of these attacks start there.",
+      "links": [
+        {
+          "label": "VPN account abuse",
+          "href": "/observer/?id=attack-vpn-account-abuse"
+        },
+        {
+          "label": "Event 4624",
+          "href": "/observer/?id=evt-4624"
+        }
+      ],
+      "sourceIds": [
+        "moxfive-qilin",
+        "hackernews-chrome",
+        "arcticwolf-qilin"
+      ]
+    },
+    {
+      "name": "Don't save work passwords in the browser",
+      "description": "Use a password manager. And find out fast when somebody changes a policy for the whole network.",
+      "links": [
+        {
+          "label": "Browser theft",
+          "href": "/observer/?id=attack-browser-credential-and-session-theft"
+        },
+        {
+          "label": "Group Policy abuse",
+          "href": "/observer/?id=attack-group-policy-abuse"
+        },
+        {
+          "label": "Event 5136",
+          "href": "/observer/?id=evt-5136"
+        }
+      ],
+      "sourceIds": [
+        "hackernews-chrome",
+        "infosecurity-chrome"
+      ]
+    },
+    {
+      "name": "Keep a backup that nobody can reach from the network",
+      "description": "Try it out. If the same administrator can delete it, it isn't a backup.",
+      "links": [
+        {
+          "label": "Ransomware",
+          "href": "/observer/?id=attack-ransomware"
+        },
+        {
+          "label": "Inhibit system recovery",
+          "href": "/observer/?id=attack-inhibit-system-recovery"
+        }
+      ],
+      "sourceIds": [
+        "moxfive-qilin"
+      ]
+    },
+    {
+      "name": "Ask who else has your keys",
+      "description": "Know which suppliers can sign in to your network, and what they can reach. Switch it off when they aren't working.",
+      "links": [
+        {
+          "label": "Supply-chain compromise",
+          "href": "/observer/?id=attack-supply-chain-compromise"
+        }
+      ],
+      "sourceIds": [
+        "bitdefender-korea"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "scmedia-blood",
+      "publisher": "SC Media",
+      "title": "Qilin ransomware attack prompts blood shortage at London hospitals",
+      "url": "https://www.scworld.com/brief/qilin-ransomware-attack-prompts-blood-shortage-at-london-hospitals",
+      "published": "2024-06-11",
+      "type": "news"
+    },
+    {
+      "id": "heise-synnovis",
+      "publisher": "heise",
+      "title": "Cyberattack on London laboratory service provider: clinics need blood donations",
+      "url": "https://www.heise.de/en/news/Cyberattack-on-London-laboratory-service-provider-clinics-need-blood-donations-9759776.html",
+      "published": "2024-06-13",
+      "type": "news"
+    },
+    {
+      "id": "hackernews-octo",
+      "publisher": "The Hacker News",
+      "title": "Scattered Spider adopts RansomHub and Qilin ransomware for cyber attacks",
+      "url": "https://thehackernews.com/2024/07/scattered-spider-adopts-ransomhub-and.html",
+      "published": "2024-07-17",
+      "type": "news"
+    },
+    {
+      "id": "hackernews-chrome",
+      "publisher": "The Hacker News",
+      "title": "New Qilin ransomware attack uses VPN credentials, steals Chrome data",
+      "url": "https://thehackernews.com/2024/08/new-qilin-ransomware-attack-uses-vpn.html",
+      "published": "2024-08-23",
+      "type": "news"
+    },
+    {
+      "id": "infosecurity-chrome",
+      "publisher": "Infosecurity Magazine",
+      "title": "Qilin caught red-handed stealing credentials in Google Chrome",
+      "url": "https://www.infosecurity-magazine.com/news/qilin-steal-credentials-google/",
+      "published": "2024-08-23",
+      "type": "news"
+    },
+    {
+      "id": "securityaffairs-moonstone",
+      "publisher": "Security Affairs",
+      "title": "North Korea-linked APT Moonstone used Qilin ransomware in limited attacks",
+      "url": "https://securityaffairs.com/175178/apt/north-korea-linked-apt-moonstone-used-qilin-ransomware.html",
+      "published": "2025-03-10",
+      "type": "news"
+    },
+    {
+      "id": "record-nhs",
+      "publisher": "The Record",
+      "title": "Ransomware attack contributed to patient's death, says Britain's NHS",
+      "url": "https://therecord.media/ransomware-attack-contributed-patient-death-uk-nhs",
+      "published": "2025-06-25",
+      "type": "news"
+    },
+    {
+      "id": "infosecurity-nhs",
+      "publisher": "Infosecurity Magazine",
+      "title": "Patient death linked to NHS cyber-attack",
+      "url": "https://www.infosecurity-magazine.com/news/patient-death-linked-nhs-cyber/",
+      "published": "2025-06-26",
+      "type": "news"
+    },
+    {
+      "id": "iranintl-shamir",
+      "publisher": "Iran International",
+      "title": "Israel says Iran behind cyberattack on hospital",
+      "url": "https://www.iranintl.com/en/202510225961",
+      "published": "2025-10-22",
+      "type": "news"
+    },
+    {
+      "id": "ynet-shamir",
+      "publisher": "Ynet",
+      "title": "Iran behind cyberattack on Shamir Medical Center, Israeli officials confirm",
+      "url": "https://www.ynetnews.com/tech-and-digital/article/rki5j78cxe",
+      "published": "2025-10-22",
+      "type": "news"
+    },
+    {
+      "id": "computerweekly-synnovis",
+      "publisher": "Computer Weekly",
+      "title": "Synnovis to notify NHS of data breach after nearly 18 months",
+      "url": "https://www.computerweekly.com/news/366634454/Synnovis-to-notify-NHS-of-data-breach-after-nearly-18-months",
+      "published": "2025-11-12",
+      "type": "news"
+    },
+    {
+      "id": "bitdefender-korea",
+      "publisher": "Bitdefender",
+      "title": "The Korean Leaks: analyzing the hybrid geopolitical campaign targeting South Korean financial services with Qilin RaaS",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/korean-leaks-campaign-targets-south-korean-financial-services-qilin-ransomware",
+      "published": "2025-11-24",
+      "type": "research"
+    },
+    {
+      "id": "securityweek-asahi",
+      "publisher": "SecurityWeek",
+      "title": "Asahi data breach impacts 2 million individuals",
+      "url": "https://www.securityweek.com/asahi-data-breach-impacts-2-million-individuals/",
+      "published": "2025-11-27",
+      "type": "news"
+    },
+    {
+      "id": "techrepublic-asahi",
+      "publisher": "TechRepublic",
+      "title": "Asahi confirms cyberattack exposed data of 1.5M customers",
+      "url": "https://www.techrepublic.com/article/news-asahi-cyberattack-investigation/",
+      "published": "2025-11-28",
+      "type": "news"
+    },
+    {
+      "id": "checkpoint-crime",
+      "publisher": "Check Point",
+      "title": "Iranian MOIS actors and the cyber crime connection",
+      "url": "https://research.checkpoint.com/2026/iranian-mois-actors-the-cyber-crime-connection/",
+      "published": "2026-03-10",
+      "type": "research"
+    },
+    {
+      "id": "record-linke",
+      "publisher": "The Record",
+      "title": "Hackers threaten to leak data after cyberattack on German party Die Linke",
+      "url": "https://therecord.media/hackers-threaten-to-leak-german-political-party-data",
+      "published": "2026-04-06",
+      "type": "news"
+    },
+    {
+      "id": "checkpoint-gentlemen",
+      "publisher": "Check Point",
+      "title": "When the ransomware gang gets hacked: what The Gentlemen leak reveals about modern ransomware risk",
+      "url": "https://blog.checkpoint.com/research/when-the-ransomware-gang-gets-hacked-what-the-gentlemen-leak-reveals-about-modern-ransomware-risk/",
+      "published": "2026-05-13",
+      "type": "research"
+    },
+    {
+      "id": "moxfive-qilin",
+      "publisher": "MOXFIVE",
+      "title": "Qilin ransomware 2026: TTPs, victims and defense guide",
+      "url": "https://www.moxfive.com/blog/qilin-ransomware-2026-ttps-victims-and-defense-guide",
+      "published": "2026-06-03",
+      "type": "research"
+    },
+    {
+      "id": "arcticwolf-qilin",
+      "publisher": "Arctic Wolf",
+      "title": "Cookie crumbles: how exploitation of CVE-2026-0257 leads to Qilin ransomware",
+      "url": "https://arcticwolf.com/resources/blog/exploitation-of-cve-2026-0257-leads-to-qilin-ransomware/",
+      "published": "2026-07-20",
+      "type": "research"
+    },
+    {
+      "id": "cybelangel-qilin",
+      "publisher": "CybelAngel",
+      "title": "Qilin ransomware: attack methods and 2026 status",
+      "url": "https://cybelangel.com/blog/qilin-ransomware-tactics-attack/",
+      "published": "2026-08-12",
+      "updated": "2026-09-29",
+      "type": "threat-profile"
+    },
+    {
+      "id": "comparitech-gentlemen",
+      "publisher": "Comparitech",
+      "title": "The Gentlemen ransomware: stats on attacks, ransoms and data breaches",
+      "url": "https://www.comparitech.com/news/the-gentlemen-ransomware-stats-on-attacks-ransoms-data-breaches/",
+      "published": "2026-08-18",
+      "updated": "2026-08-20",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-paloalto",
+      "publisher": "The Hacker News",
+      "title": "Qilin and INC ransomware groups exploit Palo Alto Networks flaw to bypass MFA",
+      "url": "https://thehackernews.com/2026/10/qilin-and-inc-ransomware-groups-exploit.html",
+      "published": "2026-10-20",
+      "type": "news"
+    }
+  ],
+  "url": "/threat-actors/qilin/",
+  "artifacts": {
+    "json": "/threat-actors/data/qilin.json",
+    "enterpriseNavigator": "/threat-actors/data/qilin-enterprise-navigator.json"
+  }
+}

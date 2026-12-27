@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-volt-typhoon",
+  "slug": "volt-typhoon",
+  "name": "Volt Typhoon",
+  "summary": "Volt Typhoon gets into American power, water, transport and phone networks, then stays quiet, sometimes for years. The US says it is waiting there, ready to cause trouble if a crisis breaks out.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Chinese state hackers",
+  "primaryFocus": "Getting into US critical infrastructure and staying there",
+  "knownFor": "Waits inside US power and water",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "China",
+    "assessment": "Microsoft, the US and its allies all say the Chinese state is behind it. China denies it. The Wall Street Journal reported that Chinese officials hinted at it in a private meeting in Geneva in December 2024.",
+    "confidence": "high",
+    "sourceIds": [
+      "microsoft-2023",
+      "bleeping-five-years",
+      "record-littleton",
+      "securityweek-geneva"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2021",
+      "qualification": "Microsoft has seen it since the middle of 2021. In February 2024 the US said it had been in some networks for at least five years.",
+      "sourceIds": [
+        "microsoft-2023",
+        "bleeping-five-years"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "Microsoft",
+      "name": "Volt Typhoon",
+      "externalId": "G1017",
+      "relationship": "canonical",
+      "description": "The name used on this page, by MITRE as well. Microsoft's first name for it was DEV-0391.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-2023",
+        "mitre-volt"
+      ]
+    },
+    {
+      "provider": "Secureworks",
+      "name": "Bronze Silhouette",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-volt",
+        "lumen-kv"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Vanguard Panda",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-volt",
+        "crowdstrike-2023"
+      ]
+    },
+    {
+      "provider": "Palo Alto Networks",
+      "name": "Insidious Taurus",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-volt",
+        "unit42-2024"
+      ]
+    },
+    {
+      "provider": "Google",
+      "name": "UNC3236",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-volt",
+        "google-2024"
+      ]
+    },
+    {
+      "provider": "Dragos",
+      "name": "VOLTZITE",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "The part Dragos sees in industrial networks. MITRE treats it as the same group. Dragos says the two overlap.",
+      "confidence": "high",
+      "sourceIds": [
+        "dragos-voltzite",
+        "mitre-volt"
+      ]
+    },
+    {
+      "provider": "Cisco Talos",
+      "name": "UAT-11473",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Broke into Cisco SD-WAN controllers and left malware called KeyDrift. It used much of the same network of hacked devices, but Talos doesn't say it is the same group.",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-silent-train",
+        "helpnet-silent-train"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "The US and its allies are highly confident that the aim is disruption, not spying. The places it chooses hold few secrets, but a lot of people depend on them.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-five-years"
+      ]
+    },
+    {
+      "text": "None of the reports listed here says that Volt Typhoon has switched anything off or broken anything.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityweek-littleton",
+        "dragos-2026"
+      ]
+    },
+    {
+      "text": "The pipeline event is told by Dragos alone, about VOLTZITE. Dragos never says which country is behind a group.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-2026",
+        "dragos-voltzite"
+      ]
+    },
+    {
+      "text": "Dragos also tracks SYLVANITE, which it says breaks in first and then hands the way in over to VOLTZITE.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-2026"
+      ]
+    },
+    {
+      "text": "Silent Train is described by one company, Lumen. Cisco saw the same flaw used from much of the same network, and stopped short of naming Volt Typhoon.",
+      "confidence": "medium",
+      "sourceIds": [
+        "cyberscoop-silent-train",
+        "securityweek-silent-train"
+      ]
+    },
+    {
+      "text": "Nobody knows how many places it is in. Lumen says that even what it can see is not a full count.",
+      "confidence": "high",
+      "sourceIds": [
+        "record-littleton",
+        "cyberscoop-silent-train"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "United States",
+        "sourceIds": [
+          "microsoft-2023",
+          "bleeping-five-years"
+        ]
+      },
+      {
+        "name": "Guam",
+        "sourceIds": [
+          "microsoft-2023"
+        ]
+      },
+      {
+        "name": "parts of Africa and South East Asia",
+        "sourceIds": [
+          "dragos-voltzite"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Phone and internet companies",
+        "sourceIds": [
+          "microsoft-2023",
+          "bleeping-versa"
+        ]
+      },
+      {
+        "name": "Power, water and pipelines",
+        "sourceIds": [
+          "bleeping-five-years",
+          "dragos-2026"
+        ]
+      },
+      {
+        "name": "Transport and shipping",
+        "sourceIds": [
+          "microsoft-2023",
+          "bleeping-five-years"
+        ]
+      },
+      {
+        "name": "Government and defence",
+        "sourceIds": [
+          "microsoft-2023",
+          "helpnet-silent-train"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Security boxes at the edge of a network, such as Fortinet's",
+        "sourceIds": [
+          "microsoft-2023"
+        ]
+      },
+      {
+        "name": "Old small office routers",
+        "sourceIds": [
+          "lumen-kv",
+          "bleeping-fbi-routers"
+        ]
+      },
+      {
+        "name": "Programs that run a whole network, such as Versa Director and Cisco Catalyst SD-WAN",
+        "sourceIds": [
+          "bleeping-versa",
+          "helpnet-silent-train"
+        ]
+      },
+      {
+        "name": "Sierra Wireless AirLink mobile data boxes",
+        "sourceIds": [
+          "dragos-2026"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "guam-2021",
+      "name": "Found in Guam",
+      "short": "Guam",
+      "period": "Mid-2021 to May 2023",
+      "when": {
+        "from": "2021-06-01",
+        "to": "2023-05-24"
+      },
+      "scope": "Volt Typhoon, says Microsoft",
+      "summary": "Guam is a US island in the western Pacific. Microsoft found the group inside its critical infrastructure, and in the same kinds of places on the mainland.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Fortinet security boxes that face the internet. Microsoft couldn't say how they were opened.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They took the account the box used, signed in with it, and tried to copy everybody's scrambled passwords."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "island",
+      "impact": "Nothing was broken. Microsoft thought, with moderate confidence, that they were getting ready to cut communications between the US and Asia in a future crisis.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-2023"
+      ]
+    },
+    {
+      "id": "kv-botnet-2022",
+      "name": "Hiding behind old routers",
+      "short": "Old routers",
+      "period": "July 2022 to January 2024",
+      "when": {
+        "from": "2022-07-01",
+        "to": "2024-01-31"
+      },
+      "scope": "Volt Typhoon, say the US and Lumen",
+      "summary": "The group sent its traffic through hundreds of small routers in American homes and offices, so that it looked local. A US court let the FBI clean them.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Routers too old to get updates, most of them made by Cisco and Netgear.",
+          "scene": "router"
+        },
+        "office": {
+          "state": "none",
+          "text": "The routers were a place to hide, not the target."
+        },
+        "control": {
+          "state": "none",
+          "text": "Not the target."
+        }
+      },
+      "outcome": "routers",
+      "impact": "The FBI deleted the malware in December 2023. Within days the group went after 2,100 Netgear boxes to win them back. By November 2024 it was building again.",
+      "confidence": "high",
+      "sourceIds": [
+        "lumen-kv",
+        "lumen-kv-comeback",
+        "bleeping-fbi-routers",
+        "securityscorecard-2024"
+      ]
+    },
+    {
+      "id": "littleton-2023",
+      "name": "Ten months inside a small town's power company",
+      "short": "Littleton",
+      "period": "February to November 2023",
+      "when": {
+        "from": "2023-02-01",
+        "to": "2023-11-20"
+      },
+      "scope": "Volt Typhoon, says Dragos, which was called in to help",
+      "summary": "Littleton, near Boston, runs its own electricity and water. One Friday in November the FBI rang to say that somebody had broken in.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A Fortinet firewall that had missed an important update.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They moved from computer to computer for more than 300 days."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported. They did take papers on how the equipment is run and where the lines go."
+        }
+      },
+      "outcome": "lit",
+      "impact": "The lights stayed on and no customer details were taken. The company changed its network, so that what they had learned was no use to them.",
+      "confidence": "high",
+      "sourceIds": [
+        "record-littleton",
+        "securityweek-littleton",
+        "securitybuzz-littleton"
+      ]
+    },
+    {
+      "id": "versa-2024",
+      "name": "One flaw that opened many networks",
+      "short": "Versa flaw",
+      "period": "June to August 2024",
+      "when": {
+        "from": "2024-06-12",
+        "to": "2024-08-27"
+      },
+      "scope": "Volt Typhoon, says Lumen",
+      "summary": "Internet providers use a program called Versa Director to run their customers' networks. The group used a flaw in it before there was a fix.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A management port that should not have been open to the internet. They then uploaded a program dressed up as a picture.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The program, VersaMem, waited for people to sign in and kept their passwords."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "passwords",
+      "impact": "Lumen knew of four victims in the US and one in India. The passwords were a way on into the networks of the companies' own customers.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-versa",
+        "securityweek-versa"
+      ]
+    },
+    {
+      "id": "pipelines-2025",
+      "name": "Learning what would stop a pipeline",
+      "short": "US pipelines",
+      "period": "2025, reported February 2026",
+      "when": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "scope": "VOLTZITE, says Dragos",
+      "summary": "Dragos found the group inside companies that move oil and gas across the US, and moved it up to its second stage: a group that could prepare an attack on equipment.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Small mobile data boxes that link remote sites. IT teams often don't know they are there.",
+          "scene": "exposed"
+        },
+        "office": {
+          "state": "none",
+          "text": "They went round it. The boxes connect straight to the equipment's side."
+        },
+        "control": {
+          "state": "reached",
+          "text": "They reached the engineers' computers, and copied settings and alarm records.",
+          "scene": "screens"
+        }
+      },
+      "outcome": "pipeline",
+      "impact": "Dragos reports no shutdown. It says the group was working out what would cause one.",
+      "confidence": "medium",
+      "sourceIds": [
+        "dragos-2026",
+        "dragos-oil-gas"
+      ]
+    },
+    {
+      "id": "silent-train-2026",
+      "name": "A network that is never there twice",
+      "short": "Silent Train",
+      "period": "Late 2025 to October 2026",
+      "when": {
+        "from": "2025-11-01",
+        "to": "2026-10-28"
+      },
+      "scope": "Volt Typhoon, says Lumen",
+      "summary": "Instead of keeping a network of routers, the group joins a few hacked devices into a chain for one job, then takes it apart. Lumen calls this Silent Train. One of its uses was an attack on Cisco's SD-WAN controller.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A flaw in the Cisco program that runs a company's whole network. They were using it before Cisco made it public in February 2026.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "From there they could reach most things without moving from computer to computer. In several cases they changed or wiped the records."
+        },
+        "control": {
+          "state": "none",
+          "text": "Nothing reported."
+        }
+      },
+      "outcome": "chain",
+      "impact": "Lumen has warned hundreds of victims since late 2023, from phone companies and defence firms to water and energy. A new chain took under two minutes to build.",
+      "confidence": "medium",
+      "sourceIds": [
+        "cyberscoop-silent-train",
+        "helpnet-silent-train",
+        "securityweek-silent-train"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They use what is already there",
+      "description": "They rarely bring malware. They sign in with real accounts and use the tools that come with Windows, so little looks wrong.",
+      "scope": "Volt Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-2023",
+        "ncsc-2024"
+      ]
+    },
+    {
+      "name": "They wait",
+      "description": "Months or years go by with nothing broken. US agencies found signs of them in some networks that went back at least five years.",
+      "scope": "Volt Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-five-years",
+        "record-littleton"
+      ]
+    },
+    {
+      "name": "They look like a neighbour",
+      "description": "They come in through hacked routers and cameras in the victim's own country, so checking where a sign-in came from finds nothing odd.",
+      "scope": "Volt Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-2023",
+        "helpnet-silent-train"
+      ]
+    },
+    {
+      "name": "They go for the program that runs the rest",
+      "description": "Lumen tied four unknown flaws to them, all in programs that manage a whole network or many computers at once.",
+      "scope": "Volt Typhoon",
+      "confidence": "medium",
+      "sourceIds": [
+        "securityweek-silent-train",
+        "helpnet-silent-train"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "Windows's own tools",
+      "description": "They use ntdsutil to copy the password database, netsh to pass traffic on, and PowerShell and wmic to run commands.",
+      "scope": "Volt Typhoon",
+      "seenIn": [
+        "guam-2021"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-2023",
+        "mitre-volt"
+      ]
+    },
+    {
+      "name": "KV-botnet",
+      "description": "The malware that turned old routers and cameras into stepping stones. It ran only in memory and deleted its own files.",
+      "scope": "Volt Typhoon",
+      "seenIn": [
+        "kv-botnet-2022"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "lumen-kv",
+        "bleeping-fbi-routers"
+      ]
+    },
+    {
+      "name": "VersaMem",
+      "description": "Written for Versa Director alone. It sits in memory and takes passwords as people sign in.",
+      "scope": "Volt Typhoon",
+      "seenIn": [
+        "versa-2024"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-versa",
+        "mitre-volt"
+      ]
+    },
+    {
+      "name": "Fast Reverse Proxy",
+      "description": "A free tool that opens a path back into a network. They used their own version of it, and only now and then.",
+      "scope": "Volt Typhoon",
+      "seenIn": [
+        "guam-2021",
+        "silent-train-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-2023",
+        "helpnet-silent-train"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used flaws in programs and boxes that face the internet.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "versa-2024",
+          "silent-train-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-versa",
+          "helpnet-silent-train"
+        ]
+      },
+      {
+        "id": "T1584.008",
+        "name": "Compromise Infrastructure: Network Devices",
+        "tactic": "Resource Development",
+        "behaviour": "Took over other people's routers and cameras to work from.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "kv-botnet-2022",
+          "silent-train-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "lumen-kv",
+          "helpnet-silent-train"
+        ]
+      },
+      {
+        "id": "T1090.003",
+        "name": "Proxy: Multi-hop Proxy",
+        "tactic": "Command and Control",
+        "behaviour": "Passed through other people's devices, as many as six in a row, to reach the victim.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "kv-botnet-2022",
+          "silent-train-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "helpnet-silent-train",
+          "mitre-volt"
+        ]
+      },
+      {
+        "id": "T1078.002",
+        "name": "Valid Accounts: Domain Accounts",
+        "tactic": "Initial Access / Persistence",
+        "behaviour": "Signed in with real accounts, like anybody else.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "guam-2021"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-2023"
+        ]
+      },
+      {
+        "id": "T1003.001",
+        "name": "OS Credential Dumping: LSASS Memory",
+        "tactic": "Credential Access",
+        "behaviour": "Tried to read passwords from the memory of a running computer.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "guam-2021"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-2023"
+        ]
+      },
+      {
+        "id": "T1003.003",
+        "name": "OS Credential Dumping: NTDS",
+        "tactic": "Credential Access",
+        "behaviour": "Made a copy of the database that holds everybody's scrambled passwords.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "guam-2021"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-2023",
+          "mitre-volt"
+        ]
+      },
+      {
+        "id": "T1090.001",
+        "name": "Proxy: Internal Proxy",
+        "tactic": "Command and Control",
+        "behaviour": "Set up a Windows computer to pass traffic on, with a tool Windows already has.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "guam-2021"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-2023"
+        ]
+      },
+      {
+        "id": "T1560.001",
+        "name": "Archive Collected Data: Archive via Utility",
+        "tactic": "Collection",
+        "behaviour": "Packed what they had found into archives with a password.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "guam-2021"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-2023"
+        ]
+      },
+      {
+        "id": "T1505.003",
+        "name": "Server Software Component: Web Shell",
+        "tactic": "Persistence",
+        "behaviour": "Left a program on the server that let them back in and stole passwords.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "versa-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-versa",
+          "mitre-volt"
+        ]
+      },
+      {
+        "id": "T1685.005",
+        "name": "Disable or Modify Tools: Clear Windows Event Logs",
+        "tactic": "Defense Impairment",
+        "behaviour": "Cleared chosen records to hide what they had done.",
+        "scope": "Volt Typhoon",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-volt"
+        ]
+      }
+    ],
+    "ics": [
+      {
+        "id": "T0883",
+        "name": "Internet Accessible Device",
+        "tactic": "Initial Access",
+        "behaviour": "Got in through mobile data boxes at remote sites.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "pipelines-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "dragos-2026"
+        ]
+      },
+      {
+        "id": "T0882",
+        "name": "Theft of Operational Information",
+        "tactic": "Impact",
+        "behaviour": "Copied operating papers, grid layouts, settings and alarm records.",
+        "scope": "Volt Typhoon",
+        "seenIn": [
+          "littleton-2023",
+          "pipelines-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "record-littleton",
+          "dragos-2026"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or hashes are listed. The group builds a new chain of other people's devices for each job, so a list would be out of date within hours.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Replace what no longer gets updates",
+      "description": "Most of the hacked routers were too old to be fixed. Swap them, and keep management pages and ports off the internet.",
+      "links": [
+        {
+          "label": "VPN account abuse",
+          "href": "/observer/?id=attack-vpn-account-abuse"
+        },
+        {
+          "label": "Web shell",
+          "href": "/observer/?id=attack-web-shell"
+        }
+      ],
+      "sourceIds": [
+        "bleeping-fbi-routers",
+        "bleeping-versa"
+      ]
+    },
+    {
+      "name": "Learn what normal looks like",
+      "description": "Real tools and real accounts give them away only when they do something unusual, such as making a copy of the password database.",
+      "links": [
+        {
+          "label": "Living off the land",
+          "href": "/observer/?id=attack-living-off-the-land-binaries"
+        },
+        {
+          "label": "NTDS.dit theft",
+          "href": "/observer/?id=attack-ntdsdit-theft"
+        },
+        {
+          "label": "4688",
+          "href": "/observer/?id=evt-4688"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-2023",
+        "ncsc-2024"
+      ]
+    },
+    {
+      "name": "Keep your records somewhere else",
+      "description": "They clear logs on the machines they use. A copy on another system is out of their reach.",
+      "links": [
+        {
+          "label": "1102",
+          "href": "/observer/?id=evt-1102"
+        }
+      ],
+      "sourceIds": [
+        "mitre-volt",
+        "helpnet-silent-train"
+      ]
+    },
+    {
+      "name": "Find every mobile data box",
+      "description": "Know which remote sites have one, and make its connection end somewhere that is watched, not in the equipment's own network.",
+      "sourceIds": [
+        "dragos-oil-gas"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "microsoft-2023",
+      "publisher": "Microsoft",
+      "title": "Volt Typhoon targets US critical infrastructure with living-off-the-land techniques",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/",
+      "published": "2023-05-24",
+      "type": "research"
+    },
+    {
+      "id": "mitre-volt",
+      "publisher": "MITRE ATT&CK",
+      "title": "Volt Typhoon, G1017",
+      "url": "https://attack.mitre.org/groups/G1017/",
+      "published": "2023-07-27",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "bleeping-five-years",
+      "publisher": "BleepingComputer",
+      "title": "Chinese hackers hid in US infrastructure network for 5 years",
+      "url": "https://www.bleepingcomputer.com/news/security/chinese-hackers-hid-in-us-infrastructure-network-for-5-years/",
+      "published": "2024-02-07",
+      "type": "news"
+    },
+    {
+      "id": "ncsc-2024",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "Warning about state-sponsored attackers hiding on critical infrastructure networks",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-and-partners-issue-warning-about-state-sponsored-cyber-attackers-hiding-on-critical-infrastructure-networks",
+      "published": "2024-02-07",
+      "type": "government"
+    },
+    {
+      "id": "lumen-kv",
+      "publisher": "Lumen",
+      "title": "Routers roasting on an open firewall: the KV-botnet investigation",
+      "url": "https://www.lumen.com/blog/en-us/kv-botnet-investigation",
+      "published": "2023-12-13",
+      "type": "research"
+    },
+    {
+      "id": "lumen-kv-comeback",
+      "publisher": "Lumen",
+      "title": "KV-botnet: don't call it a comeback",
+      "url": "https://www.lumen.com/blog/en-us/kv-botnet-dont-call-comeback",
+      "published": "2024-02-07",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-fbi-routers",
+      "publisher": "BleepingComputer",
+      "title": "FBI disrupts Chinese botnet by wiping malware from infected routers",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-disrupts-chinese-botnet-by-wiping-malware-from-infected-routers/",
+      "published": "2024-01-31",
+      "type": "news"
+    },
+    {
+      "id": "securityscorecard-2024",
+      "publisher": "SecurityScorecard",
+      "title": "The botnet is back",
+      "url": "https://securityscorecard.com/blog/botnet-is-back-ssc-strike-team-uncovers-a-renewed-cyber-threat/",
+      "published": "2024-11-12",
+      "updated": "2026-03-30",
+      "type": "research"
+    },
+    {
+      "id": "record-littleton",
+      "publisher": "The Record",
+      "title": "Volt Typhoon hackers were in a Massachusetts utility's systems for 10 months",
+      "url": "https://therecord.media/volt-typhoon-hackers-utility-months",
+      "published": "2025-03-12",
+      "type": "news"
+    },
+    {
+      "id": "securityweek-littleton",
+      "publisher": "SecurityWeek",
+      "title": "Volt Typhoon hackers dwelled in US electric grid for 300 days",
+      "url": "https://www.securityweek.com/chinas-volt-typhoon-hackers-dwelled-in-us-electric-grid-for-300-days/",
+      "published": "2025-03-12",
+      "type": "news"
+    },
+    {
+      "id": "securitybuzz-littleton",
+      "publisher": "Security Buzz",
+      "title": "How Volt Typhoon infiltrated a small US power grid",
+      "url": "https://securitybuzz.com/cybersecurity-news/how-volt-typhoon-infiltrated-a-small-us-power-grid/",
+      "published": "2025-03-25",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-versa",
+      "publisher": "BleepingComputer",
+      "title": "Volt Typhoon hackers exploited Versa zero-day to breach ISPs, MSPs",
+      "url": "https://www.bleepingcomputer.com/news/security/chinese-volt-typhoon-hackers-exploited-versa-zero-day-to-breach-isps-msps/",
+      "published": "2024-08-27",
+      "type": "news"
+    },
+    {
+      "id": "securityweek-versa",
+      "publisher": "SecurityWeek",
+      "title": "Volt Typhoon caught exploiting Versa Networks SD-WAN zero-day",
+      "url": "https://www.securityweek.com/chinese-apt-volt-typhoon-caught-exploiting-versa-networks-sd-wan-zero-day/",
+      "published": "2024-08-26",
+      "type": "news"
+    },
+    {
+      "id": "crowdstrike-2023",
+      "publisher": "CrowdStrike",
+      "title": "Falcon Complete thwarts novel VANGUARD PANDA tradecraft",
+      "url": "https://www.crowdstrike.com/en-us/blog/falcon-complete-thwarts-vanguard-panda-tradecraft/",
+      "published": "2023-06-22",
+      "type": "research"
+    },
+    {
+      "id": "unit42-2024",
+      "publisher": "Palo Alto Networks Unit 42",
+      "title": "Attacks on critical infrastructure attributed to Insidious Taurus",
+      "url": "https://unit42.paloaltonetworks.com/volt-typhoon-threat-brief/",
+      "published": "2024-02-14",
+      "updated": "2024-06-07",
+      "type": "research"
+    },
+    {
+      "id": "google-2024",
+      "publisher": "Google",
+      "title": "Ivanti Connect Secure VPN post-exploitation lateral movement case studies",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/ivanti-post-exploitation-lateral-movement",
+      "published": "2024-04-04",
+      "type": "research"
+    },
+    {
+      "id": "securityweek-geneva",
+      "publisher": "SecurityWeek",
+      "title": "China admitted to Volt Typhoon cyberattacks on US critical infrastructure: report",
+      "url": "https://www.securityweek.com/china-admitted-to-us-that-it-conducted-volt-typhoon-attacks-report/",
+      "published": "2025-04-11",
+      "type": "news"
+    },
+    {
+      "id": "dragos-voltzite",
+      "publisher": "Dragos",
+      "title": "VOLTZITE threat group",
+      "url": "https://www.dragos.com/threat/voltzite",
+      "published": "2025-09-04",
+      "updated": "2026-10-30",
+      "type": "threat-profile"
+    },
+    {
+      "id": "dragos-2026",
+      "publisher": "Dragos",
+      "title": "Adversaries increase real-world impact, map control loops across industrial infrastructure",
+      "url": "https://www.dragos.com/resources/press-release/dragos-2026-year-in-review-new-ot-threats-ransomware",
+      "published": "2026-02-17",
+      "updated": "2026-11-05",
+      "type": "annual-report"
+    },
+    {
+      "id": "dragos-oil-gas",
+      "publisher": "Dragos",
+      "title": "Securing oil and gas OT operations in 2026",
+      "url": "https://www.dragos.com/blog/oil-gas-cybersecurity-threats-2026",
+      "published": "2026-04-16",
+      "updated": "2026-11-05",
+      "type": "research"
+    },
+    {
+      "id": "cyberscoop-silent-train",
+      "publisher": "CyberScoop",
+      "title": "Researchers uncover Volt Typhoon's covert, ephemeral network",
+      "url": "https://cyberscoop.com/volt-typhoon-silent-train-covert-ephemeral-network-black-lotus-labs/",
+      "published": "2026-10-28",
+      "type": "news"
+    },
+    {
+      "id": "helpnet-silent-train",
+      "publisher": "Help Net Security",
+      "title": "Volt Typhoon targeted enterprise control planes via ever-changing Silent Train relay network",
+      "url": "https://www.helpnetsecurity.com/2026/10/29/volt-typhoon-silent-train-relay-network/",
+      "published": "2026-10-29",
+      "type": "news"
+    },
+    {
+      "id": "securityweek-silent-train",
+      "publisher": "SecurityWeek",
+      "title": "Cisco SD-WAN zero-day exploitation tied to Volt Typhoon's Silent Train network",
+      "url": "https://www.securityweek.com/cisco-sd-wan-zero-day-exploitation-tied-to-volt-typhoons-silent-train-network/",
+      "published": "2026-10-29",
+      "type": "news"
+    }
+  ],
+  "url": "/threat-actors/volt-typhoon/",
+  "artifacts": {
+    "json": "/threat-actors/data/volt-typhoon.json",
+    "enterpriseNavigator": "/threat-actors/data/volt-typhoon-enterprise-navigator.json",
+    "icsNavigator": "/threat-actors/data/volt-typhoon-ics-navigator.json"
+  }
+}

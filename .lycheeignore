@@ -129,6 +129,8 @@ https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/securit
 # Threat actor sources (Dec 2026): live in a browser, refused to scripts (403), or to CI's link checker like the other justice.gov page.
 ^https://www\.darkreading\.com/ics-ot-security/iranian-threat-actors-us-critical-infrastructure-exposed-plcs$
 ^https://www\.justice\.gov/usao-wdpa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware$
+# Many links to one site, which answers 429 after a few in a row (Dec 2026).
+^https://www\.bleepingcomputer\.com/news/security/
 # Observer's event pages (Dec 2026): live in a browser, 403 to scripts.
 ^https://www\.splunk\.com/en_us/blog/security/detecting-cve-2020-1472-using-splunk-attack-range\.html$
 ^https://www\.splunk\.com/en_us/blog/security/breaking-the-chain-defending-against-certificate-services-abuse\.html$

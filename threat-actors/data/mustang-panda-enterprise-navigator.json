@@ -1,0 +1,351 @@
+{
+  "name": "Mustang Panda: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for Mustang Panda. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1566.002",
+      "color": "#09bac9",
+      "comment": "Sent links to files on cloud drives and on hijacked websites. Scope: Mustang Panda. Sources: Proofpoint, Arctic Wolf.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.001",
+      "color": "#09bac9",
+      "comment": "Sent zip files made for one person or office. Scope: Mustang Panda. Sources: MITRE ATT&CK, GBHackers.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1598.003",
+      "color": "#09bac9",
+      "comment": "Sent emails with an invisible picture, to see who opens them. Scope: Mustang Panda. Sources: Proofpoint, Proofpoint.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.002",
+      "color": "#09bac9",
+      "comment": "Relied on somebody opening a file that looked like a document. Scope: Mustang Panda. Sources: Palo Alto Networks Unit 42, Arctic Wolf.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1574.001",
+      "color": "#09bac9",
+      "comment": "Had a real, signed program load a hidden file beside it. Scope: Mustang Panda. Sources: MITRE ATT&CK, Google, Arctic Wolf.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1091",
+      "color": "#09bac9",
+      "comment": "Spread from computer to computer on USB sticks. Scope: Mustang Panda. Sources: MITRE ATT&CK, BleepingComputer, IBM X-Force.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1557",
+      "color": "#09bac9",
+      "comment": "Got between a browser and the network, and sent it to another page. Scope: Mustang Panda. Sources: Google, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1553.002",
+      "color": "#09bac9",
+      "comment": "Signed malware with a real certificate. Scope: Mustang Panda. Sources: Google, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1547.001",
+      "color": "#09bac9",
+      "comment": "Added a line to the registry, so that the malware starts with Windows. Scope: Mustang Panda. Sources: BleepingComputer, MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1102",
+      "color": "#09bac9",
+      "comment": "Used Google Drive, Dropbox and Zoho WorkDrive to carry files and orders. Scope: Mustang Panda. Sources: MITRE ATT&CK, GBHackers.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1052.001",
+      "color": "#09bac9",
+      "comment": "Copied documents onto a USB stick, to get them out of a computer with no internet. Scope: Mustang Panda. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "Mustang Panda"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "Mustang Panda"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0129/"
+    },
+    {
+      "label": "Recorded Future",
+      "url": "https://www.recordedfuture.com/research/reddelta-targets-catholic-organizations"
+    },
+    {
+      "label": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/good-bad-and-web-bug-ta416-increases-operational-tempo-against-european"
+    },
+    {
+      "label": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/stately-taurus-targets-philippines-government-cyberespionage/"
+    },
+    {
+      "label": "Sekoia",
+      "url": "https://blog.sekoia.io/unplugging-plugx-sinkholing-the-plugx-usb-worm-botnet/"
+    },
+    {
+      "label": "NBC News",
+      "url": "https://www.nbcnews.com/news/world/china-linked-group-malware-spy-commercial-shipping-cargo-report-eset-rcna152129"
+    },
+    {
+      "label": "The Maritime Executive",
+      "url": "https://maritime-executive.com/article/chinese-spy-malware-found-in-european-shipping-companies-systems"
+    },
+    {
+      "label": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-wipes-chinese-plugx-malware-from-over-4-000-us-computers/"
+    },
+    {
+      "label": "TechCrunch",
+      "url": "https://techcrunch.com/2025/01/14/doj-confirms-fbi-operation-that-mass-deleted-chinese-malware-from-thousands-of-us-computers"
+    },
+    {
+      "label": "ESET",
+      "url": "https://www.welivesecurity.com/en/eset-research/eset-apt-activity-report-q4-2024-q1-2025/"
+    },
+    {
+      "label": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/prc-nexus-espionage-targets-diplomats"
+    },
+    {
+      "label": "IBM X-Force",
+      "url": "https://www.ibm.com/think/x-force/hive0154-drops-updated-toneshell-backdoor"
+    },
+    {
+      "label": "Arctic Wolf",
+      "url": "https://arcticwolf.com/resources/blog/unc6384-weaponizes-zdi-can-25373-vulnerability-to-deploy-plugx/"
+    },
+    {
+      "label": "Acronis",
+      "url": "https://www.acronis.com/en/tru/posts/lotuslite-targeted-espionage-leveraging-geopolitical-themes/"
+    },
+    {
+      "label": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/id-come-running-back-eu-again-ta416-resumes-european-government-espionage"
+    },
+    {
+      "label": "GBHackers",
+      "url": "https://gbhackers.com/mustang-panda-targets-indias-government/"
+    },
+    {
+      "label": "SOCRadar",
+      "url": "https://socradar.io/blog/dark-web-profile-mustang-panda/"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

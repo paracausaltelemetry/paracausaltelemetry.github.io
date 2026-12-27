@@ -1,0 +1,918 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-salt-typhoon",
+  "slug": "salt-typhoon",
+  "name": "Salt Typhoon",
+  "summary": "Salt Typhoon gets into the phone companies, not the phones. From there it has taken call records, text messages and even the systems police use to tap a line.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Chinese government hackers",
+  "primaryFocus": "Listening to phone networks from the inside",
+  "knownFor": "Broke into the phone companies",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "China",
+    "assessment": "The US, the UK and other countries say so, and name three Chinese companies that sold it tools and services. China's embassy in Washington says the US has no conclusive evidence.",
+    "confidence": "high",
+    "sourceIds": [
+      "bleeping-advisory",
+      "nbc-guard"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2019",
+      "qualification": "That is MITRE's date. The governments' joint warning goes back to 2021.",
+      "sourceIds": [
+        "mitre-salt",
+        "bleeping-advisory"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "Microsoft",
+      "name": "Salt Typhoon",
+      "externalId": "G1045",
+      "relationship": "canonical",
+      "description": "The name used on this page, by MITRE and by governments too.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-salt",
+        "bleeping-wiretap"
+      ]
+    },
+    {
+      "provider": "Recorded Future",
+      "name": "RedMike",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "rf-redmike",
+        "mitre-salt"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Operator Panda",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "MITRE says the reports look alike. It doesn't say that they are one group.",
+      "confidence": "medium",
+      "sourceIds": [
+        "mitre-salt"
+      ]
+    },
+    {
+      "provider": "ESET",
+      "name": "FamousSparrow",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Microsoft says it is the same group. ESET, which found it, sees two separate groups with a little in common.",
+      "confidence": "low",
+      "sourceIds": [
+        "eset-sparrow",
+        "bleeping-wiretap"
+      ]
+    },
+    {
+      "provider": "Kaspersky",
+      "name": "GhostEmperor",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Microsoft puts this one in the same group too, and again ESET disagrees.",
+      "confidence": "low",
+      "sourceIds": [
+        "eset-sparrow",
+        "mitre-salt"
+      ]
+    },
+    {
+      "provider": "Trend Micro",
+      "name": "Earth Estries",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Often printed as another name for it. ESET sees only a partial overlap with the group it follows.",
+      "confidence": "medium",
+      "sourceIds": [
+        "trend-estries",
+        "eset-sparrow",
+        "bleeping-wiretap"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "Agencies in 13 countries have signed the same warning, so who is behind it is about as settled as this gets. China denies it.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-advisory",
+        "nbc-guard"
+      ]
+    },
+    {
+      "text": "The FBI says at least 200 American companies were broken into, and others in 80 countries. It hasn't named them.",
+      "confidence": "medium",
+      "sourceIds": [
+        "techcrunch-200"
+      ]
+    },
+    {
+      "text": "How it gets in is argued about. Cisco saw stolen passwords in all but one case. Recorded Future and Canada saw old, unpatched flaws.",
+      "confidence": "medium",
+      "sourceIds": [
+        "talos-salt",
+        "rf-redmike",
+        "bleeping-canada"
+      ]
+    },
+    {
+      "text": "T-Mobile says it stopped an attack before calls or texts were touched, and didn't say who it was. AT&T and Verizon say that the attackers are gone.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-secure"
+      ]
+    },
+    {
+      "text": "In November 2026 Microsoft listed it among the users of an AI hacking tool called ARTEX, without describing a case.",
+      "confidence": "low",
+      "sourceIds": [
+        "complexdiscovery-artex"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "United States",
+        "sourceIds": [
+          "bleeping-ninth",
+          "techcrunch-200"
+        ]
+      },
+      {
+        "name": "Canada",
+        "sourceIds": [
+          "bleeping-canada"
+        ]
+      },
+      {
+        "name": "Norway and other parts of Europe",
+        "sourceIds": [
+          "techcrunch-norway",
+          "techcrunch-map"
+        ]
+      },
+      {
+        "name": "South East Asia and South Africa",
+        "sourceIds": [
+          "rf-redmike",
+          "techcrunch-map"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Phone and internet companies",
+        "sourceIds": [
+          "bleeping-advisory",
+          "talos-salt"
+        ]
+      },
+      {
+        "name": "Governments and armies",
+        "sourceIds": [
+          "bleeping-advisory",
+          "nbc-guard"
+        ]
+      },
+      {
+        "name": "Hotels and transport",
+        "sourceIds": [
+          "bleeping-advisory"
+        ]
+      },
+      {
+        "name": "Universities",
+        "sourceIds": [
+          "rf-redmike"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Cisco routers and switches",
+        "sourceIds": [
+          "talos-salt",
+          "rf-redmike"
+        ]
+      },
+      {
+        "name": "Ivanti and Palo Alto Networks gateways",
+        "sourceIds": [
+          "bleeping-advisory"
+        ]
+      },
+      {
+        "name": "Wiretap systems",
+        "sourceIds": [
+          "bleeping-wiretap",
+          "techcrunch-map"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "national-guard-2024",
+      "name": "A map of the National Guard",
+      "short": "National Guard",
+      "period": "March to December 2024",
+      "when": {
+        "from": "2024-03-01",
+        "to": "2024-12-31"
+      },
+      "scope": "Salt Typhoon, says a US government memo",
+      "summary": "The group spent nine months in the network of one state's Army National Guard. The memo doesn't say which state.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said. The Guard confirmed the break-in, and nothing about how it was done.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They took administrators' passwords, maps, and personal details of the people who serve."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Drawings of the network, and its traffic with the Guard in every other state and at least four territories."
+        }
+      },
+      "outcome": "plans",
+      "impact": "Whoever has the drawings knows where to go next. The memo warned that other states' units could follow.",
+      "confidence": "high",
+      "sourceIds": [
+        "nbc-guard",
+        "cso-guard"
+      ]
+    },
+    {
+      "id": "wiretaps-2024",
+      "name": "Inside the wiretap system",
+      "short": "US phone firms",
+      "period": "Reported October 2024",
+      "when": {
+        "from": "2024-10-07"
+      },
+      "scope": "Salt Typhoon, says the US",
+      "summary": "American phone companies must let the police tap a line when a court says so. The group got into the systems that do it, at firms such as AT&T, Verizon and Lumen.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Mostly real passwords for the companies' own routers, says Cisco. Nobody has said how they were stolen.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They moved from router to router, and from one phone company to the next. In one place they stayed for over three years."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Call records, text messages, and recorded calls of very senior political figures."
+        }
+      },
+      "outcome": "tapped",
+      "impact": "Nine American companies were hit. The government told its officials to use encrypted apps, as nobody could be sure that the attackers were gone.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-wiretap",
+        "talos-salt",
+        "bleeping-ninth",
+        "techcrunch-map",
+        "itpro-calls"
+      ]
+    },
+    {
+      "id": "thousand-routers-2025",
+      "name": "A thousand routers in two months",
+      "short": "Cisco routers",
+      "period": "December 2024 to January 2025",
+      "when": {
+        "from": "2024-12-01",
+        "to": "2025-01-31"
+      },
+      "scope": "RedMike, says Recorded Future",
+      "summary": "With its name in every newspaper, the group carried on. It tried more than 1,000 Cisco devices around the world that nobody had updated.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Two flaws in the web page that manages the device. Fixes had been out for more than a year.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The first flaw made them an account. The second gave them full control."
+        },
+        "data": {
+          "state": "reached",
+          "text": "They set up a tunnel, so that they could come back and traffic could leave."
+        }
+      },
+      "outcome": "world",
+      "impact": "The victims included phone companies in the US and South Africa. Universities in nine countries were tried too, perhaps for their research.",
+      "confidence": "high",
+      "sourceIds": [
+        "rf-redmike"
+      ]
+    },
+    {
+      "id": "canada-2025",
+      "name": "Three devices in Canada",
+      "short": "Canada",
+      "period": "Mid February 2025",
+      "when": {
+        "from": "2025-02-14"
+      },
+      "scope": "Likely Salt Typhoon, say Canada and the FBI",
+      "summary": "Canada had warned its companies in October 2024. Four months later, one of its phone companies still hadn't fixed the flaw.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The same Cisco flaw as before, sixteen months after it became public.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They copied the settings of three network devices, and changed at least one."
+        },
+        "data": {
+          "state": "reached",
+          "text": "The change sent a copy of the company's traffic down a tunnel of their own."
+        }
+      },
+      "outcome": "mirror",
+      "impact": "Canada expects the attacks to go on for the next two years, and says that phone companies are not the only ones being tried.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-canada"
+      ]
+    },
+    {
+      "id": "congress-2025",
+      "name": "Email from the China committee",
+      "short": "US Congress",
+      "period": "Found December 2025",
+      "when": {
+        "from": "2025-12-01"
+      },
+      "scope": "Salt Typhoon, says the Financial Times",
+      "summary": "Emails of people who work for four committees in the US Congress were read. The committees cover China, foreign affairs, intelligence and the armed forces.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not known. Neither the FBI nor the committees have answered questions.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "It was the email system used by staff. There is no sign that members' own accounts were opened."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Their emails, says the Financial Times. How many isn't known."
+        }
+      },
+      "outcome": "dome",
+      "impact": "Staff emails show what lawmakers are thinking before they say it. China calls the claim \"unfounded speculation\".",
+      "confidence": "low",
+      "sourceIds": [
+        "bankinfo-congress",
+        "sdx-congress"
+      ]
+    },
+    {
+      "id": "norway-2026",
+      "name": "Norway joins the list",
+      "short": "Norway",
+      "period": "Reported 6 February 2026",
+      "when": {
+        "from": "2026-02-06"
+      },
+      "scope": "Salt Typhoon, says Norway's security service",
+      "summary": "Norway's security service said in its yearly report that the group had broken into several organisations there.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Network devices with known weaknesses.",
+          "scene": "router"
+        },
+        "office": {
+          "state": "unknown",
+          "text": "Not said. The report gives few details."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said, only that the aim was spying."
+        }
+      },
+      "outcome": "unknown",
+      "impact": "By March 2026 similar attacks had also been reported in Canada, the UK, the Netherlands, Finland and Poland.",
+      "confidence": "medium",
+      "sourceIds": [
+        "techcrunch-norway",
+        "techcrunch-map"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They live in the network's own equipment",
+      "description": "A router has no antivirus, and few people look at it. They change its settings, add accounts and open doors on odd port numbers.",
+      "scope": "Salt Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "talos-salt",
+        "bleeping-advisory"
+      ]
+    },
+    {
+      "name": "They don't need new flaws",
+      "description": "The flaws they use have been public for months or years. One of them dates from 2018.",
+      "scope": "Salt Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-advisory",
+        "talos-salt"
+      ]
+    },
+    {
+      "name": "They go from company to company",
+      "description": "Phone companies trust each other's networks. One that has been broken into is a way to the next, and hides where the attack comes from.",
+      "scope": "Salt Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "talos-salt",
+        "bleeping-advisory"
+      ]
+    },
+    {
+      "name": "They clean up",
+      "description": "They wipe the logs on the devices they use, and put changed settings back.",
+      "scope": "Salt Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "talos-salt",
+        "mitre-salt"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "JumbledPath",
+      "description": "Their own program. It records traffic on a distant Cisco device, passes it back through a string of others, and wipes the logs on the way.",
+      "scope": "Salt Typhoon",
+      "seenIn": [
+        "wiretaps-2024"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "talos-salt",
+        "mitre-salt"
+      ]
+    },
+    {
+      "name": "Guest Shell",
+      "description": "A small Linux computer inside many Cisco devices, meant for the owner. They run their tools in it, then delete it.",
+      "scope": "Salt Typhoon",
+      "seenIn": [
+        "wiretaps-2024"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "talos-salt",
+        "mitre-salt"
+      ]
+    },
+    {
+      "name": "The router's own recorder",
+      "description": "Cisco devices can record traffic to help find a fault. They use that too.",
+      "scope": "Salt Typhoon",
+      "seenIn": [
+        "wiretaps-2024"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "talos-salt"
+      ]
+    },
+    {
+      "name": "GRE tunnels",
+      "description": "An ordinary way to join two networks. A new one that nobody asked for is one of the best signs of them.",
+      "scope": "Salt Typhoon",
+      "seenIn": [
+        "thousand-routers-2025",
+        "canada-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "rf-redmike",
+        "bleeping-canada"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used known flaws in Cisco, Ivanti and Palo Alto Networks devices that face the internet.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "thousand-routers-2025",
+          "canada-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-salt",
+          "rf-redmike",
+          "bleeping-advisory"
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "tactic": "Initial Access",
+        "behaviour": "Signed in to routers with real passwords.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "wiretaps-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "talos-salt"
+        ]
+      },
+      {
+        "id": "T1602.002",
+        "name": "Data from Configuration Repository: Network Device Configuration Dump",
+        "tactic": "Collection",
+        "behaviour": "Copied the settings of network devices, which often hold passwords.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "wiretaps-2024",
+          "national-guard-2024",
+          "canada-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "talos-salt",
+          "cso-guard",
+          "mitre-salt"
+        ]
+      },
+      {
+        "id": "T1110.002",
+        "name": "Brute Force: Password Cracking",
+        "tactic": "Credential Access",
+        "behaviour": "Worked out the passwords in those settings that were only weakly scrambled.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "wiretaps-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "talos-salt",
+          "mitre-salt"
+        ]
+      },
+      {
+        "id": "T1040",
+        "name": "Network Sniffing",
+        "tactic": "Credential Access",
+        "behaviour": "Recorded traffic, including the sign-ins of the people who run the network.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "wiretaps-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "talos-salt",
+          "mitre-salt"
+        ]
+      },
+      {
+        "id": "T1020.001",
+        "name": "Automated Exfiltration: Traffic Duplication",
+        "tactic": "Exfiltration",
+        "behaviour": "Had devices send on a copy of the traffic that went through them.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "canada-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-salt",
+          "bleeping-canada"
+        ]
+      },
+      {
+        "id": "T1136.001",
+        "name": "Create Account: Local Account",
+        "tactic": "Persistence",
+        "behaviour": "Made accounts of their own on routers and switches.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "thousand-routers-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-salt",
+          "rf-redmike"
+        ]
+      },
+      {
+        "id": "T1098.004",
+        "name": "Account Manipulation: SSH Authorized Keys",
+        "tactic": "Persistence",
+        "behaviour": "Added their own SSH keys, to come back without a password.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "wiretaps-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "talos-salt",
+          "mitre-salt"
+        ]
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "tactic": "Command and Control",
+        "behaviour": "Moved data out through GRE and IPsec tunnels.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "thousand-routers-2025",
+          "canada-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-salt",
+          "rf-redmike"
+        ]
+      },
+      {
+        "id": "T1599",
+        "name": "Network Boundary Bridging",
+        "tactic": "Defense Impairment",
+        "behaviour": "Used the links between phone companies to get from one to the next.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "wiretaps-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-salt",
+          "talos-salt"
+        ]
+      },
+      {
+        "id": "T1685.006",
+        "name": "Disable or Modify Tools: Clear Linux or Mac System Logs",
+        "tactic": "Defense Impairment",
+        "behaviour": "Wiped the logs and the command history on the devices.",
+        "scope": "Salt Typhoon",
+        "seenIn": [
+          "wiretaps-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "talos-salt",
+          "mitre-salt"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses are listed. The group works from other people's routers, and moves on. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Update the edge first",
+      "description": "Start with anything that faces the internet: routers, firewalls and VPN gateways. Turn off Cisco's Smart Install, and the web page that manages the device.",
+      "links": [
+        {
+          "label": "VPN account abuse",
+          "href": "/observer/?id=attack-vpn-account-abuse"
+        }
+      ],
+      "sourceIds": [
+        "bleeping-advisory",
+        "rf-redmike"
+      ]
+    },
+    {
+      "name": "Compare each router with its last known settings",
+      "description": "Look for accounts, tunnels, access rules and port numbers that nobody can explain.",
+      "links": [
+        {
+          "label": "Data exfiltration",
+          "href": "/observer/?id=attack-data-exfiltration"
+        },
+        {
+          "label": "SSH keys",
+          "href": "/observer/?id=attack-ssh-authorized-keys-persistence"
+        }
+      ],
+      "sourceIds": [
+        "talos-salt",
+        "bleeping-advisory"
+      ]
+    },
+    {
+      "name": "Manage devices from a network of their own",
+      "description": "Nobody should be able to reach a router's sign-in from the internet, or from an ordinary desk.",
+      "links": [
+        {
+          "label": "SSH abuse",
+          "href": "/observer/?id=attack-ssh-abuse"
+        },
+        {
+          "label": "SNMP abuse",
+          "href": "/observer/?id=attack-snmp-abuse"
+        }
+      ],
+      "sourceIds": [
+        "bleeping-advisory"
+      ]
+    },
+    {
+      "name": "Encrypt calls and messages end to end",
+      "description": "Then a phone company that has been broken into has nothing worth hearing. It is what the US told its own officials to do.",
+      "sourceIds": [
+        "bleeping-ninth",
+        "techcrunch-200"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-salt",
+      "publisher": "MITRE ATT&CK",
+      "title": "Salt Typhoon, G1045",
+      "url": "https://attack.mitre.org/groups/G1045/",
+      "published": "2025-02-24",
+      "updated": "2026-09-23",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "bleeping-wiretap",
+      "publisher": "BleepingComputer",
+      "title": "AT&T, Verizon reportedly hacked to target US govt wiretapping platform",
+      "url": "https://www.bleepingcomputer.com/news/security/atandt-verizon-reportedly-hacked-to-target-us-govt-wiretapping-platform/",
+      "published": "2024-10-07",
+      "type": "news"
+    },
+    {
+      "id": "itpro-calls",
+      "publisher": "ITPro",
+      "title": "Salt Typhoon hacker group recorded conversations of 'very senior' US political figures",
+      "url": "https://www.itpro.com/security/cyber-attacks/salt-typhoon-hacker-group-recorded-conversations-of-very-senior-us-political-figures",
+      "published": "2024-12-10",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-ninth",
+      "publisher": "BleepingComputer",
+      "title": "White House links ninth telecom breach to Chinese hackers",
+      "url": "https://www.bleepingcomputer.com/news/security/white-house-links-ninth-telecom-breach-to-chinese-hackers/",
+      "published": "2024-12-27",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-secure",
+      "publisher": "BleepingComputer",
+      "title": "AT&T and Verizon say networks secure after Salt Typhoon breach",
+      "url": "https://www.bleepingcomputer.com/news/security/atandt-and-verizon-say-networks-secure-after-salt-typhoon-breach/",
+      "published": "2024-12-30",
+      "type": "news"
+    },
+    {
+      "id": "trend-estries",
+      "publisher": "Trend Micro",
+      "title": "Game of Emperor: unveiling long term Earth Estries cyber intrusions",
+      "url": "https://www.trendmicro.com/en_us/research/24/k/earth-estries.html",
+      "published": "2024-11-25",
+      "type": "research"
+    },
+    {
+      "id": "rf-redmike",
+      "publisher": "Recorded Future",
+      "title": "RedMike (Salt Typhoon) exploits vulnerable Cisco devices of global telecommunications providers",
+      "url": "https://www.recordedfuture.com/research/redmike-salt-typhoon-exploits-vulnerable-devices",
+      "published": "2025-02-13",
+      "type": "research"
+    },
+    {
+      "id": "talos-salt",
+      "publisher": "Cisco Talos",
+      "title": "Weathering the storm: in the midst of a typhoon",
+      "url": "https://blog.talosintelligence.com/salt-typhoon-analysis/",
+      "published": "2025-02-20",
+      "type": "research"
+    },
+    {
+      "id": "eset-sparrow",
+      "publisher": "ESET",
+      "title": "You will always remember this as the day you finally caught FamousSparrow",
+      "url": "https://www.welivesecurity.com/en/eset-research/you-will-always-remember-this-as-the-day-you-finally-caught-famoussparrow/",
+      "published": "2025-03-26",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-canada",
+      "publisher": "BleepingComputer",
+      "title": "Canada says Salt Typhoon hacked telecom firm via Cisco flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-salt-typhoon-hacked-telecom-firm-via-cisco-flaw/",
+      "published": "2025-06-23",
+      "type": "news"
+    },
+    {
+      "id": "nbc-guard",
+      "publisher": "NBC News",
+      "title": "National Guard hacked by Chinese 'Salt Typhoon' campaign for nearly a year, DHS memo says",
+      "url": "https://www.nbcnews.com/tech/security/national-guard-was-hacked-chinas-salt-typhoon-group-dhs-says-rcna218648",
+      "published": "2025-07-15",
+      "type": "news"
+    },
+    {
+      "id": "cso-guard",
+      "publisher": "CSO",
+      "title": "Salt Typhoon hacked the US National Guard for 9 months, and accessed networks in every state",
+      "url": "https://www.csoonline.com/article/4023313/salt-typhoon-hacked-the-us-national-guard-for-9-months-and-accessed-networks-in-every-state.html",
+      "published": "2025-07-16",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-advisory",
+      "publisher": "BleepingComputer",
+      "title": "Global Salt Typhoon hacking campaigns linked to Chinese tech firms",
+      "url": "https://www.bleepingcomputer.com/news/security/global-salt-typhoon-hacking-campaigns-linked-to-chinese-tech-firms/",
+      "published": "2025-08-27",
+      "type": "news"
+    },
+    {
+      "id": "techcrunch-200",
+      "publisher": "TechCrunch",
+      "title": "FBI says China's Salt Typhoon hacked at least 200 US companies",
+      "url": "https://techcrunch.com/2025/08/27/fbi-says-chinas-salt-typhoon-hacked-at-least-200-us-companies/",
+      "published": "2025-08-27",
+      "type": "news"
+    },
+    {
+      "id": "sdx-congress",
+      "publisher": "SDxCentral",
+      "title": "Salt Typhoon returns, breaches congressional staff emails",
+      "url": "https://www.sdxcentral.com/news/salt-typhoon-returns-breaches-congressional-staff-emails/",
+      "published": "2026-01-08",
+      "type": "news"
+    },
+    {
+      "id": "bankinfo-congress",
+      "publisher": "BankInfoSecurity",
+      "title": "Salt Typhoon hackers hit congressional emails in new breach",
+      "url": "https://www.bankinfosecurity.com/salt-typhoon-hackers-hit-congressional-emails-in-new-breach-a-30484",
+      "published": "2026-01-09",
+      "type": "news"
+    },
+    {
+      "id": "techcrunch-norway",
+      "publisher": "TechCrunch",
+      "title": "China's Salt Typhoon hackers broke into Norwegian companies",
+      "url": "https://techcrunch.com/2026/02/06/chinas-salt-typhoon-hackers-broke-into-norwegian-companies/",
+      "published": "2026-02-06",
+      "type": "news"
+    },
+    {
+      "id": "techcrunch-map",
+      "publisher": "TechCrunch",
+      "title": "Salt Typhoon is hacking the world's phone and internet giants: here's everywhere that's been hit",
+      "url": "https://techcrunch.com/2026/03/09/salt-typhoon-china-who-has-been-hacked-global-telecom-giants/",
+      "published": "2026-03-09",
+      "type": "news"
+    },
+    {
+      "id": "complexdiscovery-artex",
+      "publisher": "ComplexDiscovery",
+      "title": "Microsoft lists Salt Typhoon among ARTEX users but ties no campaign to it",
+      "url": "https://complexdiscovery.com/microsoft-salt-typhoon-artex-no-campaign-link/",
+      "published": "2026-11-27",
+      "type": "news"
+    }
+  ]
+}

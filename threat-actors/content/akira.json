@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-akira",
+  "slug": "akira",
+  "name": "Akira",
+  "summary": "Akira signs in with a guessed or stolen password, copies the files and locks the originals, sometimes in under an hour. In December 2026 police took much of its network, but not its leaders.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Ransomware gang",
+  "primaryFocus": "Stealing and locking files for money, fast",
+  "knownFor": "Locks a company in under an hour",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Criminal",
+    "assessment": "They do it for money. US prosecutors say that the gang is based in Russia, is led by people from an older gang called Conti, and pays bribes to keep its members out of the army.",
+    "confidence": "high",
+    "sourceIds": [
+      "hackernews-raid",
+      "socradar-raid"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2023",
+      "qualification": "First seen in March 2023.",
+      "sourceIds": [
+        "mitre-akira",
+        "hackernews-raid"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "MITRE",
+      "name": "Akira",
+      "externalId": "G1024",
+      "relationship": "canonical",
+      "description": "The name used on this page, and the gang's own.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-akira"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Storm-1567",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same gang.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityweek-raid"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Punk Spider",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same gang.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-akira",
+        "securityweek-raid"
+      ]
+    },
+    {
+      "provider": "Palo Alto Networks",
+      "name": "Howling Scorpius",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same gang.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-akira",
+        "securityweek-raid"
+      ]
+    },
+    {
+      "provider": "Sophos",
+      "name": "GOLD SAHARA",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same gang.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-akira",
+        "securityweek-raid"
+      ]
+    },
+    {
+      "provider": "The people behind it",
+      "name": "Conti",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "An older gang. US court papers say that its former leaders run Akira.",
+      "confidence": "medium",
+      "sourceIds": [
+        "socradar-raid",
+        "securityweek-raid"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "Police in 13 countries worked on this gang for about three years. The FBI thinks that victims in the US alone paid about $400 million.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityweek-raid",
+        "socradar-raid"
+      ]
+    },
+    {
+      "text": "Tietoevry said itself that the attack on it was Akira's.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityaffairs-tietoevry"
+      ]
+    },
+    {
+      "text": "The lorry firm KNP blamed the attack for its end, but it was in trouble before. Some later reports give 2024 or 2025 as the year. It was 2023.",
+      "confidence": "medium",
+      "sourceIds": [
+        "record-knp",
+        "weightmans-knp"
+      ]
+    },
+    {
+      "text": "Nobody could say how the gang got past the one-time codes on SonicWall firewalls.",
+      "confidence": "medium",
+      "sourceIds": [
+        "arcticwolf-akira"
+      ]
+    },
+    {
+      "text": "The police raid hurt the gang, but may not have finished it. A few gangs have come back in full after a raid. It took them six months or more.",
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-raid",
+        "securityweek-raid"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "United States",
+        "sourceIds": [
+          "securityweek-raid",
+          "hackernews-raid"
+        ]
+      },
+      {
+        "name": "Europe",
+        "sourceIds": [
+          "record-fbi",
+          "securityaffairs-tietoevry"
+        ]
+      },
+      {
+        "name": "Australia",
+        "sourceIds": [
+          "record-fbi"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Smaller companies of every kind",
+        "sourceIds": [
+          "arcticwolf-akira",
+          "record-fbi"
+        ]
+      },
+      {
+        "name": "Transport",
+        "sourceIds": [
+          "record-knp"
+        ]
+      },
+      {
+        "name": "IT companies and their customers",
+        "sourceIds": [
+          "securityaffairs-tietoevry"
+        ]
+      },
+      {
+        "name": "Schools, hospitals and banks",
+        "sourceIds": [
+          "securityweek-raid"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Cisco and SonicWall VPNs",
+        "sourceIds": [
+          "record-fbi",
+          "arcticwolf-akira"
+        ]
+      },
+      {
+        "name": "Windows networks",
+        "sourceIds": [
+          "mitre-akira",
+          "srm-webcam"
+        ]
+      },
+      {
+        "name": "VMware servers",
+        "sourceIds": [
+          "record-fbi"
+        ]
+      },
+      {
+        "name": "Cameras and other small devices",
+        "sourceIds": [
+          "srm-webcam"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "knp-2023",
+      "name": "The lorries that stopped",
+      "short": "KNP lorries",
+      "period": "June 2023",
+      "when": {
+        "from": "2023-06-01",
+        "to": "2023-09-25"
+      },
+      "scope": "Akira says so itself",
+      "summary": "KNP moved goods all over Britain. Its oldest part, Knights of Old, had been going for 158 years. Then a note said that the inside of the company was dead.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "It is thought that they guessed an employee's password. There was no second check.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Every computer on the network."
+        },
+        "data": {
+          "state": "locked",
+          "text": "All of it. The backups were destroyed as well."
+        }
+      },
+      "outcome": "parked",
+      "impact": "KNP couldn't pay, and couldn't find anybody to put new money in. It closed that September, and about 730 people lost their jobs.",
+      "confidence": "high",
+      "sourceIds": [
+        "record-knp",
+        "weightmans-knp",
+        "tomshardware-knp"
+      ]
+    },
+    {
+      "id": "tietoevry-2024",
+      "name": "One data centre, a whole country",
+      "short": "Tietoevry",
+      "period": "19 to 20 January 2024",
+      "when": {
+        "from": "2024-01-19",
+        "to": "2024-01-20"
+      },
+      "scope": "Akira, says Tietoevry",
+      "summary": "Tietoevry runs computers for other organisations. Akira locked part of one of its data centres in Sweden, during the night.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "stopped",
+          "text": "It didn't get into the rest of the company. That part was cut off at once."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Servers that belonged to shops, universities and government offices."
+        }
+      },
+      "outcome": "cinema",
+      "impact": "Sweden's biggest cinema chain couldn't sell tickets online. The system that pays many government workers was hit too.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityaffairs-tietoevry"
+      ]
+    },
+    {
+      "id": "webcam-2025",
+      "name": "Locked by a webcam",
+      "short": "The webcam",
+      "period": "Reported March 2025",
+      "when": {
+        "from": "2025-03-05"
+      },
+      "scope": "Akira, says S-RM",
+      "summary": "The company had a good security program. It caught the ransomware and put it away. So the attackers looked for something on the network that had no guard at all.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A system for working from home that faced the internet.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They put in AnyDesk, so that they could come back, and went on to a server."
+        },
+        "data": {
+          "state": "locked",
+          "text": "They ran the ransomware on a webcam. It locked the files on the servers from there, over the network."
+        }
+      },
+      "outcome": "webcam",
+      "impact": "A camera like this is too small for a security program. Nobody was watching it, so nobody noticed.",
+      "confidence": "high",
+      "sourceIds": [
+        "srm-webcam"
+      ]
+    },
+    {
+      "id": "sonicwall-2025",
+      "name": "In and out in under an hour",
+      "short": "55 minutes",
+      "period": "July to September 2025",
+      "when": {
+        "from": "2025-07-20",
+        "to": "2025-09-26"
+      },
+      "scope": "Akira, says Arctic Wolf",
+      "summary": "The gang signed in to SonicWall firewalls, one company after another. Many had installed the fix long before, but had kept the same passwords.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "VPN accounts. The passwords were probably taken earlier, through an old flaw.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Straight on to other computers."
+        },
+        "data": {
+          "state": "locked",
+          "text": "Copied and locked, in dozens of attacks in less than four hours."
+        }
+      },
+      "outcome": "stopwatch",
+      "impact": "The fastest took 55 minutes. Even accounts with a one-time code were used.",
+      "confidence": "high",
+      "sourceIds": [
+        "arcticwolf-akira"
+      ]
+    },
+    {
+      "id": "raid-2026",
+      "name": "The gang loses its servers",
+      "short": "The police raid",
+      "period": "9 December 2026",
+      "when": {
+        "from": "2026-12-09",
+        "to": "2026-12-15"
+      },
+      "scope": "Done to Akira, by police in 13 countries",
+      "summary": "This time the gang was the victim. Sweden had started the case about three years earlier. The FBI called it Operation Dystopia.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The company that rented servers to the gang. One person was arrested in Romania.",
+          "scene": "partner"
+        },
+        "office": {
+          "state": "reached",
+          "text": "More than 300 servers and domain names were taken or cut off."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Logs, messages, and about 3 million euros."
+        }
+      },
+      "outcome": "seized",
+      "impact": "More than 1,650 victims were warned, dozens of them in time. But the gang's website stayed up, and no leader is known to have been caught.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityweek-raid",
+        "socradar-raid",
+        "hackernews-raid"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They sign in, like you do",
+      "description": "Most attacks start with a VPN account that has a weak or stolen password.",
+      "scope": "Akira",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-akira",
+        "securityweek-raid"
+      ]
+    },
+    {
+      "name": "They don't hang about",
+      "description": "The faster they are, the less time there is to notice them.",
+      "scope": "Akira",
+      "confidence": "high",
+      "sourceIds": [
+        "arcticwolf-akira"
+      ]
+    },
+    {
+      "name": "They run it like a company",
+      "description": "Most gangs rent out their ransomware. Akira picks its own people, gives each a job, and shares the money.",
+      "scope": "Akira",
+      "confidence": "high",
+      "sourceIds": [
+        "hackernews-raid",
+        "socradar-raid"
+      ]
+    },
+    {
+      "name": "They look for what nobody guards",
+      "description": "One device without a security program is enough to lock everything else.",
+      "scope": "Akira",
+      "confidence": "high",
+      "sourceIds": [
+        "srm-webcam"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "Akira ransomware",
+      "description": "Locks files on Windows and Linux, and whole servers that run on VMware.",
+      "scope": "Akira",
+      "seenIn": [
+        "knp-2023",
+        "tietoevry-2024",
+        "webcam-2025",
+        "sonicwall-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-akira",
+        "record-fbi"
+      ]
+    },
+    {
+      "name": "AnyDesk",
+      "description": "A real remote control program, to come back later.",
+      "caveat": "Finding it doesn't mean Akira. Many companies use it, and so do many criminals.",
+      "scope": "A real product, misused",
+      "seenIn": [
+        "webcam-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "srm-webcam",
+        "mitre-akira"
+      ]
+    },
+    {
+      "name": "Advanced IP Scanner",
+      "description": "A real tool that lists every device on a network.",
+      "scope": "A real product, misused",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-akira"
+      ]
+    },
+    {
+      "name": "WinRAR and Rclone",
+      "description": "Real programs. One packs the files, the other copies them to the cloud.",
+      "scope": "Real products, misused",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-akira",
+        "record-fbi"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1133",
+        "name": "External Remote Services",
+        "tactic": "Initial Access",
+        "behaviour": "Came in by the VPN.",
+        "scope": "Akira",
+        "seenIn": [
+          "sonicwall-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira",
+          "arcticwolf-akira"
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "tactic": "Initial Access",
+        "behaviour": "Signed in with accounts that belonged to somebody else.",
+        "scope": "Akira",
+        "seenIn": [
+          "sonicwall-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira",
+          "arcticwolf-akira"
+        ]
+      },
+      {
+        "id": "T1110.001",
+        "name": "Brute Force: Password Guessing",
+        "tactic": "Credential Access",
+        "behaviour": "Guessed a password.",
+        "scope": "Akira",
+        "seenIn": [
+          "knp-2023"
+        ],
+        "confidence": "medium",
+        "sourceIds": [
+          "weightmans-knp",
+          "tomshardware-knp"
+        ]
+      },
+      {
+        "id": "T1219",
+        "name": "Remote Access Tools",
+        "tactic": "Command and Control",
+        "behaviour": "Used AnyDesk to keep a way back in.",
+        "scope": "Akira",
+        "seenIn": [
+          "webcam-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira",
+          "srm-webcam"
+        ]
+      },
+      {
+        "id": "T1021.001",
+        "name": "Remote Services: Remote Desktop Protocol",
+        "tactic": "Lateral Movement",
+        "behaviour": "Used Remote Desktop to go from server to server.",
+        "scope": "Akira",
+        "seenIn": [
+          "webcam-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira",
+          "srm-webcam"
+        ]
+      },
+      {
+        "id": "T1018",
+        "name": "Remote System Discovery",
+        "tactic": "Discovery",
+        "behaviour": "Looked for every device on the network.",
+        "scope": "Akira",
+        "seenIn": [
+          "webcam-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira",
+          "srm-webcam"
+        ]
+      },
+      {
+        "id": "T1482",
+        "name": "Domain Trust Discovery",
+        "tactic": "Discovery",
+        "behaviour": "Looked up which networks trust each other.",
+        "scope": "Akira",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira"
+        ]
+      },
+      {
+        "id": "T1213.002",
+        "name": "Data from Information Repositories: Sharepoint",
+        "tactic": "Collection",
+        "behaviour": "Copied files from SharePoint.",
+        "scope": "Akira",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira"
+        ]
+      },
+      {
+        "id": "T1560.001",
+        "name": "Archive Collected Data: Archive via Utility",
+        "tactic": "Collection",
+        "behaviour": "Packed files with WinRAR.",
+        "scope": "Akira",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira",
+          "record-fbi"
+        ]
+      },
+      {
+        "id": "T1567.002",
+        "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+        "tactic": "Exfiltration",
+        "behaviour": "Copied files to storage in the cloud.",
+        "scope": "Akira",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira"
+        ]
+      },
+      {
+        "id": "T1685",
+        "name": "Disable or Modify Tools",
+        "tactic": "Defense Impairment",
+        "behaviour": "Switched off security programs.",
+        "scope": "Akira",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira",
+          "securityweek-raid"
+        ]
+      },
+      {
+        "id": "T1531",
+        "name": "Account Access Removal",
+        "tactic": "Impact",
+        "behaviour": "Deleted administrators' accounts before locking files.",
+        "scope": "Akira",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira"
+        ]
+      },
+      {
+        "id": "T1486",
+        "name": "Data Encrypted for Impact",
+        "tactic": "Impact",
+        "behaviour": "Locked files and asked for money.",
+        "scope": "Akira",
+        "seenIn": [
+          "knp-2023",
+          "tietoevry-2024",
+          "webcam-2025",
+          "sonicwall-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-akira",
+          "arcticwolf-akira"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Put a second check on every way in from outside",
+      "description": "One guessed password shouldn't be enough to get into a company.",
+      "links": [
+        {
+          "label": "VPN account abuse",
+          "href": "/observer/?id=attack-vpn-account-abuse"
+        },
+        {
+          "label": "Password guessing",
+          "href": "/observer/?id=attack-brute-force-and-password-guessing"
+        },
+        {
+          "label": "Event 4625",
+          "href": "/observer/?id=evt-4625"
+        }
+      ],
+      "sourceIds": [
+        "record-fbi",
+        "weightmans-knp"
+      ]
+    },
+    {
+      "name": "After fixing a firewall, change the passwords",
+      "description": "A fix doesn't take back what was stolen before it. Change the passwords, and set up the one-time codes again.",
+      "links": [
+        {
+          "label": "Event 4624",
+          "href": "/observer/?id=evt-4624"
+        }
+      ],
+      "sourceIds": [
+        "arcticwolf-akira"
+      ]
+    },
+    {
+      "name": "Put cameras and printers on a network of their own",
+      "description": "A webcam never needs to open files on a server.",
+      "links": [
+        {
+          "label": "Port 445",
+          "href": "/observer/?id=port-445"
+        },
+        {
+          "label": "Ransomware",
+          "href": "/observer/?id=attack-ransomware"
+        }
+      ],
+      "sourceIds": [
+        "srm-webcam"
+      ]
+    },
+    {
+      "name": "Keep a backup that nobody can reach from the network",
+      "description": "KNP had backups, and a plan for disasters. The attackers destroyed both.",
+      "links": [
+        {
+          "label": "Inhibit system recovery",
+          "href": "/observer/?id=attack-inhibit-system-recovery"
+        }
+      ],
+      "sourceIds": [
+        "tomshardware-knp"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-akira",
+      "publisher": "MITRE ATT&CK",
+      "title": "Akira, G1024",
+      "url": "https://attack.mitre.org/groups/G1024/",
+      "published": "2024-02-20",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "record-knp",
+      "publisher": "The Record",
+      "title": "UK logistics firm blames ransomware attack for insolvency, 730 redundancies",
+      "url": "https://therecord.media/knp-logistics-ransomware-insolvency-uk",
+      "published": "2023-09-26",
+      "type": "news"
+    },
+    {
+      "id": "securityaffairs-tietoevry",
+      "publisher": "Security Affairs",
+      "title": "Akira ransomware attack on Tietoevry disrupted the services of many Swedish organizations",
+      "url": "https://securityaffairs.com/158031/cyber-crime/tietoevry-akira-ransomware-attack.html",
+      "published": "2024-01-24",
+      "type": "news"
+    },
+    {
+      "id": "record-fbi",
+      "publisher": "The Record",
+      "title": "Akira ransomware gang made $42 million from 250 attacks since March 2023: FBI",
+      "url": "https://therecord.media/akira-ransomware-attacked-hundreds-millions",
+      "published": "2024-04-18",
+      "type": "news"
+    },
+    {
+      "id": "srm-webcam",
+      "publisher": "S-RM",
+      "title": "Camera off: Akira deploys ransomware via webcam",
+      "url": "https://www.s-rminform.com/latest-thinking/camera-off-akira-deploys-ransomware-via-webcam",
+      "published": "2025-03-05",
+      "type": "research"
+    },
+    {
+      "id": "tomshardware-knp",
+      "publisher": "Tom's Hardware",
+      "title": "158-year-old company forced to close after ransomware attack precipitated by a single guessed password",
+      "url": "https://www.tomshardware.com/tech-industry/cyber-security/158-year-old-company-forced-to-close-after-ransomware-attack-precipitated-by-a-single-guessed-password-700-jobs-lost-after-hackers-demand-unpayable-sum",
+      "published": "2025-07-22",
+      "type": "news"
+    },
+    {
+      "id": "weightmans-knp",
+      "publisher": "Weightmans",
+      "title": "One password, 700 jobs: how ransomware crippled KNP Logistics Group",
+      "url": "https://www.weightmans.com/media-centre/news/how-ransomware-crippled-knp-logistics-group/",
+      "published": "2025-09-11",
+      "type": "news"
+    },
+    {
+      "id": "arcticwolf-akira",
+      "publisher": "Arctic Wolf",
+      "title": "September 2025 update on aggressive ongoing Akira ransomware campaign",
+      "url": "https://arcticwolf.com/resources/blog/september-2025-update-ongoing-akira-ransomware-campaign/",
+      "published": "2025-09-26",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-raid",
+      "publisher": "The Hacker News",
+      "title": "Police seize over 300 servers and domains, 3 million euros in Akira ransomware takedown",
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "published": "2026-12-14",
+      "type": "news"
+    },
+    {
+      "id": "securityweek-raid",
+      "publisher": "SecurityWeek",
+      "title": "Akira ransomware disrupted, bulletproof hosting provider arrested",
+      "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/",
+      "published": "2026-12-15",
+      "type": "news"
+    },
+    {
+      "id": "socradar-raid",
+      "publisher": "SOCRadar",
+      "title": "Operation Dystopia: inside the Akira ransomware takedown",
+      "url": "https://socradar.io/blog/operation-dystopia-akira-ransomware-takedown/",
+      "published": "2026-12-15",
+      "type": "research"
+    }
+  ]
+}

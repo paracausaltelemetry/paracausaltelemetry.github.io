@@ -25,9 +25,9 @@ with sync_playwright() as playwright:
     section = page.locator("#threat-actors:not([hidden])")
     section.wait_for(timeout=10_000)
     expect(page.get_by_role("heading", name="Threat actors", exact=True)).to_be_visible()
-    expect(page.locator("#actor-list .actor-card")).to_have_count(5)
-    expect(page.locator("#actor-list .actor-card", has_text="BAUXITE")).to_have_count(1)
-    page.locator("#actor-list .actor-card", has_text="BAUXITE").click()
+    expect(page.locator("#actor-list a")).to_have_count(21)
+    expect(page.locator("#actor-list a", has_text="BAUXITE")).to_have_count(1)
+    page.locator("#actor-list a", has_text="BAUXITE").click()
     expect(page).to_have_url(f"{BASE}/threat-actors/bauxite/")
 
     # Global search loads the threat-actor index alongside the Blue Team index.
@@ -42,11 +42,27 @@ with sync_playwright() as playwright:
     # Every dossier opens on its first event, with its names, its techniques and both Navigator layers.
     dossiers = {
         # slug: (name, events, names, enterprise techniques, ICS techniques)
+        "akira": ("Akira", 5, 6, 13, 0),
+        "apt28": ("APT28", 9, 7, 11, 0),
+        "apt29": ("APT29", 9, 7, 12, 0),
+        "apt41": ("APT41", 8, 4, 12, 0),
+        "apt42": ("APT42", 8, 7, 11, 0),
         "bauxite": ("BAUXITE", 5, 3, 7, 8),
         "cyberav3ngers": ("CyberAv3ngers", 7, 8, 8, 17),
+        "flax-typhoon": ("Flax Typhoon", 5, 4, 11, 0),
         "graphite": ("GRAPHITE", 5, 5, 10, 1),
         "kamacite": ("KAMACITE", 7, 2, 10, 4),
+        "kimsuky": ("Kimsuky", 9, 6, 12, 0),
+        "lazarus": ("Lazarus Group", 8, 8, 12, 0),
+        "muddywater": ("MuddyWater", 8, 7, 11, 0),
+        "mustang-panda": ("Mustang Panda", 8, 7, 11, 0),
+        "qilin": ("Qilin", 7, 6, 14, 0),
+        "salt-typhoon": ("Salt Typhoon", 6, 6, 11, 0),
         "sandworm-team": ("Sandworm Team", 10, 8, 11, 11),
+        "scattered-spider": ("Scattered Spider", 8, 6, 12, 0),
+        "the-gentlemen": ("The Gentlemen", 6, 6, 14, 0),
+        "turla": ("Turla", 9, 7, 11, 0),
+        "volt-typhoon": ("Volt Typhoon", 6, 7, 10, 2),
     }
     for slug, (name, events, names, enterprise, ics) in dossiers.items():
         settle(page, f"/threat-actors/{slug}/")
@@ -57,7 +73,7 @@ with sync_playwright() as playwright:
         expect(page.locator(".name")).to_have_count(names)
         expect(page.locator("#techniques-enterprise .technique")).to_have_count(enterprise)
         expect(page.locator("#techniques-ics .technique")).to_have_count(ics)
-        for group in ("enterprise", "ics"):
+        for group in ("enterprise", "ics") if ics else ("enterprise",):
             page.locator(f"#techniques-{group} summary").click()
             expect(page.locator(f"#techniques-{group}").get_by_role("link", name="Download Navigator layer")).to_have_attribute("href", f"/threat-actors/data/{slug}-{group}-navigator.json")
         expect(page.get_by_role("link", name="Download actor JSON")).to_have_attribute("href", f"/threat-actors/data/{slug}.json")

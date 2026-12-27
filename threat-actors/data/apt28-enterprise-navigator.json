@@ -1,0 +1,375 @@
+{
+  "name": "APT28: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for APT28. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1598.003",
+      "color": "#09bac9",
+      "comment": "Sent links to copies of sign-in pages. Scope: APT28. Sources: MITRE ATT&CK, Associated Press, on Boston.com.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.001",
+      "color": "#09bac9",
+      "comment": "Sent Office files and ZIP files with malware. Scope: APT28. Sources: MITRE ATT&CK, The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1110.003",
+      "color": "#09bac9",
+      "comment": "Tried a few common passwords on many accounts. Scope: APT28. Sources: MITRE ATT&CK, Volexity.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1557",
+      "color": "#09bac9",
+      "comment": "Got between people and the pages they asked for. Scope: APT28. Sources: UK National Cyber Security Centre.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1584.008",
+      "color": "#09bac9",
+      "comment": "Took over small routers that belong to other people. Scope: APT28. Sources: MITRE ATT&CK, CyberScoop.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1003.003",
+      "color": "#09bac9",
+      "comment": "Copied the file that holds every password hash in a Windows network. Scope: APT28. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1021.001",
+      "color": "#09bac9",
+      "comment": "Moved between computers with Remote Desktop. Scope: APT28. Sources: MITRE ATT&CK, Volexity.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1561.001",
+      "color": "#09bac9",
+      "comment": "Wrote over deleted files, so that nobody could get them back. Scope: APT28. Sources: MITRE ATT&CK, Volexity.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1114.002",
+      "color": "#09bac9",
+      "comment": "Copied mail from the mail server. Scope: APT28. Sources: MITRE ATT&CK, SecurityWeek.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1564.003",
+      "color": "#09bac9",
+      "comment": "Ran programs in a window that nobody can see. Scope: APT28. Sources: MITRE ATT&CK, SecurityOnline.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1588.007",
+      "color": "#09bac9",
+      "comment": "Used an AI to write commands. Scope: APT28. Sources: MITRE ATT&CK, The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT28"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "APT28"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0007/"
+    },
+    {
+      "label": "World Anti-Doping Agency",
+      "url": "https://www.wada-ama.org/en/news/wada-confirms-attack-russian-cyber-espionage-group"
+    },
+    {
+      "label": "BBC News",
+      "url": "https://www.bbc.com/news/technology-37590375"
+    },
+    {
+      "label": "Associated Press, on Boston.com",
+      "url": "https://www.boston.com/news/politics/2017/11/04/how-russian-hackers-pried-into-clinton-campaign-emails/"
+    },
+    {
+      "label": "UK government",
+      "url": "https://www.gov.uk/government/news/uk-exposes-russian-cyber-attacks"
+    },
+    {
+      "label": "UK government",
+      "url": "https://www.gov.uk/government/speeches/minister-for-europe-statement-attempted-hacking-of-the-opcw-by-russian-military-intelligence"
+    },
+    {
+      "label": "BBC News",
+      "url": "https://www.bbc.com/news/world-europe-45747472"
+    },
+    {
+      "label": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/russian-suspect-in-german-parliament-hack-report-a-14236"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/merkel-cites-hard-evidence-russian-hackers-targeted-her/"
+    },
+    {
+      "label": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/blog/bears-midst-intrusion-democratic-national-committee/"
+    },
+    {
+      "label": "UK government",
+      "url": "https://www.gov.uk/government/news/uk-enforces-new-sanctions-against-russia-for-cyber-attack-on-german-parliament"
+    },
+    {
+      "label": "Volexity",
+      "url": "https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/ukraine-new-russian-malware-social-engineering-signal-chats"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/uk-call-out-russian-military-intelligence-use-espionage-tool"
+    },
+    {
+      "label": "UK government",
+      "url": "https://www.gov.uk/government/publications/profile-gru-cyber-and-hybrid-threat-operations/profile-gru-cyber-and-hybrid-threat-operations"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2025/07/cert-ua-discovers-lamehug-malware.html"
+    },
+    {
+      "label": "Zscaler",
+      "url": "https://www.zscaler.com/blogs/security-research/apt28-leverages-cve-2026-21509-operation-neusploit"
+    },
+    {
+      "label": "Security Affairs",
+      "url": "https://securityaffairs.com/189230/apt/apt28-conducts-long-term-espionage-on-ukrainian-forces-using-custom-malware.html"
+    },
+    {
+      "label": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/04/07/soho-router-compromise-leads-to-dns-hijacking-and-adversary-in-the-middle-attacks/"
+    },
+    {
+      "label": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-dns-hijacking-operations"
+    },
+    {
+      "label": "CyberScoop",
+      "url": "https://cyberscoop.com/forest-blizzard-apt28-routers-espionage-campaign-operation-masquerade/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2026/10/russian-apt28-breaches-nato-naval.html"
+    },
+    {
+      "label": "SecurityOnline",
+      "url": "https://securityonline.info/apt28-hookedge-backdoor-nato/"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

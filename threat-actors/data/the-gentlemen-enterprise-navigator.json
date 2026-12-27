@@ -1,0 +1,411 @@
+{
+  "name": "The Gentlemen: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for The Gentlemen. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1190",
+      "color": "#09bac9",
+      "comment": "Used known flaws in firewalls and VPN boxes. Scope: The Gentlemen. Sources: MITRE ATT&CK, Check Point.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078",
+      "color": "#09bac9",
+      "comment": "Signed in with passwords that were stolen or bought. Scope: The Gentlemen. Sources: MITRE ATT&CK, Check Point.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1199",
+      "color": "#09bac9",
+      "comment": "Used what it had taken from one company to get into its customer. Scope: The Gentlemen. Sources: Check Point, SOCRadar.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1018",
+      "color": "#09bac9",
+      "comment": "Looked for other computers with Advanced IP Scanner. Scope: The Gentlemen. Sources: MITRE ATT&CK, Trend Micro.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1068",
+      "color": "#09bac9",
+      "comment": "Used a driver with a flaw to get more rights. Scope: The Gentlemen. Sources: MITRE ATT&CK, Trend Micro.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685",
+      "color": "#09bac9",
+      "comment": "Switched off security programs. Scope: The Gentlemen. Sources: Trend Micro, Acronis.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1036.005",
+      "color": "#09bac9",
+      "comment": "Named its files after well-known programs. Scope: The Gentlemen. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1021.002",
+      "color": "#09bac9",
+      "comment": "Ran programs on other computers with PsExec. Scope: The Gentlemen. Sources: Trend Micro, Acronis.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1484.001",
+      "color": "#09bac9",
+      "comment": "Changed the rules that every computer follows. Scope: The Gentlemen. Sources: Trend Micro, Check Point.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1048",
+      "color": "#09bac9",
+      "comment": "Copied files out with WinSCP. Scope: The Gentlemen. Sources: Trend Micro.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1490",
+      "color": "#09bac9",
+      "comment": "Deleted the copies that Windows keeps of old files. Scope: The Gentlemen. Sources: Trend Micro.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685.005",
+      "color": "#09bac9",
+      "comment": "Cleared the Windows logs. Scope: The Gentlemen. Sources: Trend Micro.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "color": "#09bac9",
+      "comment": "Locked files and asked for money. Scope: The Gentlemen. Sources: MITRE ATT&CK, Security Affairs.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1588.007",
+      "color": "#09bac9",
+      "comment": "Had AI help with its programs. Scope: The Gentlemen. Sources: Check Point, Check Point.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "The Gentlemen"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "The Gentlemen"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1058/"
+    },
+    {
+      "label": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_us/research/25/i/unmasking-the-gentlemen-ransomware.html"
+    },
+    {
+      "label": "Security Affairs",
+      "url": "https://securityaffairs.com/186290/cyber-crime/romanias-oltenia-energy-complex-suffers-major-ransomware-attack.html"
+    },
+    {
+      "label": "Digital Watch Observatory",
+      "url": "https://dig.watch/updates/romanias-oltenia-energy-complex-reports-a-serious-ransomware-breach"
+    },
+    {
+      "label": "Check Point",
+      "url": "https://blog.checkpoint.com/research/the-gentlemen-a-new-ransomware-threat-climbing-the-charts-fast/"
+    },
+    {
+      "label": "Check Point",
+      "url": "https://research.checkpoint.com/2026/thus-spoke-the-gentlemen/"
+    },
+    {
+      "label": "Check Point",
+      "url": "https://blog.checkpoint.com/research/when-the-ransomware-gang-gets-hacked-what-the-gentlemen-leak-reveals-about-modern-ransomware-risk/"
+    },
+    {
+      "label": "SOCRadar",
+      "url": "https://socradar.io/blog/gentlemen-ransomware-leak/"
+    },
+    {
+      "label": "Security Affairs",
+      "url": "https://securityaffairs.com/193622/malware/infostealers-ai-and-a-90-affiliate-cut-fuel-the-gentlemen-groups-rise.html"
+    },
+    {
+      "label": "DysruptionHub",
+      "url": "https://dysruptionhub.com/incidents/profiles/anmed-2026-01/"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/ransomware-group-hijacks-hospital-facebook-amid-cyberattack-response"
+    },
+    {
+      "label": "HealthExec",
+      "url": "https://healthexec.com/topics/health-it/cybersecurity/gentlemen-ransomware-gang-takes-over-hospital-facebook-after-cyberattack"
+    },
+    {
+      "label": "Comparitech",
+      "url": "https://www.comparitech.com/news/the-gentlemen-ransomware-stats-on-attacks-ransoms-data-breaches/"
+    },
+    {
+      "label": "FOX Carolina",
+      "url": "https://www.foxcarolina.com/2026/09/15/anmed-back-full-operations-after-months-long-cybersecurity-incident/"
+    },
+    {
+      "label": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/affiliate-doublecrosses-raas/"
+    },
+    {
+      "label": "ITPro",
+      "url": "https://www.itpro.com/security/cyber-crime/no-honor-amongst-thieves-as-hacker-betrays-his-own-gang"
+    },
+    {
+      "label": "Acronis",
+      "url": "https://www.acronis.com/en/tru/posts/the-gentlemen-a-closer-look-at-a-not-so-gentle-ransomware-as-a-service-operation/"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

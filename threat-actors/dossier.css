@@ -613,6 +613,14 @@
   display: inline-flex;
   align-items: center;
   min-height: 24px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+
+.dossier-aka strong a:hover,
+.name dt a:hover {
+  text-decoration-color: currentColor;
 }
 
 /* Four sit two by two, not three and one. */

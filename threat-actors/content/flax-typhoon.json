@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-flax-typhoon",
+  "slug": "flax-typhoon",
+  "name": "Flax Typhoon",
+  "summary": "Flax Typhoon hardly uses malware. It breaks in through an old flaw, hides behind software that people trust, and stays for a year or more. Its main interest is Taiwan.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Chinese government hackers",
+  "primaryFocus": "Staying unnoticed inside organisations in Taiwan",
+  "knownFor": "Hides in Taiwan's networks",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "China",
+    "assessment": "The US says the group works for the Chinese government, with tools and servers from a company in Beijing, Integrity Technology Group. The company and the government both deny it.",
+    "confidence": "high",
+    "sourceIds": [
+      "ofac-integrity",
+      "bleeping-domains",
+      "ap-denial"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2020",
+      "qualification": "The network of hijacked devices that it used goes back to May 2020. Microsoft saw it break into companies from the middle of 2021.",
+      "sourceIds": [
+        "microsoft-flax",
+        "lumen-raptor"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "Microsoft",
+      "name": "Flax Typhoon",
+      "externalId": "",
+      "relationship": "canonical",
+      "description": "The name used on this page. MITRE has no page for the group yet.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-flax"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Ethereal Panda",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Microsoft says the two overlap, and ReliaQuest treats them as one.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-flax",
+        "reliaquest-arcgis"
+      ]
+    },
+    {
+      "provider": "Recorded Future",
+      "name": "RedJuliett",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Recorded Future says it closely overlaps with the other two names.",
+      "confidence": "high",
+      "sourceIds": [
+        "rf-redjuliett",
+        "bleeping-domains"
+      ]
+    },
+    {
+      "provider": "The company named by the US",
+      "name": "Integrity Technology Group",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "Not a name for the group. It is a Beijing company said to have run the tools and the hijacked devices. Agencies say not all of the activity has to be linked to it.",
+      "confidence": "high",
+      "sourceIds": [
+        "ofac-integrity",
+        "bleeping-domains"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "The US has put sanctions on the company, taken over its network of hijacked devices, and seized its web addresses. Seven countries signed the 2026 warning.",
+      "confidence": "high",
+      "sourceIds": [
+        "ofac-integrity",
+        "bleeping-raptor",
+        "bitdefender-domains"
+      ]
+    },
+    {
+      "text": "Microsoft watched the group settle in, and never saw it take anything. The FBI has since found files from more than 20 organisations on one of the servers.",
+      "confidence": "medium",
+      "sourceIds": [
+        "microsoft-flax",
+        "bleeping-domains"
+      ]
+    },
+    {
+      "text": "ReliaQuest is sure that the map server was broken into from China. It has only moderate confidence that it was this group.",
+      "confidence": "medium",
+      "sourceIds": [
+        "reliaquest-arcgis"
+      ]
+    },
+    {
+      "text": "The FBI says that power companies and airports were scanned. It hasn't said that any of the ones it named were broken into.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-domains"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "Taiwan",
+        "sourceIds": [
+          "microsoft-flax",
+          "rf-redjuliett"
+        ]
+      },
+      {
+        "name": "United States",
+        "sourceIds": [
+          "ofac-integrity",
+          "bleeping-raptor"
+        ]
+      },
+      {
+        "name": "South East Asia and Africa",
+        "sourceIds": [
+          "microsoft-flax",
+          "rf-redjuliett"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Government and embassies",
+        "sourceIds": [
+          "microsoft-flax",
+          "rf-redjuliett"
+        ]
+      },
+      {
+        "name": "Universities",
+        "sourceIds": [
+          "microsoft-flax",
+          "bleeping-domains"
+        ]
+      },
+      {
+        "name": "Makers of technology and other goods",
+        "sourceIds": [
+          "microsoft-flax",
+          "rf-redjuliett"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Web servers and VPN gateways",
+        "sourceIds": [
+          "microsoft-flax",
+          "rf-redjuliett"
+        ]
+      },
+      {
+        "name": "Home routers, cameras and storage boxes",
+        "sourceIds": [
+          "lumen-raptor"
+        ]
+      },
+      {
+        "name": "ArcGIS map servers",
+        "sourceIds": [
+          "reliaquest-arcgis"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "raptor-train-2024",
+      "name": "A quarter of a million cameras and routers",
+      "short": "Raptor Train",
+      "period": "May 2020 to 18 September 2024",
+      "when": {
+        "from": "2020-05-01",
+        "to": "2024-09-18"
+      },
+      "scope": "Flax Typhoon, say the FBI and Lumen",
+      "summary": "Over four years, somebody quietly took over home routers, cameras and storage boxes. Attacks sent through them look as if they come from an ordinary house.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "More than 20 kinds of device, through old flaws and some that nobody knew about.",
+          "scene": "router"
+        },
+        "office": {
+          "state": "none",
+          "text": "There wasn't one. The owners were ordinary people and small businesses."
+        },
+        "data": {
+          "state": "reached",
+          "text": "The devices were used to scan and attack others, mostly in the US and Taiwan."
+        }
+      },
+      "outcome": "cameras",
+      "impact": "The FBI counted more than 260,000 devices. It took over the network and removed the malware, while the attackers tried to knock the FBI's own servers over.",
+      "confidence": "high",
+      "sourceIds": [
+        "lumen-raptor",
+        "bleeping-raptor"
+      ]
+    },
+    {
+      "id": "taiwan-2023",
+      "name": "Press Shift five times",
+      "short": "Taiwan",
+      "period": "Mid 2021 to August 2023",
+      "when": {
+        "from": "2021-07-01",
+        "to": "2023-08-24"
+      },
+      "scope": "Flax Typhoon, says Microsoft",
+      "summary": "Dozens of organisations in Taiwan were broken into with almost no malware. The way back in was a feature for people who find it hard to hold two keys at once.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Known flaws in servers that face the internet, then a small web page that runs commands.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They changed what happens when Shift is pressed five times. It now opened Windows' Task Manager, before anybody had signed in."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not known. They copied passwords, and Microsoft never saw what came next."
+        }
+      },
+      "outcome": "keyboard",
+      "impact": "A real VPN program, renamed to look like part of Windows, kept a door open for them. Microsoft thinks that they wanted to stay as long as possible.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-flax"
+      ]
+    },
+    {
+      "id": "redjuliett-2024",
+      "name": "Twenty-four organisations in six months",
+      "short": "24 break-ins",
+      "period": "November 2023 to April 2024",
+      "when": {
+        "from": "2023-11-01",
+        "to": "2024-04-30"
+      },
+      "scope": "RedJuliett, says Recorded Future",
+      "summary": "The group broke into 24 organisations, and tried more than 70 others in Taiwan. The embassies that countries keep there under other names were among them.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Known flaws in firewalls, VPN gateways and websites.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They set up the same VPN program inside, and used a Linux flaw to get full control."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said. Recorded Future thinks that they wanted news of Taiwan's trade and foreign relations."
+        }
+      },
+      "outcome": "embassy",
+      "impact": "Governments in Taiwan, Laos, Kenya and Rwanda were among the victims. Some of the attacks came through servers at Taiwanese universities.",
+      "confidence": "high",
+      "sourceIds": [
+        "rf-redjuliett"
+      ]
+    },
+    {
+      "id": "arcgis-2025",
+      "name": "The map that let them in",
+      "short": "ArcGIS",
+      "period": "Reported 14 October 2025",
+      "when": {
+        "from": "2025-10-14"
+      },
+      "scope": "Flax Typhoon, says ReliaQuest with moderate confidence",
+      "summary": "ArcGIS is software for making maps, and owners can add parts to it. The attackers added a part of their own, which ran any command they sent it.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The administrator's account for the map server. Its password had been changed, and nobody knows how.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They reached other computers and looked for more passwords."
+        },
+        "data": {
+          "state": "reached",
+          "text": "The added part was locked with a key, so that nobody else could use it."
+        }
+      },
+      "outcome": "layers",
+      "impact": "They stayed for more than a year. The added part had been copied into the backups, so the whole server had to be rebuilt from nothing.",
+      "confidence": "medium",
+      "sourceIds": [
+        "reliaquest-arcgis",
+        "cyberscoop-arcgis"
+      ]
+    },
+    {
+      "id": "microscan-2026",
+      "name": "The FBI takes the tools",
+      "short": "Tools seized",
+      "period": "8 October 2026",
+      "when": {
+        "from": "2026-10-08"
+      },
+      "scope": "Integrity Technology Group, says the FBI",
+      "summary": "The FBI seized seven web addresses. They ran MicroScan, which looks for weak spots, and FishHub, which sends fake emails and malware.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "MicroScan tried more than 1,300 tests on each target. Two universities in Taiwan were scanned, then broken into.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "FishHub's malware gave them remote control of a computer, and searched it for chosen files."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Files from more than 20 organisations were on one server. Six of them were universities in Taiwan."
+        }
+      },
+      "outcome": "seized",
+      "impact": "The tools lost their addresses. Computers that already had the malware on them still need cleaning.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-domains",
+        "bitdefender-domains",
+        "esecurity-domains"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They use what is already there",
+      "description": "Windows' own tools, a real VPN program, a real map server. An antivirus finds nothing, because there is nothing bad to find.",
+      "scope": "Flax Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-flax",
+        "reliaquest-arcgis"
+      ]
+    },
+    {
+      "name": "They plan for being found",
+      "description": "Their door into the map server was in its backups, so putting it back from a backup would have let them in again.",
+      "scope": "Flax Typhoon",
+      "confidence": "medium",
+      "sourceIds": [
+        "reliaquest-arcgis"
+      ]
+    },
+    {
+      "name": "They borrow other people's internet",
+      "description": "Attacks came from hijacked home routers and cameras, or from universities in Taiwan.",
+      "scope": "Flax Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "lumen-raptor",
+        "rf-redjuliett"
+      ]
+    },
+    {
+      "name": "They look for old flaws",
+      "description": "MicroScan's favourites include flaws from 2014 and 2015. They still work somewhere.",
+      "scope": "Flax Typhoon",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-domains"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "SoftEther VPN",
+      "description": "A real, free VPN program. They rename it conhost.exe or dllhost.exe and set it to start with Windows. It is the best sign of this group.",
+      "scope": "Flax Typhoon",
+      "seenIn": [
+        "taiwan-2023",
+        "redjuliett-2024",
+        "microscan-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-flax",
+        "rf-redjuliett",
+        "bleeping-domains"
+      ]
+    },
+    {
+      "name": "China Chopper",
+      "description": "A very small web page that runs commands on a server.",
+      "scope": "Flax Typhoon",
+      "seenIn": [
+        "taiwan-2023"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-flax"
+      ]
+    },
+    {
+      "name": "Nosedive",
+      "description": "A form of the Mirai malware, for routers and cameras. It lives only in memory, so a restart removes it.",
+      "scope": "Flax Typhoon",
+      "seenIn": [
+        "raptor-train-2024"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-raptor",
+        "lumen-raptor"
+      ]
+    },
+    {
+      "name": "MicroScan",
+      "description": "Integrity Technology Group's scanner, with more than 1,300 tests for websites and servers.",
+      "scope": "Integrity Technology Group",
+      "seenIn": [
+        "microscan-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-domains"
+      ]
+    },
+    {
+      "name": "FishHub",
+      "description": "The same company's tool for sending fake emails, and for fetching files from the computers they catch.",
+      "scope": "Integrity Technology Group",
+      "seenIn": [
+        "microscan-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-domains"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used known flaws in websites, VPN gateways and firewalls.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "taiwan-2023",
+          "redjuliett-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-flax",
+          "rf-redjuliett"
+        ]
+      },
+      {
+        "id": "T1595.002",
+        "name": "Active Scanning: Vulnerability Scanning",
+        "tactic": "Reconnaissance",
+        "behaviour": "Scanned networks for weak spots before attacking them.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "redjuliett-2024",
+          "microscan-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "rf-redjuliett",
+          "bleeping-domains"
+        ]
+      },
+      {
+        "id": "T1584.005",
+        "name": "Compromise Infrastructure: Botnet",
+        "tactic": "Resource Development",
+        "behaviour": "Took over home routers and cameras, and attacked from there.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "raptor-train-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "lumen-raptor",
+          "bleeping-raptor"
+        ]
+      },
+      {
+        "id": "T1505.003",
+        "name": "Server Software Component: Web Shell",
+        "tactic": "Persistence",
+        "behaviour": "Left a web page on the server that ran their commands.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "taiwan-2023",
+          "redjuliett-2024",
+          "arcgis-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-flax",
+          "rf-redjuliett",
+          "reliaquest-arcgis"
+        ]
+      },
+      {
+        "id": "T1546.008",
+        "name": "Event Triggered Execution: Accessibility Features",
+        "tactic": "Persistence",
+        "behaviour": "Changed the Sticky Keys shortcut to open a tool with full control.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "taiwan-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-flax"
+        ]
+      },
+      {
+        "id": "T1021.001",
+        "name": "Remote Services: Remote Desktop Protocol",
+        "tactic": "Lateral Movement",
+        "behaviour": "Signed in with Windows' Remote Desktop, after turning off one of its checks.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "taiwan-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-flax"
+        ]
+      },
+      {
+        "id": "T1543.003",
+        "name": "Create or Modify System Process: Windows Service",
+        "tactic": "Persistence",
+        "behaviour": "Set the VPN program up as a Windows service.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "taiwan-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-flax"
+        ]
+      },
+      {
+        "id": "T1036.005",
+        "name": "Masquerading: Match Legitimate Resource Name or Location",
+        "tactic": "Stealth",
+        "behaviour": "Gave the VPN program the name of a part of Windows.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "taiwan-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-flax"
+        ]
+      },
+      {
+        "id": "T1572",
+        "name": "Protocol Tunneling",
+        "tactic": "Command and Control",
+        "behaviour": "Hid its traffic inside an ordinary encrypted web connection.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "taiwan-2023",
+          "redjuliett-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-flax",
+          "rf-redjuliett"
+        ]
+      },
+      {
+        "id": "T1003.001",
+        "name": "OS Credential Dumping: LSASS Memory",
+        "tactic": "Credential Access",
+        "behaviour": "Copied passwords from Windows' memory.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "taiwan-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-flax"
+        ]
+      },
+      {
+        "id": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "tactic": "Credential Access",
+        "behaviour": "Tried a few common passwords on many email accounts.",
+        "scope": "Flax Typhoon",
+        "seenIn": [
+          "microscan-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-domains",
+          "esecurity-domains"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses are listed. The hijacked devices changed all the time, and the FBI now holds the seized web addresses. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Look for a VPN that nobody installed",
+      "description": "Search for SoftEther by what the file is, not by its name, and for services called conhost or dllhost.",
+      "links": [
+        {
+          "label": "Windows service",
+          "href": "/observer/?id=attack-windows-service-execution"
+        },
+        {
+          "label": "7045",
+          "href": "/observer/?id=evt-7045"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-flax"
+      ]
+    },
+    {
+      "name": "Update what faces the internet",
+      "description": "The flaws they use are old. Websites and add-ons count as much as firewalls do.",
+      "links": [
+        {
+          "label": "Web shell",
+          "href": "/observer/?id=attack-web-shell"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-flax",
+        "reliaquest-arcgis"
+      ]
+    },
+    {
+      "name": "Check your add-ons and your backups",
+      "description": "Compare the parts added to a server with a known good copy. A backup made during a break-in will bring it back.",
+      "links": [
+        {
+          "label": "Web shell",
+          "href": "/observer/?id=attack-web-shell"
+        }
+      ],
+      "sourceIds": [
+        "reliaquest-arcgis"
+      ]
+    },
+    {
+      "name": "Restart and update small devices",
+      "description": "Restarting a router or camera clears this malware. Replace the ones that no longer get updates.",
+      "sourceIds": [
+        "lumen-raptor",
+        "bleeping-raptor"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "microsoft-flax",
+      "publisher": "Microsoft",
+      "title": "Flax Typhoon using legitimate software to quietly access Taiwanese organizations",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/08/24/flax-typhoon-using-legitimate-software-to-quietly-access-taiwanese-organizations/",
+      "published": "2023-08-24",
+      "type": "research"
+    },
+    {
+      "id": "rf-redjuliett",
+      "publisher": "Recorded Future",
+      "title": "RedJuliett intensifies Taiwanese cyber espionage via network perimeter exploitation",
+      "url": "https://www.recordedfuture.com/research/redjuliett-intensifies-taiwanese-cyber-espionage-via-network-perimeter",
+      "published": "2024-06-24",
+      "type": "research"
+    },
+    {
+      "id": "lumen-raptor",
+      "publisher": "Lumen Black Lotus Labs",
+      "title": "Derailing the Raptor Train",
+      "url": "https://blog.lumen.com/derailing-the-raptor-train/",
+      "published": "2024-09-18",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-raptor",
+      "publisher": "BleepingComputer",
+      "title": "Flax Typhoon hackers infect 260,000 routers, IP cameras with botnet malware",
+      "url": "https://www.bleepingcomputer.com/news/security/flax-typhoon-hackers-infect-260-000-routers-ip-cameras-with-botnet-malware/",
+      "published": "2024-09-18",
+      "type": "news"
+    },
+    {
+      "id": "ofac-integrity",
+      "publisher": "US Treasury",
+      "title": "Treasury sanctions technology company for support to malicious cyber group",
+      "url": "https://home.treasury.gov/news/press-releases/jy2769",
+      "published": "2025-01-03",
+      "type": "government"
+    },
+    {
+      "id": "reliaquest-arcgis",
+      "publisher": "ReliaQuest",
+      "title": "SOE-phisticated persistence: inside Flax Typhoon's ArcGIS compromise",
+      "url": "https://reliaquest.com/blog/threat-spotlight-inside-flax-typhoons-arcgis-compromise/",
+      "published": "2025-10-14",
+      "type": "research"
+    },
+    {
+      "id": "cyberscoop-arcgis",
+      "publisher": "CyberScoop",
+      "title": "Flax Typhoon can turn your own software against you",
+      "url": "https://cyberscoop.com/flax-typhoon-hinese-state-hackers-arcgis-backdoor-webshell/",
+      "published": "2025-10-14",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-domains",
+      "publisher": "BleepingComputer",
+      "title": "FBI disrupts Chinese hacking tools used to breach critical infrastructure",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-disrupts-chinese-hacking-tools-used-to-breach-critical-infrastructure/",
+      "published": "2026-10-08",
+      "type": "news"
+    },
+    {
+      "id": "bitdefender-domains",
+      "publisher": "Bitdefender",
+      "title": "FBI seizes Flax Typhoon hacking domains as seven nations warn of data theft",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fbi-seizes-flax-typhoon-hacking-domains",
+      "published": "2026-10-09",
+      "type": "news"
+    },
+    {
+      "id": "esecurity-domains",
+      "publisher": "eSecurity Planet",
+      "title": "FBI seizes 7 domains linked to Flax Typhoon hacking tools",
+      "url": "https://www.esecurityplanet.com/threats/news-fbi-seizes-domains-flax-typhoon-hacking-tools/",
+      "published": "2026-10-13",
+      "type": "news"
+    },
+    {
+      "id": "ap-denial",
+      "publisher": "Associated Press",
+      "title": "China protests US sanctions for its alleged role in hacking, complains of foreign hacker attacks",
+      "url": "https://www.yahoo.com/news/beijing-based-cyber-group-protests-075216176.html",
+      "published": "2025-01-06",
+      "type": "news"
+    }
+  ]
+}

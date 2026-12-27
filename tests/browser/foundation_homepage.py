@@ -62,10 +62,10 @@ def check_protected_home_hero_and_sequence(browser: Browser) -> None:
     assert abs(card_box["height"] - canvas_box["height"]) <= 2.1
     assert copy_box["x"] >= card_box["x"] and copy_box["y"] >= card_box["y"]
 
-    # Both sections ship visible with placeholder cards (no layout shift);
-    # the lists drop aria-busy once the real cards are in.
+    # The writeups section ships visible with placeholder cards (no layout shift);
+    # its list drops aria-busy once the real cards are in.
     page.locator("#latest:not([hidden]) #latest-list:not([aria-busy])").wait_for(timeout=10_000)
-    page.locator("#threat-actors:not([hidden]) #actor-list:not([aria-busy])").wait_for(timeout=10_000)
+    page.locator("#threat-actors #actor-list").wait_for(timeout=10_000)
     assert page.locator(".is-placeholder").count() == 0
     section_ids = page.locator("main#top > section.section").evaluate_all(
         "sections => sections.map(section => section.id)"
@@ -78,9 +78,9 @@ def check_protected_home_hero_and_sequence(browser: Browser) -> None:
     assert forms.evaluate_all("all => all.map((f) => [f.getAttribute('action'), f.method, f.querySelectorAll('input[name=q]').length])") == [["/watchfloor/", "get", 1], ["/observer/", "get", 1]]
     assert page.locator("#observer-results, #observer-suggestions").count() == 0
 
-    # Threat actors: one card per published dossier, straight into the dossier.
-    cards = page.locator("#actor-list .actor-card")
-    assert cards.count() == 5
+    # Threat actors: one line per published dossier, straight into the dossier.
+    cards = page.locator("#actor-list a")
+    assert cards.count() == 21
     hrefs = cards.evaluate_all("cards => cards.map(card => card.getAttribute('href'))")
     assert all(href.startswith("/threat-actors/") and href.endswith("/") for href in hrefs)
     assert "/threat-actors/bauxite/" in hrefs

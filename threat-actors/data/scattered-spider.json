@@ -1,0 +1,1204 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-scattered-spider",
+  "slug": "scattered-spider",
+  "name": "Scattered Spider",
+  "summary": "Scattered Spider rings a company's help desk, says it is somebody who works there, and asks for a new password. That call has stopped slot machines, emptied supermarket shelves and cost Transport for London £29 million.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Young English-speaking criminals",
+  "primaryFocus": "Talking their way in, then stealing data and locking servers for money",
+  "knownFor": "Rings the help desk for a password",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Criminal",
+    "assessment": "They do it for money, not for a government. It is a loose crowd that meets on Telegram and Discord, some of them teenagers, so nobody can give a full list of who is in it.",
+    "confidence": "high",
+    "sourceIds": [
+      "mitre-spider",
+      "microsoft-2023",
+      "bleeping-ms"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2022",
+      "qualification": "Microsoft first saw the group early in 2022.",
+      "sourceIds": [
+        "microsoft-2023",
+        "mitre-spider"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "CrowdStrike",
+      "name": "Scattered Spider",
+      "externalId": "G1015",
+      "relationship": "canonical",
+      "description": "The name used on this page, by MITRE as well.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-spider",
+        "crowdstrike-2022"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Octo Tempest",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Microsoft's first name for it was Storm-0875.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-2025",
+        "mitre-spider"
+      ]
+    },
+    {
+      "provider": "Google",
+      "name": "UNC3944",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group, from Google's Mandiant team.",
+      "confidence": "high",
+      "sourceIds": [
+        "google-vmware",
+        "mitre-spider"
+      ]
+    },
+    {
+      "provider": "Group-IB",
+      "name": "0ktapus",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "First used for the fake sign-in pages of 2022, then for the people behind them.",
+      "confidence": "high",
+      "sourceIds": [
+        "groupib-0ktapus",
+        "microsoft-2025"
+      ]
+    },
+    {
+      "provider": "Palo Alto Networks",
+      "name": "Muddled Libra",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "unit42-2025"
+      ]
+    },
+    {
+      "provider": "The people behind it",
+      "name": "Scattered LAPSUS$ Hunters",
+      "externalId": "",
+      "relationship": "overlap",
+      "description": "A name that appeared on Telegram in August 2025, made from three gangs: this one, LAPSUS$ and ShinyHunters. Trustwave doesn't think they have joined into one.",
+      "confidence": "low",
+      "sourceIds": [
+        "trustwave-slh"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "US prosecutors say the group was behind more than 100 break-ins, and that its victims paid more than $100 million.",
+      "confidence": "medium",
+      "sourceIds": [
+        "infosecurity-2026"
+      ]
+    },
+    {
+      "text": "Two people admitted the attack on Transport for London, and were jailed in July 2026. It is the best proven event on this page.",
+      "confidence": "high",
+      "sourceIds": [
+        "nca-tfl",
+        "cps-tfl"
+      ]
+    },
+    {
+      "text": "M&S and Co-op were hit within days of each other in the same way. Four people were arrested in July 2025, but when these shops were attacked the UK's cyber agency could not say whether the attacks were linked.",
+      "confidence": "medium",
+      "sourceIds": [
+        "nca-retail",
+        "ncsc-retail",
+        "cmc-retail"
+      ]
+    },
+    {
+      "text": "Google and Microsoft say the group moved on to insurers and airlines. WestJet has not said who attacked it, so that link rests on press reports.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-insurers",
+        "microsoft-2025",
+        "bleeping-westjet"
+      ]
+    },
+    {
+      "text": "CrowdStrike had low confidence in the link when it first described the attacks on phone companies. Microsoft has since described the same thing.",
+      "confidence": "medium",
+      "sourceIds": [
+        "crowdstrike-2022",
+        "microsoft-2023"
+      ]
+    },
+    {
+      "text": "Google saw no new break-ins by the group in the weeks after the arrests of July 2025. Others use the same phone call now, so a call to a help desk no longer proves who it was.",
+      "confidence": "medium",
+      "sourceIds": [
+        "hackernews-lull"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "United States",
+        "sourceIds": [
+          "groupib-0ktapus",
+          "record-vegas"
+        ]
+      },
+      {
+        "name": "United Kingdom",
+        "sourceIds": [
+          "nca-tfl",
+          "nca-retail"
+        ]
+      },
+      {
+        "name": "Canada",
+        "sourceIds": [
+          "bleeping-airlines"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Phone companies and outsourcers",
+        "sourceIds": [
+          "crowdstrike-2022",
+          "microsoft-2023"
+        ]
+      },
+      {
+        "name": "Casinos and hotels",
+        "sourceIds": [
+          "record-vegas"
+        ]
+      },
+      {
+        "name": "Shops",
+        "sourceIds": [
+          "bleeping-ms",
+          "bleeping-coop"
+        ]
+      },
+      {
+        "name": "Insurers and airlines",
+        "sourceIds": [
+          "google-vmware",
+          "microsoft-2025"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Help desks",
+        "sourceIds": [
+          "google-vmware",
+          "microsoft-2023"
+        ]
+      },
+      {
+        "name": "Okta and Microsoft Entra sign-ins",
+        "sourceIds": [
+          "microsoft-2023",
+          "mitre-spider"
+        ]
+      },
+      {
+        "name": "VMware servers",
+        "sourceIds": [
+          "google-vmware",
+          "bleeping-mgm"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "text-messages-2022",
+      "name": "A text from the IT department",
+      "short": "Fake sign-ins",
+      "period": "March to August 2022",
+      "when": {
+        "from": "2022-03-01",
+        "to": "2022-08-25"
+      },
+      "scope": "0ktapus, says Group-IB",
+      "summary": "Staff at more than 130 companies got a text saying that their password had run out. The link went to a copy of their own company's sign-in page.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A text message, and a fake page that passed the password and the one-time code straight to the attackers.",
+          "scene": "text"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They used both on the real page before the code ran out, and were signed in as that person."
+        },
+        "data": {
+          "state": "reached",
+          "text": "At Twilio, which sends texts for other companies, they reached the accounts of 209 customers."
+        }
+      },
+      "outcome": "passwords",
+      "impact": "Almost 10,000 sign-ins were stolen. Three people at Cloudflare fell for it too, but staff there sign in with a security key, so the passwords were no use.",
+      "confidence": "high",
+      "sourceIds": [
+        "groupib-0ktapus",
+        "bleeping-twilio",
+        "twilio-2022",
+        "cloudflare-2022"
+      ]
+    },
+    {
+      "id": "phone-companies-2022",
+      "name": "Stealing people's phone numbers",
+      "short": "SIM swaps",
+      "period": "June to December 2022",
+      "when": {
+        "from": "2022-06-01",
+        "to": "2022-12-01"
+      },
+      "scope": "Scattered Spider, says CrowdStrike with low confidence",
+      "summary": "The group went after phone companies and the call centres that work for them. It wanted to move other people's numbers to its own phones.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They rang or texted staff, said they were from IT, and had them install a remote control program.",
+          "scene": "helpdesk"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They were back almost every day, and switched accounts on again after the company had switched them off."
+        },
+        "data": {
+          "state": "reached",
+          "text": "The systems that decide which SIM card a number belongs to."
+        }
+      },
+      "outcome": "sim",
+      "impact": "Whoever holds a number gets its calls and its sign-in codes. The group sold this to other criminals, and used it to empty cryptocurrency accounts.",
+      "confidence": "medium",
+      "sourceIds": [
+        "crowdstrike-2022",
+        "microsoft-2023"
+      ]
+    },
+    {
+      "id": "caesars-2023",
+      "name": "A loyalty list held to ransom",
+      "short": "Caesars",
+      "period": "Found 7 September 2023",
+      "when": {
+        "from": "2023-09-07"
+      },
+      "scope": "Scattered Spider, say Las Vegas police",
+      "summary": "Caesars runs casinos across the US. Its list of loyalty members was copied, and the thieves wanted $30 million not to publish it.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They tricked an outside company that did IT support for Caesars.",
+          "scene": "helpdesk"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Caesars saw something odd on its network and called for help."
+        },
+        "data": {
+          "state": "reached",
+          "text": "They had already copied the list, with driving licence and social security numbers in it."
+        }
+      },
+      "outcome": "paid",
+      "impact": "The casinos stayed open. The Wall Street Journal reported that Caesars paid about $15 million. Caesars says only that it took steps to have the data deleted.",
+      "confidence": "high",
+      "sourceIds": [
+        "securityweek-caesars",
+        "bleeping-caesars",
+        "record-vegas"
+      ]
+    },
+    {
+      "id": "mgm-2023",
+      "name": "The slot machines go dark",
+      "short": "MGM Resorts",
+      "period": "September 2023",
+      "when": {
+        "from": "2023-09-11"
+      },
+      "scope": "Scattered Spider, say Las Vegas police",
+      "summary": "Days after Caesars, the same thing happened to MGM Resorts. The attackers say MGM never answered them.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A call to the help desk, by most accounts. MGM hasn't said.",
+          "scene": "helpdesk"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They say they took over Okta, which signs everybody in, and were still there after MGM unplugged it."
+        },
+        "data": {
+          "state": "locked",
+          "text": "More than 100 servers were scrambled with BlackCat ransomware, say the attackers."
+        }
+      },
+      "outcome": "casino",
+      "impact": "Slot machines, cash machines, card payments and bookings all stopped. It cost MGM about $100 million, and customers' details were stolen.",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-mgm",
+        "bleeping-mgm-cost",
+        "record-vegas"
+      ]
+    },
+    {
+      "id": "tfl-2024",
+      "name": "One call to Transport for London",
+      "short": "London",
+      "period": "31 August to 3 September 2024",
+      "when": {
+        "from": "2024-08-31"
+      },
+      "scope": "Two members, jailed for five and a half years each in July 2026",
+      "summary": "Transport for London runs the capital's trains and buses. The people who broke in talked about cutting off everybody's access.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They tricked the help desk.",
+          "scene": "helpdesk"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Transport for London pulled the plug on its own network to stop them going further."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Details of millions of Oyster card holders, and perhaps the bank details of about 5,000."
+        }
+      },
+      "outcome": "tube",
+      "impact": "The trains and buses kept running. But 148 systems stopped, all 27,000 staff had to reset their passwords in person, and it cost £29 million. Computer Weekly puts it at almost £40 million.",
+      "confidence": "high",
+      "sourceIds": [
+        "nca-tfl",
+        "cps-tfl",
+        "computerweekly-tfl",
+        "bleeping-tfl"
+      ]
+    },
+    {
+      "id": "marks-and-spencer-2025",
+      "name": "Marks & Spencer closes its online shop",
+      "short": "M&S",
+      "period": "From 17 April 2025",
+      "when": {
+        "from": "2025-04-17"
+      },
+      "scope": "Linked to Scattered Spider by press reports. DragonForce, says M&S",
+      "summary": "Marks & Spencer sells food and clothes across the UK. In April 2025 card payments and online orders began to fail.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They posed as an employee, with that person's details to hand, and had a password reset. Another company was involved.",
+          "scene": "helpdesk"
+        },
+        "office": {
+          "state": "reached",
+          "text": "M&S noticed two days later. Press reports say the database of everybody's scrambled passwords had been copied as early as February."
+        },
+        "data": {
+          "state": "locked",
+          "text": "DragonForce ransomware scrambled its VMware servers. Customers' details were stolen too."
+        }
+      },
+      "outcome": "basket",
+      "impact": "No online clothing orders for seven weeks, and gaps on the shelves. M&S expected to lose about £300 million, and got £100 million of it back from insurance.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-ms",
+        "bleeping-ms-hearing",
+        "insurancejournal-hearing",
+        "bbc-ms",
+        "rte-ms",
+        "ms-results-2026"
+      ]
+    },
+    {
+      "id": "co-op-2025",
+      "name": "Co-op pulls its own plug",
+      "short": "Co-op",
+      "period": "22 April 2025",
+      "when": {
+        "from": "2025-04-22"
+      },
+      "scope": "Linked to Scattered Spider by press reports. DragonForce claimed it",
+      "summary": "Co-op, another British supermarket, was hit days after M&S. It switched its own computers off before they could be scrambled.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They posed as an employee, answered the security questions and had the account reset.",
+          "scene": "helpdesk"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They copied the password database, so Co-op had to rebuild the servers that check everybody's password."
+        },
+        "data": {
+          "state": "reached",
+          "text": "They copied the names and contact details of all 6.5 million members. By the attackers' own account, nothing was locked."
+        }
+      },
+      "outcome": "shelves",
+      "impact": "Shelves went bare and it lost £206 million in sales, but it recovered faster than M&S. The attackers complained that Co-op had \"yanked their own plug\".",
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-coop",
+        "insurancejournal-hearing",
+        "bbc-coop",
+        "bleeping-coop-members",
+        "bleeping-coop-cost"
+      ]
+    },
+    {
+      "id": "airlines-2025",
+      "name": "Insurers first, then airlines",
+      "short": "Airlines",
+      "period": "June and July 2025",
+      "when": {
+        "from": "2025-06-07",
+        "to": "2025-07-16"
+      },
+      "scope": "Scattered Spider, say Google, Microsoft and Palo Alto Networks",
+      "summary": "The group works through one kind of company at a time. After shops it turned to American insurers, and then to airlines in North America.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "At WestJet, a Canadian airline, they are said to have reset somebody's password themselves.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "They added a phone of their own for the sign-in codes, then came in like anybody working from home."
+        },
+        "data": {
+          "state": "reached",
+          "text": "WestJet lost the details of 1.2 million customers, some passports included."
+        }
+      },
+      "outcome": "plane",
+      "impact": "WestJet's app went down for a while, and nobody official has said who did it. Three American insurers were hit in the same month.",
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-airlines",
+        "bleeping-westjet",
+        "bleeping-insurers",
+        "microsoft-2025"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They ring up and ask",
+      "description": "They learn a real employee's details from old leaks, then ring the help desk as that person. A second call, as somebody more senior, gets them further.",
+      "scope": "Scattered Spider",
+      "confidence": "high",
+      "sourceIds": [
+        "google-vmware",
+        "microsoft-2023"
+      ]
+    },
+    {
+      "name": "They are quick",
+      "description": "The time from the first phone call to locked servers can be a few hours.",
+      "scope": "Scattered Spider",
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-vmware"
+      ]
+    },
+    {
+      "name": "They read what you say about them",
+      "description": "Once in, they search email, Slack and Teams for talk of the break-in, so they know what the defenders will do next.",
+      "scope": "Scattered Spider",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-spider"
+      ]
+    },
+    {
+      "name": "They frighten people",
+      "description": "In rare cases they have used home addresses and family names to threaten staff into giving up a password.",
+      "scope": "Scattered Spider",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-2023"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "The 0ktapus kit",
+      "description": "Copies of a company's Okta sign-in page. Whatever was typed in went to the attackers through Telegram.",
+      "scope": "Scattered Spider",
+      "seenIn": [
+        "text-messages-2022"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "groupib-0ktapus",
+        "cloudflare-2022"
+      ]
+    },
+    {
+      "name": "Remote control programs",
+      "description": "AnyDesk, TeamViewer and others like them. IT teams use them every day, so they don't look like an attack.",
+      "scope": "Scattered Spider",
+      "seenIn": [
+        "phone-companies-2022"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-spider",
+        "crowdstrike-2022"
+      ]
+    },
+    {
+      "name": "BlackCat",
+      "description": "Ransomware rented from another gang, also called ALPHV. The group used it mostly on VMware servers.",
+      "scope": "Scattered Spider",
+      "seenIn": [
+        "mgm-2023"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "bleeping-mgm",
+        "microsoft-2023"
+      ]
+    },
+    {
+      "name": "DragonForce",
+      "description": "Ransomware that its makers rent out to anybody who will share the money.",
+      "scope": "Scattered Spider",
+      "seenIn": [
+        "marks-and-spencer-2025"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "bleeping-ms",
+        "bbc-ms",
+        "mitre-spider"
+      ]
+    },
+    {
+      "name": "Teleport",
+      "description": "A real remote access tool. They put it on the server that runs all the others, to keep their way in.",
+      "scope": "Scattered Spider",
+      "confidence": "high",
+      "sourceIds": [
+        "google-vmware",
+        "mitre-spider"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1684.001",
+        "name": "Social Engineering: Impersonation",
+        "tactic": "Stealth",
+        "behaviour": "Pretended to be an employee on the phone to the help desk.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "caesars-2023",
+          "mgm-2023",
+          "tfl-2024",
+          "marks-and-spencer-2025",
+          "co-op-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "google-vmware",
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1598.003",
+        "name": "Phishing for Information: Spearphishing Link",
+        "tactic": "Reconnaissance",
+        "behaviour": "Texted links to copies of a company's sign-in page.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "text-messages-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "groupib-0ktapus",
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1566.004",
+        "name": "Phishing: Spearphishing Voice",
+        "tactic": "Initial Access",
+        "behaviour": "Rang staff as the IT department and had them install a program.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "phone-companies-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "crowdstrike-2022",
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1621",
+        "name": "Multi-Factor Authentication Request Generation",
+        "tactic": "Credential Access",
+        "behaviour": "Sent sign-in prompts to a phone until the person gave in and pressed yes.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "phone-companies-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "crowdstrike-2022",
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1556.006",
+        "name": "Modify Authentication Process: Multi-Factor Authentication",
+        "tactic": "Persistence",
+        "behaviour": "Added their own phone to somebody's account, so the codes came to them.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "airlines-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-airlines",
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1484.002",
+        "name": "Domain or Tenant Policy Modification: Trust Modification",
+        "tactic": "Defense Impairment",
+        "behaviour": "Connected a second sign-in system of their own, so they could sign in as anybody.",
+        "scope": "Scattered Spider",
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-2023",
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1219.002",
+        "name": "Remote Access Tools: Remote Desktop Software",
+        "tactic": "Command and Control",
+        "behaviour": "Kept their way in with ordinary remote control programs.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "phone-companies-2022"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "crowdstrike-2022",
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1003.003",
+        "name": "OS Credential Dumping: NTDS",
+        "tactic": "Credential Access",
+        "behaviour": "Copied the database that holds everybody's scrambled passwords.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "marks-and-spencer-2025",
+          "co-op-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-ms",
+          "bleeping-coop",
+          "google-vmware"
+        ]
+      },
+      {
+        "id": "T1213.005",
+        "name": "Data from Information Repositories: Messaging Applications",
+        "tactic": "Collection",
+        "behaviour": "Searched Slack and Teams for what was being said about them.",
+        "scope": "Scattered Spider",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1567.002",
+        "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+        "tactic": "Exfiltration",
+        "behaviour": "Sent stolen files to ordinary file sharing and cloud sites.",
+        "scope": "Scattered Spider",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-spider"
+        ]
+      },
+      {
+        "id": "T1486",
+        "name": "Data Encrypted for Impact",
+        "tactic": "Impact",
+        "behaviour": "Scrambled the VMware servers that everything else runs on.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "mgm-2023",
+          "marks-and-spencer-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-mgm",
+          "bleeping-ms",
+          "google-vmware"
+        ]
+      },
+      {
+        "id": "T1657",
+        "name": "Financial Theft",
+        "tactic": "Impact",
+        "behaviour": "Asked for money not to publish what they had taken.",
+        "scope": "Scattered Spider",
+        "seenIn": [
+          "caesars-2023",
+          "mgm-2023",
+          "marks-and-spencer-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "bleeping-caesars",
+          "bbc-ms",
+          "mitre-spider"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or hashes are listed. The group registers new web addresses for each victim, and its best tool is a phone call.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Stop resetting passwords over the phone",
+      "description": "At the very least, not for administrators. See the person, or ring them back on a number you already hold.",
+      "links": [
+        {
+          "label": "4723 / 4724",
+          "href": "/observer/?id=evt-4723"
+        }
+      ],
+      "sourceIds": [
+        "google-vmware"
+      ]
+    },
+    {
+      "name": "Sign in with security keys or passkeys",
+      "description": "They won't work on a fake page. That is what saved Cloudflare when three people typed in their passwords.",
+      "links": [
+        {
+          "label": "Stolen sessions",
+          "href": "/observer/?id=attack-adversary-in-the-middle-phishing-and-cookie-theft"
+        },
+        {
+          "label": "MFA fatigue",
+          "href": "/observer/?id=attack-mfa-fatigue"
+        }
+      ],
+      "sourceIds": [
+        "cloudflare-2022",
+        "microsoft-2025"
+      ]
+    },
+    {
+      "name": "Watch for a reset, then a new phone",
+      "description": "A password reset followed by a new device for sign-in codes is their pattern. Check both against the help desk's own tickets.",
+      "links": [
+        {
+          "label": "New sign-in methods",
+          "href": "/observer/?id=attack-mfa-method-registration-abuse"
+        },
+        {
+          "label": "4723 / 4724",
+          "href": "/observer/?id=evt-4723"
+        }
+      ],
+      "sourceIds": [
+        "google-vmware"
+      ]
+    },
+    {
+      "name": "Guard the servers that run the servers",
+      "description": "Turn on VMware's lockdown mode, raise an alarm when anybody joins the ESX Admins group, and keep backups where the same account can't delete them.",
+      "links": [
+        {
+          "label": "4728",
+          "href": "/observer/?id=evt-4728"
+        },
+        {
+          "label": "Ransomware",
+          "href": "/observer/?id=attack-ransomware"
+        },
+        {
+          "label": "NTDS.dit theft",
+          "href": "/observer/?id=attack-ntdsdit-theft"
+        }
+      ],
+      "sourceIds": [
+        "google-vmware"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-spider",
+      "publisher": "MITRE ATT&CK",
+      "title": "Scattered Spider, G1015",
+      "url": "https://attack.mitre.org/groups/G1015/",
+      "published": "2023-07-05",
+      "updated": "2026-09-11",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "groupib-0ktapus",
+      "publisher": "Group-IB",
+      "title": "Roasting 0ktapus: the phishing campaign going after Okta identity credentials",
+      "url": "https://www.group-ib.com/blog/0ktapus/",
+      "published": "2022-08-25",
+      "updated": "2025-09-10",
+      "type": "research"
+    },
+    {
+      "id": "cloudflare-2022",
+      "publisher": "Cloudflare",
+      "title": "The mechanics of a sophisticated phishing scam and how we stopped it",
+      "url": "https://blog.cloudflare.com/2022-07-sms-phishing-attacks/",
+      "published": "2022-08-09",
+      "type": "research"
+    },
+    {
+      "id": "twilio-2022",
+      "publisher": "Twilio",
+      "title": "Incident report: employee and customer account compromise",
+      "url": "https://www.twilio.com/en-us/blog/august-2022-social-engineering-attack",
+      "published": "2022-08-07",
+      "updated": "2022-10-27",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-twilio",
+      "publisher": "BleepingComputer",
+      "title": "Twilio discloses another hack from June, blames voice phishing",
+      "url": "https://www.bleepingcomputer.com/news/security/twilio-discloses-another-hack-from-june-blames-voice-phishing/",
+      "published": "2022-10-27",
+      "type": "news"
+    },
+    {
+      "id": "crowdstrike-2022",
+      "publisher": "CrowdStrike",
+      "title": "Intrusion campaign targeting telco and BPO companies",
+      "url": "https://www.crowdstrike.com/en-us/blog/analysis-of-intrusion-campaign-targeting-telecom-and-bpo-companies/",
+      "published": "2022-12-01",
+      "updated": "2025-05-06",
+      "type": "research"
+    },
+    {
+      "id": "microsoft-2023",
+      "publisher": "Microsoft",
+      "title": "Octo Tempest crosses boundaries to facilitate extortion, encryption, and destruction",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/10/25/octo-tempest-crosses-boundaries-to-facilitate-extortion-encryption-and-destruction/",
+      "published": "2023-10-25",
+      "type": "research"
+    },
+    {
+      "id": "securityweek-caesars",
+      "publisher": "SecurityWeek",
+      "title": "Caesars confirms ransomware hack, stolen loyalty program database",
+      "url": "https://www.securityweek.com/caesars-confirms-ransomware-hack-stolen-loyalty-program-database/",
+      "published": "2023-09-14",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-caesars",
+      "publisher": "BleepingComputer",
+      "title": "Caesars Entertainment confirms ransom payment, customer data theft",
+      "url": "https://www.bleepingcomputer.com/news/security/caesars-entertainment-confirms-ransom-payment-customer-data-theft/",
+      "published": "2023-09-14",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-mgm",
+      "publisher": "BleepingComputer",
+      "title": "MGM casino's ESXi servers allegedly encrypted in ransomware attack",
+      "url": "https://www.bleepingcomputer.com/news/security/mgm-casinos-esxi-servers-allegedly-encrypted-in-ransomware-attack/",
+      "published": "2023-09-14",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-mgm-cost",
+      "publisher": "BleepingComputer",
+      "title": "MGM Resorts ransomware attack led to $100 million loss, data theft",
+      "url": "https://www.bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/",
+      "published": "2023-10-06",
+      "type": "news"
+    },
+    {
+      "id": "record-vegas",
+      "publisher": "The Record",
+      "title": "Alleged Scattered Spider member turns self in to Las Vegas police",
+      "url": "https://therecord.media/las-vegas-arrest-scattered-spider-suspect-turns-self-in",
+      "published": "2025-09-22",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-tfl",
+      "publisher": "BleepingComputer",
+      "title": "Transport for London confirms customer data stolen in cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/transport-for-london-confirms-customer-data-stolen-in-cyberattack/",
+      "published": "2024-09-12",
+      "type": "news"
+    },
+    {
+      "id": "nca-tfl",
+      "publisher": "UK National Crime Agency",
+      "title": "Two sentenced for hacking Transport for London in UK's biggest ever cyber crime case",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/two-sentenced-for-hacking-transport-for-london-in-uk-s-biggest-ever-cyber-crime-case",
+      "published": "2026-07-16",
+      "type": "government"
+    },
+    {
+      "id": "cps-tfl",
+      "publisher": "UK Crown Prosecution Service",
+      "title": "Cyberhackers who targeted TfL jailed for more than five years each",
+      "url": "https://www.cps.gov.uk/national-news/news/cyberhackers-who-targeted-tfl-jailed-more-five-years-each",
+      "published": "2026-07-16",
+      "type": "government"
+    },
+    {
+      "id": "computerweekly-tfl",
+      "publisher": "Computer Weekly",
+      "title": "Scattered Spider hackers sentenced over TfL attack",
+      "url": "https://www.computerweekly.com/news/366645859/Scattered-Spider-hackers-sentenced-over-TfL-attack",
+      "published": "2026-07-16",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-ms",
+      "publisher": "BleepingComputer",
+      "title": "Marks & Spencer breach linked to Scattered Spider ransomware attack",
+      "url": "https://www.bleepingcomputer.com/news/security/marks-and-spencer-breach-linked-to-scattered-spider-ransomware-attack/",
+      "published": "2025-04-28",
+      "updated": "2025-04-30",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-ms-hearing",
+      "publisher": "BleepingComputer",
+      "title": "M&S confirms social engineering led to massive ransomware attack",
+      "url": "https://www.bleepingcomputer.com/news/security/mands-confirms-social-engineering-led-to-massive-ransomware-attack/",
+      "published": "2025-07-08",
+      "type": "news"
+    },
+    {
+      "id": "insurancejournal-hearing",
+      "publisher": "Insurance Journal",
+      "title": "M&S says April cyberattack caused by third-party impersonation",
+      "url": "https://www.insurancejournal.com/news/international/2025/07/10/831058.htm",
+      "published": "2025-07-10",
+      "type": "news"
+    },
+    {
+      "id": "bbc-ms",
+      "publisher": "BBC News",
+      "title": "M&S hackers sent abuse and ransom demand directly to CEO",
+      "url": "https://www.bbc.co.uk/news/articles/cr58pqjlnjlo",
+      "published": "2025-06-06",
+      "type": "news"
+    },
+    {
+      "id": "rte-ms",
+      "publisher": "RTÉ News",
+      "title": "M&S expects profit recovery after cyber hack-driven slump",
+      "url": "https://www.rte.ie/news/business/2026/0520/1574261-marks-spencer-annual-results/",
+      "published": "2026-05-20",
+      "type": "news"
+    },
+    {
+      "id": "ms-results-2026",
+      "publisher": "Marks & Spencer",
+      "title": "Full year results for the 52 weeks ended 28 March 2026",
+      "url": "https://corporate.marksandspencer.com/newsroom/press-releases/full-year-results-52-weeks-ended-28-march-2026",
+      "published": "2026-05-20",
+      "type": "company"
+    },
+    {
+      "id": "bleeping-coop",
+      "publisher": "BleepingComputer",
+      "title": "Co-op confirms data theft after DragonForce ransomware claims attack",
+      "url": "https://www.bleepingcomputer.com/news/security/co-op-confirms-data-theft-after-dragonforce-ransomware-claims-attack/",
+      "published": "2025-05-02",
+      "type": "news"
+    },
+    {
+      "id": "bbc-coop",
+      "publisher": "BBC News",
+      "title": "'They yanked their own plug': how Co-op averted an even worse cyber attack",
+      "url": "https://www.bbc.co.uk/news/articles/cwy382w9eglo",
+      "published": "2025-05-15",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-coop-members",
+      "publisher": "BleepingComputer",
+      "title": "Co-op confirms data of 6.5 million members stolen in cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/co-op-confirms-data-of-65-million-members-stolen-in-cyberattack/",
+      "published": "2025-07-16",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-coop-cost",
+      "publisher": "BleepingComputer",
+      "title": "Co-op says it lost $107 million after Scattered Spider attack",
+      "url": "https://www.bleepingcomputer.com/news/security/co-op-says-it-lost-107-million-after-scattered-spider-attack/",
+      "published": "2025-09-25",
+      "type": "news"
+    },
+    {
+      "id": "ncsc-retail",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "Incidents impacting retailers",
+      "url": "https://www.ncsc.gov.uk/blog-post/incidents-impacting-retailers",
+      "published": "2025-05-04",
+      "type": "government"
+    },
+    {
+      "id": "cmc-retail",
+      "publisher": "Cyber Monitoring Centre",
+      "title": "Statement on ransomware incidents in the retail sector",
+      "url": "https://cybermonitoringcentre.com/2025/06/20/cyber-monitoring-centre-statement-on-ransomware-incidents-in-the-retail-sector-june-2025/",
+      "published": "2025-06-20",
+      "type": "research"
+    },
+    {
+      "id": "nca-retail",
+      "publisher": "UK National Crime Agency",
+      "title": "Retail cyber attacks: NCA arrest four for attacks on M&S, Co-op and Harrods",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/retail-cyber-attacks-nca-arrest-four-for-attacks-on-m-s-co-op-and-harrods",
+      "published": "2025-07-10",
+      "type": "government"
+    },
+    {
+      "id": "bleeping-insurers",
+      "publisher": "BleepingComputer",
+      "title": "Google warns Scattered Spider hackers now target US insurance companies",
+      "url": "https://www.bleepingcomputer.com/news/security/google-warns-scattered-spider-hackers-now-target-us-insurance-companies/",
+      "published": "2025-06-16",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-airlines",
+      "publisher": "BleepingComputer",
+      "title": "Scattered Spider hackers shift focus to aviation, transportation firms",
+      "url": "https://www.bleepingcomputer.com/news/security/scattered-spider-hackers-shift-focus-to-aviation-transportation-firms/",
+      "published": "2025-06-27",
+      "type": "news"
+    },
+    {
+      "id": "bleeping-westjet",
+      "publisher": "BleepingComputer",
+      "title": "WestJet data breach exposes travel details of 1.2 million customers",
+      "url": "https://www.bleepingcomputer.com/news/security/westjet-confirms-recent-breach-exposed-customers-passports/",
+      "published": "2025-10-01",
+      "type": "news"
+    },
+    {
+      "id": "microsoft-2025",
+      "publisher": "Microsoft",
+      "title": "Protecting customers from Octo Tempest attacks across multiple industries",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/07/16/protecting-customers-from-octo-tempest-attacks-across-multiple-industries/",
+      "published": "2025-07-16",
+      "type": "research"
+    },
+    {
+      "id": "google-vmware",
+      "publisher": "Google",
+      "title": "From help desk to hypervisor: defending your VMware vSphere estate from UNC3944",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/defending-vsphere-from-unc3944",
+      "published": "2025-07-23",
+      "type": "research"
+    },
+    {
+      "id": "bleeping-vmware",
+      "publisher": "BleepingComputer",
+      "title": "Scattered Spider is running a VMware ESXi hacking spree",
+      "url": "https://www.bleepingcomputer.com/news/security/scattered-spider-is-running-a-vmware-esxi-hacking-spree/",
+      "published": "2025-07-27",
+      "type": "news"
+    },
+    {
+      "id": "unit42-2025",
+      "publisher": "Palo Alto Networks Unit 42",
+      "title": "Muddled Libra threat assessment: further-reaching, faster, more impactful",
+      "url": "https://unit42.paloaltonetworks.com/muddled-libra/",
+      "published": "2025-07-25",
+      "updated": "2025-08-05",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-lull",
+      "publisher": "The Hacker News",
+      "title": "Scattered Spider hacker arrests halt attacks, but copycat threats sustain security pressure",
+      "url": "https://thehackernews.com/2025/07/scattered-spider-hacker-arrests-halt.html",
+      "published": "2025-07-30",
+      "type": "news"
+    },
+    {
+      "id": "infosecurity-2026",
+      "publisher": "Infosecurity Magazine",
+      "title": "Alleged Scattered Spider member extradited to US",
+      "url": "https://www.infosecurity-magazine.com/news/scattered-spider-member-extradited/",
+      "published": "2026-07-02",
+      "type": "news"
+    },
+    {
+      "id": "trustwave-slh",
+      "publisher": "Trustwave SpiderLabs",
+      "title": "Scattered LAPSUS$ Hunters: anatomy of a federated cybercriminal brand",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/scattered-lapsuss-hunters-anatomy-of-a-federated-cybercriminal-brand",
+      "published": "2025-11-04",
+      "updated": "2026-08-14",
+      "type": "research"
+    }
+  ],
+  "url": "/threat-actors/scattered-spider/",
+  "artifacts": {
+    "json": "/threat-actors/data/scattered-spider.json",
+    "enterpriseNavigator": "/threat-actors/data/scattered-spider-enterprise-navigator.json"
+  }
+}

@@ -1,0 +1,1053 @@
+{
+  "schemaVersion": 1,
+  "id": "actor-apt29",
+  "slug": "apt29",
+  "name": "APT29",
+  "summary": "APT29 is Russia's foreign spy service at work. It's quiet and patient, and it likes to sign in with a real account rather than break something.",
+  "distribution": "TLP:CLEAR",
+  "status": "active",
+  "actorType": "Russian government hackers",
+  "primaryFocus": "Governments, embassies and the companies that serve them",
+  "knownFor": "Hid in the SolarWinds update",
+  "lastReviewed": "2026-12-27",
+  "overallConfidence": "high",
+  "stateAffiliation": {
+    "state": "Russia",
+    "assessment": "The US and the UK say that APT29 is part of the SVR, Russia's foreign intelligence service.",
+    "confidence": "high",
+    "sourceIds": [
+      "mitre-apt29",
+      "ukgov-solarwinds"
+    ]
+  },
+  "observedSince": [
+    {
+      "label": "Active since",
+      "value": "2008",
+      "qualification": "MITRE dates it to at least 2008.",
+      "sourceIds": [
+        "mitre-apt29"
+      ]
+    }
+  ],
+  "designations": [
+    {
+      "provider": "MITRE",
+      "name": "APT29",
+      "externalId": "G0016",
+      "relationship": "canonical",
+      "description": "The name used on this page.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt29"
+      ]
+    },
+    {
+      "provider": "CrowdStrike",
+      "name": "Cozy Bear",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt29"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Midnight Blizzard",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "The same group. Microsoft used to call it NOBELIUM.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt29",
+        "microsoft-guidance"
+      ]
+    },
+    {
+      "provider": "F-Secure and others",
+      "name": "The Dukes",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "An older name, from the names of its malware.",
+      "confidence": "high",
+      "sourceIds": [
+        "mitre-apt29",
+        "ncsc-vaccines"
+      ]
+    },
+    {
+      "provider": "Mandiant",
+      "name": "UNC2452",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "What the SolarWinds attackers were called before anybody knew who they were.",
+      "confidence": "high",
+      "sourceIds": [
+        "fireeye-solarwinds",
+        "mitre-apt29"
+      ]
+    },
+    {
+      "provider": "Microsoft",
+      "name": "Storm-2945",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "One team inside the group. It's behind the hotel wifi attacks.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-captivecrunch"
+      ]
+    },
+    {
+      "provider": "Anthropic",
+      "name": "GTG-20006",
+      "externalId": "",
+      "relationship": "associated",
+      "description": "Anthropic's name for the people who used its AI. It says that they fit Midnight Blizzard.",
+      "confidence": "medium",
+      "sourceIds": [
+        "anthropic-report"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "text": "The US and the UK blame the SVR for SolarWinds, and for years of spying on governments.",
+      "confidence": "high",
+      "sourceIds": [
+        "ukgov-solarwinds",
+        "mitre-apt29"
+      ]
+    },
+    {
+      "text": "The story of the Dutch and the camera comes from a dozen people who didn't want to be named.",
+      "confidence": "medium",
+      "sourceIds": [
+        "nos-dutch"
+      ]
+    },
+    {
+      "text": "Sekoia puts the link between APT29 and the attacks on phones at moderate to high.",
+      "confidence": "medium",
+      "sourceIds": [
+        "sekoia-phones"
+      ]
+    },
+    {
+      "text": "How the hotels' wifi systems were first broken into wasn't settled when Microsoft wrote about it.",
+      "confidence": "medium",
+      "sourceIds": [
+        "microsoft-captivecrunch"
+      ]
+    }
+  ],
+  "targets": {
+    "regions": [
+      {
+        "name": "United States",
+        "sourceIds": [
+          "nos-dutch",
+          "techtarget-solarwinds"
+        ]
+      },
+      {
+        "name": "Europe",
+        "sourceIds": [
+          "checkpoint-wine",
+          "ukgov-solarwinds"
+        ]
+      },
+      {
+        "name": "Ukraine",
+        "sourceIds": [
+          "anthropic-report",
+          "hackernews-phones"
+        ]
+      },
+      {
+        "name": "United Kingdom and Canada",
+        "sourceIds": [
+          "ncsc-vaccines"
+        ]
+      }
+    ],
+    "sectors": [
+      {
+        "name": "Foreign ministries and embassies",
+        "sourceIds": [
+          "checkpoint-wine",
+          "anthropic-report"
+        ]
+      },
+      {
+        "name": "Technology companies",
+        "sourceIds": [
+          "fireeye-solarwinds",
+          "microsoft-actions"
+        ]
+      },
+      {
+        "name": "Think tanks and charities",
+        "sourceIds": [
+          "microsoft-rdp",
+          "ncsc-vaccines"
+        ]
+      },
+      {
+        "name": "Medical research",
+        "sourceIds": [
+          "ncsc-vaccines"
+        ]
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Microsoft 365 and Entra",
+        "sourceIds": [
+          "microsoft-guidance",
+          "microsoft-captivecrunch"
+        ]
+      },
+      {
+        "name": "Hotel wifi",
+        "sourceIds": [
+          "microsoft-captivecrunch"
+        ]
+      },
+      {
+        "name": "Phones",
+        "sourceIds": [
+          "sekoia-phones"
+        ]
+      },
+      {
+        "name": "Remote Desktop",
+        "sourceIds": [
+          "microsoft-rdp"
+        ]
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "id": "corridor-2014",
+      "name": "The spies who were spied on",
+      "short": "The corridor",
+      "period": "Late 2014",
+      "when": {
+        "from": "2014-11-01",
+        "to": "2014-12-31"
+      },
+      "scope": "The SVR, says Dutch intelligence, as reported by NOS",
+      "summary": "The group broke into the US State Department, and then the White House. It didn't know that the Dutch were in its own computers, and in the camera in its corridor.",
+      "route": {
+        "in": {
+          "state": "unknown",
+          "text": "Not said.",
+          "scene": "unknown"
+        },
+        "office": {
+          "state": "reached",
+          "text": "The State Department, and the ordinary network of the White House. Not the secret ones."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Private memos, some of the president's email, and his travel plans."
+        }
+      },
+      "outcome": "corridor",
+      "impact": "The Dutch saw who walked in to work, and warned the Americans. Even so, it took more than a day to push the hackers out.",
+      "confidence": "medium",
+      "sourceIds": [
+        "nos-dutch"
+      ]
+    },
+    {
+      "id": "vaccines-2020",
+      "name": "The race for a vaccine",
+      "short": "Covid vaccines",
+      "period": "2020",
+      "when": {
+        "from": "2020-02-01",
+        "to": "2020-07-16"
+      },
+      "scope": "APT29, say the UK, Canada and the US",
+      "summary": "While laboratories were working on the first Covid vaccines, APT29 was trying to read their notes. It went after the UK, the US and Canada.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Known flaws in systems that face the internet. They scanned for ones that nobody had fixed.",
+          "scene": "edge"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Two pieces of malware made by the group, WellMess and WellMail."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said. They wanted research on making and testing vaccines."
+        }
+      },
+      "outcome": "vial",
+      "impact": "The three countries warned everybody while it was still going on.",
+      "confidence": "high",
+      "sourceIds": [
+        "ncsc-vaccines",
+        "cyberscoop-vaccines"
+      ]
+    },
+    {
+      "id": "solarwinds-2020",
+      "name": "The update that everybody trusted",
+      "short": "SolarWinds",
+      "period": "March to December 2020",
+      "when": {
+        "from": "2020-03-24",
+        "to": "2020-12-13"
+      },
+      "scope": "The SVR, say the US and the UK",
+      "summary": "SolarWinds makes a program that watches over big networks. The group got into the place where the program is built, and hid a back door in the next update.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A real update, signed by the real company. Around 18,000 customers installed it.",
+          "scene": "update"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Most of them were left alone. In the ones that mattered, the group carried on by hand."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Email, mostly. They made their own sign-in passes, so they looked like staff."
+        }
+      },
+      "outcome": "chosen",
+      "impact": "Nine US government agencies and about 100 companies were broken into. The security firm FireEye found it, after it was hit itself.",
+      "confidence": "high",
+      "sourceIds": [
+        "fireeye-solarwinds",
+        "techtarget-solarwinds",
+        "ukgov-solarwinds",
+        "mitre-apt29"
+      ]
+    },
+    {
+      "id": "microsoft-2023",
+      "name": "The test account nobody remembered",
+      "short": "Microsoft",
+      "period": "November 2023 to March 2024",
+      "when": {
+        "from": "2023-11-25",
+        "to": "2024-03-08"
+      },
+      "scope": "Midnight Blizzard, says Microsoft",
+      "summary": "Microsoft had an old account that was made for testing. Its password could be guessed, and there was no second check. From there they reached the bosses' email.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "They tried a few common passwords, slowly, from the home connections of ordinary people.",
+          "scene": "password"
+        },
+        "office": {
+          "state": "reached",
+          "text": "An old test app still had rights in Microsoft's real network. They used it to give themselves more."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Email of senior managers and security staff. They first looked for what Microsoft knew about them."
+        }
+      },
+      "outcome": "letters",
+      "impact": "Passwords that customers had sent by email were in there too. The group then used what it had found to reach some of Microsoft's source code.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-actions",
+        "microsoft-guidance",
+        "microsoft-update"
+      ]
+    },
+    {
+      "id": "rdp-files-2024",
+      "name": "One click, and your disks are theirs",
+      "short": "Remote Desktop",
+      "period": "October 2024",
+      "when": {
+        "from": "2024-10-22"
+      },
+      "scope": "Midnight Blizzard, says Microsoft",
+      "summary": "Thousands of people in more than 100 organisations got a small file by email. Some of the emails pretended to come from Microsoft or Amazon.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A Remote Desktop file. It holds only settings, so it didn't look like malware.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Opening it connected the person's computer to a server of the group, disks and all."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Everything the computer could share: files, the clipboard, printers, even smart cards."
+        }
+      },
+      "outcome": "remote",
+      "impact": "It's the ordinary tool, used the wrong way round. Few offices need to open such files from the internet.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-rdp",
+        "amazon-codes"
+      ]
+    },
+    {
+      "id": "wine-2025",
+      "name": "You are invited to a wine tasting",
+      "short": "Wine tasting",
+      "period": "From January 2025",
+      "when": {
+        "from": "2025-01-15",
+        "to": "2025-04-15"
+      },
+      "scope": "APT29, says Check Point",
+      "summary": "Diplomats in Europe got an invitation from another country's foreign ministry. It was for an evening of wine. The group had used the same idea a year before.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A link to a file called wine.zip. Some people were sent to the ministry's real website instead.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "A real PowerPoint program was made to load the group's malware beside it."
+        },
+        "data": {
+          "state": "unknown",
+          "text": "Not said."
+        }
+      },
+      "outcome": "wine",
+      "impact": "If nobody clicked, more invitations followed. Diplomats get many of these, so it doesn't look strange.",
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-wine",
+        "hackernews-wine"
+      ]
+    },
+    {
+      "id": "hotel-wifi-2026",
+      "name": "Welcome to the hotel wifi",
+      "short": "Hotel wifi",
+      "period": "May to October 2026",
+      "when": {
+        "from": "2026-05-01",
+        "to": "2026-10-05"
+      },
+      "scope": "Storm-2945, part of Midnight Blizzard, says Microsoft",
+      "summary": "Guests at hotels and conference centres joined the wifi. The page that opened belonged to the attackers, and it offered an update for their computer.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "The group had taken over systems that run guest wifi, and changed where the web pages came from.",
+          "scene": "wifi"
+        },
+        "office": {
+          "state": "reached",
+          "text": "Some got malware that can also listen and watch. Others were sent to a fake Microsoft sign-in."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Work email and files, with sign-in passes stolen from the traveller."
+        }
+      },
+      "outcome": "hotel",
+      "impact": "After a pause it began again on 29 September. No company can fix a hotel's wifi, so the laptop has to look after itself.",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-captivecrunch",
+        "helpnet-hotels"
+      ]
+    },
+    {
+      "id": "phones-2026",
+      "name": "A website that empties your phone",
+      "short": "Phones",
+      "period": "August to November 2026",
+      "when": {
+        "from": "2026-08-27",
+        "to": "2026-11-04"
+      },
+      "scope": "APT29, says Sekoia",
+      "summary": "People opened an ordinary website on a phone that hadn't been updated. Nothing seemed to happen. Meanwhile the phone was being copied.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "A small counter that many sites use, called Plerdy, was changed for a week. Other sites were broken into.",
+          "scene": "update"
+        },
+        "office": {
+          "state": "none",
+          "text": "Not needed. This one was about phones."
+        },
+        "data": {
+          "state": "reached",
+          "text": "On some iPhones: messages, photos, passwords and WhatsApp. On Android: what was in Chrome."
+        }
+      },
+      "outcome": "pocket",
+      "impact": "All the flaws already had a fix. An updated phone was safe.",
+      "confidence": "medium",
+      "sourceIds": [
+        "sekoia-phones",
+        "hackernews-phones"
+      ]
+    },
+    {
+      "id": "ai-workshop-2026",
+      "name": "The malware that mends itself",
+      "short": "Built with AI",
+      "period": "Reported 10 September 2026",
+      "when": {
+        "from": "2026-09-10"
+      },
+      "scope": "People who fit Midnight Blizzard, says Anthropic",
+      "summary": "The group used Claude, an AI made by Anthropic, as a workshop. When a security program caught its malware, the AI changed it and built it again.",
+      "route": {
+        "in": {
+          "state": "reached",
+          "text": "Emails with links, hotel wifi, and codes that hand over an account.",
+          "scene": "mail"
+        },
+        "office": {
+          "state": "reached",
+          "text": "More than 20 organisations, among them ministries, embassies and drone makers."
+        },
+        "data": {
+          "state": "reached",
+          "text": "Whole mailboxes, WhatsApp chats, and the plans of a camera system for drones."
+        }
+      },
+      "outcome": "mends",
+      "impact": "Anthropic closed the accounts. Looking for a known file isn't enough any more, but what the malware does stays the same.",
+      "confidence": "medium",
+      "sourceIds": [
+        "anthropic-report",
+        "hackernews-claude"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "They sign in",
+      "description": "With a guessed password, a stolen pass or a code that somebody typed in for them. It looks like an ordinary working day.",
+      "scope": "APT29",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-guidance",
+        "amazon-codes",
+        "mitre-apt29"
+      ]
+    },
+    {
+      "name": "They hide behind ordinary homes",
+      "description": "Their connections come from the home internet of people who know nothing about it, often in the same country.",
+      "scope": "APT29",
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-guidance",
+        "mitre-apt29"
+      ]
+    },
+    {
+      "name": "They go through somebody you trust",
+      "description": "A software maker, a hotel or a small web tool. One break-in opens many doors.",
+      "scope": "APT29",
+      "confidence": "high",
+      "sourceIds": [
+        "fireeye-solarwinds",
+        "microsoft-captivecrunch",
+        "sekoia-phones"
+      ]
+    },
+    {
+      "name": "They choose with care",
+      "description": "Thousands may be hit. Only the few who matter ever see the next step.",
+      "scope": "APT29",
+      "confidence": "high",
+      "sourceIds": [
+        "fireeye-solarwinds",
+        "techtarget-solarwinds"
+      ]
+    }
+  ],
+  "malware": [
+    {
+      "name": "SUNBURST",
+      "description": "The back door in the SolarWinds update. It waited up to two weeks before it did anything.",
+      "scope": "APT29",
+      "seenIn": [
+        "solarwinds-2020"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "fireeye-solarwinds"
+      ]
+    },
+    {
+      "name": "GRAPELOADER",
+      "description": "The first small program in the wine tasting attacks. It looks around, then fetches the rest.",
+      "scope": "APT29",
+      "seenIn": [
+        "wine-2025"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "checkpoint-wine"
+      ]
+    },
+    {
+      "name": "CornFlake",
+      "description": "The malware from the hotel wifi. It takes files, keys and passes, and can use the camera and microphone.",
+      "scope": "APT29",
+      "seenIn": [
+        "hotel-wifi-2026"
+      ],
+      "confidence": "high",
+      "sourceIds": [
+        "microsoft-captivecrunch"
+      ]
+    },
+    {
+      "name": "DarkSword",
+      "description": "A kit for breaking into iPhones that aren't up to date. Others use it too.",
+      "scope": "APT29",
+      "seenIn": [
+        "phones-2026",
+        "ai-workshop-2026"
+      ],
+      "confidence": "medium",
+      "sourceIds": [
+        "sekoia-phones",
+        "anthropic-report"
+      ]
+    }
+  ],
+  "ttps": {
+    "enterprise": [
+      {
+        "id": "T1195.002",
+        "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+        "tactic": "Initial Access",
+        "behaviour": "Hid a back door in a real update.",
+        "scope": "APT29",
+        "seenIn": [
+          "solarwinds-2020",
+          "phones-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "fireeye-solarwinds",
+          "sekoia-phones"
+        ]
+      },
+      {
+        "id": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "tactic": "Credential Access",
+        "behaviour": "Tried a few common passwords, slowly, on many accounts.",
+        "scope": "APT29",
+        "seenIn": [
+          "microsoft-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-guidance",
+          "mitre-apt29"
+        ]
+      },
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "behaviour": "Used known flaws in VPNs and mail servers.",
+        "scope": "APT29",
+        "seenIn": [
+          "vaccines-2020"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt29",
+          "cyberscoop-vaccines"
+        ]
+      },
+      {
+        "id": "T1566.002",
+        "name": "Phishing: Spearphishing Link",
+        "tactic": "Initial Access",
+        "behaviour": "Sent invitations with a link.",
+        "scope": "APT29",
+        "seenIn": [
+          "wine-2025"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "checkpoint-wine",
+          "mitre-apt29"
+        ]
+      },
+      {
+        "id": "T1566.001",
+        "name": "Phishing: Spearphishing Attachment",
+        "tactic": "Initial Access",
+        "behaviour": "Sent Remote Desktop files.",
+        "scope": "APT29",
+        "seenIn": [
+          "rdp-files-2024"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "microsoft-rdp"
+        ]
+      },
+      {
+        "id": "T1606.002",
+        "name": "Forge Web Credentials: SAML Tokens",
+        "tactic": "Credential Access",
+        "behaviour": "Made its own sign-in passes with a stolen certificate.",
+        "scope": "APT29",
+        "seenIn": [
+          "solarwinds-2020"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt29"
+        ]
+      },
+      {
+        "id": "T1098.001",
+        "name": "Account Manipulation: Additional Cloud Credentials",
+        "tactic": "Persistence",
+        "behaviour": "Added its own keys to apps in the cloud.",
+        "scope": "APT29",
+        "seenIn": [
+          "solarwinds-2020",
+          "microsoft-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt29",
+          "microsoft-guidance"
+        ]
+      },
+      {
+        "id": "T1098.005",
+        "name": "Account Manipulation: Device Registration",
+        "tactic": "Persistence",
+        "behaviour": "Added its own device to a victim's account.",
+        "scope": "APT29",
+        "seenIn": [
+          "hotel-wifi-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt29",
+          "microsoft-captivecrunch"
+        ]
+      },
+      {
+        "id": "T1621",
+        "name": "Multi-Factor Authentication Request Generation",
+        "tactic": "Credential Access",
+        "behaviour": "Sent one sign-in request after another, until somebody pressed yes.",
+        "scope": "APT29",
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt29"
+        ]
+      },
+      {
+        "id": "T1114.002",
+        "name": "Email Collection: Remote Email Collection",
+        "tactic": "Collection",
+        "behaviour": "Read mail straight from the mail service.",
+        "scope": "APT29",
+        "seenIn": [
+          "solarwinds-2020",
+          "microsoft-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt29",
+          "microsoft-guidance"
+        ]
+      },
+      {
+        "id": "T1665",
+        "name": "Hide Infrastructure",
+        "tactic": "Command and Control",
+        "behaviour": "Came from home connections near the victim.",
+        "scope": "APT29",
+        "seenIn": [
+          "microsoft-2023"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "mitre-apt29",
+          "microsoft-guidance"
+        ]
+      },
+      {
+        "id": "T1189",
+        "name": "Drive-by Compromise",
+        "tactic": "Initial Access",
+        "behaviour": "Changed real websites, so that visitors were attacked.",
+        "scope": "APT29",
+        "seenIn": [
+          "phones-2026"
+        ],
+        "confidence": "high",
+        "sourceIds": [
+          "sekoia-phones",
+          "amazon-codes"
+        ]
+      }
+    ]
+  },
+  "indicatorNotice": "No addresses or file hashes are listed: this group changes them too often. The reports under Sources have dated lists.",
+  "indicators": [],
+  "defensivePriorities": [
+    {
+      "name": "Turn off sign-in by code",
+      "description": "Microsoft's device code sign-in is meant for TVs and meeting rooms. Block it for everybody else.",
+      "links": [
+        {
+          "label": "OAuth consent phishing",
+          "href": "/observer/?id=attack-oauth-consent-phishing"
+        },
+        {
+          "label": "Microsoft 365 and Entra",
+          "href": "/observer/?id=ref-cloud-saas-email-microsoft-365-and-entra-telemetry"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-captivecrunch",
+        "amazon-codes"
+      ]
+    },
+    {
+      "name": "Look at the old accounts and apps",
+      "description": "Test accounts and forgotten apps count too. Give each one a second check, or delete it.",
+      "links": [
+        {
+          "label": "Password spraying",
+          "href": "/observer/?id=attack-password-spraying"
+        },
+        {
+          "label": "Application token theft",
+          "href": "/observer/?id=attack-application-token-theft"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-guidance"
+      ]
+    },
+    {
+      "name": "Block Remote Desktop files from email",
+      "description": "And stop office computers from connecting out to the internet with Remote Desktop.",
+      "links": [
+        {
+          "label": "RDP abuse",
+          "href": "/observer/?id=attack-rdp-abuse-and-session-hijacking"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-rdp"
+      ]
+    },
+    {
+      "name": "Look after people who travel",
+      "description": "Use the phone's own connection or a VPN that is always on. Never take an update from a wifi page.",
+      "links": [
+        {
+          "label": "Stolen sign-ins",
+          "href": "/observer/?id=attack-adversary-in-the-middle-phishing-and-cookie-theft"
+        }
+      ],
+      "sourceIds": [
+        "microsoft-captivecrunch",
+        "helpnet-hotels"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mitre-apt29",
+      "publisher": "MITRE ATT&CK",
+      "title": "APT29, G0016",
+      "url": "https://attack.mitre.org/groups/G0016/",
+      "published": "2017-05-31",
+      "updated": "2026-07-31",
+      "type": "knowledge-base"
+    },
+    {
+      "id": "nos-dutch",
+      "publisher": "NOS Nieuwsuur",
+      "title": "Dutch intelligence first to alert U.S. about Russian hack of Democratic Party",
+      "url": "https://nos.nl/nieuwsuur/artikel/2213767-dutch-intelligence-first-to-alert-u-s-about-russian-hack-of-democratic-party",
+      "published": "2018-01-25",
+      "type": "news"
+    },
+    {
+      "id": "ncsc-vaccines",
+      "publisher": "UK National Cyber Security Centre",
+      "title": "Advisory: APT29 targets COVID-19 vaccine development",
+      "url": "https://www.ncsc.gov.uk/news/advisory-apt29-targets-covid-19-vaccine-development",
+      "published": "2020-07-16",
+      "type": "government-advisory"
+    },
+    {
+      "id": "cyberscoop-vaccines",
+      "publisher": "CyberScoop",
+      "title": "Russian government hackers targeting coronavirus vaccine research, UK, US and Canada warn",
+      "url": "https://cyberscoop.com/coronavirus-vaccine-hacking-cozy-bear-apt29/",
+      "published": "2020-07-16",
+      "type": "news"
+    },
+    {
+      "id": "fireeye-solarwinds",
+      "publisher": "Mandiant",
+      "title": "Highly evasive attacker leverages SolarWinds supply chain to compromise multiple global victims with SUNBURST backdoor",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor",
+      "published": "2020-12-13",
+      "type": "research"
+    },
+    {
+      "id": "techtarget-solarwinds",
+      "publisher": "TechTarget",
+      "title": "White House: SolarWinds hack impacted 9 fed agencies, 100 entities",
+      "url": "https://www.techtarget.com/healthtechsecurity/news/366595164/White-House-SolarWinds-Hack-Impacted-9-Fed-Agencies-100-Entities",
+      "published": "2021-02-18",
+      "type": "news"
+    },
+    {
+      "id": "ukgov-solarwinds",
+      "publisher": "UK government",
+      "title": "Russia: UK and US expose global campaign of malign activity by Russian intelligence services",
+      "url": "https://www.gov.uk/government/news/russia-uk-and-us-expose-global-campaigns-of-malign-activity-by-russian-intelligence-services",
+      "published": "2021-04-15",
+      "type": "government-advisory"
+    },
+    {
+      "id": "microsoft-actions",
+      "publisher": "Microsoft",
+      "title": "Microsoft actions following attack by nation state actor Midnight Blizzard",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard",
+      "published": "2024-01-19",
+      "type": "research"
+    },
+    {
+      "id": "microsoft-guidance",
+      "publisher": "Microsoft",
+      "title": "Midnight Blizzard: guidance for responders on nation-state attack",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/",
+      "published": "2024-01-25",
+      "type": "research"
+    },
+    {
+      "id": "microsoft-update",
+      "publisher": "Microsoft",
+      "title": "Update on Microsoft actions following attack by nation state actor Midnight Blizzard",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2024/03/update-on-microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard",
+      "published": "2024-03-08",
+      "type": "research"
+    },
+    {
+      "id": "microsoft-rdp",
+      "publisher": "Microsoft",
+      "title": "Midnight Blizzard conducts large-scale spear-phishing campaign using RDP files",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files/",
+      "published": "2024-10-29",
+      "type": "research"
+    },
+    {
+      "id": "checkpoint-wine",
+      "publisher": "Check Point",
+      "title": "Renewed APT29 phishing campaign against European diplomats",
+      "url": "https://research.checkpoint.com/2025/apt29-phishing-campaign/",
+      "published": "2025-04-15",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-wine",
+      "publisher": "The Hacker News",
+      "title": "APT29 deploys GRAPELOADER malware targeting European diplomats through wine-tasting lures",
+      "url": "https://thehackernews.com/2025/04/apt29-deploys-grapeloader-malware.html",
+      "published": "2025-04-20",
+      "type": "news"
+    },
+    {
+      "id": "amazon-codes",
+      "publisher": "Amazon",
+      "title": "Amazon disrupts watering hole campaign by Russia's APT29",
+      "url": "https://aws.amazon.com/blogs/security/amazon-disrupts-watering-hole-campaign-by-russias-apt29/",
+      "published": "2025-08-29",
+      "type": "research"
+    },
+    {
+      "id": "microsoft-captivecrunch",
+      "publisher": "Microsoft",
+      "title": "CaptiveCrunch: Midnight Blizzard targets travelers worldwide for malware delivery and credential theft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/",
+      "published": "2026-07-31",
+      "updated": "2026-10-05",
+      "type": "research"
+    },
+    {
+      "id": "helpnet-hotels",
+      "publisher": "Help Net Security",
+      "title": "Russian hackers abuse hotel Wi-Fi networks to steal Microsoft 365 credentials and deploy malware",
+      "url": "https://www.helpnetsecurity.com/2026/08/04/midnight-blizzard-hotel-wi-fi-networks-hacking/",
+      "published": "2026-08-04",
+      "type": "news"
+    },
+    {
+      "id": "anthropic-report",
+      "publisher": "Anthropic",
+      "title": "Countering misuse of AI: September 2026",
+      "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+      "published": "2026-09-10",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-claude",
+      "publisher": "The Hacker News",
+      "title": "Russian state-sponsored hackers use Claude to rebuild malware after detection",
+      "url": "https://thehackernews.com/2026/09/russian-state-sponsored-hackers-use.html",
+      "published": "2026-09-11",
+      "type": "news"
+    },
+    {
+      "id": "sekoia-phones",
+      "publisher": "Sekoia",
+      "title": "Poisoned Source: APT29 watering holes targets mobile devices",
+      "url": "https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits",
+      "published": "2026-11-04",
+      "type": "research"
+    },
+    {
+      "id": "hackernews-phones",
+      "publisher": "The Hacker News",
+      "title": "APT29-linked hackers hijack web analytics script to deliver iOS and Android exploits",
+      "url": "https://thehackernews.com/2026/11/apt29-linked-hackers-hijack-web.html",
+      "published": "2026-11-04",
+      "type": "news"
+    }
+  ],
+  "url": "/threat-actors/apt29/",
+  "artifacts": {
+    "json": "/threat-actors/data/apt29.json",
+    "enterpriseNavigator": "/threat-actors/data/apt29-enterprise-navigator.json"
+  }
+}

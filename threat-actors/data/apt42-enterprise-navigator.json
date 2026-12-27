@@ -1,0 +1,339 @@
+{
+  "name": "APT42: Enterprise ATT&CK",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Review-dated enterprise ATT&CK layer for APT42. Technique comments retain their source and activity scope; overlapping designations are not asserted to be exact aliases. Last reviewed 2026-12-27.",
+  "filters": {
+    "platforms": []
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1684.001",
+      "color": "#09bac9",
+      "comment": "Pretended to be a journalist, a professor or a think tank. Scope: APT42. Sources: MITRE ATT&CK, Mandiant.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "color": "#09bac9",
+      "comment": "Sent links to false sign-in pages. Scope: APT42. Sources: MITRE ATT&CK, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.003",
+      "color": "#09bac9",
+      "comment": "Sent links over WhatsApp. Scope: APT42. Sources: Human Rights Watch, The Hacker News.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1111",
+      "color": "#09bac9",
+      "comment": "Caught the code of the second check. Scope: APT42. Sources: MITRE ATT&CK, Check Point.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1585.002",
+      "color": "#09bac9",
+      "comment": "Opened mailboxes in the names of real people. Scope: APT42. Sources: MITRE ATT&CK, Proofpoint.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1583.001",
+      "color": "#09bac9",
+      "comment": "Bought web addresses that look like real ones. Scope: APT42. Sources: MITRE ATT&CK, Google.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "color": "#09bac9",
+      "comment": "Ran PowerShell scripts in memory. Scope: APT42. Sources: MITRE ATT&CK, Proofpoint.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1539",
+      "color": "#09bac9",
+      "comment": "Took the cookies that keep you signed in. Scope: APT42. Sources: MITRE ATT&CK, SecurityOnline.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1530",
+      "color": "#09bac9",
+      "comment": "Took files from Microsoft 365. Scope: APT42. Sources: MITRE ATT&CK, Mandiant.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1070.008",
+      "color": "#09bac9",
+      "comment": "Deleted the emails that warn about a new sign-in. Scope: APT42. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1697",
+      "color": "#09bac9",
+      "comment": "Stole app passwords, which skip the second check. Scope: APT42. Sources: MITRE ATT&CK.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Scope",
+          "value": "APT42"
+        },
+        {
+          "name": "Confidence",
+          "value": "high"
+        },
+        {
+          "name": "Last reviewed",
+          "value": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fafaf8",
+      "#09bac9"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-confidence public mapping",
+      "color": "#09bac9"
+    },
+    {
+      "label": "Medium-confidence public mapping",
+      "color": "#dcbb50"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Primary cluster",
+      "value": "APT42"
+    },
+    {
+      "name": "Designation model",
+      "value": "Source-scoped relationships; see technique comments"
+    },
+    {
+      "name": "Distribution",
+      "value": "TLP:CLEAR"
+    }
+  ],
+  "links": [
+    {
+      "label": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1044/"
+    },
+    {
+      "label": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt42-charms-cons-compromises"
+    },
+    {
+      "label": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2022/12/05/iran-state-backed-hacking-activists-journalists-politicians"
+    },
+    {
+      "label": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/welcome-new-york-exploring-ta453s-foray-lnks-and-mac-malware"
+    },
+    {
+      "label": "The Record",
+      "url": "https://therecord.media/iran-ta453-apt42-charming-kitten-espionage-nuclear-security-think-tanks"
+    },
+    {
+      "label": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations"
+    },
+    {
+      "label": "Google",
+      "url": "https://blog.google/threat-analysis-group/iranian-backed-group-steps-up-phishing-campaigns-against-israel-us/"
+    },
+    {
+      "label": "SecurityWeek",
+      "url": "https://www.securityweek.com/us-intelligence-officials-say-iran-is-to-blame-for-hacks-targeting-trump-biden-harris-campaigns/"
+    },
+    {
+      "label": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/best-laid-plans-ta453-targets-religious-figure-fake-podcast-invite-delivering"
+    },
+    {
+      "label": "Check Point",
+      "url": "https://research.checkpoint.com/2025/iranian-educated-manticore-targets-leading-tech-academics/"
+    },
+    {
+      "label": "The Hacker News",
+      "url": "https://thehackernews.com/2025/11/iranian-hackers-launch-spearspecter-spy.html"
+    },
+    {
+      "label": "ynet",
+      "url": "https://www.ynetnews.com/tech-and-digital/article/rkltgcswbe"
+    },
+    {
+      "label": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight/iran-conflict-drives-heightened-espionage-activity-against-middle-east-targets"
+    },
+    {
+      "label": "SecurityOnline",
+      "url": "https://securityonline.info/apt42-tamecat-malware-ai-phishing/"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

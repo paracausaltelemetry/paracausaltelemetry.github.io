@@ -3,6 +3,287 @@
   "generatedAt": "2026-12-27",
   "actors": [
     {
+      "id": "actor-akira",
+      "slug": "akira",
+      "name": "Akira",
+      "summary": "Akira signs in with a guessed or stolen password, copies the files and locks the originals, sometimes in under an hour. In December 2026 police took much of its network, but not its leaders.",
+      "status": "active",
+      "actorType": "Ransomware gang",
+      "state": "Criminal",
+      "sectors": [
+        "Smaller companies of every kind",
+        "Transport",
+        "IT companies and their customers",
+        "Schools, hospitals and banks"
+      ],
+      "designations": [
+        {
+          "provider": "MITRE",
+          "name": "Akira",
+          "externalId": "G1024",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Storm-1567",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Punk Spider",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Palo Alto Networks",
+          "name": "Howling Scorpius",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Sophos",
+          "name": "GOLD SAHARA",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "The people behind it",
+          "name": "Conti",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/akira/"
+    },
+    {
+      "id": "actor-apt28",
+      "slug": "apt28",
+      "name": "APT28",
+      "summary": "APT28 is a unit of Russia's military intelligence. It steals secrets, and sometimes puts them online to do harm. It has also come to a target's street to get into the wifi.",
+      "status": "active",
+      "actorType": "Russian government hackers",
+      "state": "Russia",
+      "sectors": [
+        "Governments and parliaments",
+        "Armies and defence companies",
+        "Political parties",
+        "Sport and world bodies"
+      ],
+      "designations": [
+        {
+          "provider": "MITRE",
+          "name": "APT28",
+          "externalId": "G0007",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Fancy Bear",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Forest Blizzard",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "ESET",
+          "name": "Sednit",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "UK and US governments",
+          "name": "GRU Unit 26165",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Dragos",
+          "name": "GRAPHITE",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "MITRE",
+          "name": "Sandworm Team",
+          "externalId": "G0034",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/apt28/"
+    },
+    {
+      "id": "actor-apt29",
+      "slug": "apt29",
+      "name": "APT29",
+      "summary": "APT29 is Russia's foreign spy service at work. It's quiet and patient, and it likes to sign in with a real account rather than break something.",
+      "status": "active",
+      "actorType": "Russian government hackers",
+      "state": "Russia",
+      "sectors": [
+        "Foreign ministries and embassies",
+        "Technology companies",
+        "Think tanks and charities",
+        "Medical research"
+      ],
+      "designations": [
+        {
+          "provider": "MITRE",
+          "name": "APT29",
+          "externalId": "G0016",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Cozy Bear",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Midnight Blizzard",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "F-Secure and others",
+          "name": "The Dukes",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Mandiant",
+          "name": "UNC2452",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Storm-2945",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Anthropic",
+          "name": "GTG-20006",
+          "externalId": "",
+          "relationship": "associated"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/apt29/"
+    },
+    {
+      "id": "actor-apt41",
+      "slug": "apt41",
+      "name": "APT41",
+      "summary": "APT41 spies for China by day and steals for itself by night. The same people are blamed for a poisoned laptop update, for raids on US states, and for $20 million of Covid money.",
+      "status": "active",
+      "actorType": "Chinese government hackers, and thieves on the side",
+      "state": "China",
+      "sectors": [
+        "Video games",
+        "Governments",
+        "Shipping, cars and media",
+        "Healthcare, phone and technology companies"
+      ],
+      "designations": [
+        {
+          "provider": "Google",
+          "name": "APT41",
+          "externalId": "G0096",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Brass Typhoon",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Wicked Panda",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Kaspersky and ESET",
+          "name": "Winnti Group",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/apt41/"
+    },
+    {
+      "id": "actor-apt42",
+      "slug": "apt42",
+      "name": "APT42",
+      "summary": "APT42 spies on people more than on companies. It makes friends first, for days or weeks, with good manners and good questions. Then it sends a link.",
+      "status": "active",
+      "actorType": "Iranian government hackers",
+      "state": "Iran",
+      "sectors": [
+        "Human rights groups and activists",
+        "Journalists",
+        "Universities and think tanks",
+        "Officials and politicians"
+      ],
+      "designations": [
+        {
+          "provider": "Mandiant, MITRE",
+          "name": "APT42",
+          "externalId": "G1044",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Proofpoint",
+          "name": "TA453",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Check Point",
+          "name": "Educated Manticore",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Google",
+          "name": "CALANQUE",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Mint Sandstorm",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "ClearSky and others",
+          "name": "Charming Kitten",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "MITRE",
+          "name": "Magic Hound, or APT35",
+          "externalId": "G0059",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/apt42/"
+    },
+    {
       "id": "actor-bauxite",
       "slug": "bauxite",
       "name": "BAUXITE",
@@ -108,6 +389,48 @@
       "url": "/threat-actors/cyberav3ngers/"
     },
     {
+      "id": "actor-flax-typhoon",
+      "slug": "flax-typhoon",
+      "name": "Flax Typhoon",
+      "summary": "Flax Typhoon hardly uses malware. It breaks in through an old flaw, hides behind software that people trust, and stays for a year or more. Its main interest is Taiwan.",
+      "status": "active",
+      "actorType": "Chinese government hackers",
+      "state": "China",
+      "sectors": [
+        "Government and embassies",
+        "Universities",
+        "Makers of technology and other goods"
+      ],
+      "designations": [
+        {
+          "provider": "Microsoft",
+          "name": "Flax Typhoon",
+          "externalId": "",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Ethereal Panda",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Recorded Future",
+          "name": "RedJuliett",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "The company named by the US",
+          "name": "Integrity Technology Group",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/flax-typhoon/"
+    },
+    {
       "id": "actor-graphite",
       "slug": "graphite",
       "name": "GRAPHITE",
@@ -186,6 +509,360 @@
       "url": "/threat-actors/kamacite/"
     },
     {
+      "id": "actor-kimsuky",
+      "slug": "kimsuky",
+      "name": "Kimsuky",
+      "summary": "Kimsuky wants to know what the world plans to do about North Korea. Its favourite trick is to write to experts as a journalist or a colleague, and just ask them.",
+      "status": "active",
+      "actorType": "North Korean government hackers",
+      "state": "North Korea",
+      "sectors": [
+        "Think tanks and universities",
+        "Diplomats, governments and the military",
+        "Nuclear research and power",
+        "Software and defence companies"
+      ],
+      "designations": [
+        {
+          "provider": "MITRE and the US",
+          "name": "Kimsuky",
+          "externalId": "G0094",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Google",
+          "name": "APT43",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Emerald Sleet",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Proofpoint",
+          "name": "TA427",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Velvet Chollima",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "MITRE",
+          "name": "Lazarus Group",
+          "externalId": "G0032",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/kimsuky/"
+    },
+    {
+      "id": "actor-lazarus",
+      "slug": "lazarus",
+      "name": "Lazarus Group",
+      "summary": "Lazarus robs banks and crypto exchanges for North Korea. In October 2026 it took $6.3 billion from Binance in about 20 minutes. It began with a fake job interview.",
+      "status": "active",
+      "actorType": "North Korean government hackers",
+      "state": "North Korea",
+      "sectors": [
+        "Crypto exchanges and banks",
+        "Defence and drones",
+        "Software makers",
+        "Healthcare"
+      ],
+      "designations": [
+        {
+          "provider": "MITRE and the UK",
+          "name": "Lazarus Group",
+          "externalId": "G0032",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Diamond Sleet",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Labyrinth Chollima",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "The Sony attackers",
+          "name": "Guardians of Peace",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "US government",
+          "name": "HIDDEN COBRA",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "FBI",
+          "name": "TraderTraitor",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "Symantec",
+          "name": "Stonefly, or Andariel",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "MITRE",
+          "name": "Kimsuky",
+          "externalId": "G0094",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/lazarus/"
+    },
+    {
+      "id": "actor-muddywater",
+      "slug": "muddywater",
+      "name": "MuddyWater",
+      "summary": "MuddyWater works for Iran's intelligence ministry. It often uses ordinary office tools that nobody thinks twice about, and it likes to pass as an ordinary criminal.",
+      "status": "active",
+      "actorType": "Iranian government hackers",
+      "state": "Iran",
+      "sectors": [
+        "Governments and embassies",
+        "Telecoms and energy",
+        "Banks and airports",
+        "Factories and engineering"
+      ],
+      "designations": [
+        {
+          "provider": "MITRE",
+          "name": "MuddyWater",
+          "externalId": "G0069",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Mango Sandstorm",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Symantec",
+          "name": "Seedworm",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Static Kitten",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Proofpoint",
+          "name": "TA450",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Palo Alto Networks",
+          "name": "Boggy Serpens",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "DEV-1084, or DarkBit",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/muddywater/"
+    },
+    {
+      "id": "actor-mustang-panda",
+      "slug": "mustang-panda",
+      "name": "Mustang Panda",
+      "summary": "Mustang Panda reads the news, then writes to diplomats about it. A summit, a war or a religious row becomes a file they will want to open. It has used much the same trick for years.",
+      "status": "active",
+      "actorType": "Chinese government hackers",
+      "state": "China",
+      "sectors": [
+        "Diplomats and governments",
+        "Churches and campaigners",
+        "Shipping",
+        "Energy"
+      ],
+      "designations": [
+        {
+          "provider": "CrowdStrike",
+          "name": "Mustang Panda",
+          "externalId": "G0129",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Twill Typhoon",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Palo Alto Networks",
+          "name": "Stately Taurus",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Trend Micro",
+          "name": "Earth Preta",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Proofpoint",
+          "name": "TA416",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Recorded Future",
+          "name": "RedDelta",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Google",
+          "name": "UNC6384",
+          "externalId": "",
+          "relationship": "associated"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/mustang-panda/"
+    },
+    {
+      "id": "actor-qilin",
+      "slug": "qilin",
+      "name": "Qilin",
+      "summary": "Qilin rents out ransomware, and its customers do the break-ins. One attack stopped blood tests at big hospitals in London. Another left Japan short of beer.",
+      "status": "active",
+      "actorType": "Criminals who rent out ransomware",
+      "state": "Criminal",
+      "sectors": [
+        "Factories",
+        "Hospitals and labs",
+        "Fund managers",
+        "Public bodies and politics"
+      ],
+      "designations": [
+        {
+          "provider": "The gang itself",
+          "name": "Qilin",
+          "externalId": "",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "The gang itself",
+          "name": "Agenda",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Palo Alto Networks",
+          "name": "Spikey Scorpius",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Scattered Spider",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Moonstone Sleet",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "The gang itself",
+          "name": "The Gentlemen",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/qilin/"
+    },
+    {
+      "id": "actor-salt-typhoon",
+      "slug": "salt-typhoon",
+      "name": "Salt Typhoon",
+      "summary": "Salt Typhoon gets into the phone companies, not the phones. From there it has taken call records, text messages and even the systems police use to tap a line.",
+      "status": "active",
+      "actorType": "Chinese government hackers",
+      "state": "China",
+      "sectors": [
+        "Phone and internet companies",
+        "Governments and armies",
+        "Hotels and transport",
+        "Universities"
+      ],
+      "designations": [
+        {
+          "provider": "Microsoft",
+          "name": "Salt Typhoon",
+          "externalId": "G1045",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Recorded Future",
+          "name": "RedMike",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Operator Panda",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "ESET",
+          "name": "FamousSparrow",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "Kaspersky",
+          "name": "GhostEmperor",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "Trend Micro",
+          "name": "Earth Estries",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/salt-typhoon/"
+    },
+    {
       "id": "actor-sandworm-team",
       "slug": "sandworm-team",
       "name": "Sandworm Team",
@@ -250,9 +927,380 @@
       ],
       "lastReviewed": "2026-12-27",
       "url": "/threat-actors/sandworm-team/"
+    },
+    {
+      "id": "actor-scattered-spider",
+      "slug": "scattered-spider",
+      "name": "Scattered Spider",
+      "summary": "Scattered Spider rings a company's help desk, says it is somebody who works there, and asks for a new password. That call has stopped slot machines, emptied supermarket shelves and cost Transport for London £29 million.",
+      "status": "active",
+      "actorType": "Young English-speaking criminals",
+      "state": "Criminal",
+      "sectors": [
+        "Phone companies and outsourcers",
+        "Casinos and hotels",
+        "Shops",
+        "Insurers and airlines"
+      ],
+      "designations": [
+        {
+          "provider": "CrowdStrike",
+          "name": "Scattered Spider",
+          "externalId": "G1015",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Octo Tempest",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Google",
+          "name": "UNC3944",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Group-IB",
+          "name": "0ktapus",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Palo Alto Networks",
+          "name": "Muddled Libra",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "The people behind it",
+          "name": "Scattered LAPSUS$ Hunters",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/scattered-spider/"
+    },
+    {
+      "id": "actor-the-gentlemen",
+      "slug": "the-gentlemen",
+      "name": "The Gentlemen",
+      "summary": "The Gentlemen rent out ransomware, and let their customers keep 90% of the money. That made them one of the busiest gangs of 2026. Then somebody broke into their own server.",
+      "status": "active",
+      "actorType": "Criminals who rent out ransomware",
+      "state": "Criminal",
+      "sectors": [
+        "Factories",
+        "Hospitals",
+        "Towns and public bodies",
+        "Software companies"
+      ],
+      "designations": [
+        {
+          "provider": "MITRE",
+          "name": "The Gentlemen",
+          "externalId": "G1058",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Storm-2697",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Sophos",
+          "name": "GOLD SHERWOOD",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "The gang itself",
+          "name": "ArmCorp",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "PRODAFT",
+          "name": "Phantom Mantis",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "The gang itself",
+          "name": "Qilin",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/the-gentlemen/"
+    },
+    {
+      "id": "actor-turla",
+      "slug": "turla",
+      "name": "Turla",
+      "summary": "Turla is one of the oldest and cleverest spy teams on the internet. When it can, it lets other hackers do the breaking in, and then helps itself.",
+      "status": "active",
+      "actorType": "Russian government hackers",
+      "state": "Russia",
+      "sectors": [
+        "Foreign ministries and embassies",
+        "Armies and defence companies",
+        "Research and universities",
+        "Other hackers"
+      ],
+      "designations": [
+        {
+          "provider": "MITRE",
+          "name": "Turla",
+          "externalId": "G0010",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Venomous Bear",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Secret Blizzard",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Symantec",
+          "name": "Waterbug",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Many companies",
+          "name": "Snake, or Uroburos",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Mandiant",
+          "name": "UNC4210",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Microsoft",
+          "name": "Storm-2453",
+          "externalId": "",
+          "relationship": "associated"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/turla/"
+    },
+    {
+      "id": "actor-volt-typhoon",
+      "slug": "volt-typhoon",
+      "name": "Volt Typhoon",
+      "summary": "Volt Typhoon gets into American power, water, transport and phone networks, then stays quiet, sometimes for years. The US says it is waiting there, ready to cause trouble if a crisis breaks out.",
+      "status": "active",
+      "actorType": "Chinese state hackers",
+      "state": "China",
+      "sectors": [
+        "Phone and internet companies",
+        "Power, water and pipelines",
+        "Transport and shipping",
+        "Government and defence"
+      ],
+      "designations": [
+        {
+          "provider": "Microsoft",
+          "name": "Volt Typhoon",
+          "externalId": "G1017",
+          "relationship": "canonical"
+        },
+        {
+          "provider": "Secureworks",
+          "name": "Bronze Silhouette",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "CrowdStrike",
+          "name": "Vanguard Panda",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Palo Alto Networks",
+          "name": "Insidious Taurus",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Google",
+          "name": "UNC3236",
+          "externalId": "",
+          "relationship": "associated"
+        },
+        {
+          "provider": "Dragos",
+          "name": "VOLTZITE",
+          "externalId": "",
+          "relationship": "overlap"
+        },
+        {
+          "provider": "Cisco Talos",
+          "name": "UAT-11473",
+          "externalId": "",
+          "relationship": "overlap"
+        }
+      ],
+      "lastReviewed": "2026-12-27",
+      "url": "/threat-actors/volt-typhoon/"
     }
   ],
   "entries": [
+    {
+      "label": "Akira",
+      "detail": "Akira signs in with a guessed or stolen password, copies the files and locks the originals, sometimes in under an hour. In December 2026 police took much of its network, but not its leaders.",
+      "href": "/threat-actors/akira/",
+      "type": "Threat Actor",
+      "terms": [
+        "Ransomware gang",
+        "Criminal",
+        "Smaller companies of every kind",
+        "Transport",
+        "IT companies and their customers",
+        "Schools, hospitals and banks",
+        "MITRE",
+        "Akira",
+        "G1024",
+        "Microsoft",
+        "Storm-1567",
+        "CrowdStrike",
+        "Punk Spider",
+        "Palo Alto Networks",
+        "Howling Scorpius",
+        "Sophos",
+        "GOLD SAHARA",
+        "The people behind it",
+        "Conti"
+      ]
+    },
+    {
+      "label": "APT28",
+      "detail": "APT28 is a unit of Russia's military intelligence. It steals secrets, and sometimes puts them online to do harm. It has also come to a target's street to get into the wifi.",
+      "href": "/threat-actors/apt28/",
+      "type": "Threat Actor",
+      "terms": [
+        "Russian government hackers",
+        "Russia",
+        "Governments and parliaments",
+        "Armies and defence companies",
+        "Political parties",
+        "Sport and world bodies",
+        "MITRE",
+        "APT28",
+        "G0007",
+        "CrowdStrike",
+        "Fancy Bear",
+        "Microsoft",
+        "Forest Blizzard",
+        "ESET",
+        "Sednit",
+        "UK and US governments",
+        "GRU Unit 26165",
+        "Dragos",
+        "GRAPHITE",
+        "MITRE",
+        "Sandworm Team",
+        "G0034"
+      ]
+    },
+    {
+      "label": "APT29",
+      "detail": "APT29 is Russia's foreign spy service at work. It's quiet and patient, and it likes to sign in with a real account rather than break something.",
+      "href": "/threat-actors/apt29/",
+      "type": "Threat Actor",
+      "terms": [
+        "Russian government hackers",
+        "Russia",
+        "Foreign ministries and embassies",
+        "Technology companies",
+        "Think tanks and charities",
+        "Medical research",
+        "MITRE",
+        "APT29",
+        "G0016",
+        "CrowdStrike",
+        "Cozy Bear",
+        "Microsoft",
+        "Midnight Blizzard",
+        "F-Secure and others",
+        "The Dukes",
+        "Mandiant",
+        "UNC2452",
+        "Microsoft",
+        "Storm-2945",
+        "Anthropic",
+        "GTG-20006"
+      ]
+    },
+    {
+      "label": "APT41",
+      "detail": "APT41 spies for China by day and steals for itself by night. The same people are blamed for a poisoned laptop update, for raids on US states, and for $20 million of Covid money.",
+      "href": "/threat-actors/apt41/",
+      "type": "Threat Actor",
+      "terms": [
+        "Chinese government hackers, and thieves on the side",
+        "China",
+        "Video games",
+        "Governments",
+        "Shipping, cars and media",
+        "Healthcare, phone and technology companies",
+        "Google",
+        "APT41",
+        "G0096",
+        "Microsoft",
+        "Brass Typhoon",
+        "CrowdStrike",
+        "Wicked Panda",
+        "Kaspersky and ESET",
+        "Winnti Group"
+      ]
+    },
+    {
+      "label": "APT42",
+      "detail": "APT42 spies on people more than on companies. It makes friends first, for days or weeks, with good manners and good questions. Then it sends a link.",
+      "href": "/threat-actors/apt42/",
+      "type": "Threat Actor",
+      "terms": [
+        "Iranian government hackers",
+        "Iran",
+        "Human rights groups and activists",
+        "Journalists",
+        "Universities and think tanks",
+        "Officials and politicians",
+        "Mandiant, MITRE",
+        "APT42",
+        "G1044",
+        "Proofpoint",
+        "TA453",
+        "Check Point",
+        "Educated Manticore",
+        "Google",
+        "CALANQUE",
+        "Microsoft",
+        "Mint Sandstorm",
+        "ClearSky and others",
+        "Charming Kitten",
+        "MITRE",
+        "Magic Hound, or APT35",
+        "G0059"
+      ]
+    },
     {
       "label": "BAUXITE",
       "detail": "BAUXITE breaks into industrial controllers that were left open to the internet. It began by writing slogans on screens and has since used malware that wipes computers. It overlaps with CyberAv3ngers.",
@@ -308,6 +1356,27 @@
       ]
     },
     {
+      "label": "Flax Typhoon",
+      "detail": "Flax Typhoon hardly uses malware. It breaks in through an old flaw, hides behind software that people trust, and stays for a year or more. Its main interest is Taiwan.",
+      "href": "/threat-actors/flax-typhoon/",
+      "type": "Threat Actor",
+      "terms": [
+        "Chinese government hackers",
+        "China",
+        "Government and embassies",
+        "Universities",
+        "Makers of technology and other goods",
+        "Microsoft",
+        "Flax Typhoon",
+        "CrowdStrike",
+        "Ethereal Panda",
+        "Recorded Future",
+        "RedJuliett",
+        "The company named by the US",
+        "Integrity Technology Group"
+      ]
+    },
+    {
       "label": "GRAPHITE",
       "detail": "GRAPHITE steals passwords from energy, transport and government organisations linked to the war in Ukraine. It hasn't disrupted anything yet. It overlaps with APT28, better known as Fancy Bear.",
       "href": "/threat-actors/graphite/",
@@ -350,6 +1419,177 @@
       ]
     },
     {
+      "label": "Kimsuky",
+      "detail": "Kimsuky wants to know what the world plans to do about North Korea. Its favourite trick is to write to experts as a journalist or a colleague, and just ask them.",
+      "href": "/threat-actors/kimsuky/",
+      "type": "Threat Actor",
+      "terms": [
+        "North Korean government hackers",
+        "North Korea",
+        "Think tanks and universities",
+        "Diplomats, governments and the military",
+        "Nuclear research and power",
+        "Software and defence companies",
+        "MITRE and the US",
+        "Kimsuky",
+        "G0094",
+        "Google",
+        "APT43",
+        "Microsoft",
+        "Emerald Sleet",
+        "Proofpoint",
+        "TA427",
+        "CrowdStrike",
+        "Velvet Chollima",
+        "MITRE",
+        "Lazarus Group",
+        "G0032"
+      ]
+    },
+    {
+      "label": "Lazarus Group",
+      "detail": "Lazarus robs banks and crypto exchanges for North Korea. In October 2026 it took $6.3 billion from Binance in about 20 minutes. It began with a fake job interview.",
+      "href": "/threat-actors/lazarus/",
+      "type": "Threat Actor",
+      "terms": [
+        "North Korean government hackers",
+        "North Korea",
+        "Crypto exchanges and banks",
+        "Defence and drones",
+        "Software makers",
+        "Healthcare",
+        "MITRE and the UK",
+        "Lazarus Group",
+        "G0032",
+        "Microsoft",
+        "Diamond Sleet",
+        "CrowdStrike",
+        "Labyrinth Chollima",
+        "The Sony attackers",
+        "Guardians of Peace",
+        "US government",
+        "HIDDEN COBRA",
+        "FBI",
+        "TraderTraitor",
+        "Symantec",
+        "Stonefly, or Andariel",
+        "MITRE",
+        "Kimsuky",
+        "G0094"
+      ]
+    },
+    {
+      "label": "MuddyWater",
+      "detail": "MuddyWater works for Iran's intelligence ministry. It often uses ordinary office tools that nobody thinks twice about, and it likes to pass as an ordinary criminal.",
+      "href": "/threat-actors/muddywater/",
+      "type": "Threat Actor",
+      "terms": [
+        "Iranian government hackers",
+        "Iran",
+        "Governments and embassies",
+        "Telecoms and energy",
+        "Banks and airports",
+        "Factories and engineering",
+        "MITRE",
+        "MuddyWater",
+        "G0069",
+        "Microsoft",
+        "Mango Sandstorm",
+        "Symantec",
+        "Seedworm",
+        "CrowdStrike",
+        "Static Kitten",
+        "Proofpoint",
+        "TA450",
+        "Palo Alto Networks",
+        "Boggy Serpens",
+        "Microsoft",
+        "DEV-1084, or DarkBit"
+      ]
+    },
+    {
+      "label": "Mustang Panda",
+      "detail": "Mustang Panda reads the news, then writes to diplomats about it. A summit, a war or a religious row becomes a file they will want to open. It has used much the same trick for years.",
+      "href": "/threat-actors/mustang-panda/",
+      "type": "Threat Actor",
+      "terms": [
+        "Chinese government hackers",
+        "China",
+        "Diplomats and governments",
+        "Churches and campaigners",
+        "Shipping",
+        "Energy",
+        "CrowdStrike",
+        "Mustang Panda",
+        "G0129",
+        "Microsoft",
+        "Twill Typhoon",
+        "Palo Alto Networks",
+        "Stately Taurus",
+        "Trend Micro",
+        "Earth Preta",
+        "Proofpoint",
+        "TA416",
+        "Recorded Future",
+        "RedDelta",
+        "Google",
+        "UNC6384"
+      ]
+    },
+    {
+      "label": "Qilin",
+      "detail": "Qilin rents out ransomware, and its customers do the break-ins. One attack stopped blood tests at big hospitals in London. Another left Japan short of beer.",
+      "href": "/threat-actors/qilin/",
+      "type": "Threat Actor",
+      "terms": [
+        "Criminals who rent out ransomware",
+        "Criminal",
+        "Factories",
+        "Hospitals and labs",
+        "Fund managers",
+        "Public bodies and politics",
+        "The gang itself",
+        "Qilin",
+        "The gang itself",
+        "Agenda",
+        "Palo Alto Networks",
+        "Spikey Scorpius",
+        "CrowdStrike",
+        "Scattered Spider",
+        "Microsoft",
+        "Moonstone Sleet",
+        "The gang itself",
+        "The Gentlemen"
+      ]
+    },
+    {
+      "label": "Salt Typhoon",
+      "detail": "Salt Typhoon gets into the phone companies, not the phones. From there it has taken call records, text messages and even the systems police use to tap a line.",
+      "href": "/threat-actors/salt-typhoon/",
+      "type": "Threat Actor",
+      "terms": [
+        "Chinese government hackers",
+        "China",
+        "Phone and internet companies",
+        "Governments and armies",
+        "Hotels and transport",
+        "Universities",
+        "Microsoft",
+        "Salt Typhoon",
+        "G1045",
+        "Recorded Future",
+        "RedMike",
+        "CrowdStrike",
+        "Operator Panda",
+        "ESET",
+        "FamousSparrow",
+        "Kaspersky",
+        "GhostEmperor",
+        "Trend Micro",
+        "Earth Estries"
+      ]
+    },
+    {
       "label": "Sandworm Team",
       "detail": "Sandworm is a unit of Russian military intelligence that attacks to destroy. It has cut the power in Ukraine three times, and NotPetya, its fake ransomware, stopped companies around the world.",
       "href": "/threat-actors/sandworm-team/",
@@ -377,6 +1617,118 @@
         "ELECTRUM",
         "Dragos",
         "KAMACITE"
+      ]
+    },
+    {
+      "label": "Scattered Spider",
+      "detail": "Scattered Spider rings a company's help desk, says it is somebody who works there, and asks for a new password. That call has stopped slot machines, emptied supermarket shelves and cost Transport for London £29 million.",
+      "href": "/threat-actors/scattered-spider/",
+      "type": "Threat Actor",
+      "terms": [
+        "Young English-speaking criminals",
+        "Criminal",
+        "Phone companies and outsourcers",
+        "Casinos and hotels",
+        "Shops",
+        "Insurers and airlines",
+        "CrowdStrike",
+        "Scattered Spider",
+        "G1015",
+        "Microsoft",
+        "Octo Tempest",
+        "Google",
+        "UNC3944",
+        "Group-IB",
+        "0ktapus",
+        "Palo Alto Networks",
+        "Muddled Libra",
+        "The people behind it",
+        "Scattered LAPSUS$ Hunters"
+      ]
+    },
+    {
+      "label": "The Gentlemen",
+      "detail": "The Gentlemen rent out ransomware, and let their customers keep 90% of the money. That made them one of the busiest gangs of 2026. Then somebody broke into their own server.",
+      "href": "/threat-actors/the-gentlemen/",
+      "type": "Threat Actor",
+      "terms": [
+        "Criminals who rent out ransomware",
+        "Criminal",
+        "Factories",
+        "Hospitals",
+        "Towns and public bodies",
+        "Software companies",
+        "MITRE",
+        "The Gentlemen",
+        "G1058",
+        "Microsoft",
+        "Storm-2697",
+        "Sophos",
+        "GOLD SHERWOOD",
+        "The gang itself",
+        "ArmCorp",
+        "PRODAFT",
+        "Phantom Mantis",
+        "The gang itself",
+        "Qilin"
+      ]
+    },
+    {
+      "label": "Turla",
+      "detail": "Turla is one of the oldest and cleverest spy teams on the internet. When it can, it lets other hackers do the breaking in, and then helps itself.",
+      "href": "/threat-actors/turla/",
+      "type": "Threat Actor",
+      "terms": [
+        "Russian government hackers",
+        "Russia",
+        "Foreign ministries and embassies",
+        "Armies and defence companies",
+        "Research and universities",
+        "Other hackers",
+        "MITRE",
+        "Turla",
+        "G0010",
+        "CrowdStrike",
+        "Venomous Bear",
+        "Microsoft",
+        "Secret Blizzard",
+        "Symantec",
+        "Waterbug",
+        "Many companies",
+        "Snake, or Uroburos",
+        "Mandiant",
+        "UNC4210",
+        "Microsoft",
+        "Storm-2453"
+      ]
+    },
+    {
+      "label": "Volt Typhoon",
+      "detail": "Volt Typhoon gets into American power, water, transport and phone networks, then stays quiet, sometimes for years. The US says it is waiting there, ready to cause trouble if a crisis breaks out.",
+      "href": "/threat-actors/volt-typhoon/",
+      "type": "Threat Actor",
+      "terms": [
+        "Chinese state hackers",
+        "China",
+        "Phone and internet companies",
+        "Power, water and pipelines",
+        "Transport and shipping",
+        "Government and defence",
+        "Microsoft",
+        "Volt Typhoon",
+        "G1017",
+        "Secureworks",
+        "Bronze Silhouette",
+        "CrowdStrike",
+        "Vanguard Panda",
+        "Palo Alto Networks",
+        "Insidious Taurus",
+        "Google",
+        "UNC3236",
+        "Dragos",
+        "VOLTZITE",
+        "Cisco Talos",
+        "UAT-11473"
       ]
     }
   ]
