@@ -1,7 +1,7 @@
 import { createFacets } from "./facets.js?v=276fa973-1";
 import { search, suggest } from "./search.js?v=276fa973-1";
 import { highlightElement } from "../highlight.js?v=276fa973";
-import { renderInside, renderOpened, renderRecord, renderWalk } from "./walk.js?v=ow6";
+import { renderInside, renderOpened, renderRecord, renderWalk } from "./walk.js?v=ow8";
 
 const KIND_LABEL = {
   event: "Event", sysmon: "Sysmon", registry: "Registry", artifact: "Artefact", technique: "ATT&CK",
@@ -260,8 +260,8 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     card.append(head, section("What it is", el("p", null, entry.summary)));
     const where = entry.locationGuide?.items?.length ? section("Where to look", renderLocationGuide(entry.locationGuide)) : "";
     if (entry.walk) card.append(section("How it works, step by step", renderWalk(entry.walk)));
-    else if (entry.inside) card.append(section("What is inside", renderInside(entry.inside)));
-    else card.append(where);
+    else if (entry.inside) card.append(section(entry.section === "artefacts" ? "What is inside" : "How to read it", renderInside(entry.inside)));
+    else if (!entry.record) card.append(where);
     if (entry.significance) card.append(section("Why it matters", el("p", null, entry.significance)));
     if (entry.record) card.append(section("What the record says", renderRecord(entry.record)));
     if (entry.opened) card.append(section("What is recorded when somebody opens it", renderOpened(entry.opened)));
@@ -281,7 +281,7 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     if (Array.isArray(entry.caveats)) card.append(section("Easy mistakes", renderList("ul", "observer-triage", entry.caveats)));
     else if (entry.caveats) card.append(section("What is normal", el("p", null, entry.caveats)));
     if (entry.stop?.length) card.append(section(entry.kind === "attack" ? "How to stop it" : "How to keep it safe", renderList("ul", "observer-triage", entry.stop)));
-    if (entry.walk || entry.inside) card.append(where);
+    if (entry.walk || entry.inside || entry.record) card.append(where);
     if (entry.articleUrl || entry.topicUrl) {
       const link = el("a", "action primary", "Read the full article");
       link.href = entry.articleUrl || entry.topicUrl;

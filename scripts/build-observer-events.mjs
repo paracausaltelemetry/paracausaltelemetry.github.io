@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readRecord } from "./lib/observer-record.mjs";
 
 /*
  * Observer's event pages, from observer/content/events/ (the format is in the
@@ -100,24 +101,12 @@ const namesOf = (page, provider, number) => {
   return names || [];
 };
 
-// The record itself. "Name = normal ~ suspicious | what it means ! why the second value stands out".
-const readRecord = (page, block, provider) => {
-  const record = { fields: [] };
-  for (const line of block.split("\n")) {
-    const [, key, value] = /^(log|then): (.+)$/.exec(line) || [];
-    if (key === "log") { [record.record, record.phrase] = value.split(" | "); continue; }
-    if (key) { record.then = value; continue; }
-    const [, name, shown, note, why] = /^(\S.*?) = (.+?) \| (.+?)(?: ! (.+))?$/.exec(line) || [];
-    if (!name) { errors.push(`${page}: cannot read "${line}"`); continue; }
-    const [usual, odd] = shown.split(" ~ ");
-    if (Boolean(odd) !== Boolean(why)) errors.push(`${page}: ${name} needs a second value and why it stands out, or neither`);
-    record.fields.push({ name, value: usual, ...(odd && { odd, why }), note });
-  }
+// The record itself, with every field name checked against the event's own.
+const readEvent = (page, block, provider) => {
+  const record = readRecord(page, block, errors);
   const number = /event (\d+)$/.exec(record.record)?.[1];
   const names = namesOf(page, provider, number);
   if (names.length) for (const { name } of record.fields) if (!names.includes(name)) errors.push(`${page}: event ${number} has no field called ${name}`);
-  // A few records hold nothing but the time. Then "then:" has to say what to look at instead.
-  if (!record.phrase || !(record.fields.length || record.then)) errors.push(`${page}: Record needs "log: which record | on which computer" and its fields`);
   return record;
 };
 
@@ -195,7 +184,7 @@ for (const { block, reviewed } of blocks) {
     id, kind, platform: "windows", section: "operational", platforms, domains: unique(platforms.map((platform) => DOMAINS[platform])),
     title: meta.title, aliases: unique([...(kind === "sysmon" ? ids.flatMap((number) => [`Sysmon ${number}`, `Sysmon event ${number}`]) : ids.map((number) => `Event ${number}`)), ...named]),
     keywords: unique(named.map((name) => name.toLowerCase())), categories: list(meta.category),
-    summary: what, significance: why, record: readRecord(id, parts.Record, provider),
+    summary: what, significance: why, record: readEvent(id, parts.Record, provider),
     detection: { channel: log, provider, eventId: ids.join(", "), telemetry },
     ...(fields.length && { fieldsTitle: valuesTitle, fields }),
     triage, examples: readQueries(id, parts.Queries, provider), caveats: parts.Normal.replace(/\n/g, " "),

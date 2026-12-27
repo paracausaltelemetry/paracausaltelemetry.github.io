@@ -33,7 +33,7 @@ quiet: This is why ending the program is not enough.
 
 win > bad: Start everything on the list
 At the next sign-in Windows starts the attacker's program with the rest.
-log: win | Sysmon log, event 1
+log: win | Sysmon log, event 1 | on the laptop
 Image = C:\Users\j.smith\AppData\Roaming\upd\upd.exe
 ParentImage = C:\Windows\explorer.exe ! Programs on this list are started by Explorer, just after sign-in.
 User = CORP\j.smith
@@ -633,18 +633,18 @@ quiet: Windows does not record changes to this partition. An endpoint tool may s
 
 me > win: Switch off a protection
 A setting that keeps bad drivers out is turned off, ready for the restart.
-log: win | Sysmon log, event 13
+log: win | Sysmon log, event 13 | on the server
 TargetObject = HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity\Enabled
 Details = DWORD (0x00000000) ! Off. Nobody turns this off by hand without a reason.
 
 esp > win: Load first, then start Windows
 By the time Windows is ready, its security has already been tampered with.
-log: win | System log, event 7023
+log: win | System log, event 7023 | on the server
 then: It says that the Microsoft Defender Antivirus Service stopped with an error. That, just after a restart, is worth a call.
 
 win > me: Report in
 BlackLotus made its calls from inside a Windows program.
-log: win | Sysmon log, event 3
+log: win | Sysmon log, event 3 | on the server
 Image = C:\Windows\System32\winlogon.exe ! The sign-in screen has no reason to use the internet.
 DestinationPort = 80
 

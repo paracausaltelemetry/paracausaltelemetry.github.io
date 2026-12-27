@@ -2,9 +2,10 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ICONS } from "./lib/guide-visuals.mjs";
+import { readRecord } from "./lib/observer-record.mjs";
 
 /*
- * Observer's attack, service and artefact pages, from observer/content/ (the
+ * Observer's attack, service, artefact and reference pages, from observer/content/ (the
  * format is in the README there). Writes them into observer/data/shards/ and
  * observer/data/catalog.json.
  *
@@ -27,11 +28,15 @@ const { techniques } = json("data/attack.json");
 const KINDS = {
   attacks: { prefix: "attack", parts: ["Steps"] },
   services: { prefix: "service", parts: ["Steps"] },
-  artefacts: { prefix: "artefact", parts: ["Inside", "Opened"] }
+  artefacts: { prefix: "artefact", parts: ["Inside", "Opened"] },
+  // Tools and logs: a sample to open, a record with two sides, or a walk-through, then the commands.
+  references: { prefix: "ref", shard: "operational", parts: ["Commands"] }
 };
-const shards = Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, json(`${SHARDS}/${kind}.json`)]));
+const fileOf = (kind) => `${SHARDS}/${KINDS[kind].shard || kind}.json`;
+const shards = Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, json(fileOf(kind))]));
 const catalog = json(CATALOG);
 const pages = new Map(catalog.entries.map((entry) => [entry.id, entry]));
+const CARD = ["id", "kind", "section", "platforms", "domains", "title", "aliases", "keywords", "categories", "summary", "commonImplementations", "identifiers", "shard"];
 const list = (value = "") => value.split(",").map((part) => part.trim()).filter(Boolean);
 const bullets = (block = "") => block.split("\n").filter((line) => line.startsWith("- ")).map((line) => line.slice(2));
 
@@ -54,7 +59,9 @@ const readField = (page, line) => {
 const readInside = (page, block) => {
   const [sample, ...notes] = block.trim().split(/\n{2,}/);
   const [, title] = /^title: (.+)$/.exec(sample.split("\n")[0]) || [];
-  const lines = sample.split("\n").slice(1).map((line) => line.split(/(\{\d+:.+?\})/).filter(Boolean).map((piece) => {
+  // "columns: yes" keeps the columns of a table in line, so a narrow screen scrolls it sideways.
+  const columns = sample.split("\n")[1] === "columns: yes";
+  const lines = sample.split("\n").slice(columns ? 2 : 1).map((line) => line.split(/(\{\d+:.+?\})/).filter(Boolean).map((piece) => {
     const [, number, shown] = /^\{(\d+):(.+)\}$/.exec(piece) || [];
     return number ? { part: number - 1, text: shown } : { text: piece };
   }));
@@ -65,7 +72,7 @@ const readInside = (page, block) => {
   });
   const marked = new Set(lines.flat().filter((piece) => "part" in piece).map((piece) => piece.part));
   if (!title || !parts.length || marked.size !== parts.length || [...marked].some((part) => !parts[part])) errors.push(`${page}: every marked part needs a note, and every note a part`);
-  return { title, lines, parts };
+  return { title, ...(columns && { columns }), lines, parts };
 };
 
 // The record left when somebody opens an artefact.
@@ -116,12 +123,63 @@ const readWalk = (page, block) => {
   return { places: places.map(({ key, ...place }) => place), steps };
 };
 
+// Commands and searches, each in a fenced block that starts with its language and a label.
+const readCommands = (page, block) => {
+  const examples = [...block.matchAll(/^```(\w+) (.+)\n([\s\S]+?)\n```$/gm)].map(([, type, label, code]) => ({ type, label, code }));
+  if (!examples.length) errors.push(`${page}: Commands needs a block that starts with its language and a label`);
+  return examples;
+};
+// A heading, then "name | what it is for" on each line.
+const readWhich = (page, block) => {
+  const [fieldsTitle, ...lines] = block.split("\n");
+  const fields = lines.map((line) => {
+    const [name, note] = line.split(" | ");
+    if (!note) errors.push(`${page}: cannot read "${line}"`);
+    return { name, note };
+  });
+  return { fieldsTitle, fields };
+};
+
 const blocks = Object.keys(KINDS).flatMap((kind) => readdirSync(resolve(ROOT, SOURCE, kind)).filter((file) => file.endsWith(".md")).map((file) => ({ kind, file }))).flatMap(({ kind, file }) => {
   const document = text(`${SOURCE}/${kind}/${file}`);
   const reviewed = /^reviewed: (\d{4}-\d{2}-\d{2})$/m.exec(document)?.[1];
   if (!reviewed) errors.push(`${file}: needs a "reviewed:" date`);
   return document.split(/^(?=## )/m).slice(1).map((block) => ({ kind, block, reviewed }));
 });
+// The lines above a page's text, as { attack: "T1548.003", source: [...] }.
+const readMeta = (page, lines) => {
+  const meta = { source: [] };
+  for (const line of lines.split("\n")) {
+    const [, key, value] = /^(title|on|category|attack|tools|ports|also|events|links|source): (.+)$/.exec(line) || [];
+    if (!key) errors.push(`${page}: cannot read "${line}"`);
+    else if (key === "source") meta.source.push(value); else meta[key] = value;
+  }
+  return meta;
+};
+const idOf = (kind, block) => `${KINDS[kind].prefix}-${/^## ([a-z0-9-]+)$/m.exec(block)?.[1]}`;
+
+// A page with a title of its own is added to Observer, in order, if it is not there yet.
+const DOMAINS = { windows: "endpoint", linux: "endpoint", macos: "endpoint", identity: "identity", cloud: "cloud", containers: "cloud-native", network: "network", web: "application-security" };
+for (const { kind, block } of blocks) {
+  const id = idOf(kind, block);
+  const { title, on, category, also } = readMeta(id, block.split("\n").slice(1).join("\n").trim().split(/\n{2,}/)[0]);
+  if (!title) continue;
+  const platforms = list(on);
+  if (!platforms.length || platforms.some((name) => !DOMAINS[name]) || !catalog.entries.some((entry) => entry.section === kind && entry.categories.includes(category))) errors.push(`${id}: needs the platforms it is on, and a category that Observer has`);
+  for (const entries of [shards[kind].entries, catalog.entries]) {
+    if (!entries.some((entry) => entry.id === id)) {
+      const next = entries.findIndex((entry) => entry.section === kind && entry.id > id);
+      const last = entries.findLastIndex((entry) => entry.section === kind);
+      entries.splice(next < 0 ? last + 1 : next, 0, Object.fromEntries(CARD.map((key) => [key, key === "id" ? id : null])));
+    }
+    Object.assign(entries.find((entry) => entry.id === id), {
+      kind: KINDS[kind].prefix, section: kind, shard: kind, platforms, domains: [...new Set(platforms.map((name) => DOMAINS[name]))],
+      title, aliases: list(also), categories: [kind, category], identifiers: { filenames: [] }
+    });
+  }
+  pages.set(id, catalog.entries.find((entry) => entry.id === id));
+}
+
 const written = new Set();
 // A search for a tool opens one page: the only one that names it, or the one that marks it with a star.
 const named = blocks.flatMap(({ block }) => list(/^tools: (.+)$/m.exec(block)?.[1]));
@@ -134,20 +192,17 @@ const owns = (page, tool) => {
 
 for (const { kind, block, reviewed } of blocks) {
   const [main, ...rest] = block.trim().split(/^### /m);
-  const page = `${KINDS[kind].prefix}-${/^## ([a-z0-9-]+)$/m.exec(main)?.[1]}`;
+  const page = idOf(kind, block);
   const entry = shards[kind].entries.find((item) => item.id === page);
-  if (!entry) { errors.push(`there is no Observer page called ${page}`); continue; }
+  if (!entry) { errors.push(`there is no Observer page called ${page}. A new one needs a "title:"`); continue; }
   if (written.has(page)) errors.push(`${page}: is written twice`);
   written.add(page);
   const [metaText, what, why] = main.split("\n").slice(1).join("\n").trim().split(/\n{2,}/);
-  const meta = { source: [] };
-  for (const line of metaText.split("\n")) {
-    const [, key, value] = /^(attack|tools|ports|also|events|links|source): (.+)$/.exec(line) || [];
-    if (!key) errors.push(`${page}: cannot read "${line}"`);
-    else if (key === "source") meta.source.push(value); else meta[key] = value;
-  }
+  const meta = readMeta(page, metaText);
   const parts = Object.fromEntries(rest.map((part) => { const cut = part.indexOf("\n"); return [part.slice(0, cut).trim(), part.slice(cut + 1).trim()]; }));
-  for (const name of [...KINDS[kind].parts, "Check", "Normal", "Stop", "Find"]) if (!parts[name]) errors.push(`${page}: needs ### ${name}`);
+  const reference = kind === "references";
+  if (reference && (["Inside", "Record", "Steps"].filter((name) => parts[name]).length !== 1 || Boolean(parts.Normal) === Boolean(parts.Mistakes))) errors.push(`${page}: needs one of Inside, Record and Steps, and one of Normal and Mistakes`);
+  for (const name of [...KINDS[kind].parts, "Check", ...(reference ? [] : ["Normal", "Stop", "Find"])]) if (!parts[name]) errors.push(`${page}: needs ### ${name}`);
   if (!what || !why || KINDS[kind].parts.some((name) => !parts[name])) { errors.push(`${page}: needs what it is and why it matters`); continue; }
   const relationships = {};
   const ports = list(meta.ports);
@@ -170,19 +225,22 @@ for (const { kind, block, reviewed } of blocks) {
   const tools = list(meta.tools);
   const checks = bullets(parts.Check);
   const stop = bullets(parts.Stop);
-  if (checks.length !== 3 || stop.length < 2 || stop.length > 3) errors.push(`${page}: needs three checks, and two or three ways to stop it`);
-  const items = (parts.Find || "").split("\n").map((line) => {
+  if (checks.length !== 3 || (parts.Stop ? stop.length < 2 || stop.length > 3 : !reference)) errors.push(`${page}: needs three checks, and two or three ways to stop it`);
+  const items = (parts.Find || "").split("\n").filter(Boolean).map((line) => {
     const [label, value, platform, kind, note] = line.split(" | ");
     if (!note) errors.push(`${page}: cannot read "${line}"`);
     return { label, value, platform, kind, note };
   });
   Object.assign(entry, {
-    summary: what, significance: why, commonImplementations: tools.map(plain), triage: checks, caveats: parts.Normal, stop,
+    summary: what, significance: why, commonImplementations: tools.map(plain), triage: checks, caveats: parts.Normal || bullets(parts.Mistakes), stop,
     ...(parts.Steps && { walk: readWalk(page, parts.Steps) }),
     ...(parts.Inside && { inside: readInside(page, parts.Inside) }),
     ...(parts.Opened && { opened: readOpened(page, parts.Opened) }),
+    ...(parts.Record && { record: readRecord(page, parts.Record, errors) }),
+    ...(parts.Which && readWhich(page, parts.Which)),
+    ...(parts.Commands && { examples: readCommands(page, parts.Commands) }),
     keywords: [...new Set([entry.title.toLowerCase(), ...entry.categories.slice(1).map((name) => name.replaceAll("-", " ")), ...ports, ...[...list(meta.also), ...tools.map(plain)].map((name) => name.toLowerCase())])],
-    identifiers: { ports, filenames: kind === "artefacts" ? [...new Set(entry.identifiers.filenames)] : [], attackIds: list(meta.attack), paths: items.map((item) => item.value), implementations: tools.filter((tool) => owns(page, tool)).map(plain) },
+    identifiers: { ...(reference && { eventIds: [] }), ports, filenames: kind === "artefacts" ? [...new Set(entry.identifiers.filenames)] : [], attackIds: list(meta.attack), paths: items.map((item) => item.value), implementations: tools.filter((tool) => owns(page, tool)).map(plain) },
     locationGuide: { summary: "", items },
     relationships,
     related: Object.values(relationships).flat().map((link) => link.id),
@@ -196,7 +254,7 @@ for (const { kind, block, reviewed } of blocks) {
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 
 const stale = [];
-for (const [path, content] of [...Object.entries(shards).map(([kind, shard]) => [`${SHARDS}/${kind}.json`, shard]), [CATALOG, catalog]]) {
+for (const [path, content] of [...Object.keys(KINDS).map((kind) => [fileOf(kind), shards[kind]]), [CATALOG, catalog]]) {
   const next = `${JSON.stringify(content, null, 2)}\n`;
   if (text(path) === next) continue;
   if (CHECK) stale.push(path); else writeFileSync(resolve(ROOT, path), next);

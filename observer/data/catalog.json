@@ -8970,30 +8970,34 @@
       "title": "Azure logging and Defender for Cloud",
       "aliases": [],
       "keywords": [
-        "cloud-saas-email",
-        "cloud",
-        "azure",
-        "logging",
-        "and",
-        "defender",
-        "for",
-        "Azure logging and Defender for Cloud"
+        "azure logging and defender for cloud",
+        "cloud saas email",
+        "azure activity log",
+        "azureactivity",
+        "azure resource logs",
+        "diagnostic settings",
+        "securityalert",
+        "microsoft defender for cloud"
       ],
       "categories": [
         "cloud",
         "cloud-saas-email"
       ],
-      "summary": "Azure logging and Defender for Cloud records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage.",
-      "commonImplementations": [],
+      "summary": "Azure's activity log records each change to what you own there: a server made, a firewall opened, a person given more power. It is on from the first day, and Microsoft keeps it for 90 days.",
+      "commonImplementations": [
+        "Microsoft Defender for Cloud"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Microsoft Defender for Cloud"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-cloud-saas-email-google-cloud-audit-logs",
@@ -9008,28 +9012,39 @@
       "title": "Google Cloud audit logs",
       "aliases": [],
       "keywords": [
-        "cloud-saas-email",
-        "cloud",
-        "google",
-        "audit",
-        "logs",
-        "Google Cloud audit logs"
+        "google cloud audit logs",
+        "cloud saas email",
+        "gcp audit logs",
+        "admin activity",
+        "data access logs",
+        "protopayload",
+        "cloud logging",
+        "createserviceaccountkey",
+        "setiampolicy",
+        "google cloud logging",
+        "gcloud logging"
       ],
       "categories": [
         "cloud",
         "cloud-saas-email"
       ],
-      "summary": "Google Cloud audit logs records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage.",
-      "commonImplementations": [],
+      "summary": "Google Cloud writes four audit logs. Admin Activity holds every change, and nobody can turn it off. Data Access holds who read what, and for nearly everything it is off until you ask for it.",
+      "commonImplementations": [
+        "Google Cloud Logging",
+        "gcloud logging"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Google Cloud Logging",
+          "gcloud logging"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
@@ -9044,30 +9059,38 @@
       "title": "Microsoft 365 and Entra telemetry",
       "aliases": [],
       "keywords": [
-        "cloud-saas-email",
-        "cloud",
-        "microsoft",
-        "365",
-        "and",
-        "entra",
-        "telemetry",
-        "Microsoft 365 and Entra telemetry"
+        "microsoft 365 and entra telemetry",
+        "cloud saas email",
+        "entra sign-in logs",
+        "azure ad sign-in logs",
+        "signinlogs",
+        "officeactivity",
+        "unified audit log",
+        "device code sign-in",
+        "microsoft purview",
+        "entra id"
       ],
       "categories": [
         "cloud",
         "cloud-saas-email"
       ],
-      "summary": "Microsoft 365 and Entra telemetry records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage.",
-      "commonImplementations": [],
+      "summary": "Two systems keep these records. Entra ID writes down each sign-in, and each change to accounts and rules. Microsoft 365 writes down what people then do with mail, files and Teams.",
+      "commonImplementations": [
+        "Microsoft Purview",
+        "Entra ID"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Microsoft Purview",
+          "Entra ID"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-cloud-saas-email-saas-audit-and-session-investigation",
@@ -9082,30 +9105,37 @@
       "title": "SaaS audit and session investigation",
       "aliases": [],
       "keywords": [
-        "cloud-saas-email",
-        "cloud",
-        "saas",
-        "audit",
-        "and",
-        "session",
-        "investigation",
-        "SaaS audit and session investigation"
+        "saas audit and session investigation",
+        "cloud saas email",
+        "saas audit log",
+        "stolen session",
+        "single sign-on investigation",
+        "revoke sessions",
+        "session token",
+        "github audit log"
       ],
       "categories": [
         "cloud",
         "cloud-saas-email"
       ],
-      "summary": "The service redirects to the identity provider, validates a signed assertion or token and creates a bounded application session.",
-      "commonImplementations": [],
+      "summary": "A company may use a hundred web apps, for code, sales, chat and pay. People sign in once, at one service, and it vouches for them to all the others. Each app then keeps its own log, if you pay for it.",
+      "commonImplementations": [
+        "GitHub audit log"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1078.004",
+          "T1550.001"
+        ],
+        "paths": [],
+        "implementations": [
+          "GitHub audit log"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-containers-devsecops-ci-cd-pipeline-telemetry",
@@ -9121,27 +9151,34 @@
       "title": "CI/CD pipeline telemetry",
       "aliases": [],
       "keywords": [
-        "containers-devsecops",
-        "cloud-native",
-        "pipeline",
-        "telemetry",
-        "CI/CD pipeline telemetry"
+        "ci/cd pipeline telemetry",
+        "containers devsecops",
+        "github actions logs",
+        "build pipeline logs",
+        "workflow run",
+        "self-hosted runner",
+        "secrets_passed",
+        "github actions"
       ],
       "categories": [
         "cloud-native",
         "containers-devsecops"
       ],
-      "summary": "A bounded pipeline identity retrieves pinned inputs, runs declared build steps and produces a signed or attested artefact.",
-      "commonImplementations": [],
+      "summary": "A build pipeline takes code, tests it and puts it live, with nobody watching. To do that it holds the keys to your cloud, your packages and your customers' software.",
+      "commonImplementations": [
+        "GitHub Actions"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "GitHub Actions"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-containers-devsecops-kubernetes-audit-logging-and-rbac",
@@ -9157,30 +9194,32 @@
       "title": "Kubernetes audit logging and RBAC",
       "aliases": [],
       "keywords": [
-        "containers-devsecops",
-        "cloud-native",
-        "kubernetes",
-        "audit",
-        "logging",
-        "and",
+        "kubernetes audit logging and rbac",
+        "containers devsecops",
+        "k8s audit log",
+        "kube-apiserver audit",
         "rbac",
-        "Kubernetes audit logging and RBAC"
+        "clusterrolebinding",
+        "audit policy",
+        "kubectl"
       ],
       "categories": [
         "cloud-native",
         "containers-devsecops"
       ],
-      "summary": "The API server authorises desired state, the scheduler selects a node and the runtime starts a pod under declared identity and network policy.",
-      "commonImplementations": [],
+      "summary": "Everything in a Kubernetes cluster is done by asking one server, the API server. Its audit log can write down each question: who asked, for what, and whether the answer was yes.",
+      "commonImplementations": [
+        "kubectl"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-detection-hunting-kql-for-detection-and-hunting",
@@ -9308,27 +9347,33 @@
       "title": "YARA rules",
       "aliases": [],
       "keywords": [
-        "detection-hunting",
-        "detection",
-        "yara",
-        "rules",
-        "YARA rules"
+        "yara rules",
+        "detection hunting",
+        "yara rule",
+        "malware rule",
+        "scan files for a pattern",
+        "hex string",
+        "yara"
       ],
       "categories": [
         "detection",
         "detection-hunting"
       ],
-      "summary": "YARA rules starts with a testable threat behaviour, explicit data requirements and reproducible logic whose false positives and blind spots have named owners.",
-      "commonImplementations": [],
+      "summary": "YARA looks for patterns inside files, or in the memory of a running program. You describe what you are looking for in a rule, and it tells you which files match.",
+      "commonImplementations": [
+        "YARA"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "YARA"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-linux-auditd-and-linux-auditing",
@@ -9343,28 +9388,47 @@
       "title": "auditd and Linux auditing",
       "aliases": [],
       "keywords": [
+        "auditd and linux auditing",
         "linux",
-        "endpoint",
+        "linux audit log",
+        "audit.log",
+        "syscall record",
+        "execve record",
+        "auid",
         "auditd",
-        "and",
-        "auditing",
-        "auditd and Linux auditing"
+        "ausearch",
+        "aureport",
+        "auditctl"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "auditd records Linux kernel audit events against configured rules, including process, file, identity and syscall context. Analysts must confirm rule coverage and interpret multi-record events together.",
-      "commonImplementations": [],
+      "summary": "auditd writes down what programs do on a Linux computer: which file was opened, what was run, and by whom. The kernel does the reporting, so it does not depend on a program telling the truth about itself.",
+      "commonImplementations": [
+        "auditd",
+        "ausearch",
+        "aureport",
+        "auditctl"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "/var/log/audit/audit.log",
+          "/etc/audit/rules.d/",
+          "sudo auditctl -l"
+        ],
+        "implementations": [
+          "auditd",
+          "ausearch",
+          "aureport",
+          "auditctl"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-linux-journalctl-and-linux-logging",
@@ -9379,28 +9443,39 @@
       "title": "journalctl and Linux logging",
       "aliases": [],
       "keywords": [
+        "journalctl and linux logging",
         "linux",
-        "endpoint",
-        "journalctl",
-        "and",
-        "logging",
-        "journalctl and Linux logging"
+        "systemd journal",
+        "journald",
+        "syslog on linux",
+        "linux logs",
+        "journalctl"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "The kernel mounts the initial root and starts PID 1, which resolves unit dependencies and brings the selected target online.",
-      "commonImplementations": [],
+      "summary": "On most Linux computers one service collects the messages of all the others: SSH, sudo, cron, the kernel itself. That collection is the journal, and journalctl is how you read it.",
+      "commonImplementations": [
+        "journalctl",
+        "journald"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "/var/log/journal/",
+          "/run/log/journal/",
+          "/etc/systemd/journald.conf"
+        ],
+        "implementations": [
+          "journalctl",
+          "journald"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-linux-linux-network-utilities-ip-ss-and-netstat",
@@ -9415,29 +9490,38 @@
       "title": "Linux network utilities: ip, ss and netstat",
       "aliases": [],
       "keywords": [
+        "linux network utilities: ip, ss and netstat",
         "linux",
-        "endpoint",
-        "network",
-        "utilities",
-        "and",
-        "netstat",
-        "Linux network utilities: ip, ss and netstat"
+        "linux open ports",
+        "listening ports on linux",
+        "network connections on linux",
+        "ss",
+        "ip command"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "A service loads configuration and credentials, binds an address and port, then accepts traffic allowed by the host and network firewalls.",
-      "commonImplementations": [],
+      "summary": "These commands show who a Linux computer is talking to at this moment, and which of its programs are waiting for somebody to call. ss does most of the work. netstat is the old one, and its own manual now sends you to ss.",
+      "commonImplementations": [
+        "ss",
+        "ip command"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1049",
+          "T1016"
+        ],
+        "paths": [],
+        "implementations": [
+          "ss",
+          "ip command"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-linux-linux-process-utilities-ps-top-and-lsof",
@@ -9452,30 +9536,42 @@
       "title": "Linux process utilities: ps, top and lsof",
       "aliases": [],
       "keywords": [
+        "linux process utilities: ps, top and lsof",
         "linux",
-        "endpoint",
-        "process",
-        "utilities",
+        "linux processes",
+        "running programs on linux",
+        "deleted executable",
+        "kworker",
+        "ps",
         "top",
-        "and",
-        "lsof",
-        "Linux process utilities: ps, top and lsof"
+        "lsof"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "Linux process utilities: ps, top and lsof changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time.",
-      "commonImplementations": [],
+      "summary": "ps lists every program that is running, and top shows the busiest ones as they change. lsof goes further: it lists the files and connections that a program has open.",
+      "commonImplementations": [
+        "ps",
+        "top",
+        "lsof"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1057",
+          "T1036.005"
+        ],
+        "paths": [],
+        "implementations": [
+          "ps",
+          "top",
+          "lsof"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-linux-linux-search-and-text-utilities-grep-find-awk-and-sed",
@@ -9490,31 +9586,50 @@
       "title": "Linux search and text utilities: grep, find, awk and sed",
       "aliases": [],
       "keywords": [
+        "linux search and text utilities: grep, find, awk and sed",
         "linux",
-        "endpoint",
-        "search",
-        "and",
-        "text",
-        "utilities",
+        "search logs on linux",
+        "count failed logins",
+        "linux text tools",
+        "files changed recently",
         "grep",
         "find",
-        "Linux search and text utilities: grep, find, awk and sed"
+        "awk",
+        "sed",
+        "uniq",
+        "zgrep"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "Linux search and text utilities: grep, find, awk and sed is the point at which Linux exposes system state through processes, files, permissions, services, kernel interfaces and text-based administration; analysts should identify its inputs, decision owner, outputs and evidence.",
-      "commonImplementations": [],
+      "summary": "Linux keeps most of its logs and settings as plain text. These small programs each do one job on text, and you join them with a pipe, so that each one works on what the last one printed.",
+      "commonImplementations": [
+        "grep",
+        "find",
+        "awk",
+        "sed",
+        "uniq",
+        "zgrep"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1083"
+        ],
+        "paths": [],
+        "implementations": [
+          "grep",
+          "find",
+          "awk",
+          "sed",
+          "uniq",
+          "zgrep"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-network-telemetry-packet-capture-and-wireshark",
@@ -9529,29 +9644,43 @@
       "title": "Packet capture and Wireshark",
       "aliases": [],
       "keywords": [
-        "network-telemetry",
-        "network",
-        "packet",
-        "capture",
-        "and",
+        "packet capture and wireshark",
+        "network telemetry",
+        "pcap",
+        "pcapng",
+        "packet capture",
+        "display filter",
+        "sniffing",
+        "sni",
         "wireshark",
-        "Packet capture and Wireshark"
+        "tshark",
+        "tcpdump"
       ],
       "categories": [
         "network",
         "network-telemetry"
       ],
-      "summary": "Packet capture and Wireshark is the point at which network telemetry records different views of the same conversation, so packets, flows and control logs must be correlated; analysts should identify its inputs, decision owner, outputs and evidence.",
-      "commonImplementations": [],
+      "summary": "A packet capture is a full copy of what went over the network, one packet at a time. Wireshark opens it and explains each part. tshark does the same without a window.",
+      "commonImplementations": [
+        "Wireshark",
+        "tshark",
+        "tcpdump"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1040"
+        ],
+        "paths": [],
+        "implementations": [
+          "Wireshark",
+          "tshark",
+          "tcpdump"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-network-telemetry-proxy-and-secure-web-gateway-logs",
@@ -9566,31 +9695,36 @@
       "title": "Proxy and secure web gateway logs",
       "aliases": [],
       "keywords": [
-        "network-telemetry",
-        "network",
-        "proxy",
-        "and",
-        "secure",
-        "web",
-        "gateway",
-        "logs",
-        "Proxy and secure web gateway logs"
+        "proxy and secure web gateway logs",
+        "network telemetry",
+        "squid access.log",
+        "secure web gateway",
+        "swg",
+        "web filter log",
+        "connect",
+        "tcp_tunnel",
+        "tcp_denied",
+        "squid"
       ],
       "categories": [
         "network",
         "network-telemetry"
       ],
-      "summary": "Managed policy selects direct access, a PAC result or a secure web gateway before the browser opens the destination.",
-      "commonImplementations": [],
+      "summary": "A web proxy fetches pages for everybody else. Each computer asks it, and it asks the website, so its log says who went where. A secure web gateway is the same thing, run as a paid service with a list of bad sites.",
+      "commonImplementations": [
+        "Squid"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Squid"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-network-telemetry-zeek",
@@ -9605,26 +9739,34 @@
       "title": "Zeek",
       "aliases": [],
       "keywords": [
-        "network-telemetry",
-        "network",
         "zeek",
-        "Zeek"
+        "network telemetry",
+        "conn.log",
+        "zeek logs",
+        "bro",
+        "conn_state",
+        "network flow",
+        "zeek-cut"
       ],
       "categories": [
         "network",
         "network-telemetry"
       ],
-      "summary": "Zeek is the point at which network telemetry records different views of the same conversation, so packets, flows and control logs must be correlated; analysts should identify its inputs, decision owner, outputs and evidence.",
-      "commonImplementations": [],
+      "summary": "Zeek listens to a copy of the network's traffic and writes down what it heard: one line for each connection, each DNS question, each web request and each file. It used to be called Bro.",
+      "commonImplementations": [
+        "Zeek"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Zeek"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-accesschk-and-accessenum",
@@ -9723,30 +9865,40 @@
       "title": "cmd.exe and batch execution",
       "aliases": [],
       "keywords": [
+        "cmd.exe and batch execution",
         "windows",
-        "endpoint",
-        "cmd",
-        "exe",
-        "and",
-        "batch",
-        "execution",
-        "cmd.exe and batch execution"
+        "command prompt",
+        "batch file",
+        ".bat",
+        ".cmd",
+        "wmiexec output",
+        "autorun",
+        "cmd.exe"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "cmd.exe and batch execution changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time.",
-      "commonImplementations": [],
+      "summary": "cmd.exe is Windows's old command window. A batch file is a list of its commands in a text file, with a name that ends in .bat or .cmd.",
+      "commonImplementations": [
+        "cmd.exe"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1059.003"
+        ],
+        "paths": [
+          "HKCU\\Software\\Microsoft\\Command Processor",
+          "HKLM\\Software\\Microsoft\\Command Processor"
+        ],
+        "implementations": [
+          "cmd.exe"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-etw-event-log-sysmon-and-edr-telemetry",
@@ -10298,31 +10450,48 @@
       "title": "Windows network utilities: ipconfig, netstat, route, arp and nslookup",
       "aliases": [],
       "keywords": [
+        "windows network utilities: ipconfig, netstat, route, arp and nslookup",
         "windows",
-        "endpoint",
-        "network",
-        "utilities",
+        "windows open ports",
+        "network connections on windows",
+        "dns cache",
+        "listening ports on windows",
         "ipconfig",
         "netstat",
-        "route",
         "arp",
-        "Windows network utilities: ipconfig, netstat, route, arp and nslookup"
+        "nslookup",
+        "route print"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Windows network utilities: ipconfig, netstat, route, arp and nslookup has defined messages, peers and state transitions; packet and control-plane evidence should be matched to endpoint intent and the expected network path.",
-      "commonImplementations": [],
+      "summary": "These five commands come with every Windows computer. Between them they show its addresses, the names it has looked up, and who it is connected to.",
+      "commonImplementations": [
+        "ipconfig",
+        "netstat",
+        "arp",
+        "nslookup",
+        "route print"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1016",
+          "T1049"
+        ],
+        "paths": [],
+        "implementations": [
+          "ipconfig",
+          "netstat",
+          "arp",
+          "nslookup",
+          "route print"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-windows-triage-utilities-tasklist-sc-wevtutil-reg-and-schtasks",
@@ -10337,31 +10506,47 @@
       "title": "Windows triage utilities: tasklist, sc, wevtutil, reg and schtasks",
       "aliases": [],
       "keywords": [
+        "windows triage utilities: tasklist, sc, wevtutil, reg and schtasks",
         "windows",
-        "endpoint",
-        "triage",
-        "utilities",
+        "schtasks query",
+        "windows built-in commands",
+        "list services",
+        "list scheduled tasks",
+        "query event log from the command line",
         "tasklist",
         "wevtutil",
-        "reg",
-        "and",
-        "Windows triage utilities: tasklist, sc, wevtutil, reg and schtasks"
+        "reg query",
+        "sc query"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Windows triage utilities: tasklist, sc, wevtutil, reg and schtasks changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time.",
-      "commonImplementations": [],
+      "summary": "Five commands that come with Windows and answer five questions: what is running, which services there are, what runs on a timetable, what the registry says and what the logs say.",
+      "commonImplementations": [
+        "tasklist",
+        "wevtutil",
+        "reg query",
+        "sc query"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1007",
+          "T1057",
+          "T1012"
+        ],
+        "paths": [],
+        "implementations": [
+          "tasklist",
+          "wevtutil",
+          "reg query",
+          "sc query"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-wmi-and-wmic",
@@ -10376,28 +10561,39 @@
       "title": "WMI and WMIC",
       "aliases": [],
       "keywords": [
+        "wmi and wmic",
         "windows",
-        "endpoint",
-        "wmi",
-        "and",
+        "windows management instrumentation",
+        "get-ciminstance",
+        "wmiprvse",
+        "win32_process",
+        "wmiexec",
         "wmic",
-        "WMI and WMIC"
+        "wmi"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "WMI and WMIC changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time.",
-      "commonImplementations": [],
+      "summary": "WMI lets a program ask Windows about itself, or tell it to do something. WMIC was its old command. Microsoft has now taken WMIC out of Windows 11 24H2 and later, but WMI itself is still there, and PowerShell's Get-CimInstance asks the same questions.",
+      "commonImplementations": [
+        "WMIC",
+        "WMI"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1047"
+        ],
+        "paths": [],
+        "implementations": [
+          "WMIC",
+          "WMI"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "service-active-directory-certificate-services",
@@ -17776,6 +17972,77 @@
       "shard": "attacks"
     },
     {
+      "id": "attack-mac-password-stealers",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "macos"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Mac password stealers",
+      "aliases": [
+        "Mac infostealer",
+        "macOS infostealer",
+        "fake password window",
+        "ClickFix on a Mac",
+        "osascript",
+        "hidden answer",
+        "dscl authonly"
+      ],
+      "keywords": [
+        "mac password stealers",
+        "credential and identity",
+        "mac infostealer",
+        "macos infostealer",
+        "fake password window",
+        "clickfix on a mac",
+        "osascript",
+        "hidden answer",
+        "dscl authonly",
+        "shub stealer",
+        "macsync",
+        "clicklock",
+        "pamstealer",
+        "crashstealer"
+      ],
+      "categories": [
+        "attacks",
+        "credential-and-identity"
+      ],
+      "summary": "Nobody breaks into the Mac. A window appears that looks like one of Apple's, says that something needs the password, and waits for the owner to type it.",
+      "commonImplementations": [
+        "SHub Stealer",
+        "MacSync",
+        "ClickLock",
+        "PamStealer",
+        "CrashStealer"
+      ],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1056.002",
+          "T1555.001",
+          "T1204.004"
+        ],
+        "paths": [
+          "sudo eslogger exec",
+          "~/.zsh_history",
+          "~/Library/Keychains/login.keychain-db"
+        ],
+        "implementations": [
+          "SHub Stealer",
+          "MacSync",
+          "ClickLock",
+          "PamStealer",
+          "CrashStealer"
+        ]
+      },
+      "shard": "attacks"
+    },
+    {
       "id": "attack-malicious-documents-and-macros",
       "kind": "attack",
       "section": "attacks",
@@ -19008,9 +19275,7 @@
           "Telephony, then VoIP Calls, in Wireshark",
           "/etc/asterisk/rtp.conf"
         ],
-        "implementations": [
-          "Wireshark"
-        ]
+        "implementations": []
       },
       "shard": "attacks"
     },
@@ -19800,6 +20065,54 @@
         "paths": [
           "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
           "%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp"
+        ],
+        "implementations": []
+      },
+      "shard": "attacks"
+    },
+    {
+      "id": "attack-sudo-abuse",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "linux"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Sudo abuse",
+      "aliases": [
+        "sudo privilege escalation",
+        "Linux privilege escalation",
+        "sudoers",
+        "NOPASSWD",
+        "GTFOBins"
+      ],
+      "keywords": [
+        "sudo abuse",
+        "endpoint and persistence",
+        "sudo privilege escalation",
+        "linux privilege escalation",
+        "sudoers",
+        "nopasswd",
+        "gtfobins"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "Root is the Linux account that may do anything. A program called sudo lends its power to other accounts, and a file of rules says who may run what. The attacker looks for a rule that gives away more than it was meant to.",
+      "commonImplementations": [],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1548.003"
+        ],
+        "paths": [
+          "/etc/sudoers and /etc/sudoers.d/",
+          "journalctl -t sudo",
+          "sudo -l -U backup"
         ],
         "implementations": []
       },

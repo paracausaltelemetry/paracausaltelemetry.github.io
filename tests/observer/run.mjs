@@ -21,10 +21,10 @@ const ids = (query) => results(query).map((entry) => entry.id);
 
 test("catalogue publishes schema v5 with contextual implementations and the expected record counts", () => {
   assert(catalogDocument.schemaVersion === 5, `expected schema v5, got ${catalogDocument.schemaVersion}`);
-  assert(catalogue.length === 722, `expected 722 entries, got ${catalogue.length}`);
+  assert(catalogue.length === 724, `expected 724 entries, got ${catalogue.length}`);
   assert(new Set(catalogue.map((entry) => entry.id)).size === catalogue.length, "duplicate catalogue id");
   assert(catalogue.every((entry) => entry.section && Array.isArray(entry.platforms) && entry.identifiers), "structured fields missing");
-  const expected = { services: 83, ports: 247, attacks: 125, artefacts: 51, "tool-hunting": 1, operational: 215 };
+  const expected = { services: 83, ports: 247, attacks: 127, artefacts: 51, "tool-hunting": 1, operational: 215 };
   for (const [section, count] of Object.entries(expected)) {
     assert(catalogue.filter((entry) => entry.section === section).length === count, `${section} count mismatch`);
   }
@@ -67,7 +67,25 @@ const exactFixtures = [
   ["sqlmap", "attack-sql-injection"],
   ["Evilginx", "attack-adversary-in-the-middle-phishing-and-cookie-theft"],
   ["Pacu", "attack-cloud-iam-policy-abuse"],
-  ["sc.exe", "attack-windows-service-execution"]
+  ["sc.exe", "attack-windows-service-execution"],
+  ["sudo abuse", "attack-sudo-abuse"],
+  ["NOPASSWD", "attack-sudo-abuse"],
+  ["Linux privilege escalation", "attack-sudo-abuse"],
+  ["Mac infostealer", "attack-mac-password-stealers"],
+  ["fake password window", "attack-mac-password-stealers"],
+  ["PamStealer", "attack-mac-password-stealers"],
+  ["audit.log", "ref-linux-auditd-and-linux-auditing"],
+  ["journalctl", "ref-linux-journalctl-and-linux-logging"],
+  ["kworker", "ref-linux-linux-process-utilities-ps-top-and-lsof"],
+  ["WMIC", "ref-windows-wmi-and-wmic"],
+  ["Wireshark", "ref-network-telemetry-packet-capture-and-wireshark"],
+  ["conn.log", "ref-network-telemetry-zeek"],
+  ["TCP_DENIED", "ref-network-telemetry-proxy-and-secure-web-gateway-logs"],
+  ["SigninLogs", "ref-cloud-saas-email-microsoft-365-and-entra-telemetry"],
+  ["AzureActivity", "ref-cloud-saas-email-azure-logging-and-defender-for-cloud"],
+  ["CreateServiceAccountKey", "ref-cloud-saas-email-google-cloud-audit-logs"],
+  ["GitHub Actions", "ref-containers-devsecops-ci-cd-pipeline-telemetry"],
+  ["YARA", "ref-detection-hunting-yara-rules"]
 ];
 for (const [query, expected] of exactFixtures) {
   test(`ranking leads with ${expected} for ${query}`, () => assert(ids(query)[0] === expected, `${ids(query)[0]} ranked first`));
@@ -187,19 +205,28 @@ test("no Observer page shows raw link code", () => {
 });
 
 test("every rewritten page says something of its own", () => {
-  const rewritten = full.filter((entry) => entry.walk || entry.inside);
+  // Tools and logs written in observer/content/references show one of three things.
+  const references = full.filter((entry) => entry.id.startsWith("ref-") && Array.isArray(entry.stop));
+  assert(references.length >= 19, `only ${references.length} tool and log pages are written`);
+  for (const entry of references) {
+    assert([entry.walk, entry.inside, entry.record].filter(Boolean).length === 1, `${entry.id}: has no sample to read`);
+    assert(entry.examples?.length && entry.examples.every((example) => example.type && example.label && example.code), `${entry.id}: has no commands`);
+    assert(entry.sources.length, `${entry.id}: needs a source`);
+    for (const field of entry.record?.fields || []) assert(field.note, `${entry.id}: ${field.name} is not explained`);
+  }
+  const rewritten = full.filter((entry) => entry.walk || entry.inside || references.includes(entry));
   for (const entry of full) {
     if (entry.kind === "attack" || entry.kind === "service") assert(entry.walk, `${entry.id}: has no walk-through`);
     if (entry.section === "artefacts") assert(entry.inside && entry.opened, `${entry.id}: does not show what is inside`);
   }
   const seen = new Map();
   for (const entry of rewritten) {
-    for (const line of [entry.summary, entry.significance, entry.caveats, ...entry.triage, ...entry.stop, ...(entry.walk?.steps || entry.inside.parts).map((part) => part.text)]) {
+    for (const line of [entry.summary, entry.significance, ...[entry.caveats].flat(), ...entry.triage, ...entry.stop, ...(entry.walk?.steps || entry.inside?.parts || []).map((part) => part.text)]) {
       const owner = seen.get(line);
       assert(!owner || owner === entry.id, `${entry.id} and ${owner} share "${line}"`);
       seen.set(line, entry.id);
     }
-    assert(!/[\u2013\u2014]/.test(JSON.stringify([entry.walk, entry.inside, entry.opened])), `${entry.id}: has a long dash`);
+    assert(!/[\u2013\u2014]/.test(JSON.stringify([entry.walk, entry.inside, entry.opened, entry.record])), `${entry.id}: has a long dash`);
     for (const step of entry.walk?.steps || []) assert(entry.walk.places[step.from] && entry.walk.places[step.to] && Boolean(step.log) !== Boolean(step.quiet), `${entry.id}: "${step.label}" is not finished`);
   }
 });

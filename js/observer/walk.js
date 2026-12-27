@@ -22,8 +22,8 @@ const icon = (paths) => {
   return svg;
 };
 
-// "Domain controller" reads "domain controller" inside a sentence; "SQL server" stays as it is.
-const inside = (name) => /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
+// "Domain controller" reads "domain controller" inside a sentence. "SQL server", "GraphQL API" and "Linux server" stay as they are.
+const inside = (name) => /^(?!Linux|Java)[A-Z][a-z]+\b/.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
 
 // A note is plain text, or a list of nodes when it holds code (the field guides).
 const said = (note) => {
@@ -155,9 +155,9 @@ export function renderWalk({ places, steps }) {
   return root;
 }
 
-export function renderInside({ title, lines, parts }) {
+export function renderInside({ title, columns, lines, parts }) {
   const root = el("div", "walk");
-  const sample = el("div", "walk-sample");
+  const sample = el("div", columns ? "walk-sample is-columns" : "walk-sample");
   sample.setAttribute("role", "group");
   sample.setAttribute("aria-label", title);
   const marks = [];
@@ -179,6 +179,13 @@ export function renderInside({ title, lines, parts }) {
     at = part;
     for (const mark of marks) {
       if (Number(mark.dataset.part) === part) mark.setAttribute("aria-current", "true"); else mark.removeAttribute("aria-current");
+    }
+    // A table can be wider than the screen: bring the part into sight, without moving the page.
+    if (columns) {
+      const box = sample.getBoundingClientRect();
+      const mark = marks.find((item) => Number(item.dataset.part) === part).getBoundingClientRect();
+      if (mark.left < box.left) sample.scrollLeft -= box.left - mark.left + 16;
+      else if (mark.right > box.right) sample.scrollLeft += Math.min(mark.right - box.right + 16, mark.left - box.left - 16);
     }
     now.replaceChildren(el("p", "walk-count", `Part ${part + 1} of ${parts.length}`), el("p", "walk-leaves", parts[part].name), said(parts[part].text));
     back.disabled = part === 0;

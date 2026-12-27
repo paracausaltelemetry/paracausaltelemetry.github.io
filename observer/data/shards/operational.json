@@ -25518,58 +25518,200 @@
       "title": "Azure logging and Defender for Cloud",
       "aliases": [],
       "keywords": [
-        "cloud-saas-email",
-        "cloud",
-        "azure",
-        "logging",
-        "and",
-        "defender",
-        "for",
-        "Azure logging and Defender for Cloud"
+        "azure logging and defender for cloud",
+        "cloud saas email",
+        "azure activity log",
+        "azureactivity",
+        "azure resource logs",
+        "diagnostic settings",
+        "securityalert",
+        "microsoft defender for cloud"
       ],
       "categories": [
         "cloud",
         "cloud-saas-email"
       ],
-      "summary": "Azure logging and Defender for Cloud records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage.",
-      "significance": "Azure logging and Defender for Cloud records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "Azure's activity log records each change to what you own there: a server made, a firewall opened, a person given more power. It is on from the first day, and Microsoft keeps it for 90 days.",
+      "significance": "It covers changes and not use. Who read a file or a secret is in a second kind, the resource logs, and those stay off until you turn them on. Defender for Cloud reads what it can and raises alerts.",
       "triage": [
-        "Write the expected azure logging and defender for cloud sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Look for \"write\" on role assignments, and ask the person named whether they did it.",
+        "Look for \"delete\" on diagnostic settings. That turns a log off.",
+        "Put the times next to the sign-in log. The change and the sign-in should come from the same address."
       ],
-      "caveats": "Do not infer azure logging and defender for cloud from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Waiting too long. After 90 days the entries are gone, unless you sent them somewhere else.",
+        "Looking in one subscription. Each has its own activity log.",
+        "Expecting reads. Listing or opening something leaves nothing in this log."
+      ],
       "examples": [
         {
           "type": "kql",
-          "label": "Read-only starting point",
-          "code": "AzureActivity\n| where TimeGenerated > ago(24h)\n| project TimeGenerated, Caller, OperationNameValue, ActivityStatusValue"
+          "label": "Power given to somebody in the last week",
+          "code": "AzureActivity\n| where TimeGenerated > ago(7d)\n| where OperationNameValue =~ \"Microsoft.Authorization/roleAssignments/write\"\n| where ActivityStatusValue == \"Success\"\n| project TimeGenerated, Caller, CallerIpAddress, ResourceGroup, CorrelationId"
+        },
+        {
+          "type": "kql",
+          "label": "Logging turned off",
+          "code": "AzureActivity\n| where OperationNameValue =~ \"Microsoft.Insights/diagnosticSettings/delete\"\n| project TimeGenerated, Caller, CallerIpAddress, ActivityStatusValue"
+        },
+        {
+          "type": "bash",
+          "label": "One person's changes, without Log Analytics",
+          "code": "az monitor activity-log list --caller sam@corp.example --offset 7d --max-events 200"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
+        "attack-cloud-role-privilege-escalation",
+        "attack-cloud-audit-log-tampering",
+        "attack-cloud-iam-policy-abuse",
+        "artefact-azure-managed-identity-access-tokens"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
+            "title": "Microsoft 365 and Entra telemetry"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-cloud-role-privilege-escalation",
+            "title": "Cloud role privilege escalation"
+          },
+          {
+            "id": "attack-cloud-audit-log-tampering",
+            "title": "Cloud audit-log tampering"
+          },
+          {
+            "id": "attack-cloud-iam-policy-abuse",
+            "title": "Cloud IAM policy abuse"
+          }
+        ],
+        "artefacts": [
+          {
+            "id": "artefact-azure-managed-identity-access-tokens",
+            "title": "Azure managed-identity access tokens"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview"
+          "label": "Microsoft, the activity log",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log"
         },
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction"
+          "label": "Microsoft, what each kind of entry holds",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log-schema"
+        },
+        {
+          "label": "Microsoft, the columns of AzureActivity",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity"
+        },
+        {
+          "label": "Microsoft, resource logs",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/resource-logs"
+        },
+        {
+          "label": "Microsoft, Defender for Cloud alerts",
+          "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-overview"
+        },
+        {
+          "label": "Microsoft, the az command for it",
+          "url": "https://learn.microsoft.com/en-us/cli/azure/monitor/activity-log"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Microsoft Defender for Cloud"
+        ]
+      },
+      "commonImplementations": [
+        "Microsoft Defender for Cloud"
+      ],
+      "stop": [
+        "Add a diagnostic setting that sends the activity log to Log Analytics or to storage, so that it outlives the 90 days.",
+        "Turn on resource logs for whatever holds secrets or customers' data, beginning with Key Vault and storage."
+      ],
+      "record": {
+        "fields": [
+          {
+            "name": "Caller",
+            "value": "build@corp.example",
+            "odd": "sam@corp.example",
+            "why": "Sam works in sales.",
+            "note": "Who asked. A person has an email address, and a program has a long ID."
+          },
+          {
+            "name": "CallerIpAddress",
+            "value": "198.51.100.20",
+            "odd": "203.0.113.52",
+            "why": "Not one of the company's addresses.",
+            "note": "Where they asked from."
+          },
+          {
+            "name": "OperationNameValue",
+            "value": "MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE",
+            "odd": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE",
+            "why": "This one gives somebody power over part of Azure.",
+            "note": "What was done: who makes the thing, the thing, and the verb."
+          },
+          {
+            "name": "ActivityStatusValue",
+            "value": "Success",
+            "note": "How it went. One change often has two lines, a start and a finish."
+          },
+          {
+            "name": "CategoryValue",
+            "value": "Administrative",
+            "note": "Which kind of entry. Changes are Administrative."
+          },
+          {
+            "name": "ResourceGroup",
+            "value": "SHOP-WEB",
+            "note": "The folder that holds the thing that was changed."
+          },
+          {
+            "name": "CorrelationId",
+            "value": "6f1c2b7e-3d41-4f0a-9b58-1c0de4a7f210",
+            "note": "The same on every line that belongs to one request."
+          }
+        ],
+        "record": "AzureActivity",
+        "phrase": "in Log Analytics",
+        "then": "A request that Azure turned down because of who asked is not written here at all. An empty log does not mean that nobody tried."
+      },
+      "fieldsTitle": "Where to look",
+      "fields": [
+        {
+          "name": "AzureActivity",
+          "note": "Changes to what you own, in Azure's own words."
+        },
+        {
+          "name": "SecurityAlert",
+          "note": "What Defender for Cloud thinks is wrong."
+        },
+        {
+          "name": "AzureDiagnostics, or a table of its own",
+          "note": "Resource logs, such as each secret read from a Key Vault."
+        },
+        {
+          "name": "SigninLogs",
+          "note": "Who signed in. It belongs to Entra ID and not to Azure."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": []
     },
     {
       "id": "ref-cloud-saas-email-google-cloud-audit-logs",
@@ -25584,56 +25726,213 @@
       "title": "Google Cloud audit logs",
       "aliases": [],
       "keywords": [
-        "cloud-saas-email",
-        "cloud",
-        "google",
-        "audit",
-        "logs",
-        "Google Cloud audit logs"
+        "google cloud audit logs",
+        "cloud saas email",
+        "gcp audit logs",
+        "admin activity",
+        "data access logs",
+        "protopayload",
+        "cloud logging",
+        "createserviceaccountkey",
+        "setiampolicy",
+        "google cloud logging",
+        "gcloud logging"
       ],
       "categories": [
         "cloud",
         "cloud-saas-email"
       ],
-      "summary": "Google Cloud audit logs records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage.",
-      "significance": "Google Cloud audit logs records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "Google Cloud writes four audit logs. Admin Activity holds every change, and nobody can turn it off. Data Access holds who read what, and for nearly everything it is off until you ask for it.",
+      "significance": "An entry cannot be altered after it has been written, not even by an administrator. That makes these logs a good place to begin when you no longer know whom to trust.",
       "triage": [
-        "Write the expected google cloud audit logs sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Search for SetIamPolicy, which changes who may do what.",
+        "Search for CreateServiceAccountKey, and ask where each new file went.",
+        "See whether Data Access is on for what matters. If it is off, you cannot say what was read."
       ],
-      "caveats": "Do not infer google cloud audit logs from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Forgetting \"--freshness\". Without it, gcloud only looks at the last day.",
+        "Searching one project. A thief may have made a new one, so search the whole organisation.",
+        "Taking callerIp as a place. For a request from inside Google Cloud it may be a private address, or hidden."
+      ],
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "gcloud logging read 'logName:\"cloudaudit.googleapis.com\"' --limit=20 --format=json"
+          "label": "New service account keys in the last month",
+          "code": "gcloud logging read \\\n  'logName:\"cloudaudit.googleapis.com%2Factivity\" AND protoPayload.methodName=\"google.iam.admin.v1.CreateServiceAccountKey\"' \\\n  --freshness=30d --project=corp-shop \\\n  --format=\"table(timestamp, protoPayload.authenticationInfo.principalEmail, protoPayload.requestMetadata.callerIp)\""
+        },
+        {
+          "type": "bash",
+          "label": "Everything one account changed",
+          "code": "gcloud logging read \\\n  'logName:\"cloudaudit.googleapis.com%2Factivity\" AND protoPayload.authenticationInfo.principalEmail=\"jo@corp.example\"' \\\n  --freshness=7d --project=corp-shop --limit=50"
         }
       ],
-      "related": [],
+      "related": [
+        "artefact-google-cloud-service-account-keys-and-workload-tokens",
+        "attack-cloud-iam-policy-abuse",
+        "attack-cloud-access-key-theft",
+        "attack-cloud-audit-log-tampering",
+        "service-google-cloud-metadata-server"
+      ],
       "relationships": {
-        "attacks": []
+        "artefacts": [
+          {
+            "id": "artefact-google-cloud-service-account-keys-and-workload-tokens",
+            "title": "Google Cloud service-account keys and workload tokens"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-cloud-iam-policy-abuse",
+            "title": "Cloud IAM policy abuse"
+          },
+          {
+            "id": "attack-cloud-access-key-theft",
+            "title": "Cloud access-key theft"
+          },
+          {
+            "id": "attack-cloud-audit-log-tampering",
+            "title": "Cloud audit-log tampering"
+          }
+        ],
+        "services": [
+          {
+            "id": "service-google-cloud-metadata-server",
+            "title": "Google Cloud metadata server"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "cloud.google.com",
-          "url": "https://cloud.google.com/logging/docs/audit"
+          "label": "Google, the four audit logs",
+          "url": "https://docs.cloud.google.com/logging/docs/audit"
         },
         {
-          "label": "cloud.google.com",
-          "url": "https://cloud.google.com/security-command-center/docs/concepts-security-command-center-overview"
+          "label": "Google, reading an entry",
+          "url": "https://docs.cloud.google.com/logging/docs/audit/understanding-audit-logs"
+        },
+        {
+          "label": "Google, the fields of AuditLog",
+          "url": "https://docs.cloud.google.com/logging/docs/reference/audit/auditlog/rest/Shared.Types/AuditLog"
+        },
+        {
+          "label": "Google, turning on Data Access logs",
+          "url": "https://docs.cloud.google.com/logging/docs/audit/configure-data-access"
+        },
+        {
+          "label": "Google, how long logs are kept",
+          "url": "https://docs.cloud.google.com/logging/quotas"
+        },
+        {
+          "label": "Google, what IAM records",
+          "url": "https://docs.cloud.google.com/iam/docs/audit-logging"
+        },
+        {
+          "label": "Google, the gcloud command",
+          "url": "https://docs.cloud.google.com/sdk/gcloud/reference/logging/read"
+        },
+        {
+          "label": "Google, looking after service account keys",
+          "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Google Cloud Logging",
+          "gcloud logging"
+        ]
+      },
+      "commonImplementations": [
+        "Google Cloud Logging",
+        "gcloud logging"
+      ],
+      "stop": [
+        "Turn on Data Access logs for storage, secrets and databases, and expect to pay for the space they take.",
+        "Send every project's logs to one place that few people can open.",
+        "Give programs a way to sign in without a key file, and set a policy that refuses new keys."
+      ],
+      "record": {
+        "fields": [
+          {
+            "name": "protoPayload.methodName",
+            "value": "google.iam.admin.v1.CreateServiceAccount",
+            "odd": "google.iam.admin.v1.CreateServiceAccountKey",
+            "why": "A key is a password in a file. Whoever has it can be that account from anywhere.",
+            "note": "What was done."
+          },
+          {
+            "name": "protoPayload.serviceName",
+            "value": "iam.googleapis.com",
+            "note": "Which part of Google Cloud."
+          },
+          {
+            "name": "protoPayload.resourceName",
+            "value": "projects/corp-shop",
+            "odd": "projects/-/serviceAccounts/104587213390025518217",
+            "why": "The account that now has another key.",
+            "note": "What it was done to."
+          },
+          {
+            "name": "protoPayload.authenticationInfo.principalEmail",
+            "value": "terraform@corp-shop.iam.gserviceaccount.com",
+            "odd": "jo@corp.example",
+            "why": "Here these changes are made by a program, and never by hand.",
+            "note": "Who asked."
+          },
+          {
+            "name": "protoPayload.requestMetadata.callerIp",
+            "value": "198.51.100.20",
+            "odd": "203.0.113.52",
+            "why": "Nobody at the company has used this address before.",
+            "note": "Where they asked from."
+          },
+          {
+            "name": "protoPayload.requestMetadata.callerSuppliedUserAgent",
+            "value": "Terraform/1.13.4",
+            "odd": "gcloud/540.0.0",
+            "why": "Somebody typed a command.",
+            "note": "What they used. The caller fills this in, so it can be false."
+          },
+          {
+            "name": "protoPayload.authorizationInfo.granted",
+            "value": "true",
+            "note": "Whether they were allowed to."
+          }
+        ],
+        "record": "Admin Activity log entry",
+        "phrase": "in Cloud Logging",
+        "then": "When the caller itself used a key, authenticationInfo.serviceAccountKeyName says which one."
+      },
+      "fieldsTitle": "The four logs",
+      "fields": [
+        {
+          "name": "Admin Activity",
+          "note": "Changes. Always on, and kept for 400 days."
+        },
+        {
+          "name": "Data Access",
+          "note": "Reads. Off except for BigQuery, and kept for 30 days unless you say otherwise."
+        },
+        {
+          "name": "System Event",
+          "note": "Changes that Google made by itself, such as moving a server."
+        },
+        {
+          "name": "Policy Denied",
+          "note": "Requests that a security policy refused."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": []
     },
     {
       "id": "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
@@ -25648,62 +25947,239 @@
       "title": "Microsoft 365 and Entra telemetry",
       "aliases": [],
       "keywords": [
-        "cloud-saas-email",
-        "cloud",
-        "microsoft",
-        "365",
-        "and",
-        "entra",
-        "telemetry",
-        "Microsoft 365 and Entra telemetry"
+        "microsoft 365 and entra telemetry",
+        "cloud saas email",
+        "entra sign-in logs",
+        "azure ad sign-in logs",
+        "signinlogs",
+        "officeactivity",
+        "unified audit log",
+        "device code sign-in",
+        "microsoft purview",
+        "entra id"
       ],
       "categories": [
         "cloud",
         "cloud-saas-email"
       ],
-      "summary": "Microsoft 365 and Entra telemetry records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage.",
-      "significance": "Microsoft 365 and Entra telemetry records selected activity only when the source, policy, transport and retention path are working; absence must therefore be tested against coverage. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "Two systems keep these records. Entra ID writes down each sign-in, and each change to accounts and rules. Microsoft 365 writes down what people then do with mail, files and Teams.",
+      "significance": "You nearly always need both. The first says how somebody got in, and the second says what they read, sent or changed once they were there.",
       "triage": [
-        "Write the expected microsoft 365 and entra telemetry sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Compare the sign-in with the last month of the same account: country, address, device and app.",
+        "Look at AuditLogs just after it. A new second factor or a new app is how somebody stays.",
+        "Look at the mailbox next. A new inbox rule that hides or forwards mail is the usual sign of fraud."
       ],
-      "caveats": "Do not infer microsoft 365 and entra telemetry from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": "Phones and laptops make many quiet sign-ins a day. An address may change when somebody travels, uses a VPN or moves from Wi-Fi to a mobile network.",
       "examples": [
         {
           "type": "kql",
-          "label": "Read-only starting point",
-          "code": "CloudAppEvents\n| where TimeGenerated > ago(24h)\n| project TimeGenerated, AccountDisplayName, ActionType, IPAddress"
+          "label": "Sign-ins with a device code that worked",
+          "code": "SigninLogs\n| where TimeGenerated > ago(14d)\n| where AuthenticationProtocol == \"deviceCode\" and ResultType == \"0\"\n| project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress, Location"
+        },
+        {
+          "type": "kql",
+          "label": "New inbox rules",
+          "code": "OfficeActivity\n| where TimeGenerated > ago(14d)\n| where Operation in (\"New-InboxRule\", \"Set-InboxRule\")\n| project TimeGenerated, UserId, ClientIP, Operation, Parameters"
+        },
+        {
+          "type": "kql",
+          "label": "Where one session was used",
+          "code": "union SigninLogs, AADNonInteractiveUserSignInLogs\n| where SessionId == \"PASTE-THE-SESSION-ID\"\n| summarize First = min(TimeGenerated), Last = max(TimeGenerated) by IPAddress, AppDisplayName"
         }
       ],
-      "related": [],
+      "related": [
+        "attack-adversary-in-the-middle-phishing-and-cookie-theft",
+        "attack-mfa-fatigue",
+        "attack-business-email-compromise",
+        "attack-oauth-consent-phishing",
+        "attack-conditional-access-policy-tampering",
+        "ref-cloud-saas-email-saas-audit-and-session-investigation"
+      ],
       "relationships": {
-        "attacks": []
+        "attacks": [
+          {
+            "id": "attack-adversary-in-the-middle-phishing-and-cookie-theft",
+            "title": "Adversary-in-the-middle phishing and cookie theft"
+          },
+          {
+            "id": "attack-mfa-fatigue",
+            "title": "MFA fatigue"
+          },
+          {
+            "id": "attack-business-email-compromise",
+            "title": "Business email compromise"
+          },
+          {
+            "id": "attack-oauth-consent-phishing",
+            "title": "OAuth consent phishing"
+          },
+          {
+            "id": "attack-conditional-access-policy-tampering",
+            "title": "Conditional Access policy tampering"
+          }
+        ],
+        "learn": [
+          {
+            "id": "ref-cloud-saas-email-saas-audit-and-session-investigation",
+            "title": "SaaS audit and session investigation"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/"
+          "label": "Microsoft, sign-in logs",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins"
         },
         {
-          "label": "docs.aws.amazon.com",
-          "url": "https://docs.aws.amazon.com/security/"
+          "label": "Microsoft, the columns of SigninLogs",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs"
         },
         {
-          "label": "cloud.google.com",
-          "url": "https://cloud.google.com/logging/docs/audit"
+          "label": "Microsoft, sign-ins that nobody sees",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-noninteractive-sign-ins"
+        },
+        {
+          "label": "Microsoft, the columns of OfficeActivity",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity"
+        },
+        {
+          "label": "Microsoft, the columns of AuditLogs",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs"
+        },
+        {
+          "label": "Microsoft, how long Entra keeps logs",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
+        },
+        {
+          "label": "Microsoft, how long Purview keeps logs",
+          "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview"
+        },
+        {
+          "label": "Microsoft, signing in with a device code",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Microsoft Purview",
+          "Entra ID"
+        ]
+      },
+      "commonImplementations": [
+        "Microsoft Purview",
+        "Entra ID"
+      ],
+      "stop": [
+        "Send the logs to Sentinel or to storage. Entra keeps them for 7 days on the free plan and 30 on the paid ones.",
+        "Block device code sign-in for everybody who does not need it.",
+        "Check that Purview auditing is on. It keeps most records for 180 days."
+      ],
+      "record": {
+        "fields": [
+          {
+            "name": "UserPrincipalName",
+            "value": "jo@corp.example",
+            "note": "Which account."
+          },
+          {
+            "name": "AppDisplayName",
+            "value": "Office 365 Exchange Online",
+            "odd": "Microsoft Authentication Broker",
+            "why": "Jo has never used this one.",
+            "note": "What they signed in to."
+          },
+          {
+            "name": "IPAddress",
+            "value": "198.51.100.20",
+            "odd": "203.0.113.52",
+            "why": "Not an address that Jo has used before.",
+            "note": "Where from."
+          },
+          {
+            "name": "Location",
+            "value": "GB",
+            "odd": "NL",
+            "why": "Jo was in the office that day.",
+            "note": "The country of that address."
+          },
+          {
+            "name": "ResultType",
+            "value": "0",
+            "note": "0 means that it worked. Any other number is a reason why it did not."
+          },
+          {
+            "name": "AuthenticationProtocol",
+            "value": "none",
+            "odd": "deviceCode",
+            "why": "Meant for televisions and meeting rooms. Thieves send people a code and ask them to type it in.",
+            "note": "How they signed in, when it was not the ordinary way."
+          },
+          {
+            "name": "AuthenticationRequirement",
+            "value": "multiFactorAuthentication",
+            "note": "What was asked for. It does not promise that the right person answered."
+          },
+          {
+            "name": "ConditionalAccessStatus",
+            "value": "success",
+            "odd": "notApplied",
+            "why": "None of your rules covered this sign-in.",
+            "note": "Whether one of your sign-in rules was used."
+          },
+          {
+            "name": "ClientAppUsed",
+            "value": "Browser",
+            "odd": "Mobile Apps and Desktop clients",
+            "why": "It does not fit how Jo works.",
+            "note": "The kind of program."
+          },
+          {
+            "name": "DeviceDetail.isCompliant",
+            "value": "true",
+            "odd": "false",
+            "why": "It was somebody else's.",
+            "note": "Whether it was a computer that the company looks after."
+          }
+        ],
+        "record": "SigninLogs",
+        "phrase": "in Entra ID",
+        "then": "Next, look for the same SessionId in the sign-ins that nobody sees. They show how long it was used, and where."
+      },
+      "fieldsTitle": "Where to look",
+      "fields": [
+        {
+          "name": "SigninLogs",
+          "note": "Sign-ins that a person took part in."
+        },
+        {
+          "name": "AADNonInteractiveUserSignInLogs",
+          "note": "Sign-ins that an app made for a person later, with no question asked."
+        },
+        {
+          "name": "AuditLogs",
+          "note": "Changes: new accounts, new second factors, new apps, new rules."
+        },
+        {
+          "name": "OfficeActivity",
+          "note": "Mail, files and Teams."
+        },
+        {
+          "name": "Purview audit search",
+          "note": "The same Microsoft 365 events and more, without Sentinel."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": []
     },
     {
       "id": "ref-cloud-saas-email-saas-audit-and-session-investigation",
@@ -25718,62 +26194,263 @@
       "title": "SaaS audit and session investigation",
       "aliases": [],
       "keywords": [
-        "cloud-saas-email",
-        "cloud",
-        "saas",
-        "audit",
-        "and",
-        "session",
-        "investigation",
-        "SaaS audit and session investigation"
+        "saas audit and session investigation",
+        "cloud saas email",
+        "saas audit log",
+        "stolen session",
+        "single sign-on investigation",
+        "revoke sessions",
+        "session token",
+        "github audit log"
       ],
       "categories": [
         "cloud",
         "cloud-saas-email"
       ],
-      "summary": "The service redirects to the identity provider, validates a signed assertion or token and creates a bounded application session.",
-      "significance": "The service redirects to the identity provider, validates a signed assertion or token and creates a bounded application session. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "A company may use a hundred web apps, for code, sales, chat and pay. People sign in once, at one service, and it vouches for them to all the others. Each app then keeps its own log, if you pay for it.",
+      "significance": "So one story is spread over two logs. The sign-in service knows who came in and how. After that only the app knows what they did, and a stolen token never goes near the sign-in service.",
       "triage": [
-        "Write the expected saas audit and session investigation sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "List the apps this person can reach, then ask each one's log about the same hours.",
+        "Look for work in an app with no sign-in before it. That points to a stolen session or token.",
+        "Search by token as well as by name. In GitHub, hashed_token finds everything that one token did."
       ],
-      "caveats": "Do not infer saas audit and session investigation from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Changing the password and stopping there. The app may go on trusting the session it gave out.",
+        "Taking the name in the log as proof of the person. It only says whose session or token was used.",
+        "Finding out during an incident that the app's log costs extra, or goes back only a few weeks."
+      ],
       "examples": [
         {
           "type": "kql",
-          "label": "Read-only starting point",
-          "code": "CloudAppEvents\n| where TimeGenerated > ago(24h)\n| project TimeGenerated, AccountDisplayName, ActionType, IPAddress"
+          "label": "Which apps this person signed in to",
+          "code": "SigninLogs\n| where TimeGenerated > ago(14d)\n| where UserPrincipalName =~ \"jo@corp.example\" and ResultType == \"0\"\n| summarize Last = max(TimeGenerated), Addresses = make_set(IPAddress) by AppDisplayName"
+        },
+        {
+          "type": "text",
+          "label": "What one person did, in GitHub's own audit log search",
+          "code": "actor:jo-corp created:>=2026-11-20"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
+        "attack-session-hijacking",
+        "attack-application-token-theft",
+        "attack-adversary-in-the-middle-phishing-and-cookie-theft",
+        "artefact-application-access-and-refresh-tokens",
+        "service-saml-federation"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-cloud-saas-email-microsoft-365-and-entra-telemetry",
+            "title": "Microsoft 365 and Entra telemetry"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-session-hijacking",
+            "title": "Session hijacking"
+          },
+          {
+            "id": "attack-application-token-theft",
+            "title": "Application token theft"
+          },
+          {
+            "id": "attack-adversary-in-the-middle-phishing-and-cookie-theft",
+            "title": "Adversary-in-the-middle phishing and cookie theft"
+          }
+        ],
+        "artefacts": [
+          {
+            "id": "artefact-application-access-and-refresh-tokens",
+            "title": "Application access and refresh tokens"
+          }
+        ],
+        "services": [
+          {
+            "id": "service-saml-federation",
+            "title": "SAML federation"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/"
+          "label": "Microsoft, taking away a person's access",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access"
         },
         {
-          "label": "docs.aws.amazon.com",
-          "url": "https://docs.aws.amazon.com/security/"
+          "label": "Microsoft, the columns of SigninLogs",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs"
         },
         {
-          "label": "cloud.google.com",
-          "url": "https://cloud.google.com/logging/docs/audit"
+          "label": "GitHub, what its audit log records",
+          "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization"
+        },
+        {
+          "label": "GitHub, reviewing the audit log",
+          "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+        },
+        {
+          "label": "GitHub, finding what one token did",
+          "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/identifying-audit-log-events-performed-by-an-access-token"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1078.004",
+          "T1550.001"
+        ],
+        "paths": [],
+        "implementations": [
+          "GitHub audit log"
+        ]
+      },
+      "commonImplementations": [
+        "GitHub audit log"
+      ],
+      "stop": [
+        "End the session in both places: at the sign-in service, and in the app. Then take away tokens and keys that the person made there.",
+        "Have each important app send its log to you, and write down how far back each one goes.",
+        "Ask GitHub to show addresses in its audit log. An owner of the enterprise has to turn that on."
+      ],
+      "walk": {
+        "places": [
+          {
+            "name": "Jo's laptop",
+            "what": "where the work is done",
+            "icon": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"11\" rx=\"1\"/><path d=\"M2 19h20\"/>"
+          },
+          {
+            "name": "Sign-in service",
+            "what": "here, Entra ID",
+            "icon": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M17 6l3 3M14 9l2 2\"/>"
+          },
+          {
+            "name": "The web app",
+            "what": "here, GitHub",
+            "icon": "<path d=\"M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z\"/>"
+          }
+        ],
+        "steps": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "Sign in once",
+            "text": "A password and a second factor, in the morning.",
+            "log": {
+              "at": 1,
+              "record": "SigninLogs",
+              "phrase": "in Entra ID",
+              "fields": [
+                {
+                  "name": "UserPrincipalName",
+                  "value": "jo@corp.example"
+                },
+                {
+                  "name": "AppDisplayName",
+                  "value": "GitHub"
+                },
+                {
+                  "name": "IPAddress",
+                  "value": "198.51.100.20"
+                },
+                {
+                  "name": "ResultType",
+                  "value": "0"
+                }
+              ]
+            },
+            "then": "This is the only place that shows how Jo proved who they were."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "\"This is Jo\"",
+            "text": "The app believes the sign-in service and starts a session of its own.",
+            "log": {
+              "at": 2,
+              "record": "Audit log",
+              "phrase": "in GitHub",
+              "fields": [
+                {
+                  "name": "action",
+                  "value": "org.sso_response"
+                },
+                {
+                  "name": "actor",
+                  "value": "jo-corp"
+                },
+                {
+                  "name": "org",
+                  "value": "corp"
+                }
+              ]
+            },
+            "then": "Two sessions exist from now on, one at each end. Ending one does not have to end the other."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "label": "Copy some code",
+            "text": "From here on, the sign-in service sees nothing. Anybody who holds Jo's token can do this, from any computer.",
+            "log": {
+              "at": 2,
+              "record": "Audit log",
+              "phrase": "in GitHub",
+              "fields": [
+                {
+                  "name": "action",
+                  "value": "git.clone"
+                },
+                {
+                  "name": "actor",
+                  "value": "jo-corp"
+                },
+                {
+                  "name": "repo",
+                  "value": "corp/website",
+                  "odd": "corp/payroll",
+                  "why": "Jo has never opened this one."
+                },
+                {
+                  "name": "programmatic_access_type",
+                  "value": "SSH key",
+                  "odd": "Personal access token",
+                  "why": "Jo works with a key. This is a token that was made for a script last year."
+                },
+                {
+                  "name": "user_agent",
+                  "value": "git/2.51.0",
+                  "odd": "python-requests/2.32.5",
+                  "why": "A program, and not the one that Jo uses."
+                }
+              ]
+            },
+            "then": "It says Jo either way, because the token is theirs. GitHub leaves this action out of its web page, so ask the API for it or have the log sent to you."
+          }
+        ]
+      },
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": [
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/004/"
+        },
+        {
+          "id": "T1550.001",
+          "name": "Use Alternate Authentication Material: Application Access Token",
+          "url": "https://attack.mitre.org/techniques/T1550/001/"
+        }
+      ]
     },
     {
       "id": "ref-containers-devsecops-ci-cd-pipeline-telemetry",
@@ -25789,55 +26466,196 @@
       "title": "CI/CD pipeline telemetry",
       "aliases": [],
       "keywords": [
-        "containers-devsecops",
-        "cloud-native",
-        "pipeline",
-        "telemetry",
-        "CI/CD pipeline telemetry"
+        "ci/cd pipeline telemetry",
+        "containers devsecops",
+        "github actions logs",
+        "build pipeline logs",
+        "workflow run",
+        "self-hosted runner",
+        "secrets_passed",
+        "github actions"
       ],
       "categories": [
         "cloud-native",
         "containers-devsecops"
       ],
-      "summary": "A bounded pipeline identity retrieves pinned inputs, runs declared build steps and produces a signed or attested artefact.",
-      "significance": "A bounded pipeline identity retrieves pinned inputs, runs declared build steps and produces a signed or attested artefact. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "A build pipeline takes code, tests it and puts it live, with nobody watching. To do that it holds the keys to your cloud, your packages and your customers' software.",
+      "significance": "It also runs whatever its instructions say, and those are a file next to the code. Somebody who can change that file can use every key it is given. The log below is GitHub's, and other build systems keep much the same facts.",
       "triage": [
-        "Write the expected ci/cd pipeline telemetry sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Read what changed in .github/workflows just before the odd run, and who approved it.",
+        "Open the output of the run. Look for a step that nobody knows, or for text that was scrambled on purpose.",
+        "Treat every secret in secrets_passed as stolen until you can show that it was not."
       ],
-      "caveats": "Do not infer ci/cd pipeline telemetry from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": "Pipelines run all day, and bots start many of them. The same job in the same project gets the same secrets every time, which makes a change easy to see.",
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "kubectl get events -A --sort-by=.lastTimestamp\nkubectl get pods -A -o wide"
+          "label": "Who changed the pipeline's instructions",
+          "code": "git log --since=\"30 days ago\" --format=\"%h %an %ad %s\" -- .github/workflows"
+        },
+        {
+          "type": "bash",
+          "label": "The latest runs of one project",
+          "code": "gh run list --repo corp/website --limit 30"
+        },
+        {
+          "type": "bash",
+          "label": "Actions that are not tied to one exact version",
+          "code": "grep -rnE \"uses: .+@\" .github/workflows | grep -vE \"@[0-9a-f]{40}\""
         }
       ],
-      "related": [],
+      "related": [
+        "attack-ci-cd-secret-leakage",
+        "attack-supply-chain-compromise",
+        "attack-workload-identity-abuse",
+        "attack-poisoned-container-images",
+        "artefact-ci-cd-runner-and-pipeline-secrets"
+      ],
       "relationships": {
-        "attacks": []
+        "attacks": [
+          {
+            "id": "attack-ci-cd-secret-leakage",
+            "title": "CI/CD secret leakage"
+          },
+          {
+            "id": "attack-supply-chain-compromise",
+            "title": "Supply-chain compromise"
+          },
+          {
+            "id": "attack-workload-identity-abuse",
+            "title": "Workload identity abuse"
+          },
+          {
+            "id": "attack-poisoned-container-images",
+            "title": "Poisoned container images"
+          }
+        ],
+        "artefacts": [
+          {
+            "id": "artefact-ci-cd-runner-and-pipeline-secrets",
+            "title": "CI/CD runner and pipeline secrets"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "kubernetes.io",
-          "url": "https://kubernetes.io/docs/concepts/security/"
+          "label": "GitHub, what its audit log records",
+          "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization"
         },
         {
-          "label": "docs.docker.com",
-          "url": "https://docs.docker.com/engine/security/"
+          "label": "GitHub, reviewing the audit log",
+          "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+        },
+        {
+          "label": "GitHub, using Actions safely",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+        },
+        {
+          "label": "GitHub, signing in to a cloud without a stored key",
+          "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "GitHub Actions"
+        ]
+      },
+      "commonImplementations": [
+        "GitHub Actions"
+      ],
+      "stop": [
+        "Tie each outside action to a full commit number. A version name can be moved to other code.",
+        "Let the pipeline ask the cloud for a short-lived key each time, and store none.",
+        "Ask for a review of any change to .github/workflows, using a CODEOWNERS file."
+      ],
+      "record": {
+        "fields": [
+          {
+            "name": "actor",
+            "value": "jo-corp",
+            "note": "Whose action set it off."
+          },
+          {
+            "name": "repo",
+            "value": "corp/website",
+            "note": "Which project."
+          },
+          {
+            "name": "job_name",
+            "value": "deploy",
+            "odd": "test",
+            "why": "This part should only try the code out.",
+            "note": "Which part of the pipeline."
+          },
+          {
+            "name": "job_workflow_ref",
+            "value": "corp/website/.github/workflows/deploy.yml@refs/heads/main",
+            "odd": "corp/website/.github/workflows/test.yml@refs/heads/fix-typo",
+            "why": "It came from a side branch, where nobody has reviewed it.",
+            "note": "Which file of instructions, and from which branch."
+          },
+          {
+            "name": "secrets_passed",
+            "value": "DEPLOY_KEY",
+            "odd": "DEPLOY_KEY, PACKAGE_TOKEN, SIGNING_KEY",
+            "why": "A test has no use for a signing key.",
+            "note": "The names of the secrets it was given, and not their values."
+          },
+          {
+            "name": "is_hosted_runner",
+            "value": "true",
+            "odd": "false",
+            "why": "It ran on one of your own, which may keep what the last job left behind.",
+            "note": "Whether GitHub supplied a clean computer for the job."
+          },
+          {
+            "name": "runner_name",
+            "value": "GitHub Actions 14",
+            "odd": "build-02",
+            "why": "Now that computer has to be checked too.",
+            "note": "The computer that did the work."
+          },
+          {
+            "name": "workflow_run_id",
+            "value": "11934720518",
+            "note": "The run. Use it to open the job's own output."
+          }
+        ],
+        "record": "Audit log, workflows.prepared_workflow_job",
+        "phrase": "in GitHub",
+        "then": "This record is not on GitHub's web page. Ask the API for it, export it, or have the log sent to you."
+      },
+      "fieldsTitle": "Other records to know",
+      "fields": [
+        {
+          "name": "workflows.created_workflow_run",
+          "note": "A run began. It gives the event, the branch and the commit."
+        },
+        {
+          "name": "repo.create_actions_secret",
+          "note": "A new secret was stored."
+        },
+        {
+          "name": "org.register_self_hosted_runner",
+          "note": "A computer was added to do the work."
+        },
+        {
+          "name": "protected_branch.policy_override",
+          "note": "An administrator went round a rule about review."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": []
     },
     {
       "id": "ref-containers-devsecops-kubernetes-audit-logging-and-rbac",
@@ -25853,58 +26671,212 @@
       "title": "Kubernetes audit logging and RBAC",
       "aliases": [],
       "keywords": [
-        "containers-devsecops",
-        "cloud-native",
-        "kubernetes",
-        "audit",
-        "logging",
-        "and",
+        "kubernetes audit logging and rbac",
+        "containers devsecops",
+        "k8s audit log",
+        "kube-apiserver audit",
         "rbac",
-        "Kubernetes audit logging and RBAC"
+        "clusterrolebinding",
+        "audit policy",
+        "kubectl"
       ],
       "categories": [
         "cloud-native",
         "containers-devsecops"
       ],
-      "summary": "The API server authorises desired state, the scheduler selects a node and the runtime starts a pod under declared identity and network policy.",
-      "significance": "The API server authorises desired state, the scheduler selects a node and the runtime starts a pod under declared identity and network policy. For Kubernetes audit logging and RBAC, connect that principle to the concrete mechanism and evidence in this guide. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "Everything in a Kubernetes cluster is done by asking one server, the API server. Its audit log can write down each question: who asked, for what, and whether the answer was yes.",
+      "significance": "RBAC is the list of who may ask for what. Read the two together: the log says what an account did, and RBAC says what else it could have done. If you run the cluster yourself, there is no log until you set one up.",
       "triage": [
-        "Write the expected kubernetes audit logging and rbac sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Look for accounts that got a row of 403s and then a 200.",
+        "Look for \"create\" on pods/exec, which is somebody opening a command line inside a container.",
+        "Look for new RoleBindings and ClusterRoleBindings, and for any that name cluster-admin."
       ],
-      "caveats": "Do not infer kubernetes audit logging and rbac from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": "The cluster talks to itself all the time. Most lines are its own parts, with names that begin with \"system:\", asking for the same things every few seconds.",
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "kubectl get events -A --sort-by=.lastTimestamp\nkubectl get pods -A -o wide"
+          "label": "Who read secrets, counted",
+          "code": "jq -r 'select(.objectRef.resource == \"secrets\" and (.verb == \"get\" or .verb == \"list\"))\n  | [.user.username, .verb, .objectRef.namespace, .responseStatus.code] | @tsv' audit.log | sort | uniq -c | sort -rn"
+        },
+        {
+          "type": "bash",
+          "label": "What one account may do",
+          "code": "kubectl auth can-i --list --as=system:serviceaccount:shop:web --namespace=shop"
+        },
+        {
+          "type": "bash",
+          "label": "Who has the whole cluster",
+          "code": "kubectl get clusterrolebindings -o json |\n  jq -r '.items[] | select(.roleRef.name == \"cluster-admin\") | [.metadata.name, (.subjects[]? | .kind + \" \" + .name)] | @tsv'"
         }
       ],
-      "related": [],
+      "related": [
+        "service-kubernetes-api",
+        "attack-kubernetes-rbac-privilege-escalation",
+        "attack-kubernetes-secrets-theft",
+        "attack-kubernetes-service-account-token-theft",
+        "artefact-kubernetes-kubeconfig",
+        "artefact-kubernetes-service-account-tokens"
+      ],
       "relationships": {
-        "attacks": []
+        "services": [
+          {
+            "id": "service-kubernetes-api",
+            "title": "Kubernetes API"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-kubernetes-rbac-privilege-escalation",
+            "title": "Kubernetes RBAC privilege escalation"
+          },
+          {
+            "id": "attack-kubernetes-secrets-theft",
+            "title": "Kubernetes Secrets theft"
+          },
+          {
+            "id": "attack-kubernetes-service-account-token-theft",
+            "title": "Kubernetes service account token theft"
+          }
+        ],
+        "artefacts": [
+          {
+            "id": "artefact-kubernetes-kubeconfig",
+            "title": "Kubernetes kubeconfig"
+          },
+          {
+            "id": "artefact-kubernetes-service-account-tokens",
+            "title": "Kubernetes service account tokens"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "kubernetes.io",
-          "url": "https://kubernetes.io/docs/concepts/security/"
+          "label": "Kubernetes, auditing",
+          "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
         },
         {
-          "label": "docs.docker.com",
-          "url": "https://docs.docker.com/engine/security/"
+          "label": "Kubernetes, the fields of an audit event",
+          "url": "https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/"
+        },
+        {
+          "label": "Kubernetes, the audit annotations",
+          "url": "https://kubernetes.io/docs/reference/labels-annotations-taints/audit-annotations/"
+        },
+        {
+          "label": "Kubernetes, RBAC",
+          "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+        },
+        {
+          "label": "Kubernetes, checking what somebody may do",
+          "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": []
+      },
+      "commonImplementations": [
+        "kubectl"
+      ],
+      "stop": [
+        "Start the API server with an audit policy. In a cloud service, turn on its own setting for audit logs.",
+        "Give each program its own account with only the verbs and things it needs, and never \"*\".",
+        "Send the log out of the cluster, where somebody with cluster-admin cannot reach it."
+      ],
+      "record": {
+        "fields": [
+          {
+            "name": "verb",
+            "value": "get",
+            "note": "What they wanted to do: get, list, create, delete and so on."
+          },
+          {
+            "name": "user.username",
+            "value": "system:serviceaccount:shop:web",
+            "note": "Who asked. This is a program: the account \"web\" in the namespace \"shop\"."
+          },
+          {
+            "name": "objectRef.resource",
+            "value": "configmaps",
+            "odd": "secrets",
+            "why": "The web shop reads its settings. It has no reason to read secrets.",
+            "note": "The kind of thing."
+          },
+          {
+            "name": "objectRef.namespace",
+            "value": "shop",
+            "odd": "payments",
+            "why": "Somebody else's part.",
+            "note": "Which part of the cluster."
+          },
+          {
+            "name": "objectRef.name",
+            "value": "web-settings",
+            "odd": "card-api-key",
+            "why": "Now it has been read, so it has to be replaced.",
+            "note": "Which one."
+          },
+          {
+            "name": "sourceIPs",
+            "value": "10.1.4.7",
+            "odd": "203.0.113.52",
+            "why": "Outside the cluster. The account's token has been taken away and used elsewhere.",
+            "note": "Where from. Only the last address in the list can be trusted."
+          },
+          {
+            "name": "userAgent",
+            "value": "web/1.4",
+            "odd": "kubectl/v1.34.1",
+            "why": "That is a person at a keyboard, or somebody being careless.",
+            "note": "What they used, in the caller's own words."
+          },
+          {
+            "name": "responseStatus.code",
+            "value": "200",
+            "note": "200 means that it worked. 403 means that it was refused."
+          },
+          {
+            "name": "annotations[\"authorization.k8s.io/reason\"]",
+            "value": "RBAC: allowed by RoleBinding \"web/shop\" of Role \"web\" to ServiceAccount \"web/shop\"",
+            "odd": "RBAC: allowed by ClusterRoleBinding \"temp-fix\" of ClusterRole \"cluster-admin\" to ServiceAccount \"web/shop\"",
+            "why": "Somebody gave the web shop the whole cluster, as a quick fix.",
+            "note": "Which rule said yes."
+          }
+        ],
+        "record": "Audit event",
+        "phrase": "on the API server",
+        "then": "At the level called Metadata you get all of this, and not what was sent or returned."
+      },
+      "fieldsTitle": "How much gets written down",
+      "fields": [
+        {
+          "name": "None",
+          "note": "Nothing."
+        },
+        {
+          "name": "Metadata",
+          "note": "Who, what, when and the result. Right for secrets."
+        },
+        {
+          "name": "Request",
+          "note": "The same, and what was sent."
+        },
+        {
+          "name": "RequestResponse",
+          "note": "The same, and the answer. For a secret, that would put the secret in the log."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": []
     },
     {
       "id": "ref-detection-hunting-kql-for-detection-and-hunting",
@@ -26206,55 +27178,256 @@
       "title": "YARA rules",
       "aliases": [],
       "keywords": [
-        "detection-hunting",
-        "detection",
-        "yara",
-        "rules",
-        "YARA rules"
+        "yara rules",
+        "detection hunting",
+        "yara rule",
+        "malware rule",
+        "scan files for a pattern",
+        "hex string",
+        "yara"
       ],
       "categories": [
         "detection",
         "detection-hunting"
       ],
-      "summary": "YARA rules starts with a testable threat behaviour, explicit data requirements and reproducible logic whose false positives and blind spots have named owners.",
-      "significance": "YARA rules starts with a testable threat behaviour, explicit data requirements and reproducible logic whose false positives and blind spots have named owners. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "YARA looks for patterns inside files, or in the memory of a running program. You describe what you are looking for in a rule, and it tells you which files match.",
+      "significance": "A hash only finds one exact file, and an attacker can change a file by one letter. A good rule finds the next version too, because it looks for the parts they did not think to change.",
       "triage": [
-        "Write the expected yara rules sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Run a new rule on a folder of ordinary files first. If it matches Windows itself, it is too loose.",
+        "When something matches, use -s to see which text it found, and where.",
+        "Ask how easily the attacker could change each part. An address is quick to change, and the way their code works is not."
       ],
-      "caveats": "Do not infer yara rules from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Using text that many good programs share, such as the name of a common library.",
+        "Expecting it to see inside a packed file. The pattern may only appear in memory, once the program is running.",
+        "Taking no match to mean clean. It means only that this rule found nothing."
+      ],
       "examples": [
         {
-          "type": "powershell",
-          "label": "Read-only starting point",
-          "code": "Get-FileHash -Algorithm SHA256 .\\sample.bin\nGet-AuthenticodeSignature .\\sample.bin"
+          "type": "bash",
+          "label": "Search a folder, and show what matched",
+          "code": "yara -r -s invoice.yar /srv/uploads"
+        },
+        {
+          "type": "bash",
+          "label": "Search a running program's memory",
+          "code": "sudo yara invoice.yar 2304"
+        },
+        {
+          "type": "bash",
+          "label": "Count the matches in each file",
+          "code": "yara -r -c invoice.yar /srv/uploads"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-detection-hunting-sigma-rules",
+        "attack-process-injection",
+        "attack-web-shell",
+        "attack-malicious-documents-and-macros"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-detection-hunting-sigma-rules",
+            "title": "Sigma rules"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-process-injection",
+            "title": "Process injection"
+          },
+          {
+            "id": "attack-web-shell",
+            "title": "Web shell"
+          },
+          {
+            "id": "attack-malicious-documents-and-macros",
+            "title": "Malicious documents and macros"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+          "label": "YARA, writing rules",
+          "url": "https://yara.readthedocs.io/en/stable/writingrules.html"
         },
         {
-          "label": "sigmahq.io",
-          "url": "https://sigmahq.io/docs/"
+          "label": "YARA, running it",
+          "url": "https://yara.readthedocs.io/en/stable/commandline.html"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "YARA"
+        ]
+      },
+      "commonImplementations": [
+        "YARA"
+      ],
+      "stop": [],
+      "inside": {
+        "title": "A rule for a made-up piece of malware.",
+        "lines": [
+          [
+            {
+              "text": "rule "
+            },
+            {
+              "part": 0,
+              "text": "Fake_Invoice_Downloader"
+            }
+          ],
+          [
+            {
+              "text": "{"
+            }
+          ],
+          [
+            {
+              "text": "  meta:"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 1,
+              "text": "description = \"Downloader sent with false invoices\""
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 1,
+              "text": "date = \"2026-11-20\""
+            }
+          ],
+          [
+            {
+              "text": "  strings:"
+            }
+          ],
+          [
+            {
+              "text": "    $address = "
+            },
+            {
+              "part": 2,
+              "text": "\"files.example/inv\" ascii wide"
+            }
+          ],
+          [
+            {
+              "text": "    $name = "
+            },
+            {
+              "part": 2,
+              "text": "\"InvoiceHelper\" nocase"
+            }
+          ],
+          [
+            {
+              "text": "    $code = { "
+            },
+            {
+              "part": 3,
+              "text": "6A 40 68 ?? 30 00 00"
+            },
+            {
+              "text": " }"
+            }
+          ],
+          [
+            {
+              "text": "  condition:"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 4,
+              "text": "uint16(0) == 0x5A4D"
+            },
+            {
+              "text": " and"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 5,
+              "text": "filesize < 2MB"
+            },
+            {
+              "text": " and"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 6,
+              "text": "$address and ($name or $code)"
+            }
+          ],
+          [
+            {
+              "text": "}"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "Its name",
+            "text": "This is what you see when something matches, so say what it finds."
+          },
+          {
+            "name": "Notes for people",
+            "text": "YARA does not use these. Write who made the rule, when, and what it was made from."
+          },
+          {
+            "name": "Text to look for",
+            "text": "\"wide\" also finds the text with a gap after each letter, as Windows often stores it. \"nocase\" ignores capitals."
+          },
+          {
+            "name": "Bytes to look for",
+            "text": "For parts that are not text. Two question marks stand for any byte."
+          },
+          {
+            "name": "Which kind of file",
+            "text": "The first two bytes of every Windows program are MZ, and this is how a rule asks for them."
+          },
+          {
+            "name": "How big",
+            "text": "A quick test that saves reading very large files."
+          },
+          {
+            "name": "What has to be true",
+            "text": "The part that decides. One word alone would match too much, so this asks for the address and one other thing."
+          }
+        ]
+      },
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": []
     },
     {
       "id": "ref-linux-auditd-and-linux-auditing",
@@ -26269,56 +27442,286 @@
       "title": "auditd and Linux auditing",
       "aliases": [],
       "keywords": [
+        "auditd and linux auditing",
         "linux",
-        "endpoint",
+        "linux audit log",
+        "audit.log",
+        "syscall record",
+        "execve record",
+        "auid",
         "auditd",
-        "and",
-        "auditing",
-        "auditd and Linux auditing"
+        "ausearch",
+        "aureport",
+        "auditctl"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "auditd records Linux kernel audit events against configured rules, including process, file, identity and syscall context. Analysts must confirm rule coverage and interpret multi-record events together.",
-      "significance": "auditd records Linux kernel audit events against configured rules, including process, file, identity and syscall context. Analysts must confirm rule coverage and interpret multi-record events together. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "auditd writes down what programs do on a Linux computer: which file was opened, what was run, and by whom. The kernel does the reporting, so it does not depend on a program telling the truth about itself.",
+      "significance": "Its most useful part is one number, auid. It is set when somebody signs in, and it stays the same when they become root. But auditd only records what its rules ask for, and a computer with no rules says very little.",
       "triage": [
-        "Write the expected auditd and linux auditing sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Run \"auditctl -s\" first. If \"enabled\" is 0, or \"auditctl -l\" shows no rules, there is nothing here to find.",
+        "Search by auid. A search for root finds everybody who used sudo, and every service as well.",
+        "Look for DAEMON_END and CONFIG_CHANGE. They mean that somebody stopped auditd or changed its settings."
       ],
-      "caveats": "Do not infer auditd and linux auditing from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": "A busy server writes thousands of lines a day, mostly about its own services. Their auid is 4294967295, or \"unset\", which means that nobody signed in to start them.",
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "ausearch --start today --interpret | head -100\nauditctl -s"
+          "label": "Everything account 1004 did today, in words",
+          "code": "sudo ausearch -ts today -ul 1004 -i"
+        },
+        {
+          "type": "bash",
+          "label": "Every record with one rule's label",
+          "code": "sudo ausearch -k rootcmd -i"
+        },
+        {
+          "type": "bash",
+          "label": "Programs run today, counted",
+          "code": "sudo aureport -x --summary -ts today"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-linux-journalctl-and-linux-logging",
+        "attack-sudo-abuse",
+        "attack-cron-and-systemd-timer-persistence",
+        "attack-ssh-authorized-keys-persistence",
+        "attack-pam-backdoors-and-credential-interception",
+        "attack-log-clearing-and-defence-impairment"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-linux-journalctl-and-linux-logging",
+            "title": "journalctl and Linux logging"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-sudo-abuse",
+            "title": "Sudo abuse"
+          },
+          {
+            "id": "attack-cron-and-systemd-timer-persistence",
+            "title": "Cron and systemd timer persistence"
+          },
+          {
+            "id": "attack-ssh-authorized-keys-persistence",
+            "title": "SSH authorized_keys persistence"
+          },
+          {
+            "id": "attack-pam-backdoors-and-credential-interception",
+            "title": "PAM backdoors and credential interception"
+          },
+          {
+            "id": "attack-log-clearing-and-defence-impairment",
+            "title": "Log clearing and defence impairment"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "man7.org",
+          "label": "Linux manual, auditd",
           "url": "https://man7.org/linux/man-pages/man8/auditd.8.html"
         },
         {
-          "label": "man7.org",
-          "url": "https://man7.org/linux/man-pages/man7/audit.rules.7.html"
+          "label": "Linux manual, ausearch",
+          "url": "https://man7.org/linux/man-pages/man8/ausearch.8.html"
+        },
+        {
+          "label": "Linux manual, aureport",
+          "url": "https://man7.org/linux/man-pages/man8/aureport.8.html"
+        },
+        {
+          "label": "Linux manual, auditctl",
+          "url": "https://man7.org/linux/man-pages/man8/auditctl.8.html"
+        },
+        {
+          "label": "Linux manual, augenrules",
+          "url": "https://man7.org/linux/man-pages/man8/augenrules.8.html"
+        },
+        {
+          "label": "Linux audit, what each field means",
+          "url": "https://github.com/linux-audit/audit-documentation/blob/main/specs/fields/field-dictionary.csv"
+        },
+        {
+          "label": "Linux audit, what each kind of record means",
+          "url": "https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "/var/log/audit/audit.log",
+          "/etc/audit/rules.d/",
+          "sudo auditctl -l"
+        ],
+        "implementations": [
+          "auditd",
+          "ausearch",
+          "aureport",
+          "auditctl"
+        ]
+      },
+      "commonImplementations": [
+        "auditd",
+        "ausearch",
+        "aureport",
+        "auditctl"
+      ],
+      "stop": [
+        "Send the records to another computer as they are written. Whoever becomes root here can delete the ones on this one.",
+        "End the rules with \"-e 2\". They then cannot be changed until the computer restarts, and any attempt is recorded."
+      ],
+      "inside": {
+        "title": "One program start, in /var/log/audit/audit.log. Some fields are left out.",
+        "lines": [
+          [
+            {
+              "part": 0,
+              "text": "type=SYSCALL"
+            },
+            {
+              "text": " msg=audit("
+            },
+            {
+              "part": 1,
+              "text": "1795144447.412:8841"
+            },
+            {
+              "text": "): arch=c000003e syscall=59 "
+            },
+            {
+              "part": 2,
+              "text": "success=yes"
+            },
+            {
+              "text": " ppid=2207 pid=2291 "
+            },
+            {
+              "part": 3,
+              "text": "auid=1004 uid=0"
+            },
+            {
+              "text": " tty=pts1 comm=\"bash\" "
+            },
+            {
+              "part": 4,
+              "text": "exe=\"/usr/bin/bash\""
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 5,
+              "text": "key=\"rootcmd\""
+            }
+          ],
+          [
+            {
+              "part": 0,
+              "text": "type=EXECVE"
+            },
+            {
+              "text": " msg=audit("
+            },
+            {
+              "part": 1,
+              "text": "1795144447.412:8841"
+            },
+            {
+              "text": "): argc=2 "
+            },
+            {
+              "part": 6,
+              "text": "a0=\"bash\" a1=\"-i\""
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "The kind of line",
+            "text": "One event takes several lines. SYSCALL says who did it and with what. EXECVE says what was typed. PATH, when there is one, says which file."
+          },
+          {
+            "name": "When, and which event",
+            "text": "Seconds since 1970, then a number. Lines with the same number belong together."
+          },
+          {
+            "name": "Whether it worked",
+            "text": "A row of \"no\" from one person is somebody trying things that they may not do."
+          },
+          {
+            "name": "Who",
+            "text": "auid is the person who signed in, and uid is who they are now. Here account 1004 is running something as root."
+          },
+          {
+            "name": "Which program",
+            "text": "The full path of the file. comm is only its short name."
+          },
+          {
+            "name": "Which rule",
+            "text": "The label of the rule that asked for this record. You can search by it."
+          },
+          {
+            "name": "What was typed",
+            "text": "One word at a time. Some values are written as a long number, which \"ausearch -i\" turns back into text."
+          }
+        ]
+      },
+      "fieldsTitle": "Which command to use",
+      "fields": [
+        {
+          "name": "ausearch",
+          "note": "Finds events, by person, by label or by time."
+        },
+        {
+          "name": "aureport",
+          "note": "Counts them: sign-ins, programs, files, failures."
+        },
+        {
+          "name": "auditctl",
+          "note": "Shows the rules in use, and whether auditing is on."
+        },
+        {
+          "name": "augenrules",
+          "note": "Joins the files in rules.d into the one that is loaded."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": [
+          {
+            "label": "The log",
+            "value": "/var/log/audit/audit.log",
+            "platform": "Linux",
+            "kind": "path",
+            "note": "Only root can read it."
+          },
+          {
+            "label": "Your rules",
+            "value": "/etc/audit/rules.d/",
+            "platform": "Linux",
+            "kind": "path",
+            "note": "Each file has to end in .rules."
+          },
+          {
+            "label": "The rules in use",
+            "value": "sudo auditctl -l",
+            "platform": "Linux",
+            "kind": "command",
+            "note": "Compare them with the files. They should say the same."
+          }
+        ]
+      },
+      "attack": []
     },
     {
       "id": "ref-linux-journalctl-and-linux-logging",
@@ -26333,56 +27736,262 @@
       "title": "journalctl and Linux logging",
       "aliases": [],
       "keywords": [
+        "journalctl and linux logging",
         "linux",
-        "endpoint",
-        "journalctl",
-        "and",
-        "logging",
-        "journalctl and Linux logging"
+        "systemd journal",
+        "journald",
+        "syslog on linux",
+        "linux logs",
+        "journalctl"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "The kernel mounts the initial root and starts PID 1, which resolves unit dependencies and brings the selected target online.",
-      "significance": "The kernel mounts the initial root and starts PID 1, which resolves unit dependencies and brings the selected target online. For journalctl and Linux logging, connect that principle to the concrete mechanism and evidence in this guide. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "On most Linux computers one service collects the messages of all the others: SSH, sudo, cron, the kernel itself. That collection is the journal, and journalctl is how you read it.",
+      "significance": "A program can say whatever it likes in a message, even that it is something else. The fields that start with an underscore are added by the journal, and no program can change them.",
       "triage": [
-        "Write the expected journalctl and linux logging sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "See how far back it goes. A journal that begins this morning may have been cleared, or may only be kept in memory.",
+        "Read the sign-ins around the time you care about, then what sudo wrote straight after them.",
+        "When a message matters, look at its _EXE and _UID and not only at its words."
       ],
-      "caveats": "Do not infer journalctl and linux logging from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Searching for sshd alone. Since version 9.8, OpenSSH writes many of its messages as sshd-session.",
+        "Reading it as an ordinary user. You may only be shown your own messages.",
+        "Thinking that old entries are kept for good. The oldest files are deleted when the journal reaches its size limit.",
+        "Looking only here. Some programs, such as web servers, keep their own files in /var/log."
+      ],
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "journalctl --since '24 hours ago' --output=short-iso --no-pager | head -100"
+          "label": "How far back the journal goes",
+          "code": "journalctl --list-boots"
+        },
+        {
+          "type": "bash",
+          "label": "SSH messages in one hour",
+          "code": "sudo journalctl -t sshd -t sshd-session --since \"2026-11-20 03:00\" --until \"2026-11-20 04:00\" --utc"
+        },
+        {
+          "type": "bash",
+          "label": "The same messages with every field",
+          "code": "sudo journalctl -t sshd -t sshd-session --since \"2026-11-20 03:00\" --until \"2026-11-20 04:00\" -o verbose"
+        },
+        {
+          "type": "bash",
+          "label": "What sudo wrote today",
+          "code": "sudo journalctl -t sudo --since today"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-linux-auditd-and-linux-auditing",
+        "service-ssh",
+        "service-syslog",
+        "attack-ssh-abuse",
+        "attack-log-clearing-and-defence-impairment"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-linux-auditd-and-linux-auditing",
+            "title": "auditd and Linux auditing"
+          }
+        ],
+        "services": [
+          {
+            "id": "service-ssh",
+            "title": "SSH"
+          },
+          {
+            "id": "service-syslog",
+            "title": "Syslog"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-ssh-abuse",
+            "title": "SSH abuse"
+          },
+          {
+            "id": "attack-log-clearing-and-defence-impairment",
+            "title": "Log clearing and defence impairment"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "freedesktop.org",
-          "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+          "label": "Linux manual, journalctl",
+          "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
         },
         {
-          "label": "freedesktop.org",
-          "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-journald.service.html"
+          "label": "Linux manual, what each journal field means",
+          "url": "https://man7.org/linux/man-pages/man7/systemd.journal-fields.7.html"
+        },
+        {
+          "label": "Linux manual, journald's settings",
+          "url": "https://man7.org/linux/man-pages/man5/journald.conf.5.html"
+        },
+        {
+          "label": "OpenSSH, what changed in version 9.8",
+          "url": "https://www.openssh.com/txt/release-9.8"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "/var/log/journal/",
+          "/run/log/journal/",
+          "/etc/systemd/journald.conf"
+        ],
+        "implementations": [
+          "journalctl",
+          "journald"
+        ]
+      },
+      "commonImplementations": [
+        "journalctl",
+        "journald"
+      ],
+      "stop": [
+        "Set \"Storage=persistent\", so that the journal is on the disk and survives a restart.",
+        "Pass a copy to another computer, where an attacker who has this one cannot reach it."
+      ],
+      "inside": {
+        "title": "One message with its fields, from \"journalctl -o verbose\". Some are left out.",
+        "lines": [
+          [
+            {
+              "part": 0,
+              "text": "Fri 2026-11-20 03:14:07.412906 UTC"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 1,
+              "text": "MESSAGE=Accepted publickey for backup from 203.0.113.52 port 50122 ssh2"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 2,
+              "text": "SYSLOG_IDENTIFIER=sshd"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 3,
+              "text": "_EXE=/usr/sbin/sshd"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 3,
+              "text": "_SYSTEMD_UNIT=ssh.service"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 4,
+              "text": "_UID=0"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 5,
+              "text": "_TRANSPORT=syslog"
+            }
+          ],
+          [
+            {
+              "text": "    "
+            },
+            {
+              "part": 6,
+              "text": "_BOOT_ID=5f0c1c9f6c0e4b7c9a3d2e1f0a9b8c7d"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "When",
+            "text": "In the computer's own time zone. Add \"--utc\" before you compare two computers."
+          },
+          {
+            "name": "The message",
+            "text": "What the program chose to say. This one is a sign-in to the backup account with a key, and it gives the address."
+          },
+          {
+            "name": "The name it gave",
+            "text": "There is no underscore here, so this is a claim. Any program may call itself sshd."
+          },
+          {
+            "name": "What really sent it",
+            "text": "The journal looked this up for itself. If it does not match the name, do not believe the message."
+          },
+          {
+            "name": "The sender's account",
+            "text": "0 is root, which is right for SSH."
+          },
+          {
+            "name": "How it arrived",
+            "text": "Through syslog, through the journal's own door, from the kernel, or from what a service printed."
+          },
+          {
+            "name": "Which start-up",
+            "text": "A new number each time the computer starts, so you can see what happened before a restart."
+          }
+        ]
+      },
+      "locationGuide": {
+        "summary": "",
+        "items": [
+          {
+            "label": "On the disk",
+            "value": "/var/log/journal/",
+            "platform": "Linux",
+            "kind": "path",
+            "note": "If this folder is missing, the journal may be in memory only."
+          },
+          {
+            "label": "In memory",
+            "value": "/run/log/journal/",
+            "platform": "Linux",
+            "kind": "path",
+            "note": "Gone after a restart."
+          },
+          {
+            "label": "Its settings",
+            "value": "/etc/systemd/journald.conf",
+            "platform": "Linux",
+            "kind": "path",
+            "note": "How big it may grow, and where it is kept."
+          }
+        ]
+      },
+      "attack": []
     },
     {
       "id": "ref-linux-linux-network-utilities-ip-ss-and-netstat",
@@ -26397,57 +28006,243 @@
       "title": "Linux network utilities: ip, ss and netstat",
       "aliases": [],
       "keywords": [
+        "linux network utilities: ip, ss and netstat",
         "linux",
-        "endpoint",
-        "network",
-        "utilities",
-        "and",
-        "netstat",
-        "Linux network utilities: ip, ss and netstat"
+        "linux open ports",
+        "listening ports on linux",
+        "network connections on linux",
+        "ss",
+        "ip command"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "A service loads configuration and credentials, binds an address and port, then accepts traffic allowed by the host and network firewalls.",
-      "significance": "A service loads configuration and credentials, binds an address and port, then accepts traffic allowed by the host and network firewalls. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "These commands show who a Linux computer is talking to at this moment, and which of its programs are waiting for somebody to call. ss does most of the work. netstat is the old one, and its own manual now sends you to ss.",
+      "significance": "An attacker's program nearly always needs the network. When you suspect a computer, this is the quickest way to see a connection that should not be there, and the program that owns it.",
       "triage": [
-        "Write the expected linux network utilities: ip, ss and netstat sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Find every listening port that nobody can explain, starting with those on 0.0.0.0.",
+        "For a strange connection, take the pid to ps and see what started it.",
+        "Compare with what the firewall saw. If it saw traffic that ss does not show, something on this computer may be hiding it."
       ],
-      "caveats": "Do not infer linux network utilities: ip, ss and netstat from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Leaving out sudo. ss then cannot name the programs of other accounts.",
+        "Looking once. A program that calls home for a second every ten minutes is nearly always missed.",
+        "Leaving out -n. Port 8443 may then be shown as a service name, which only says what the port is usually for."
+      ],
       "examples": [
         {
-          "type": "powershell",
-          "label": "Read-only starting point",
-          "code": "Get-NetIPConfiguration\nGet-NetTCPConnection | Sort-Object State, RemoteAddress"
+          "type": "bash",
+          "label": "Who is waiting for a call",
+          "code": "sudo ss -tulpn"
+        },
+        {
+          "type": "bash",
+          "label": "Open connections only",
+          "code": "sudo ss -tnp state established"
+        },
+        {
+          "type": "bash",
+          "label": "Addresses, routes and neighbours",
+          "code": "ip -br address\nip route\nip neigh"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-linux-linux-process-utilities-ps-top-and-lsof",
+        "ref-network-telemetry-zeek",
+        "attack-c2-beaconing",
+        "attack-web-shell",
+        "attack-port-scanning-and-service-discovery"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-linux-linux-process-utilities-ps-top-and-lsof",
+            "title": "Linux process utilities: ps, top and lsof"
+          },
+          {
+            "id": "ref-network-telemetry-zeek",
+            "title": "Zeek"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-c2-beaconing",
+            "title": "C2 beaconing"
+          },
+          {
+            "id": "attack-web-shell",
+            "title": "Web shell"
+          },
+          {
+            "id": "attack-port-scanning-and-service-discovery",
+            "title": "Port scanning and service discovery"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "docs.kernel.org",
-          "url": "https://docs.kernel.org/"
+          "label": "Linux manual, ss",
+          "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
         },
         {
-          "label": "freedesktop.org",
-          "url": "https://www.freedesktop.org/software/systemd/man/latest/"
+          "label": "Linux manual, ip address",
+          "url": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+        },
+        {
+          "label": "Linux manual, ip neighbour",
+          "url": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html"
+        },
+        {
+          "label": "Linux manual, netstat",
+          "url": "https://man7.org/linux/man-pages/man8/netstat.8.html"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1049",
+          "T1016"
+        ],
+        "paths": [],
+        "implementations": [
+          "ss",
+          "ip command"
+        ]
+      },
+      "commonImplementations": [
+        "ss",
+        "ip command"
+      ],
+      "stop": [],
+      "inside": {
+        "title": "Part of the output of \"sudo ss -tunap\".",
+        "columns": true,
+        "lines": [
+          [
+            {
+              "part": 0,
+              "text": "tcp  LISTEN"
+            },
+            {
+              "text": "  "
+            },
+            {
+              "part": 1,
+              "text": "0.0.0.0:22"
+            },
+            {
+              "text": "           0.0.0.0:*          users:((\"sshd\",pid=812,fd=3))"
+            }
+          ],
+          [
+            {
+              "text": "tcp  LISTEN  "
+            },
+            {
+              "part": 2,
+              "text": "127.0.0.1:5432"
+            },
+            {
+              "text": "       0.0.0.0:*          users:((\"postgres\",pid=1033,fd=5))"
+            }
+          ],
+          [
+            {
+              "text": "tcp  LISTEN  0.0.0.0:443          0.0.0.0:*          users:((\"nginx\",pid=901,fd=6))"
+            }
+          ],
+          [
+            {
+              "part": 3,
+              "text": "tcp  ESTAB"
+            },
+            {
+              "text": "   198.51.100.20:48812  "
+            },
+            {
+              "part": 4,
+              "text": "203.0.113.52:8443"
+            },
+            {
+              "text": "  "
+            },
+            {
+              "part": 5,
+              "text": "users:((\"nginx\",pid=2304,fd=4))"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "Waiting for a call",
+            "text": "LISTEN means that a program is ready to answer on this port."
+          },
+          {
+            "name": "Open to everybody",
+            "text": "0.0.0.0 means every address the computer has, so other computers can reach it, unless a firewall says no."
+          },
+          {
+            "name": "Open to itself only",
+            "text": "127.0.0.1 is the computer talking to itself. A database on the same machine often looks like this, and it is the safe way."
+          },
+          {
+            "name": "A call in progress",
+            "text": "ESTAB is a connection that is open now. This computer is on the left."
+          },
+          {
+            "name": "The other end",
+            "text": "An address and a port. Ask whether this computer has any reason to talk to it."
+          },
+          {
+            "name": "Which program",
+            "text": "Its name, its number, and the number of the open file. This one says nginx, but a web server answers calls and seldom makes them. Look up 2304."
+          }
+        ]
+      },
+      "fieldsTitle": "Which command to use",
+      "fields": [
+        {
+          "name": "ss -tulpn",
+          "note": "Every port that is waiting for a call, with its program."
+        },
+        {
+          "name": "ss -tunap",
+          "note": "The same, and the open connections too."
+        },
+        {
+          "name": "ip address",
+          "note": "The computer's own addresses."
+        },
+        {
+          "name": "ip route",
+          "note": "Where its traffic goes on the way out."
+        },
+        {
+          "name": "ip neigh",
+          "note": "The computers it has spoken to on its own network."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": [
+        {
+          "id": "T1049",
+          "name": "System Network Connections Discovery",
+          "url": "https://attack.mitre.org/techniques/T1049/"
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "url": "https://attack.mitre.org/techniques/T1016/"
+        }
+      ]
     },
     {
       "id": "ref-linux-linux-process-utilities-ps-top-and-lsof",
@@ -26462,58 +28257,266 @@
       "title": "Linux process utilities: ps, top and lsof",
       "aliases": [],
       "keywords": [
+        "linux process utilities: ps, top and lsof",
         "linux",
-        "endpoint",
-        "process",
-        "utilities",
+        "linux processes",
+        "running programs on linux",
+        "deleted executable",
+        "kworker",
+        "ps",
         "top",
-        "and",
-        "lsof",
-        "Linux process utilities: ps, top and lsof"
+        "lsof"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "Linux process utilities: ps, top and lsof changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time.",
-      "significance": "Linux process utilities: ps, top and lsof changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "ps lists every program that is running, and top shows the busiest ones as they change. lsof goes further: it lists the files and connections that a program has open.",
+      "significance": "What matters is who started what. A web server that has started a shell, or a program whose file has been deleted, tells you more than any name does.",
       "triage": [
-        "Write the expected linux process utilities: ps, top and lsof sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Follow the parents up from anything strange, until you reach something you know.",
+        "Look at /proc/2304/exe for the real file. \"(deleted)\" after its name means that the file was removed while the program was running.",
+        "See what it has open with lsof: a connection, a hidden folder, or somebody's keys."
       ],
-      "caveats": "Do not infer linux process utilities: ps, top and lsof from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Trusting a name. A program can change what ps shows for it.",
+        "Stopping it straight away. Copy /proc/2304/exe first, because it may be the only copy left.",
+        "Taking one look. ps shows a single moment, and a program that runs for a second will not be in it."
+      ],
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "ps -eo pid,ppid,user,lstart,cmd --sort=lstart\nlsof -nP | head -100"
+          "label": "Every program, as a tree",
+          "code": "ps -eo user,pid,ppid,lstart,cmd --forest"
+        },
+        {
+          "type": "bash",
+          "label": "The file behind a program",
+          "code": "sudo ls -l /proc/2304/exe"
+        },
+        {
+          "type": "bash",
+          "label": "What it has open",
+          "code": "sudo lsof -nP -p 2304"
+        },
+        {
+          "type": "bash",
+          "label": "Files deleted but still in use",
+          "code": "sudo lsof -nP +L1"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-linux-linux-network-utilities-ip-ss-and-netstat",
+        "artefact-process-memory-and-proc-environment-data",
+        "attack-web-shell",
+        "attack-cryptojacking",
+        "attack-cron-and-systemd-timer-persistence"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-linux-linux-network-utilities-ip-ss-and-netstat",
+            "title": "Linux network utilities: ip, ss and netstat"
+          }
+        ],
+        "artefacts": [
+          {
+            "id": "artefact-process-memory-and-proc-environment-data",
+            "title": "Process memory and /proc environment data"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-web-shell",
+            "title": "Web shell"
+          },
+          {
+            "id": "attack-cryptojacking",
+            "title": "Cryptojacking"
+          },
+          {
+            "id": "attack-cron-and-systemd-timer-persistence",
+            "title": "Cron and systemd timer persistence"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "docs.kernel.org",
-          "url": "https://docs.kernel.org/"
+          "label": "Linux manual, ps",
+          "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
         },
         {
-          "label": "freedesktop.org",
-          "url": "https://www.freedesktop.org/software/systemd/man/latest/"
+          "label": "Linux manual, top",
+          "url": "https://man7.org/linux/man-pages/man1/top.1.html"
+        },
+        {
+          "label": "Linux manual, lsof",
+          "url": "https://man7.org/linux/man-pages/man8/lsof.8.html"
+        },
+        {
+          "label": "Linux manual, /proc and a program's file",
+          "url": "https://man7.org/linux/man-pages/man5/proc_pid_exe.5.html"
+        },
+        {
+          "label": "Linux kernel, what a kworker is",
+          "url": "https://docs.kernel.org/core-api/workqueue.html"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1057",
+          "T1036.005"
+        ],
+        "paths": [],
+        "implementations": [
+          "ps",
+          "top",
+          "lsof"
+        ]
+      },
+      "commonImplementations": [
+        "ps",
+        "top",
+        "lsof"
+      ],
+      "stop": [],
+      "inside": {
+        "title": "Part of the output of \"ps -eo user,pid,ppid,lstart,cmd --forest\".",
+        "columns": true,
+        "lines": [
+          [
+            {
+              "part": 0,
+              "text": "USER"
+            },
+            {
+              "text": "      "
+            },
+            {
+              "part": 1,
+              "text": "PID"
+            },
+            {
+              "text": "   "
+            },
+            {
+              "part": 2,
+              "text": "PPID"
+            },
+            {
+              "text": "  "
+            },
+            {
+              "part": 3,
+              "text": "STARTED"
+            },
+            {
+              "text": "                   CMD"
+            }
+          ],
+          [
+            {
+              "text": "root      901   1     Mon Nov 16 06:02:11 2026  nginx: master process /usr/sbin/nginx"
+            }
+          ],
+          [
+            {
+              "text": "www-data  903   901   Mon Nov 16 06:02:11 2026   \\_ nginx: worker process"
+            }
+          ],
+          [
+            {
+              "text": "www-data  2291  903   "
+            },
+            {
+              "part": 3,
+              "text": "Fri Nov 20 03:16:40 2026"
+            },
+            {
+              "text": "       "
+            },
+            {
+              "part": 4,
+              "text": "\\_ sh -c id; uname -a"
+            }
+          ],
+          [
+            {
+              "text": "www-data  2304  1     Fri Nov 20 03:17:02 2026  "
+            },
+            {
+              "part": 5,
+              "text": "[kworker/0:2]"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "Whose it is",
+            "text": "The account the program runs as. www-data is the web server's own."
+          },
+          {
+            "name": "Its number",
+            "text": "Numbers are used again later, so write down the start time as well."
+          },
+          {
+            "name": "Its parent",
+            "text": "The number of the program that started it. 1 is the first program of all, and it adopts those whose parent has gone."
+          },
+          {
+            "name": "When it started",
+            "text": "The web server has been up since Monday. The shell came on Friday, in the middle of the night."
+          },
+          {
+            "name": "The odd one out",
+            "text": "A web server's worker has started a shell to ask who it is and what computer this is. Serving pages does not need that."
+          },
+          {
+            "name": "A false name",
+            "text": "Square brackets are how ps shows the kernel's own workers, and those belong to root. This one belongs to www-data, so somebody chose the name."
+          }
+        ]
+      },
+      "fieldsTitle": "Which command to use",
+      "fields": [
+        {
+          "name": "ps",
+          "note": "Everything at one moment, and who started it."
+        },
+        {
+          "name": "top",
+          "note": "The busiest programs, live. The place to notice a coin miner."
+        },
+        {
+          "name": "lsof -p",
+          "note": "What one program has open: files, libraries, connections."
+        },
+        {
+          "name": "lsof +L1",
+          "note": "Files that were deleted while a program still uses them."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": [
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "url": "https://attack.mitre.org/techniques/T1057/"
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "url": "https://attack.mitre.org/techniques/T1036/005/"
+        }
+      ]
     },
     {
       "id": "ref-linux-linux-search-and-text-utilities-grep-find-awk-and-sed",
@@ -26528,59 +28531,273 @@
       "title": "Linux search and text utilities: grep, find, awk and sed",
       "aliases": [],
       "keywords": [
+        "linux search and text utilities: grep, find, awk and sed",
         "linux",
-        "endpoint",
-        "search",
-        "and",
-        "text",
-        "utilities",
+        "search logs on linux",
+        "count failed logins",
+        "linux text tools",
+        "files changed recently",
         "grep",
         "find",
-        "Linux search and text utilities: grep, find, awk and sed"
+        "awk",
+        "sed",
+        "uniq",
+        "zgrep"
       ],
       "categories": [
         "endpoint",
         "linux"
       ],
-      "summary": "Linux search and text utilities: grep, find, awk and sed is the point at which Linux exposes system state through processes, files, permissions, services, kernel interfaces and text-based administration; analysts should identify its inputs, decision owner, outputs and evidence.",
-      "significance": "Linux search and text utilities: grep, find, awk and sed is the point at which Linux exposes system state through processes, files, permissions, services, kernel interfaces and text-based administration; analysts should identify its inputs, decision owner, outputs and evidence. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "Linux keeps most of its logs and settings as plain text. These small programs each do one job on text, and you join them with a pipe, so that each one works on what the last one printed.",
+      "significance": "With five or six of them you can turn a million lines into a short list with numbers, on any server, with nothing to install.",
       "triage": [
-        "Write the expected linux search and text utilities: grep, find, awk and sed sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Start with the time. Cut the log down to the hour you care about, and then search it.",
+        "Search for the opposite as well. After counting the failures from an address, look for a success from it.",
+        "Read a few whole lines before you trust a count, to be sure that the pattern matched what you meant."
       ],
-      "caveats": "Do not infer linux search and text utilities: grep, find, awk and sed from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Using uniq without sort. It only joins lines that are next to each other, so the counts come out too low.",
+        "Using \"sed -i\" on evidence. It changes the file itself, so work on a copy.",
+        "Forgetting the older files. Last week's log may be in auth.log.1, or compressed in auth.log.2.gz."
+      ],
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "journalctl --since '1 hour ago' --no-pager\nps aux --sort=-%cpu | head\nss -plant"
+          "label": "Files changed in a two-hour window",
+          "code": "sudo find /etc /usr/local /tmp /var/www -type f -newermt \"2026-11-20 03:00\" ! -newermt \"2026-11-20 05:00\" -ls"
+        },
+        {
+          "type": "bash",
+          "label": "Web requests that ended in a server error",
+          "code": "awk '$9 >= 500 {print $1, $7}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head"
+        },
+        {
+          "type": "bash",
+          "label": "Part of a log, between two times",
+          "code": "sudo sed -n '/03:14/,/03:20/p' /var/log/auth.log"
+        },
+        {
+          "type": "bash",
+          "label": "Older logs that have been compressed",
+          "code": "sudo zgrep \"Accepted\" /var/log/auth.log.*.gz"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-linux-journalctl-and-linux-logging",
+        "artefact-shell-history",
+        "attack-brute-force-and-password-guessing",
+        "attack-ssh-abuse",
+        "attack-web-shell"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-linux-journalctl-and-linux-logging",
+            "title": "journalctl and Linux logging"
+          }
+        ],
+        "artefacts": [
+          {
+            "id": "artefact-shell-history",
+            "title": "Shell history"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-brute-force-and-password-guessing",
+            "title": "Brute force and password guessing"
+          },
+          {
+            "id": "attack-ssh-abuse",
+            "title": "SSH abuse"
+          },
+          {
+            "id": "attack-web-shell",
+            "title": "Web shell"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "docs.kernel.org",
-          "url": "https://docs.kernel.org/"
+          "label": "Linux manual, grep",
+          "url": "https://man7.org/linux/man-pages/man1/grep.1.html"
         },
         {
-          "label": "freedesktop.org",
-          "url": "https://www.freedesktop.org/software/systemd/man/latest/"
+          "label": "Linux manual, find",
+          "url": "https://man7.org/linux/man-pages/man1/find.1.html"
+        },
+        {
+          "label": "Linux manual, awk",
+          "url": "https://man7.org/linux/man-pages/man1/gawk.1.html"
+        },
+        {
+          "label": "Linux manual, sed",
+          "url": "https://man7.org/linux/man-pages/man1/sed.1.html"
+        },
+        {
+          "label": "Linux manual, uniq",
+          "url": "https://man7.org/linux/man-pages/man1/uniq.1.html"
+        },
+        {
+          "label": "Linux manual, sort",
+          "url": "https://man7.org/linux/man-pages/man1/sort.1.html"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1083"
+        ],
+        "paths": [],
+        "implementations": [
+          "grep",
+          "find",
+          "awk",
+          "sed",
+          "uniq",
+          "zgrep"
+        ]
+      },
+      "commonImplementations": [
+        "grep",
+        "find",
+        "awk",
+        "sed",
+        "uniq",
+        "zgrep"
+      ],
+      "stop": [],
+      "inside": {
+        "title": "Which addresses failed to sign in the most?",
+        "lines": [
+          [
+            {
+              "part": 0,
+              "text": "sudo grep \"Failed password\" /var/log/auth.log"
+            },
+            {
+              "text": " \\"
+            }
+          ],
+          [
+            {
+              "text": "  | "
+            },
+            {
+              "part": 1,
+              "text": "grep -oE \"from [0-9.]+\""
+            },
+            {
+              "text": " \\"
+            }
+          ],
+          [
+            {
+              "text": "  | "
+            },
+            {
+              "part": 2,
+              "text": "sort"
+            },
+            {
+              "text": " \\"
+            }
+          ],
+          [
+            {
+              "text": "  | "
+            },
+            {
+              "part": 3,
+              "text": "uniq -c"
+            },
+            {
+              "text": " \\"
+            }
+          ],
+          [
+            {
+              "text": "  | "
+            },
+            {
+              "part": 4,
+              "text": "sort -rn"
+            },
+            {
+              "text": " \\"
+            }
+          ],
+          [
+            {
+              "text": "  | "
+            },
+            {
+              "part": 5,
+              "text": "head"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "Keep the lines that matter",
+            "text": "grep prints only the lines that hold these words. SSH writes them for each wrong password. On Red Hat and Fedora the file is /var/log/secure."
+          },
+          {
+            "name": "Keep only the address",
+            "text": "-o prints the part that matched and drops the rest. The pattern is the word \"from\", then numbers and dots."
+          },
+          {
+            "name": "Put the same ones together",
+            "text": "The next step only compares each line with the one before it."
+          },
+          {
+            "name": "Count them",
+            "text": "Each address is now shown once, with a number in front."
+          },
+          {
+            "name": "Biggest first",
+            "text": "-n sorts by number and -r turns the order round."
+          },
+          {
+            "name": "The first ten",
+            "text": "Most of the time the answer is in the first line or two."
+          }
+        ]
+      },
+      "fieldsTitle": "Which one to use",
+      "fields": [
+        {
+          "name": "grep",
+          "note": "Finds lines that hold a word or a pattern."
+        },
+        {
+          "name": "find",
+          "note": "Finds files by name, age, owner, size or permission."
+        },
+        {
+          "name": "awk",
+          "note": "Picks out columns, and can compare and add them up."
+        },
+        {
+          "name": "sed",
+          "note": "Prints part of a file, or changes text on its way through."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": [
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
     },
     {
       "id": "ref-network-telemetry-packet-capture-and-wireshark",
@@ -26595,57 +28812,272 @@
       "title": "Packet capture and Wireshark",
       "aliases": [],
       "keywords": [
-        "network-telemetry",
-        "network",
-        "packet",
-        "capture",
-        "and",
+        "packet capture and wireshark",
+        "network telemetry",
+        "pcap",
+        "pcapng",
+        "packet capture",
+        "display filter",
+        "sniffing",
+        "sni",
         "wireshark",
-        "Packet capture and Wireshark"
+        "tshark",
+        "tcpdump"
       ],
       "categories": [
         "network",
         "network-telemetry"
       ],
-      "summary": "Packet capture and Wireshark is the point at which network telemetry records different views of the same conversation, so packets, flows and control logs must be correlated; analysts should identify its inputs, decision owner, outputs and evidence.",
-      "significance": "Packet capture and Wireshark is the point at which network telemetry records different views of the same conversation, so packets, flows and control logs must be correlated; analysts should identify its inputs, decision owner, outputs and evidence. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "A packet capture is a full copy of what went over the network, one packet at a time. Wireshark opens it and explains each part. tshark does the same without a window.",
+      "significance": "Logs say what a program chose to write down. A capture shows what was really sent, so it can settle an argument. It is also large, private, and only as good as the place it was taken.",
       "triage": [
-        "Write the expected packet capture and wireshark sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Begin with the list of conversations: who spoke to whom, how much, and for how long.",
+        "Look up the names. A long row of strange ones may be data leaving through DNS.",
+        "Look for a steady beat, such as a small packet to one address every sixty seconds."
       ],
-      "caveats": "Do not infer packet capture and wireshark from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Capturing in the wrong place. A computer on a switch sees its own traffic, and hardly any of its neighbours'.",
+        "Mixing up the two kinds of filter. \"port 443\" chooses what to record, and \"tcp.port == 443\" chooses what to show.",
+        "Sharing a capture without thinking. It can hold passwords and private messages."
+      ],
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "tshark -r capture.pcap -q -z conv,tcp\ntshark -r capture.pcap -Y 'dns.flags.response == 0'"
+          "label": "Who spoke to whom, and how much",
+          "code": "tshark -r capture.pcapng -q -z conv,ip"
+        },
+        {
+          "type": "bash",
+          "label": "Every site name that was asked for",
+          "code": "tshark -r capture.pcapng -Y \"tls.handshake.type == 1\" -T fields \\\n  -e frame.time -e ip.src -e tls.handshake.extensions_server_name"
+        },
+        {
+          "type": "bash",
+          "label": "DNS questions, counted",
+          "code": "tshark -r capture.pcapng -Y \"dns.flags.response == 0\" -T fields -e dns.qry.name | sort | uniq -c | sort -rn | head"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-network-telemetry-zeek",
+        "service-https-tls",
+        "service-dns",
+        "attack-on-path-attack",
+        "attack-c2-beaconing",
+        "attack-dns-tunnelling"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-network-telemetry-zeek",
+            "title": "Zeek"
+          }
+        ],
+        "services": [
+          {
+            "id": "service-https-tls",
+            "title": "HTTPS/TLS"
+          },
+          {
+            "id": "service-dns",
+            "title": "DNS"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-on-path-attack",
+            "title": "On-path attack"
+          },
+          {
+            "id": "attack-c2-beaconing",
+            "title": "C2 beaconing"
+          },
+          {
+            "id": "attack-dns-tunnelling",
+            "title": "DNS tunnelling"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "docs.zeek.org",
-          "url": "https://docs.zeek.org/en/current/"
+          "label": "Wireshark, the tshark command",
+          "url": "https://www.wireshark.org/docs/man-pages/tshark.html"
         },
         {
-          "label": "wireshark.org",
-          "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+          "label": "Wireshark, how display filters work",
+          "url": "https://www.wireshark.org/docs/man-pages/wireshark-filter.html"
+        },
+        {
+          "label": "Wireshark, every DNS field",
+          "url": "https://www.wireshark.org/docs/dfref/d/dns.html"
+        },
+        {
+          "label": "Wireshark, every TLS field",
+          "url": "https://www.wireshark.org/docs/dfref/t/tls.html"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1040"
+        ],
+        "paths": [],
+        "implementations": [
+          "Wireshark",
+          "tshark",
+          "tcpdump"
+        ]
+      },
+      "commonImplementations": [
+        "Wireshark",
+        "tshark",
+        "tcpdump"
+      ],
+      "stop": [
+        "Ask first. Recording other people's traffic needs permission, at work as well.",
+        "Give captures a size limit and an end date, and keep them where few people can open them."
+      ],
+      "inside": {
+        "title": "The start of one web visit, as Wireshark lists it.",
+        "columns": true,
+        "lines": [
+          [
+            {
+              "text": "No.  Time    Source        Destination   Protocol  Info"
+            }
+          ],
+          [
+            {
+              "part": 0,
+              "text": "1    0.0000"
+            },
+            {
+              "text": "  10.0.4.23     10.0.4.2      DNS       "
+            },
+            {
+              "part": 1,
+              "text": "Standard query A files.example"
+            }
+          ],
+          [
+            {
+              "text": "2    0.0211  10.0.4.2      10.0.4.23     DNS       Standard query response A "
+            },
+            {
+              "part": 2,
+              "text": "203.0.113.52"
+            }
+          ],
+          [
+            {
+              "text": "3    0.0223  10.0.4.23     203.0.113.52  TCP       50122 to 443 "
+            },
+            {
+              "part": 3,
+              "text": "[SYN]"
+            }
+          ],
+          [
+            {
+              "text": "4    0.0408  203.0.113.52  10.0.4.23     TCP       443 to 50122 "
+            },
+            {
+              "part": 3,
+              "text": "[SYN, ACK]"
+            }
+          ],
+          [
+            {
+              "text": "5    0.0410  10.0.4.23     203.0.113.52  TCP       50122 to 443 "
+            },
+            {
+              "part": 3,
+              "text": "[ACK]"
+            }
+          ],
+          [
+            {
+              "text": "6    0.0415  10.0.4.23     203.0.113.52  TLS       "
+            },
+            {
+              "part": 4,
+              "text": "Client Hello (SNI=files.example)"
+            }
+          ],
+          [
+            {
+              "text": "7    0.0702  203.0.113.52  10.0.4.23     TLS       "
+            },
+            {
+              "part": 5,
+              "text": "Application Data"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "Order and time",
+            "text": "Each packet has a number, and the seconds since the capture began."
+          },
+          {
+            "name": "A name is looked up",
+            "text": "Ordinary DNS is not hidden, so you can read the name."
+          },
+          {
+            "name": "The answer",
+            "text": "Now you know which address belongs to that name. Look for it in the packets below."
+          },
+          {
+            "name": "Three steps to connect",
+            "text": "SYN, SYN ACK, ACK. If you see only the first, nobody answered."
+          },
+          {
+            "name": "The last thing you can read",
+            "text": "As the hidden part begins, the computer still says which site it wants. Some browsers now hide this too."
+          },
+          {
+            "name": "Hidden from here on",
+            "text": "You can see when it was sent and how much, but not what it says."
+          }
+        ]
+      },
+      "fieldsTitle": "Filters worth knowing",
+      "fields": [
+        {
+          "name": "ip.addr == 203.0.113.52",
+          "note": "Everything to or from one address."
+        },
+        {
+          "name": "dns.flags.response == 0",
+          "note": "DNS questions, without the answers."
+        },
+        {
+          "name": "tls.handshake.type == 1",
+          "note": "The start of each hidden connection, with the site's name."
+        },
+        {
+          "name": "http.request",
+          "note": "Web requests that anybody can read."
+        },
+        {
+          "name": "tcp.flags.syn == 1 && tcp.flags.ack == 0",
+          "note": "Every attempt to connect. Many at once is a scan."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": [
+        {
+          "id": "T1040",
+          "name": "Network Sniffing",
+          "url": "https://attack.mitre.org/techniques/T1040/"
+        }
+      ]
     },
     {
       "id": "ref-network-telemetry-proxy-and-secure-web-gateway-logs",
@@ -26660,59 +29092,257 @@
       "title": "Proxy and secure web gateway logs",
       "aliases": [],
       "keywords": [
-        "network-telemetry",
-        "network",
-        "proxy",
-        "and",
-        "secure",
-        "web",
-        "gateway",
-        "logs",
-        "Proxy and secure web gateway logs"
+        "proxy and secure web gateway logs",
+        "network telemetry",
+        "squid access.log",
+        "secure web gateway",
+        "swg",
+        "web filter log",
+        "connect",
+        "tcp_tunnel",
+        "tcp_denied",
+        "squid"
       ],
       "categories": [
         "network",
         "network-telemetry"
       ],
-      "summary": "Managed policy selects direct access, a PAC result or a secure web gateway before the browser opens the destination.",
-      "significance": "Managed policy selects direct access, a PAC result or a secure web gateway before the browser opens the destination. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "A web proxy fetches pages for everybody else. Each computer asks it, and it asks the website, so its log says who went where. A secure web gateway is the same thing, run as a paid service with a list of bad sites.",
+      "significance": "It is often the one log that ties a person's name to a web address. That is where you find who clicked a link, and who else has been to the same place since.",
       "triage": [
-        "Write the expected proxy and secure web gateway logs sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Find everybody who went to the same address, and not only the person who reported it.",
+        "Look for addresses that are bare numbers, for names first seen today, and for visits at a steady beat.",
+        "Look for computers that never appear. They may be going round the proxy."
       ],
-      "caveats": "Do not infer proxy and secure web gateway logs from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": "Most lines come from programs and not from people: updates, mail, chat and open browser tabs, all calling the same few sites every minute.",
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "tshark -r capture.pcap -q -z conv,tcp\ntshark -r capture.pcap -Y 'dns.flags.response == 0'"
+          "label": "Who went to one site",
+          "code": "grep \"files.example\" /var/log/squid/access.log | awk '{print $3, $8}' | sort | uniq -c | sort -rn"
+        },
+        {
+          "type": "bash",
+          "label": "What was refused, by computer",
+          "code": "awk '$4 ~ /DENIED/ {print $3, $7}' /var/log/squid/access.log | sort | uniq -c | sort -rn | head"
+        },
+        {
+          "type": "bash",
+          "label": "Turn the time into something you can read",
+          "code": "date -u -d @1795144447"
         }
       ],
-      "related": [],
+      "related": [
+        "service-http-proxy",
+        "service-https-tls",
+        "ref-network-telemetry-zeek",
+        "attack-c2-beaconing",
+        "attack-data-exfiltration",
+        "attack-phishing"
+      ],
       "relationships": {
-        "attacks": []
+        "services": [
+          {
+            "id": "service-http-proxy",
+            "title": "HTTP proxy"
+          },
+          {
+            "id": "service-https-tls",
+            "title": "HTTPS/TLS"
+          }
+        ],
+        "learn": [
+          {
+            "id": "ref-network-telemetry-zeek",
+            "title": "Zeek"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-c2-beaconing",
+            "title": "C2 beaconing"
+          },
+          {
+            "id": "attack-data-exfiltration",
+            "title": "Data exfiltration"
+          },
+          {
+            "id": "attack-phishing",
+            "title": "Phishing"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "docs.zeek.org",
-          "url": "https://docs.zeek.org/en/current/"
+          "label": "Squid, its log formats",
+          "url": "https://wiki.squid-cache.org/Features/LogFormat"
         },
         {
-          "label": "wireshark.org",
-          "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+          "label": "Squid, what the codes mean",
+          "url": "https://wiki.squid-cache.org/SquidFaq/SquidLogs"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Squid"
+        ]
+      },
+      "commonImplementations": [
+        "Squid"
+      ],
+      "stop": [
+        "Let computers reach the web only through the proxy, and refuse the rest at the firewall.",
+        "Make people sign in to it, so that the log holds a name and not only an address."
+      ],
+      "inside": {
+        "title": "Two lines from Squid's access.log. Other proxies keep the same facts under other names.",
+        "lines": [
+          [
+            {
+              "part": 0,
+              "text": "1795144447.220"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 1,
+              "text": "184"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 2,
+              "text": "10.0.4.23"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 3,
+              "text": "TCP_TUNNEL/200"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 4,
+              "text": "6120"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 5,
+              "text": "CONNECT files.example:443"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 6,
+              "text": "jo"
+            },
+            {
+              "text": " HIER_DIRECT/203.0.113.52 -"
+            }
+          ],
+          [
+            {
+              "part": 0,
+              "text": "1795144451.018"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 1,
+              "text": "2"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 2,
+              "text": "10.0.4.23"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 3,
+              "text": "TCP_DENIED/403"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 4,
+              "text": "3902"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 5,
+              "text": "GET http://203.0.113.52/update"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 6,
+              "text": "jo"
+            },
+            {
+              "text": " HIER_NONE/- text/html"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "When",
+            "text": "Seconds since 1970, in world time."
+          },
+          {
+            "name": "How long it took",
+            "text": "In thousandths of a second. A tunnel is only written down when it closes, so a long one turns up late."
+          },
+          {
+            "name": "Who asked",
+            "text": "The computer's address. Check who had it at that moment."
+          },
+          {
+            "name": "What happened",
+            "text": "TUNNEL means that a hidden connection was passed through. DENIED means that the proxy refused."
+          },
+          {
+            "name": "How much came back",
+            "text": "In bytes, towards the computer. What the computer sent out is not in this number."
+          },
+          {
+            "name": "What was asked for",
+            "text": "CONNECT shows the site's name and nothing after it. With plain HTTP you see the whole address, as in the second line."
+          },
+          {
+            "name": "Which person",
+            "text": "Only there when people have to sign in to the proxy."
+          }
+        ]
+      },
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": []
     },
     {
       "id": "ref-network-telemetry-zeek",
@@ -26727,54 +29357,230 @@
       "title": "Zeek",
       "aliases": [],
       "keywords": [
-        "network-telemetry",
-        "network",
         "zeek",
-        "Zeek"
+        "network telemetry",
+        "conn.log",
+        "zeek logs",
+        "bro",
+        "conn_state",
+        "network flow",
+        "zeek-cut"
       ],
       "categories": [
         "network",
         "network-telemetry"
       ],
-      "summary": "Zeek is the point at which network telemetry records different views of the same conversation, so packets, flows and control logs must be correlated; analysts should identify its inputs, decision owner, outputs and evidence.",
-      "significance": "Zeek is the point at which network telemetry records different views of the same conversation, so packets, flows and control logs must be correlated; analysts should identify its inputs, decision owner, outputs and evidence. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "Zeek listens to a copy of the network's traffic and writes down what it heard: one line for each connection, each DNS question, each web request and each file. It used to be called Bro.",
+      "significance": "It is much smaller than a full recording, so you can keep months of it. And it sits outside the computers it watches, so an attacker on one of them cannot change what it wrote.",
       "triage": [
-        "Write the expected zeek sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Sort by time and by bytes sent. The longest and the largest connections are the first to explain.",
+        "Take the uid to the other logs to see the name, the certificate or the file.",
+        "Count S0 for each computer. One with hundreds is knocking on doors."
       ],
-      "caveats": "Do not infer zeek from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Thinking that it sees everything. It only hears the part of the network it was connected to.",
+        "Forgetting address sharing. Behind a router, many computers can appear as one.",
+        "Reading a missing log as good news. If Zeek cannot make sense of the traffic, it writes a connection and nothing more."
+      ],
       "examples": [
         {
           "type": "bash",
-          "label": "Read-only starting point",
-          "code": "tshark -r capture.pcap -q -z conv,tcp\ntshark -r capture.pcap -Y 'dns.flags.response == 0'"
+          "label": "The longest connections",
+          "code": "zeek-cut duration id.orig_h id.resp_h id.resp_p service orig_bytes < conn.log | sort -rn | head"
+        },
+        {
+          "type": "bash",
+          "label": "Computers that got no answer the most",
+          "code": "zeek-cut id.orig_h conn_state < conn.log | awk '$2 == \"S0\" {print $1}' | sort | uniq -c | sort -rn | head"
+        },
+        {
+          "type": "bash",
+          "label": "Everything about one connection, when the logs are JSON",
+          "code": "jq -c 'select(.uid == \"CHhAvVGS1DHFjwGM9\")' *.log"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-network-telemetry-packet-capture-and-wireshark",
+        "service-dns",
+        "service-https-tls",
+        "service-smb",
+        "attack-c2-beaconing",
+        "attack-data-exfiltration",
+        "attack-port-scanning-and-service-discovery"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-network-telemetry-packet-capture-and-wireshark",
+            "title": "Packet capture and Wireshark"
+          }
+        ],
+        "services": [
+          {
+            "id": "service-dns",
+            "title": "DNS"
+          },
+          {
+            "id": "service-https-tls",
+            "title": "HTTPS/TLS"
+          },
+          {
+            "id": "service-smb",
+            "title": "SMB"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-c2-beaconing",
+            "title": "C2 beaconing"
+          },
+          {
+            "id": "attack-data-exfiltration",
+            "title": "Data exfiltration"
+          },
+          {
+            "id": "attack-port-scanning-and-service-discovery",
+            "title": "Port scanning and service discovery"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "docs.zeek.org",
-          "url": "https://docs.zeek.org/en/current/"
+          "label": "Zeek, the connection log",
+          "url": "https://docs.zeek.org/en/current/reference/logs/conn.html"
         },
         {
-          "label": "wireshark.org",
-          "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+          "label": "Zeek, every field of the connection log",
+          "url": "https://docs.zeek.org/en/current/scripts/base/protocols/conn/main.zeek.html"
+        },
+        {
+          "label": "Zeek, the list of its logs",
+          "url": "https://docs.zeek.org/en/current/reference/zeekscript/log-files.html"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Zeek"
+        ]
+      },
+      "commonImplementations": [
+        "Zeek"
+      ],
+      "stop": [],
+      "record": {
+        "fields": [
+          {
+            "name": "uid",
+            "value": "CHhAvVGS1DHFjwGM9",
+            "note": "This connection's own number. The same number is in every other log about it."
+          },
+          {
+            "name": "id.orig_h",
+            "value": "10.0.4.23",
+            "note": "The computer that started it."
+          },
+          {
+            "name": "id.resp_h",
+            "value": "198.51.100.80",
+            "odd": "203.0.113.52",
+            "why": "No other computer here talks to it.",
+            "note": "The computer that answered."
+          },
+          {
+            "name": "id.resp_p",
+            "value": "443",
+            "note": "The port that was called."
+          },
+          {
+            "name": "service",
+            "value": "ssl",
+            "odd": "(nothing)",
+            "why": "Port 443 should be speaking TLS, and this is something else.",
+            "note": "What Zeek recognised by listening, whatever the port."
+          },
+          {
+            "name": "duration",
+            "value": "4.2",
+            "odd": "28800.6",
+            "why": "Eight hours. Web visits last seconds.",
+            "note": "How long it lasted, in seconds."
+          },
+          {
+            "name": "orig_bytes",
+            "value": "1840",
+            "odd": "912340221",
+            "why": "About 900 MB went out.",
+            "note": "How much the first computer sent."
+          },
+          {
+            "name": "resp_bytes",
+            "value": "51277",
+            "odd": "20480",
+            "why": "Far less than was sent. A web visit is the other way round.",
+            "note": "How much came back."
+          },
+          {
+            "name": "conn_state",
+            "value": "SF",
+            "odd": "S1",
+            "why": "It had started, and had not finished when the line was written.",
+            "note": "How it ended. SF is a normal start and finish. S0 means that nobody answered."
+          },
+          {
+            "name": "history",
+            "value": "ShADadFf",
+            "odd": "ShADad",
+            "why": "There is no F, so neither side said goodbye.",
+            "note": "What happened, one letter for each kind of packet. Capitals are from the computer that started it."
+          }
+        ],
+        "record": "conn.log",
+        "phrase": "on the Zeek sensor",
+        "then": "A line is only written when Zeek stops following the connection, so a very long one turns up hours late."
+      },
+      "fieldsTitle": "Its other logs",
+      "fields": [
+        {
+          "name": "dns.log",
+          "note": "Every name that was asked for, and the answer."
+        },
+        {
+          "name": "ssl.log",
+          "note": "Every hidden connection, with the site's name when it was given."
+        },
+        {
+          "name": "http.log",
+          "note": "Web requests that were not hidden."
+        },
+        {
+          "name": "files.log",
+          "note": "Files that it saw go past, with their hashes when that is turned on."
+        },
+        {
+          "name": "kerberos.log, ntlm.log",
+          "note": "Windows sign-ins that crossed the network."
+        },
+        {
+          "name": "smb_files.log, smb_mapping.log",
+          "note": "Shared files and folders that were opened."
+        },
+        {
+          "name": "notice.log",
+          "note": "Things that Zeek itself found worth telling you."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": []
     },
     {
       "id": "ref-windows-accesschk-and-accessenum",
@@ -26933,58 +29739,232 @@
       "title": "cmd.exe and batch execution",
       "aliases": [],
       "keywords": [
+        "cmd.exe and batch execution",
         "windows",
-        "endpoint",
-        "cmd",
-        "exe",
-        "and",
-        "batch",
-        "execution",
-        "cmd.exe and batch execution"
+        "command prompt",
+        "batch file",
+        ".bat",
+        ".cmd",
+        "wmiexec output",
+        "autorun",
+        "cmd.exe"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "cmd.exe and batch execution changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time.",
-      "significance": "cmd.exe and batch execution changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "cmd.exe is Windows's old command window. A batch file is a list of its commands in a text file, with a name that ends in .bat or .cmd.",
+      "significance": "Nearly every program can start it, and so can nearly every attacker. The window may close before anybody sees it, but the command line stays in the log if you have asked Windows to keep it.",
       "triage": [
-        "Write the expected cmd.exe and batch execution sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Look at the parent. Word, Excel, a web server or WmiPrvSE.exe has little reason to open a command window.",
+        "Read all of the line, and follow what it joins together: \"&\" runs one command after another, and \">\" writes to a file.",
+        "If it ran a batch file, get the file. The record holds its name and not what is in it."
       ],
-      "caveats": "Do not infer cmd.exe and batch execution from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": "Installers, sign-in scripts and company tools all use it, often many times a day. They come from the same parents with the same commands each time.",
       "examples": [
         {
           "type": "powershell",
-          "label": "Read-only starting point",
-          "code": "Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, CommandLine"
+          "label": "Command windows that are open now",
+          "code": "Get-CimInstance Win32_Process -Filter \"Name='cmd.exe'\" |\n  Select-Object ProcessId, ParentProcessId, CreationDate, CommandLine"
+        },
+        {
+          "type": "kql",
+          "label": "Command windows with an odd parent, in Defender",
+          "code": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName =~ \"cmd.exe\"\n| where InitiatingProcessFileName in~ (\"winword.exe\", \"excel.exe\", \"outlook.exe\", \"w3wp.exe\", \"wmiprvse.exe\")\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, ProcessCommandLine"
+        },
+        {
+          "type": "powershell",
+          "label": "Commands set to run each time cmd opens",
+          "code": "reg query \"HKCU\\Software\\Microsoft\\Command Processor\" /v AutoRun\nreg query \"HKLM\\Software\\Microsoft\\Command Processor\" /v AutoRun"
         }
       ],
-      "related": [],
+      "related": [
+        "evt-4688",
+        "sysmon-1",
+        "ref-windows-powershell-for-defenders",
+        "ref-windows-wmi-and-wmic",
+        "attack-malicious-documents-and-macros",
+        "attack-web-shell",
+        "attack-smb-and-admin-share-lateral-movement"
+      ],
       "relationships": {
-        "attacks": []
+        "events": [
+          {
+            "id": "evt-4688",
+            "title": "4688: A new process has been created"
+          },
+          {
+            "id": "sysmon-1",
+            "title": "Sysmon 1: Process creation"
+          }
+        ],
+        "learn": [
+          {
+            "id": "ref-windows-powershell-for-defenders",
+            "title": "PowerShell for defenders"
+          },
+          {
+            "id": "ref-windows-wmi-and-wmic",
+            "title": "WMI and WMIC"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-malicious-documents-and-macros",
+            "title": "Malicious documents and macros"
+          },
+          {
+            "id": "attack-web-shell",
+            "title": "Web shell"
+          },
+          {
+            "id": "attack-smb-and-admin-share-lateral-movement",
+            "title": "SMB and admin share lateral movement"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/windows/security/"
+          "label": "Microsoft, the cmd command",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd"
         },
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/sysinternals/"
+          "label": "Microsoft, script rules in AppLocker",
+          "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/script-rules-in-applocker"
+        },
+        {
+          "label": "Sigma, a rule for commands sent from another computer",
+          "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_impacket_lateral_movement.yml"
+        },
+        {
+          "label": "MITRE ATT&CK, Windows Command Shell",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1059.003"
+        ],
+        "paths": [
+          "HKCU\\Software\\Microsoft\\Command Processor",
+          "HKLM\\Software\\Microsoft\\Command Processor"
+        ],
+        "implementations": [
+          "cmd.exe"
+        ]
+      },
+      "commonImplementations": [
+        "cmd.exe"
+      ],
+      "stop": [
+        "Have Windows keep the command line in event 4688. Without that setting the record says only that cmd.exe ran.",
+        "Use AppLocker's script rules to say where batch files may run from. They cover .bat and .cmd as well as PowerShell files."
+      ],
+      "inside": {
+        "title": "A command line from Security event 4688, and what started it.",
+        "lines": [
+          [
+            {
+              "text": "Started by  "
+            },
+            {
+              "part": 0,
+              "text": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe"
+            }
+          ],
+          [
+            {
+              "part": 1,
+              "text": "cmd.exe"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 2,
+              "text": "/Q"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 3,
+              "text": "/c"
+            },
+            {
+              "text": " whoami /groups "
+            },
+            {
+              "part": 4,
+              "text": "1> \\\\127.0.0.1\\ADMIN$\\__1795144447.41"
+            },
+            {
+              "text": " "
+            },
+            {
+              "part": 5,
+              "text": "2>&1"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "What started it",
+            "text": "This is the program that carries out WMI requests, and they can come from another computer. Nobody typed this here."
+          },
+          {
+            "name": "The program",
+            "text": "The real one is in C:\\Windows\\System32. Anywhere else, it is a copy."
+          },
+          {
+            "name": "Say nothing",
+            "text": "/Q stops cmd from repeating each command in its output. A person at a keyboard has little use for it."
+          },
+          {
+            "name": "Run and close",
+            "text": "/c runs what follows and then ends. /k would leave the window open."
+          },
+          {
+            "name": "Where the answer goes",
+            "text": "Not to the screen, but to a file in a hidden share of this same computer. Somebody far away can now read it, and then delete it."
+          },
+          {
+            "name": "The errors as well",
+            "text": "This sends the error messages to the same place. Together these parts are how one well-known attack tool, wmiexec, runs commands."
+          }
+        ]
+      },
+      "locationGuide": {
+        "summary": "",
+        "items": [
+          {
+            "label": "AutoRun, for one person",
+            "value": "HKCU\\Software\\Microsoft\\Command Processor",
+            "platform": "Windows",
+            "kind": "registry",
+            "note": "Usually has no AutoRun value at all."
+          },
+          {
+            "label": "AutoRun, for everybody",
+            "value": "HKLM\\Software\\Microsoft\\Command Processor",
+            "platform": "Windows",
+            "kind": "registry",
+            "note": "\"cmd /d\" starts without running it."
+          }
+        ]
+      },
+      "attack": [
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ]
     },
     {
       "id": "ref-windows-etw-event-log-sysmon-and-edr-telemetry",
@@ -27974,59 +30954,290 @@
       "title": "Windows network utilities: ipconfig, netstat, route, arp and nslookup",
       "aliases": [],
       "keywords": [
+        "windows network utilities: ipconfig, netstat, route, arp and nslookup",
         "windows",
-        "endpoint",
-        "network",
-        "utilities",
+        "windows open ports",
+        "network connections on windows",
+        "dns cache",
+        "listening ports on windows",
         "ipconfig",
         "netstat",
-        "route",
         "arp",
-        "Windows network utilities: ipconfig, netstat, route, arp and nslookup"
+        "nslookup",
+        "route print"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Windows network utilities: ipconfig, netstat, route, arp and nslookup has defined messages, peers and state transitions; packet and control-plane evidence should be matched to endpoint intent and the expected network path.",
-      "significance": "Windows network utilities: ipconfig, netstat, route, arp and nslookup has defined messages, peers and state transitions; packet and control-plane evidence should be matched to endpoint intent and the expected network path. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "These five commands come with every Windows computer. Between them they show its addresses, the names it has looked up, and who it is connected to.",
+      "significance": "They are the quickest first look at a computer you suspect. Attackers use the same ones when they arrive, to find out where they are, so several in a row from one account is itself worth a look.",
       "triage": [
-        "Write the expected windows network utilities: ipconfig, netstat, route, arp and nslookup sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Give every outside connection a program, and every program a reason.",
+        "Look for the same program connecting to many computers inside.",
+        "Compare the DNS server in \"ipconfig /all\" with the one it should have. A changed one can send people anywhere."
       ],
-      "caveats": "Do not infer windows network utilities: ipconfig, netstat, route, arp and nslookup from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Leaving out -n. netstat then waits while it looks up a name for each address.",
+        "Taking one quiet look as proof. These show this moment, and Sysmon event 3 keeps the past.",
+        "Trusting nslookup to say what a program sees. It asks the DNS server, while programs also use the hosts file."
+      ],
       "examples": [
         {
           "type": "powershell",
-          "label": "Read-only starting point",
-          "code": "Get-NetIPConfiguration\nGet-NetTCPConnection | Sort-Object State, RemoteAddress"
+          "label": "Open connections, with the program behind each",
+          "code": "Get-NetTCPConnection -State Established |\n  Select-Object LocalPort, RemoteAddress, RemotePort, OwningProcess,\n    @{ n = 'Program'; e = { (Get-Process -Id $_.OwningProcess).Path } }"
+        },
+        {
+          "type": "powershell",
+          "label": "Names it looked up a short while ago",
+          "code": "Get-DnsClientCache | Select-Object Entry, Data, TimeToLive"
+        },
+        {
+          "type": "powershell",
+          "label": "Which program and service one number is",
+          "code": "tasklist /svc /fi \"PID eq 6372\""
         }
       ],
-      "related": [],
+      "related": [
+        "ref-windows-tcpview",
+        "sysmon-3",
+        "sysmon-22",
+        "service-dns",
+        "attack-c2-beaconing",
+        "attack-arp-spoofing",
+        "attack-port-scanning-and-service-discovery"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-windows-tcpview",
+            "title": "TCPView"
+          }
+        ],
+        "events": [
+          {
+            "id": "sysmon-3",
+            "title": "Sysmon 3: Network connection"
+          },
+          {
+            "id": "sysmon-22",
+            "title": "Sysmon 22: DNS query"
+          }
+        ],
+        "services": [
+          {
+            "id": "service-dns",
+            "title": "DNS"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-c2-beaconing",
+            "title": "C2 beaconing"
+          },
+          {
+            "id": "attack-arp-spoofing",
+            "title": "ARP spoofing"
+          },
+          {
+            "id": "attack-port-scanning-and-service-discovery",
+            "title": "Port scanning and service discovery"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/windows/security/"
+          "label": "Microsoft, netstat",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat"
         },
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/sysinternals/"
+          "label": "Microsoft, ipconfig",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+        },
+        {
+          "label": "Microsoft, arp",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp"
+        },
+        {
+          "label": "Microsoft, route",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/route_ws2008"
+        },
+        {
+          "label": "Microsoft, nslookup",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1016",
+          "T1049"
+        ],
+        "paths": [],
+        "implementations": [
+          "ipconfig",
+          "netstat",
+          "arp",
+          "nslookup",
+          "route print"
+        ]
+      },
+      "commonImplementations": [
+        "ipconfig",
+        "netstat",
+        "arp",
+        "nslookup",
+        "route print"
+      ],
+      "stop": [],
+      "inside": {
+        "title": "Part of the output of \"netstat -ano\".",
+        "columns": true,
+        "lines": [
+          [
+            {
+              "text": "Proto  Local Address    Foreign Address   State        PID"
+            }
+          ],
+          [
+            {
+              "text": "TCP    "
+            },
+            {
+              "part": 0,
+              "text": "0.0.0.0:445"
+            },
+            {
+              "text": "      0.0.0.0:0         "
+            },
+            {
+              "part": 1,
+              "text": "LISTENING"
+            },
+            {
+              "text": "    "
+            },
+            {
+              "part": 2,
+              "text": "4"
+            }
+          ],
+          [
+            {
+              "text": "TCP    10.0.4.23:50122  "
+            },
+            {
+              "part": 3,
+              "text": "203.0.113.52:443"
+            },
+            {
+              "text": "  ESTABLISHED  "
+            },
+            {
+              "part": 4,
+              "text": "6372"
+            }
+          ],
+          [
+            {
+              "text": "TCP    10.0.4.23:50131  10.0.4.10:445     "
+            },
+            {
+              "part": 5,
+              "text": "SYN_SENT"
+            },
+            {
+              "text": "     6372"
+            }
+          ],
+          [
+            {
+              "text": "TCP    10.0.4.23:50132  10.0.4.11:445     "
+            },
+            {
+              "part": 5,
+              "text": "SYN_SENT"
+            },
+            {
+              "text": "     6372"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "This computer's side",
+            "text": "Its address and port. 0.0.0.0 means all of its addresses."
+          },
+          {
+            "name": "Ready to answer",
+            "text": "A program here is waiting for others to connect. 445 is file sharing."
+          },
+          {
+            "name": "Windows itself",
+            "text": "Process 4 is always the Windows system, and file sharing belongs to it."
+          },
+          {
+            "name": "The other side",
+            "text": "Who this computer is connected to. This is the address to look up."
+          },
+          {
+            "name": "The owner",
+            "text": "Only a number. \"tasklist /svc\" or the next command below turns it into a name."
+          },
+          {
+            "name": "No answer yet",
+            "text": "It has knocked and is waiting. One program knocking on the same port of one computer after another is looking for a way in."
+          }
+        ]
+      },
+      "fieldsTitle": "Which command to use",
+      "fields": [
+        {
+          "name": "netstat -ano",
+          "note": "Open connections and waiting ports, with the owner's number."
+        },
+        {
+          "name": "ipconfig /all",
+          "note": "Addresses, and which DNS server it asks."
+        },
+        {
+          "name": "ipconfig /displaydns",
+          "note": "Names that it looked up a short while ago."
+        },
+        {
+          "name": "arp -a",
+          "note": "Computers it has spoken to on its own network."
+        },
+        {
+          "name": "route print",
+          "note": "Where traffic goes, and any routes that were added for good."
+        },
+        {
+          "name": "nslookup",
+          "note": "Asks a DNS server about one name."
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": [
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "url": "https://attack.mitre.org/techniques/T1016/"
+        },
+        {
+          "id": "T1049",
+          "name": "System Network Connections Discovery",
+          "url": "https://attack.mitre.org/techniques/T1049/"
+        }
+      ]
     },
     {
       "id": "ref-windows-windows-triage-utilities-tasklist-sc-wevtutil-reg-and-schtasks",
@@ -28041,59 +31252,288 @@
       "title": "Windows triage utilities: tasklist, sc, wevtutil, reg and schtasks",
       "aliases": [],
       "keywords": [
+        "windows triage utilities: tasklist, sc, wevtutil, reg and schtasks",
         "windows",
-        "endpoint",
-        "triage",
-        "utilities",
+        "schtasks query",
+        "windows built-in commands",
+        "list services",
+        "list scheduled tasks",
+        "query event log from the command line",
         "tasklist",
         "wevtutil",
-        "reg",
-        "and",
-        "Windows triage utilities: tasklist, sc, wevtutil, reg and schtasks"
+        "reg query",
+        "sc query"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Windows triage utilities: tasklist, sc, wevtutil, reg and schtasks changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time.",
-      "significance": "Windows triage utilities: tasklist, sc, wevtutil, reg and schtasks changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "Five commands that come with Windows and answer five questions: what is running, which services there are, what runs on a timetable, what the registry says and what the logs say.",
+      "significance": "You can use them on a computer where you may not install anything, over a slow connection, and even in a recovery window. None of them changes anything as long as you only ask.",
       "triage": [
-        "Write the expected windows triage utilities: tasklist, sc, wevtutil, reg and schtasks sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Read the path of each service and task before its name.",
+        "Look for programs in a person's folder, in Temp, in ProgramData or in Users\\Public.",
+        "Match the time. Event 7045 says when a service was added, and 4698 does the same for a task."
       ],
-      "caveats": "Do not infer windows triage utilities: tasklist, sc, wevtutil, reg and schtasks from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": [
+        "Typing \"sc\" in PowerShell. In Windows PowerShell that is short for Set-Content, which writes a file. Type \"sc.exe\".",
+        "Leaving out the space in \"state= all\". sc needs one after the equals sign.",
+        "Mixing up \"wevtutil qe\" and \"wevtutil cl\". The first reads a log, and the second empties it."
+      ],
       "examples": [
         {
           "type": "powershell",
-          "label": "Read-only starting point",
-          "code": "Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, CommandLine"
+          "label": "Every scheduled task, with all of its details",
+          "code": "schtasks /query /fo LIST /v"
+        },
+        {
+          "type": "powershell",
+          "label": "Programs that start when anybody signs in",
+          "code": "reg query \"HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\""
+        },
+        {
+          "type": "powershell",
+          "label": "The last five services that were added",
+          "code": "wevtutil qe System /q:\"*[System[(EventID=7045)]]\" /c:5 /rd:true /f:text"
+        },
+        {
+          "type": "powershell",
+          "label": "Every service, running or not",
+          "code": "sc.exe query state= all"
         }
       ],
-      "related": [],
+      "related": [
+        "evt-7045",
+        "evt-4698",
+        "evt-1102",
+        "ref-windows-autoruns-and-autorunsc",
+        "attack-windows-service-execution",
+        "attack-scheduled-task-persistence",
+        "attack-registry-run-key-persistence"
+      ],
       "relationships": {
-        "attacks": []
+        "events": [
+          {
+            "id": "evt-7045",
+            "title": "7045: A new service was installed"
+          },
+          {
+            "id": "evt-4698",
+            "title": "4698: A scheduled task was created"
+          },
+          {
+            "id": "evt-1102",
+            "title": "1102: The audit log was cleared"
+          }
+        ],
+        "learn": [
+          {
+            "id": "ref-windows-autoruns-and-autorunsc",
+            "title": "Autoruns and Autorunsc"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-windows-service-execution",
+            "title": "Windows service execution"
+          },
+          {
+            "id": "attack-scheduled-task-persistence",
+            "title": "Scheduled task persistence"
+          },
+          {
+            "id": "attack-registry-run-key-persistence",
+            "title": "Registry Run key persistence"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/windows/security/"
+          "label": "Microsoft, tasklist",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist"
         },
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/sysinternals/"
+          "label": "Microsoft, sc query",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-query"
+        },
+        {
+          "label": "Microsoft, sc config",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-config"
+        },
+        {
+          "label": "Microsoft, sc create",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create"
+        },
+        {
+          "label": "Microsoft, schtasks query",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-query"
+        },
+        {
+          "label": "Microsoft, reg query",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-query"
+        },
+        {
+          "label": "Microsoft, wevtutil",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1007",
+          "T1057",
+          "T1012"
+        ],
+        "paths": [],
+        "implementations": [
+          "tasklist",
+          "wevtutil",
+          "reg query",
+          "sc query"
+        ]
+      },
+      "commonImplementations": [
+        "tasklist",
+        "wevtutil",
+        "reg query",
+        "sc query"
+      ],
+      "stop": [],
+      "inside": {
+        "title": "The output of \"sc.exe qc WinUpdSvc\", which shows how one service is set up.",
+        "columns": true,
+        "lines": [
+          [
+            {
+              "text": "[SC] QueryServiceConfig SUCCESS"
+            }
+          ],
+          [
+            {
+              "text": "SERVICE_NAME: "
+            },
+            {
+              "part": 0,
+              "text": "WinUpdSvc"
+            }
+          ],
+          [
+            {
+              "text": "        TYPE               : 10  WIN32_OWN_PROCESS"
+            }
+          ],
+          [
+            {
+              "text": "        START_TYPE         : "
+            },
+            {
+              "part": 1,
+              "text": "2   AUTO_START"
+            }
+          ],
+          [
+            {
+              "text": "        BINARY_PATH_NAME   : "
+            },
+            {
+              "part": 2,
+              "text": "C:\\Users\\Public\\svcupd.exe"
+            }
+          ],
+          [
+            {
+              "text": "        DISPLAY_NAME       : "
+            },
+            {
+              "part": 3,
+              "text": "Windows Update Helper"
+            }
+          ],
+          [
+            {
+              "text": "        SERVICE_START_NAME : "
+            },
+            {
+              "part": 4,
+              "text": "LocalSystem"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "Its short name",
+            "text": "The name that Windows uses. The real update service is called wuauserv."
+          },
+          {
+            "name": "When it starts",
+            "text": "2 is every time the computer turns on. 3 is when somebody asks, and 4 is never."
+          },
+          {
+            "name": "What it runs",
+            "text": "The line that matters most. Windows's own services are in C:\\Windows, and anybody can write to C:\\Users\\Public."
+          },
+          {
+            "name": "The name people see",
+            "text": "Free text, so it can say anything. This one is meant to look like Microsoft's."
+          },
+          {
+            "name": "Whose power it has",
+            "text": "LocalSystem may do almost anything on this computer."
+          }
+        ]
+      },
+      "fieldsTitle": "Which command answers which question",
+      "fields": [
+        {
+          "name": "tasklist /svc",
+          "note": "What is running, and which services are inside each program?"
+        },
+        {
+          "name": "sc.exe query",
+          "note": "Which services are running?"
+        },
+        {
+          "name": "sc.exe qc",
+          "note": "How is this one service set up?"
+        },
+        {
+          "name": "schtasks /query",
+          "note": "What runs on a timetable, and as whom?"
+        },
+        {
+          "name": "reg query",
+          "note": "What does this part of the registry say?"
+        },
+        {
+          "name": "wevtutil qe",
+          "note": "What does this log say?"
+        }
+      ],
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": [
+        {
+          "id": "T1007",
+          "name": "System Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1007/"
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "url": "https://attack.mitre.org/techniques/T1057/"
+        },
+        {
+          "id": "T1012",
+          "name": "Query Registry",
+          "url": "https://attack.mitre.org/techniques/T1012/"
+        }
+      ]
     },
     {
       "id": "ref-windows-wmi-and-wmic",
@@ -28108,56 +31548,243 @@
       "title": "WMI and WMIC",
       "aliases": [],
       "keywords": [
+        "wmi and wmic",
         "windows",
-        "endpoint",
-        "wmi",
-        "and",
+        "windows management instrumentation",
+        "get-ciminstance",
+        "wmiprvse",
+        "win32_process",
+        "wmiexec",
         "wmic",
-        "WMI and WMIC"
+        "wmi"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "WMI and WMIC changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time.",
-      "significance": "WMI and WMIC changes execution state under a specific identity and parent context, leaving process, service, file, configuration and network artefacts that should agree in time. This tells an analyst where to pivot, which owner can explain the activity and what evidence can distinguish misuse from failure.",
+      "summary": "WMI lets a program ask Windows about itself, or tell it to do something. WMIC was its old command. Microsoft has now taken WMIC out of Windows 11 24H2 and later, but WMI itself is still there, and PowerShell's Get-CimInstance asks the same questions.",
+      "significance": "It also works from one computer to another. That makes it a quiet way to run a program somewhere else, with nothing to install first.",
       "triage": [
-        "Write the expected wmi and wmic sequence, trust boundary and accountable owner.",
-        "Record UTC time, asset, identity, observed state and the closest authoritative evidence.",
-        "Compare that evidence with an independent endpoint, service, identity or network source.",
-        "Test configuration, availability and planned change before escalating the hostile explanation.",
-        "Document scope, impact, confidence, collection gaps and the least disruptive safe next action."
+        "Look for programs whose parent is WmiPrvSE.exe, above all cmd.exe and PowerShell.",
+        "Find the network sign-in (event 4624, type 3) just before it. That gives you the account, and the computer it came from.",
+        "Look at WMI's own subscriptions too. An attacker can leave one behind that starts a program later."
       ],
-      "caveats": "Do not infer wmi and wmic from one event or tool result. Confirm time synchronisation, collection coverage, the asset's role and the difference between configured, attempted and effective state.",
+      "caveats": "Company tools use WMI all day to list programs, disks and updates. They mostly ask questions, and they come from the same few servers.",
       "examples": [
         {
           "type": "powershell",
-          "label": "Read-only starting point",
-          "code": "Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, CommandLine"
+          "label": "Who started a program",
+          "code": "Get-CimInstance Win32_Process -Filter \"ProcessId=3920\" |\n  Select-Object Name, ProcessId, CreationDate, CommandLine"
+        },
+        {
+          "type": "powershell",
+          "label": "What WMI has been told to run by itself",
+          "code": "Get-CimInstance -Namespace root/subscription -ClassName __EventConsumer\nGet-CimInstance -Namespace root/subscription -ClassName __FilterToConsumerBinding"
+        },
+        {
+          "type": "kql",
+          "label": "Programs started through WMI, in Defender",
+          "code": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where InitiatingProcessFileName =~ \"wmiprvse.exe\"\n| summarize Times = count(), Computers = dcount(DeviceName) by FileName, ProcessCommandLine\n| order by Computers asc"
         }
       ],
-      "related": [],
+      "related": [
+        "ref-windows-cmd-exe-and-batch-execution",
+        "sysmon-1",
+        "sysmon-19",
+        "evt-4688",
+        "service-rpc-dcom-endpoint-mapper",
+        "service-winrm-wsman",
+        "attack-wmi-event-subscription-persistence"
+      ],
       "relationships": {
-        "attacks": []
+        "learn": [
+          {
+            "id": "ref-windows-cmd-exe-and-batch-execution",
+            "title": "cmd.exe and batch execution"
+          }
+        ],
+        "events": [
+          {
+            "id": "sysmon-1",
+            "title": "Sysmon 1: Process creation"
+          },
+          {
+            "id": "sysmon-19",
+            "title": "Sysmon 19 / 20 / 21: WMI event monitoring"
+          },
+          {
+            "id": "evt-4688",
+            "title": "4688: A new process has been created"
+          }
+        ],
+        "services": [
+          {
+            "id": "service-rpc-dcom-endpoint-mapper",
+            "title": "RPC/DCOM Endpoint Mapper"
+          },
+          {
+            "id": "service-winrm-wsman",
+            "title": "WinRM/WS-Man"
+          }
+        ],
+        "attacks": [
+          {
+            "id": "attack-wmi-event-subscription-persistence",
+            "title": "WMI event subscription persistence"
+          }
+        ]
       },
       "sources": [
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/windows/security/"
+          "label": "Microsoft, about WMI",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/wmisdk/about-wmi"
         },
         {
-          "label": "Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/sysinternals/"
+          "label": "Microsoft, WMIC and its removal",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic"
+        },
+        {
+          "label": "Microsoft, what Win32_Process holds",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process"
+        },
+        {
+          "label": "Microsoft, Get-CimInstance",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/cimcmdlets/get-ciminstance"
+        },
+        {
+          "label": "Microsoft, attack surface reduction rules",
+          "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference"
+        },
+        {
+          "label": "MITRE ATT&CK, Windows Management Instrumentation",
+          "url": "https://attack.mitre.org/techniques/T1047/"
         }
       ],
-      "lastReviewed": "2026-07-14",
+      "lastReviewed": "2026-12-27",
       "shard": "operational",
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      }
+        "filenames": [],
+        "attackIds": [
+          "T1047"
+        ],
+        "paths": [],
+        "implementations": [
+          "WMIC",
+          "WMI"
+        ]
+      },
+      "commonImplementations": [
+        "WMIC",
+        "WMI"
+      ],
+      "stop": [
+        "Block ports 135, 5985 and 5986 between ordinary computers. Only your management servers need them.",
+        "Turn on Microsoft's rule that stops programs started by PsExec and WMI, after trying it in audit mode. Configuration Manager depends on WMI, so do not use it there."
+      ],
+      "inside": {
+        "title": "One program, from \"Get-CimInstance Win32_Process\". Most lines are left out.",
+        "columns": true,
+        "lines": [
+          [
+            {
+              "text": "Name            : "
+            },
+            {
+              "part": 0,
+              "text": "cmd.exe"
+            }
+          ],
+          [
+            {
+              "text": "ProcessId       : 7184"
+            }
+          ],
+          [
+            {
+              "text": "ParentProcessId : "
+            },
+            {
+              "part": 1,
+              "text": "3920"
+            }
+          ],
+          [
+            {
+              "text": "CreationDate    : "
+            },
+            {
+              "part": 2,
+              "text": "20/11/2026 03:16:40"
+            }
+          ],
+          [
+            {
+              "text": "ExecutablePath  : "
+            },
+            {
+              "part": 3,
+              "text": "C:\\Windows\\System32\\cmd.exe"
+            }
+          ],
+          [
+            {
+              "text": "CommandLine     : "
+            },
+            {
+              "part": 4,
+              "text": "cmd.exe /c C:\\Users\\Public\\u.bat"
+            }
+          ],
+          [
+            {
+              "text": "PSComputerName  : "
+            },
+            {
+              "part": 5,
+              "text": "FS02"
+            }
+          ]
+        ],
+        "parts": [
+          {
+            "name": "The program",
+            "text": "Only its file name, which anybody can copy."
+          },
+          {
+            "name": "What started it",
+            "text": "A number. Ask for that one too: if it is WmiPrvSE.exe, a WMI request started this program."
+          },
+          {
+            "name": "When",
+            "text": "Compare it with the sign-ins to this computer at the same moment."
+          },
+          {
+            "name": "Where it really is",
+            "text": "The full path. An empty one often means that you are not running as an administrator."
+          },
+          {
+            "name": "What it was told to do",
+            "text": "Often the most useful line. Here it runs a batch file from a folder that everybody can write to."
+          },
+          {
+            "name": "Which computer answered",
+            "text": "Only there when you ask another computer. You can ask a hundred at once."
+          }
+        ]
+      },
+      "locationGuide": {
+        "summary": "",
+        "items": []
+      },
+      "attack": [
+        {
+          "id": "T1047",
+          "name": "Windows Management Instrumentation",
+          "url": "https://attack.mitre.org/techniques/T1047/"
+        }
+      ]
     }
   ]
 }
