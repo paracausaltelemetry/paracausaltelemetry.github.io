@@ -325,7 +325,8 @@ def check_sizes(browser: Browser) -> None:
     page = open_page(browser, "/bitboard/#number=443")
     for width in (320, 390, 520, 640, 700, 799, 801, 890, 1000, 1112, 1183, 1185, 1366, 1920):
         page.set_viewport_size({"width": width, "height": 900})
-        tight = page.locator(".bb-bases .bb-cell").evaluate_all("(all) => all.filter((c) => c.firstChild.scrollWidth > c.clientWidth || c.firstChild.getBoundingClientRect().width > c.clientWidth).map((c) => c.firstChild.textContent)")
+        # A pixel to spare, as text is a little wider on some systems than on others.
+        tight = page.locator(".bb-bases .bb-cell").evaluate_all("(all) => all.filter((c) => c.firstChild.getBoundingClientRect().width > c.clientWidth - 1).map((c) => `${c.firstChild.textContent}: ${c.firstChild.getBoundingClientRect().width.toFixed(1)} in ${c.clientWidth}`)")
         assert not tight, (width, tight)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
     finish(page, "widths")

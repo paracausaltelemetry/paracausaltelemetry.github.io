@@ -207,8 +207,8 @@ def check_controls(browser: Browser) -> None:
     assert fast[:16] != live[:16], (live, fast)
     page.locator("[data-rate='1']").click()
     page.wait_for_timeout(2200)
-    now = page.evaluate("new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })")
-    assert now in clock.inner_text(), (now, clock.inner_text())
+    # The clock is redrawn once a second, so give it time to catch up at the turn of a minute.
+    page.wait_for_function("() => document.querySelector('#sd-clock').innerText.includes(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))", timeout=5000)
     # The globe turns with the arrow keys and by dragging, and the page still scrolls over it.
     canvas = page.locator("#sd-canvas")
     before = page.evaluate(PICTURE)["print"]

@@ -5,7 +5,7 @@
 import { initCommandPalette } from "../js/command-palette.js?v=search12";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import * as m from "./model.js?v=bb2";
+import * as m from "./model.js?v=bb3";
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...inside) => {
