@@ -133,7 +133,7 @@ def check_launcher(browser: Browser) -> None:
     assert boards.evaluate_all("all => all.map((b) => [document.getElementById(b.getAttribute('aria-labelledby')).textContent, ...[...b.querySelectorAll('h4')].map((h) => h.textContent)])") == [
         ["Games and activities", "Breakpoint", "Ports bingo", "Operation Heatmap", "Outbreaks"],
         ["Utilities", "Internet weather", "Space desk", "Watchfloor", "Observer", "Bitboard"],
-        ["How it works", "Packets"],
+        ["How it works", "Packets", "Certificates", "Quantum"],
     ]
     assert page.locator(".launch-tracks .launch-track").all_text_contents() == ["Python", "Warm-ups", "Bash", "Bug hunts", "PowerShell", "Investigations"]
     resume = page.locator("#launch-resume")

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum: how a qubit works, and what it would break | Paracausal Telemetry</title>
+    <meta name="description" content="The basics of quantum computing, drawn. Turn a qubit, link two, catch somebody listening, break a small RSA key the way Shor would, and see what to change and by when." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://paracausaltelemetry.com/quantum/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="Quantum: how a qubit works, and what it would break" />
+    <meta property="og:description" content="The basics of quantum computing, drawn. Turn a qubit, link two, catch somebody listening, break a small RSA key the way Shor would, and see what to change and by when." />
+    <meta property="og:url" content="https://paracausaltelemetry.com/quantum/" />
+    <meta property="og:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
+    <link rel="stylesheet" href="/quantum/quantum.css?v=qt1" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Quantum","description":"The basics of quantum computing, drawn. Turn a qubit, link two, catch somebody listening, break a small RSA key the way Shor would, and see what to change and by when.","url":"https://paracausaltelemetry.com/quantum/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a"}</script>
+  </head>
+  <body>
+    <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
+    <a class="skip-to-content" href="#quantum">Skip to the qubits</a>
+    <div class="page-shell">
+      <header class="site-header" data-site-header><a class="brand" href="/" aria-label="Back to home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="19" class="brand-radar-ring"></circle><circle cx="24" cy="24" r="11.5" class="brand-radar-ring brand-radar-ring-inner"></circle><path d="M24 5V43M5 24H43" class="brand-radar-grid"></path><g class="brand-radar-sweep"><rect class="brand-radar-trail" x="28" y="18.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="30.5" y="15.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="33" y="13.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="35.5" y="10.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="35.5" y="13.2" width="1.8" height="1.8" opacity="0.31"></rect><rect class="brand-radar-trail" x="33" y="15.7" width="1.8" height="1.8" opacity="0.21"></rect><rect class="brand-radar-trail" x="30.5" y="18.2" width="1.8" height="1.8" opacity="0.24"></rect><rect class="brand-radar-trail" x="38" y="13.2" width="1.8" height="1.8" opacity="0.33"></rect><rect class="brand-radar-trail" x="35.5" y="15.7" width="1.8" height="1.8" opacity="0.36"></rect><rect class="brand-radar-trail" x="33" y="18.2" width="1.8" height="1.8" opacity="0.22"></rect><rect class="brand-radar-trail" x="38" y="15.7" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="35.5" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="30.5" y="20.7" width="1.8" height="1.8" opacity="0.14"></rect><rect class="brand-radar-trail" x="38" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><path class="brand-radar-beam" d="M24 24L36.2 9.4"></path></g><circle cx="24" cy="24" r="2.6" class="brand-radar-core"></circle><circle cx="39" cy="20.5" r="2.8" class="brand-radar-blip"></circle></svg></span><span class="brand-copy"><strong id="brand-name">Paracausal Telemetry</strong><small id="brand-role">Quantum</small></span></a><a class="site-menu-toggle" href="#site-menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg></a><div class="header-actions" id="site-menu" data-site-menu><nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/talks/">Talks</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+      <main class="qt-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Quantum</span></nav>
+        <div class="qt" id="quantum">
+          <header class="qt-intro">
+            <h1>Quantum<span class="signal-stop">.</span></h1>
+            <p>What a qubit is, what two of them can do together, and what a large enough machine would break.</p>
+          </header>
+          <nav class="qt-tabs" aria-label="Quantum"><a href="/quantum/#one" data-go="one">One qubit</a><a href="/quantum/#two" data-go="two">Two qubits</a><a href="/quantum/#share" data-go="share">Share a key</a><a href="/quantum/#break" data-go="break">Break a key</a><a href="/quantum/#change" data-go="change">What changes</a></nav>
+          <noscript><p class="qt-note">The drawings need JavaScript. The table below does not.</p></noscript>
+          <section class="qt-view" data-view="one" aria-labelledby="qt-title-one" hidden>
+            <h2 class="visually-hidden" id="qt-title-one">One qubit</h2>
+            <div class="qt-tries" data-part="tries" role="group" aria-label="Things to try"><button type="button" value="sure" aria-pressed="false">Certain</button><button type="button" value="half" aria-pressed="false">Half and half</button><button type="button" value="twice" aria-pressed="false">Half and half, twice</button><button type="button" value="peek" aria-pressed="false">Look in between</button><button type="button" value="sign" aria-pressed="false">A hidden sign</button></div>
+            <div class="qt-bench">
+              <div class="qt-picture">
+                <div class="qt-dial" data-part="dial"></div>
+                <p class="qt-turn"><label for="qt-turn">Drag the arrow, or turn it here</label><input id="qt-turn" data-part="turn" type="range" min="0" max="359" step="1" value="0" /></p>
+                <p class="qt-small-print">The area of each square is the chance of that answer. The two always add up to 100%. A dashed edge means a minus sign.<span data-part="mirror" hidden> The dashed line is a mirror: every step is one, so doing it twice undoes it.</span></p>
+              </div>
+              <div class="qt-hands">
+                <p class="qt-words" data-part="words" aria-live="polite">Now it points between the two. Each square is as big as the chance of seeing that answer. It is not secretly a 0 or a 1: the next one to try shows why.</p>
+                <h3>What has been done to it</h3>
+                <ol class="qt-trail" data-part="trail"></ol>
+                <div class="qt-gates" data-part="gates" role="group" aria-label="Add a step"><button type="button" value="h1"><b aria-hidden="true">H</b>Half and half</button><button type="button" value="x1"><b aria-hidden="true">X</b>Swap 0 and 1</button><button type="button" value="z1"><b aria-hidden="true">Z</b>Flip the sign of 1</button><button type="button" value="look1"><b aria-hidden="true">?</b>Look at it</button></div>
+                <p class="qt-tidy"><button type="button" class="qt-link" data-part="undo">Undo</button><button type="button" class="qt-link" data-part="clear">Start again</button></p>
+                <h3>All of that, done 1,000 times <button type="button" class="qt-link" data-part="again">Run it again</button></h3>
+                <ul class="qt-counts" data-part="counts"></ul>
+                <p class="qt-small-print">How often each answer came up. The mark is where it should be.</p>
+              </div>
+            </div>
+          </section>
+          <section class="qt-view" data-view="two" aria-labelledby="qt-title-two" hidden>
+            <h2 class="visually-hidden" id="qt-title-two">Two qubits</h2>
+            <div class="qt-tries" data-part="tries" role="group" aria-label="Things to try"><button type="button" value="coins" aria-pressed="false">Two separate ones</button><button type="button" value="linked" aria-pressed="false">Linked</button><button type="button" value="look" aria-pressed="false">Look at one of them</button><button type="button" value="apart" aria-pressed="false">Linked, and opposite</button><button type="button" value="undone" aria-pressed="false">Linked, and undone</button></div>
+            <div class="qt-bench">
+              <div class="qt-picture">
+                <div class="qt-arrows" data-part="arrows"></div>
+                <div class="qt-four" data-part="four"></div>
+                <p class="qt-small-print">Each square is one of the four answers, and its area is the chance of it. A dashed edge means a minus sign.</p>
+              </div>
+              <div class="qt-hands">
+                <p class="qt-words" data-part="words" aria-live="polite">Now only 00 and 11 are left. Neither of them has an arrow of its own any more: what each will show is not settled, only that they will agree. This is entanglement.</p>
+                <h3>What has been done to them</h3>
+                <ol class="qt-trail" data-part="trail"></ol>
+                <div class="qt-gates" data-part="gates" role="group" aria-label="Add a step"><button type="button" value="h1"><b aria-hidden="true">H</b>The first, half and half</button><button type="button" value="h2"><b aria-hidden="true">H</b>The second, half and half</button><button type="button" value="cx"><b aria-hidden="true">Link</b>Swap the second if the first is 1</button><button type="button" value="x2"><b aria-hidden="true">X</b>Swap the second</button><button type="button" value="look1"><b aria-hidden="true">?</b>Look at the first</button><button type="button" value="look2"><b aria-hidden="true">?</b>Look at the second</button></div>
+                <p class="qt-tidy"><button type="button" class="qt-link" data-part="undo">Undo</button><button type="button" class="qt-link" data-part="clear">Start again</button></p>
+                <h3>All of that, done 1,000 times <button type="button" class="qt-link" data-part="again">Run it again</button></h3>
+                <ul class="qt-counts" data-part="counts"></ul>
+                <p class="qt-small-print">How often each answer came up. The mark is where it should be.</p>
+              </div>
+            </div>
+          </section>
+          <section class="qt-view" data-view="share" aria-labelledby="qt-title-share" hidden>
+            <h2 class="visually-hidden" id="qt-title-share">Share a key</h2>
+            <div class="qt-asks"><button type="button" class="qt-switch" data-part="listen" aria-pressed="false">Somebody is listening</button><button type="button" class="qt-button" data-part="some">Send a few more</button><button type="button" class="qt-button" data-part="lots">Send 1,000</button></div>
+            <div class="qt-table-photons" data-part="table"></div>
+            <p class="qt-words qt-follow" data-part="words" aria-live="polite">Each photon is sent through one of two filters, picked by chance.</p>
+            <div class="qt-lower">
+              <div><div class="qt-verdict" data-part="verdict"><h3 data-part="title">Nothing kept yet</h3><p data-part="says"></p></div><div class="qt-meter" data-part="meter" aria-hidden="true"><i></i><span>None wrong</span><span>One in four</span><span>Half</span></div></div>
+              <div><h3>The key so far <small data-part="count"></small></h3><p class="qt-bits"><span>Yours</span><code data-part="mine"></code></p><p class="qt-bits"><span>Theirs</span><code data-part="yours"></code></p></div>
+            </div>
+            <div class="qt-notes">
+              <div><h3>Why a listener shows</h3><p>A filter asks a photon one question. Ask the question it was made for and the answer is certain. Ask the other one and it answers by chance, and forgets what it was. A listener has to guess which to ask, and is wrong half the time. Compare just 20 of the kept ones aloud, and you catch them <span data-part="caught">more than 99%</span> of the time.</p></div>
+              <div><h3>Should you use it?</h3><p>Probably not. It needs its own hardware and a line that carries single photons, and it cannot tell you who is at the other end. The UK's National Cyber Security Centre does not support it for government or the military, and tells others not to rely on it alone. New kinds of ordinary cryptography do the job instead: see <a href="/quantum/#change" data-go="change">what changes</a>.</p></div>
+            </div>
+          </section>
+          <section class="qt-view" data-view="break" aria-labelledby="qt-title-break" hidden>
+            <h2 class="visually-hidden" id="qt-title-break">Break a key</h2>
+            <div class="qt-asks">
+              <div class="qt-field"><label for="qt-n">The public key</label><select id="qt-n" data-part="n"><option value="15">15</option><option value="21">21</option><option value="33">33</option><option value="35">35</option><option value="55">55</option></select></div>
+              <div class="qt-field"><label for="qt-a">Multiply by</label><select id="qt-a" data-part="a"><option value="2">2</option></select></div>
+            </div>
+            <p class="qt-words qt-follow">An RSA key is safe because it is two secret primes multiplied together, and nobody can easily find which two. But there is a pattern hidden in it, and a quantum computer is good at patterns.</p>
+            <div class="qt-lower">
+              <div><h3>1. The pattern</h3><p data-part="rule"></p><ol class="qt-powers" data-part="powers"></ol><p><strong data-part="repeats"></strong> With a real key that number has hundreds of digits, so no ordinary computer can count its way there.</p></div>
+              <div><h3>2. What the machine leaves</h3><p>It takes every number of steps at once. The answers that do not fit the pattern cancel out, as they did with one qubit.</p><div class="qt-spectrum" data-part="spectrum"></div><button type="button" class="qt-button qt-go" data-part="look">Run it</button></div>
+              <div><h3>3. <span data-part="title">What you could read</span></h3><ol class="qt-lines" data-part="lines" aria-live="polite"></ol></div>
+              <div><h3>4. The private key</h3><div class="qt-key" data-part="key"><p data-part="lock"></p><p data-part="unlock"></p></div></div>
+            </div>
+            <div class="qt-notes">
+              <div><h3>How far has anybody got?</h3><p>With this method, 15 was split in 2001. Doing 21 takes more than a hundred times the work. It has been shown with a version cut down to fit, but in August 2025 it had still not been done in full. A real key has 617 digits. It is the machine that is missing, not the method.</p></div>
+              <div><h3>It is not only RSA</h3><p>The same method finds the pattern in an elliptic curve key. In March 2026 one team put that at under half a million qubits, and minutes rather than days. The rules for public web certificates allow nothing but these two kinds of key.</p></div>
+            </div>
+          </section>
+          <section class="qt-view" data-view="change" aria-labelledby="qt-title-change" hidden>
+            <h2 class="visually-hidden" id="qt-title-change">What changes</h2>
+            <div class="qt-plan">
+              <h3>How long is too late?</h3>
+              <div class="qt-asks">
+                <p class="qt-slide"><label for="qt-secret">What you send must stay secret for</label> <strong data-part="secret-now"></strong><input id="qt-secret" data-part="secret" type="range" min="1" max="30" step="1" value="10" /></p>
+                <p class="qt-slide"><label for="qt-change">Changing everything over will take</label> <strong data-part="change-now"></strong><input id="qt-change" data-part="change" type="range" min="1" max="15" step="1" value="5" /></p>
+              </div>
+              <div class="qt-line" data-part="line" aria-hidden="true"><i class="is-sending"></i><i class="is-secret"></i><span class="qt-now">Today</span><b class="qt-safe" data-part="safe"></b><b class="qt-until" data-part="until"></b><ul data-part="dates"></ul></div>
+              <p class="qt-key-line"><span class="is-sending">Can still be recorded</span><span class="is-secret">Must still be secret</span></p>
+              <p class="qt-words" data-part="said" aria-live="polite"></p>
+              <p class="qt-small-print">The marks are the UK's dates: by 2028, know what you have, and have a plan; by 2031, the most important things changed over; by 2035, all of it changed over.</p>
+            </div>
+            <div class="qt-lower">
+              <div><h3>How large a machine to break RSA?</h3><p>Every so often somebody finds a way that needs far fewer qubits. Each step along the bar is ten times more.</p><ul class="qt-bars qt-estimates" data-part="estimates"></ul><p class="qt-small-print">The first three are plans on paper, for a key of 2,048 bits. Holding atoms still is not the same as calculating with them.</p></div>
+              <div><h3>What it costs to change</h3><p>The new kinds are quick, but there is more to send. Bytes for one of each, to scale.</p><div class="qt-bars qt-sizes" data-part="sizes"></div><p class="qt-small-print">The two parts are a key and what comes back, or a public key and a signature.</p></div>
+            </div>
+            <div class="qt-notes">
+              <div><h3>You may have some of it already</h3><p>Chrome has offered ML-KEM since version 131, and OpenSSH has used it by default since version 10. Both use it together with X25519, so whoever listens has to break the two. OpenSSL can do it from version 3.5.</p><p>To ask a web site: <code>openssl s_client <span>-connect www.example.com:443</span> <span>-groups X25519MLKEM768</span></code></p><p>To see what your SSH can do: <code>ssh -Q kex</code></p></div>
+              <div><h3>Certificates come next</h3><p>Signatures grow the most, and a web site sends several. So Chrome is not planning to add ordinary certificates with the new signatures to its list. It is testing another kind, where one signature covers many certificates at once, and means to open a new list of roots for those in 2027. How it works today is on <a href="/certificates/">the certificates page</a>.</p></div>
+            </div>
+          </section>
+        </div>
+        <section class="qt-about" aria-labelledby="qt-jobs">
+          <h2 id="qt-jobs">What breaks, and what does not</h2>
+          <p>A quantum computer is not a faster computer. It is very good at a few kinds of sum, and two of them are the ones that public keys rest on. For the rest of cryptography it makes little difference.</p>
+          <table class="qt-table"><thead><tr><th scope="col">Job</th><th scope="col">Today</th><th scope="col">With a large quantum computer</th><th scope="col">Instead</th><th scope="col">When</th></tr></thead><tbody><tr><th scope="row">Agreeing a key<small>So that two computers can start a private conversation.</small></th><td data-is="Today:">RSA, Diffie-Hellman and X25519</td><td class="is-broken"><b>Broken</b></td><td data-is="Instead:">ML-KEM</td><td>First. What is sent today can be recorded now and opened later.</td></tr><tr><th scope="row">Signing<small>Certificates, updates, documents.</small></th><td data-is="Today:">RSA, ECDSA and Ed25519</td><td class="is-broken"><b>Broken</b></td><td data-is="Instead:">ML-DSA, or SLH-DSA</td><td>Before such a machine exists. Recording a signature today gains nobody anything, but a root that is meant to last for decades should not wait.</td></tr><tr><th scope="row">Locking the message itself<small>Files, disks and web pages.</small></th><td data-is="Today:">AES, with a key of 128 bits or more</td><td class="is-fine"><b>Still fine</b></td><td data-is="Instead:">Keep it</td><td>No change needed. A quantum computer can search for a key in fewer steps, but it is far too slow for that to matter.</td></tr><tr><th scope="row">Hashing<small>Fingerprints of files, and part of every signature.</small></th><td data-is="Today:">SHA-256</td><td class="is-fine"><b>Still fine</b></td><td data-is="Instead:">Keep it</td><td>No change needed.</td></tr></tbody></table>
+        </section>
+        <section class="qt-about" aria-labelledby="qt-exact">
+          <h2 id="qt-exact">What is exact here, and what is left out</h2>
+          <p>Every chance on this page is worked out, not made up, and every run is a fresh throw of the dice. The qubits are perfect, though. Real ones are easily disturbed, and most of a large machine would do nothing but correct mistakes. Arrows here also lie flat: a real qubit can turn out of the page as well, which these examples do not need. Your browser does the sums as an ordinary computer. It can only manage because the numbers are small.</p>
+          <details class="qt-sources"><summary>Sources</summary><ul><li><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" target="_blank" rel="noopener noreferrer">Qubits, at IBM Quantum Learning</a></li><li><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" target="_blank" rel="noopener noreferrer">Two together, at IBM Quantum Learning</a></li><li><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information" target="_blank" rel="noopener noreferrer">What qubits cannot do, at IBM Quantum Learning</a></li><li><a href="https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm" target="_blank" rel="noopener noreferrer">Shor's method, at IBM Quantum Learning</a></li><li><a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/" target="_blank" rel="noopener noreferrer">Entanglement, and the 2022 Nobel Prize</a></li><li><a href="https://arxiv.org/abs/2003.06557" target="_blank" rel="noopener noreferrer">Sharing a key with photons (Bennett and Brassard, 1984)</a></li><li><a href="https://arxiv.org/abs/quant-ph/9508027" target="_blank" rel="noopener noreferrer">Finding primes (Shor, 1994)</a></li><li><a href="https://arxiv.org/abs/quant-ph/9605043" target="_blank" rel="noopener noreferrer">Searching (Grover, 1996)</a></li><li><a href="https://algassert.com/post/2500" target="_blank" rel="noopener noreferrer">Why nobody had factored 21 in full (2025)</a></li><li><a href="https://arxiv.org/abs/2103.13855" target="_blank" rel="noopener noreferrer">21, with a version cut down to fit (2021)</a></li><li><a href="https://arxiv.org/abs/1905.09749" target="_blank" rel="noopener noreferrer">RSA in 8 hours with 20 million qubits (2019)</a></li><li><a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener noreferrer">With under a million (2025)</a></li><li><a href="https://arxiv.org/abs/2602.11457" target="_blank" rel="noopener noreferrer">With under 100,000 (2026)</a></li><li><a href="https://arxiv.org/abs/2603.28846" target="_blank" rel="noopener noreferrer">Elliptic curves with under half a million (2026)</a></li><li><a href="https://arxiv.org/abs/2606.02715" target="_blank" rel="noopener noreferrer">11,000 atoms held at once (2026)</a></li><li><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">ML-KEM (FIPS 203)</a></li><li><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">ML-DSA (FIPS 204)</a></li><li><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">SLH-DSA (FIPS 205)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9935" target="_blank" rel="noopener noreferrer">Sizes of ML-KEM (RFC 9935)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9881" target="_blank" rel="noopener noreferrer">Sizes of ML-DSA (RFC 9881)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9909" target="_blank" rel="noopener noreferrer">Sizes of SLH-DSA (RFC 9909)</a></li><li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs" target="_blank" rel="noopener noreferrer">Is AES still safe? (NIST)</a></li><li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener noreferrer">The UK's dates (NCSC)</a></li><li><a href="https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">What to do now (NCSC)</a></li><li><a href="https://www.ncsc.gov.uk/whitepaper/quantum-networking-technologies" target="_blank" rel="noopener noreferrer">Sharing keys with photons (NCSC)</a></li><li><a href="https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html" target="_blank" rel="noopener noreferrer">ML-KEM in Chrome</a></li><li><a href="https://blog.cloudflare.com/pq-2025/" target="_blank" rel="noopener noreferrer">What the new signatures add to a web page</a></li><li><a href="https://github.com/cabforum/servercert/blob/main/docs/BR.md" target="_blank" rel="noopener noreferrer">Rules for public web certificates</a></li><li><a href="https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/" target="_blank" rel="noopener noreferrer">Chrome's plan for certificates</a></li><li><a href="https://www.openssh.org/pq.html" target="_blank" rel="noopener noreferrer">ML-KEM in OpenSSH</a></li><li><a href="https://openssl-library.org/post/2025-04-08-openssl-35-final-release/" target="_blank" rel="noopener noreferrer">ML-KEM in OpenSSL</a></li></ul></details>
+        </section>
+      </main>
+      <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
+    </div>
+    <script type="module" src="/quantum/quantum-page.js?v=qt1"></script>
+  </body>
+</html>

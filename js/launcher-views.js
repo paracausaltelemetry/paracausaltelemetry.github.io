@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob7";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob8";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -167,7 +167,37 @@ const packets = (pen, w, h, t, ink) => {
   draw(way, 0.45, [2, 4]); draw(trail, 1, []); pen.globalAlpha = 1; pen.fillStyle = ink.back; pen.fillRect(at[0] - 7, at[1] - gap / 2 - 7, 14, 14); pen.fillStyle = ink.text; pen.fillRect(at[0] - 5, at[1] - gap / 2 - 5, 10, 10);
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4] };
+// Certificates: each card carries its own key, and the key that signed it. The links
+// are checked from the web site back up to the root.
+const keyOf = (seed) => { const random = seeded(seed); return Array.from({ length: 6 }, () => { const half = Array.from({ length: 3 }, () => random() < 0.5); return [...half, ...half.toReversed()]; }); };
+const CHAIN = [keyOf(4), keyOf(19), keyOf(33)];
+const certificates = (pen, w, h, t, ink) => {
+  // Side by side where there is room. In a narrow window they stand in a pile, and swap sides so the links stay straight.
+  const pile = w < 170, unit = Math.max(2, Math.floor(pile ? Math.min((w - 16) / 15, (h - 16) / 30) : Math.min((w - 32) / 56, (h - 40) / 10))), key = unit * 6, pad = unit * (pile ? 1 : 2), gap = unit * (pile ? 3 : 5); const pair = key * 2 + pad * 3, high = key + pad * 2, sizes = pile ? [pair, pair, pair] : [high, pair, pair];
+  const left = Math.round((w - (pile ? pair : high + pair * 2 + gap * 2)) / 2), top = Math.round((h - (pile ? high * 3 + gap * 2 : high)) / 2); const card = (i) => (pile ? [left, top + i * (high + gap)] : [left + (i ? high + gap + (i - 1) * (pair + gap) : 0), top]); const far = pair - pad - key;
+  const own = (i) => { const [x, y] = card(i); return [x + (pile ? (i % 2 ? pad : far) : i ? far : pad), y + pad]; }, by = (i) => { const [x, y] = card(i); return [x + (pile && i % 2 ? far : pad), y + pad]; };
+  const at = (t % 5) / 0.9, done = (link) => clamp(at - (1 - link)); const small = unit - (unit > 3 ? 1 : 0); // the lower link first
+  const print = (rows, [x, y], lit) => { pen.fillStyle = lit ? ink.accent : ink.text; rows.forEach((row, r) => row.forEach((on, i) => { pen.globalAlpha = (on ? 1 : 0.1) * (lit ? 1 : 0.55); pen.fillRect(x + i * unit, y + r * unit, small, small); })); };
+  CHAIN.forEach((rows, i) => {
+    const [x, y] = card(i); pen.globalAlpha = 0.5; pen.strokeStyle = ink.text; pen.lineWidth = 1; pen.strokeRect(x + 0.5, y + 0.5, sizes[i] - 1, high - 1); if (i) print(CHAIN[i - 1], by(i), done(i - 1) > 0); print(rows, own(i), i < 2 && done(i) >= 1); if (i > 1) return;
+    const [x1, y1] = own(i), [x2, y2] = by(i + 1), half = key / 2; const from = pile ? [x2 + half, y2 - 1] : [x2 - 1, y2 + half], to = pile ? [x1 + half, y1 + key] : [x1 + key, y1 + half], k = done(i);
+    pen.globalAlpha = 0.4; pen.setLineDash([2, 3]); pen.beginPath(); pen.moveTo(...from); pen.lineTo(...to); pen.stroke(); pen.setLineDash([]); if (!k) return; pen.globalAlpha = 1; pen.strokeStyle = ink.accent; pen.lineWidth = 3; pen.beginPath(); pen.moveTo(...from); pen.lineTo(from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k); pen.stroke();
+  });
+};
+
+// Quantum: an arrow, the chance of each answer as a square, and what looking gave.
+const TURN = 0.45, THROW = 0.11;
+const quantum = (pen, w, h, t, ink) => {
+  const thin = w < 170; const size = Math.min(h / 2 - 16, thin ? w / 2 - 14 : w * 0.24), cx = thin ? w / 2 : Math.round(w * 0.3), cy = h / 2; const turn = t * TURN, a = Math.cos(turn), b = Math.sin(turn); const grey = ink.muted;
+  const square = (x, y, side, colour) => { pen.globalAlpha = 0.72; pen.fillStyle = colour; pen.fillRect(x, y, side, side); }; const near = Math.abs(a) * size, far = Math.abs(b) * size; square(a < 0 ? cx - near : cx, b < 0 ? cy - near : cy, near, grey); square(a < 0 ? cx : cx - far, b < 0 ? cy : cy - far, far, ink.accent);
+  pen.strokeStyle = ink.text; pen.lineWidth = 1; pen.globalAlpha = 0.35; pen.beginPath(); pen.arc(cx, cy, size, 0, TAU); pen.moveTo(cx - size - 6, cy); pen.lineTo(cx + size + 6, cy); pen.moveTo(cx, cy - size - 6); pen.lineTo(cx, cy + size + 6); pen.stroke();
+  pen.globalAlpha = 1; pen.lineWidth = 3; pen.beginPath(); pen.moveTo(cx, cy); pen.lineTo(cx + a * (size - 8), cy - b * (size - 8)); pen.stroke(); pen.fillStyle = ink.text; pen.beginPath(); for (const [along, off] of [[size, 0], [size - 13, 6], [size - 13, -6]]) pen.lineTo(cx + a * along + b * off, cy - b * along + a * off); pen.fill(); if (thin) return;
+  // Each small square is one look, at the odds the arrow gave at that moment.
+  const left = cx + size + Math.max(24, w * 0.07), cell = Math.max(9, Math.min(15, Math.floor((w - left - 20) / 9))), across = Math.max(4, Math.min(10, Math.floor((w - left - 20) / cell))), down = Math.floor((size * 2) / cell), many = across * down, now = Math.floor(t / THROW), top = Math.round(cy - down * cell / 2);
+  for (let i = 0; i < many; i++) { const look = now - ((now - i) % many + many) % many; const one = seeded(look * 7919)() < Math.sin(look * THROW * TURN) ** 2; pen.fillStyle = one ? ink.accent : grey; pen.globalAlpha = look === now ? 1 : 0.8; const grow = look === now ? 1 : 0; pen.fillRect(left + i % across * cell - grow, top + Math.floor(i / across) * cell - grow, cell - 3 + grow * 2, cell - 3 + grow * 2); }
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1] };
 
 /* ---------- in the page itself ---------- */
 

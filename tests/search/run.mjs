@@ -11,7 +11,7 @@ import { commandItems, prepare, searchEntries, vocabularyOf } from "../../js/com
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (path) => JSON.parse(readFileSync(resolve(ROOT, path), "utf8"));
-const INDEXES = ["writeups/search.json", "talks/index.json", "threat-actors/index.json", "links/index.json", "field-guides/index.json", "cpts/index.json", "observer/index.json", "breakpoint/index.json", "outbreaks/index.json", "space-desk/index.json", "internet-weather/index.json", "bitboard/index.json", "packets/index.json"];
+const INDEXES = ["writeups/search.json", "talks/index.json", "threat-actors/index.json", "links/index.json", "field-guides/index.json", "cpts/index.json", "observer/index.json", "breakpoint/index.json", "outbreaks/index.json", "space-desk/index.json", "internet-weather/index.json", "bitboard/index.json", "packets/index.json", "certificates/index.json", "quantum/index.json"];
 
 let failures = 0;
 let checks = 0;
@@ -30,7 +30,9 @@ for (const [query, href] of [
   ["space desk", "/space-desk/"], ["satellites", "/space-desk/"], ["luch", "/space-desk/#luch-5x"], ["ka-sat", "/space-desk/#ka-sat"],
   ["internet weather", "/internet-weather/"], ["outage", "/internet-weather/#outages"], ["attack map", "/internet-weather/"], ["route hijacks", "/internet-weather/#routes"], ["dshield", "/internet-weather/#scans"],
   ["bitboard", "/bitboard/"], ["subnet calculator", "/bitboard/#subnet"], ["subnet mask", "/bitboard/#subnet"], ["vlsm", "/bitboard/#split"], ["range to cidr", "/bitboard/#range"], ["epoch", "/bitboard/#time"], ["filetime", "/bitboard/#time"], ["chmod", "/bitboard/#mode"], ["binary", "/bitboard/#number"], ["url encoding", "/bitboard/#text"],
-  ["packets", "/packets/"], ["encapsulation", "/packets/"], ["osi model", "/packets/"], ["packet decoder", "/packets/#read-own"], ["mtu", "/packets/#fit"], ["path mtu", "/packets/#fit"], ["tcp header", "/packets/#read-syn-tcp"], ["ipv4 header", "/packets/#read-http-ip"], ["client hello", "/packets/#read-hello-tls"], ["what does a vpn hide", "/packets/#follow-vpn"], ["ethernet frame", "/packets/#read-http-ethernet"]
+  ["packets", "/packets/"], ["encapsulation", "/packets/"], ["osi model", "/packets/"], ["packet decoder", "/packets/#read-own"], ["mtu", "/packets/#fit"], ["path mtu", "/packets/#fit"], ["tcp header", "/packets/#read-syn-tcp"], ["ipv4 header", "/packets/#read-http-ip"], ["client hello", "/packets/#read-hello-tls"], ["what does a vpn hide", "/packets/#follow-vpn"], ["ethernet frame", "/packets/#read-http-ethernet"],
+  ["certificates", "/certificates/"], ["pki", "/certificates/"], ["chain of trust", "/certificates/"], ["x509", "/certificates/"], ["digital signature", "/certificates/#sign"], ["certificate decoder", "/certificates/#read-own"], ["csr", "/certificates/#get"],
+  ["quantum", "/quantum/"], ["qubit", "/quantum/#one"], ["entanglement", "/quantum/#two"], ["qkd", "/quantum/#share"], ["shor", "/quantum/#break"], ["pqc", "/quantum/#change"], ["ml-kem", "/quantum/#change"]
 ]) expect(`"${query}" finds ${href}, not ${top(query)}`, top(query) === href);
 
 // Everything Observer and Breakpoint hold can be reached by its own name.

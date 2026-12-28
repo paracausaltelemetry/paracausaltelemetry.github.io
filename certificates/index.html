@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificates: how a browser knows who it is talking to | Paracausal Telemetry</title>
+    <meta name="description" content="How a browser knows who it is talking to. Check a chain of certificates as a browser does, sign a message, follow a web site as it gets a certificate, and decode your own." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://paracausaltelemetry.com/certificates/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="Certificates: how a browser knows who it is talking to" />
+    <meta property="og:description" content="How a browser knows who it is talking to. Check a chain of certificates as a browser does, sign a message, follow a web site as it gets a certificate, and decode your own." />
+    <meta property="og:url" content="https://paracausaltelemetry.com/certificates/" />
+    <meta property="og:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
+    <link rel="stylesheet" href="/certificates/certificates.css?v=ct1" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Certificates","description":"How a browser knows who it is talking to. Check a chain of certificates as a browser does, sign a message, follow a web site as it gets a certificate, and decode your own.","url":"https://paracausaltelemetry.com/certificates/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a"}</script>
+  </head>
+  <body>
+    <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
+    <a class="skip-to-content" href="#certificates">Skip to the certificates</a>
+    <div class="page-shell">
+      <header class="site-header" data-site-header><a class="brand" href="/" aria-label="Back to home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="19" class="brand-radar-ring"></circle><circle cx="24" cy="24" r="11.5" class="brand-radar-ring brand-radar-ring-inner"></circle><path d="M24 5V43M5 24H43" class="brand-radar-grid"></path><g class="brand-radar-sweep"><rect class="brand-radar-trail" x="28" y="18.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="30.5" y="15.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="33" y="13.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="35.5" y="10.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="35.5" y="13.2" width="1.8" height="1.8" opacity="0.31"></rect><rect class="brand-radar-trail" x="33" y="15.7" width="1.8" height="1.8" opacity="0.21"></rect><rect class="brand-radar-trail" x="30.5" y="18.2" width="1.8" height="1.8" opacity="0.24"></rect><rect class="brand-radar-trail" x="38" y="13.2" width="1.8" height="1.8" opacity="0.33"></rect><rect class="brand-radar-trail" x="35.5" y="15.7" width="1.8" height="1.8" opacity="0.36"></rect><rect class="brand-radar-trail" x="33" y="18.2" width="1.8" height="1.8" opacity="0.22"></rect><rect class="brand-radar-trail" x="38" y="15.7" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="35.5" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="30.5" y="20.7" width="1.8" height="1.8" opacity="0.14"></rect><rect class="brand-radar-trail" x="38" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><path class="brand-radar-beam" d="M24 24L36.2 9.4"></path></g><circle cx="24" cy="24" r="2.6" class="brand-radar-core"></circle><circle cx="39" cy="20.5" r="2.8" class="brand-radar-blip"></circle></svg></span><span class="brand-copy"><strong id="brand-name">Paracausal Telemetry</strong><small id="brand-role">Certificates</small></span></a><a class="site-menu-toggle" href="#site-menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg></a><div class="header-actions" id="site-menu" data-site-menu><nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/talks/">Talks</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+      <main class="ct-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Certificates</span></nav>
+        <div class="ct" id="certificates">
+          <header class="ct-intro">
+            <h1>Certificates<span class="signal-stop">.</span></h1>
+            <p>A web site can say that it is anybody. A certificate is how your browser finds out if that is true: a name and a key, signed by somebody it already trusts.</p>
+          </header>
+          <nav class="ct-tabs" aria-label="Certificates"><a href="/certificates/#check" data-go="check">Check one</a><a href="/certificates/#sign" data-go="sign">Sign one</a><a href="/certificates/#get" data-go="get">Get one</a><a href="/certificates/#read" data-go="read">Read one</a></nav>
+          <noscript><p class="ct-note">The drawings need JavaScript. The two tables below do not.</p></noscript>
+          <p class="ct-note" id="ct-stopped" hidden>This page makes real keys with your browser's own cryptography, and browsers only allow that over HTTPS. Open the page at its https:// address.</p>
+          <section class="ct-view" data-view="check" aria-labelledby="ct-title-check" hidden>
+            <h2 class="visually-hidden" id="ct-title-check">Check one</h2>
+            <div class="ct-asks">
+              <div class="ct-field ct-field-pick"><label for="ct-case">What the web site sends</label><select id="ct-case" data-part="case"><option value="well">All well</option><option value="wild">A star in the name</option><option value="late">Out of date</option><option value="name">The wrong name</option><option value="letter">One letter changed</option><option value="selfmade">It signed itself</option><option value="unknown">A CA nobody knows</option><option value="gap">One left out</option><option value="byOther">Signed by a web site</option><option value="copied">A copied certificate</option><option value="withdrawn">Withdrawn</option><option value="unlogged">Not in the logs</option><option value="company">A company's proxy</option></select></div>
+              <button type="button" class="ct-button" data-part="another">Try the next</button>
+            </div>
+            <div class="ct-look">
+              <div class="ct-left">
+                <div class="ct-window">
+                  <div class="ct-bar"><label for="ct-address">https://<span class="visually-hidden"> the address you typed</span></label><input id="ct-address" data-part="address" type="text" value="www.example.com" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" /></div>
+                  <p class="ct-note" data-part="note" role="status" hidden></p>
+                  <div class="ct-verdict" data-part="verdict" aria-live="polite"><h3 data-part="title">The page opens</h3><p class="ct-code" data-part="code" hidden></p><p data-part="words">Your browser knows it is talking to the owner of www.example.com. That is all a padlock ever means: not that they are honest.</p></div>
+                </div>
+                <h3>What your browser asks</h3>
+                <ol class="ct-steps" data-part="steps"><li><span>It is for this address</span></li><li><span>It is in date</span></li><li><span>Each one is signed by the next</span></li><li><span>Each signer is allowed to sign</span></li><li><span>It ends at one you already have</span></li><li><span>It has not been withdrawn</span></li><li><span>It is in the public logs</span></li><li><span>The server has the private key</span></li></ol>
+              </div>
+              <div class="ct-right">
+                <div class="ct-chain" data-part="chain" role="group" aria-label="The certificates, from the one your device has down to the web site's"></div>
+                <div class="ct-clock">
+                  <p><label for="ct-days">Today, says this device</label> <strong data-part="today"></strong> <button type="button" class="ct-link" data-part="reset" hidden>Put it right</button></p>
+                  <ul data-part="lives" aria-hidden="true"></ul>
+                  <input id="ct-days" data-part="days" type="range" min="-60" max="400" step="1" value="0" />
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ct-view" data-view="sign" aria-labelledby="ct-title-sign" hidden>
+            <h2 class="visually-hidden" id="ct-title-sign">Sign one</h2>
+            <div class="ct-asks">
+              <div class="ct-field ct-field-wide"><label for="ct-text">You sign</label><input id="ct-text" data-part="text" type="text" autocomplete="off" maxlength="400" /></div>
+              <div class="ct-field ct-field-wide"><label for="ct-came">What arrives</label><input id="ct-came" data-part="came" type="text" autocomplete="off" maxlength="400" /></div>
+            </div>
+            <p class="ct-asks ct-tricks"><button type="button" class="ct-button" data-part="change">Change one letter on the way</button><button type="button" class="ct-button" data-part="swap" aria-pressed="false">Sign it with somebody else's key</button><button type="button" class="ct-link" data-part="mend" hidden>Put it right</button></p>
+            <div class="ct-verdict" data-part="verdict" aria-live="polite"><h3 data-part="title">It is yours, and nobody has changed it</h3><p data-part="words"></p></div>
+            <div class="ct-flow">
+              <figure><div data-part="hash"></div><figcaption><strong>1. The hash of your words</strong>256 squares, on or off. The same words always give the same ones.</figcaption></figure>
+              <p class="ct-turn" data-part="with"></p>
+              <figure class="ct-seal"><div data-part="signature"></div><figcaption><strong>2. The signature</strong>The hash, turned into 2,048 squares with the private key. This is sent with your words.</figcaption></figure>
+              <p class="ct-turn" data-part="by"></p>
+              <div class="ct-pair">
+                <figure><div data-part="opened"></div><figcaption><strong>3. The signature, opened</strong><span data-part="about"></span></figcaption></figure>
+                <figure><div data-part="arrived"></div><figcaption><strong>4. The hash of what arrived</strong>Worked out again by whoever gets it</figcaption></figure>
+              </div>
+            </div>
+            <div class="ct-lower">
+              <div class="ct-answers"><h3>To check it elsewhere</h3><ul data-part="answers"></ul></div>
+              <div class="ct-text"><h3>It is the same with a certificate</h3><p>The words are "this key belongs to www.example.com, until this day", and a CA signs them. Your browser already has the CA's public key, so it can do step 3 and step 4 by itself, without asking anybody.</p><p>This page uses RSA, as it opens to something you can see. Many certificates now use elliptic curve keys instead. Those are much smaller, and checking one gives only a yes or a no.</p></div>
+            </div>
+          </section>
+          <section class="ct-view" data-view="get" aria-labelledby="ct-title-get" hidden>
+            <h2 class="visually-hidden" id="ct-title-get">Get one</h2>
+            <div class="ct-trip">
+              <div class="ct-ladder" data-part="ladder" role="group" aria-label="Who talks to whom, from the first step to the last. Arrow keys move"></div>
+              <div class="ct-stop">
+                <p class="ct-moves"><button type="button" data-part="back">Back</button><button type="button" data-part="next">Next</button><span data-part="count"></span><button type="button" class="ct-play" data-part="play">Play</button></p>
+                <div class="ct-words" aria-live="polite"><h3 data-part="title">The web site makes two keys</h3><p data-part="says">They belong together. The private one stays on this server and is never sent to anybody, not even the CA. The public one is for everyone.</p></div>
+                <dl class="ct-shows" data-part="shows"></dl>
+                <button type="button" class="ct-link" data-part="read" hidden>Read it, byte by byte</button>
+              </div>
+            </div>
+          </section>
+          <section class="ct-view" data-view="read" aria-labelledby="ct-title-read" hidden>
+            <h2 class="visually-hidden" id="ct-title-read">Read one</h2>
+            <div class="ct-asks">
+              <div class="ct-field ct-field-pick"><label for="ct-which">Certificate</label><select id="ct-which" data-part="which"><option value="site">A web site's</option><option value="middle">A CA's, from the middle</option><option value="root">A root</option><option value="wild">One with a star in the name</option><option value="selfmade">One that signed itself</option><option value="companySite">One from a company's proxy</option><option value="request">A request for one (CSR)</option><option value="draft">A draft for the public logs</option><option value="own">Your own</option></select></div>
+              <button type="button" class="ct-button" data-part="paste">Paste your own</button>
+            </div>
+            <div class="ct-own" data-part="own" hidden><label for="ct-pem">One certificate or several, or a request, as text (PEM) or in hex</label><textarea id="ct-pem" data-part="text" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div>
+            <p class="ct-note" data-part="note" role="status" hidden></p>
+            <div class="ct-open" data-part="reading">
+              <div class="ct-groups ct-several" data-part="several" role="group" aria-label="The certificates you pasted" hidden></div>
+              <div class="ct-lower ct-sum">
+                <div class="ct-answers"><h3>In short</h3><ul data-part="answers"></ul></div>
+                <div class="ct-notices"><div class="ct-life" data-part="life"><h3>Its life</h3><div data-part="span"></div></div><h3>Worth noticing</h3><ul data-part="notices"></ul></div>
+              </div>
+              <div class="ct-groups" data-part="groups" role="group" aria-label="The parts of this certificate"></div>
+              <p class="ct-what" data-part="what"></p>
+              <div class="ct-reach" data-part="reach">
+                <div class="ct-fields" data-part="fields" role="group" aria-label="The fields of this part. Arrow keys move"></div>
+                <div class="ct-below">
+                  <div class="ct-detail" data-part="detail" aria-live="polite"></div>
+                  <div class="ct-hex"><h3>All of it, in hex <small data-part="length"></small></h3><div data-part="hex" tabindex="0" role="group" aria-label="The bytes of the certificate"></div></div>
+                </div>
+              </div>
+              <div class="ct-answers ct-commands"><h3>To get one, and to read it on your own computer</h3><ul data-part="commands"></ul></div>
+            </div>
+          </section>
+          <p class="visually-hidden" id="ct-said" role="status"></p>
+        </div>
+        <section class="ct-about" aria-labelledby="ct-files">
+          <h2 id="ct-files">The files you will meet</h2>
+          <table class="ct-table"><thead><tr><th scope="col">File</th><th scope="col">What is in it</th><th scope="col">Who may see it</th><th scope="col">Good to know</th></tr></thead><tbody><tr><th scope="row">.pem, .crt, .cer</th><td>A certificate</td><td>Anyone</td><td>Text that starts with BEGIN CERTIFICATE, or the same thing as plain bytes. The ending does not say which.</td></tr><tr><th scope="row">.csr, .req</th><td>A request for one</td><td>Anyone</td><td>The names and the public key, before a CA has signed them.</td></tr><tr><th scope="row">.p7b</th><td>Several certificates</td><td>Anyone</td><td>A bundle with no private key in it.</td></tr><tr><th scope="row">.key</th><td>A private key</td><td>Nobody else</td><td>Whoever has it can be that web site. It may have no password on it.</td></tr><tr><th scope="row">.pfx, .p12</th><td>A certificate and its private key</td><td>Nobody else</td><td>Usually behind a password, which can be guessed at for as long as anyone likes once the file is copied.</td></tr></tbody></table>
+        </section>
+        <section class="ct-about" aria-labelledby="ct-watch">
+          <h2 id="ct-watch">What to watch for</h2>
+          <table class="ct-table ct-table-watch"><thead><tr><th scope="col">If you find</th><th scope="col">Why it matters</th><th scope="col">Where to look</th></tr></thead><tbody><tr><th scope="row">A new root on a device</th><td>Whoever holds its key can pass for any web site to that device.</td><td>On Windows, <code>certutil -store root</code> lists them, and <code>certutil -user -store root</code> lists yours.</td></tr><tr><th scope="row">A certificate for your name that you did not ask for</th><td>Somebody else may control your web site or your DNS.</td><td>Search the public logs for your domain, or ask a service to watch them for you.</td></tr><tr><th scope="row">A certificate that can sign in to Windows</th><td>It works as a password, and goes on working after the password is changed.</td><td><a href="/observer/?id=attack-ad-cs-certificate-abuse">AD CS certificate abuse</a> and <a href="/observer/?id=evt-4886">events 4886 to 4888</a> in Observer</td></tr><tr><th scope="row">A private key left lying about</th><td>In a shared folder, a backup or a code repository, it is as good as stolen.</td><td><a href="/observer/?id=artefact-code-signing-certificates-and-private-keys">Code-signing certificates and private keys</a> in Observer</td></tr></tbody></table>
+        </section>
+        <section class="ct-about" aria-labelledby="ct-private">
+          <h2 id="ct-private">Nothing you paste is sent anywhere</h2>
+          <p>Certificates are read in this browser, and are never put in the page's address. Never paste a private key into a web page, this one included. The keys and certificates in the examples are real, and were made by your browser a moment ago, for names set aside for examples. They are gone when you leave.</p>
+          <details class="ct-sources"><summary>Sources</summary><ul><li><a href="https://www.rfc-editor.org/rfc/rfc5280" target="_blank" rel="noopener noreferrer">Certificates, and how to check them (RFC 5280)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9525" target="_blank" rel="noopener noreferrer">Names and stars (RFC 9525)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6962" target="_blank" rel="noopener noreferrer">Public logs (RFC 6962)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8555" target="_blank" rel="noopener noreferrer">Getting one automatically (RFC 8555)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8659" target="_blank" rel="noopener noreferrer">Which CAs may (RFC 8659)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc2986" target="_blank" rel="noopener noreferrer">Requests (RFC 2986)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8017" target="_blank" rel="noopener noreferrer">RSA signatures (RFC 8017)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc5480" target="_blank" rel="noopener noreferrer">Elliptic curve keys (RFC 5480)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8446" target="_blank" rel="noopener noreferrer">TLS 1.3 (RFC 8446)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7468" target="_blank" rel="noopener noreferrer">The text form (RFC 7468)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7292" target="_blank" rel="noopener noreferrer">.pfx files (RFC 7292)</a></li><li><a href="https://github.com/cabforum/servercert/blob/main/docs/BR.md" target="_blank" rel="noopener noreferrer">The rules for public CAs</a></li><li><a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/" target="_blank" rel="noopener noreferrer">Why they last for less time (CA/Browser Forum)</a></li><li><a href="https://letsencrypt.org/how-it-works/" target="_blank" rel="noopener noreferrer">How Let's Encrypt works</a></li><li><a href="https://letsencrypt.org/docs/challenge-types/" target="_blank" rel="noopener noreferrer">Its tests</a></li><li><a href="https://letsencrypt.org/certificates/" target="_blank" rel="noopener noreferrer">Its chains</a></li><li><a href="https://certificate.transparency.dev/howctworks/" target="_blank" rel="noopener noreferrer">How the logs work</a></li><li><a href="https://googlechrome.github.io/CertificateTransparency/ct_policy.html" target="_blank" rel="noopener noreferrer">Chrome's rules on logs</a></li><li><a href="https://source.chromium.org/chromium/chromium/src/+/main:net/base/net_error_list.h" target="_blank" rel="noopener noreferrer">Chrome's errors</a></li><li><a href="https://source.chromium.org/chromium/chromium/src/+/main:net/cert/cert_status_flags.cc" target="_blank" rel="noopener noreferrer">Which error comes first</a></li><li><a href="https://chromium.googlesource.com/chromium/src/+/main/docs/security/faq.md" target="_blank" rel="noopener noreferrer">Roots added by hand, in Chrome</a></li><li><a href="https://www.chromium.org/Home/chromium-security/crlsets/" target="_blank" rel="noopener noreferrer">Withdrawn certificates in Chrome</a></li><li><a href="https://hacks.mozilla.org/2025/08/crlite-fast-private-and-comprehensive-certificate-revocation-checking-in-firefox/" target="_blank" rel="noopener noreferrer">And in Firefox</a></li><li><a href="https://docs.openssl.org/3.4/man1/openssl-s_client/" target="_blank" rel="noopener noreferrer">OpenSSL's s_client</a></li><li><a href="https://docs.openssl.org/3.4/man1/openssl-x509/" target="_blank" rel="noopener noreferrer">OpenSSL's x509</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil" target="_blank" rel="noopener noreferrer">certutil, at Microsoft</a></li><li><a href="https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16" target="_blank" rel="noopener noreferrer">Certificates and Windows accounts</a></li></ul></details>
+        </section>
+      </main>
+      <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
+    </div>
+    <script type="module" src="/certificates/certificates-page.js?v=ct1"></script>
+  </body>
+</html>

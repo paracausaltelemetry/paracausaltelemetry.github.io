@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "label": "Certificates",
+      "type": "Certificates",
+      "detail": "How a browser knows who it is talking to, with real keys to try",
+      "href": "/certificates/",
+      "terms": [
+        "certificates",
+        "certificate",
+        "pki",
+        "public key infrastructure",
+        "ssl certificate",
+        "tls certificate",
+        "x.509",
+        "x509",
+        "certificate authority",
+        "ca",
+        "chain of trust"
+      ]
+    },
+    {
+      "label": "Check a certificate chain",
+      "type": "Certificates",
+      "detail": "The eight things a browser checks, and thirteen ways it can go",
+      "href": "/certificates/#check",
+      "terms": [
+        "certificate chain",
+        "chain of trust",
+        "root certificate",
+        "intermediate certificate",
+        "certificate validation",
+        "padlock"
+      ]
+    },
+    {
+      "label": "How a digital signature works",
+      "type": "Certificates",
+      "detail": "Sign a message, change a letter, and see it fail",
+      "href": "/certificates/#sign",
+      "terms": [
+        "digital signature",
+        "sign",
+        "signature",
+        "public key",
+        "private key",
+        "asymmetric",
+        "rsa",
+        "hash and sign"
+      ]
+    },
+    {
+      "label": "How a web site gets a certificate",
+      "type": "Certificates",
+      "detail": "From making the keys to renewing it, step by step",
+      "href": "/certificates/#get",
+      "terms": [
+        "get a certificate",
+        "acme",
+        "let's encrypt",
+        "csr",
+        "certificate signing request",
+        "caa",
+        "certbot",
+        "renew certificate"
+      ]
+    },
+    {
+      "label": "Certificate decoder",
+      "type": "Certificates",
+      "detail": "Paste a certificate or a CSR and see every field",
+      "href": "/certificates/#read-own",
+      "terms": [
+        "certificate decoder",
+        "decode certificate",
+        "csr decoder",
+        "decode csr",
+        "pem",
+        "der",
+        "crt",
+        "cer",
+        "asn.1",
+        "certificate fingerprint",
+        "openssl"
+      ]
+    },
+    {
+      "label": "Expired certificate",
+      "type": "Certificates",
+      "detail": "ERR_CERT_DATE_INVALID, and why it matters",
+      "href": "/certificates/#check-late",
+      "terms": [
+        "expired certificate",
+        "err_cert_date_invalid",
+        "certificate expired"
+      ]
+    },
+    {
+      "label": "Certificate for the wrong name",
+      "type": "Certificates",
+      "detail": "ERR_CERT_COMMON_NAME_INVALID",
+      "href": "/certificates/#check-name",
+      "terms": [
+        "err_cert_common_name_invalid",
+        "name mismatch",
+        "subject alternative name",
+        "san",
+        "wrong host"
+      ]
+    },
+    {
+      "label": "Self-signed certificate",
+      "type": "Certificates",
+      "detail": "ERR_CERT_AUTHORITY_INVALID",
+      "href": "/certificates/#check-selfmade",
+      "terms": [
+        "self-signed certificate",
+        "self signed",
+        "err_cert_authority_invalid"
+      ]
+    },
+    {
+      "label": "Missing intermediate certificate",
+      "type": "Certificates",
+      "detail": "Why a site opens in one program and not in another",
+      "href": "/certificates/#check-gap",
+      "terms": [
+        "missing intermediate",
+        "incomplete chain",
+        "unable to get local issuer certificate",
+        "unable to verify the first certificate"
+      ]
+    },
+    {
+      "label": "Revoked certificate",
+      "type": "Certificates",
+      "detail": "How a certificate is taken back, and who notices",
+      "href": "/certificates/#check-withdrawn",
+      "terms": [
+        "revoked certificate",
+        "revocation",
+        "crl",
+        "ocsp",
+        "err_cert_revoked",
+        "crlset",
+        "crlite"
+      ]
+    },
+    {
+      "label": "Certificate transparency",
+      "type": "Certificates",
+      "detail": "The public logs, and a certificate that is not in them",
+      "href": "/certificates/#check-unlogged",
+      "terms": [
+        "certificate transparency",
+        "ct logs",
+        "sct",
+        "crt.sh",
+        "err_certificate_transparency_required"
+      ]
+    },
+    {
+      "label": "TLS inspection by a company's proxy",
+      "type": "Certificates",
+      "detail": "What a root on your device lets somebody do",
+      "href": "/certificates/#check-company",
+      "terms": [
+        "tls inspection",
+        "ssl inspection",
+        "https inspection",
+        "break and inspect",
+        "man in the middle",
+        "mitm proxy",
+        "corporate root"
+      ]
+    },
+    {
+      "label": "Wildcard certificate",
+      "type": "Certificates",
+      "detail": "What a star covers, and what it does not",
+      "href": "/certificates/#check-wild",
+      "terms": [
+        "wildcard certificate",
+        "wildcard",
+        "star certificate"
+      ]
+    }
+  ]
+}

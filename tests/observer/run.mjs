@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildIndex, search, findById } from "../../js/observer/search.js?v=ow12";
+import { buildIndex, search, findById } from "../../js/observer/search.js?v=ow13";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dataRoot = resolve(ROOT, "observer", "data");

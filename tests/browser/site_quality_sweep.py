@@ -57,6 +57,18 @@ ROUTES = (
     "/packets/#read-vxlan",
     "/packets/#read-ipv6",
     "/packets/#fit=1500,4,wireguard,4000",
+    # Certificates: a chain that holds, one with a gap, the ladder, and a page of fields.
+    "/certificates/",
+    "/certificates/#check-gap",
+    "/certificates/#sign",
+    "/certificates/#get",
+    "/certificates/#read-site",
+    # Quantum: every view, with a listener, and the largest small key.
+    "/quantum/#one-sign",
+    "/quantum/#two",
+    "/quantum/#share-listened",
+    "/quantum/#break-55-2",
+    "/quantum/#change",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",
