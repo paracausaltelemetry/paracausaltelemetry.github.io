@@ -44,6 +44,7 @@ ROUTES = (
     "/bitboard/#split",
     "/bitboard/#range",
     "/bitboard/#number=0xC0A80A4D",
+    "/bitboard/#number=0xDEADBEEFCAFE1234",
     "/bitboard/#text",
     "/bitboard/#size",
     "/bitboard/#time=757382400",

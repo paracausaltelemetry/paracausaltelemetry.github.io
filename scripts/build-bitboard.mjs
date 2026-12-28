@@ -17,7 +17,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const V = "bb1"; // the page's script names it too
+const V = "bb2"; // the page's script names it too
 
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 // Must stay byte-identical to the other pages' inline theme script: the CSP allows it by hash.
@@ -84,13 +84,19 @@ const VIEWS = [
               <div class="bb-answers"><h3>The blocks<button type="button" class="bb-all" data-part="copy-all">Copy all</button></h3><ul data-part="answers"></ul></div>
               ${how}
             </div>`),
-  view("number", "Numbers", `<div class="bb-asks"><div class="bb-ask">${input("number", "number", "Number")}</div>
+  view("number", "Numbers", `<div class="bb-asks"><div class="bb-field"><label for="bb-number">Number</label><div class="bb-join"><input id="bb-number" data-part="number" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /><button type="button" data-part="less" aria-label="Take one away">−1</button><button type="button" data-part="more" aria-label="Add one">+1</button></div></div>
               <div class="bb-field"><span class="bb-caption">Read it as</span>${choice("base", "Read it as", [["decimal", "Decimal"], ["hex", "Hex"], ["binary", "Binary"], ["octal", "Octal"]])}</div>
               <div class="bb-field"><span class="bb-caption">Bits</span>${choice("width", "How many bits", [[8, "8"], [16, "16"], [32, "32"], [64, "64"]])}</div></div>
             ${note}
             <div class="bb-board bb-board-number">
-              <div class="bb-cells" data-part="cells" role="group" aria-label="The bits of the number. Arrow keys move, Space flips one"></div>
-              <p class="bb-nibbles" data-part="nibbles" aria-hidden="true"></p>
+              <div class="bb-bases" data-part="bases">
+                <p class="bb-base"><span><b>Hex</b> <small>4 bits each</small></span><span><b>Binary</b> <small>1 bit each</small></span></p>
+                <div class="bb-quads" data-part="cells" role="group" aria-label="The number in hex, with the bits of each digit under it. Arrow keys move, Space flips a bit"></div>
+                <p class="bb-base"><span><b>Octal</b> <small>3 bits each</small></span></p>
+                <div class="bb-trios" data-part="trios" role="group" aria-label="The same bits in octal. Arrow keys move"></div>
+                <p class="bb-base"><span><b>Decimal</b> <small>added up</small></span></p>
+                <p class="bb-sum" data-part="sum"></p>
+              </div>
               <p class="bb-key" data-part="key"></p>
             </div>
             <div class="bb-lower bb-lower-two">
@@ -237,7 +243,7 @@ const entries = [
   entry("Are two addresses on one network?", "Compare two addresses bit by bit", "same", ["same subnet", "same network", "supernet", "compare addresses"]),
   entry("Cut a network into subnets", "Halve a network, or fit teams of different sizes", "split", ["vlsm", "split subnet", "subnet planner", "divide network"]),
   entry("Turn an address range into CIDR blocks", "The fewest networks that cover a range", "range", ["range to cidr", "ip range", "cidr", "block list", "firewall range"]),
-  entry("Binary, hex, decimal and octal", "Convert between number bases by flipping bits", "number", ["binary", "hex", "hexadecimal", "octal", "decimal", "number base", "endian", "little-endian", "two's complement"]),
+  entry("Binary, hex, decimal and octal", "One number drawn four ways, linked bit by bit", "number", ["hex to binary", "binary to decimal", "decimal to hex", "binary to octal", "base converter", "binary", "hex", "hexadecimal", "octal", "decimal", "number base", "endian", "little-endian", "two's complement"]),
   entry("Base64, hex and URL encoding", "Encode or decode text, and see how Base64 is made", "text", ["base64", "decode", "encode", "url encoding", "percent encoding", "utf-16", "encodedcommand", "defang", "refang", "ascii"]),
   entry("Data sizes and transfer times", "Bits, bytes, GB and GiB, and how long a copy takes", "size", ["gigabyte", "gibibyte", "megabit", "mbps", "data size", "transfer time", "bytes", "kib", "mib", "gib"]),
   entry("Timestamp converter", "Unix, FILETIME, Chrome, Apple and .NET times, and which one a number is", "time", ["timestamp", "epoch", "unix time", "filetime", "webkit time", "chrome time", "cocoa", "ticks", "date converter", "ldap time"]),

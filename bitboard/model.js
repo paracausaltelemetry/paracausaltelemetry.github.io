@@ -238,13 +238,40 @@ export const numberForms = (value, width) => {
     big: pairs.join(" "), little: [...pairs].reverse().join(" "), set
   };
 };
+// The same bits, read four ways: a hex digit for every four, an octal digit for
+// every three (from the right, so the first may have fewer) and a worth for each.
+export const cut = (value, width, each) => Array.from({ length: Math.ceil(width / each) }, (_, i) => {
+  const low = (Math.ceil(width / each) - 1 - i) * each, high = Math.min(width, low + each) - 1; const part = Number(value >> BigInt(low) & ones(high - low + 1));
+  return { low, high, part, digit: part.toString(16).toUpperCase(), bits: part.toString(2).padStart(high - low + 1, "0"), short: each - (high - low + 1) };
+});
+const MOST_TERMS = 12;
+export const terms = (value, width) => {
+  const set = numberForms(value, width).set.reverse(); const one = (bit) => ({ low: bit, high: bit, text: commas(1n << BigInt(bit)) });
+  if (set.length <= MOST_TERMS) return set.map(one);
+  const hidden = set.slice(4); return [...set.slice(0, 4).map(one), { low: hidden.at(-1), high: hidden[0], text: `${hidden.length} more`, more: true }];
+};
+const WORDS = ["", "one", "two", "three"]; const PLACES = { 16: ["", "sixteens", "256s", "4,096s"], 8: ["", "eights", "64s", "512s"] };
+const added = (part) => [8, 4, 2, 1].filter((worth) => part & worth);
+// What one digit or one switch is, for the line under the picture.
+export const aboutDigit = ({ low, part, digit, bits, short }, each) => {
+  const worths = added(part); const sum = worths.length > 1 ? `: ${worths.join(" + ")} = ${part}` : part > 1 ? `: only the ${part} is on` : "";
+  const place = low / each, size = PLACES[2 ** each][place]; const far = !low || !part ? "" : size ? ` It is in the ${size}, so here it is worth ${commas(BigInt(part) << BigInt(low))}.` : low < 40 ? ` In this place it is worth ${commas(BigInt(part) << BigInt(low))}.` : "";
+  const lead = short ? ` Only ${WORDS[each - short]} ${each - short === 1 ? "switch is" : "switches are"} left over for it.` : "";
+  return `${digit} is ${bits}${sum}.${far}${lead}`;
+};
+export const aboutBit = (value, bit) => { const worth = bit < 40 ? commas(1n << BigInt(bit)) : `2 to the power ${bit}`; return value >> BigInt(bit) & 1n ? `This switch is on, so its ${worth} is part of the total.` : `This switch is off. Turn it on to add ${worth}.`; };
+
 export const explainNumber = (value, width) => {
-  const { set, hex, signed, negative, little } = numberForms(value, width); const steps = [];
-  const parts = [...set].reverse().map((i) => commas(1n << BigInt(i)));
-  steps.push({ show: "ones", text: !set.length ? "Every switch is off, so there is nothing to add up. Turn one on." : set.length === 1 ? `One switch is on, and it is worth ${parts[0]}.` : `Each switch is worth twice the one on its right. Add up the ones that are on: ${parts.length <= 8 ? parts.join(" + ") : `${parts.slice(0, 4).join(" + ")} and ${parts.length - 4} more`} = ${commas(value)}.` });
-  const last = Number(value & 15n);
-  steps.push({ show: "nibble", text: `Four switches make one hex digit, so hex is binary with less to read. The last four are ${last.toString(2).padStart(4, "0")}, which is ${last}${last > 9 ? `, written ${last.toString(16).toUpperCase()}` : ""}.` });
-  steps.push({ show: "all", text: `${width} switches can make ${width === 64 ? "2 to the power 64" : commas(1n << BigInt(width))} different patterns, so the biggest number they hold is ${commas(ones(width))}.` });
+  const { hex, signed, negative, little } = numberForms(value, width); const steps = []; const sum = terms(value, width), parts = sum.map((one) => one.text);
+  const example = (each) => { const all = cut(value, width, each); return all.findLast((one) => added(one.part).length > 1) ?? all.findLast((one) => one.part) ?? all.at(-1); };
+  const made = (one) => (added(one.part).length > 1 ? `${one.digit}${one.part > 9 ? ` is ${one.part}, which` : ""} is ${added(one.part).join(" + ")}, so its switches are ${one.bits}` : `${one.digit} is ${one.bits}`);
+  steps.push({ show: "hex", text: `Hex to binary: swap each digit for its own four switches, worth 8, 4, 2 and 1. Here ${made(example(4))}.` });
+  steps.push({ show: "decimal", text: `Binary to decimal: ${!sum.length ? "add up what is on. Nothing is, so this is 0." : `each switch is worth twice the one on its right. Add up the ones that are on: ${sum.at(-1).more ? `${parts.slice(0, -1).join(" + ")} and ${parts.at(-1)} make` : sum.length > 1 ? `${parts.join(" + ")} =` : "here that is just"} ${commas(value)}.`}` });
+  if (sum.length > 1) {
+    let left = value; const takes = numberForms(value, width).set.reverse().slice(0, 3).map((bit) => { const was = left; left -= 1n << BigInt(bit); return `${commas(was)} \u2212 ${commas(1n << BigInt(bit))} = ${commas(left)}`; });
+    steps.push({ show: "decimal", text: `Decimal to binary: take away the biggest worth that fits, turn that switch on, and go again until nothing is left. ${takes.join(", then ")}${left ? ", and so on" : ""}.` });
+  }
+  steps.push({ show: "octal", text: `Binary to octal: cut the same switches into threes, starting from the right, worth 4, 2 and 1. Here ${made(example(3))}.` });
   if (negative) steps.push({ show: "top", text: `The first switch is on. A program that allows numbers below zero reads this one as ${commas(signed)}, by taking ${width === 64 ? "2 to the power 64" : commas(1n << BigInt(width))} away.` });
   if (width > 8) steps.push({ show: "bytes", text: `Intel, AMD and most Arm machines keep the smallest byte first, so in a memory dump ${hex} reads ${little}. Network packets send it the way it is written.` });
   return steps;

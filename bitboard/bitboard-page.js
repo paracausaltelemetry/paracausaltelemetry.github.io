@@ -5,7 +5,7 @@
 import { initCommandPalette } from "../js/command-palette.js?v=search12";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import * as m from "./model.js?v=bb1";
+import * as m from "./model.js?v=bb2";
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...inside) => {
@@ -31,7 +31,7 @@ const answers = (view, rows) => fill(view.part("answers"), rows.filter(Boolean).
 
 // The steps. Pressing or pointing at one lights the part of the drawing it is about.
 const steps = (view, list, lights = []) => { view.part("hint").hidden = !lights.length; fill(view.part("steps"), list.map(({ show, text, watch }) => {
-  const words = lights.some((name) => show.startsWith(name)) ? h("button", { type: "button", "aria-pressed": "false", onclick: (event) => { const on = view.root.dataset.held !== show; view.root.dataset.held = on ? show : ""; light(view, on ? show : ""); for (const b of view.part("steps").querySelectorAll("button")) b.setAttribute("aria-pressed", String(on && b === event.currentTarget)); }, onpointerenter: (event) => { if (event.pointerType === "mouse") light(view, show); }, onpointerleave: () => light(view, view.root.dataset.held ?? "") }, text) : h("p", {}, text);
+  const words = lights.some((name) => show.startsWith(name)) ? h("button", { type: "button", "aria-pressed": "false", onclick: (event) => { const on = view.root.dataset.held !== show; view.letGo?.(); view.root.dataset.held = on ? show : ""; light(view, on ? show : ""); for (const b of view.part("steps").querySelectorAll("button")) b.setAttribute("aria-pressed", String(on && b === event.currentTarget)); }, onpointerenter: (event) => { if (event.pointerType === "mouse") light(view, show); }, onpointerleave: () => light(view, view.root.dataset.held ?? "") }, text) : h("p", {}, text);
   return h("li", { class: watch ? "is-watch" : "" }, words);
 })); };
 const light = (view, show) => { if (show) view.root.dataset.show = show; else delete view.root.dataset.show; };
@@ -42,12 +42,12 @@ const VIEW_NAMES = { subnet: "Subnets", range: "Subnets", number: "Numbers", tex
 /* ---------- the board of switches ---------- */
 // Cells in a row that act as one stop for the Tab key: arrows move along it.
 const ORDINAL = ["first", "second", "third", "fourth"];
+const rove = (box, ...lists) => { box.onkeydown = (event) => { for (const list of lists) { const at = list.indexOf(document.activeElement); const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: list.length - 1 }[event.key]; if (to === undefined || at < 0) continue; event.preventDefault(); const next = list[Math.max(0, Math.min(list.length - 1, to))]; for (const one of list) one.tabIndex = one === next ? 0 : -1; next.focus(); return; } }; };
 const switches = (box, count, { worth, name, flip }) => {
   if (box.children.length === count && box.dataset.count === String(count)) return [...box.children];
   box.dataset.count = count; box.style.setProperty("--cells", count);
   const cells = Array.from({ length: count }, (_, i) => h("button", { type: "button", class: "bb-cell", tabIndex: i ? -1 : 0, "aria-label": name(i), onclick: () => flip(count - 1 - i) }, h("small", {}, worth(i)), h("b")));
-  box.onkeydown = (event) => { const at = cells.indexOf(document.activeElement); const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: count - 1 }[event.key]; if (to === undefined || at < 0) return; event.preventDefault(); const next = cells[Math.max(0, Math.min(count - 1, to))]; for (const c of cells) c.tabIndex = c === next ? 0 : -1; next.focus(); };
-  box.replaceChildren(...cells); return cells;
+  rove(box, cells); box.replaceChildren(...cells); return cells;
 };
 const setCell = (cell, on) => { cell.setAttribute("aria-pressed", String(Boolean(on))); cell.lastChild.textContent = on ? "1" : "0"; };
 
@@ -179,22 +179,55 @@ const range = new View("range");
 }
 
 /* Numbers. */
+// One number, four ways. Hex sits on top of its switches, octal hangs under them,
+// and decimal is what they add up to. Pointing at any part lights what it is made of.
 const number = new View("number");
 {
   const v = number; const input = box(v, "number", "text", true); const forms = { decimal: (f) => f.decimal, hex: (f) => f.hex.replace(/^0x0+(?=.)/, "0x"), binary: (f) => `0b${f.binary.replaceAll(" ", "").replace(/^0+(?=.)/, "")}`, octal: (f) => f.octal };
   const change = (value) => { v.now.text = forms[v.now.base](m.numberForms(value, v.now.width)); put(input, v.now.text); v.show(true); };
   for (const b of v.part("base").querySelectorAll("button")) b.addEventListener("click", () => { const was = v.now.base; v.chosen = true; v.now.base = b.value; if (/^0[xbo]/i.test(v.now.text.trim()) || (was === "hex" && /[a-f]/i.test(v.now.text))) v.now.text = forms[b.value](m.numberForms(v.value, v.now.width)); put(input, v.now.text); v.show(true); });
   for (const b of v.part("width").querySelectorAll("button")) b.addEventListener("click", () => { const wide = Number(b.value); const low = m.widthFor(v.value); if (wide < low) { const note = v.part("note"); note.classList.add("is-wrong"); note.replaceChildren(`${m.commas(v.value)} does not fit in ${wide} bits.`); return; } v.wide = wide; v.show(true); });
+  // Counting: a full board goes round to 0, as it does in a real program.
+  const count = (by) => { const width = v.wide = v.now.width, top = 1n << BigInt(width), next = (v.value + by + top) % top; change(next); if (next === 0n && by > 0n) v.say(`All ${width} switches were on, so adding one turns them all off. Programs call that an overflow.`); else if (by < 0n && next === top - 1n) v.say(`There is nothing below 0 on this board, so it goes round to the biggest number ${width} switches can hold.`); };
+  v.part("less").addEventListener("click", () => count(-1n)); v.part("more").addEventListener("click", () => count(1n));
+
+  // Following one digit or one switch through the picture.
+  const bases = v.part("bases"), key = v.part("key"); const parts = () => [...bases.querySelectorAll("[data-low]")]; const PARTS = ".bb-digit, .bb-trio, .bb-cell, .bb-term";
+  const follow = (part) => {
+    const low = Number(part?.dataset.low), high = Number(part?.dataset.high); const bit = part && !part.matches(".bb-digit, .bb-trio");
+    for (const one of parts()) one.classList.toggle("is-lit", Boolean(part) && (one === part || (Number(one.dataset.low) <= high && Number(one.dataset.high) >= low && (bit || one.matches(".bb-cell, .bb-term")))));
+    bases.classList.toggle("is-following", Boolean(part) && !bit);
+    fill(key, part ? low === high && bit ? m.aboutBit(v.value, low) : part.about ?? "" : `Each switch shows ${v.now.width <= 16 ? "what it is worth" : "its number, counted from the right"}. Pick any digit to see the switches that make it.`);
+  };
+  const back = () => follow(v.held?.isConnected ? v.held : null);
+  v.letGo = () => { if (v.held) hold(v.held); }; // a step and a digit are never both picked
+  const hold = (part) => { v.held = v.held === part ? null : part; if (v.held && v.root.dataset.held) { v.root.dataset.held = ""; light(v, ""); for (const b of v.part("steps").querySelectorAll("button")) b.setAttribute("aria-pressed", "false"); } for (const one of bases.querySelectorAll(".bb-digit, .bb-trio")) one.setAttribute("aria-pressed", String(one === v.held)); follow(v.held); };
+  bases.addEventListener("pointerover", (event) => { if (event.pointerType !== "mouse") return; const part = event.target.closest(PARTS); if (part && !part.classList.contains("is-more")) { v.over = part; follow(part); } else { v.over = null; back(); } });
+  bases.addEventListener("pointerleave", () => { v.over = null; back(); });
+  bases.addEventListener("focusin", (event) => { if (event.target.matches(":focus-visible")) follow(event.target.closest(PARTS)); }); bases.addEventListener("focusout", back);
+
+  const mark = (node, { low, high }) => { node.dataset.low = low; node.dataset.high = high; return node; };
+  const say = (node, text) => { if (node.textContent === text) return; const first = !node.textContent; node.textContent = text; if (!first) { node.classList.remove("is-new"); void node.offsetWidth; node.classList.add("is-new"); } };
+  // The buttons are made once for each width, so the one in use keeps its focus.
+  const build = (width, four, three) => {
+    const cells = Array.from({ length: width }, (_, i) => { const bit = width - 1 - i; return mark(h("button", { type: "button", class: `bb-cell is-net${i ? "" : " is-top"}`, tabIndex: i ? -1 : 0, "aria-label": `Bit ${bit}, worth ${bit < 40 ? m.commas(2 ** bit) : `2 to the power ${bit}`}`, onclick: () => { v.held = null; change(v.value ^ (1n << BigInt(bit))); follow(cells[i]); } }, h("small", {}, width <= 16 ? 2 ** bit : bit), h("b")), { low: bit, high: bit }); });
+    const digits = four.map((one, i) => mark(h("button", { type: "button", class: "bb-digit", tabIndex: i ? -1 : 0, "aria-pressed": "false", onclick: (event) => hold(event.currentTarget) }, h("b")), one));
+    const trios = three.map((one, i) => mark(h("button", { type: "button", class: "bb-trio", tabIndex: i ? -1 : 0, "aria-pressed": "false", style: { "--n": one.high - one.low + 1 }, onclick: (event) => hold(event.currentTarget) }, h("small", { "aria-hidden": "true" }), h("b")), one));
+    bases.dataset.bits = width; bases.style.setProperty("--cells", width); bases.style.setProperty("--trios", three.length); v.held = null;
+    v.part("cells").replaceChildren(...digits.map((digit, i) => h("div", { class: "bb-quad" }, digit, h("div", {}, cells.slice(i * 4, i * 4 + 4))))); v.part("trios").replaceChildren(...trios); rove(v.part("cells"), cells, digits); rove(v.part("trios"), trios);
+    v.made = { width, cells, digits, trios };
+  };
   v.draw = (typed) => {
     if (!v.now.text.trim() && !v.chosen) v.now.base = "decimal"; // hex noticed for one number is not kept for the next
     const read = m.readNumber(v.now.text, typed && /^\s*0[xbo]/i.test(v.now.text) ? undefined : v.now.base === "decimal" && !/^[\s\d,_-]+$/.test(v.now.text) ? undefined : v.now.base); const value = v.value = read.value; v.now.base = read.base; const width = v.now.width = Math.max(read.width, v.wide ?? 16); pick(v.part("base"), read.base); pick(v.part("width"), width);
-    const board = v.part("cells"); const f = m.numberForms(value, width); board.classList.toggle("is-long", width > 32); board.classList.toggle("is-wide", width <= 16);
-    const cells = switches(board, width, { worth: (i) => { const bit = width - 1 - i; return width <= 16 ? 2 ** bit : bit; }, name: (i) => `Bit ${width - 1 - i}, worth ${width - 1 - i < 40 ? m.commas(2 ** (width - 1 - i)) : `2 to the power ${width - 1 - i}`}`, flip: (bit) => change(v.value ^ (1n << BigInt(bit))) });
-    cells.forEach((cell, i) => { setCell(cell, value >> BigInt(width - 1 - i) & 1n); cell.classList.add("is-net"); cell.classList.toggle("is-low", i >= width - 4); cell.classList.toggle("is-top", !i); });
-    const hex = v.part("nibbles"); hex.style.setProperty("--cells", width); hex.classList.toggle("is-long", width > 32); hex.classList.toggle("is-wide", width <= 16); fill(hex, [...f.hex.slice(2)].map((digit) => h("i", {}, digit)));
-    fill(v.part("key"), `Each switch shows ${width <= 16 ? "what it is worth" : "its bit number, counted from the right"}. Every four make one hex digit.`);
-    answers(v, [["Decimal", m.commas(value), { copy: f.decimal }], ["Hex", f.hex], ["Binary", f.binary, { copy: f.binary.replaceAll(" ", "") }], ["Octal", f.octal], f.negative && ["With a sign", m.commas(f.signed), { copy: f.signed }], f.character && ["As a character", f.character, { plain: f.character.length > 1 }], width > 8 && ["Bytes in memory", f.little, { note: "smallest first" }], width === 32 && ["As an IPv4 address", m.write4(value)]]);
-    steps(v, m.explainNumber(value, width), ["ones", "nibble", "top"]);
+    const f = m.numberForms(value, width), four = m.cut(value, width, 4), three = m.cut(value, width, 3), sum = m.terms(value, width);
+    if (v.made?.width !== width) build(width, four, three);
+    v.made.cells.forEach((cell, i) => setCell(cell, value >> BigInt(width - 1 - i) & 1n));
+    for (const [nodes, all, each, name] of [[v.made.digits, four, 4, "Hex"], [v.made.trios, three, 3, "Octal"]]) nodes.forEach((node, i) => { say(node.lastChild, all[i].digit); node.about = m.aboutDigit(all[i], each); node.setAttribute("aria-label", `${name} digit ${node.about}`); if (each === 3) node.firstChild.replaceChildren(h("s", {}, "0".repeat(all[i].short)), all[i].bits); });
+    fill(v.part("sum"), sum.flatMap((one, i) => [i ? h("span", { class: "bb-plus" }, "+") : null, mark(h("span", { class: `bb-term${one.more ? " is-more" : ""}` }, one.text), one)]), h("span", { class: "bb-total" }, sum.length ? h("span", { class: "bb-plus" }, "=") : null, h("strong", {}, m.commas(value))));
+    if (v.over && !v.over.isConnected) v.over = null; if (v.over) follow(v.over); else back();
+    answers(v, [["Decimal", m.commas(value), { copy: f.decimal }], ["Hex", f.hex], ["Binary", f.binary, { copy: f.binary.replaceAll(" ", "") }], ["Octal", f.octal], f.negative && ["With a sign", m.commas(f.signed), { copy: f.signed }], f.character && ["As a character", f.character, { plain: f.character.length > 1 }], width > 8 && ["Bytes in memory", f.little, { note: "smallest first" }], width === 32 && ["As an IPv4 address", m.write4(value)], ["Most it can hold", m.commas((1n << BigInt(width)) - 1n), { note: `with ${width} bits`, copy: String((1n << BigInt(width)) - 1n) }]]);
+    steps(v, m.explainNumber(value, width), ["hex", "decimal", "octal", "top"]);
   };
   v.hash = () => (v.now.base === "decimal" || /^0[xbo]/i.test(v.now.text.trim()) ? v.now.text : forms[v.now.base](m.numberForms(v.value, v.now.width))); v.open = (text) => { v.now.text = text; v.now.base = "decimal"; v.wide = undefined; put(input, text); };
 }

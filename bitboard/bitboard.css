@@ -48,6 +48,8 @@
 .bb-choice [aria-pressed="true"], .bb-choice [aria-pressed="true"]:hover { background: var(--text); color: var(--bg); }
 .bb-join { display: flex; }
 .bb-join input { flex: 1; width: 11rem; }
+.bb-join:has(#bb-number) { width: 20.5rem; max-width: 100%; }
+.bb-join #bb-number { min-width: 0; }
 .bb-join button, .bb-moves button { min-height: 46px; padding: 0 1rem; border: 1px solid var(--line-strong); background: none; color: var(--text); }
 .bb-join button { border-left: 0; }
 :is(.bb-join, .bb-moves, .bb-cut) button:not(:disabled):hover { background: var(--bb-host-soft); }
@@ -92,12 +94,51 @@
 .bb-line i:is(:nth-child(8n + 9)):not(.is-edge) { box-shadow: inset 1px 0 0 var(--line-strong); }
 
 /* Pointing at a step lights the part of the board it is about. */
-[data-show="network"] :is(.bb-cell, .bb-line i):not(.is-net, .is-cut), [data-show="host"] :is(.bb-cell, .bb-line i):not(.is-host, .is-cut), [data-show="octet-0"] :is(.bb-cell, .bb-line i):not([data-octet="0"]), [data-show="octet-1"] :is(.bb-cell, .bb-line i):not([data-octet="1"]), [data-show="octet-2"] :is(.bb-cell, .bb-line i):not([data-octet="2"]), [data-show="octet-3"] :is(.bb-cell, .bb-line i):not([data-octet="3"]), [data-show="ends"] :is(.bb-row-address, .bb-row-mask), [data-show="line"] :is(.bb-row-first, .bb-row-last, .bb-row-address), [data-show="same"] .bb-line i.is-parting ~ i, [data-show="ones"] .bb-cell[aria-pressed="false"], [data-show="nibble"] .bb-cell:not(.is-low), [data-show="nibble"] .bb-nibbles i:not(:last-child), [data-show="top"] .bb-cell:not(.is-top) { opacity: 0.22; }
+[data-show="network"] :is(.bb-cell, .bb-line i):not(.is-net, .is-cut), [data-show="host"] :is(.bb-cell, .bb-line i):not(.is-host, .is-cut), [data-show="octet-0"] :is(.bb-cell, .bb-line i):not([data-octet="0"]), [data-show="octet-1"] :is(.bb-cell, .bb-line i):not([data-octet="1"]), [data-show="octet-2"] :is(.bb-cell, .bb-line i):not([data-octet="2"]), [data-show="octet-3"] :is(.bb-cell, .bb-line i):not([data-octet="3"]), [data-show="ends"] :is(.bb-row-address, .bb-row-mask), [data-show="line"] :is(.bb-row-first, .bb-row-last, .bb-row-address), [data-show="same"] .bb-line i.is-parting ~ i, [data-show="hex"] :is(.bb-trio, .bb-sum), [data-show="octal"] :is(.bb-digit, .bb-sum), [data-show="decimal"] :is(.bb-digit, .bb-trio, .bb-cell[aria-pressed="false"]), [data-show="top"] :is(.bb-digit, .bb-trio, .bb-sum, .bb-cell:not(.is-top)) { opacity: 0.22; }
 
-/* Numbers: a hex digit under every four switches. */
-.bb-board-number .bb-cells.is-wide { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-.bb-nibbles { display: none; }
-.bb-key { margin-top: 0.7rem; color: var(--muted); line-height: 1.5; }
+/* Numbers: one row of switches read four ways. Hex holds four from above, octal
+   three from below, and decimal is what they add up to. A bracket shows which. */
+.bb-bases { display: grid; }
+.bb-base { display: flex; gap: 1.4rem; white-space: nowrap; margin: 0 0 0.3rem; line-height: 1.3; }
+.bb-base b { font: 600 1rem/1.3 var(--font-display); }
+.bb-base small { margin-left: 0.25rem; color: var(--muted); font-size: 0.85rem; }
+.bb-quads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.7rem; margin-bottom: 1.3rem; }
+.bb-quad > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bb-quads .bb-cell { border: solid var(--bg); border-width: 0 1px; }
+.bb-quads .bb-quad:nth-child(n + 2) .bb-cell:first-child { border-left-width: 3px; }
+:is(.bb-digit, .bb-trio) { display: grid; justify-items: center; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); transition: background-color 0.12s, color 0.12s, opacity 0.15s; }
+:is(.bb-digit, .bb-trio) b { font: 600 1.55rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.bb-digit { width: 100%; height: 2.9rem; grid-template-rows: 1fr 9px; align-items: center; }
+.bb-digit::after, .bb-trio::before { content: ""; width: calc(100% - 8px); height: 6px; border: 2px solid var(--muted); }
+.bb-digit::after { border-bottom: 0; }
+.bb-trio::before { order: 1; margin: 3px 0 0.1rem; border-top: 0; }
+.bb-trio b { order: 2; }
+.bb-trios { display: grid; grid-template-columns: repeat(var(--trios), minmax(0, 1fr)); row-gap: 0.7rem; margin-bottom: 1.3rem; }
+[data-bits="64"] .bb-trios { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+.bb-trio small { padding-top: 0.25rem; font: 500 0.78rem/1.2 var(--font-mono); }
+.bb-trio s { color: var(--muted); text-decoration: none; opacity: 0.55; }
+.bb-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.4rem; margin: 0; font-variant-numeric: tabular-nums; transition: opacity 0.15s; }
+.bb-term { padding: 0.2rem 0.45rem; background: var(--bb-net-soft); transition: background-color 0.12s, color 0.12s, opacity 0.15s; }
+.bb-plus { color: var(--muted); }
+.bb-total { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; }
+.bb-sum strong { min-width: 0; font: 600 1.55rem/1.2 var(--font-display); overflow-wrap: anywhere; }
+:is(.bb-digit, .bb-trio, .bb-term).is-lit { background: var(--text); color: var(--bg); }
+.bb-trio.is-lit s { color: inherit; }
+.bb-digit.is-lit::after, .bb-trio.is-lit::before { border-color: currentColor; }
+.bb-quads .bb-cell.is-lit { box-shadow: inset 0 0 0 2px var(--text); }
+.bb-quads .bb-cell[aria-pressed="true"].is-lit { box-shadow: inset 0 0 0 2px var(--bb-net), inset 0 0 0 4px var(--bb-net-ink); }
+.bb-view:not([data-show]) .is-following :is(.bb-digit, .bb-trio, .bb-cell, .bb-term, .bb-plus):not(.is-lit) { opacity: 0.25; }
+.is-new { animation: bb-turn 0.18s ease-out; }
+@keyframes bb-turn { from { opacity: 0; transform: translateY(-0.4rem); } }
+/* The switches and the octal digits share their columns when both fit on one line,
+   so each digit hangs from its own three. Otherwise octal shows its bits again. */
+/* On a phone the picture is taller than the screen, so the line about the picked digit stays in sight. */
+@media (max-width: 49.99rem) {
+  [data-bits="64"] .bb-sum strong { font-size: 1.1rem; }
+  .bb-board-number .bb-key { position: sticky; bottom: 0; min-height: 0; margin: 1.1rem -1.4rem -1.5rem; padding: 0.7rem 1.4rem 0.9rem; border-top: 1px solid var(--line); background: var(--bg); }
+}
+@media (max-width: 23rem) { :is([data-bits="32"], [data-bits="64"]) .bb-trios { grid-template-columns: repeat(8, minmax(0, 1fr)); } .bb-base { gap: 0.8rem; } .bb-base small { margin: 0; font-size: 0.78rem; } }
+.bb-key { min-height: 3.1em; margin-top: 1.1rem; color: var(--muted); line-height: 1.5; }
 
 /* Text: three bytes, twenty-four bits, four characters. */
 .bb-regroup { display: grid; gap: 4px; }
@@ -245,13 +286,24 @@ button.bb-answer:hover { background: var(--bb-host-soft); }
 /* A tablet: two numbers of the address to a line. */
 @media (min-width: 40rem) {
   .bb-cells { grid-template-columns: repeat(16, minmax(0, 1fr)); }
-  .bb-board-number .bb-cells.is-wide { grid-template-columns: repeat(min(var(--cells), 16), minmax(0, 1fr)); }
-  .bb-nibbles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin-top: 3px; }
-  .bb-nibbles:not(.is-wide) { display: none; }
-  .bb-nibbles[style*="--cells: 8"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bb-nibbles i { padding: 0.3rem 0; border-top: 2px solid var(--line-strong); font: 600 1.35rem/1.2 var(--font-display); font-style: normal; text-align: center; transition: opacity 0.15s; }
   .bb-answer { grid-template-columns: 8.6rem minmax(0, 1fr) 3.4rem; }
   .bb-answer .bb-value { grid-area: auto; }
+}
+/* Sixteen switches on one line, once "32768" fits in one of them. */
+@media (min-width: 50rem) {
+  .bb-bases { grid-template-columns: 6.4rem minmax(0, 1fr); }
+  .bb-base { display: grid; align-content: start; gap: 0; margin: 0; }
+  .bb-base small { display: block; margin: 0; }
+  .bb-base span { height: 2.9rem; }
+  .bb-quads { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-bits="8"] .bb-quads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-bits="8"] { max-width: 46rem; }
+  :is([data-bits="8"], [data-bits="16"]) .bb-trios { grid-template-columns: repeat(var(--cells), minmax(0, 1fr)); }
+  :is([data-bits="8"], [data-bits="16"]) .bb-trio { grid-column: span var(--n); }
+  :is([data-bits="8"], [data-bits="16"]) .bb-trio small { display: none; }
+  :is([data-bits="8"], [data-bits="16"]) .bb-quads { margin-bottom: 0; }
+  .bb-key { min-height: 1.6em; margin-left: 6.4rem; }
+  [data-bits="16"] .bb-cell small { font-size: clamp(0.66rem, 1.35vw, 0.75rem); }
 }
 @media (min-width: 50rem) { .bb-tables { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bb-tables tbody th { width: 3rem; } }
 @media (min-width: 60rem) {
@@ -273,12 +325,18 @@ button.bb-answer:hover { background: var(--bb-host-soft); }
   .bb-bits { grid-area: auto; }
   .bb-says { text-align: right; }
   .bb-prefix { font-size: 1.7rem; }
-  .bb-row .bb-cells, .bb-board-number .bb-cells:not(.is-wide) { grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 0; }
-  .bb-row .bb-cell, .bb-board-number .bb-cells:not(.is-wide) .bb-cell { min-height: 52px; border: solid var(--bg); border-width: 0 1px; }
-  .bb-row .bb-cell:nth-child(8n + 9), .bb-board-number .bb-cells:not(.is-wide) .bb-cell:nth-child(8n + 9) { border-left-width: 5px; }
+  .bb-row .bb-cells { grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 0; }
+  .bb-row .bb-cell { min-height: 52px; border: solid var(--bg); border-width: 0 1px; }
+  .bb-row .bb-cell:nth-child(8n + 9) { border-left-width: 5px; }
   .bb-line { font-size: 0.95rem; }
-  .bb-nibbles:not(.is-wide, .is-long) { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  :is([data-bits="32"], [data-bits="64"]) .bb-quads { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .bb-quads .bb-cell { min-height: 54px; }
+  [data-bits="32"] .bb-trios { grid-template-columns: repeat(32, minmax(0, 1fr)); }
+  [data-bits="32"] .bb-trio { grid-column: span var(--n); }
+  [data-bits="32"] .bb-trio small { display: none; }
+  [data-bits="32"] .bb-quads { margin-bottom: 0; }
+  [data-bits="64"] .bb-trios { grid-template-columns: repeat(22, minmax(0, 1fr)); }
   .bb-lower:not(.bb-lower-two) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 0.9fr); }
   .bb-lower > div:nth-child(3) { grid-column: auto; border-top: 0; border-left: 1px solid var(--line-strong); }
 }
-@media (prefers-reduced-motion: reduce) { .bb-main * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .bb-main * { transition: none !important; animation: none !important; } }

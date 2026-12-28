@@ -37,6 +37,10 @@ def note(page: Page):
     return page.locator('.bb-view:visible [data-part="note"]')
 
 
+def key_of(page: Page):
+    return page.locator('[data-part="key"]')
+
+
 def check_subnets(browser: Browser) -> None:
     """The box, the switches, the slider and the map all move the same network."""
     page = open_page(browser)
@@ -162,6 +166,84 @@ def check_numbers(browser: Browser) -> None:
     finish(page, "numbers")
 
 
+def check_bases(browser: Browser) -> None:
+    """One number four ways: picking a digit lights the switches and the sums that make it."""
+    page = open_page(browser, "/bitboard/#number=443")
+    digits, trios, cells, terms = (page.locator(f".bb-bases {part}") for part in (".bb-digit b", ".bb-trio b", ".bb-cell b", ".bb-term"))
+    key = key_of(page)
+    assert ["".join(all.all_text_contents()) for all in (digits, cells, trios)] == ["01BB", "0000000110111011", "000673"]
+    assert terms.all_text_contents() == ["256", "128", "32", "16", "8", "2", "1"]
+    expect(page.locator(".bb-sum strong")).to_have_text("443")
+    # An octal digit is as wide as its own three switches, and sits under them.
+    for name in (".bb-digit", ".bb-trio"):
+        apart = page.evaluate("""(name) => Math.max(...[...document.querySelectorAll(name)].map((one) => {
+            const own = [...document.querySelectorAll('.bb-bases .bb-cell')].filter((c) => +c.dataset.low >= +one.dataset.low && +c.dataset.low <= +one.dataset.high).map((c) => c.getBoundingClientRect());
+            const box = one.getBoundingClientRect(); return Math.max(Math.abs(box.left - own[0].left), Math.abs(box.right - own.at(-1).right)); }))""", name)
+        assert apart < 1.5, (name, apart)
+
+    lit = lambda: page.locator(".bb-bases .is-lit").evaluate_all("(all) => all.map((one) => one.querySelector('b')?.textContent ?? one.textContent)")
+    page.locator(".bb-digit").last.click()
+    assert lit() == ["B", "1", "0", "1", "1", "8", "2", "1"]
+    expect(key).to_have_text("B is 1011: 8 + 2 + 1 = 11.")
+    page.mouse.move(0, 0)
+    assert lit()[0] == "B", "a picked digit stays lit"
+    page.locator(".bb-trio").nth(4).hover()
+    assert lit() == ["1", "1", "1", "7", "32", "16", "8"]
+    expect(key).to_contain_text("in the eights, so here it is worth 56")
+    page.mouse.move(0, 0)
+    page.locator(".bb-digit").last.click()
+    page.mouse.move(0, 0)
+    assert lit() == []
+    # A switch belongs to one digit of each, and flipping it redraws all four.
+    page.get_by_role("button", name="Bit 6, worth 64", exact=True).click()
+    assert lit() == ["F", "1", "7", "64"]
+    assert ["".join(all.all_text_contents()) for all in (digits, trios)] == ["01FB", "000773"]
+    expect(key).to_contain_text("its 64 is part of the total")
+
+    # The digits are one stop for the Tab key too.
+    page.mouse.move(0, 0)
+    page.locator(".bb-trio").first.focus()
+    page.keyboard.press("End")
+    expect(page.locator(".bb-trio").last).to_be_focused()
+    expect(key).to_contain_text("3 is 011")
+    page.keyboard.press("Enter")
+    expect(page.locator(".bb-trio").last).to_have_attribute("aria-pressed", "true")
+
+    # Counting goes round, and says so.
+    page.locator('[data-part="width"]').get_by_role("button", name="16").click()
+    page.locator("#bb-number").fill("0xFFFF")
+    page.get_by_role("button", name="Add one").click()
+    expect(page.locator("#bb-number")).to_have_value("0x0")
+    expect(note(page)).to_contain_text("overflow")
+    expect(page.locator(".bb-sum")).to_have_text("0")
+    page.get_by_role("button", name="Take one away").click()
+    assert "".join(digits.all_text_contents()) == "FFFF"
+    assert terms.all_text_contents() == ["32,768", "16,384", "8,192", "4,096", "12 more"]
+    # A step lights its own rows.
+    page.locator(".bb-view:visible .bb-how button", has_text="Binary to octal").click()
+    page.mouse.move(0, 0)
+    page.wait_for_timeout(300)
+    seen = lambda part: page.locator(part).first.evaluate("(one) => getComputedStyle(one).opacity")
+    assert [seen(part) for part in (".bb-digit", ".bb-trio", ".bb-sum")] == ["0.22", "1", "0.22"]
+    # Picking a digit lets go of the step, and the other way round.
+    page.locator(".bb-digit").first.click()
+    assert page.locator('.bb-view:visible .bb-how [aria-pressed="true"]').count() == 0 and page.locator('[data-view="number"][data-show]').count() == 0
+    page.locator(".bb-view:visible .bb-how button", has_text="Hex to binary").click()
+    page.mouse.move(0, 0)
+    assert page.locator(".bb-bases .is-lit, .bb-bases [aria-pressed='true']:not(.bb-cell)").count() == 0
+    finish(page, "bases")
+
+    # On a phone octal shows its bits again, filled up to three, and a tap follows a digit.
+    page = open_page(browser, "/bitboard/#number=443", size=PHONE)
+    assert page.locator(".bb-trio small").all_inner_texts() == ["000", "000", "000", "110", "111", "011"]
+    page.locator(".bb-digit").nth(2).tap()
+    expect(key_of(page)).to_contain_text("It is in the sixteens, so here it is worth 176")
+    page.goto(f"{BASE}/bitboard/#number=0xDEADBEEFCAFE1234")
+    page.locator(".bb-digit").nth(4).tap()
+    expect(key_of(page)).to_be_in_viewport(ratio=1)
+    finish(page, "bases on a phone")
+
+
 def check_text(browser: Browser) -> None:
     page = open_page(browser, "/bitboard/#text")
     box = page.locator("#bb-text")
@@ -239,6 +321,14 @@ def check_sizes(browser: Browser) -> None:
                 tracks = page.locator(".bb-track").evaluate_all("(all) => all.map((t) => { const b = t.getBoundingClientRect(); return `${Math.round(b.left)} ${Math.round(b.width)}`; })")
                 assert len(set(tracks)) == 1, (size, tracks)
         finish(page, str(size))
+    # What a switch is worth fits inside it at every width, in between the usual ones too.
+    page = open_page(browser, "/bitboard/#number=443")
+    for width in (320, 390, 520, 640, 700, 799, 801, 890, 1000, 1112, 1183, 1185, 1366, 1920):
+        page.set_viewport_size({"width": width, "height": 900})
+        tight = page.locator(".bb-bases .bb-cell").evaluate_all("(all) => all.filter((c) => c.firstChild.scrollWidth > c.clientWidth || c.firstChild.getBoundingClientRect().width > c.clientWidth).map((c) => c.firstChild.textContent)")
+        assert not tight, (width, tight)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    finish(page, "widths")
     # Without JavaScript the table of sizes is still there.
     context = browser.new_context(java_script_enabled=False)
     page = context.new_page()
@@ -247,7 +337,7 @@ def check_sizes(browser: Browser) -> None:
     context.close()
 
 
-CHECKS = {"subnets": check_subnets, "networks": check_networks, "numbers": check_numbers, "text": check_text, "rest": check_rest, "sizes": check_sizes}
+CHECKS = {"subnets": check_subnets, "networks": check_networks, "numbers": check_numbers, "bases": check_bases, "text": check_text, "rest": check_rest, "sizes": check_sizes}
 
 if __name__ == "__main__":
     with sync_playwright() as playwright:
