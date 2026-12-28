@@ -3,6 +3,7 @@
 reviewed: 2026-12-23
 
 ## kerberoasting
+was: tech-t1558-003
 attack: T1558.003
 tools: *Rubeus, Impacket GetUserSPNs
 events: evt-4769, evt-4624, evt-kdc-201
@@ -129,6 +130,7 @@ Accounts at risk | Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true' -Propert
 Sign-in ticket requests | Security log, event 4768 | Windows | log | Kept by each domain controller, so collect from all of them.
 
 ## brute-force-and-password-guessing
+was: tech-t1110, tech-t1110-001
 attack: T1110.001
 tools: Hydra, NetExec
 events: evt-4625, evt-4740, evt-4624, evt-4771
@@ -192,6 +194,7 @@ Failed logins | /var/log/auth.log | Linux | log | Debian and Ubuntu. Red Hat use
 Lockout rules | net accounts /domain | Windows | command | Shows how many failures lock an account, and for how long.
 
 ## password-spraying
+was: tech-t1110-003
 attack: T1110.003
 tools: *NetExec, Kerbrute
 events: evt-4771, evt-4768, evt-4625, evt-4740, evt-4776, evt-adfs-1200, evt-sql-18456
@@ -252,6 +255,7 @@ Wrong passwords over Kerberos | Security log, event 4771 | Windows | log | Domai
 Cloud sign-ins | SigninLogs | Entra ID | log | ResultType 50126 is a wrong name or password.
 
 ## credential-stuffing
+was: tech-t1110-004
 attack: T1110.004
 events: ref-cloud-saas-email-microsoft-365-and-entra-telemetry
 links: attack-password-spraying, attack-brute-force-and-password-guessing, service-oauth-2-and-openid-connect

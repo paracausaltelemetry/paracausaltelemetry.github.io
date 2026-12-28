@@ -162,6 +162,7 @@ Empty the memory | Clear-DnsServerCache | Windows | command | For a Windows DNS 
 See what is remembered | Show-DnsServerCache | Windows | command | Save a copy before you clear it.
 
 ## dns-tunnelling
+was: tech-t1071-004
 attack: T1071.004, T1572
 events: ref-network-telemetry-zeek, sysmon-22
 links: service-dns, port-53, attack-c2-beaconing, attack-data-exfiltration
@@ -389,6 +390,7 @@ Refused connections | Security log, event 5157 | Windows | log | Needs auditing 
 Your own open doors | nmap -sV 10.0.8.0/24 | Network | command | Scan your own network before someone else does, and only with permission.
 
 ## c2-beaconing
+was: tech-t1071
 attack: T1071.001, T1573
 tools: *Cobalt Strike, Sliver, Havoc, Mythic
 events: ref-network-telemetry-zeek, sysmon-3, sysmon-22, sysmon-17, evt-5156
@@ -507,6 +509,7 @@ Double labels | eth.type == 0x8100 and vlan.etype == 0x8100 | Network | command 
 Ports that carry everything | show interfaces trunk | Network | command | On Cisco switches. Other makers have their own wording.
 
 ## smb-and-admin-share-lateral-movement
+was: tech-t1021-002
 attack: T1021.002
 tools: PsExec, NetExec
 events: evt-4624, evt-4648, evt-5140, evt-7045, sysmon-17
@@ -570,6 +573,7 @@ Hidden shares being used | Security log, event 5140 | Windows | log | Look for C
 Files from the drop | C:\Windows\Temp and C:\Windows | Windows | path | Look for new programs made at the same minute as the sign-in.
 
 ## rdp-abuse-and-session-hijacking
+was: tech-t1021-001
 attack: T1021.001, T1563.002
 tools: tscon
 events: rdp-1149, rdp-4778, evt-4624, evt-4625, sysmon-24, evt-4825, rdp-21, rdp-1024

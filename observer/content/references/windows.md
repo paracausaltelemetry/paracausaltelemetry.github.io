@@ -5,6 +5,7 @@ reviewed: 2026-12-27
 ## windows-cmd-exe-and-batch-execution
 also: Command Prompt, batch file, .bat, .cmd, wmiexec output, AutoRun
 tools: cmd.exe
+was: tech-t1059
 attack: T1059.003
 links: evt-4688, sysmon-1, ref-windows-powershell-for-defenders, ref-windows-wmi-and-wmic, attack-malicious-documents-and-macros, attack-web-shell, attack-smb-and-admin-share-lateral-movement
 source: Microsoft, the cmd command | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd
@@ -225,6 +226,7 @@ sc.exe query state= all
 ## windows-wmi-and-wmic
 also: Windows Management Instrumentation, Get-CimInstance, WmiPrvSE, Win32_Process, wmiexec
 tools: *WMIC, WMI
+was: tech-t1047
 attack: T1047
 links: ref-windows-cmd-exe-and-batch-execution, sysmon-1, sysmon-19, evt-4688, service-rpc-dcom-endpoint-mapper, service-winrm-wsman, attack-wmi-event-subscription-persistence
 source: Microsoft, about WMI | https://learn.microsoft.com/en-us/windows/win32/wmisdk/about-wmi

@@ -1,5 +1,5 @@
 import { createFacets } from "./facets.js?v=276fa973-1";
-import { search, suggest } from "./search.js?v=276fa973-1";
+import { search, suggest } from "./search.js?v=ow9";
 import { highlightElement } from "../highlight.js?v=276fa973";
 import { renderInside, renderOpened, renderRecord, renderWalk } from "./walk.js?v=ow8";
 
@@ -280,7 +280,7 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     if (entry.examples?.length) { const wrap = el("div", "observer-examples"); for (const example of entry.examples) wrap.append(renderExample(example)); card.append(section("Queries and commands", wrap)); }
     if (Array.isArray(entry.caveats)) card.append(section("Easy mistakes", renderList("ul", "observer-triage", entry.caveats)));
     else if (entry.caveats) card.append(section("What is normal", el("p", null, entry.caveats)));
-    if (entry.stop?.length) card.append(section(entry.kind === "attack" ? "How to stop it" : "How to keep it safe", renderList("ul", "observer-triage", entry.stop)));
+    if (entry.stop?.length) card.append(section(["attack", "technique", "concept"].includes(entry.kind) ? "How to stop it" : "How to keep it safe", renderList("ul", "observer-triage", entry.stop)));
     if (entry.walk || entry.inside || entry.record) card.append(where);
     if (entry.articleUrl || entry.topicUrl) {
       const link = el("a", "action primary", "Read the full article");
@@ -417,7 +417,7 @@ export function initObserver({ input, listbox, status, results, facetBar, store 
     for (const key of ["section", "platform"]) facets.set(key, params.get(key) || "");
     legacyDomain = params.get("domain") || "";
     legacyKind = params.get("kind") || "";
-    const id = params.get("id");
+    const id = store.findMeta(params.get("id"))?.id;
     const query = params.get("q");
     selectedId = id || "";
     if (query) { input.value = query; void runSearch(query, { updateUrl: false, preferId: id || "" }); }

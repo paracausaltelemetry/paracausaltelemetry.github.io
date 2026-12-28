@@ -24,7 +24,7 @@ const top = (query) => search(query).items[0]?.href;
 
 // The page each search is really after.
 for (const [query, href] of [
-  ["T1059", "/observer/?id=tech-t1059"], ["4688", "/observer/?id=evt-4688"], ["event 7045", "/observer/?id=evt-7045"], ["port 445", "/observer/?id=port-445"],
+  ["T1059", "/observer/?id=ref-windows-cmd-exe-and-batch-execution"], ["4688", "/observer/?id=evt-4688"], ["event 7045", "/observer/?id=evt-7045"], ["port 445", "/observer/?id=port-445"],
   ["Night shift", "/breakpoint/#py-01"], ["operation heatmap", "/activity/"], ["cpts", "/cpts/"], ["  Blue ", "/writeups/thm/red/thm-blue/"], ["bauxite", "/threat-actors/bauxite/"], ["splunk", "/field-guides/splunk/"],
   ["iloveyou", "/outbreaks/#iloveyou"], ["malware museum", "/outbreaks/"], ["outbreaks", "/outbreaks/"],
   ["space desk", "/space-desk/"], ["satellites", "/space-desk/"], ["luch", "/space-desk/#luch-5x"], ["ka-sat", "/space-desk/#ka-sat"],

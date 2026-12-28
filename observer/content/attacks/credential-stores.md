@@ -3,6 +3,7 @@
 reviewed: 2026-12-23
 
 ## lsass-credential-dumping
+was: tech-t1003, cred-lsass
 attack: T1003.001
 tools: *Mimikatz, ProcDump, Lsassy
 events: sysmon-10, evt-4688, def-1116, def-1121, evt-4703, evt-3077

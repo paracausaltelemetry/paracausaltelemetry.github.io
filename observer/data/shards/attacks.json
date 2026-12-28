@@ -2503,6 +2503,10 @@
       "keywords": [
         "brute force and password guessing",
         "credential and identity",
+        "t1110",
+        "brute force",
+        "t1110.001",
+        "password guessing",
         "hydra",
         "netexec"
       ],
@@ -2751,7 +2755,11 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1110",
+        "tech-t1110-001"
+      ]
     },
     {
       "id": "attack-business-email-compromise",
@@ -3038,6 +3046,8 @@
       "keywords": [
         "c2 beaconing",
         "network and physical",
+        "t1071",
+        "application layer protocol",
         "cobalt strike",
         "sliver",
         "havoc",
@@ -3308,7 +3318,10 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1071"
+      ]
     },
     {
       "id": "attack-ci-cd-secret-leakage",
@@ -4810,7 +4823,7 @@
         "learn": [
           {
             "id": "ref-windows-rammap-and-vmmap",
-            "title": "RAMMap and VMMap"
+            "title": "RAMMap and VMMap: where the memory went"
           }
         ],
         "attacks": [
@@ -5645,7 +5658,8 @@
       ],
       "keywords": [
         "credential stuffing",
-        "credential and identity"
+        "credential and identity",
+        "t1110.004"
       ],
       "categories": [
         "attacks",
@@ -5841,7 +5855,10 @@
             "quiet": "The account goes quiet. The next sign-in may come from a different country."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1110-004"
+      ]
     },
     {
       "id": "attack-cron-and-systemd-timer-persistence",
@@ -7741,7 +7758,9 @@
       ],
       "keywords": [
         "dll search-order hijacking and side-loading",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1574",
+        "hijack execution flow"
       ],
       "categories": [
         "attacks",
@@ -7937,7 +7956,10 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1574"
+      ]
     },
     {
       "id": "attack-dns-cache-poisoning",
@@ -8164,7 +8186,9 @@
       ],
       "keywords": [
         "dns tunnelling",
-        "network and physical"
+        "network and physical",
+        "t1071.004",
+        "dns"
       ],
       "categories": [
         "attacks",
@@ -8373,7 +8397,10 @@
             "then": "One of these means nothing. Thousands an hour to one domain is a tunnel."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1071-004"
+      ]
     },
     {
       "id": "attack-domain-trust-abuse",
@@ -9189,7 +9216,7 @@
         "learn": [
           {
             "id": "ref-windows-windows-event-logs-and-audit-policy",
-            "title": "Windows Event Logs and audit policy"
+            "title": "Windows event logs, and choosing what they record"
           }
         ],
         "attacks": [
@@ -10464,6 +10491,7 @@
       "keywords": [
         "golden ticket",
         "credential and identity",
+        "t1558.001",
         "mimikatz",
         "impacket ticketer",
         "rubeus"
@@ -10697,7 +10725,10 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1558-001"
+      ]
     },
     {
       "id": "attack-graphql-abuse",
@@ -12919,6 +12950,7 @@
       "keywords": [
         "kerberoasting",
         "credential and identity",
+        "t1558.003",
         "rubeus",
         "impacket getuserspns"
       ],
@@ -13153,7 +13185,10 @@
             "then": "To the server, this looks like any other login. The address is what gives it away."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1558-003"
+      ]
     },
     {
       "id": "attack-kerberos-delegation-abuse",
@@ -15158,7 +15193,10 @@
       ],
       "keywords": [
         "log clearing and defence impairment",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1070.001",
+        "t1562.001",
+        "t1562.002"
       ],
       "categories": [
         "attacks",
@@ -15415,7 +15453,12 @@
             "quiet": "Nothing new arrives. A server that has gone quiet is a sign in itself, so set an alert for silence."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1070-001",
+        "tech-t1562-001",
+        "tech-t1562-002"
+      ]
     },
     {
       "id": "attack-lsass-credential-dumping",
@@ -15438,6 +15481,8 @@
       "keywords": [
         "lsass credential dumping",
         "credential and identity",
+        "t1003",
+        "os credential dumping",
         "mimikatz",
         "procdump",
         "lsassy"
@@ -15678,7 +15723,11 @@
             "quiet": "Each use has its own signs. See pass the hash and pass the ticket."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1003",
+        "cred-lsass"
+      ]
     },
     {
       "id": "attack-mac-password-stealers",
@@ -19249,6 +19298,7 @@
       "keywords": [
         "password spraying",
         "credential and identity",
+        "t1110.003",
         "netexec",
         "kerbrute"
       ],
@@ -19488,7 +19538,10 @@
             "quiet": "Your VPN's own log has it. What it records depends on the make."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1110-003"
+      ]
     },
     {
       "id": "attack-path-traversal",
@@ -20755,6 +20808,7 @@
       "keywords": [
         "powershell abuse",
         "endpoint and persistence",
+        "t1059.001",
         "powershell"
       ],
       "categories": [
@@ -20983,7 +21037,10 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1059-001"
+      ]
     },
     {
       "id": "attack-process-injection",
@@ -21002,7 +21059,8 @@
       ],
       "keywords": [
         "process injection",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1055"
       ],
       "categories": [
         "attacks",
@@ -21223,7 +21281,10 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1055"
+      ]
     },
     {
       "id": "attack-public-cloud-snapshot-sharing",
@@ -21709,6 +21770,8 @@
       "keywords": [
         "rdp abuse and session hijacking",
         "network and physical",
+        "t1021.001",
+        "remote desktop protocol",
         "tscon"
       ],
       "categories": [
@@ -21982,7 +22045,10 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1021-001"
+      ]
     },
     {
       "id": "attack-registry-run-key-persistence",
@@ -22001,7 +22067,9 @@
       ],
       "keywords": [
         "registry run key persistence",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1547.001",
+        "registry run keys / startup folder"
       ],
       "categories": [
         "attacks",
@@ -22059,7 +22127,7 @@
         "events": [
           {
             "id": "reg-run-keys",
-            "title": "Run / RunOnce keys: autostart persistence"
+            "title": "Run and RunOnce keys: programs that start when you sign in"
           },
           {
             "id": "sysmon-13",
@@ -22200,7 +22268,10 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1547-001"
+      ]
     },
     {
       "id": "attack-rogue-access-point",
@@ -22855,6 +22926,8 @@
       "keywords": [
         "scheduled task persistence",
         "endpoint and persistence",
+        "t1053.005",
+        "scheduled task",
         "schtasks"
       ],
       "categories": [
@@ -23059,7 +23132,10 @@
             "quiet": "The task still runs. Compare the registry with the list from schtasks to find it."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1053-005"
+      ]
     },
     {
       "id": "attack-secrets-manager-theft",
@@ -25100,6 +25176,8 @@
       "keywords": [
         "smb and admin share lateral movement",
         "network and physical",
+        "t1021.002",
+        "smb/windows admin shares",
         "psexec",
         "netexec"
       ],
@@ -25358,7 +25436,10 @@
             "quiet": "How it is started leaves its own records: a service (7045), a scheduled task (4698) or WMI."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1021-002"
+      ]
     },
     {
       "id": "attack-snmp-abuse",
@@ -28689,6 +28770,10 @@
       "keywords": [
         "windows service execution",
         "endpoint and persistence",
+        "t1543.003",
+        "windows service",
+        "t1569.002",
+        "service execution",
         "psexec",
         "sc.exe",
         "impacket psexec"
@@ -28758,7 +28843,7 @@
           },
           {
             "id": "reg-services",
-            "title": "Services registry: service persistence & hijack"
+            "title": "The Services key: what every service runs"
           }
         ],
         "attacks": [
@@ -28931,7 +29016,11 @@
             "quiet": "Removing a service is not logged by default. The 7045 stays behind."
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1543-003",
+        "tech-t1569-002"
+      ]
     },
     {
       "id": "attack-wiper-and-destructive-malware",
@@ -29187,7 +29276,9 @@
       ],
       "keywords": [
         "wmi event subscription persistence",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1546.003",
+        "windows management instrumentation event subscription"
       ],
       "categories": [
         "attacks",
@@ -29413,7 +29504,10 @@
             }
           }
         ]
-      }
+      },
+      "former": [
+        "tech-t1546-003"
+      ]
     },
     {
       "id": "attack-workload-identity-abuse",

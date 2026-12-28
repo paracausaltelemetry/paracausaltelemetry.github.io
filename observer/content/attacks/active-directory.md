@@ -178,6 +178,7 @@ Service tickets | Security log, event 4769 | Windows | log | Join it to 4768 on 
 Tickets on this computer | klist sessions | Windows | command | Shows who is signed in. "klist" alone lists your own tickets.
 
 ## golden-ticket
+was: tech-t1558-001
 attack: T1558.001
 tools: Mimikatz, *Impacket ticketer, Rubeus
 events: evt-4769, evt-4768, evt-4624, evt-4765, evt-4770, evt-4627

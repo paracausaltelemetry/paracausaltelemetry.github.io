@@ -17,11 +17,13 @@
 
 ## Tools and logs
 
-`references`, with the same first lines, checks and rules as above. The page's id starts with `ref-`.
+`references`, with the same first lines, checks and rules as above. The page's id starts with `ref-`, unless the heading is a whole id: `art-` (a trace), `reg-` (a registry key), `persist-` (a way to stay) or `tech-` (a technique with no attack page of its own).
 
 - Each page shows one of three things to read: `### Inside`, for what a tool prints, a rule or a command line; `### Record`, for a log with named fields, written as an event's record is (below) and with the same switch; or `### Steps`, when the story is spread over more than one log.
 - `### Commands`: fenced blocks that start with `bash`, `powershell`, `kql` or `text` and a label.
 - `### Which` (optional): a heading, then `name | what it is for`.
+- `title:` without `on:` gives an existing page a plainer title.
+- `was: old-id, other-old-id` folds old pages into this one, here or on an attack page. The old addresses then open it, and the old ATT&CK numbers find it.
 - `### Check` (three), then `### Normal` or `### Mistakes` (a list), whichever helps more. `### Stop` and `### Find` are optional.
 
 ## Events

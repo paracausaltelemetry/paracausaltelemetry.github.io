@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildIndex, search, findById } from "../../js/observer/search.js?v=276fa973-1";
+import { buildIndex, search, findById } from "../../js/observer/search.js?v=ow9";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dataRoot = resolve(ROOT, "observer", "data");
@@ -21,10 +21,10 @@ const ids = (query) => results(query).map((entry) => entry.id);
 
 test("catalogue publishes schema v5 with contextual implementations and the expected record counts", () => {
   assert(catalogDocument.schemaVersion === 5, `expected schema v5, got ${catalogDocument.schemaVersion}`);
-  assert(catalogue.length === 724, `expected 724 entries, got ${catalogue.length}`);
+  assert(catalogue.length === 697, `expected 697 entries, got ${catalogue.length}`);
   assert(new Set(catalogue.map((entry) => entry.id)).size === catalogue.length, "duplicate catalogue id");
   assert(catalogue.every((entry) => entry.section && Array.isArray(entry.platforms) && entry.identifiers), "structured fields missing");
-  const expected = { services: 83, ports: 247, attacks: 127, artefacts: 51, "tool-hunting": 1, operational: 215 };
+  const expected = { services: 83, ports: 247, attacks: 127, artefacts: 51, "tool-hunting": 1, operational: 188 };
   for (const [section, count] of Object.entries(expected)) {
     assert(catalogue.filter((entry) => entry.section === section).length === count, `${section} count mismatch`);
   }
@@ -48,7 +48,31 @@ const exactFixtures = [
   ["BGP", "service-bgp"],
   ["Kerberos", "service-kerberos"],
   ["4625", "evt-4625"],
-  ["T1110", "tech-t1110"],
+  ["T1110", "attack-brute-force-and-password-guessing"],
+  ["T1003", "attack-lsass-credential-dumping"],
+  ["T1059", "ref-windows-cmd-exe-and-batch-execution"],
+  ["T1078", "tech-t1078"],
+  ["valid accounts", "tech-t1078"],
+  ["T1027", "tech-t1027"],
+  ["T1546.008", "reg-ifeo"],
+  ["sticky keys", "reg-ifeo"],
+  ["bitsadmin", "persist-bits"],
+  ["prefetch", "art-prefetch"],
+  ["shimcache", "art-shimcache"],
+  ["SRUDB", "art-srum"],
+  ["jump lists", "art-lnk-jumplists"],
+  ["ShellBags", "art-shellbags"],
+  ["UserAssist", "art-userassist"],
+  ["Userinit", "reg-winlogon"],
+  ["AppInit_DLLs", "reg-appinit"],
+  ["procmon", "ref-windows-process-monitor"],
+  ["Process Explorer", "ref-windows-process-explorer"],
+  ["autorunsc", "ref-windows-autoruns-and-autorunsc"],
+  ["KQL", "ref-detection-hunting-kql-for-detection-and-hunting"],
+  ["Splunk", "ref-detection-hunting-splunk-spl-for-detection-and-hunting"],
+  ["Sigma", "ref-detection-hunting-sigma-rules"],
+  ["Sysmon", "ref-windows-sysmon-architecture-configuration-and-event-model"],
+  ["auditpol", "ref-windows-windows-event-logs-and-audit-policy"],
   ["Shadow Credentials", "attack-shadow-credentials"],
   ["Terraform state", "artefact-terraform-state-files"],
   ["AWS IMDS", "service-aws-ec2-instance-metadata-service"],
@@ -206,8 +230,8 @@ test("no Observer page shows raw link code", () => {
 
 test("every rewritten page says something of its own", () => {
   // Tools and logs written in observer/content/references show one of three things.
-  const references = full.filter((entry) => entry.id.startsWith("ref-") && Array.isArray(entry.stop));
-  assert(references.length >= 19, `only ${references.length} tool and log pages are written`);
+  const references = full.filter((entry) => entry.section === "operational" && !["event", "sysmon"].includes(entry.kind));
+  assert(references.length === 64, `expected 64 tool, log, registry, trace and technique pages, got ${references.length}`);
   for (const entry of references) {
     assert([entry.walk, entry.inside, entry.record].filter(Boolean).length === 1, `${entry.id}: has no sample to read`);
     assert(entry.examples?.length && entry.examples.every((example) => example.type && example.label && example.code), `${entry.id}: has no commands`);
@@ -279,8 +303,16 @@ test("ATT&CK numbers elsewhere on the site are current", () => {
   }
 });
 
+test("the address of a page that was folded into another one still works", () => {
+  const former = catalogue.flatMap((entry) => (entry.former || []).map((old) => [old, entry.id]));
+  assert(former.length === 27 && new Set(former.map(([old]) => old)).size === 27, `expected 27 old addresses, got ${former.length}`);
+  for (const [old] of former) assert(!findById(full, old), `${old} is still a page`);
+  const text = JSON.stringify(full.map((entry) => entry.relationships || {}));
+  for (const [old] of former) assert(!text.includes(`"${old}"`), `a page still links to ${old}`);
+});
+
 test("a replaced ATT&CK number still finds its page", () => {
-  for (const [old, page] of [["T1562.001", "tech-t1562-001"], ["T1070.001", "tech-t1070-001"]]) assert(ids(old)[0] === page, `${old} gave ${ids(old)[0]}`);
+  for (const [old, page] of [["T1562.001", "attack-log-clearing-and-defence-impairment"], ["T1070.001", "attack-log-clearing-and-defence-impairment"]]) assert(ids(old)[0] === page, `${old} gave ${ids(old)[0]}`);
 });
 
 console.log(`\nObserver platform tests: ${passed} passed, ${failures.length} failed`);

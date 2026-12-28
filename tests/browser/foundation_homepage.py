@@ -297,9 +297,9 @@ def check_search(browser: Browser) -> None:
         assert_no_overflow(page)
 
         box.fill("T1059")
-        expect(options.first).to_contain_text("Command and Scripting Interpreter")
+        expect(options.first).to_contain_text("cmd.exe and batch execution")
         box.press("Enter")
-        page.wait_for_url("**/observer/?id=tech-t1059")
+        page.wait_for_url("**/observer/?id=ref-windows-cmd-exe-and-batch-execution")
         page.keyboard.press("Control+k")
         page.get_by_role("combobox", name="Search site").fill("night shift")
         expect(page.get_by_role("option").first).to_contain_text("Breakpoint level")

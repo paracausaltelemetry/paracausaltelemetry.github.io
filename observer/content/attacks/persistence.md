@@ -3,6 +3,7 @@
 reviewed: 2026-12-23
 
 ## registry-run-key-persistence
+was: tech-t1547-001
 attack: T1547.001
 events: reg-run-keys, sysmon-13, evt-4657
 links: attack-startup-folder-persistence, attack-scheduled-task-persistence
@@ -106,6 +107,7 @@ One person's folder | %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup | 
 The folder for everyone | %PROGRAMDATA%\Microsoft\Windows\Start Menu\Programs\StartUp | Windows | path | Type shell:common startup. Writing here needs an administrator.
 
 ## scheduled-task-persistence
+was: tech-t1053-005
 attack: T1053.005
 tools: schtasks
 events: evt-4698, sysmon-1, evt-4699, evt-task-106
@@ -160,6 +162,7 @@ Tasks in the registry | HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedu
 The list | schtasks /query /fo LIST /v | Windows | command | Shows what each one runs, and when it last ran.
 
 ## wmi-event-subscription-persistence
+was: tech-t1546-003
 attack: T1546.003
 events: sysmon-19, evt-wmi-5861
 links: attack-scheduled-task-persistence, attack-living-off-the-land-binaries
@@ -221,6 +224,7 @@ Rules being made | Microsoft-Windows-WMI-Activity/Operational, event 5861 | Wind
 The database | C:\Windows\System32\wbem\Repository\OBJECTS.DATA | Windows | path | Can be searched for the consumer's name in an investigation.
 
 ## windows-service-execution
+was: tech-t1543-003, tech-t1569-002
 attack: T1569.002, T1543.003
 tools: *PsExec, sc.exe, Impacket psexec
 events: evt-7045, evt-4697, reg-services
@@ -284,6 +288,7 @@ Services installed | System log, event 7045 | Windows | log | On by default, on 
 Services in place | HKLM\SYSTEM\CurrentControlSet\Services | Windows | registry | ImagePath is what will be run.
 
 ## dll-search-order-hijacking-and-side-loading
+was: tech-t1574
 attack: T1574.001
 events: sysmon-7, sysmon-1
 links: attack-living-off-the-land-binaries, attack-process-injection

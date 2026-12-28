@@ -18,7 +18,7 @@ const CHECK = process.argv.includes("--check");
 const SOURCE = "observer/content";
 const SHARDS = "observer/data/shards";
 const CATALOG = "observer/data/catalog.json";
-const GROUPS = { service: "services", port: "ports", artefact: "artefacts", attack: "attacks", ref: "learn", evt: "events", sysmon: "events", rdp: "events", def: "events", reg: "events", tech: "events", tool: "learn" };
+const GROUPS = { service: "services", port: "ports", artefact: "artefacts", attack: "attacks", ref: "learn", evt: "events", sysmon: "events", rdp: "events", def: "events", reg: "events", persist: "events", tech: "events", art: "artefacts", tool: "learn" };
 const text = (path) => readFileSync(resolve(ROOT, path), "utf8").replace(/\r\n/g, "\n");
 const json = (path) => JSON.parse(text(path));
 const errors = [];
@@ -150,20 +150,27 @@ const blocks = Object.keys(KINDS).flatMap((kind) => readdirSync(resolve(ROOT, SO
 const readMeta = (page, lines) => {
   const meta = { source: [] };
   for (const line of lines.split("\n")) {
-    const [, key, value] = /^(title|on|category|attack|tools|ports|also|events|links|source): (.+)$/.exec(line) || [];
+    const [, key, value] = /^(title|on|category|attack|tools|ports|also|was|events|links|source): (.+)$/.exec(line) || [];
     if (!key) errors.push(`${page}: cannot read "${line}"`);
     else if (key === "source") meta.source.push(value); else meta[key] = value;
   }
   return meta;
 };
-const idOf = (kind, block) => `${KINDS[kind].prefix}-${/^## ([a-z0-9-]+)$/m.exec(block)?.[1]}`;
+// A reference on a registry key, a trace, a way to persist or a technique gives its whole id.
+const idOf = (kind, block) => {
+  const name = /^## ([a-z0-9-]+)$/m.exec(block)?.[1];
+  return kind === "references" && /^(art|reg|persist|tech)-/.test(name) ? name : `${KINDS[kind].prefix}-${name}`;
+};
+const fold = new Map();
 
 // A page with a title of its own is added to Observer, in order, if it is not there yet.
 const DOMAINS = { windows: "endpoint", linux: "endpoint", macos: "endpoint", identity: "identity", cloud: "cloud", containers: "cloud-native", network: "network", web: "application-security" };
 for (const { kind, block } of blocks) {
   const id = idOf(kind, block);
   const { title, on, category, also } = readMeta(id, block.split("\n").slice(1).join("\n").trim().split(/\n{2,}/)[0]);
-  if (!title) continue;
+  // A page that already exists may only be given a plainer title.
+  if (title && !on) for (const entries of [shards[kind].entries, catalog.entries]) { const entry = entries.find((item) => item.id === id); if (entry) entry.title = title; }
+  if (!on) continue;
   const platforms = list(on);
   if (!platforms.length || platforms.some((name) => !DOMAINS[name]) || !catalog.entries.some((entry) => entry.section === kind && entry.categories.includes(category))) errors.push(`${id}: needs the platforms it is on, and a category that Observer has`);
   for (const entries of [shards[kind].entries, catalog.entries]) {
@@ -179,6 +186,23 @@ for (const { kind, block } of blocks) {
   }
   pages.set(id, catalog.entries.find((entry) => entry.id === id));
 }
+
+// "was:" names old pages that this one replaced. They go, and their addresses open this one.
+for (const { kind, block } of blocks) {
+  const id = idOf(kind, block);
+  for (const old of list(/^was: (.+)$/m.exec(block)?.[1])) {
+    if (fold.has(old) || blocks.some((item) => idOf(item.kind, item.block) === old)) errors.push(`${id}: ${old} is claimed twice`);
+    fold.set(old, id);
+  }
+}
+for (const document of [...Object.values(shards), catalog]) document.entries = document.entries.filter((entry) => !fold.has(entry.id));
+for (const old of fold.keys()) pages.delete(old);
+// tech-t1110-001 is still searched for as T1110.001, and by ATT&CK's name for it.
+const oldNames = (was) => was.flatMap((id) => {
+  const [, number, part] = /^tech-(t\d{4})(?:-(\d{3}))?$/.exec(id) || [];
+  const code = number && [number.toUpperCase(), part].filter(Boolean).join(".");
+  return code ? [code, ...(techniques[code] ? [techniques[code][0]] : [])] : [];
+});
 
 const written = new Set();
 // A search for a tool opens one page: the only one that names it, or the one that marks it with a star.
@@ -239,7 +263,7 @@ for (const { kind, block, reviewed } of blocks) {
     ...(parts.Record && { record: readRecord(page, parts.Record, errors) }),
     ...(parts.Which && readWhich(page, parts.Which)),
     ...(parts.Commands && { examples: readCommands(page, parts.Commands) }),
-    keywords: [...new Set([entry.title.toLowerCase(), ...entry.categories.slice(1).map((name) => name.replaceAll("-", " ")), ...ports, ...[...list(meta.also), ...tools.map(plain)].map((name) => name.toLowerCase())])],
+    keywords: [...new Set([entry.title.toLowerCase(), ...entry.categories.slice(1).map((name) => name.replaceAll("-", " ")), ...ports, ...[...list(meta.also), ...oldNames(list(meta.was)), ...tools.map(plain)].map((name) => name.toLowerCase())])],
     identifiers: { ...(reference && { eventIds: [] }), ports, filenames: kind === "artefacts" ? [...new Set(entry.identifiers.filenames)] : [], attackIds: list(meta.attack), paths: items.map((item) => item.value), implementations: tools.filter((tool) => owns(page, tool)).map(plain) },
     locationGuide: { summary: "", items },
     relationships,
@@ -247,7 +271,13 @@ for (const { kind, block, reviewed } of blocks) {
     attack: list(meta.attack).map((id) => technique(page, id)).filter(Boolean),
     sources, lastReviewed: reviewed
   });
+  if (meta.was) entry.former = list(meta.was);
+  if (reference) {
+    // What an older version of the page said, in parts this one does not have.
+    for (const [part, keys] of [["Which", ["fields", "fieldsTitle"]], ["Inside", ["inside"]], ["Record", ["record"]], ["Steps", ["walk"]], ["", ["detection", "severity"]]]) if (!parts[part]) for (const key of keys) delete entry[key];
+  }
   const card = pages.get(entry.id);
+  if (meta.was) card.former = entry.former;
   for (const key of Object.keys(card)) card[key] = entry[key];
 }
 

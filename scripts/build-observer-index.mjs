@@ -25,7 +25,9 @@ const KINDS = {
 
 const shorten = (text, room) => (text.length <= room ? text : `${text.slice(0, room - 1).replace(/\s+\S*$/, "")}…`);
 
+// Ties go to the first entry, so a page that took over an ATT&CK number comes before the events that mention it.
 const { entries } = JSON.parse(readFileSync(SOURCE, "utf8"));
+entries.sort((a, b) => Boolean(b.former) - Boolean(a.former));
 const index = {
   schemaVersion: 1,
   entries: entries.map(({ id, kind, title, aliases = [], keywords = [], summary = "", identifiers = {} }) => {

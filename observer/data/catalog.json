@@ -1159,7 +1159,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Run / RunOnce keys: autostart persistence",
+      "title": "Run and RunOnce keys: programs that start when you sign in",
       "aliases": [
         "Run Key",
         "RunOnce",
@@ -1167,31 +1167,35 @@
         "Autorun"
       ],
       "keywords": [
-        "persistence",
+        "run and runonce keys: programs that start when you sign in",
+        "registry",
         "run key",
         "runonce",
-        "autostart",
+        "registry run keys",
         "autorun",
-        "startup registry",
-        "asep"
+        "currentversion\\run"
       ],
       "categories": [
         "persistence",
         "registry"
       ],
-      "summary": "The most common persistence location on Windows. Anything listed here runs automatically at user logon (HKCU) or system start (HKLM). RunOnce entries run once and delete themselves.",
+      "summary": "Each value under these keys is a command line, and Windows runs it when somebody signs in. Run does it every time. RunOnce does it once, and removes the value first.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1547.001"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "reg-winlogon",
@@ -1203,37 +1207,40 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Winlogon Shell / Userinit: logon persistence",
+      "title": "Winlogon Shell and Userinit: what builds your desktop",
       "aliases": [
         "Winlogon Persistence",
         "Userinit",
         "Shell Key"
       ],
       "keywords": [
-        "persistence",
-        "winlogon",
+        "winlogon shell and userinit: what builds your desktop",
+        "registry",
+        "winlogon persistence",
         "userinit",
-        "shell",
-        "logon persistence",
-        "explorer.exe hijack"
+        "shell key",
+        "winlogon helper dll"
       ],
       "categories": [
         "persistence",
         "registry"
       ],
-      "summary": "Winlogon's Shell and Userinit values control what launches when a user logs on. Appending a payload (comma-separated) is a durable, high-privilege persistence technique.",
+      "summary": "Two values tell Windows what to start as you sign in. Userinit prepares your session, and Shell draws the desktop and taskbar.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1547.004"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+          "HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "reg-services",
@@ -1245,38 +1252,42 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Services registry: service persistence & hijack",
+      "title": "The Services key: what every service runs",
       "aliases": [
         "Service Registry",
         "Service ImagePath",
         "Service Persistence"
       ],
       "keywords": [
-        "persistence",
-        "services",
-        "imagepath",
-        "service hijack",
+        "the services key: what every service runs",
+        "registry",
+        "service registry",
+        "service imagepath",
         "servicedll",
-        "svchost",
-        "failure command"
+        "service persistence",
+        "failurecommand"
       ],
       "categories": [
         "persistence",
         "registry"
       ],
-      "summary": "Services are defined entirely in the registry. Attackers create new services, hijack an existing service's ImagePath/ServiceDll, or set a FailureCommand to gain SYSTEM-level, reboot-surviving persistence.",
+      "summary": "Every service and driver has a key here, with the program it runs, the account it uses and when it starts. The Services window is only a view of it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [
-          "T1543.003"
-        ],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1543.003",
+          "T1574.011"
+        ],
+        "paths": [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\<name>\\Parameters"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "reg-ifeo",
@@ -1288,7 +1299,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Image File Execution Options: debugger hijack",
+      "title": "Image File Execution Options: one program started in place of another",
       "aliases": [
         "IFEO",
         "Debugger Key",
@@ -1296,33 +1307,44 @@
         "sethc"
       ],
       "keywords": [
-        "persistence",
+        "image file execution options: one program started in place of another",
+        "registry",
+        "privilege",
         "ifeo",
-        "image file execution options",
-        "debugger",
-        "sticky keys",
+        "debugger key",
+        "accessibility hijack",
+        "accessibility features",
         "sethc",
         "utilman",
-        "accessibility"
+        "sticky keys",
+        "silentprocessexit",
+        "t1546.008"
       ],
       "categories": [
         "persistence",
         "registry",
         "privilege"
       ],
-      "summary": "IFEO lets you attach a 'debugger' that launches in place of a target executable. Attackers point accessibility binaries (sethc.exe, utilman.exe) at cmd.exe for a pre-logon SYSTEM shell, or hijack other binaries for persistence.",
+      "summary": "This key was made for developers. A Debugger value under a program's name tells Windows to start the debugger instead, and to hand it the program.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
+          "T1546.012",
           "T1546.008"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SilentProcessExit"
+        ],
+        "implementations": []
       },
       "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "former": [
+        "tech-t1546-008"
+      ]
     },
     {
       "id": "persist-wmi",
@@ -1334,38 +1356,39 @@
       "domains": [
         "endpoint"
       ],
-      "title": "WMI event subscription persistence",
+      "title": "WMI subscriptions: three objects that wait for something to happen",
       "aliases": [
         "WMI Persistence",
         "Permanent Event Subscription",
         "Filter Consumer Binding"
       ],
       "keywords": [
-        "persistence",
-        "wmi",
-        "event subscription",
-        "eventfilter",
-        "eventconsumer",
-        "filterbinding",
-        "commandlineeventconsumer",
-        "fileless"
+        "wmi subscriptions: three objects that wait for something to happen",
+        "wmi persistence",
+        "permanent event subscription",
+        "filter consumer binding",
+        "__eventfilter",
+        "commandlineeventconsumer"
       ],
       "categories": [
         "persistence"
       ],
-      "summary": "A fileless persistence technique: a WMI filter (trigger) is bound to a consumer (action) so attacker code runs on an event, with nothing in the usual Run/Startup locations.",
+      "summary": "WMI can watch for something and act when it happens. It takes three objects: what to wait for, what to do, and a link that joins the two.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1546.003"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "root\\subscription",
+          "C:\\Windows\\System32\\wbem\\Repository\\OBJECTS.DATA"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "persist-overview",
@@ -1377,7 +1400,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Persistence locations: where to look",
+      "title": "Persistence: where to look for something that comes back",
       "aliases": [
         "Persistence",
         "Autostart Locations",
@@ -1385,31 +1408,32 @@
         "Persistence Mechanisms"
       ],
       "keywords": [
+        "persistence: where to look for something that comes back",
         "persistence",
-        "autostart",
+        "autostart locations",
         "asep",
-        "survive reboot",
-        "foothold",
-        "where does malware persist",
-        "boot persistence",
-        "logon persistence"
+        "persistence mechanisms",
+        "autostart extensibility points"
       ],
       "categories": [
         "persistence"
       ],
-      "summary": "Persistence is not one answer, it is a set of autostart extensibility points (ASEPs). Junior analysts should learn the whole checklist rather than a single key.",
+      "summary": "Persistence is anything that starts a program again after a restart, a sign-out or a clean-up. Windows has dozens of places that can do it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [
-          "T1547"
-        ],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1547",
+          "T1053.005",
+          "T1543.003",
+          "T1546.003"
+        ],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "evt-1102",
@@ -2010,37 +2034,37 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Prefetch: evidence of execution",
+      "title": "Prefetch: which programs ran, and when",
       "aliases": [
         "Prefetch",
         "PF Files",
         "Evidence of Execution"
       ],
       "keywords": [
-        "prefetch",
+        "prefetch: which programs ran, and when",
+        "execution",
+        "pf files",
         "evidence of execution",
-        "program ran",
-        "pf file",
-        "first run",
-        "last run",
-        "run count",
-        "forensics"
+        ".pf",
+        "pecmd"
       ],
       "categories": [
         "forensics",
         "execution"
       ],
-      "summary": "Prefetch files prove a program executed, how many times, and when, even if the binary is now deleted. A cornerstone 'evidence of execution' artifact.",
+      "summary": "Windows writes a small file about each program that starts, so that it can load the program faster next time. The file stays when the program is deleted.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "C:\\Windows\\Prefetch\\"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "art-amcache",
@@ -2052,36 +2076,37 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Amcache.hve: execution & presence with hashes",
+      "title": "Amcache: programs that were on the disk, with their SHA-1",
       "aliases": [
         "Amcache",
         "Amcache Hive",
         "RecentFileCache"
       ],
       "keywords": [
-        "amcache",
-        "evidence of execution",
-        "sha1 hash",
-        "program presence",
-        "forensics",
-        "installed programs",
-        "binary hash"
+        "amcache: programs that were on the disk, with their sha-1",
+        "execution",
+        "amcache hive",
+        "amcache.hve",
+        "recentfilecache",
+        "amcacheparser"
       ],
       "categories": [
         "forensics",
         "execution"
       ],
-      "summary": "A registry hive tracking application presence and execution, and, unusually for a Windows artifact, the SHA1 of many recorded binaries.",
+      "summary": "Amcache is a registry file where Windows notes the programs and drivers it has come across. It uses the list to work out what will still run after an upgrade.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "C:\\Windows\\AppCompat\\Programs\\Amcache.hve"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "art-shimcache",
@@ -2093,35 +2118,36 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Shimcache (AppCompatCache): execution/presence order",
+      "title": "Shimcache: a list of programs that Windows has seen",
       "aliases": [
         "Shimcache",
         "AppCompatCache",
         "Application Compatibility Cache"
       ],
       "keywords": [
-        "shimcache",
+        "shimcache: a list of programs that windows has seen",
+        "execution",
         "appcompatcache",
-        "evidence of execution",
-        "forensics",
-        "program presence",
-        "insertion order"
+        "application compatibility cache",
+        "appcompatcacheparser"
       ],
       "categories": [
         "forensics",
         "execution"
       ],
-      "summary": "The Application Compatibility Cache tracks executables the OS evaluated for shimming. A classic 'was this binary here' artifact, valuable because it survives deletion.",
+      "summary": "Before Windows runs a program, it checks whether that program needs help to work on this version. Shimcache is the list of its answers.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\AppCompatCache"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "art-srum",
@@ -2133,36 +2159,37 @@
       "domains": [
         "endpoint"
       ],
-      "title": "SRUM: application & network resource usage",
+      "title": "SRUM: how much each program sent, hour by hour",
       "aliases": [
         "SRUM",
         "System Resource Usage Monitor",
         "SRUDB"
       ],
       "keywords": [
-        "srum",
-        "network usage",
-        "bytes sent",
-        "data exfiltration",
-        "resource usage",
-        "application usage",
-        "forensics"
+        "srum: how much each program sent, hour by hour",
+        "network",
+        "system resource usage monitor",
+        "srudb",
+        "srumecmd"
       ],
       "categories": [
         "forensics",
         "network"
       ],
-      "summary": "The System Resource Usage Monitor database records per-application network and resource usage over roughly 30–60 days, a rare native source of historical bytes-sent data.",
+      "summary": "SRUM is a small database where Windows notes what each program uses. For every program and person, that includes how much was sent and received.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "C:\\Windows\\System32\\sru\\SRUDB.dat",
+          "C:\\Windows\\System32\\config\\SOFTWARE"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "art-lnk-jumplists",
@@ -2174,7 +2201,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "LNK files & Jump Lists: file/opened-item history",
+      "title": "Shortcuts and Jump Lists: files that somebody opened",
       "aliases": [
         "LNK Files",
         "Shortcut Files",
@@ -2182,29 +2209,32 @@
         "Recent Files"
       ],
       "keywords": [
-        "lnk",
-        "shortcut",
+        "shortcuts and jump lists: files that somebody opened",
+        "lnk files",
+        "shortcut files",
         "jump lists",
         "recent files",
-        "opened files",
-        "file access",
-        "forensics",
+        "lecmd",
+        "jlecmd",
         "automaticdestinations"
       ],
       "categories": [
         "forensics"
       ],
-      "summary": "LNK shortcuts and Jump Lists record which files a user opened, when, and from where, including files on USB drives and network shares that are no longer connected.",
+      "summary": "When you open a document, Windows makes a shortcut to it in your Recent folder. Jump Lists are the same thing kept for each program: right-click one on the taskbar and you see them.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "%APPDATA%\\Microsoft\\Windows\\Recent\\",
+          "%APPDATA%\\Microsoft\\Windows\\Recent\\AutomaticDestinations\\"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "art-userassist",
@@ -2216,7 +2246,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "UserAssist / BAM: GUI & background program execution",
+      "title": "UserAssist and BAM: who ran what",
       "aliases": [
         "UserAssist",
         "BAM",
@@ -2224,30 +2254,32 @@
         "Background Activity Moderator"
       ],
       "keywords": [
+        "userassist and bam: who ran what",
+        "execution",
         "userassist",
         "bam",
         "dam",
-        "gui execution",
-        "program run count",
-        "last execution",
-        "forensics",
-        "background activity moderator"
+        "background activity moderator",
+        "rot13"
       ],
       "categories": [
         "forensics",
         "execution"
       ],
-      "summary": "Two per-user execution artifacts: UserAssist tracks GUI-launched programs with run counts, and BAM/DAM records the last execution time of executables per user.",
+      "summary": "These are two short lists in the registry, each kept for one person. UserAssist counts programs that were opened from the desktop. BAM keeps the last time each program ran.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\bam\\State\\UserSettings"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "art-shellbags",
@@ -2259,35 +2291,36 @@
       "domains": [
         "endpoint"
       ],
-      "title": "ShellBags: folder browsing history",
+      "title": "ShellBags: folders that somebody looked in",
       "aliases": [
         "ShellBags",
         "Folder Access History",
         "BagMRU"
       ],
       "keywords": [
-        "shellbags",
-        "folder access",
-        "browsing history",
-        "explorer history",
-        "forensics",
-        "deleted folders",
-        "network shares"
+        "shellbags: folders that somebody looked in",
+        "folder access history",
+        "bagmru",
+        "sbecmd",
+        "usrclass.dat"
       ],
       "categories": [
         "forensics"
       ],
-      "summary": "ShellBags record folders a user browsed in Explorer, including deleted, removable, and network locations, proving a user navigated to a path even after it is gone.",
+      "summary": "File Explorer remembers how you like each folder: the size of the icons, how they are sorted. To do that, it has to keep a list of every folder you have opened.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "%LOCALAPPDATA%\\Microsoft\\Windows\\UsrClass.dat",
+          "HKCU\\Software\\Microsoft\\Windows\\Shell\\BagMRU"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "art-scheduled-tasks",
@@ -2299,37 +2332,42 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Scheduled task files: on-disk task definitions",
+      "title": "Scheduled task files: the task itself, on disk and in the registry",
       "aliases": [
         "Task Files",
         "Scheduled Task XML",
         "Tasks Folder"
       ],
       "keywords": [
-        "scheduled task",
-        "task xml",
+        "scheduled task files: the task itself, on disk and in the registry",
         "persistence",
-        "forensics",
+        "task files",
+        "scheduled task xml",
         "tasks folder",
-        "schtasks artifact"
+        "taskcache",
+        "tarrask"
       ],
       "categories": [
         "forensics",
         "persistence"
       ],
-      "summary": "The forensic, on-disk view of scheduled tasks. Pairing the Tasks XML files with the TaskCache registry catches tasks hidden from the normal UI.",
+      "summary": "Every task is kept twice: as a small XML file, and as a set of registry keys called TaskCache. Task Scheduler reads the registry copy.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1053.005"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "C:\\Windows\\System32\\Tasks\\",
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree",
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "art-startup-folder",
@@ -2341,37 +2379,40 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Startup folders: drop-a-file persistence",
+      "title": "Startup folders: anything here opens when you sign in",
       "aliases": [
         "Startup Folder",
         "Start Menu Startup",
         "All Users Startup"
       ],
       "keywords": [
+        "startup folders: anything here opens when you sign in",
+        "forensics",
         "startup folder",
-        "persistence",
-        "startup",
-        "logon persistence",
-        "shell startup",
-        "lnk persistence"
+        "start menu startup",
+        "all users startup",
+        "shell:startup"
       ],
       "categories": [
         "persistence",
         "forensics"
       ],
-      "summary": "The simplest persistence: drop a file or shortcut into a Startup folder and it launches at logon, no registry edit or admin rights required for the per-user folder.",
+      "summary": "There are two of these folders, one for you and one for everybody. Windows opens whatever it finds in them after you sign in.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1547.001"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+          "%ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "evt-4767",
@@ -2472,212 +2513,6 @@
       "topicUrl": ""
     },
     {
-      "id": "cred-lsass",
-      "kind": "concept",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "LSASS credential dumping: detection",
-      "aliases": [
-        "LSASS Dump",
-        "Credential Dumping",
-        "Mimikatz",
-        "comsvcs MiniDump"
-      ],
-      "keywords": [
-        "lsass",
-        "credential dumping",
-        "mimikatz",
-        "procdump lsass",
-        "comsvcs minidump",
-        "credential access",
-        "sekurlsa",
-        "dump credentials"
-      ],
-      "categories": [
-        "credential-access"
-      ],
-      "summary": "Reading LSASS memory to extract credentials (T1003.001). Detect it via the process handle opened on lsass.exe, any dump file written, and the tell-tale command lines.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [
-          "Sysmon 10 (process access), Sysmon 11 (dump file), 4688"
-        ],
-        "attackIds": [
-          "T1003.001"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1110",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1110: Brute Force",
-      "aliases": [
-        "Brute Force",
-        "Password Attack",
-        "Credential Guessing"
-      ],
-      "keywords": [
-        "brute force",
-        "password guessing",
-        "password spray",
-        "credential stuffing",
-        "t1110",
-        "failed logons",
-        "account lockout"
-      ],
-      "categories": [
-        "credential-access"
-      ],
-      "summary": "Systematically guessing credentials. On Windows this is the story told by failed-logon telemetry, the shape of the failures tells you which sub-technique you are looking at.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1110"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1110-001",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1110.001: Password Guessing",
-      "aliases": [
-        "Password Guessing",
-        "Online Brute Force"
-      ],
-      "keywords": [
-        "password guessing",
-        "brute force",
-        "t1110.001",
-        "failed logons one account",
-        "online guessing"
-      ],
-      "categories": [
-        "credential-access"
-      ],
-      "summary": "Guessing passwords for a specific known account against a live service, the noisiest brute-force variant, frequently triggering lockouts.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1110.001"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1110-003",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1110.003: Password Spraying",
-      "aliases": [
-        "Password Spraying",
-        "Low-and-Slow Brute Force"
-      ],
-      "keywords": [
-        "password spraying",
-        "spray",
-        "t1110.003",
-        "many accounts",
-        "one password",
-        "avoid lockout"
-      ],
-      "categories": [
-        "credential-access"
-      ],
-      "summary": "Trying one or a few common passwords against many accounts to stay under lockout thresholds. Quieter than guessing and easy to miss without cross-account aggregation.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1110.003"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1110-004",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1110.004: Credential Stuffing",
-      "aliases": [
-        "Credential Stuffing",
-        "Breach Credential Reuse"
-      ],
-      "keywords": [
-        "credential stuffing",
-        "t1110.004",
-        "breach credentials",
-        "password reuse",
-        "leaked credentials"
-      ],
-      "categories": [
-        "credential-access"
-      ],
-      "summary": "Replaying username/password pairs stolen from other breaches. Because the credentials are often correct, it can produce immediate successes with little failed-logon noise.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1110.004"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
       "id": "tech-t1078",
       "kind": "technique",
       "section": "operational",
@@ -2687,122 +2522,43 @@
       "domains": [
         "endpoint"
       ],
-      "title": "T1078: Valid Accounts",
+      "title": "Valid accounts: signing in like anybody else (T1078)",
       "aliases": [
         "Valid Accounts",
         "Legitimate Credentials",
         "Account Abuse"
       ],
       "keywords": [
+        "valid accounts: signing in like anybody else (t1078)",
+        "persistence",
+        "initial access",
         "valid accounts",
-        "t1078",
         "legitimate credentials",
-        "stolen credentials",
         "account abuse",
-        "living off the land"
+        "stolen credentials",
+        "dormant account"
       ],
       "categories": [
         "defense-evasion",
         "persistence",
         "initial-access"
       ],
-      "summary": "Using legitimate credentials to blend in across initial access, persistence, privilege escalation, and evasion. The successful logons look normal, detection is about deviation from baseline.",
+      "summary": "Somebody uses a real name and a real password. Nothing is broken into, no malware is needed, and the log says that the sign-in worked.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [
-          "T1078"
-        ],
         "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1059",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1059: Command and Scripting Interpreter",
-      "aliases": [
-        "Command and Scripting Interpreter",
-        "Script Execution"
-      ],
-      "keywords": [
-        "command interpreter",
-        "scripting",
-        "t1059",
-        "cmd",
-        "powershell",
-        "wscript",
-        "cscript",
-        "execution"
-      ],
-      "categories": [
-        "execution"
-      ],
-      "summary": "Abusing built-in command and script interpreters to run code. The parent umbrella for PowerShell, cmd, and WSH execution on Windows.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
+        "filenames": [],
         "attackIds": [
-          "T1059"
+          "T1078",
+          "T1078.002",
+          "T1078.003",
+          "T1078.004"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1059-001",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1059.001: PowerShell",
-      "aliases": [
-        "PowerShell",
-        "Malicious PowerShell"
-      ],
-      "keywords": [
-        "powershell",
-        "t1059.001",
-        "encoded command",
-        "download cradle",
-        "iex",
-        "amsi bypass",
-        "obfuscation"
-      ],
-      "categories": [
-        "execution",
-        "powershell"
-      ],
-      "summary": "Using PowerShell for download cradles, in-memory execution, and post-exploitation. The single most abused interpreter on Windows.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1059.001"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "tech-t1027",
@@ -2814,415 +2570,38 @@
       "domains": [
         "endpoint"
       ],
-      "title": "T1027: Obfuscated Files or Information",
+      "title": "Obfuscation: making a command hard to read (T1027)",
       "aliases": [
         "Obfuscation",
         "Encoded Command",
         "Base64 Payload"
       ],
       "keywords": [
-        "obfuscation",
-        "t1027",
-        "encoded",
-        "base64",
-        "packing",
-        "deobfuscation",
-        "encoded command"
+        "obfuscation: making a command hard to read (t1027)",
+        "obfuscated files or information",
+        "encoded command",
+        "base64 payload",
+        "obfuscated script",
+        "-enc"
       ],
       "categories": [
         "defense-evasion"
       ],
-      "summary": "Hiding payloads and commands through encoding, packing, or obfuscation to defeat static detection.",
+      "summary": "The code does the same thing, but it has been written so that people and scanners cannot see what. It may be encoded, cut into pieces, or padded with marks that Windows ignores.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [
-          "T1027"
-        ],
         "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1053-005",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1053.005: Scheduled Task",
-      "aliases": [
-        "Scheduled Task",
-        "schtasks Persistence"
-      ],
-      "keywords": [
-        "scheduled task",
-        "t1053.005",
-        "schtasks",
-        "persistence",
-        "task scheduler",
-        "execution"
-      ],
-      "categories": [
-        "persistence",
-        "execution",
-        "privilege"
-      ],
-      "summary": "Using Task Scheduler for persistence and execution, including SYSTEM-level and remotely-created tasks.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
+        "filenames": [],
         "attackIds": [
-          "T1053.005"
+          "T1027",
+          "T1027.010",
+          "T1140"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1547-001",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1547.001: Registry Run Keys / Startup Folder",
-      "aliases": [
-        "Run Keys",
-        "Startup Folder",
-        "Autostart"
-      ],
-      "keywords": [
-        "run keys",
-        "startup folder",
-        "t1547.001",
-        "persistence",
-        "autostart",
-        "logon persistence"
-      ],
-      "categories": [
-        "persistence"
-      ],
-      "summary": "The most common autostart persistence: registry Run keys and Startup-folder items that launch at logon or boot.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1547.001"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1543-003",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1543.003: Windows Service",
-      "aliases": [
-        "Windows Service",
-        "Service Persistence"
-      ],
-      "keywords": [
-        "windows service",
-        "t1543.003",
-        "service persistence",
-        "imagepath",
-        "servicedll",
-        "system persistence"
-      ],
-      "categories": [
-        "persistence",
-        "privilege",
-        "execution"
-      ],
-      "summary": "Installing or hijacking a Windows service for SYSTEM-level, reboot-surviving persistence (and often execution).",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1543.003"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1569-002",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1569.002: Service Execution",
-      "aliases": [
-        "Service Execution",
-        "PsExec"
-      ],
-      "keywords": [
-        "service execution",
-        "t1569.002",
-        "psexec",
-        "lateral movement",
-        "remote execution",
-        "sc create"
-      ],
-      "categories": [
-        "execution",
-        "lateral-movement"
-      ],
-      "summary": "Executing commands by installing and starting a (usually transient) Windows service, the mechanism behind PsExec and many C2 lateral-movement modules.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1569.002"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1021-001",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1021.001: Remote Desktop Protocol",
-      "aliases": [
-        "Remote Desktop Protocol",
-        "RDP",
-        "Remote Services RDP"
-      ],
-      "keywords": [
-        "rdp",
-        "remote desktop",
-        "t1021.001",
-        "lateral movement",
-        "remote interactive",
-        "3389"
-      ],
-      "categories": [
-        "lateral-movement"
-      ],
-      "summary": "Moving laterally via interactive RDP sessions using valid credentials.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1021.001"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1021-002",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1021.002: SMB / Windows Admin Shares",
-      "aliases": [
-        "Admin Shares",
-        "SMB Lateral Movement",
-        "ADMIN$",
-        "C$"
-      ],
-      "keywords": [
-        "admin shares",
-        "t1021.002",
-        "smb",
-        "admin$",
-        "c$",
-        "ipc$",
-        "lateral movement",
-        "psexec"
-      ],
-      "categories": [
-        "lateral-movement"
-      ],
-      "summary": "Using SMB and the hidden administrative shares (ADMIN$, C$, IPC$) to move laterally and stage tools.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1021.002"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1546-003",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1546.003: WMI Event Subscription",
-      "aliases": [
-        "WMI Event Subscription",
-        "WMI Persistence"
-      ],
-      "keywords": [
-        "wmi event subscription",
-        "t1546.003",
-        "wmi persistence",
-        "eventconsumer",
-        "eventfilter",
-        "fileless"
-      ],
-      "categories": [
-        "persistence",
-        "privilege"
-      ],
-      "summary": "Fileless persistence via permanent WMI event subscriptions that run attacker code on a trigger.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1546.003"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1546-008",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1546.008: Accessibility Features",
-      "aliases": [
-        "Accessibility Features",
-        "Sticky Keys",
-        "sethc Hijack"
-      ],
-      "keywords": [
-        "accessibility features",
-        "t1546.008",
-        "sticky keys",
-        "sethc",
-        "utilman",
-        "ifeo",
-        "pre-logon shell"
-      ],
-      "categories": [
-        "persistence",
-        "privilege"
-      ],
-      "summary": "Abusing accessibility binaries to get a pre-authentication SYSTEM shell from the logon screen.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1546.008"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1047",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1047: Windows Management Instrumentation",
-      "aliases": [
-        "WMI",
-        "Windows Management Instrumentation",
-        "wmic"
-      ],
-      "keywords": [
-        "wmi",
-        "t1047",
-        "wmic",
-        "invoke-wmimethod",
-        "remote execution",
-        "lateral movement",
-        "win32_process"
-      ],
-      "categories": [
-        "execution",
-        "lateral-movement"
-      ],
-      "summary": "Using WMI for execution, reconnaissance, and lateral movement, a native, low-footprint technique.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1047"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "tech-t1112",
@@ -3234,335 +2613,36 @@
       "domains": [
         "endpoint"
       ],
-      "title": "T1112: Modify Registry",
+      "title": "Changing the registry: settings that let somebody in (T1112)",
       "aliases": [
         "Modify Registry",
         "Registry Tampering"
       ],
       "keywords": [
+        "changing the registry: settings that let somebody in (t1112)",
+        "persistence",
         "modify registry",
-        "t1112",
-        "registry change",
+        "registry tampering",
         "reg add",
-        "defense evasion",
-        "persistence registry"
+        "set-itemproperty"
       ],
       "categories": [
         "defense-evasion",
         "persistence"
       ],
-      "summary": "Creating, modifying, or deleting registry data for persistence, evasion, or to store configuration.",
+      "summary": "The registry holds the settings for Windows and most programs. Change the right one and a protection is off, a password is kept in plain text, or a program starts by itself.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1112"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1070-001",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1685.005: Clear Windows Event Logs",
-      "aliases": [
-        "Clear Event Logs",
-        "Log Clearing",
-        "Indicator Removal",
-        "T1070.001"
-      ],
-      "keywords": [
-        "clear event logs",
-        "t1070.001",
-        "cleared logs",
-        "1102",
-        "104",
-        "wevtutil cl",
-        "anti-forensics",
-        "t1685.005"
-      ],
-      "categories": [
-        "defense-evasion"
-      ],
-      "summary": "Clearing Windows event logs to remove evidence, a deliberate anti-forensics act that is itself logged.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1685.005"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1562-001",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1685: Disable or Modify Tools",
-      "aliases": [
-        "Disable Security Tools",
-        "Impair Defenses",
-        "Disable Defender",
-        "T1562.001"
-      ],
-      "keywords": [
-        "disable defender",
-        "t1562.001",
-        "impair defenses",
-        "antivirus disabled",
-        "exclusions",
-        "tamper protection",
-        "t1685"
-      ],
-      "categories": [
-        "defense-evasion"
-      ],
-      "summary": "Disabling or weakening security tooling, turning off Defender, adding exclusions, or killing agents, to clear the way for tools.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1685"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1562-002",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1685.001: Disable or Modify Windows Event Log",
-      "aliases": [
-        "Disable Event Logging",
-        "Stop Logging",
-        "Impair Defenses Logging",
-        "T1562.002"
-      ],
-      "keywords": [
-        "disable event logging",
-        "t1562.002",
-        "auditpol",
-        "stop event log",
-        "1100",
-        "4719",
-        "defense evasion",
-        "t1685.001"
-      ],
-      "categories": [
-        "defense-evasion"
-      ],
-      "summary": "Turning off Windows auditing so subsequent actions go unlogged, often paired with, or preceding, log clearing.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1685.001"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1558-003",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1558.003: Kerberoasting",
-      "aliases": [
-        "Kerberoasting",
-        "SPN Roasting"
-      ],
-      "keywords": [
-        "kerberoasting",
-        "t1558.003",
-        "spn",
-        "service ticket",
-        "rc4 ticket",
-        "4769",
-        "offline cracking"
-      ],
-      "categories": [
-        "credential-access"
-      ],
-      "summary": "Asking for service tickets, then cracking them offline to get the passwords of service accounts.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1558.003"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1003",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1003: OS Credential Dumping",
-      "aliases": [
-        "Credential Dumping",
-        "OS Credential Dumping",
-        "LSASS Dumping"
-      ],
-      "keywords": [
-        "credential dumping",
-        "t1003",
-        "lsass",
-        "mimikatz",
-        "sam",
-        "ntds.dit",
-        "dcsync",
-        "credential access"
-      ],
-      "categories": [
-        "credential-access"
-      ],
-      "summary": "Harvesting account credentials from LSASS, the SAM, NTDS.dit, or via DCSync, the gateway to escalation and lateral movement.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1003"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1071",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1071: Application Layer Protocol (C2)",
-      "aliases": [
-        "Application Layer Protocol",
-        "C2 Channel",
-        "Command and Control"
-      ],
-      "keywords": [
-        "command and control",
-        "t1071",
-        "c2",
-        "beaconing",
-        "https c2",
-        "web protocols",
-        "network"
-      ],
-      "categories": [
-        "command-and-control",
-        "network"
-      ],
-      "summary": "Blending command-and-control traffic into common application protocols (HTTP/S, DNS) to evade network defences.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1071"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1071-004",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1071.004: DNS (C2)",
-      "aliases": [
-        "DNS C2",
-        "DNS Tunneling"
-      ],
-      "keywords": [
-        "dns c2",
-        "t1071.004",
-        "dns tunneling",
-        "dns exfiltration",
-        "txt records",
-        "sysmon 22"
-      ],
-      "categories": [
-        "command-and-control",
-        "network"
-      ],
-      "summary": "Tunnelling command-and-control or data over DNS queries and responses.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1071.004"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "tech-t1098",
@@ -3574,37 +2654,39 @@
       "domains": [
         "endpoint"
       ],
-      "title": "T1098: Account Manipulation",
+      "title": "Account manipulation: giving an account more than it had (T1098)",
       "aliases": [
         "Account Manipulation",
         "Group Membership Change",
         "Privilege Persistence"
       ],
       "keywords": [
+        "account manipulation: giving an account more than it had (t1098)",
+        "privilege",
         "account manipulation",
-        "t1098",
-        "group membership",
-        "add to admins",
-        "reset password",
-        "persistence account"
+        "group membership change",
+        "privilege persistence",
+        "adminsdholder"
       ],
       "categories": [
         "persistence",
         "privilege"
       ],
-      "summary": "Modifying accounts, group membership, state, credentials, to maintain or escalate access.",
+      "summary": "Here nobody makes a new account. They change one that exists: put it in a stronger group, reset its password, wake it up again or add a second key to it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [
-          "T1098"
-        ],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1098",
+          "T1098.001",
+          "T1098.007"
+        ],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "tech-t1136",
@@ -3616,37 +2698,39 @@
       "domains": [
         "endpoint"
       ],
-      "title": "T1136: Create Account",
+      "title": "Creating an account: a door of their own (T1136)",
       "aliases": [
         "Create Account",
         "Backdoor Account",
         "Rogue Account"
       ],
       "keywords": [
+        "creating an account: a door of their own (t1136)",
         "create account",
-        "t1136",
-        "new account",
         "backdoor account",
-        "local account",
-        "domain account",
-        "persistence"
+        "rogue account",
+        "net user",
+        "new-localuser"
       ],
       "categories": [
         "persistence"
       ],
-      "summary": "Creating new local or domain accounts for persistent access, frequently followed by adding them to privileged groups.",
+      "summary": "Once inside, somebody makes an account for themselves. It can be on one computer, in the domain or in the cloud.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [
-          "T1136"
-        ],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1136",
+          "T1136.001",
+          "T1136.002",
+          "T1136.003"
+        ],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "evt-4103",
@@ -8488,36 +7572,39 @@
       "domains": [
         "endpoint"
       ],
-      "title": "AppInit_DLLs: inject-into-every-process persistence",
+      "title": "AppInit_DLLs: one file loaded into nearly every program",
       "aliases": [
         "AppInit_DLLs",
         "AppInit",
         "LoadAppInit"
       ],
       "keywords": [
-        "persistence",
+        "appinit_dlls: one file loaded into nearly every program",
+        "registry",
         "appinit_dlls",
         "appinit",
-        "dll injection persistence",
-        "user32 injection"
+        "loadappinit"
       ],
       "categories": [
         "persistence",
         "registry"
       ],
-      "summary": "A legacy mechanism that loads listed DLLs into nearly every GUI process. Rarely used legitimately today, so a populated value is high-signal.",
+      "summary": "This is an old setting. Any DLL listed here is loaded into every program that uses user32.dll, and that is nearly everything with a window.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1546.010"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+          "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Windows"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "reg-com-hijack",
@@ -8529,38 +7616,42 @@
       "domains": [
         "endpoint"
       ],
-      "title": "COM hijacking: CLSID persistence",
+      "title": "COM hijacking: a personal entry that wins over the real one",
       "aliases": [
         "COM Hijacking",
         "CLSID Hijack",
         "InprocServer32"
       ],
       "keywords": [
-        "persistence",
+        "com hijacking: a personal entry that wins over the real one",
+        "registry",
+        "privilege",
         "com hijacking",
-        "clsid",
+        "clsid hijack",
         "inprocserver32",
-        "hkcu com",
-        "component object model"
+        "component object model hijacking"
       ],
       "categories": [
         "persistence",
         "registry",
         "privilege"
       ],
-      "summary": "Hijacks a COM object's registration so attacker code loads whenever a legitimate application instantiates that object, stealthy, often user-level persistence.",
+      "summary": "Windows programs borrow parts from each other through COM. Each part has a long number, called a CLSID, and the registry says which file provides it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1546.015"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "HKCU\\Software\\Classes\\CLSID",
+          "HKLM\\SOFTWARE\\Classes\\CLSID"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "reg-lsa-ssp",
@@ -8572,7 +7663,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "LSA Security Packages / SSP: credential-theft persistence",
+      "title": "LSA Security Packages: files that see passwords at sign-in",
       "aliases": [
         "LSA Packages",
         "Security Support Provider",
@@ -8581,32 +7672,36 @@
         "mimilib"
       ],
       "keywords": [
-        "persistence",
-        "lsa",
+        "lsa security packages: files that see passwords at sign-in",
+        "credential access",
+        "registry",
+        "lsa packages",
         "security support provider",
         "ssp",
         "security packages",
-        "credential theft",
-        "mimikatz ssp"
+        "mimilib"
       ],
       "categories": [
         "persistence",
         "credential-access",
         "registry"
       ],
-      "summary": "A malicious Security Support Provider registered here is loaded into LSASS and can log every plaintext credential at authentication time, persistence plus credential theft.",
+      "summary": "LSASS is the program that checks passwords. This value lists extra files for it to load each time Windows starts, so that other companies can add ways of signing in.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1547.005"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\OSConfig"
+        ],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "persist-bits",
@@ -8618,7 +7713,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "BITS jobs: download & persistence via Background Intelligent Transfer",
+      "title": "BITS jobs: downloads that Windows does for somebody else",
       "aliases": [
         "BITS Jobs",
         "Background Intelligent Transfer Service",
@@ -8626,34 +7721,41 @@
         "BITS Persistence"
       ],
       "keywords": [
-        "persistence",
-        "bits",
+        "bits jobs: downloads that windows does for somebody else",
+        "defense evasion",
+        "execution",
+        "background intelligent transfer service",
         "bitsadmin",
-        "background transfer",
-        "download cradle",
-        "bits job",
-        "living off the land"
+        "bits persistence",
+        "start-bitstransfer",
+        "setnotifycmdline",
+        "t1197",
+        "bits jobs"
       ],
       "categories": [
         "persistence",
         "defense-evasion",
         "execution"
       ],
-      "summary": "BITS is a trusted Windows transfer service. Attackers use it to download payloads quietly and to persist via jobs that run a command on completion.",
+      "summary": "BITS copies files in the background, using whatever part of your connection is free. Windows Update uses it, and so can any program or person.",
       "commonImplementations": [],
       "identifiers": {
-        "eventIds": [
-          "3 / 59 / 60"
-        ],
+        "eventIds": [],
+        "ports": [],
+        "filenames": [],
         "attackIds": [
           "T1197"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [
+          "Microsoft-Windows-Bits-Client/Operational",
+          "C:\\ProgramData\\Microsoft\\Network\\Downloader\\"
+        ],
+        "implementations": []
       },
       "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "former": [
+        "tech-t1197"
+      ]
     },
     {
       "id": "art-mft",
@@ -8665,7 +7767,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "$MFT / $UsnJrnl: filesystem timeline",
+      "title": "$MFT and $UsnJrnl: what happened on the disk",
       "aliases": [
         "MFT",
         "Master File Table",
@@ -8674,119 +7776,34 @@
         "NTFS timeline"
       ],
       "keywords": [
+        "$mft and $usnjrnl: what happened on the disk",
         "mft",
         "master file table",
         "usn journal",
-        "ntfs",
-        "file system timeline",
+        "$usnjrnl",
+        "ntfs timeline",
         "timestomping",
-        "forensics",
-        "deleted files"
+        "mftecmd"
       ],
       "categories": [
         "forensics"
       ],
-      "summary": "The NTFS Master File Table and USN change journal are the backbone of filesystem forensics, timelining file creation, modification, renaming, and deletion.",
+      "summary": "Windows keeps two hidden lists on each NTFS disk. $MFT has an entry for every file, with its dates. $UsnJrnl is a diary of changes: made, renamed, written, deleted.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1055",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1055: Process Injection",
-      "aliases": [
-        "Process Injection",
-        "Code Injection",
-        "DLL Injection",
-        "Shellcode Injection"
-      ],
-      "keywords": [
-        "process injection",
-        "t1055",
-        "code injection",
-        "dll injection",
-        "createremotethread",
-        "hollowing",
-        "reflective loading",
-        "defense evasion"
-      ],
-      "categories": [
-        "defense-evasion",
-        "privilege"
-      ],
-      "summary": "Running code inside another (usually trusted) process to evade defences, escalate, and access another process's memory.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
+        "filenames": [],
         "attackIds": [
-          "T1055"
+          "T1070.006"
         ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1574",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1574: Hijack Execution Flow (DLL)",
-      "aliases": [
-        "Hijack Execution Flow",
-        "DLL Hijacking",
-        "DLL Search Order Hijacking",
-        "DLL Side-Loading"
-      ],
-      "keywords": [
-        "dll hijacking",
-        "t1574",
-        "search order hijacking",
-        "side-loading",
-        "phantom dll",
-        "unquoted path",
-        "execution flow"
-      ],
-      "categories": [
-        "persistence",
-        "privilege",
-        "defense-evasion"
-      ],
-      "summary": "Placing a malicious library where a trusted program will load it (via search order, side-loading, or path interception) so attacker code runs with the host's trust.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1574"
+        "paths": [
+          "C:\\$MFT",
+          "C:\\$Extend\\$UsnJrnl:$J"
         ],
-        "ports": [],
-        "filenames": []
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "tech-t1564",
@@ -8798,7 +7815,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "T1564: Hide Artifacts",
+      "title": "Hiding things: hidden files, streams and accounts (T1564)",
       "aliases": [
         "Hide Artifacts",
         "Alternate Data Streams",
@@ -8806,118 +7823,34 @@
         "NTFS Attributes"
       ],
       "keywords": [
+        "hiding things: hidden files, streams and accounts (t1564)",
         "hide artifacts",
-        "t1564",
         "alternate data streams",
         "ads",
         "hidden files",
-        "mark of the web",
-        "hidden window",
-        "defense evasion"
+        "ntfs attributes",
+        "attrib +h"
       ],
       "categories": [
         "defense-evasion"
       ],
-      "summary": "Concealing files, data, and execution from users and defenders via alternate data streams, hidden attributes, or removing the Mark-of-the-Web.",
+      "summary": "Windows can keep things out of sight, for good reasons. Files can be marked as hidden, a window can open off the screen, and a file can carry a second file inside it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [
-          "T1564"
-        ],
         "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1197",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1197: BITS Jobs",
-      "aliases": [
-        "BITS Jobs",
-        "bitsadmin",
-        "Background Intelligent Transfer"
-      ],
-      "keywords": [
-        "bits jobs",
-        "t1197",
-        "bitsadmin",
-        "background transfer",
-        "download cradle",
-        "persistence"
-      ],
-      "categories": [
-        "defense-evasion",
-        "persistence"
-      ],
-      "summary": "Abusing the Background Intelligent Transfer Service to download payloads stealthily and to persist via completion-command jobs.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
+        "filenames": [],
         "attackIds": [
-          "T1197"
+          "T1564",
+          "T1564.001",
+          "T1564.002",
+          "T1564.003",
+          "T1564.004"
         ],
-        "ports": [],
-        "filenames": []
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
-    },
-    {
-      "id": "tech-t1558-001",
-      "kind": "technique",
-      "section": "operational",
-      "platforms": [
-        "windows"
-      ],
-      "domains": [
-        "endpoint"
-      ],
-      "title": "T1558.001 / .002: Golden & Silver Tickets",
-      "aliases": [
-        "Golden Ticket",
-        "Silver Ticket",
-        "Forged Kerberos Tickets",
-        "krbtgt"
-      ],
-      "keywords": [
-        "golden ticket",
-        "silver ticket",
-        "t1558.001",
-        "t1558.002",
-        "krbtgt",
-        "forged tgt",
-        "kerberos forgery",
-        "persistence"
-      ],
-      "categories": [
-        "credential-access",
-        "persistence"
-      ],
-      "summary": "Forging Kerberos tickets from stolen key material: a Golden Ticket (krbtgt hash) grants domain-wide access; a Silver Ticket (service hash) grants access to one service.",
-      "commonImplementations": [],
-      "identifiers": {
-        "eventIds": [],
-        "attackIds": [
-          "T1558.001"
-        ],
-        "ports": [],
-        "filenames": []
-      },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-analyst-foundations-events-alerts-cases-and-incidents",
@@ -8929,33 +7862,34 @@
       "domains": [
         "operations"
       ],
-      "title": "Events, alerts, cases and incidents",
+      "title": "Event, alert, incident: what is the difference?",
       "aliases": [],
       "keywords": [
-        "analyst-foundations",
-        "operations",
-        "events",
-        "alerts",
-        "cases",
-        "and",
-        "incidents",
-        "Events, alerts, cases and incidents"
+        "event, alert, incident: what is the difference?",
+        "analyst foundations",
+        "event",
+        "alert",
+        "case",
+        "incident",
+        "triage",
+        "securityincident",
+        "securityalert"
       ],
       "categories": [
         "operations",
         "analyst-foundations"
       ],
-      "summary": "An event records an observation; an alert says logic found something worth review; a case organises analyst work; an incident is a confirmed or strongly suspected situation requiring coordinated response.",
+      "summary": "An event is something that happened. An alert is a rule saying that somebody should look. An incident is a folder that holds the alerts which seem to belong together.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-cloud-saas-email-azure-logging-and-defender-for-cloud",
@@ -9231,33 +8165,37 @@
       "domains": [
         "detection"
       ],
-      "title": "KQL for detection and hunting",
+      "title": "KQL: searching in Sentinel and Defender",
       "aliases": [],
       "keywords": [
-        "detection-hunting",
-        "detection",
-        "kql",
-        "sentinel",
-        "defender",
-        "query cheatsheet",
-        "threat hunting",
-        "KQL for detection and hunting"
+        "kql: searching in sentinel and defender",
+        "detection hunting",
+        "kusto",
+        "kusto query language",
+        "advanced hunting",
+        "log analytics query",
+        "kql cheat sheet",
+        "kql"
       ],
       "categories": [
         "detection",
         "detection-hunting"
       ],
-      "summary": "Kusto Query Language turns Microsoft security telemetry into bounded, reproducible investigations by filtering early, preserving useful context and testing behaviour across identities, endpoints, networks and cloud services.",
-      "commonImplementations": [],
+      "summary": "KQL is the language for asking questions in Microsoft Sentinel and Defender. You name a table, then pass the rows down through a line of steps, each with a | in front.",
+      "commonImplementations": [
+        "KQL"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "KQL"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-detection-hunting-sigma-rules",
@@ -9269,32 +8207,37 @@
       "domains": [
         "detection"
       ],
-      "title": "Sigma rules",
+      "title": "Sigma: one detection rule for any search tool",
       "aliases": [],
       "keywords": [
-        "detection-hunting",
-        "detection",
-        "sigma",
-        "detection rules",
-        "portable analytics",
-        "attack",
-        "Sigma rules"
+        "sigma: one detection rule for any search tool",
+        "detection hunting",
+        "sigma rule",
+        "sigmahq",
+        "sigma-cli",
+        "pysigma",
+        "detection as code",
+        "sigma"
       ],
       "categories": [
         "detection",
         "detection-hunting"
       ],
-      "summary": "Sigma expresses a detection idea as portable YAML, separating behaviour and log-source assumptions from the backend query generated for a specific SIEM.",
-      "commonImplementations": [],
+      "summary": "A Sigma rule describes something worth finding, in a plain text file. A converter then turns it into a search for Splunk, Sentinel, Elastic or whatever you use.",
+      "commonImplementations": [
+        "Sigma"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Sigma"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-detection-hunting-splunk-spl-for-detection-and-hunting",
@@ -9306,33 +8249,37 @@
       "domains": [
         "detection"
       ],
-      "title": "Splunk SPL for detection and hunting",
+      "title": "SPL: searching in Splunk",
       "aliases": [],
       "keywords": [
-        "detection-hunting",
-        "detection",
-        "splunk",
+        "spl: searching in splunk",
+        "detection hunting",
         "spl",
-        "spl cheatsheet",
-        "search",
-        "hunting",
-        "Splunk SPL for detection and hunting"
+        "splunk query",
+        "splunk search",
+        "search processing language",
+        "splunk cheat sheet",
+        "splunk"
       ],
       "categories": [
         "detection",
         "detection-hunting"
       ],
-      "summary": "Splunk SPL searches indexed events, extracts and normalises fields, aggregates behaviour and enriches entities so an analyst can move from raw data to a testable detection or scoped investigation.",
-      "commonImplementations": [],
+      "summary": "SPL is Splunk's language. The first line finds events, and each command after a | does something to what came out of the one before.",
+      "commonImplementations": [
+        "Splunk"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Splunk"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-detection-hunting-yara-rules",
@@ -9778,7 +8725,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "AccessChk and AccessEnum",
+      "title": "AccessChk: who can change this?",
       "aliases": [
         "accesschk",
         "accessenum",
@@ -9786,29 +8733,34 @@
         "writable service"
       ],
       "keywords": [
+        "accesschk: who can change this?",
         "windows",
-        "sysinternals",
         "accesschk",
         "accessenum",
-        "permissions",
-        "acl",
-        "AccessChk and AccessEnum"
+        "effective access",
+        "writable service"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "AccessChk calculates effective access to Windows objects while AccessEnum surveys filesystem and Registry trees for broad permissions, helping analysts test whether an identity can alter a security-sensitive resource.",
-      "commonImplementations": [],
+      "summary": "AccessChk tells you what a person or a group is allowed to do to a file, a folder, a registry key or a service. AccessEnum shows the same kind of thing for a whole tree, in a window.",
+      "commonImplementations": [
+        "AccessChk",
+        "AccessEnum"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "AccessChk",
+          "AccessEnum"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-autoruns-and-autorunsc",
@@ -9820,7 +8772,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Autoruns and Autorunsc",
+      "title": "Autoruns: everything that starts by itself",
       "aliases": [
         "autoruns",
         "autorunsc",
@@ -9828,29 +8780,34 @@
         "asep"
       ],
       "keywords": [
+        "autoruns: everything that starts by itself",
         "windows",
-        "sysinternals",
-        "autoruns",
         "autorunsc",
-        "persistence",
+        "auto-start extensibility points",
         "asep",
-        "Autoruns and Autorunsc"
+        "autoruns"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Autoruns enumerates Windows auto-start extensibility points across logon, services, tasks, drivers, Explorer, Office and other subsystems so an analyst can review persistence in one evidence set.",
-      "commonImplementations": [],
+      "summary": "Autoruns reads all the places in Windows that can start a program, and puts them in one list. autorunsc is the same thing for the command line, and can write a table.",
+      "commonImplementations": [
+        "Autoruns"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1547"
+        ],
+        "paths": [],
+        "implementations": [
+          "Autoruns"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-cmd-exe-and-batch-execution",
@@ -9873,6 +8830,8 @@
         ".cmd",
         "wmiexec output",
         "autorun",
+        "t1059",
+        "command and scripting interpreter",
         "cmd.exe"
       ],
       "categories": [
@@ -9898,7 +8857,10 @@
           "cmd.exe"
         ]
       },
-      "shard": "operational"
+      "shard": "operational",
+      "former": [
+        "tech-t1059"
+      ]
     },
     {
       "id": "ref-windows-etw-event-log-sysmon-and-edr-telemetry",
@@ -9910,7 +8872,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "ETW, Windows Event Log, Sysmon and EDR telemetry pipelines",
+      "title": "From a program to your screen: how a Windows event travels",
       "aliases": [
         "etw",
         "event tracing for windows",
@@ -9919,30 +8881,30 @@
         "edr sensor"
       ],
       "keywords": [
+        "from a program to your screen: how a windows event travels",
         "windows",
         "etw",
-        "event-log",
-        "sysmon",
-        "edr",
-        "telemetry",
-        "collection",
-        "ETW, Windows Event Log, Sysmon and EDR telemetry pipelines"
+        "event tracing for windows",
+        "windows event forwarding",
+        "wef",
+        "edr sensor",
+        "telemetry pipeline"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Windows telemetry moves from providers and kernel sensors through ETW, event channels, Sysmon or EDR agents into collectors and a SIEM, with filtering and loss possible at each boundary.",
+      "summary": "Something happens on a computer, and later a line shows up in your search. In between are four or five steps, and any of them can drop it.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-handle-listdlls-and-strings",
@@ -9954,7 +8916,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Handle, ListDLLs and Strings",
+      "title": "Handle, ListDLLs and Strings: three quick questions",
       "aliases": [
         "handle.exe",
         "listdlls",
@@ -9963,30 +8925,39 @@
         "loaded dll"
       ],
       "keywords": [
+        "handle, listdlls and strings: three quick questions",
         "windows",
-        "sysinternals",
-        "handle",
+        "handle.exe",
         "listdlls",
-        "strings",
-        "dll",
-        "object",
-        "Handle, ListDLLs and Strings"
+        "strings.exe",
+        "open handle",
+        "loaded dll",
+        "handle",
+        "strings"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Handle, ListDLLs and Strings answer three narrow Windows questions: which process owns an object, which modules a process loaded and which readable text a binary contains.",
-      "commonImplementations": [],
+      "summary": "Three small tools, with one question each. Handle: which program has this open? ListDLLs: what has this program loaded? Strings: what readable text is in this file?",
+      "commonImplementations": [
+        "Handle",
+        "ListDLLs",
+        "Strings"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Handle",
+          "ListDLLs",
+          "Strings"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-powershell-for-defenders",
@@ -9998,36 +8969,31 @@
       "domains": [
         "endpoint"
       ],
-      "title": "PowerShell for defenders",
+      "title": "PowerShell for defenders: the ten commands you will use",
       "aliases": [],
       "keywords": [
+        "powershell for defenders: the ten commands you will use",
         "windows",
-        "endpoint",
-        "powershell",
-        "script-block-logging",
-        "processes",
-        "services",
-        "scheduled-tasks",
-        "registry",
-        "wmi",
-        "defender",
-        "PowerShell for defenders"
+        "powershell cheat sheet",
+        "get-winevent",
+        "get-ciminstance",
+        "pwsh"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Use PowerShell as a read-only investigation interface while recognising how attackers abuse its language, remoting and in-memory execution features.",
+      "summary": "PowerShell is on every Windows computer, and it can ask Windows nearly anything. For a defender, it is the tool that never needs to be installed.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-process-explorer",
@@ -10039,37 +9005,39 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Process Explorer",
+      "title": "Process Explorer: what is running, and what started it",
       "aliases": [
         "procexp",
         "procexp64",
         "process explorer"
       ],
       "keywords": [
+        "process explorer: what is running, and what started it",
         "windows",
-        "sysinternals",
-        "process-explorer",
         "procexp",
-        "process-tree",
-        "handles",
-        "dlls",
-        "Process Explorer"
+        "procexp64",
+        "process tree",
+        "process explorer"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Process Explorer exposes process ancestry, owners, integrity levels, handles, loaded modules, signatures and live resource use so an analyst can test what a Windows process is and what it can reach.",
-      "commonImplementations": [],
+      "summary": "Process Explorer is Task Manager with the family tree drawn in. The top half lists what is running and who owns it. The bottom half shows the files or the DLLs that the one you picked is using.",
+      "commonImplementations": [
+        "Process Explorer"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Process Explorer"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-process-monitor",
@@ -10081,7 +9049,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Process Monitor",
+      "title": "Process Monitor: every file and registry step a program takes",
       "aliases": [
         "procmon",
         "procmon64",
@@ -10089,30 +9057,34 @@
         "pml"
       ],
       "keywords": [
+        "process monitor: every file and registry step a program takes",
         "windows",
-        "sysinternals",
-        "process-monitor",
         "procmon",
-        "registry",
-        "filesystem",
-        "stack",
-        "Process Monitor"
+        "procmon64",
+        "filemon",
+        "regmon",
+        ".pml",
+        "process monitor"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Process Monitor captures file, Registry, process and thread operations with filters, call stacks and process context, letting an analyst reconstruct what a program attempted and what Windows returned.",
-      "commonImplementations": [],
+      "summary": "Process Monitor writes down each time any program opens a file, reads the registry or starts something. It does this as it happens, thousands of lines a second.",
+      "commonImplementations": [
+        "Process Monitor"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Process Monitor"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-psexec",
@@ -10124,32 +9096,40 @@
       "domains": [
         "endpoint"
       ],
-      "title": "PsExec",
+      "title": "PsExec: running a program on another computer",
       "aliases": [
         "psexce",
         "psexec.exe"
       ],
       "keywords": [
+        "psexec: running a program on another computer",
         "windows",
-        "endpoint",
-        "psexec",
-        "PsExec"
+        "psexec64",
+        "psexesvc",
+        "remote execution",
+        "paexec",
+        "psexec"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "PsExec runs a process on another Windows system by authenticating over SMB, staging a service binary and asking the Service Control Manager to start it. Its value and its abuse potential produce a recognisable chain of network, logon, share, service and process evidence.",
-      "commonImplementations": [],
+      "summary": "PsExec starts a program on another computer and shows you the result here. It needs an administrator's account over there, and nothing installed beforehand.",
+      "commonImplementations": [
+        "PsExec"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1569.002",
+          "T1021.002"
+        ],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-pstools-for-defensive-administration",
@@ -10161,7 +9141,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "PsTools for defensive administration",
+      "title": "PsTools: small jobs on other computers",
       "aliases": [
         "pstools",
         "pslist",
@@ -10172,31 +9152,36 @@
         "psping"
       ],
       "keywords": [
+        "pstools: small jobs on other computers",
         "windows",
-        "sysinternals",
         "pstools",
         "pslist",
-        "psservice",
         "psloggedon",
         "psloglist",
+        "psservice",
         "psinfo",
-        "PsTools for defensive administration"
+        "pskill",
+        "psgetsid"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "PsTools provides command-line process, service, session, log and system-information views across local or remote Windows hosts, with PsExec forming the higher-risk remote execution member of the suite.",
-      "commonImplementations": [],
+      "summary": "PsTools is a dozen command-line tools that work on this computer or on another one. PsExec is the famous member, and the rest list, stop and look things up.",
+      "commonImplementations": [
+        "PsTools"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "PsTools"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-rammap-and-vmmap",
@@ -10208,7 +9193,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "RAMMap and VMMap",
+      "title": "RAMMap and VMMap: where the memory went",
       "aliases": [
         "rammap",
         "vmmap",
@@ -10216,29 +9201,35 @@
         "working set"
       ],
       "keywords": [
+        "rammap and vmmap: where the memory went",
         "windows",
-        "sysinternals",
         "rammap",
         "vmmap",
-        "memory",
-        "virtual-memory",
-        "RAMMap and VMMap"
+        "memory usage",
+        "working set",
+        "standby list"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "RAMMap explains physical-memory use across Windows while VMMap breaks one process into committed, private, mapped, image, heap and stack regions for focused memory triage.",
-      "commonImplementations": [],
+      "summary": "RAMMap shows how Windows is sharing out the computer's memory. VMMap shows the same for one program, block by block.",
+      "commonImplementations": [
+        "RAMMap",
+        "VMMap"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "RAMMap",
+          "VMMap"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-sigcheck-and-signature-trust",
@@ -10250,36 +9241,42 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Sigcheck and signature trust",
+      "title": "Sigcheck: who signed this file, and is that enough?",
       "aliases": [
         "sigcheck",
         "authenticode",
         "verified signer"
       ],
       "keywords": [
+        "sigcheck: who signed this file, and is that enough?",
         "windows",
-        "sysinternals",
         "sigcheck",
-        "digital-signature",
-        "hash",
-        "certificate",
-        "Sigcheck and signature trust"
+        "authenticode",
+        "digital signature",
+        "code signing",
+        "catalog signature"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Sigcheck reports hashes, version metadata, entropy, signatures and certificate chains so an analyst can test a Windows file's identity without treating signing as a safety verdict.",
-      "commonImplementations": [],
+      "summary": "A signature says two things: who published a file, and that nobody has changed it since. Sigcheck reads it, along with the version, the dates and the fingerprints.",
+      "commonImplementations": [
+        "Sigcheck"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [
+          "T1553.002"
+        ],
+        "paths": [],
+        "implementations": [
+          "Sigcheck"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-sysmon-architecture-configuration-and-event-model",
@@ -10291,7 +9288,7 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Sysmon architecture, configuration and event model",
+      "title": "Sysmon: how to set it up, and what you will not see",
       "aliases": [
         "sysmon",
         "sysmon64",
@@ -10299,29 +9296,33 @@
         "system monitor"
       ],
       "keywords": [
+        "sysmon: how to set it up, and what you will not see",
         "windows",
-        "sysinternals",
-        "sysmon",
-        "event-log",
-        "telemetry",
-        "configuration",
-        "Sysmon architecture, configuration and event model"
+        "sysmon config",
+        "sysmonconfig",
+        "sysmon configuration",
+        "built-in sysmon",
+        "sysmon"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Sysmon uses a protected service and driver to record selected process, network, file, Registry, image-load and other activity in the Windows event log according to an explicit configuration.",
-      "commonImplementations": [],
+      "summary": "Sysmon is a free service from Microsoft that writes detailed events: which program started which, what it connected to, and what it changed. On Windows 11 and Server 2025, it can now be turned on as a part of Windows.",
+      "commonImplementations": [
+        "Sysmon"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "Sysmon"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-tcpview",
@@ -10333,36 +9334,38 @@
       "domains": [
         "endpoint"
       ],
-      "title": "TCPView",
+      "title": "TCPView: which program is talking to whom",
       "aliases": [
         "tcpview",
         "tcpvcon",
         "socket owner"
       ],
       "keywords": [
+        "tcpview: which program is talking to whom",
         "windows",
-        "sysinternals",
-        "tcpview",
         "tcpvcon",
-        "sockets",
-        "network-connections",
-        "TCPView"
+        "network connections by process",
+        "tcpview"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "TCPView maps current TCP and UDP endpoints to owning Windows processes and services, giving an analyst a fast live view of local addresses, destinations and connection state.",
-      "commonImplementations": [],
+      "summary": "TCPView shows each network connection on the computer beside the program that made it. The list changes in front of you, once a second.",
+      "commonImplementations": [
+        "TCPView"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": [
+          "TCPView"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-the-sysinternals-suite",
@@ -10374,31 +9377,30 @@
       "domains": [
         "endpoint"
       ],
-      "title": "The Sysinternals suite",
+      "title": "The Sysinternals suite: which tool to open",
       "aliases": [],
       "keywords": [
+        "the sysinternals suite: which tool to open",
         "windows",
-        "endpoint",
-        "the",
         "sysinternals",
-        "suite",
-        "The Sysinternals suite"
+        "sysinternals live",
+        "live.sysinternals.com"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Sysinternals is Microsoft's portable Windows troubleshooting toolkit. Analysts use its focused utilities to inspect processes, persistence, files, permissions, memory and network state without installing a single all-purpose agent.",
+      "summary": "Sysinternals is a set of about 70 small, free tools from Microsoft for looking inside Windows. Most are a single file, with nothing to install.",
       "commonImplementations": [],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [],
+        "implementations": []
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-windows-event-logs-and-audit-policy",
@@ -10410,32 +9412,39 @@
       "domains": [
         "endpoint"
       ],
-      "title": "Windows Event Logs and audit policy",
+      "title": "Windows event logs, and choosing what they record",
       "aliases": [],
       "keywords": [
+        "windows event logs, and choosing what they record",
         "windows",
-        "event-log",
-        "audit-policy",
-        "evtx",
-        "wevtutil",
-        "securityevent",
-        "Windows Event Logs and audit policy"
+        "event viewer",
+        "audit policy",
+        ".evtx",
+        "security.evtx",
+        "advanced audit policy",
+        "auditpol"
       ],
       "categories": [
         "endpoint",
         "windows"
       ],
-      "summary": "Windows channels store provider events in EVTX logs, while audit policy decides which security actions generate records. Analysts must verify channel state, policy, retention, forwarding and field meaning before relying on presence or absence.",
-      "commonImplementations": [],
+      "summary": "Windows keeps several hundred logs. Three of them matter most: Security (who did what), System (services and drivers) and PowerShell's own.",
+      "commonImplementations": [
+        "auditpol"
+      ],
       "identifiers": {
         "eventIds": [],
-        "attackIds": [],
         "ports": [],
-        "filenames": []
+        "filenames": [],
+        "attackIds": [],
+        "paths": [
+          "C:\\Windows\\System32\\winevt\\Logs\\"
+        ],
+        "implementations": [
+          "auditpol"
+        ]
       },
-      "shard": "operational",
-      "articleUrl": "",
-      "topicUrl": ""
+      "shard": "operational"
     },
     {
       "id": "ref-windows-windows-network-utilities-ipconfig-netstat-route-arp-and-nslookup",
@@ -10568,6 +9577,7 @@
         "wmiprvse",
         "win32_process",
         "wmiexec",
+        "t1047",
         "wmic",
         "wmi"
       ],
@@ -10593,7 +9603,10 @@
           "WMI"
         ]
       },
-      "shard": "operational"
+      "shard": "operational",
+      "former": [
+        "tech-t1047"
+      ]
     },
     {
       "id": "service-active-directory-certificate-services",
@@ -15450,6 +14463,10 @@
       "keywords": [
         "brute force and password guessing",
         "credential and identity",
+        "t1110",
+        "brute force",
+        "t1110.001",
+        "password guessing",
         "hydra",
         "netexec"
       ],
@@ -15477,7 +14494,11 @@
           "Hydra"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1110",
+        "tech-t1110-001"
+      ]
     },
     {
       "id": "attack-business-email-compromise",
@@ -15542,6 +14563,8 @@
       "keywords": [
         "c2 beaconing",
         "network and physical",
+        "t1071",
+        "application layer protocol",
         "cobalt strike",
         "sliver",
         "havoc",
@@ -15577,7 +14600,10 @@
           "Mythic"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1071"
+      ]
     },
     {
       "id": "attack-ci-cd-secret-leakage",
@@ -16039,7 +15065,8 @@
       ],
       "keywords": [
         "credential stuffing",
-        "credential and identity"
+        "credential and identity",
+        "t1110.004"
       ],
       "categories": [
         "attacks",
@@ -16059,7 +15086,10 @@
         ],
         "implementations": []
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1110-004"
+      ]
     },
     {
       "id": "attack-cron-and-systemd-timer-persistence",
@@ -16437,7 +15467,9 @@
       ],
       "keywords": [
         "dll search-order hijacking and side-loading",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1574",
+        "hijack execution flow"
       ],
       "categories": [
         "attacks",
@@ -16457,7 +15489,10 @@
         ],
         "implementations": []
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1574"
+      ]
     },
     {
       "id": "attack-dns-cache-poisoning",
@@ -16512,7 +15547,9 @@
       ],
       "keywords": [
         "dns tunnelling",
-        "network and physical"
+        "network and physical",
+        "t1071.004",
+        "dns"
       ],
       "categories": [
         "attacks",
@@ -16534,7 +15571,10 @@
         ],
         "implementations": []
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1071-004"
+      ]
     },
     {
       "id": "attack-domain-trust-abuse",
@@ -16961,6 +16001,7 @@
       "keywords": [
         "golden ticket",
         "credential and identity",
+        "t1558.001",
         "mimikatz",
         "impacket ticketer",
         "rubeus"
@@ -16989,7 +16030,10 @@
           "Impacket ticketer"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1558-001"
+      ]
     },
     {
       "id": "attack-graphql-abuse",
@@ -17476,6 +16520,7 @@
       "keywords": [
         "kerberoasting",
         "credential and identity",
+        "t1558.003",
         "rubeus",
         "impacket getuserspns"
       ],
@@ -17503,7 +16548,10 @@
           "Impacket GetUserSPNs"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1558-003"
+      ]
     },
     {
       "id": "attack-kerberos-delegation-abuse",
@@ -17893,7 +16941,10 @@
       ],
       "keywords": [
         "log clearing and defence impairment",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1070.001",
+        "t1562.001",
+        "t1562.002"
       ],
       "categories": [
         "attacks",
@@ -17916,7 +16967,12 @@
         ],
         "implementations": []
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1070-001",
+        "tech-t1562-001",
+        "tech-t1562-002"
+      ]
     },
     {
       "id": "attack-lsass-credential-dumping",
@@ -17939,6 +16995,8 @@
       "keywords": [
         "lsass credential dumping",
         "credential and identity",
+        "t1003",
+        "os credential dumping",
         "mimikatz",
         "procdump",
         "lsassy"
@@ -17969,7 +17027,11 @@
           "Lsassy"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1003",
+        "cred-lsass"
+      ]
     },
     {
       "id": "attack-mac-password-stealers",
@@ -18688,6 +17750,7 @@
       "keywords": [
         "password spraying",
         "credential and identity",
+        "t1110.003",
         "netexec",
         "kerbrute"
       ],
@@ -18715,7 +17778,10 @@
           "Kerbrute"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1110-003"
+      ]
     },
     {
       "id": "attack-path-traversal",
@@ -18965,6 +18031,7 @@
       "keywords": [
         "powershell abuse",
         "endpoint and persistence",
+        "t1059.001",
         "powershell"
       ],
       "categories": [
@@ -18990,7 +18057,10 @@
           "PowerShell"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1059-001"
+      ]
     },
     {
       "id": "attack-process-injection",
@@ -19009,7 +18079,8 @@
       ],
       "keywords": [
         "process injection",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1055"
       ],
       "categories": [
         "attacks",
@@ -19030,7 +18101,10 @@
         ],
         "implementations": []
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1055"
+      ]
     },
     {
       "id": "attack-public-cloud-snapshot-sharing",
@@ -19130,6 +18204,8 @@
       "keywords": [
         "rdp abuse and session hijacking",
         "network and physical",
+        "t1021.001",
+        "remote desktop protocol",
         "tscon"
       ],
       "categories": [
@@ -19156,7 +18232,10 @@
           "tscon"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1021-001"
+      ]
     },
     {
       "id": "attack-registry-run-key-persistence",
@@ -19175,7 +18254,9 @@
       ],
       "keywords": [
         "registry run key persistence",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1547.001",
+        "registry run keys / startup folder"
       ],
       "categories": [
         "attacks",
@@ -19196,7 +18277,10 @@
         ],
         "implementations": []
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1547-001"
+      ]
     },
     {
       "id": "attack-rogue-access-point",
@@ -19347,6 +18431,8 @@
       "keywords": [
         "scheduled task persistence",
         "endpoint and persistence",
+        "t1053.005",
+        "scheduled task",
         "schtasks"
       ],
       "categories": [
@@ -19372,7 +18458,10 @@
           "schtasks"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1053-005"
+      ]
     },
     {
       "id": "attack-secrets-manager-theft",
@@ -19787,6 +18876,8 @@
       "keywords": [
         "smb and admin share lateral movement",
         "network and physical",
+        "t1021.002",
+        "smb/windows admin shares",
         "psexec",
         "netexec"
       ],
@@ -19812,7 +18903,10 @@
         ],
         "implementations": []
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1021-002"
+      ]
     },
     {
       "id": "attack-snmp-abuse",
@@ -20447,6 +19541,10 @@
       "keywords": [
         "windows service execution",
         "endpoint and persistence",
+        "t1543.003",
+        "windows service",
+        "t1569.002",
+        "service execution",
         "psexec",
         "sc.exe",
         "impacket psexec"
@@ -20478,7 +19576,11 @@
           "Impacket psexec"
         ]
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1543-003",
+        "tech-t1569-002"
+      ]
     },
     {
       "id": "attack-wiper-and-destructive-malware",
@@ -20538,7 +19640,9 @@
       ],
       "keywords": [
         "wmi event subscription persistence",
-        "endpoint and persistence"
+        "endpoint and persistence",
+        "t1546.003",
+        "windows management instrumentation event subscription"
       ],
       "categories": [
         "attacks",
@@ -20559,7 +19663,10 @@
         ],
         "implementations": []
       },
-      "shard": "attacks"
+      "shard": "attacks",
+      "former": [
+        "tech-t1546-003"
+      ]
     },
     {
       "id": "attack-workload-identity-abuse",

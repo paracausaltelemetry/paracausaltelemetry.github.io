@@ -43,6 +43,8 @@ function entryCodes(entry) {
   for (const value of entry.identifiers?.eventIds || []) push(value);
   for (const value of entry.identifiers?.attackIds || []) push(value);
   for (const value of entry.identifiers?.ports || []) push(value);
+  // A page that replaced tech-t1110-001 is still found by T1110.001.
+  for (const old of entry.former || []) push(old.replace("tech-", "").replace("-", "."));
   // The bare id slug's trailing code, e.g. "evt-4672" -> "4672".
   const slugTail = String(entry.id).split("-").pop();
   if (/^\d+$/.test(slugTail)) codes.add(slugTail);

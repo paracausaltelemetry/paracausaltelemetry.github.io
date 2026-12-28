@@ -1,4 +1,4 @@
-import { buildIndex } from "./search.js?v=276fa973-1";
+import { buildIndex } from "./search.js?v=ow9";
 
 const CATALOG_URL = "/observer/data/catalog.json";
 let storePromise = null;
@@ -14,6 +14,8 @@ export function loadObserverStore() {
       if (!doc || doc.schemaVersion !== 5 || !Array.isArray(doc.entries)) throw new Error("catalogue is malformed");
       const catalogue = doc.entries;
       const byId = new Map(catalogue.map((entry) => [entry.id, entry]));
+      // The address of a page that was folded into another one opens that one.
+      for (const entry of catalogue) for (const old of entry.former || []) byId.set(old, entry);
       const shardPromises = new Map();
       const loadShard = (name) => {
         if (!shardPromises.has(name)) {
@@ -34,7 +36,7 @@ export function loadObserverStore() {
           const meta = byId.get(id);
           if (!meta) return null;
           const shard = await loadShard(meta.shard);
-          return shard.get(id) || null;
+          return shard.get(meta.id) || null;
         }
       };
     })
