@@ -43,8 +43,18 @@ body.light-mode .launch {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Two maps, then three things to look up. */
 .launch-board-use {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.launch-board-use .launch-tile {
+  grid-column: span 2;
+}
+
+.launch-board-use .launch-tile:nth-child(-n + 2) {
+  grid-column: span 3;
+  grid-template-rows: minmax(15rem, 1fr) auto;
 }
 
 .launch-tile {
@@ -422,6 +432,16 @@ body.light-mode .launch {
 @media (max-width: 1080px) {
   .launch-board-use {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .launch-board-use .launch-tile,
+  .launch-board-use .launch-tile:nth-child(-n + 2) {
+    grid-column: auto;
+    grid-template-rows: minmax(9.5rem, 1fr) auto;
+  }
+
+  .launch-board-use .launch-tile:last-child {
+    grid-column: 1 / -1;
   }
 
   .launch-hint {

@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob5";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob6";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -141,7 +141,20 @@ const observer = (pen, w, h, t, ink) => {
   }
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2] };
+// Bitboard: an address counting up, with the line between network and machine.
+const bitboard = (pen, w, h, t, ink) => {
+  const thin = w < 170; const start = [192, 168, 10, 77]; const now = [...start.slice(0, 3), 64 + (13 + Math.floor(t * 2.2)) % 64]; const right = thin ? 0 : 58, across = thin ? 4 : 8, down = 32 / across;
+  const step = Math.floor(Math.min((w - (thin ? 20 : 32) - right) / across, (h - 24) / down)), size = step - 3; const left = Math.round((w - step * across + 3 - right) / 2), top = Math.round((h - step * down + 3) / 2);
+  pen.textBaseline = "middle"; pen.textAlign = "right"; pen.font = `600 ${Math.min(17, size)}px ${ink.font}`; pen.fillStyle = ink.text;
+  if (!thin) now.forEach((part, r) => { pen.globalAlpha = r === 3 ? 1 : 0.62; pen.fillText(String(part), left + step * 8 + 50, top + r * step + size / 2 + 1); });
+  for (let i = 0; i < 32; i++) {
+    const on = now[i >> 3] >> (7 - i % 8) & 1, net = i < 26;
+    pen.fillStyle = net ? ink.accent : ink.text; pen.globalAlpha = on ? 1 : net ? 0.2 : 0.12; pen.fillRect(left + i % across * step, top + Math.floor(i / across) * step, size, size);
+  }
+  pen.textAlign = "left";
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0] };
 
 /* ---------- in the page itself ---------- */
 

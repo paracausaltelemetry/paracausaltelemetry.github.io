@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitboard: subnets and conversions | Paracausal Telemetry</title>
+    <meta name="description" content="A subnet calculator and converter you can click: IPv4 and IPv6 networks, number bases, Base64, sizes, timestamps and Linux permissions, with each answer explained." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://paracausaltelemetry.com/bitboard/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="Bitboard: subnets and conversions" />
+    <meta property="og:description" content="A subnet calculator and converter you can click: IPv4 and IPv6 networks, number bases, Base64, sizes, timestamps and Linux permissions, with each answer explained." />
+    <meta property="og:url" content="https://paracausaltelemetry.com/bitboard/" />
+    <meta property="og:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
+    <link rel="stylesheet" href="/bitboard/bitboard.css?v=bb1" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bitboard","description":"A subnet calculator and converter you can click: IPv4 and IPv6 networks, number bases, Base64, sizes, timestamps and Linux permissions, with each answer explained.","url":"https://paracausaltelemetry.com/bitboard/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a"}</script>
+  </head>
+  <body>
+    <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
+    <a class="skip-to-content" href="#bitboard">Skip to the board</a>
+    <div class="page-shell">
+      <header class="site-header" data-site-header><a class="brand" href="/" aria-label="Back to home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="19" class="brand-radar-ring"></circle><circle cx="24" cy="24" r="11.5" class="brand-radar-ring brand-radar-ring-inner"></circle><path d="M24 5V43M5 24H43" class="brand-radar-grid"></path><g class="brand-radar-sweep"><rect class="brand-radar-trail" x="28" y="18.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="30.5" y="15.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="33" y="13.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="35.5" y="10.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="35.5" y="13.2" width="1.8" height="1.8" opacity="0.31"></rect><rect class="brand-radar-trail" x="33" y="15.7" width="1.8" height="1.8" opacity="0.21"></rect><rect class="brand-radar-trail" x="30.5" y="18.2" width="1.8" height="1.8" opacity="0.24"></rect><rect class="brand-radar-trail" x="38" y="13.2" width="1.8" height="1.8" opacity="0.33"></rect><rect class="brand-radar-trail" x="35.5" y="15.7" width="1.8" height="1.8" opacity="0.36"></rect><rect class="brand-radar-trail" x="33" y="18.2" width="1.8" height="1.8" opacity="0.22"></rect><rect class="brand-radar-trail" x="38" y="15.7" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="35.5" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="30.5" y="20.7" width="1.8" height="1.8" opacity="0.14"></rect><rect class="brand-radar-trail" x="38" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><path class="brand-radar-beam" d="M24 24L36.2 9.4"></path></g><circle cx="24" cy="24" r="2.6" class="brand-radar-core"></circle><circle cx="39" cy="20.5" r="2.8" class="brand-radar-blip"></circle></svg></span><span class="brand-copy"><strong id="brand-name">Paracausal Telemetry</strong><small id="brand-role">Bitboard</small></span></a><a class="site-menu-toggle" href="#site-menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg></a><div class="header-actions" id="site-menu" data-site-menu><nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/talks/">Talks</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+      <main class="bb-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Bitboard</span></nav>
+        <div class="bb" id="bitboard">
+          <header class="bb-intro">
+            <h1>Bitboard<span class="signal-stop">.</span></h1>
+            <p>Subnets and conversions, worked out in front of you. Type something, or flip a switch.</p>
+          </header>
+          <nav class="bb-tabs" aria-label="What to work out"><a href="/bitboard/#subnet" data-go="subnet">Subnets</a><a href="/bitboard/#number" data-go="number">Numbers</a><a href="/bitboard/#text" data-go="text">Text</a><a href="/bitboard/#size" data-go="size">Sizes</a><a href="/bitboard/#time" data-go="time">Dates</a><a href="/bitboard/#mode" data-go="mode">Permissions</a></nav>
+          <nav class="bb-modes" id="bb-modes" aria-label="Subnets"><a href="/bitboard/#subnet" data-go="subnet">One network</a><a href="/bitboard/#same" data-go="same">Two addresses</a><a href="/bitboard/#split" data-go="split">Cut one up</a><a href="/bitboard/#range" data-go="range">A range</a></nav>
+          <noscript><p class="bb-note">The board needs JavaScript. The table of sizes below does not.</p></noscript>
+          <section class="bb-view" data-view="subnet" aria-labelledby="bb-title-subnet" hidden>
+            <h2 class="visually-hidden" id="bb-title-subnet">One network</h2>
+            <div class="bb-ask"><div class="bb-field"><label for="bb-address">Address and size</label><input id="bb-address" data-part="address" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" /></div><p class="bb-tries"><span>Try</span><button type="button" data-try="192.168.10.77/26">192.168.10.77/26</button><button type="button" data-try="10.4.77.9/21">10.4.77.9/21</button><button type="button" data-try="203.0.113.4/31">203.0.113.4/31</button><button type="button" data-try="2001:db8:12::9/56">An IPv6 address</button></p></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <div class="bb-board">
+              <div class="bb-row bb-row-address"><span class="bb-label">Address</span><div class="bb-bits"><div class="bb-cells" data-part="cells" role="group" aria-label="The 32 bits of the address. Arrow keys move, Space flips one"></div><p class="bb-line" data-part="digits" hidden></p></div><span class="bb-says" data-part="address-says"></span></div>
+              <div class="bb-row bb-row-size"><label class="bb-label" for="bb-size-line">Size</label><div class="bb-bits"><input id="bb-size-line" class="bb-slider" data-part="slider" type="range" min="0" max="32" step="1" /></div><span class="bb-says bb-prefix" data-part="prefix"></span></div>
+              <div class="bb-row bb-row-mask"><span class="bb-label">Mask</span><div class="bb-bits"><p class="bb-line" data-part="mask"></p></div><span class="bb-says" data-part="mask-says"></span></div>
+              <div class="bb-row bb-row-first"><span class="bb-label">First</span><div class="bb-bits"><p class="bb-line" data-part="first"></p></div><span class="bb-says" data-part="first-says"></span></div>
+              <div class="bb-row bb-row-last"><span class="bb-label">Last</span><div class="bb-bits"><p class="bb-line" data-part="last"></p></div><span class="bb-says" data-part="last-says"></span></div>
+            </div>
+            <div class="bb-lower">
+              <div class="bb-answers"><h3>Answers</h3><ul data-part="answers"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+              <div class="bb-map-box" data-part="map-box"><h3>Where it sits</h3><div class="bb-map" data-part="map" aria-hidden="true"></div><p data-part="map-says"></p><p class="bb-moves"><button type="button" data-part="before">Block before</button><button type="button" data-part="after">Block after</button></p></div>
+            </div>
+          </section>
+          <section class="bb-view" data-view="same" aria-labelledby="bb-title-same" hidden>
+            <h2 class="visually-hidden" id="bb-title-same">Two addresses</h2>
+            <div class="bb-ask"><div class="bb-field"><label for="bb-one">First address and size</label><input id="bb-one" data-part="one" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div><div class="bb-field"><label for="bb-two">Second address</label><input id="bb-two" data-part="two" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div><p class="bb-tries"><span>Try</span><button type="button" data-try="192.168.10.77/24+192.168.10.200">Neighbours</button><button type="button" data-try="192.168.10.77/26+192.168.10.200">The same two, as a /26</button><button type="button" data-try="10.0.0.255/24+10.0.1.0">One apart</button></p></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <p class="bb-verdict" data-part="verdict"></p>
+            <div class="bb-board">
+              <div class="bb-row bb-row-one-bits"><span class="bb-label">First</span><div class="bb-bits"><p class="bb-line" data-part="one-bits"></p></div><span class="bb-says"></span></div>
+              <div class="bb-row bb-row-size"><label class="bb-label" for="bb-size-same">Size</label><div class="bb-bits"><input id="bb-size-same" class="bb-slider" data-part="slider" type="range" min="0" max="32" step="1" /></div><span class="bb-says bb-prefix" data-part="prefix"></span></div>
+              <div class="bb-row bb-row-two-bits"><span class="bb-label">Second</span><div class="bb-bits"><p class="bb-line" data-part="two-bits"></p></div><span class="bb-says"></span></div>
+            </div>
+            <div class="bb-lower bb-lower-two">
+              <div class="bb-answers"><h3>Answers</h3><ul data-part="answers"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+            </div>
+          </section>
+          <section class="bb-view" data-view="split" aria-labelledby="bb-title-split" hidden>
+            <h2 class="visually-hidden" id="bb-title-split">Cut one up</h2>
+            <div class="bb-asks"><div class="bb-ask"><div class="bb-field"><label for="bb-whole">Network to cut up</label><input id="bb-whole" data-part="whole" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div></div>
+              <div class="bb-field"><span class="bb-caption" id="bb-equal">Equal pieces</span><div class="bb-choice" data-part="equal" role="group" aria-labelledby="bb-equal"><button type="button" value="2">2</button><button type="button" value="4">4</button><button type="button" value="8">8</button><button type="button" value="16">16</button></div></div>
+              <form class="bb-fit" data-part="fit"><div class="bb-field"><label for="bb-teams">Or fit teams of these sizes</label><div class="bb-join"><input id="bb-teams" data-part="teams" type="text" inputmode="numeric" autocomplete="off" placeholder="50, 20, 10, 2" /><button type="submit">Fit</button></div></div></form></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <div class="bb-strip" data-part="strip" aria-hidden="true"></div>
+            <div class="bb-lower bb-lower-two bb-lower-list">
+              <div class="bb-answers"><h3><span data-part="many"></span><button type="button" class="bb-all" data-part="copy-all">Copy all</button></h3><ul class="bb-pieces" data-part="pieces"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+            </div>
+          </section>
+          <section class="bb-view" data-view="range" aria-labelledby="bb-title-range" hidden>
+            <h2 class="visually-hidden" id="bb-title-range">A range</h2>
+            <div class="bb-ask"><div class="bb-field"><label for="bb-from">First address</label><input id="bb-from" data-part="from" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div><div class="bb-field"><label for="bb-to">Last address</label><input id="bb-to" data-part="to" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div><p class="bb-tries"><span>Try</span><button type="button" data-try="10.0.0.5-10.0.0.20">An untidy one</button><button type="button" data-try="10.0.0.0-10.0.255.255">A tidy one</button><button type="button" data-try="2001:db8::1-2001:db8::ff">IPv6</button></p></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <p class="bb-verdict" data-part="count"></p>
+            <div class="bb-strip" data-part="strip" aria-hidden="true"></div>
+            <div class="bb-lower bb-lower-two">
+              <div class="bb-answers"><h3>The blocks<button type="button" class="bb-all" data-part="copy-all">Copy all</button></h3><ul data-part="answers"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+            </div>
+          </section>
+          <section class="bb-view" data-view="number" aria-labelledby="bb-title-number" hidden>
+            <h2 class="visually-hidden" id="bb-title-number">Numbers</h2>
+            <div class="bb-asks"><div class="bb-ask"><div class="bb-field"><label for="bb-number">Number</label><input id="bb-number" data-part="number" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div></div>
+              <div class="bb-field"><span class="bb-caption">Read it as</span><div class="bb-choice" data-part="base" role="group" aria-label="Read it as"><button type="button" value="decimal" aria-pressed="false">Decimal</button><button type="button" value="hex" aria-pressed="false">Hex</button><button type="button" value="binary" aria-pressed="false">Binary</button><button type="button" value="octal" aria-pressed="false">Octal</button></div></div>
+              <div class="bb-field"><span class="bb-caption">Bits</span><div class="bb-choice" data-part="width" role="group" aria-label="How many bits"><button type="button" value="8" aria-pressed="false">8</button><button type="button" value="16" aria-pressed="false">16</button><button type="button" value="32" aria-pressed="false">32</button><button type="button" value="64" aria-pressed="false">64</button></div></div></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <div class="bb-board bb-board-number">
+              <div class="bb-cells" data-part="cells" role="group" aria-label="The bits of the number. Arrow keys move, Space flips one"></div>
+              <p class="bb-nibbles" data-part="nibbles" aria-hidden="true"></p>
+              <p class="bb-key" data-part="key"></p>
+            </div>
+            <div class="bb-lower bb-lower-two">
+              <div class="bb-answers"><h3>Answers</h3><ul data-part="answers"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+            </div>
+          </section>
+          <section class="bb-view" data-view="text" aria-labelledby="bb-title-text" hidden>
+            <h2 class="visually-hidden" id="bb-title-text">Text</h2>
+            <div class="bb-asks"><div class="bb-ask"><div class="bb-field bb-field-wide"><label for="bb-text">Text</label><textarea id="bb-text" data-part="text" rows="2" maxlength="20000" autocomplete="off" autocapitalize="off" spellcheck="false">Hello, world</textarea></div></div>
+              <div class="bb-field"><span class="bb-caption">What is in the box</span><div class="bb-choice" data-part="form" role="group" aria-label="What is in the box"><button type="button" value="text" aria-pressed="false">Text</button><button type="button" value="base64" aria-pressed="false">Base64</button><button type="button" value="hex" aria-pressed="false">Hex</button><button type="button" value="url" aria-pressed="false">URL</button></div></div></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <div class="bb-board bb-board-text">
+              <div class="bb-regroup" aria-hidden="true">
+                <p class="bb-by-three bb-letters" data-part="letters"></p>
+                <p class="bb-by-three bb-three" data-part="three"></p>
+                <p class="bb-by-bit" data-part="bits"></p>
+                <p class="bb-by-four bb-sixes" data-part="sixes"></p>
+                <p class="bb-by-four bb-four" data-part="four"></p>
+              </div>
+              <p class="bb-moves"><button type="button" data-part="back">Back</button><span data-part="where"></span><button type="button" data-part="on">Next</button></p>
+            </div>
+            <div class="bb-lower bb-lower-two">
+              <div class="bb-answers"><h3>Answers</h3><ul data-part="answers"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+            </div>
+          </section>
+          <section class="bb-view" data-view="size" aria-labelledby="bb-title-size" hidden>
+            <h2 class="visually-hidden" id="bb-title-size">Sizes</h2>
+            <div class="bb-ask"><div class="bb-field"><label for="bb-size">Size</label><input id="bb-size" data-part="size" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div><p class="bb-tries"><span>Try</span><button type="button" data-try="1 TB">1 TB</button><button type="button" data-try="700 MB">700 MB</button><button type="button" data-try="16 GiB">16 GiB</button><button type="button" data-try="1.5 GB">1.5 GB</button></p></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <div class="bb-board bb-board-size">
+              <p class="bb-ruler-says" data-part="top-says"></p>
+              <div class="bb-ruler bb-ruler-top" data-part="top" aria-hidden="true"></div>
+              <div class="bb-ruler-bar"></div>
+              <div class="bb-ruler bb-ruler-low" data-part="low" aria-hidden="true"></div>
+              <p class="bb-ruler-says" data-part="low-says"></p>
+            </div>
+            <div class="bb-lower">
+              <div class="bb-answers"><h3>Answers</h3><ul data-part="answers"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+              <div class="bb-send"><h3>How long it takes to send</h3><div class="bb-field"><label for="bb-speed">Speed of the line</label><input id="bb-speed" data-part="speed" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div><p data-part="takes"></p><ul data-part="speeds"></ul></div>
+            </div>
+          </section>
+          <section class="bb-view" data-view="time" aria-labelledby="bb-title-time" hidden>
+            <h2 class="visually-hidden" id="bb-title-time">Dates</h2>
+            <div class="bb-ask"><div class="bb-field"><label for="bb-time">A date, or a number out of a log</label><input id="bb-time" data-part="time" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div><p class="bb-tries"><button type="button" data-part="now">Now</button><span>Try</span><button type="button" data-try="133801920000000000">A Windows log-on</button><button type="button" data-try="13397856000000000">Chrome history</button><button type="button" data-try="757382400">An iPhone app</button></p></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <div class="bb-could" data-part="could" role="group" aria-label="Which clock the number is from" hidden></div>
+            <p class="bb-verdict" data-part="says"></p>
+            <ul class="bb-lanes" data-part="lanes" aria-label="The same moment on every clock"></ul>
+            <div class="bb-lower bb-lower-two">
+              <div class="bb-answers"><h3>Answers</h3><ul data-part="answers"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+            </div>
+          </section>
+          <section class="bb-view" data-view="mode" aria-labelledby="bb-title-mode" hidden>
+            <h2 class="visually-hidden" id="bb-title-mode">Permissions</h2>
+            <div class="bb-asks"><div class="bb-ask"><div class="bb-field"><label for="bb-mode">Linux file mode</label><input id="bb-mode" data-part="mode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" /></div></div>
+              <div class="bb-field"><span class="bb-caption">This is a</span><div class="bb-choice" data-part="kind" role="group" aria-label="This is a"><button type="button" value="file" aria-pressed="false">File</button><button type="button" value="folder" aria-pressed="false">Folder</button></div></div>
+              <p class="bb-tries"><span>Try</span><button type="button" data-try="644">644</button><button type="button" data-try="755">755</button><button type="button" data-try="4755">4755</button><button type="button" data-try="drwxrwxrwt">drwxrwxrwt</button></p></div>
+            <p class="bb-note" data-part="note" role="status"></p>
+            <div class="bb-board bb-board-mode">
+              <div class="bb-who bb-who-special" role="group" aria-label="Special"><p>Special</p><button type="button" class="bb-cell is-net" data-bit="2048" aria-pressed="false" aria-label="Special: setuid, worth 4"><small>4</small><b>Setuid</b></button><button type="button" class="bb-cell is-net" data-bit="1024" aria-pressed="false" aria-label="Special: setgid, worth 2"><small>2</small><b>Setgid</b></button><button type="button" class="bb-cell is-net" data-bit="512" aria-pressed="false" aria-label="Special: sticky, worth 1"><small>1</small><b>Sticky</b></button></div>
+              <div class="bb-who" role="group" aria-label="Owner"><p>Owner <b data-part="sum-0"></b></p><button type="button" class="bb-cell is-net" data-bit="256" aria-pressed="false" aria-label="Owner: read, worth 4"><small>4</small><b>Read</b></button><button type="button" class="bb-cell is-net" data-bit="128" aria-pressed="false" aria-label="Owner: write, worth 2"><small>2</small><b>Write</b></button><button type="button" class="bb-cell is-net" data-bit="64" aria-pressed="false" aria-label="Owner: run, worth 1"><small>1</small><b>Run</b></button></div>
+              <div class="bb-who" role="group" aria-label="Group"><p>Group <b data-part="sum-1"></b></p><button type="button" class="bb-cell is-net" data-bit="32" aria-pressed="false" aria-label="Group: read, worth 4"><small>4</small><b>Read</b></button><button type="button" class="bb-cell is-net" data-bit="16" aria-pressed="false" aria-label="Group: write, worth 2"><small>2</small><b>Write</b></button><button type="button" class="bb-cell is-net" data-bit="8" aria-pressed="false" aria-label="Group: run, worth 1"><small>1</small><b>Run</b></button></div>
+              <div class="bb-who" role="group" aria-label="Everyone else"><p>Everyone else <b data-part="sum-2"></b></p><button type="button" class="bb-cell is-net" data-bit="4" aria-pressed="false" aria-label="Everyone else: read, worth 4"><small>4</small><b>Read</b></button><button type="button" class="bb-cell is-net" data-bit="2" aria-pressed="false" aria-label="Everyone else: write, worth 2"><small>2</small><b>Write</b></button><button type="button" class="bb-cell is-net" data-bit="1" aria-pressed="false" aria-label="Everyone else: run, worth 1"><small>1</small><b>Run</b></button></div>
+            </div>
+            <div class="bb-lower bb-lower-two">
+              <div class="bb-answers"><h3>Answers</h3><ul data-part="answers"></ul></div>
+              <div class="bb-how"><h3>How it works <span class="bb-hint" data-part="hint" hidden>Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+            </div>
+            <p class="bb-see">Setuid files are a common way to become root. <a href="/observer/?id=attack-setuid-file-abuse">See how that works and how to find them</a>.</p>
+          </section>
+          <p class="visually-hidden" id="bb-said" role="status"></p>
+        </div>
+        <section class="bb-about" id="bb-table" aria-labelledby="bb-sizes">
+          <h2 id="bb-sizes">Every IPv4 size</h2>
+          <p>Two addresses in each network cannot be given out: the first is its name and the last is broadcast. A /31 and a /32 use everything they have.</p>
+          <div class="bb-tables"><table><thead><tr><th scope="col">Size</th><th scope="col">Mask</th><th scope="col">Addresses</th></tr></thead><tbody><tr><th scope="row">/0</th><td>0.0.0.0</td><td>4,294,967,296</td></tr><tr><th scope="row">/1</th><td>128.0.0.0</td><td>2,147,483,648</td></tr><tr><th scope="row">/2</th><td>192.0.0.0</td><td>1,073,741,824</td></tr><tr><th scope="row">/3</th><td>224.0.0.0</td><td>536,870,912</td></tr><tr><th scope="row">/4</th><td>240.0.0.0</td><td>268,435,456</td></tr><tr><th scope="row">/5</th><td>248.0.0.0</td><td>134,217,728</td></tr><tr><th scope="row">/6</th><td>252.0.0.0</td><td>67,108,864</td></tr><tr><th scope="row">/7</th><td>254.0.0.0</td><td>33,554,432</td></tr><tr><th scope="row">/8</th><td>255.0.0.0</td><td>16,777,216</td></tr><tr><th scope="row">/9</th><td>255.128.0.0</td><td>8,388,608</td></tr><tr><th scope="row">/10</th><td>255.192.0.0</td><td>4,194,304</td></tr></tbody></table><table><thead><tr><th scope="col">Size</th><th scope="col">Mask</th><th scope="col">Addresses</th></tr></thead><tbody><tr><th scope="row">/11</th><td>255.224.0.0</td><td>2,097,152</td></tr><tr><th scope="row">/12</th><td>255.240.0.0</td><td>1,048,576</td></tr><tr><th scope="row">/13</th><td>255.248.0.0</td><td>524,288</td></tr><tr><th scope="row">/14</th><td>255.252.0.0</td><td>262,144</td></tr><tr><th scope="row">/15</th><td>255.254.0.0</td><td>131,072</td></tr><tr><th scope="row">/16</th><td>255.255.0.0</td><td>65,536</td></tr><tr><th scope="row">/17</th><td>255.255.128.0</td><td>32,768</td></tr><tr><th scope="row">/18</th><td>255.255.192.0</td><td>16,384</td></tr><tr><th scope="row">/19</th><td>255.255.224.0</td><td>8,192</td></tr><tr><th scope="row">/20</th><td>255.255.240.0</td><td>4,096</td></tr><tr><th scope="row">/21</th><td>255.255.248.0</td><td>2,048</td></tr></tbody></table><table><thead><tr><th scope="col">Size</th><th scope="col">Mask</th><th scope="col">Addresses</th></tr></thead><tbody><tr><th scope="row">/22</th><td>255.255.252.0</td><td>1,024</td></tr><tr><th scope="row">/23</th><td>255.255.254.0</td><td>512</td></tr><tr><th scope="row">/24</th><td>255.255.255.0</td><td>256</td></tr><tr><th scope="row">/25</th><td>255.255.255.128</td><td>128</td></tr><tr><th scope="row">/26</th><td>255.255.255.192</td><td>64</td></tr><tr><th scope="row">/27</th><td>255.255.255.224</td><td>32</td></tr><tr><th scope="row">/28</th><td>255.255.255.240</td><td>16</td></tr><tr><th scope="row">/29</th><td>255.255.255.248</td><td>8</td></tr><tr><th scope="row">/30</th><td>255.255.255.252</td><td>4</td></tr><tr><th scope="row">/31</th><td>255.255.255.254</td><td>2</td></tr><tr><th scope="row">/32</th><td>255.255.255.255</td><td>1</td></tr></tbody></table></div>
+        </section>
+        <section class="bb-about" aria-labelledby="bb-private">
+          <h2 id="bb-private">Nothing you type is sent anywhere</h2>
+          <p>All of it is worked out in this browser. The page keeps what you typed in its address, after the #, so you can share or bookmark it. That part never leaves your browser either. Text is left out of the address altogether.</p>
+          <details class="bb-sources"><summary>Sources</summary><ul><li><a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener noreferrer">Address blocks and sizes (RFC 4632)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3021" target="_blank" rel="noopener noreferrer">Two addresses on a link between routers (RFC 3021)</a></li><li><a href="https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml" target="_blank" rel="noopener noreferrer">IPv4 blocks set aside, at IANA</a></li><li><a href="https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml" target="_blank" rel="noopener noreferrer">IPv6 blocks set aside, at IANA</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4291" target="_blank" rel="noopener noreferrer">IPv6 addresses (RFC 4291)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc5952" target="_blank" rel="noopener noreferrer">How to write one short (RFC 5952)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4648" target="_blank" rel="noopener noreferrer">Base64 (RFC 4648)</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe" target="_blank" rel="noopener noreferrer">Encoded commands in PowerShell, at Microsoft</a></li><li><a href="https://man7.org/linux/man-pages/man3/byteorder.3.html" target="_blank" rel="noopener noreferrer">Byte order, in the Linux manual</a></li><li><a href="https://physics.nist.gov/cuu/Units/binary.html" target="_blank" rel="noopener noreferrer">Thousands and 1,024s, at NIST</a></li><li><a href="https://devblogs.microsoft.com/oldnewthing/20090611-00/?p=17933" target="_blank" rel="noopener noreferrer">Why Windows writes KB, by Raymond Chen</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime" target="_blank" rel="noopener noreferrer">FILETIME, at Microsoft</a></li><li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks" target="_blank" rel="noopener noreferrer">Ticks in .NET, at Microsoft</a></li><li><a href="https://github.com/chromium/chromium/blob/main/base/time/time.h" target="_blank" rel="noopener noreferrer">Chrome's clock, in its source code</a></li><li><a href="https://firefox-source-docs.mozilla.org/nspr/reference/prtime.html" target="_blank" rel="noopener noreferrer">Firefox's clock, at Mozilla</a></li><li><a href="https://developer.apple.com/documentation/corefoundation/cfabsolutetime" target="_blank" rel="noopener noreferrer">Apple's clock, at Apple</a></li><li><a href="https://man7.org/linux/man-pages/man2/time.2.html" target="_blank" rel="noopener noreferrer">The end of 32-bit time, in the Linux manual</a></li><li><a href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener noreferrer">File modes, in the Linux manual</a></li></ul></details>
+        </section>
+      </main>
+      <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
+    </div>
+    <script type="module" src="/bitboard/bitboard-page.js?v=bb1"></script>
+  </body>
+</html>

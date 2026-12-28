@@ -117,7 +117,8 @@ export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
                 { id: "internet-weather", name: "Internet weather", href: "/internet-weather/", note: "What is offline, under attack and being scanned today, on one live map.", verb: "Open the map", more: ["/internet-weather/#scans", "See the scans"] },
                 { id: "space-desk", name: "Space desk", href: "/space-desk/", note: "Every working satellite, where it is now, and twelve with a security story.", verb: "Open the globe", more: ["/space-desk/#sky", "See your sky"] },
                 { id: "watchfloor", name: "Watchfloor", href: "/watchfloor/", note: "Flaws under attack, new critical CVEs and the latest threat research.", verb: "Open", more: ["/watchfloor/wall/", "Wall screen"], form: search({ action: "/watchfloor/", id: "watchfloor-q", label: "Look up a CVE or a product", placeholder: "CVE or product", button: "Look up" }) },
-                { id: "observer", name: "Observer", href: "/observer/", note: "Look up ports, Windows events, ATT&CK techniques and artefacts.", verb: "Open", form: search({ action: "/observer/", id: "observer-q", label: "Search Observer", placeholder: "Port or event", button: "Search" }) }
+                { id: "observer", name: "Observer", href: "/observer/", note: "Look up ports, Windows events, ATT&CK techniques and artefacts.", verb: "Open", form: search({ action: "/observer/", id: "observer-q", label: "Search Observer", placeholder: "Port or event", button: "Search" }) },
+                { id: "bitboard", name: "Bitboard", href: "/bitboard/", note: "Subnets, number bases, Base64, sizes, timestamps and permissions, worked out in front of you.", verb: "Open the board", more: ["/bitboard/#time", "Convert a timestamp"] }
               ].map(tool).join("\n              ")}
             </ul>
           </div>`;

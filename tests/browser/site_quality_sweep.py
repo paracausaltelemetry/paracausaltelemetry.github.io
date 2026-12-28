@@ -37,6 +37,17 @@ ROUTES = (
     "/internet-weather/",
     "/internet-weather/#scans",
     "/internet-weather/#country-gb",
+    # Bitboard: every view, as each has a drawing of its own.
+    "/bitboard/",
+    "/bitboard/#subnet=2001:db8:12::9/56",
+    "/bitboard/#same",
+    "/bitboard/#split",
+    "/bitboard/#range",
+    "/bitboard/#number=0xC0A80A4D",
+    "/bitboard/#text",
+    "/bitboard/#size",
+    "/bitboard/#time=757382400",
+    "/bitboard/#mode",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",
