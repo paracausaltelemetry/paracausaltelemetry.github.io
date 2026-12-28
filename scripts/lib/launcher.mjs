@@ -126,7 +126,8 @@ export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
               ${[
                 { id: "packets", name: "Packets", href: "/packets/", note: "Follow a message across a network, and see what each machine on the way can read. Then take a packet apart, byte by byte.", verb: "Follow one", more: ["/packets/#read-own", "Paste a packet"] },
                 { id: "certificates", name: "Certificates", href: "/certificates/", note: "See how a browser knows who it is talking to. Break the chain and watch it refuse, sign something, or read a certificate of your own.", verb: "Check one", more: ["/certificates/#read-own", "Paste a certificate"] },
-                { id: "quantum", name: "Quantum", href: "/quantum/", note: "Turn a qubit, link two, and break a small RSA key. Then see what a large machine would change, and by when.", verb: "Turn one", more: ["/quantum/#change", "What changes"] }
+                { id: "quantum", name: "Quantum", href: "/quantum/", note: "Turn a qubit, link two, and break a small RSA key. Then see what a large machine would change, and by when.", verb: "Turn one", more: ["/quantum/#change", "What changes"] },
+                { id: "linux", name: "Inside Linux", href: "/linux/", note: "Sign in to a small server, run something, and watch what starts, what it may open and what gets written down.", verb: "Open it up", more: ["/linux/#logs", "Follow a log"] }
               ].map(tool).join("\n              ")}
             </ul>
           </div>`;

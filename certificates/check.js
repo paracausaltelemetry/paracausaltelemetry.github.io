@@ -1,9 +1,9 @@
 // Certificates (/certificates/): the checks a browser makes before it opens a page,
 // done for real on real certificates, and what each way of failing means. No page and
 // no network, so the tests share it.
-import { hex, parse, want, whole, wrap } from "./der.js?v=ct1";
-import { OTHER, SCT_LIST, SITE, forge, promised, random, sha256, sign } from "./make.js?v=ct1";
-import { DAY, covers, day, listed, open, plural, promisesOf, sameName, signedBy, verify } from "./read.js?v=ct1";
+import { hex, parse, want, whole, wrap } from "./der.js?v=ct2";
+import { OTHER, SCT_LIST, SITE, forge, promised, random, sha256, sign } from "./make.js?v=ct2";
+import { DAY, covers, day, listed, open, plural, promisesOf, sameName, signedBy, verify } from "./read.js?v=ct2";
 
 // Is there a promise from each of enough known logs? The promise covers the certificate as it
 // was without the promises, so that extension comes out first (RFC 6962, 3.2).

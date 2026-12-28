@@ -18,13 +18,14 @@ export const commandItems = [
   { label: "Packets", detail: "Follow a message across a network layer by layer, with or without HTTPS and a VPN, or take a packet apart byte by byte", href: "/packets/", terms: ["packets", "packet", "encapsulation", "osi", "osi model", "tcp/ip", "headers", "mtu", "how networks work"] },
   { label: "Certificates", detail: "How a browser knows who it is talking to: check a chain, sign a message, get a certificate, or decode one", href: "/certificates/", terms: ["certificates", "certificate", "pki", "ca", "certificate authority", "x509", "tls", "ssl", "https"] },
   { label: "Quantum", detail: "What a qubit is, how two are linked, and what a large quantum computer would break", href: "/quantum/", terms: ["quantum", "qubit", "quantum computing", "quantum computer"] },
+  { label: "Inside Linux", detail: "One small server, opened up: what runs, who may open what, and what gets written down", href: "/linux/", terms: ["inside linux", "linux", "linux internals"] },
   { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
   { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" }
 ];
 
 // writeups and talk slides carry "words": the distinctive words of their
 // text, so a search for a tool or technique finds the page that uses it
-const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json", "/internet-weather/index.json", "/bitboard/index.json", "/packets/index.json", "/certificates/index.json", "/quantum/index.json"];
+const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json", "/internet-weather/index.json", "/bitboard/index.json", "/packets/index.json", "/certificates/index.json", "/quantum/index.json", "/linux/index.json"];
 const LIMIT = 9;
 const PER_SECTION = 4;
 
@@ -64,7 +65,7 @@ const normalizeQuery = (value) => value.trim().toLowerCase().replace(/\s+/g, " "
 const rank = (entry, query, words) => {
   if (entry.label === query) return 0;
   const plain = ` ${plainWords(query)}`, whole = `${entry.plain} `.includes(`${plain} `);
-  if (whole && entry.label.startsWith(query)) return 1;
+  if (whole && (entry.section === 0 || entry.label.startsWith(query))) return 1; // section 0 is the site's own pages
   if (whole) return 2;
   if (entry.terms.includes(query)) return 3;
   if (entry.label.startsWith(query)) return 4;

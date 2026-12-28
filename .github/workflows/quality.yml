@@ -85,6 +85,10 @@ jobs:
         run: node scripts/build-quantum.mjs --check
       - name: Quantum gets its sums right
         run: node tests/quantum/run.mjs
+      - name: Inside Linux page is current
+        run: node scripts/build-linux.mjs --check
+      - name: Inside Linux agrees with itself
+        run: node tests/linux/run.mjs
       - name: Writeup filters, summaries, attack paths and contents lists
         run: node tests/writeups/run.mjs
       - name: Link report tells dead links from busy sites
@@ -174,6 +178,7 @@ jobs:
           PACKETS_BASE_URL=http://127.0.0.1:8765 python tests/browser/packets.py
           CERTIFICATES_BASE_URL=http://127.0.0.1:8765 python tests/browser/certificates.py
           QUANTUM_BASE_URL=http://127.0.0.1:8765 python tests/browser/quantum.py
+          LINUX_BASE_URL=http://127.0.0.1:8765 python tests/browser/linux.py
           WRITEUPS_BASE_URL=http://127.0.0.1:8765 python tests/browser/writeups.py
           OBSERVER_BASE_URL=http://127.0.0.1:8765 python tests/browser/observer.py
           SITE_SWEEP_BASE_URL=http://127.0.0.1:8765 python tests/browser/site_quality_sweep.py
@@ -183,7 +188,7 @@ jobs:
           server=$!
           trap 'kill $server' EXIT
           export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
-          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /writeups/htb/htb-reactor/ /observer/ "/observer/?id=attack-kerberoasting" "/observer/?id=service-ssh" "/observer/?id=artefact-etc-shadow" /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /bitboard/ "/bitboard/#time=757382400" "/bitboard/#mode" "/packets/#follow-https-vpn" "/packets/#read-syn" "/packets/#fit" "/certificates/#check-late" "/certificates/#sign" "/certificates/#get" "/certificates/#read" /quantum/ "/quantum/#two" "/quantum/#share-listened" "/quantum/#break" "/quantum/#change" /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
+          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /writeups/htb/htb-reactor/ /observer/ "/observer/?id=attack-kerberoasting" "/observer/?id=service-ssh" "/observer/?id=artefact-etc-shadow" /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /bitboard/ "/bitboard/#time=757382400" "/bitboard/#mode" "/packets/#follow-https-vpn" "/packets/#read-syn" "/packets/#fit" "/certificates/#check-late" "/certificates/#sign" "/certificates/#get" "/certificates/#read" /quantum/ "/quantum/#two" "/quantum/#share-listened" "/quantum/#break" "/quantum/#change" /linux/ "/linux/#running-signin" "/linux/#files/etc/shadow" "/linux/#logs" "/linux/#tools" /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/; do
             npx --yes pa11y "http://127.0.0.1:8765$url"
           done
 

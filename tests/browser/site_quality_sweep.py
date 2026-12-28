@@ -69,6 +69,11 @@ ROUTES = (
     "/quantum/#share-listened",
     "/quantum/#break-55-2",
     "/quantum/#change",
+    # Inside Linux: a sign-in, one file, a log with every place showing, and a tool.
+    "/linux/#running-signin",
+    "/linux/#files/etc/shadow",
+    "/linux/#logs-sudo",
+    "/linux/#tools-ps",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

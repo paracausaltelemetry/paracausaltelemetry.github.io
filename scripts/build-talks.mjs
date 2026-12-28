@@ -157,7 +157,7 @@ const page = (talk) => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/talks/talk-page.js?v=hub10"></script>
+    <script type="module" src="/talks/talk-page.js?v=hub11"></script>
   </body>
 </html>
 `;
@@ -237,7 +237,7 @@ const hub = () => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/talks/talk-page.js?v=hub10"></script>
+    <script type="module" src="/talks/talk-page.js?v=hub11"></script>
   </body>
 </html>
 `;

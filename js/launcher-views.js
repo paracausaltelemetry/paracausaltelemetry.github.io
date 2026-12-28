@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob8";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob9";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -197,7 +197,18 @@ const quantum = (pen, w, h, t, ink) => {
   for (let i = 0; i < many; i++) { const look = now - ((now - i) % many + many) % many; const one = seeded(look * 7919)() < Math.sin(look * THROW * TURN) ** 2; pen.fillStyle = one ? ink.accent : grey; pen.globalAlpha = look === now ? 1 : 0.8; const grow = look === now ? 1 : 0; pen.fillRect(left + i % across * cell - grow, top + Math.floor(i / across) * cell - grow, cell - 3 + grow * 2, cell - 3 + grow * 2); }
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1] };
+// Inside Linux: somebody signs in, runs two commands and leaves, and the way back to number 1 stays lit.
+const TREE = [["systemd", 0, 0, 99], ["journald", 1, 0, 99], ["cron", 1, 0, 99], ["nginx", 1, 0, 99], ["sshd", 1, 0.4, 7.7], ["sshd: alex", 2, 0.8, 7.5], ["bash", 3, 1.2, 7.3], ["ls", 4, 1.8, 3.4], ["ps", 4, 4.4, 7]];
+const linux = (pen, w, h, t, ink) => {
+  const thin = w < 170, now = t % 8, rows = TREE.length - 1, high = Math.min(24, (h - 16) / rows), size = Math.min(14, high - 5), dot = Math.round(high * 0.4), deep = thin ? 13 : Math.min(30, w * 0.07); const top = (h - high * rows) / 2, left = thin ? 14 : Math.round(w / 2 - deep * 2 - 52);
+  const here = TREE.map(([, , from, to]) => clamp((now - from) / 0.25) * clamp((to - now) / 0.25)); const last = here.findLastIndex((n) => n > 0.5), lit = new Set([0]); for (let i = last, deepest = 99; i > 0; i--) if (here[i] > 0.5 && TREE[i][1] < deepest) { lit.add(i); deepest = TREE[i][1]; } if (last < 4) for (const i of [1, 2, 3]) lit.delete(i);
+  const x = (level) => Math.round(left + level * deep), y = (i) => Math.round(top + high * (Math.min(i, rows - 1) + 0.5)) /* the two commands share a row */; pen.textBaseline = "middle"; pen.lineWidth = 1.5; pen.font = `500 ${size}px ${ink.font}`;
+  const line = (i, bright) => { const [, level] = TREE[i], a = x(level - 1) + dot / 2; let from = i - 1; while (TREE[from][1] >= level) from--; pen.strokeStyle = bright ? ink.accent : ink.text; pen.globalAlpha = here[i] * (bright ? 1 : 0.3); pen.beginPath(); pen.moveTo(a, y(from) + dot / 2 + 2); pen.lineTo(a, y(i)); pen.lineTo(x(level) - 3, y(i)); pen.stroke(); };
+  for (const bright of [false, true]) TREE.forEach((_, i) => { if (i && lit.has(i) === bright) line(i, bright); });
+  TREE.forEach(([name, level], i) => { pen.globalAlpha = here[i]; pen.fillStyle = lit.has(i) ? ink.accent : ink.text; pen.fillRect(x(level), y(i) - dot / 2, dot, dot); pen.fillStyle = ink.text; if (!thin || level < 2) pen.fillText(name, x(level) + dot + 8, y(i) + 1); });
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4] };
 
 /* ---------- in the page itself ---------- */
 
