@@ -204,8 +204,10 @@ function scoreEntry(record, q) {
   const hasStrongMatch = reasons.some((reason) => ["code", "code-prefix", "title", "alias", "keyword"].includes(reason));
   if (score === 0 || (meaningfulTokens.length >= 3 && matchedTokens < 2 && !hasStrongMatch)) return null;
 
-  // Small kind tiebreak.
-  score += (KIND_RANK[record.kind] || 0);
+  // Small kind tiebreak. For a technique number, the page about the technique
+  // comes before a service it happens to use.
+  const technique = q.codes.some((code) => /^t\d{4}/i.test(code));
+  score += technique && record.kind === "service" ? 0 : (KIND_RANK[record.kind] || 0);
 
   return { entry: record.entry, score, reasons: Array.from(new Set(reasons)) };
 }

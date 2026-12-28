@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildIndex, search, findById } from "../../js/observer/search.js?v=ow9";
+import { buildIndex, search, findById } from "../../js/observer/search.js?v=ow10";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dataRoot = resolve(ROOT, "observer", "data");
@@ -21,10 +21,10 @@ const ids = (query) => results(query).map((entry) => entry.id);
 
 test("catalogue publishes schema v5 with contextual implementations and the expected record counts", () => {
   assert(catalogDocument.schemaVersion === 5, `expected schema v5, got ${catalogDocument.schemaVersion}`);
-  assert(catalogue.length === 697, `expected 697 entries, got ${catalogue.length}`);
+  assert(catalogue.length === 707, `expected 707 entries, got ${catalogue.length}`);
   assert(new Set(catalogue.map((entry) => entry.id)).size === catalogue.length, "duplicate catalogue id");
   assert(catalogue.every((entry) => entry.section && Array.isArray(entry.platforms) && entry.identifiers), "structured fields missing");
-  const expected = { services: 83, ports: 247, attacks: 127, artefacts: 51, "tool-hunting": 1, operational: 188 };
+  const expected = { services: 83, ports: 247, attacks: 137, artefacts: 51, "tool-hunting": 1, operational: 188 };
   for (const [section, count] of Object.entries(expected)) {
     assert(catalogue.filter((entry) => entry.section === section).length === count, `${section} count mismatch`);
   }
@@ -98,6 +98,32 @@ const exactFixtures = [
   ["Mac infostealer", "attack-mac-password-stealers"],
   ["fake password window", "attack-mac-password-stealers"],
   ["PamStealer", "attack-mac-password-stealers"],
+  ["T1548.001", "attack-setuid-file-abuse"],
+  ["SUID", "attack-setuid-file-abuse"],
+  ["T1014", "attack-kernel-module-rootkit"],
+  ["Linux rootkit", "attack-kernel-module-rootkit"],
+  ["tainted kernel", "attack-kernel-module-rootkit"],
+  ["T1685.006", "attack-linux-log-tampering"],
+  ["wtmp", "attack-linux-log-tampering"],
+  ["T1543.002", "attack-rogue-systemd-service"],
+  ["systemd persistence", "attack-rogue-systemd-service"],
+  ["T1546.004", "attack-shell-startup-file-persistence"],
+  [".bashrc", "attack-shell-startup-file-persistence"],
+  ["T1574.006", "attack-ld-preload-library-hijacking"],
+  ["LD_PRELOAD", "attack-ld-preload-library-hijacking"],
+  ["perfctl", "attack-ld-preload-library-hijacking"],
+  ["T1553.001", "attack-gatekeeper-bypass"],
+  ["Gatekeeper", "attack-gatekeeper-bypass"],
+  ["T1548.006", "attack-mac-privacy-permission-abuse"],
+  ["TCC", "attack-mac-privacy-permission-abuse"],
+  ["Full Disk Access", "attack-mac-privacy-permission-abuse"],
+  ["T1547.015", "attack-mac-login-item-persistence"],
+  ["login item", "attack-mac-login-item-persistence"],
+  ["T1546.016", "attack-fake-mac-installers"],
+  ["fake Mac app", "attack-fake-mac-installers"],
+  ["MacSync", "attack-mac-password-stealers"],
+  ["T1566", "attack-phishing"],
+  ["T1003.006", "attack-dcsync"],
   ["audit.log", "ref-linux-auditd-and-linux-auditing"],
   ["journalctl", "ref-linux-journalctl-and-linux-logging"],
   ["kworker", "ref-linux-linux-process-utilities-ps-top-and-lsof"],

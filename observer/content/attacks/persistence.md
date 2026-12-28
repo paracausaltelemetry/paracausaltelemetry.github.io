@@ -421,7 +421,7 @@ name = /etc/cron.d/php-sessions ! Named to look like part of the web server.
 nametype = CREATE
 auid = 1001 ! The person who signed in, even if they became root later.
 key = cron ! The label you gave the rule.
-then: It appears only if you asked for it, with a rule such as "-w /etc/cron.d -p wa -k cron".
+then: It appears only if you asked for it, with a rule such as "-a always,exit -F arch=b64 -F dir=/etc/cron.d -F perm=wa -F key=cron".
 
 srv > c2: Fetch and run
 The line says: every five minutes, download a script and run it.

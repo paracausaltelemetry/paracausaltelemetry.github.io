@@ -15885,6 +15885,69 @@
       "shard": "attacks"
     },
     {
+      "id": "attack-fake-mac-installers",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "macos"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Fake Mac installers",
+      "aliases": [
+        "malicious dmg",
+        "malicious pkg",
+        "trojanized Mac app",
+        "postinstall script",
+        "fake Mac app",
+        "malvertising",
+        "notarized malware"
+      ],
+      "keywords": [
+        "fake mac installers",
+        "endpoint and persistence",
+        "malicious dmg",
+        "malicious pkg",
+        "trojanized mac app",
+        "postinstall script",
+        "fake mac app",
+        "malvertising",
+        "notarized malware",
+        "macsync",
+        "odyssey",
+        "applejeus"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "Somebody searches for a meeting app and clicks the first result, which is an advert. The page looks right and the download looks right. The app inside is the attacker's, or a real one with something added.",
+      "commonImplementations": [
+        "MacSync",
+        "Odyssey",
+        "AppleJeus"
+      ],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1204.002",
+          "T1546.016"
+        ],
+        "paths": [
+          "/var/log/install.log",
+          "pkgutil --pkgs",
+          "pkgutil --check-signature Meeting.pkg"
+        ],
+        "implementations": [
+          "Odyssey",
+          "AppleJeus"
+        ]
+      },
+      "shard": "attacks"
+    },
+    {
       "id": "attack-file-inclusion",
       "kind": "attack",
       "section": "attacks",
@@ -15922,6 +15985,60 @@
         "paths": [
           "php -i, then look for allow_url_include and open_basedir",
           "grep -oE \"page=[^& ]+\" access.log, sorted and counted"
+        ],
+        "implementations": []
+      },
+      "shard": "attacks"
+    },
+    {
+      "id": "attack-gatekeeper-bypass",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "macos"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Getting past Gatekeeper",
+      "aliases": [
+        "Gatekeeper bypass",
+        "com.apple.quarantine",
+        "quarantine flag",
+        "xattr",
+        "spctl",
+        "Open Anyway",
+        "notarization",
+        "unsigned Mac app"
+      ],
+      "keywords": [
+        "getting past gatekeeper",
+        "endpoint and persistence",
+        "gatekeeper bypass",
+        "com.apple.quarantine",
+        "quarantine flag",
+        "xattr",
+        "spctl",
+        "open anyway",
+        "notarization",
+        "unsigned mac app"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "When you download an app, the browser puts a small mark on it. The first time you open it, a part of macOS called Gatekeeper sees the mark and asks two things: is the maker known, and has Apple checked this? If not, the app will not open.",
+      "commonImplementations": [],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1553.001"
+        ],
+        "paths": [
+          "spctl --status",
+          "spctl --assess -vv \"/Applications/Name.app\"",
+          "sudo eslogger gatekeeper_user_override"
         ],
         "implementations": []
       },
@@ -16603,6 +16720,67 @@
       "shard": "attacks"
     },
     {
+      "id": "attack-kernel-module-rootkit",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "linux"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Hidden kernel modules (rootkits)",
+      "aliases": [
+        "Linux rootkit",
+        "LKM rootkit",
+        "loadable kernel module",
+        "insmod",
+        "modprobe",
+        "tainted kernel",
+        "out-of-tree module"
+      ],
+      "keywords": [
+        "hidden kernel modules (rootkits)",
+        "endpoint and persistence",
+        "linux rootkit",
+        "lkm rootkit",
+        "loadable kernel module",
+        "insmod",
+        "modprobe",
+        "tainted kernel",
+        "out-of-tree module",
+        "reptile",
+        "drovorub"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "The kernel is the heart of Linux. Every program asks it which files, programs and connections there are. A module is a piece that can be added while it runs, usually so that new hardware works. This attack adds one that lies.",
+      "commonImplementations": [
+        "Reptile",
+        "Drovorub"
+      ],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1014",
+          "T1547.006"
+        ],
+        "paths": [
+          "journalctl -k --grep \"taint\"",
+          "/etc/modules-load.d/ and /etc/modules",
+          "ausearch -k module-load -i"
+        ],
+        "implementations": [
+          "Reptile",
+          "Drovorub"
+        ]
+      },
+      "shard": "attacks"
+    },
+    {
       "id": "attack-kubernetes-admission-controller-and-webhook-abuse",
       "kind": "attack",
       "section": "attacks",
@@ -16826,6 +17004,118 @@
       "shard": "attacks"
     },
     {
+      "id": "attack-ld-preload-library-hijacking",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "linux"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "LD_PRELOAD library hijacking",
+      "aliases": [
+        "ld.so.preload",
+        "LD_PRELOAD rootkit",
+        "dynamic linker hijacking",
+        "userland rootkit",
+        "shared object",
+        ".so file"
+      ],
+      "keywords": [
+        "ld_preload library hijacking",
+        "endpoint and persistence",
+        "ld.so.preload",
+        "ld_preload rootkit",
+        "dynamic linker hijacking",
+        "userland rootkit",
+        "shared object",
+        ".so file",
+        "perfctl",
+        "symbiote"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "Linux programs share common code, kept in files called libraries. One setting can say \"load this library first, before all the others\". The attacker uses it to put their own library in front.",
+      "commonImplementations": [
+        "perfctl",
+        "Symbiote"
+      ],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1574.006"
+        ],
+        "paths": [
+          "/etc/ld.so.preload",
+          "/proc/<number>/maps",
+          "grep -r LD_PRELOAD /etc/systemd /etc/environment"
+        ],
+        "implementations": [
+          "perfctl",
+          "Symbiote"
+        ]
+      },
+      "shard": "attacks"
+    },
+    {
+      "id": "attack-linux-log-tampering",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "linux"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Linux log tampering",
+      "aliases": [
+        "clearing Linux logs",
+        "auth.log deleted",
+        "wtmp",
+        "btmp",
+        "auditctl -e 0",
+        "journal vacuum",
+        "unset HISTFILE"
+      ],
+      "keywords": [
+        "linux log tampering",
+        "endpoint and persistence",
+        "clearing linux logs",
+        "auth.log deleted",
+        "wtmp",
+        "btmp",
+        "auditctl -e 0",
+        "journal vacuum",
+        "unset histfile"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "Linux keeps most of its logs as files in one folder, /var/log. Root may edit or delete any of them. An attacker who has root often does so before they leave, to hide when they came and what they did.",
+      "commonImplementations": [],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1685.006",
+          "T1685.004",
+          "T1070.003"
+        ],
+        "paths": [
+          "ausearch -m CONFIG_CHANGE,DAEMON_END -i",
+          "/var/log/wtmp",
+          "/var/log/auth.log, or /var/log/secure"
+        ],
+        "implementations": []
+      },
+      "shard": "attacks"
+    },
+    {
       "id": "attack-living-off-the-land-binaries",
       "kind": "attack",
       "section": "attacks",
@@ -17034,6 +17324,57 @@
       ]
     },
     {
+      "id": "attack-mac-login-item-persistence",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "macos"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Mac login item persistence",
+      "aliases": [
+        "Open at Login",
+        "SMAppService",
+        "SMLoginItemSetEnabled",
+        "System Events login item",
+        "BackgroundItems",
+        "sfltool",
+        "background task management"
+      ],
+      "keywords": [
+        "mac login item persistence",
+        "endpoint and persistence",
+        "open at login",
+        "smappservice",
+        "smloginitemsetenabled",
+        "system events login item",
+        "backgrounditems",
+        "sfltool",
+        "background task management"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "Every Mac has a list of apps that open when you sign in. You can add one yourself, and an app can add itself. Malware that has been opened once does the second.",
+      "commonImplementations": [],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1547.015"
+        ],
+        "paths": [
+          "sudo sfltool dumpbtm > items.txt",
+          "osascript -e 'tell application \"System Events\" to get the name of every login item'"
+        ],
+        "implementations": []
+      },
+      "shard": "attacks"
+    },
+    {
       "id": "attack-mac-password-stealers",
       "kind": "attack",
       "section": "attacks",
@@ -17101,6 +17442,60 @@
           "PamStealer",
           "CrashStealer"
         ]
+      },
+      "shard": "attacks"
+    },
+    {
+      "id": "attack-mac-privacy-permission-abuse",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "macos"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Mac privacy permission abuse (TCC)",
+      "aliases": [
+        "TCC bypass",
+        "Transparency Consent and Control",
+        "TCC.db",
+        "Full Disk Access",
+        "tccd",
+        "tccutil",
+        "screen recording permission",
+        "accessibility permission"
+      ],
+      "keywords": [
+        "mac privacy permission abuse (tcc)",
+        "endpoint and persistence",
+        "tcc bypass",
+        "transparency consent and control",
+        "tcc.db",
+        "full disk access",
+        "tccd",
+        "tccutil",
+        "screen recording permission",
+        "accessibility permission"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "A Mac asks before an app may use the camera, the microphone or your documents. Your answers are kept in a list, and an app that you said yes to is not asked about again. Apple's name for this is TCC.",
+      "commonImplementations": [],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1548.006"
+        ],
+        "paths": [
+          "~/Library/Application Support/com.apple.TCC/TCC.db",
+          "/Library/Application Support/com.apple.TCC/TCC.db",
+          "tccutil reset All com.fastclean.helper"
+        ],
+        "implementations": []
       },
       "shard": "attacks"
     },
@@ -18321,6 +18716,67 @@
       "shard": "attacks"
     },
     {
+      "id": "attack-rogue-systemd-service",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "linux"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Rogue systemd services",
+      "aliases": [
+        "systemd persistence",
+        "malicious systemd unit",
+        ".service file",
+        "systemctl enable",
+        "drop-in",
+        "override.conf",
+        "linger"
+      ],
+      "keywords": [
+        "rogue systemd services",
+        "endpoint and persistence",
+        "systemd persistence",
+        "malicious systemd unit",
+        ".service file",
+        "systemctl enable",
+        "drop-in",
+        "override.conf",
+        "linger",
+        "gogetter",
+        "teamtnt"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "On most Linux servers, systemd starts everything: the web server, the database, the clock. Each one has a short text file that says what to run. The attacker writes one more.",
+      "commonImplementations": [
+        "GOGETTER",
+        "TeamTNT"
+      ],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1543.002",
+          "T1569.003"
+        ],
+        "paths": [
+          "systemctl list-unit-files --state=enabled",
+          "systemctl cat nginx",
+          "~/.config/systemd/user/"
+        ],
+        "implementations": [
+          "GOGETTER",
+          "TeamTNT"
+        ]
+      },
+      "shard": "attacks"
+    },
+    {
       "id": "attack-rtp-media-interception-and-injection",
       "kind": "attack",
       "section": "attacks",
@@ -18674,6 +19130,60 @@
       "shard": "attacks"
     },
     {
+      "id": "attack-setuid-file-abuse",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "linux"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Setuid file abuse",
+      "aliases": [
+        "SUID",
+        "SGID",
+        "setuid binary",
+        "set-user-ID",
+        "chmod u+s",
+        "chmod 4755",
+        "Linux capabilities",
+        "cap_setuid"
+      ],
+      "keywords": [
+        "setuid file abuse",
+        "endpoint and persistence",
+        "suid",
+        "sgid",
+        "setuid binary",
+        "set-user-id",
+        "chmod u+s",
+        "chmod 4755",
+        "linux capabilities",
+        "cap_setuid"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "Every program normally runs with the power of the person who started it. A file with the setuid mark is different: it runs with the power of whoever owns the file. The command that changes your password needs this, as it has to edit a file that only root may touch.",
+      "commonImplementations": [],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1548.001"
+        ],
+        "paths": [
+          "find / -xdev -perm -4000 -type f -ls",
+          "getcap -r / 2>/dev/null",
+          "dpkg -S /path, or rpm -qf /path"
+        ],
+        "implementations": []
+      },
+      "shard": "attacks"
+    },
+    {
       "id": "attack-shadow-credentials",
       "kind": "attack",
       "section": "attacks",
@@ -18721,6 +19231,61 @@
           "Whisker",
           "pyWhisker"
         ]
+      },
+      "shard": "attacks"
+    },
+    {
+      "id": "attack-shell-startup-file-persistence",
+      "kind": "attack",
+      "section": "attacks",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "domains": [
+        "endpoint"
+      ],
+      "title": "Shell startup file persistence",
+      "aliases": [
+        ".bashrc",
+        ".bash_profile",
+        ".zshrc",
+        ".zshenv",
+        ".profile",
+        "/etc/profile.d",
+        "bash alias",
+        "dotfiles"
+      ],
+      "keywords": [
+        "shell startup file persistence",
+        "endpoint and persistence",
+        ".bashrc",
+        ".bash_profile",
+        ".zshrc",
+        ".zshenv",
+        ".profile",
+        "/etc/profile.d",
+        "bash alias",
+        "dotfiles"
+      ],
+      "categories": [
+        "attacks",
+        "endpoint-and-persistence"
+      ],
+      "summary": "When you open a terminal on Linux or a Mac, the shell first reads a few small files in your home folder. People use them for colours and shortcuts. Each line in them is a command, and the shell runs every one without a word.",
+      "commonImplementations": [],
+      "identifiers": {
+        "ports": [],
+        "filenames": [],
+        "attackIds": [
+          "T1546.004"
+        ],
+        "paths": [
+          "~/.bashrc, ~/.bash_profile, ~/.profile and ~/.bash_logout",
+          "~/.zshenv, ~/.zprofile, ~/.zshrc and ~/.zlogin",
+          "/etc/profile, /etc/profile.d/ and /etc/bash.bashrc"
+        ],
+        "implementations": []
       },
       "shard": "attacks"
     },
