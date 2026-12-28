@@ -1,4 +1,4 @@
-/* The homepage launcher: a board of small windows, one per app, in two groups.
+/* The homepage launcher: a board of small windows, one per app, in three groups.
    Markup from scripts/lib/launcher.mjs, progress from js/launcher.js, drawings
    from js/launcher-views.js. The whole of a tile is its first link. */
 .launch {
@@ -55,6 +55,16 @@ body.light-mode .launch {
 .launch-board-use .launch-tile:nth-child(-n + 2) {
   grid-column: span 3;
   grid-template-rows: minmax(15rem, 1fr) auto;
+}
+
+/* One to a line: a wide window, as each is a drawing of how something works. */
+.launch-board-how .launch-tile {
+  grid-template: minmax(12.5rem, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.launch-board-how .launch-view {
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 0;
 }
 
 .launch-tile {
@@ -463,7 +473,8 @@ body.light-mode .launch {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .launch-tile {
+  .launch-tile,
+  .launch-board-how .launch-tile {
     grid-template: minmax(0, 1fr) / 6.5rem minmax(0, 1fr);
   }
 
@@ -564,7 +575,8 @@ body.light-mode .launch {
     display: none;
   }
 
-  .launch-tile:has(canvas) {
+  .launch-tile:has(canvas),
+  .launch-board-how .launch-tile {
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
 }

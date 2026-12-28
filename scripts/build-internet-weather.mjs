@@ -12,7 +12,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
  * CI runs it with --check.
  */
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), ".."); const CHECK = process.argv.includes("--check");
-const SITE = "https://paracausaltelemetry.com"; const V = "iw3"; // the page's scripts name it too
+const SITE = "https://paracausaltelemetry.com"; const V = "iw4"; // the page's scripts name it too
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
 /* ---------- the port names ---------- */

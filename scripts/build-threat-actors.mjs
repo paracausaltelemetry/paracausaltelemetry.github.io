@@ -200,7 +200,7 @@ const documentHead = ({ title, description, path, type = "website", jsonLd }) =>
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
-    <link rel="stylesheet" href="/threat-actors/dossier.css?v=dossier3" />
+    <link rel="stylesheet" href="/threat-actors/dossier.css?v=dossier4" />
     <script type="application/ld+json">${jsonForHtml(jsonLd)}</script>`;
 
 const actorSummary = (actor) => ({
@@ -257,7 +257,7 @@ const actorPage = (actor) => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/threat-actors/threat-actors-page.js?v=dossier3"></script>
+    <script type="module" src="/threat-actors/threat-actors-page.js?v=dossier4"></script>
   </body>
 </html>\n`;
 };

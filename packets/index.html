@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Packets: how a message crosses a network | Paracausal Telemetry</title>
+    <meta name="description" content="What a network packet is made of. Follow a message as it is wrapped, sent and opened, with or without HTTPS and a VPN, read any packet byte by byte, and work out the MTU." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a0b0c" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://paracausaltelemetry.com/packets/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paracausal Telemetry" />
+    <meta property="og:title" content="Packets: how a message crosses a network" />
+    <meta property="og:description" content="What a network packet is made of. Follow a message as it is wrapped, sent and opened, with or without HTTPS and a VPN, read any packet byte by byte, and work out the MTU." />
+    <meta property="og:url" content="https://paracausaltelemetry.com/packets/" />
+    <meta property="og:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg?v=5" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />
+    <link rel="stylesheet" href="/packets/packets.css?v=pk1" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Packets","description":"What a network packet is made of. Follow a message as it is wrapped, sent and opened, with or without HTTPS and a VPN, read any packet byte by byte, and work out the MTU.","url":"https://paracausaltelemetry.com/packets/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://paracausaltelemetry.com/src/social-preview.png?v=ebbeee2a"}</script>
+  </head>
+  <body>
+    <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)pt_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="light"||(!t&&!d))document.body.classList.add("light-mode");}catch(e){}})();</script>
+    <a class="skip-to-content" href="#packets">Skip to the packets</a>
+    <div class="page-shell">
+      <header class="site-header" data-site-header><a class="brand" href="/" aria-label="Back to home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="19" class="brand-radar-ring"></circle><circle cx="24" cy="24" r="11.5" class="brand-radar-ring brand-radar-ring-inner"></circle><path d="M24 5V43M5 24H43" class="brand-radar-grid"></path><g class="brand-radar-sweep"><rect class="brand-radar-trail" x="28" y="18.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="30.5" y="15.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="33" y="13.2" width="1.8" height="1.8" opacity="0.54"></rect><rect class="brand-radar-trail" x="35.5" y="10.7" width="1.8" height="1.8" opacity="0.68"></rect><rect class="brand-radar-trail" x="35.5" y="13.2" width="1.8" height="1.8" opacity="0.31"></rect><rect class="brand-radar-trail" x="33" y="15.7" width="1.8" height="1.8" opacity="0.21"></rect><rect class="brand-radar-trail" x="30.5" y="18.2" width="1.8" height="1.8" opacity="0.24"></rect><rect class="brand-radar-trail" x="38" y="13.2" width="1.8" height="1.8" opacity="0.33"></rect><rect class="brand-radar-trail" x="35.5" y="15.7" width="1.8" height="1.8" opacity="0.36"></rect><rect class="brand-radar-trail" x="33" y="18.2" width="1.8" height="1.8" opacity="0.22"></rect><rect class="brand-radar-trail" x="38" y="15.7" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="35.5" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><rect class="brand-radar-trail" x="30.5" y="20.7" width="1.8" height="1.8" opacity="0.14"></rect><rect class="brand-radar-trail" x="38" y="18.2" width="1.8" height="1.8" opacity="0.12"></rect><path class="brand-radar-beam" d="M24 24L36.2 9.4"></path></g><circle cx="24" cy="24" r="2.6" class="brand-radar-core"></circle><circle cx="39" cy="20.5" r="2.8" class="brand-radar-blip"></circle></svg></span><span class="brand-copy"><strong id="brand-name">Paracausal Telemetry</strong><small id="brand-role">Packets</small></span></a><a class="site-menu-toggle" href="#site-menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg></a><div class="header-actions" id="site-menu" data-site-menu><nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/talks/">Talks</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+      <main class="pk-main">
+        <nav class="learn-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Packets</span></nav>
+        <div class="pk" id="packets">
+          <header class="pk-intro">
+            <h1>Packets<span class="signal-stop">.</span></h1>
+            <p>What is sent when you open a web page: your message, wrapped in one layer for each job. Follow one across the network, or take one apart.</p>
+          </header>
+          <nav class="pk-tabs" aria-label="Packets"><a href="/packets/#follow" data-go="follow">Follow one</a><a href="/packets/#read" data-go="read">Read one</a><a href="/packets/#fit" data-go="fit">What fits</a></nav>
+          <noscript><p class="pk-note">The drawings need JavaScript. The table of headers below does not.</p></noscript>
+          <section class="pk-view" data-view="follow" aria-labelledby="pk-title-follow" hidden>
+            <h2 class="visually-hidden" id="pk-title-follow">Follow one</h2>
+            <div class="pk-asks">
+              <div class="pk-field"><span class="pk-caption">Protect it with</span><div class="pk-switches"><button type="button" data-part="https" aria-pressed="false">HTTPS</button><button type="button" data-part="tunnel" aria-pressed="false">A VPN</button></div></div>
+            </div>
+            <div class="pk-trip">
+              <div class="pk-path" data-part="path" role="group" aria-label="The way from the laptop to the web site, and the layers each machine opens. Arrow keys move along it"></div>
+              <div class="pk-stop">
+                <p class="pk-moves"><button type="button" data-part="back">Back</button><button type="button" data-part="next">Next</button><span data-part="count"></span><button type="button" class="pk-play" data-part="play">Play</button></p>
+                <div class="pk-words" data-part="words" aria-live="polite"><h3 data-part="title">The browser writes a message</h3><p data-part="says">This is all you asked for: 62 bytes of plain text. Everything added from here on is there to get it delivered.</p></div>
+                <div class="pk-packet" data-part="packet"></div>
+                <p class="pk-total"><span data-part="total"></span> <button type="button" class="pk-link" data-part="open">Read every byte of it</button></p>
+              </div>
+              <div class="pk-sees">
+              <h3>What each one on the way can tell</h3>
+              <table><thead><tr><th scope="col">Who</th><th scope="col">Thinks it is from</th><th scope="col">Thinks it is going to</th><th scope="col">The message</th></tr></thead><tbody data-part="sees"></tbody></table>
+              <p data-part="moral"></p>
+              </div>
+            </div>
+          </section>
+          <section class="pk-view" data-view="read" aria-labelledby="pk-title-read" hidden>
+            <h2 class="visually-hidden" id="pk-title-read">Read one</h2>
+            <div class="pk-asks">
+              <div class="pk-field pk-field-pick"><label for="pk-which">Packet</label><select id="pk-which" data-part="which"><option value="syn">Opening a connection</option><option value="http">A web request</option><option value="hello">Hello to a secure site</option><option value="dns">A name lookup</option><option value="answer">And its answer</option><option value="ping">A ping</option><option value="arp">Who has this address?</option><option value="ipv6">The same over IPv6</option><option value="vlan">With a VLAN tag</option><option value="vpn">Inside a VPN</option><option value="vxlan">A network in a network</option><option value="own">Your own</option></select></div>
+              <button type="button" class="pk-button" data-part="paste">Paste your own</button>
+            </div>
+            <div class="pk-own" data-part="own" hidden><label for="pk-bytes">Bytes in hex, or a packet copied from Wireshark, tcpdump -x or xxd</label><textarea id="pk-bytes" data-part="bytes" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div>
+            <p class="pk-note" data-part="note" role="status" hidden></p>
+            <div class="pk-open" data-part="reading">
+              <div class="pk-layers" data-part="layers" role="group" aria-label="The layers of this packet, outermost first"></div>
+              <div class="pk-layer"><h3 data-part="name">TCP</h3><p data-part="what">Gets it to the right program, and makes sure that every byte arrives, once and in order.</p></div>
+              <p class="pk-ruler" data-part="ruler" aria-hidden="true"></p>
+              <div class="pk-reach" data-part="reach">
+                <div class="pk-fields" data-part="fields" role="group" aria-label="The fields of this layer. Arrow keys move"></div>
+                <div class="pk-below">
+                  <div class="pk-detail" data-part="detail" aria-live="polite"></div>
+                  <div class="pk-filters" data-part="filters"><h3>To find packets like it</h3><ul data-part="finds"></ul></div>
+                  <div class="pk-hex"><h3>The whole packet, in hex <small data-part="length"></small></h3><div data-part="hex" tabindex="0" role="group" aria-label="The bytes of the packet"></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="pk-view" data-view="fit" aria-labelledby="pk-title-fit" hidden>
+            <h2 class="visually-hidden" id="pk-title-fit">What fits</h2>
+            <div class="pk-asks">
+              <div class="pk-field"><label for="pk-mtu">Biggest packet the line carries</label><input id="pk-mtu" data-part="mtu" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="6" /></div>
+              <div class="pk-field"><span class="pk-caption">Addresses</span><div class="pk-choice" data-part="six" role="group" aria-label="Addresses"><button type="button" value="4" aria-pressed="false">IPv4</button><button type="button" value="6" aria-pressed="false">IPv6</button></div></div>
+              <div class="pk-field"><span class="pk-caption">Inside a tunnel</span><div class="pk-choice" data-part="tunnel" role="group" aria-label="Inside a tunnel"><button type="button" value="none" aria-pressed="false">None</button><button type="button" value="wireguard" aria-pressed="false">WireGuard</button><button type="button" value="ipsec" aria-pressed="false">IPsec</button><button type="button" value="vxlan" aria-pressed="false">VXLAN</button><button type="button" value="gre" aria-pressed="false">GRE</button></div></div>
+              <div class="pk-field"><label for="pk-size">Bytes to send</label><input id="pk-size" data-part="size" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="15" /></div>
+            </div>
+            <p class="pk-tries"><span>Try</span><button type="button" data-try="mtu=1500">Ethernet, 1,500</button><button type="button" data-try="mtu=1492">PPPoE broadband, 1,492</button><button type="button" data-try="mtu=9000">Jumbo frames, 9,000</button><button type="button" data-try="size=1">One key pressed</button><button type="button" data-try="size=1000000">A photo, 1 MB</button></p>
+            <p class="pk-note" data-part="note" role="status" hidden></p>
+            <div class="pk-cut" data-part="cut">
+              <div class="pk-bars" data-part="bars" aria-hidden="true"></div>
+              <p class="pk-key" data-part="key"></p>
+            </div>
+            <div class="pk-lower">
+              <div class="pk-parts"><h3>What takes up the room</h3><ul data-part="parts"></ul></div>
+              <div class="pk-answers"><h3>Answers</h3><ul data-part="answers"></ul></div>
+              <div class="pk-how"><h3>How it works <span class="pk-hint">Pick a step to see it above</span></h3><ol data-part="steps"></ol></div>
+            </div>
+            <div class="pk-toobig"><h3>When one does not fit</h3><p>A router drops it, and sends back a message that says how big it may be. The sender remembers that, and sends smaller ones. If a firewall blocks those messages, the sender never finds out. Small things work and big ones hang: a log-in succeeds, and the first long page never arrives. So let ICMP "fragmentation needed" (type 3, code 4) through, and "packet too big" (type 2) for IPv6.</p></div>
+          </section>
+          <p class="visually-hidden" id="pk-said" role="status"></p>
+        </div>
+        <section class="pk-about" aria-labelledby="pk-headers">
+          <h2 id="pk-headers">Every header here, and who reads it</h2>
+          <p>Each layer talks to the same layer at the other end, and treats everything inside it as data. People often give the layers by number, from the OSI model: 2 is Ethernet, 3 is IP, 4 is TCP or UDP, and 7 is the program.</p>
+          <table class="pk-table"><thead><tr><th scope="col">Header</th><th scope="col">Bytes</th><th scope="col">What it is for</th><th scope="col">Who reads it</th></tr></thead><tbody><tr><th scope="row"><a href="/packets/#read-http-ethernet">Ethernet</a></th><td>14, and 4 at the end</td><td>The next machine on the same network</td><td>Switches, and the machine it is for</td></tr><tr><th scope="row"><a href="/packets/#read-vlan-vlan">VLAN tag</a></th><td>4</td><td>Which of several networks on one cable</td><td>Switches</td></tr><tr><th scope="row"><a href="/packets/#read-arp-arp">ARP</a></th><td>28</td><td>Which machine has an IP address</td><td>Everyone on the network</td></tr><tr><th scope="row"><a href="/packets/#read-http-ip">IPv4</a></th><td>20 to 60</td><td>The machine it is going to, anywhere</td><td>Every router on the way</td></tr><tr><th scope="row"><a href="/packets/#read-ipv6-ipv6">IPv6</a></th><td>40</td><td>The same, with longer addresses</td><td>Every router on the way</td></tr><tr><th scope="row"><a href="/packets/#read-ping-icmp">ICMP</a></th><td>8</td><td>Pings, and news of problems</td><td>The two ends</td></tr><tr><th scope="row"><a href="/packets/#read-syn-tcp">TCP</a></th><td>20 to 60</td><td>Which program, and in what order</td><td>The two ends, and firewalls</td></tr><tr><th scope="row"><a href="/packets/#read-dns-udp">UDP</a></th><td>8</td><td>Which program, and nothing more</td><td>The two ends, and firewalls</td></tr><tr><th scope="row"><a href="/packets/#read-hello-tls">TLS</a></th><td>5, and 17 at the end</td><td>Seals the message</td><td>Only the two ends can open it</td></tr><tr><th scope="row"><a href="/packets/#read-vpn-wireguard">WireGuard</a></th><td>16, and 16 at the end</td><td>Seals a whole packet</td><td>Only the two ends can open it</td></tr><tr><th scope="row"><a href="/packets/#read-vxlan-vxlan">VXLAN</a></th><td>8</td><td>Carries a whole frame</td><td>The two ends of the tunnel</td></tr></tbody></table>
+        </section>
+        <section class="pk-about" aria-labelledby="pk-private">
+          <h2 id="pk-private">Nothing you paste is sent anywhere</h2>
+          <p>Packets are read in this browser, and are never put in the page's address. They can hold names, addresses and passwords, so take care where else you paste them. The examples were made for this page, with addresses set aside for examples, and every length and checksum in them is right. Sealed parts are only noise, as there is nothing in them to find.</p>
+          <details class="pk-sources"><summary>Sources</summary><ul><li><a href="https://www.rfc-editor.org/rfc/rfc791" target="_blank" rel="noopener noreferrer">IPv4 (RFC 791)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8200" target="_blank" rel="noopener noreferrer">IPv6 (RFC 8200)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9293" target="_blank" rel="noopener noreferrer">TCP (RFC 9293)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc768" target="_blank" rel="noopener noreferrer">UDP (RFC 768)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc792" target="_blank" rel="noopener noreferrer">ICMP (RFC 792)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4443" target="_blank" rel="noopener noreferrer">ICMPv6 (RFC 4443)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc826" target="_blank" rel="noopener noreferrer">ARP (RFC 826)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1035" target="_blank" rel="noopener noreferrer">DNS (RFC 1035)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1071" target="_blank" rel="noopener noreferrer">Checksums (RFC 1071)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8446" target="_blank" rel="noopener noreferrer">TLS 1.3 (RFC 8446)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9849" target="_blank" rel="noopener noreferrer">Encrypted Client Hello (RFC 9849)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3022" target="_blank" rel="noopener noreferrer">Private addresses at a router, NAT (RFC 3022)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1191" target="_blank" rel="noopener noreferrer">Finding the biggest packet (RFC 1191)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc2923" target="_blank" rel="noopener noreferrer">When that is blocked (RFC 2923)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6691" target="_blank" rel="noopener noreferrer">TCP's largest piece (RFC 6691)</a></li><li><a href="https://www.wireguard.com/protocol/" target="_blank" rel="noopener noreferrer">WireGuard's protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7348" target="_blank" rel="noopener noreferrer">VXLAN (RFC 7348)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4303" target="_blank" rel="noopener noreferrer">IPsec's ESP (RFC 4303)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4106" target="_blank" rel="noopener noreferrer">AES-GCM in ESP (RFC 4106)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc2784" target="_blank" rel="noopener noreferrer">GRE (RFC 2784)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc2516" target="_blank" rel="noopener noreferrer">PPPoE (RFC 2516)</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/network/windows-network-architecture-and-the-osi-model" target="_blank" rel="noopener noreferrer">The numbered layers (OSI), at Microsoft</a></li><li><a href="https://wiki.wireshark.org/Ethernet" target="_blank" rel="noopener noreferrer">Ethernet frames, at Wireshark</a></li><li><a href="https://www.wireshark.org/docs/dfref/" target="_blank" rel="noopener noreferrer">Wireshark's filters</a></li><li><a href="https://www.tcpdump.org/manpages/pcap-filter.7.html" target="_blank" rel="noopener noreferrer">tcpdump's filters</a></li><li><a href="https://man7.org/linux/man-pages/man8/ping.8.html" target="_blank" rel="noopener noreferrer">ping, in the Linux manual</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping" target="_blank" rel="noopener noreferrer">ping, at Microsoft</a></li></ul></details>
+        </section>
+      </main>
+      <footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Paracausal Telemetry</strong><blockquote class="footer-quote"><p>&ldquo;Curiouser and curiouser.&rdquo;</p><span class="footer-quote-cite">Lewis Carroll</span></blockquote></div><div class="footer-nav-groups"><div class="footer-nav-group"><span>Explore</span><nav class="footer-links" aria-label="Primary footer navigation"><a href="/writeups/">Writeups</a><a href="/cpts/">CPTS</a><a href="/links/">Links</a><a href="/field-guides/">Field guides</a><a href="/talks/">Talks</a><a href="/#observer">Observer</a><a href="/#threat-actors">Threat Actors</a></nav></div></div><p class="footer-note"><span>paracausaltelemetry.com</span><span>2026</span></p></footer>
+    </div>
+    <script type="module" src="/packets/packets-page.js?v=pk1"></script>
+  </body>
+</html>

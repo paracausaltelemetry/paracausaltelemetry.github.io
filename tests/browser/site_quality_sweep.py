@@ -49,6 +49,14 @@ ROUTES = (
     "/bitboard/#size",
     "/bitboard/#time=757382400",
     "/bitboard/#mode",
+    # Packets: the longest journey, a layer with flags, a layer as a list, and a tunnel.
+    "/packets/",
+    "/packets/#follow-https-vpn",
+    "/packets/#read-syn",
+    "/packets/#read-hello",
+    "/packets/#read-vxlan",
+    "/packets/#read-ipv6",
+    "/packets/#fit=1500,4,wireguard,4000",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

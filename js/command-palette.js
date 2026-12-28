@@ -15,13 +15,14 @@ export const commandItems = [
   { label: "Space desk", detail: "Every working satellite, live on a globe, and the security stories of twelve of them", href: "/space-desk/", terms: ["space desk", "satellites", "satellite tracker", "orbit", "globe", "space", "starlink", "satcom", "sky"] },
   { label: "Internet weather", detail: "What is offline, under attack and being scanned today, on one live map", href: "/internet-weather/", terms: ["internet weather", "weather", "outages", "outage map", "attack map", "threat map", "ddos", "bgp", "port scans", "live map"] },
   { label: "Bitboard", detail: "Subnets, number bases, encodings, sizes, timestamps and permissions, worked out on a board you can click", href: "/bitboard/", terms: ["bitboard", "subnet", "subnetting", "cidr", "converter", "convert", "calculator", "binary", "hex", "conversions"] },
+  { label: "Packets", detail: "Follow a message across a network layer by layer, with or without HTTPS and a VPN, or take a packet apart byte by byte", href: "/packets/", terms: ["packets", "packet", "encapsulation", "osi", "osi model", "tcp/ip", "headers", "mtu", "how networks work"] },
   { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
   { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" }
 ];
 
 // writeups and talk slides carry "words": the distinctive words of their
 // text, so a search for a tool or technique finds the page that uses it
-const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json", "/internet-weather/index.json", "/bitboard/index.json"];
+const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json", "/internet-weather/index.json", "/bitboard/index.json", "/packets/index.json"];
 const LIMIT = 9;
 const PER_SECTION = 4;
 

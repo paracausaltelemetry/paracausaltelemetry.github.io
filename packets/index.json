@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "label": "Packets",
+      "type": "Packets",
+      "detail": "Follow a message across a network, or take a packet apart byte by byte",
+      "href": "/packets/",
+      "terms": [
+        "packets",
+        "packet",
+        "network packet",
+        "encapsulation",
+        "osi model",
+        "osi",
+        "tcp/ip model",
+        "network layers",
+        "how networks work"
+      ]
+    },
+    {
+      "label": "Follow a packet",
+      "type": "Packets",
+      "detail": "How a message is wrapped, carried and unwrapped, and what each machine reads",
+      "href": "/packets/#follow",
+      "terms": [
+        "encapsulation",
+        "decapsulation",
+        "nat",
+        "router",
+        "switch",
+        "ttl",
+        "packet journey"
+      ]
+    },
+    {
+      "label": "What HTTPS hides, and what it does not",
+      "type": "Packets",
+      "detail": "Who on the way can read the message and the addresses",
+      "href": "/packets/#follow-https",
+      "terms": [
+        "https",
+        "tls",
+        "what can my isp see",
+        "encryption in transit"
+      ]
+    },
+    {
+      "label": "What a VPN hides, and from whom",
+      "type": "Packets",
+      "detail": "A packet inside a packet, and who can open it",
+      "href": "/packets/#follow-vpn",
+      "terms": [
+        "vpn",
+        "tunnel",
+        "tunnelling",
+        "wireguard",
+        "what does a vpn hide"
+      ]
+    },
+    {
+      "label": "Packet decoder",
+      "type": "Packets",
+      "detail": "Paste a packet in hex and see every field",
+      "href": "/packets/#read-own",
+      "terms": [
+        "packet decoder",
+        "hex dump",
+        "decode packet",
+        "pcap",
+        "wireshark",
+        "tcpdump",
+        "dissect packet",
+        "hex to packet"
+      ]
+    },
+    {
+      "label": "Packet sizes, MTU and MSS",
+      "type": "Packets",
+      "detail": "How much of a packet is left for data, with or without a tunnel",
+      "href": "/packets/#fit",
+      "terms": [
+        "mtu",
+        "mss",
+        "mtu calculator",
+        "packet size",
+        "fragmentation",
+        "overhead",
+        "path mtu",
+        "jumbo frames",
+        "black hole"
+      ]
+    },
+    {
+      "label": "TCP header",
+      "type": "Packets",
+      "detail": "Every field, bit by bit, with filters",
+      "href": "/packets/#read-syn-tcp",
+      "terms": [
+        "tcp header",
+        "tcp flags",
+        "syn",
+        "ack",
+        "rst",
+        "fin",
+        "psh",
+        "sequence number",
+        "three way handshake"
+      ]
+    },
+    {
+      "label": "IPv4 header",
+      "type": "Packets",
+      "detail": "Every field, bit by bit, with filters",
+      "href": "/packets/#read-http-ip",
+      "terms": [
+        "ip header",
+        "ipv4 header",
+        "ttl",
+        "fragment offset",
+        "dont fragment",
+        "header checksum",
+        "dscp"
+      ]
+    },
+    {
+      "label": "IPv6 header",
+      "type": "Packets",
+      "detail": "Every field, bit by bit, with filters",
+      "href": "/packets/#read-ipv6-ipv6",
+      "terms": [
+        "ipv6 header",
+        "hop limit",
+        "flow label",
+        "next header"
+      ]
+    },
+    {
+      "label": "UDP header",
+      "type": "Packets",
+      "detail": "Eight bytes, field by field",
+      "href": "/packets/#read-dns-udp",
+      "terms": [
+        "udp header",
+        "udp"
+      ]
+    },
+    {
+      "label": "Ethernet frame",
+      "type": "Packets",
+      "detail": "Hardware addresses, type and padding",
+      "href": "/packets/#read-http-ethernet",
+      "terms": [
+        "ethernet frame",
+        "ethernet header",
+        "mac address",
+        "ethertype",
+        "frame"
+      ]
+    },
+    {
+      "label": "VLAN tag",
+      "type": "Packets",
+      "detail": "Four bytes that keep networks apart on one cable",
+      "href": "/packets/#read-vlan-vlan",
+      "terms": [
+        "vlan tag",
+        "802.1q",
+        "dot1q",
+        "trunk"
+      ]
+    },
+    {
+      "label": "ARP packet",
+      "type": "Packets",
+      "detail": "Who has this address?",
+      "href": "/packets/#read-arp-arp",
+      "terms": [
+        "arp",
+        "arp packet",
+        "arp request",
+        "arp spoofing"
+      ]
+    },
+    {
+      "label": "ICMP and ping packet",
+      "type": "Packets",
+      "detail": "What a ping looks like on the wire",
+      "href": "/packets/#read-ping-icmp",
+      "terms": [
+        "icmp",
+        "icmp header",
+        "ping packet",
+        "echo request"
+      ]
+    },
+    {
+      "label": "DNS packet",
+      "type": "Packets",
+      "detail": "A question for a name, and its answer",
+      "href": "/packets/#read-dns-dns",
+      "terms": [
+        "dns packet",
+        "dns header",
+        "dns query",
+        "dns response"
+      ]
+    },
+    {
+      "label": "TLS Client Hello",
+      "type": "Packets",
+      "detail": "The first message of a secure connection, with the site's name in it",
+      "href": "/packets/#read-hello-tls",
+      "terms": [
+        "client hello",
+        "tls handshake",
+        "sni",
+        "server name indication",
+        "ja3",
+        "ja4"
+      ]
+    },
+    {
+      "label": "WireGuard packet",
+      "type": "Packets",
+      "detail": "What a VPN looks like from outside",
+      "href": "/packets/#read-vpn-wireguard",
+      "terms": [
+        "wireguard packet",
+        "vpn packet"
+      ]
+    },
+    {
+      "label": "VXLAN packet",
+      "type": "Packets",
+      "detail": "A whole frame inside UDP",
+      "href": "/packets/#read-vxlan-vxlan",
+      "terms": [
+        "vxlan",
+        "vni",
+        "overlay network",
+        "network virtualisation"
+      ]
+    }
+  ]
+}

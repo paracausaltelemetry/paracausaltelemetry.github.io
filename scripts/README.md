@@ -19,6 +19,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-observer-index.mjs`: what Ctrl+K searches of Observer (after changing `observer/data/catalog.json`)
 - `build-outbreaks.mjs`: Outbreaks, the malware museum (then run `node tests/outbreaks/run.mjs`)
 - `build-bitboard.mjs`: Bitboard, subnets and conversions (then run `node tests/bitboard/run.mjs`)
+- `build-packets.mjs`: Packets, how a message crosses a network (then run `node tests/packets/run.mjs`)
 - `build-space-desk.mjs`: Space desk, the live satellites (then run `node tests/space-desk/run.mjs`)
 - `build-internet-weather.mjs`: Internet weather, the live map (then run `node tests/internet-weather/run.mjs`)
 - `build-watchfloor.mjs`: which pages mention each CVE, for Watchfloor (after changing a writeup, guide or dossier)

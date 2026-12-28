@@ -1,5 +1,5 @@
-// The homepage launcher: a board of small windows, one per app, in two groups:
-// things to play and things to use. Breakpoint's six tracks share one wide tile.
+// The homepage launcher: a board of small windows, one per app, in three groups:
+// things to play, things to use, and drawings of how things work. Breakpoint's six tracks share one wide tile.
 // build-breakpoint.mjs writes the markup into index.html, and what the scripts
 // need (level names, a small world map) into
 // breakpoint/launcher.json. js/launcher.js adds progress, js/launcher-views.js
@@ -119,6 +119,12 @@ export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
                 { id: "watchfloor", name: "Watchfloor", href: "/watchfloor/", note: "Flaws under attack, new critical CVEs and the latest threat research.", verb: "Open", more: ["/watchfloor/wall/", "Wall screen"], form: search({ action: "/watchfloor/", id: "watchfloor-q", label: "Look up a CVE or a product", placeholder: "CVE or product", button: "Look up" }) },
                 { id: "observer", name: "Observer", href: "/observer/", note: "Look up ports, Windows events, ATT&CK techniques and artefacts.", verb: "Open", form: search({ action: "/observer/", id: "observer-q", label: "Search Observer", placeholder: "Port or event", button: "Search" }) },
                 { id: "bitboard", name: "Bitboard", href: "/bitboard/", note: "Subnets, number bases, Base64, sizes, timestamps and permissions, worked out in front of you.", verb: "Open the board", more: ["/bitboard/#time", "Convert a timestamp"] }
+              ].map(tool).join("\n              ")}
+            </ul>
+            <h3 id="launch-how">How it works</h3>
+            <ul class="launch-board launch-board-how" aria-labelledby="launch-how">
+              ${[
+                { id: "packets", name: "Packets", href: "/packets/", note: "Follow a message across a network, and see what each machine on the way can read. Then take a packet apart, byte by byte.", verb: "Follow one", more: ["/packets/#read-own", "Paste a packet"] }
               ].map(tool).join("\n              ")}
             </ul>
           </div>`;
