@@ -71,6 +71,8 @@ jobs:
         run: node tests/internet-weather/run.mjs
       - name: Writeup filters, summaries, attack paths and contents lists
         run: node tests/writeups/run.mjs
+      - name: Link report tells dead links from busy sites
+        run: node tests/links/run.mjs
       - name: Site search finds the right pages
         run: node tests/search/run.mjs
       - name: Observer schema, relationships, and ranking fixtures
@@ -195,8 +197,8 @@ jobs:
           # canonical URLs point at production and cannot exist before merge.
           # Deliberately no custom user-agent or --accept: a spoofed browser UA
           # trips different WAFs (freedesktop 418s it, w3.org 403s it) and an
-          # explicit accept list breaks redirect handling. Domains that reject
-          # the default UA belong in .lycheeignore, verified in a browser first.
+          # explicit accept list breaks redirect handling. A site that says a
+          # live page is gone belongs in .lycheeignore, seen in a browser first.
           # The generated writeup article pages are excluded: their bodies come
           # from the external CTF-Writeups repo and carry arbitrary third-party
           # links that are not this site's to keep green (the hub's own links
@@ -210,4 +212,13 @@ jobs:
             --exclude '^https://paracausaltelemetry\.com/'
             "**/*.html"
             "**/*.md"
-          fail: true
+          format: json
+          output: lychee/report.json
+          checkbox: false
+          # The next step decides: dead links fail the job, busy sites warn.
+          fail: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Sort the dead links from the busy sites
+        run: node scripts/check-links.mjs lychee/report.json

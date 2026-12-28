@@ -34,6 +34,7 @@ Run after editing the source. CI runs them with `--check`.
 ## Checks
 
 - `check-page-weight.mjs`: page size budgets (advisory)
+- `check-links.mjs`: reads the link checker's report, so dead links fail and busy sites only warn
 - `check-field-guides.mjs`: guides due a review and broken references (weekly)
 
 ## Release only

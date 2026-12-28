@@ -99,10 +99,10 @@ Guest writeups are the other exception. A writeup someone else wrote, hosted wit
 
 ## CI (`.github/workflows/quality.yml`)
 
-Jobs on every push/PR: html-validate, site content (`sync-public-shell --check` + Observer tests), threat-actor content staleness + tests, browser and accessibility journeys (Playwright, includes a **24px minimum tap-target rule**), sitemap staleness, link check (lychee, honours `.lycheeignore`), and two **advisory (non-blocking)** jobs: a page-weight budget (`scripts/check-page-weight.mjs`) and a Lighthouse audit of key routes.
+Jobs on every push/PR: html-validate, site content (`sync-public-shell --check` + Observer tests), threat-actor content staleness + tests, browser and accessibility journeys (Playwright, includes a **24px minimum tap-target rule**), sitemap staleness, link check (lychee, honours `.lycheeignore`, then `scripts/check-links.mjs`), and two **advisory (non-blocking)** jobs: a page-weight budget (`scripts/check-page-weight.mjs`) and a Lighthouse audit of key routes.
 
 - Interactive controls must have ≥24×24px hit areas (draw smaller visuals with pseudo-elements).
-- External links that 403/429 to bots go in `.lycheeignore`. Verify in a browser first; keep patterns narrow.
+- The link check fails only on links that are dead: 404, 410, a site with no address, or a missing file of ours. A site that is busy or refuses CI (403, 429, 503, a dropped connection) is a warning in the job's summary. A live page that CI is told is gone goes in `.lycheeignore`, and so may one that warns every time. Open it in a browser first; keep patterns narrow.
 - If a `--check` job fails, you edited generated output or forgot to re-run a builder.
 
 ## Conventions
