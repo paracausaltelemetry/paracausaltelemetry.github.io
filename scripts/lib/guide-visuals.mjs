@@ -35,6 +35,19 @@
 //   What they did :: A sentence or two on that part.
 //   ```
 //
+//   ```levels    a stack of levels, with ways through it to follow (guide-page.js)
+//   3 :: Site operations :: Historian[data]{db}, Engineer's computer[user]{laptop}
+//   wall :: Firewall
+//   2 :: Supervision :: SCADA server[app]{server}
+//   ---
+//   way :: A reading goes up          (or "attack ::", which is drawn in red)
+//   SCADA server :: What happens here. Each line names a box above.
+//   ```
+//
+//   ```modbus    a small made-up controller to talk to (field-guides/modbus.js)
+//   read 41 :: What the page shows before anybody touches it
+//   ```
+//
 //   ```anatomy   a value split into labelled parts (ARNs, URLs, key IDs)
 //   arn :: prefix
 //   :
@@ -56,6 +69,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderMarkdown } from "../../js/markdown.js?v=276fa973-th";
+import { plain, talk } from "../../field-guides/modbus.js";
 
 // Official vendor architecture icons (field-guides/icons/<vendor>/<name>.svg,
 // see the README there for sources and terms), used as {aws/lambda}.
@@ -109,7 +123,12 @@ export const ICONS = {
   building: '<path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4"/>',
   gear: '<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6.4"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/>',
   sensor: '<circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
-  plane: '<path d="M2 13l8-2 4-8h2l-1.5 8 6.5 1.5v2L14.5 16 16 21h-2l-4-4-8-2z"/>'
+  plane: '<path d="M2 13l8-2 4-8h2l-1.5 8 6.5 1.5v2L14.5 16 16 21h-2l-4-4-8-2z"/>',
+  plc: '<rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M8 5v14M15 5v14M5.2 9h.01M5.2 12h.01M5.2 15h.01M11.5 9h.01M11.5 12h.01M11.5 15h.01M17.5 9h1.6M17.5 12h1.6M17.5 15h1.6"/>',
+  screen: '<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M6 13l3-4 3 2.5 3-4.5 3 3M12 17v4M8 21h8"/>',
+  valve: '<path d="M3 9.5v9l9-4.5zM21 9.5v9L12 14zM12 14V6M8 6h8"/>',
+  pump: '<circle cx="11" cy="13" r="6"/><path d="M11 7h10v4h-4.4M9 10l5 3-5 3zM6 21h10"/>',
+  breaker: '<path d="M2 14h6M16 14h6M9 13l7-6"/><circle cx="8.5" cy="14" r="1.2"/><circle cx="15.5" cy="14" r="1.2"/>'
 };
 const DEFAULT_ICON = { user: "user", compute: "server", storage: "db", security: "shield", mgmt: "log", network: "globe", app: "app", data: "db", external: "cloud" };
 
@@ -432,6 +451,44 @@ const record = (source) => {
   return `<figure class="gv gv-record" data-guide-record><p class="walk-title">${esc(title)}</p><div class="walk-sample">${sample}</div><ol class="gv-record-notes">${parts.map(([name, note]) => `<li><strong>${esc(name)}</strong> <span>${inline(note)}</span></li>`).join("")}</ol></figure>`;
 };
 
+/* ---------- levels: a stack of levels, and the ways through it ---------- */
+// The board is HTML, so it fits a phone. Without scripts every way is a numbered
+// list under it. guide-page.js shows one way at a time and draws it on the board.
+const levels = (source) => {
+  const [head, tail] = source.split(/^---$/m);
+  const boxes = new Map();
+  const rows = head.split("\n").filter((l) => l.trim()).map((line) => {
+    const [level, name, list] = line.split(/\s::\s/).map((s) => s.trim());
+    if (level === "wall") return `<p class="lv-wall"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.firewall}</svg><span>${esc(name)}</span></p>`;
+    if (!list) throw new Error(`levels: "${line}" needs "level :: name :: boxes"`);
+    const items = list.split(/\s*,\s*/).map(parseNode).map((node) => {
+      boxes.set(node.name, boxes.size);
+      return `<li class="lv-box" data-kind="${node.kind}" data-box="${boxes.get(node.name)}">${node.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[node.icon]}</svg>` : ""}<span>${esc(node.name)}</span></li>`;
+    });
+    return `<div class="lv-band"><p class="lv-name"><strong><span class="visually-hidden">Level </span>${esc(level)}</strong> <span>${esc(name)}</span></p><ul class="lv-boxes">${items.join("")}</ul></div>`;
+  });
+  const ways = [];
+  for (const line of (tail || "").split("\n").filter((l) => l.trim())) {
+    const [name, text] = line.split(/\s::\s/).map((s) => s.trim());
+    if (name === "way" || name === "attack") { ways.push({ tone: name, title: text, steps: [] }); continue; }
+    if (!boxes.has(name) || !ways.length) throw new Error(`levels: "${line}" names a box no level has, or comes before a way`);
+    ways[ways.length - 1].steps.push(`<li data-box="${boxes.get(name)}"><strong>${esc(name)}</strong> <span>${inline(text)}</span></li>`);
+  }
+  if (!ways.length) throw new Error("levels: needs at least one way");
+  return `<figure class="gv gv-levels" data-guide-levels><div class="lv-board">${rows.join("")}</div><div class="lv-ways">${ways.map((way) => `<section class="lv-way" data-tone="${way.tone}"><p class="lv-title">${esc(way.title)}</p><ol>${way.steps.join("")}</ol></section>`).join("")}</div></figure>`;
+};
+
+/* ---------- modbus: a controller to talk to ---------- */
+// One question and its answer, worked out by the page's own module. ics.js adds
+// the plant and the controls, and changes the bytes as they are used.
+const modbus = (source) => {
+  const ask = source.match(/^read (\d+)\s::\s(.+)$/);
+  if (!ask) throw new Error('modbus: needs "read <register> :: what it asks"');
+  const { question, answer } = talk({ id: 42, register: Number(ask[1]) });
+  const row = (name, label, parts) => `<div class="mb-row" data-row="${name}"><p class="mb-label">${label}</p><div class="mb-parts" role="img" aria-label="${esc(`${plain(parts)}: ${parts.map((p) => p.says).join(", ")}`)}">${parts.map((p) => `<span class="mb-part"${p.kind ? ` data-kind="${p.kind}"` : ""}><code>${p.hex}</code><small>${esc(p.says)}</small></span>`).join("")}</div></div>`;
+  return `<figure class="gv gv-modbus" data-guide-modbus>${row("question", `The question<span class="mb-first">: ${esc(ask[2])}</span>`, question)}${row("answer", "The answer", answer)}</figure>`;
+};
+
 /* ---------- anatomy ---------- */
 const anatomy = (source) => {
   const segments = source.split("\n").filter((l) => l.trim()).map((line) => {
@@ -548,13 +605,13 @@ const NAMES = { sequence: "Sequence diagram", flow: "Flow diagram", layers: "Arc
 const figure = (id, type, svg, described) =>
   `<figure class="gv gv-${type}"><div class="gv-scroll" tabindex="0" role="group" aria-label="${NAMES[type]}, scrolls sideways">${svg}</div><ul class="visually-hidden">${described.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></figure>`;
 
-const RENDERERS = { sequence, flow, layers, bars, decide, orbits, record, anatomy, terms, figure: figureBlock };
+const RENDERERS = { sequence, flow, layers, bars, decide, orbits, record, levels, modbus, anatomy, terms, figure: figureBlock };
 
 // Swaps every visual fence for a placeholder line before markdown runs, then
 // back for the rendered block afterwards (markdown would escape the HTML).
 export const extractVisuals = (markdown, prefix) => {
   const blocks = [];
-  const text = markdown.replace(/^```(sequence|flow|layers|bars|decide|orbits|record|figure|anatomy|terms)\n([\s\S]*?)^```$/gm, (_, type, body) => {
+  const text = markdown.replace(/^```(sequence|flow|layers|bars|decide|orbits|record|levels|modbus|figure|anatomy|terms)\n([\s\S]*?)^```$/gm, (_, type, body) => {
     const id = `${prefix}-${type}-${blocks.length + 1}`;
     blocks.push(RENDERERS[type](body.replace(/\n$/, ""), id));
     return `GUIDEVISUAL${blocks.length - 1}END`;

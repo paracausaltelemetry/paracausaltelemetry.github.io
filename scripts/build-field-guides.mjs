@@ -255,7 +255,7 @@ const head = ({ title, description, url, jsonLd, image, stylesheet = true }) => 
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/geist-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/fonts/space-grotesk-var.woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=276fa973-site17" />${stylesheet ? `
-    <link rel="stylesheet" href="/field-guides/field-guides.css?v=fg18" />` : ""}
+    <link rel="stylesheet" href="/field-guides/field-guides.css?v=fg19" />` : ""}
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
   </head>`;
 
@@ -306,7 +306,7 @@ const hubPage = () => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/field-guides/guide-page.js?v=fg17"></script>
+    <script type="module" src="/field-guides/guide-page.js?v=fg18"></script>
   </body>
 </html>
 `;
@@ -381,7 +381,7 @@ const guidePage = (guide) => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/field-guides/guide-page.js?v=fg17"></script>
+    <script type="module" src="/field-guides/guide-page.js?v=fg18"></script>
   </body>
 </html>
 `;

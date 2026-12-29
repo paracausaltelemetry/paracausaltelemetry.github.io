@@ -195,6 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
     enhanceMarkdownBody(body);
     initRecords(body);
     initPings(body);
+    // the industrial guide's own drawings, fetched only where there are some
+    if (body.querySelector("[data-guide-levels], [data-guide-modbus]")) import("./ics.js?v=fg18").then(({ initLevels, initModbus }) => { initLevels(body); initModbus(body); });
     initLanguageSwitch(body);
     initFilter();
     trackSections();

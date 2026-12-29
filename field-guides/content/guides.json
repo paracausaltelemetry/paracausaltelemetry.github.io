@@ -2067,5 +2067,157 @@
       "tower"
     ],
     "verified": "2026-12-24"
+  },
+  {
+    "slug": "ics",
+    "title": "Industrial control systems (ICS)",
+    "tool": "ICS and OT",
+    "category": "Industrial",
+    "theme": "ics",
+    "summary": "How a plant is run and how to protect it: the Purdue model, Modbus, Siemens S7 and the other protocols, the weaknesses that keep coming up, tools that are safe to use, and what to look for.",
+    "updated": "2026-12-29",
+    "terms": [
+      "ics",
+      "ot",
+      "ot security",
+      "operational technology",
+      "industrial control systems",
+      "scada",
+      "purdue model",
+      "purdue",
+      "plc",
+      "hmi",
+      "rtu",
+      "dcs",
+      "sis",
+      "historian",
+      "modbus",
+      "s7",
+      "s7comm",
+      "siemens",
+      "rockwell",
+      "dnp3",
+      "iec 104",
+      "iec 61850",
+      "goose",
+      "profinet",
+      "ethernet/ip",
+      "opc ua",
+      "bacnet",
+      "iec 62443",
+      "zones and conduits",
+      "stuxnet",
+      "triton",
+      "industroyer",
+      "frostygoop"
+    ],
+    "filterHint": "modbus, s7, purdue, stuxnet",
+    "references": [
+      {
+        "label": "The Purdue model (SANS)",
+        "url": "https://www.sans.org/blog/introduction-to-ics-security-part-2"
+      },
+      {
+        "label": "What sits at each level (Microsoft)",
+        "url": "https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/best-practices/understand-network-architecture"
+      },
+      {
+        "label": "Zones and conduits in ISA/IEC 62443",
+        "url": "https://www.automation.com/article/how-to-define-zones-and-conduits"
+      },
+      {
+        "label": "NIST SP 800-82: guide to OT security",
+        "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+      },
+      {
+        "label": "Operational technology guidance (NCSC)",
+        "url": "https://www.ncsc.gov.uk/collection/operational-technology"
+      },
+      {
+        "label": "MITRE ATT&CK for ICS",
+        "url": "https://attack.mitre.org/matrices/ics/"
+      },
+      {
+        "label": "What each device does (MITRE ATT&CK)",
+        "url": "https://attack.mitre.org/assets/"
+      },
+      {
+        "label": "The Modbus specifications",
+        "url": "https://www.modbus.org/modbus-specifications"
+      },
+      {
+        "label": "How Zeek names Modbus functions",
+        "url": "https://github.com/zeek/zeek/blob/master/scripts/base/protocols/modbus/consts.zeek"
+      },
+      {
+        "label": "S7 communication (Wireshark)",
+        "url": "https://wiki.wireshark.org/S7comm"
+      },
+      {
+        "label": "What PUT/GET lets in (python-snap7)",
+        "url": "https://python-snap7.readthedocs.io/en/latest/tia-portal-config.html"
+      },
+      {
+        "label": "S7 logs for Zeek (CISA)",
+        "url": "https://github.com/cisagov/icsnpp-s7comm"
+      },
+      {
+        "label": "CIP Security (ODVA)",
+        "url": "https://www.odva.org/technology-standards/distinct-cip-services/cip-security/"
+      },
+      {
+        "label": "Security in GOOSE, measured",
+        "url": "https://arxiv.org/html/2612.06511"
+      },
+      {
+        "label": "Modbus rules in Suricata",
+        "url": "https://docs.suricata.io/en/latest/rules/modbus-keyword.html"
+      },
+      {
+        "label": "Alerts in Defender for IoT",
+        "url": "https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/alert-engine-messages"
+      },
+      {
+        "label": "Which scanners are safe on a plant",
+        "url": "https://ar5iv.labs.arxiv.org/html/2202.01604"
+      },
+      {
+        "label": "Stuxnet (MITRE ATT&CK)",
+        "url": "https://attack.mitre.org/software/S0603/"
+      },
+      {
+        "label": "Triton (Mandiant)",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/attackers-deploy-new-ics-attack-framework-triton/"
+      },
+      {
+        "label": "Attacks on US water works in 2026 (MITRE ATT&CK)",
+        "url": "https://attack.mitre.org/campaigns/C0066/"
+      },
+      {
+        "label": "The key in Siemens controllers (Claroty)",
+        "url": "https://claroty.com/team82/research/the-race-to-native-code-execution-in-plcs-using-rce-to-uncover-siemens-simatic-s7-1200-1500-hardcoded-cryptographic-keys"
+      },
+      {
+        "label": "The key in Rockwell controllers (Claroty)",
+        "url": "https://claroty.com/team82/research/critical-authentication-bypass-in-rockwell-software"
+      },
+      {
+        "label": "FrostyGoop in Lviv (The Record)",
+        "url": "https://therecord.media/frostygoop-malware-ukraine-heat"
+      },
+      {
+        "label": "The five critical controls (SANS)",
+        "url": "https://www.sans.org/blog/essential-cybersecurity-practices-for-protecting-industrial-infrastructure"
+      }
+    ],
+    "icons": [
+      "plc",
+      "valve",
+      "pump",
+      "screen",
+      "sensor",
+      "breaker"
+    ],
+    "verified": "2026-12-29"
   }
 ]

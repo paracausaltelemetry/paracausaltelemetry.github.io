@@ -656,6 +656,20 @@
   --g-data: #ff8fc7;
 }
 
+/* ICS: a control panel, with the striped tape that marks a dangerous machine */
+.guide-theme-ics {
+  --g-accent: #f2b90c;
+  --g-head: #14181a;
+  --g-band: repeating-linear-gradient(135deg, #f2b90c 0 10px, #14181a 10px 20px);
+  --g-compute: #f2b90c;
+  --g-storage: #3ddc97;
+  --g-security: #ff5c5c;
+  --g-mgmt: #ff9f43;
+  --g-network: #36c5f0;
+  --g-app: #6c8cff;
+  --g-data: #b28dff;
+}
+
 .guide-card:not(.guide-theme-default) {
   border-top: 3px solid var(--g-accent);
 }
@@ -851,6 +865,531 @@ main:not(.guide-theme-default) .guide-head p:not(.eyebrow) {
   margin: 0;
   color: var(--muted);
   font-size: 0.86rem;
+}
+
+/* a stack of levels, with ways through it to follow */
+.gv-levels {
+  --way: var(--g-accent);
+  display: grid;
+  gap: 1rem;
+}
+
+.gv-levels[data-tone="attack"] {
+  --way: #ff5c5c;
+}
+
+.light-mode .gv-levels {
+  --way: #8a6400;
+}
+
+.light-mode .gv-levels[data-tone="attack"] {
+  --way: #c62828;
+}
+
+.lv-picker {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.lv-picker > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lv-picker span {
+  flex: 0 0 9.5rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.lv-picker button {
+  min-height: 2.2rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font: 600 0.86rem/1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.lv-picker button:hover {
+  border-color: var(--text);
+}
+
+.lv-picker button[aria-pressed="true"] {
+  border-color: var(--way);
+  box-shadow: inset 0 -3px 0 var(--way);
+}
+
+.lv-picker button:focus-visible {
+  outline: 2px solid var(--g-accent);
+  outline-offset: 2px;
+}
+
+.lv-board {
+  position: relative;
+  align-self: start;
+}
+
+.lv-lines {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lv-leg {
+  fill: none;
+  stroke: var(--way);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  animation: lv-draw 0.45s calc(var(--i) * 0.4s) ease-out both;
+}
+
+.lv-lines marker path {
+  fill: var(--way);
+}
+
+.is-settled .lv-leg {
+  animation: none;
+}
+
+@keyframes lv-draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+
+.lv-band {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  background: rgba(142, 151, 156, 0.06);
+}
+
+.lv-band + .lv-band {
+  border-top: 0;
+}
+
+.markdown-body .lv-name {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.markdown-body .lv-name strong {
+  display: block;
+  color: var(--text);
+  font: 700 1.1rem/1.2 var(--font-mono);
+}
+
+.markdown-body .lv-boxes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown-body .lv-box {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 3.9rem;
+  margin: 0;
+  padding: 0.4rem 0.3rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.lv-box svg,
+.lv-wall svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lv-box.is-on {
+  border-color: var(--way);
+  box-shadow: 0 0 0 1px var(--way);
+}
+
+.lv-box.is-on svg {
+  stroke: var(--way);
+}
+
+.lv-box.is-now {
+  background: color-mix(in srgb, var(--way) 22%, var(--bg));
+}
+
+.lv-number {
+  position: absolute;
+  top: -0.6rem;
+  left: -0.45rem;
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--way);
+  color: var(--bg);
+  font: 700 0.78rem/1 var(--font-mono);
+}
+
+.markdown-body .lv-wall {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.lv-wall::before,
+.lv-wall::after {
+  content: "";
+  flex: 1;
+  border-top: 3px double var(--line-strong);
+}
+
+.lv-wall span {
+  position: relative;
+  z-index: 2;
+  padding: 0 0.3rem;
+  background: var(--bg);
+}
+
+.lv-way + .lv-way {
+  margin-top: 1.2rem;
+}
+
+.is-live .lv-way + .lv-way {
+  margin-top: 0;
+}
+
+.markdown-body .lv-title {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+}
+
+.markdown-body .lv-way ol {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lv;
+}
+
+.markdown-body .lv-way li {
+  position: relative;
+  margin: 0;
+  padding-left: 2rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  counter-increment: lv;
+}
+
+.lv-way li::before {
+  content: counter(lv);
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border: 1px solid var(--way);
+  border-radius: 50%;
+  font: 700 0.78rem/1 var(--font-mono);
+}
+
+.lv-way li.is-now::before {
+  background: var(--way);
+  color: var(--bg);
+}
+
+.lv-way li strong {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .gv-levels.is-live {
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    column-gap: 1.6rem;
+  }
+
+  .is-live .lv-picker {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .lv-picker span {
+    flex-basis: 100%;
+  }
+
+  .lv-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.95rem;
+    padding: 0.5rem;
+  }
+
+  .markdown-body .lv-name strong {
+    display: inline;
+    font-size: 0.95rem;
+  }
+
+  /* the name is above the boxes here, where a line can cross it */
+  .markdown-body .lv-name {
+    position: relative;
+    z-index: 2;
+    justify-self: start;
+    padding-right: 0.3rem;
+    background: color-mix(in srgb, var(--text) 5%, var(--bg));
+  }
+
+  .markdown-body .lv-boxes {
+    gap: 0.55rem;
+  }
+
+  .markdown-body .lv-box {
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-leg {
+    animation: none;
+  }
+}
+
+/* a small made-up controller to talk to: its plant, the controls and the bytes */
+.gv-modbus {
+  --order: #ff5c5c;
+  --value: #36c5f0;
+  --ask: var(--g-accent);
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: rgba(142, 151, 156, 0.05);
+}
+
+.light-mode .gv-modbus {
+  --order: #c62828;
+  --value: #00708f;
+  --ask: #8a6400;
+}
+
+.mb-work {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.8rem;
+}
+
+.mb-plant {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mb-plant text {
+  fill: var(--text);
+  font: 600 14px/1 var(--font-body);
+}
+
+.mb-pipe,
+.mb-flow {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 12;
+}
+
+.mb-flow {
+  stroke: var(--value);
+  stroke-width: 5;
+  stroke-dasharray: 9 7;
+}
+
+.mb-water {
+  fill: color-mix(in srgb, var(--value) 45%, transparent);
+}
+
+.is-over .mb-water {
+  fill: color-mix(in srgb, var(--order) 45%, transparent);
+}
+
+.mb-tank {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.mb-mark {
+  stroke: var(--muted);
+  stroke-dasharray: 3 5;
+}
+
+.mb-pump circle {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.mb-pump path {
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+
+.mb-controls {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.mb-asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mb-asks button {
+  min-height: 2.3rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font: 600 0.86rem/1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.mb-asks button:hover {
+  border-color: var(--text);
+}
+
+.mb-asks button:focus-visible,
+.mb-slide input:focus-visible {
+  outline: 2px solid var(--g-accent);
+  outline-offset: 2px;
+}
+
+.mb-slide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.mb-slide input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  height: 1.9rem;
+  accent-color: var(--order);
+}
+
+.markdown-body .mb-said {
+  min-height: 3.2em;
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.markdown-body .mb-label {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.is-live .mb-first {
+  display: none;
+}
+
+.mb-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.mb-part {
+  --part: var(--line-strong);
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 4.6rem;
+}
+
+.mb-part[data-kind="read"] { --part: var(--ask); }
+.mb-part[data-kind="write"],
+.mb-part[data-kind="refused"] { --part: var(--order); }
+.mb-part[data-kind="value"] { --part: var(--value); }
+
+.markdown-body .mb-part code {
+  padding: 0.35rem 0 0.25rem;
+  border: 0;
+  border-top: 4px solid var(--part);
+  background: none;
+  color: var(--text);
+  font-size: 1.02rem;
+  white-space: nowrap;
+}
+
+body.light-mode .guide-article .markdown-body .mb-part code {
+  border-color: var(--part);
+  background: none;
+  color: var(--text);
+}
+
+.mb-part[data-kind] code {
+  font-weight: 700;
+}
+
+.mb-part small {
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 640px) {
+  .mb-work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mb-drawing {
+    max-width: 17rem;
+  }
 }
 
 /* a log record read part by part: the same look as Observer's (observer.css) */
