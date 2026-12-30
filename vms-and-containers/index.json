@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "label": "VMs and containers",
+      "type": "VMs and containers",
+      "detail": "What keeps two apps apart on one computer, drawn",
+      "href": "/vms-and-containers/",
+      "terms": [
+        "containers",
+        "container",
+        "docker",
+        "virtual machine",
+        "virtual machines",
+        "vm",
+        "vms",
+        "hypervisor",
+        "hypervisors",
+        "virtualisation",
+        "virtualization",
+        "containers vs vms",
+        "podman"
+      ]
+    },
+    {
+      "label": "Containers, side by side",
+      "type": "VMs and containers",
+      "detail": "Each app brings its own files, and is shown only its own part of the computer",
+      "href": "/vms-and-containers/#side-containers",
+      "terms": [
+        "shared kernel",
+        "docker engine"
+      ]
+    },
+    {
+      "label": "Guarded containers, side by side",
+      "type": "VMs and containers",
+      "detail": "Each container talks to a stand-in for the kernel",
+      "href": "/vms-and-containers/#side-guarded",
+      "terms": [
+        "gvisor",
+        "runsc",
+        "sandboxed container"
+      ]
+    },
+    {
+      "label": "Virtual machines, side by side",
+      "type": "VMs and containers",
+      "detail": "Each app has a whole pretend computer, with an operating system of its own",
+      "href": "/vms-and-containers/#side-vms",
+      "terms": [
+        "type 1 hypervisor",
+        "esxi",
+        "kvm",
+        "hyper-v",
+        "proxmox",
+        "xen"
+      ]
+    },
+    {
+      "label": "Containers in small VMs, side by side",
+      "type": "VMs and containers",
+      "detail": "Used like a container, built like a VM",
+      "href": "/vms-and-containers/#side-small",
+      "terms": [
+        "firecracker",
+        "kata containers",
+        "microvm",
+        "lambda"
+      ]
+    },
+    {
+      "label": "A VM in a window, side by side",
+      "type": "VMs and containers",
+      "detail": "The hypervisor is a program on your desktop, such as VirtualBox or VMware Workstation",
+      "href": "/vms-and-containers/#side-desktop",
+      "terms": [
+        "type 2 hypervisor",
+        "virtualbox",
+        "vmware workstation"
+      ]
+    },
+    {
+      "label": "Docker on a laptop, side by side",
+      "type": "VMs and containers",
+      "detail": "These containers need a Linux kernel, and Windows and macOS do not have one",
+      "href": "/vms-and-containers/#side-laptop",
+      "terms": [
+        "docker desktop",
+        "wsl 2",
+        "wsl"
+      ]
+    },
+    {
+      "label": "Windows itself, side by side",
+      "type": "VMs and containers",
+      "detail": "Windows can run on a hypervisor too, with a second, tiny system beside it",
+      "href": "/vms-and-containers/#side-windows",
+      "terms": [
+        "vbs",
+        "virtualization-based security",
+        "credential guard",
+        "lsaiso",
+        "secure kernel",
+        "hvci"
+      ]
+    },
+    {
+      "label": "What a hypervisor does",
+      "type": "VMs and containers",
+      "detail": "Pick something for a VM to do, and see who does it",
+      "href": "/vms-and-containers/#vm",
+      "terms": [
+        "how a hypervisor works",
+        "vm exit",
+        "vmexit",
+        "guest",
+        "vt-x",
+        "amd-v",
+        "trap and emulate"
+      ]
+    },
+    {
+      "label": "How a VM's memory is kept apart",
+      "type": "VMs and containers",
+      "detail": "Two tables, one after the other",
+      "href": "/vms-and-containers/#vm-reach",
+      "terms": [
+        "ept",
+        "extended page tables",
+        "nested page tables",
+        "slat",
+        "second level address translation",
+        "guest physical address"
+      ]
+    },
+    {
+      "label": "A VM is a few files",
+      "type": "VMs and containers",
+      "detail": "What a snapshot holds, and who can copy it",
+      "href": "/vms-and-containers/#vm-copy",
+      "terms": [
+        "vmdk",
+        "vmem",
+        "vhdx",
+        "vm snapshot",
+        "checkpoint"
+      ]
+    },
+    {
+      "label": "How malware tells that it is in a VM",
+      "type": "VMs and containers",
+      "detail": "It asks the processor, and the hypervisor answers",
+      "href": "/vms-and-containers/#vm-ask",
+      "terms": [
+        "cpuid",
+        "vm detection",
+        "sandbox evasion",
+        "anti-vm",
+        "hypervisor bit"
+      ]
+    },
+    {
+      "label": "Build a container, wall by wall",
+      "type": "VMs and containers",
+      "detail": "Eight switches, and what each one stops",
+      "href": "/vms-and-containers/#container-docker",
+      "terms": [
+        "namespaces",
+        "namespace",
+        "cgroups",
+        "cgroup",
+        "seccomp",
+        "capabilities",
+        "linux capabilities",
+        "pid namespace",
+        "user namespace",
+        "how containers work"
+      ]
+    },
+    {
+      "label": "What privileged takes away",
+      "type": "VMs and containers",
+      "detail": "The walls that go when a container is given every power",
+      "href": "/vms-and-containers/#container-privileged",
+      "terms": [
+        "privileged container",
+        "--privileged",
+        "cap_sys_admin"
+      ]
+    },
+    {
+      "label": "What is inside a container image",
+      "type": "VMs and containers",
+      "detail": "Layers and digests, really built in your browser",
+      "href": "/vms-and-containers/#image-written",
+      "terms": [
+        "docker image",
+        "image layers",
+        "dockerfile",
+        "oci image",
+        "overlayfs",
+        "image digest",
+        "secret in image"
+      ]
+    },
+    {
+      "label": "Image names and digests",
+      "type": "VMs and containers",
+      "detail": "Why shop:1.4 can become another image",
+      "href": "/vms-and-containers/#image-name",
+      "terms": [
+        "image tag",
+        "mutable tag",
+        "pin by digest",
+        "registry"
+      ]
+    },
+    {
+      "label": "Ways out of a container or a VM",
+      "type": "VMs and containers",
+      "detail": "Nine ways, and which walls hold",
+      "href": "/vms-and-containers/#out",
+      "terms": [
+        "container breakout",
+        "vm escape",
+        "container security",
+        "docker security",
+        "leaky vessels",
+        "runc",
+        "dirty pipe",
+        "januscape",
+        "venom",
+        "l1tf",
+        "esxi ransomware"
+      ]
+    }
+  ]
+}

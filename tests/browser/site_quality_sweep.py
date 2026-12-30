@@ -91,6 +91,12 @@ ROUTES = (
     "/signals/#gps-jammed",
     "/signals/#gps-faked",
     "/signals/#read-place",
+    # VMs and containers: the most columns, the whole memory, every wall down, a refused layer, and the longest way round.
+    "/vms-and-containers/#side-laptop",
+    "/vms-and-containers/#vm-reach",
+    "/vms-and-containers/#container-program",
+    "/vms-and-containers/#image-byte",
+    "/vms-and-containers/#out-vm-key",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

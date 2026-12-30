@@ -2,15 +2,15 @@
 // and read.js, which hold every rule and every word. The GPS receiver runs here, on the real
 // codes, each time something changes. A pasted message stays in this browser, and is never
 // put in the address. Red means that a stranger can, or that a stranger is doing it.
-import { initCommandPalette } from "../js/command-palette.js?v=search18";
+import { initCommandPalette } from "../js/command-palette.js?v=search19";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { TOWN } from "../js/launcher-town.js?v=1";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { PLACES, START, THINGS, both } from "./carry.js?v=sg1";
-import { FOUND, JAMS, OVER, SKY, STEPS, along, listen, second, tells, where } from "./gps.js?v=sg1";
-import { EXAMPLES } from "./make.js?v=sg1";
-import { Misread, read } from "./read.js?v=sg1";
-import { ANSWERS, ASKS, STATIONS, glow, hzAt, hzWords, onScale, waveWords } from "./stations.js?v=sg1";
+import { PLACES, START, THINGS, both } from "./carry.js?v=sg2";
+import { FOUND, JAMS, OVER, SKY, STEPS, along, listen, second, tells, where } from "./gps.js?v=sg2";
+import { EXAMPLES } from "./make.js?v=sg2";
+import { Misread, read } from "./read.js?v=sg2";
+import { ANSWERS, ASKS, STATIONS, glow, hzAt, hzWords, onScale, waveWords } from "./stations.js?v=sg2";
 
 const $ = (id) => document.getElementById(id), SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

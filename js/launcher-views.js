@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob12";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob13";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -246,7 +246,20 @@ const signals = (pen, w, h, t, ink) => {
   pen.textBaseline = "middle"; pen.fillStyle = ink.text; pen.font = `600 ${Math.round(Math.min(26, w / 7, top * 0.62))}px ${ink.font}`; pen.fillText(hz < 1e9 ? `${(hz / 1e6).toFixed(1)} MHz` : `${(hz / 1e9).toFixed(2)} GHz`, 14, top / 2); if (w > 300) { pen.textAlign = "right"; pen.fillStyle = ink.muted; pen.font = `500 16px ${ink.font}`; pen.fillText(AIR[near][0], w - 14, top / 2); pen.textAlign = "left"; }
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2] };
+// VMs and containers: two apps on one Linux, then each with its own. The wall between them moves down.
+const LAYERS = [["Shop", "Payroll"], ["Its image", "Its image"], ["Linux", "Linux"], ["Hypervisor"], ["The computer"]];
+const boxes = (pen, w, h, t, ink) => {
+  const ease = (n) => n * n * (3 - 2 * n), now = t % 9, k = ease(clamp((now - 3.6) / 0.7)) - ease(clamp((now - 8.3) / 0.7)), wide = Math.min(w - 28, 330), left = Math.round((w - wide) / 2), gap = 4, high = Math.min(38, (h - 24) / 5 - gap), top = Math.round((h - (high + gap) * (4 + k) + gap) / 2), thin = wide < 170, size = Math.round(Math.min(thin ? 12 : 15, high * 0.52)), pad = thin ? 6 : 11;
+  pen.textBaseline = "middle"; pen.font = `600 ${size}px ${ink.font}`; const y = [0, 1, 2, 3, 3 + k].map((row) => Math.round(top + row * (high + gap)));
+  const block = (x, at, long, tall, wall, words, right) => { pen.globalAlpha = 1; pen.fillStyle = ink.back; pen.fillRect(x, at, long, tall); pen.globalAlpha = 0.13; pen.fillStyle = ink.text; pen.fillRect(x, at, long, tall); pen.globalAlpha = wall; pen.fillStyle = ink.accent; pen.fillRect(x, at, long, tall); if (tall < size + 4 || pen.measureText(words).width + pad * 2 > long) return; pen.globalAlpha = 1; pen.fillStyle = wall > 0.5 ? ink.back : ink.text; pen.textAlign = right ? "right" : "left"; pen.fillText(words, right ? x + long - pad : x + pad, at + tall / 2 + 1); };
+  const half = (wide - gap) / 2, pair = (row, wall) => { block(left, y[row], half, high, wall, LAYERS[row][0]); block(left + half + gap, y[row], half, high, wall, LAYERS[row][1], true); };
+  pair(0, 0); pair(1, 0); if (k < 0.02) block(left, y[2], wide, high, 1, LAYERS[2][0]); else pair(2, 1 - k); if (k > 0.02) block(left, y[3], wide, high * k, k, LAYERS[3][0]); block(left, y[4], wide, high, 0, LAYERS[4][0]);
+  // Somebody in the shop goes down as far as the wall.
+  const start = now < 4.3 ? 0.5 : 4.6, going = clamp((now - start) / 0.9) * clamp(((now < 4.3 ? 3.6 : 8.3) - now) / 0.2), x = Math.round(left + half - Math.min(26, half * 0.22)), from = y[0] + high / 2, end = now < 4.3 ? y[2] - 3 : y[3] - 3, to = from + (end - from) * ease(clamp((now - start) / 0.9)); if (!going) return;
+  pen.globalAlpha = 1; pen.fillStyle = ink.text; pen.fillRect(x - 1.5, from, 3, to - from); pen.fillRect(x - 5, from - 5, 10, 10); if (to > end - 1) pen.fillRect(x - 9, end - 2, 18, 4);
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7] };
 
 /* ---------- in the page itself ---------- */
 

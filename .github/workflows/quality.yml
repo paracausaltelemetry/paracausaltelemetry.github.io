@@ -103,6 +103,10 @@ jobs:
         run: node scripts/build-signals.mjs --check
       - name: Invisible signals works out what it says
         run: node tests/signals/run.mjs
+      - name: VMs and containers page is current
+        run: node scripts/build-vms-and-containers.mjs --check
+      - name: VMs and containers agrees with itself
+        run: node tests/vms-and-containers/run.mjs
       - name: Writeup filters, summaries, attack paths and contents lists
         run: node tests/writeups/run.mjs
       - name: Link report tells dead links from busy sites
@@ -196,6 +200,7 @@ jobs:
           WINDOWS_BASE_URL=http://127.0.0.1:8765 python tests/browser/windows.py
           SIGNING_IN_BASE_URL=http://127.0.0.1:8765 python tests/browser/signing_in.py
           SIGNALS_BASE_URL=http://127.0.0.1:8765 python tests/browser/signals.py
+          VMS_AND_CONTAINERS_BASE_URL=http://127.0.0.1:8765 python tests/browser/vms_and_containers.py
           FIELD_GUIDES_BASE_URL=http://127.0.0.1:8765 python tests/browser/field_guides.py
           WRITEUPS_BASE_URL=http://127.0.0.1:8765 python tests/browser/writeups.py
           OBSERVER_BASE_URL=http://127.0.0.1:8765 python tests/browser/observer.py
@@ -206,7 +211,7 @@ jobs:
           server=$!
           trap 'kill $server' EXIT
           export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
-          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /writeups/htb/htb-reactor/ /observer/ "/observer/?id=attack-kerberoasting" "/observer/?id=service-ssh" "/observer/?id=artefact-etc-shadow" /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /bitboard/ "/bitboard/#time=757382400" "/bitboard/#mode" "/packets/#follow-https-vpn" "/packets/#read-syn" "/packets/#fit" "/certificates/#check-late" "/certificates/#sign" "/certificates/#get" "/certificates/#read" /quantum/ "/quantum/#two" "/quantum/#share-listened" "/quantum/#break" "/quantum/#change" /linux/ "/linux/#running-signin" "/linux/#files/etc/shadow" "/linux/#logs" "/linux/#tools" /windows/ "/windows/#running-bad" "/windows/#files/C:/Windows/System32/config/SAM" "/windows/#logs" "/windows/#tools" /signing-in/ "/signing-in/#follow-code-middle" "/signing-in/#stops" "/signing-in/#after-change" "/signing-in/#read-id" /signals/ "/signals/#dial-gps" "/signals/#carry" "/signals/#gps-faked" "/signals/#read-place" /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/ /field-guides/ics/; do
+          for url in / /writeups/ /writeups/thm/blue/thm-juicydetails/ /writeups/htb/htb-reactor/ /observer/ "/observer/?id=attack-kerberoasting" "/observer/?id=service-ssh" "/observer/?id=artefact-etc-shadow" /watchfloor/ /watchfloor/wall/ /outbreaks/ /space-desk/ /internet-weather/ /bitboard/ "/bitboard/#time=757382400" "/bitboard/#mode" "/packets/#follow-https-vpn" "/packets/#read-syn" "/packets/#fit" "/certificates/#check-late" "/certificates/#sign" "/certificates/#get" "/certificates/#read" /quantum/ "/quantum/#two" "/quantum/#share-listened" "/quantum/#break" "/quantum/#change" /linux/ "/linux/#running-signin" "/linux/#files/etc/shadow" "/linux/#logs" "/linux/#tools" /windows/ "/windows/#running-bad" "/windows/#files/C:/Windows/System32/config/SAM" "/windows/#logs" "/windows/#tools" /signing-in/ "/signing-in/#follow-code-middle" "/signing-in/#stops" "/signing-in/#after-change" "/signing-in/#read-id" /signals/ "/signals/#dial-gps" "/signals/#carry" "/signals/#gps-faked" "/signals/#read-place" /vms-and-containers/ "/vms-and-containers/#vm-reach" "/vms-and-containers/#container-privileged" "/vms-and-containers/#image-written" "/vms-and-containers/#out-container-kernel" /breakpoint/bingo/ /threat-actors/bauxite/ /field-guides/google-secops/ /field-guides/ics/; do
             npx --yes pa11y "http://127.0.0.1:8765$url"
           done
 
