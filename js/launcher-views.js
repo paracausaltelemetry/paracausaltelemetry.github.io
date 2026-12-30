@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob10";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob11";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -219,7 +219,18 @@ const windows = (pen, w, h, t, ink) => {
   });
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4] };
+// Signing in: a password, then a code, then the cookie that is all anybody needs from there on.
+const typed = (pen, x, y, wide, high, ink) => { pen.globalAlpha = 0.45; pen.strokeStyle = ink.text; pen.lineWidth = 1; pen.strokeRect(Math.round(x) + 0.5, Math.round(y) + 0.5, Math.round(wide) - 1, Math.round(high) - 1); pen.globalAlpha = 1; };
+const signin = (pen, w, h, t, ink) => {
+  const now = t % 8, high = Math.min(34, (h - 40) / 3), wide = Math.min(w - 28, 232), left = Math.round((w - wide) / 2), gap = Math.min(12, high * 0.36), top = Math.round((h - high * 3 - gap * 2) / 2), thin = wide < 140, apart = thin ? 2 : 5, box = (wide - 5 * apart) / 6; const y = (row) => Math.round(top + row * (high + gap)); pen.textBaseline = "middle";
+  const dots = Math.floor(clamp((now - 0.3) / 1.3) * 11), keys = Math.floor(clamp((now - 2) / 1.3) * 6), full = clamp((now - 3.7) / 0.35), going = clamp((8 - now) / 0.3);
+  typed(pen, left, y(0), wide, high, ink); typed(pen, left, y(2), wide, high, ink); for (let i = 0; i < 6; i++) typed(pen, left + i * (box + apart), y(1), box, high, ink);
+  pen.globalAlpha = going; pen.fillStyle = ink.text; const each = Math.min(17, (wide - 8) / 11); for (let i = 0; i < dots; i++) { pen.beginPath(); pen.arc(left + (thin ? 4 + each / 2 : 16) + i * each, y(0) + high / 2, Math.min(4, each * 0.27), 0, 7); pen.fill(); }
+  pen.textAlign = "center"; pen.font = `600 ${Math.round(Math.min(high * 0.56, box * 1.05))}px ${ink.font}`; const code = ["492817", "305164", "718032"][Math.floor(t / 8) % 3]; for (let i = 0; i < keys; i++) pen.fillText(code[i], left + i * (box + apart) + box / 2, y(1) + high / 2 + 1);
+  pen.globalAlpha = going; pen.fillStyle = ink.accent; pen.fillRect(left, y(2), Math.round(wide * full), Math.round(high)); if (full === 1) { pen.fillStyle = ink.back; pen.font = `600 ${Math.round(Math.min(high * 0.48, wide * 0.16))}px ${ink.font}`; pen.fillText(thin ? "Cookie" : "Your cookie", left + wide / 2, y(2) + high / 2 + 1); } pen.textAlign = "left";
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5] };
 
 /* ---------- in the page itself ---------- */
 

@@ -1,13 +1,13 @@
 // Outbreaks (/outbreaks/): one screen, one exhibit at a time. The stories are
 // in the page already; this shows one of them, runs its exhibit on the screen
 // and remembers which outbreaks the visitor has stopped.
-import { initCommandPalette } from "../js/command-palette.js?v=search16";
+import { initCommandPalette } from "../js/command-palette.js?v=search17";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
-import { Screen } from "./pixels.js?v=ob10";
-import { readStopped } from "./model.js?v=ob10";
-import { EXHIBITS } from "./exhibits.js?v=ob10";
+import { Screen } from "./pixels.js?v=ob11";
+import { readStopped } from "./model.js?v=ob11";
+import { EXHIBITS } from "./exhibits.js?v=ob11";
 
 const STORE = "outbreaks:v1";
 const $ = (id) => document.getElementById(id);
@@ -156,7 +156,7 @@ const open = (id, { focus = false } = {}) => {
 /* ---------- Cascade on the page itself ---------- */
 async function onThisPage() {
   if (putBack) return;
-  const { letLoose } = await import("./page-fall.js?v=ob10");
+  const { letLoose } = await import("./page-fall.js?v=ob11");
   const button = make("button", { type: "button", className: "action primary ob-putback" }, "Put the letters back");
   const from = document.activeElement;
   const restore = (how) => { if (putBack) { putBack(how); putBack = null; } };

@@ -128,7 +128,8 @@ export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
                 { id: "certificates", name: "Certificates", href: "/certificates/", note: "See how a browser knows who it is talking to. Break the chain and watch it refuse, sign something, or read a certificate of your own.", verb: "Check one", more: ["/certificates/#read-own", "Paste a certificate"] },
                 { id: "quantum", name: "Quantum", href: "/quantum/", note: "Turn a qubit, link two, and break a small RSA key. Then see what a large machine would change, and by when.", verb: "Turn one", more: ["/quantum/#change", "What changes"] },
                 { id: "linux", name: "Inside Linux", href: "/linux/", note: "Sign in to a small server, run something, and watch what starts, what it may open and what gets written down.", verb: "Open it up", more: ["/linux/#logs", "Follow a log"] },
-                { id: "windows", name: "Inside Windows", href: "/windows/", note: "Start up an office computer, open something you should not have, and see who may open what and which parts the logs miss.", verb: "Open it up", more: ["/windows/#logs", "Follow a record"] }
+                { id: "windows", name: "Inside Windows", href: "/windows/", note: "Start up an office computer, open something you should not have, and see who may open what and which parts the logs miss.", verb: "Open it up", more: ["/windows/#logs", "Follow a record"] },
+                { id: "signing-in", name: "Signing in", href: "/signing-in/", note: "Sign in with a password, a code, a passkey or Kerberos, then put a thief in the middle. See what they get, and how long it goes on working.", verb: "Follow one", more: ["/signing-in/#read-own", "Paste a token"] }
               ].map(tool).join("\n              ")}
             </ul>
           </div>`;

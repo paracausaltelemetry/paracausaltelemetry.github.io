@@ -20,13 +20,14 @@ export const commandItems = [
   { label: "Quantum", detail: "What a qubit is, how two are linked, and what a large quantum computer would break", href: "/quantum/", terms: ["quantum", "qubit", "quantum computing", "quantum computer"] },
   { label: "Inside Linux", detail: "One small server, opened up: what runs, who may open what, and what gets written down", href: "/linux/", terms: ["inside linux", "linux", "linux internals"] },
   { label: "Inside Windows", detail: "One office computer, opened up: what runs, who may open what, and what the logs keep", href: "/windows/", terms: ["inside windows", "windows", "windows internals"] },
+  { label: "Signing in", detail: "Passwords, codes, passkeys, Kerberos and tokens: what is sent, what a thief gets, and how long it goes on working", href: "/signing-in/", terms: ["signing in", "sign in", "login", "log in", "logon", "authentication"] },
   { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
   { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" }
 ];
 
 // writeups and talk slides carry "words": the distinctive words of their
 // text, so a search for a tool or technique finds the page that uses it
-const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json", "/internet-weather/index.json", "/bitboard/index.json", "/packets/index.json", "/certificates/index.json", "/quantum/index.json", "/linux/index.json", "/windows/index.json"];
+const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json", "/internet-weather/index.json", "/bitboard/index.json", "/packets/index.json", "/certificates/index.json", "/quantum/index.json", "/linux/index.json", "/windows/index.json", "/signing-in/index.json"];
 const LIMIT = 9;
 const PER_SECTION = 4;
 

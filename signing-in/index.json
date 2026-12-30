@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "label": "Signing in",
+      "type": "Signing in",
+      "detail": "Passwords, codes, passkeys, Kerberos and tokens, and what a thief gets from each",
+      "href": "/signing-in/",
+      "terms": [
+        "signing in",
+        "sign in",
+        "log in",
+        "login",
+        "logon",
+        "authentication",
+        "how authentication works",
+        "session",
+        "identity"
+      ]
+    },
+    {
+      "label": "How a password is checked",
+      "type": "Signing in",
+      "detail": "What is sent, what the site keeps, and the cookie that follows",
+      "href": "/signing-in/#follow-password",
+      "terms": [
+        "password",
+        "password hash",
+        "salt",
+        "pbkdf2",
+        "session cookie"
+      ]
+    },
+    {
+      "label": "How authenticator codes work",
+      "type": "Signing in",
+      "detail": "Six digits from a secret and a clock, and how a fake page still gets past them",
+      "href": "/signing-in/#follow-code",
+      "terms": [
+        "totp",
+        "one-time password",
+        "otp",
+        "authenticator app",
+        "mfa",
+        "2fa",
+        "two-factor",
+        "multi-factor authentication",
+        "six digit code"
+      ]
+    },
+    {
+      "label": "How a passkey works",
+      "type": "Signing in",
+      "detail": "A key that only works on the right web site",
+      "href": "/signing-in/#follow-passkey",
+      "terms": [
+        "passkey",
+        "passkeys",
+        "webauthn",
+        "fido2",
+        "fido",
+        "security key",
+        "yubikey",
+        "passwordless",
+        "phishing resistant"
+      ]
+    },
+    {
+      "label": "A live fake page (AiTM)",
+      "type": "Signing in",
+      "detail": "What a thief gets when a fake site passes everything on",
+      "href": "/signing-in/#follow-code-middle",
+      "terms": [
+        "aitm",
+        "adversary in the middle",
+        "evilginx",
+        "phishing proxy",
+        "reverse proxy phishing",
+        "cookie theft",
+        "mfa bypass",
+        "session hijacking"
+      ]
+    },
+    {
+      "label": "Signing in with another account",
+      "type": "Signing in",
+      "detail": "OAuth, OpenID Connect and PKCE, message by message",
+      "href": "/signing-in/#follow-other",
+      "terms": [
+        "oauth",
+        "oauth 2.0",
+        "openid connect",
+        "oidc",
+        "sso",
+        "single sign-on",
+        "pkce",
+        "authorization code",
+        "sign in with google",
+        "sign in with microsoft"
+      ]
+    },
+    {
+      "label": "How Kerberos works",
+      "type": "Signing in",
+      "detail": "Two tickets, and why the password goes nowhere",
+      "href": "/signing-in/#follow-windows",
+      "terms": [
+        "kerberos",
+        "tgt",
+        "ticket granting ticket",
+        "service ticket",
+        "kdc",
+        "krbtgt",
+        "domain controller",
+        "active directory authentication"
+      ]
+    },
+    {
+      "label": "How NTLM works",
+      "type": "Signing in",
+      "detail": "A question and an answer, and why it can be passed on",
+      "href": "/signing-in/#follow-ntlm",
+      "terms": [
+        "ntlm",
+        "ntlmv2",
+        "nt hash",
+        "challenge response",
+        "net-ntlm"
+      ]
+    },
+    {
+      "label": "NTLM relay, step by step",
+      "type": "Signing in",
+      "detail": "How a thief signs in with an answer that they passed on",
+      "href": "/signing-in/#follow-ntlm-middle",
+      "terms": [
+        "ntlm relay",
+        "relay attack",
+        "smb signing"
+      ]
+    },
+    {
+      "label": "Which MFA stops which attack",
+      "type": "Signing in",
+      "detail": "Six ways to sign in against eight attacks",
+      "href": "/signing-in/#stops",
+      "terms": [
+        "compare mfa",
+        "best mfa",
+        "sms code",
+        "sim swap",
+        "push notification",
+        "number matching",
+        "mfa fatigue",
+        "prompt bombing",
+        "help desk social engineering"
+      ]
+    },
+    {
+      "label": "After a stolen password or token",
+      "type": "Signing in",
+      "detail": "What still works after a reset, and for how long",
+      "href": "/signing-in/#after",
+      "terms": [
+        "stolen token",
+        "token theft",
+        "revoke sessions",
+        "reset password",
+        "refresh token lifetime",
+        "access token lifetime",
+        "continuous access evaluation",
+        "cae",
+        "krbtgt reset",
+        "golden ticket",
+        "account compromise",
+        "incident response"
+      ]
+    },
+    {
+      "label": "JWT decoder",
+      "type": "Signing in",
+      "detail": "Paste a token and see what every part of it means",
+      "href": "/signing-in/#read-own",
+      "terms": [
+        "jwt",
+        "jwt decoder",
+        "decode jwt",
+        "json web token",
+        "id token",
+        "access token",
+        "bearer token",
+        "claims",
+        "alg none"
+      ]
+    },
+    {
+      "label": "Cookie reader",
+      "type": "Signing in",
+      "detail": "Paste a Set-Cookie line and see what it allows",
+      "href": "/signing-in/#read-cookie",
+      "terms": [
+        "set-cookie",
+        "cookie flags",
+        "httponly",
+        "samesite",
+        "secure cookie",
+        "__host-",
+        "cookie attributes"
+      ]
+    }
+  ]
+}

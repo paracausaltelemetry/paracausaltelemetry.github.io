@@ -79,6 +79,12 @@ ROUTES = (
     "/windows/#files/HKLM/SAM/SAM",
     "/windows/#logs-usb",
     "/windows/#tools",
+    # Signing in: the most columns, the longest journey, the grid, every switch on, and a long token.
+    "/signing-in/#follow-code-middle",
+    "/signing-in/#follow-other",
+    "/signing-in/#stops",
+    "/signing-in/#after-nopass-listen-change-disable",
+    "/signing-in/#read-id",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

@@ -1,8 +1,8 @@
 // Certificates (/certificates/): signing, with real RSA keys. RSA is used here because
 // opening the signature gives back the hash that was signed, so there is something to
 // see. The sums are RFC 8017's. No page and no network, so the tests share it.
-import { hex, letters } from "./der.js?v=ct3";
-import { sha256 } from "./make.js?v=ct3";
+import { hex, letters } from "./der.js?v=ct4";
+import { sha256 } from "./make.js?v=ct4";
 
 const HOW = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
 const whole = (text) => BigInt(`0x${hex(Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))}`);
