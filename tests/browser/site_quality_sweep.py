@@ -85,6 +85,12 @@ ROUTES = (
     "/signing-in/#stops",
     "/signing-in/#after-nopass-listen-change-disable",
     "/signing-in/#read-id",
+    "/signals/",
+    "/signals/#dial-gps",
+    "/signals/#carry",
+    "/signals/#gps-jammed",
+    "/signals/#gps-faked",
+    "/signals/#read-place",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

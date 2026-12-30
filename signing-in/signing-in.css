@@ -255,7 +255,7 @@
   .si-grid thead span { max-height: none; padding: 0; text-align: center; white-space: normal; writing-mode: horizontal-tb; transform: none; }
   .si-grid button { height: 42px; }
   /* The marks stand over the bars, so both start and end at the same places. */
-  .si-chart { --si-name: 13.5rem; --si-says: 7.4rem; }
+  .si-chart { --si-name: 13.5rem; --si-says: 8.4rem; }
   .si-marks { position: relative; height: 1.7rem; margin: 0 calc(var(--si-says) + 0.9rem) 0 calc(var(--si-name) + 0.9rem); color: var(--muted); font-size: 0.9rem; }
   .si-marks span { position: absolute; bottom: 0.3rem; left: calc(100% * var(--at)); white-space: nowrap; transform: translateX(-50%); }
   .si-rows { position: relative; }
@@ -277,7 +277,7 @@
   .si-things button { text-align: center; }
   .si-wall { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 2rem; }
   .si-acts { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 2.4rem; }
-  .si-chart { --si-name: 15.5rem; --si-says: 8.6rem; }
+  .si-chart { --si-name: 15.5rem; --si-says: 8.8rem; }
   .si-two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.4rem; }
 }
 @media (min-width: 40rem) and (max-width: 79.99rem) { .si-grid thead td { width: 8.2rem; } .si-grid th { font-size: 0.88rem; } }

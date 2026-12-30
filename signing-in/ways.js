@@ -2,7 +2,7 @@
 // also with somebody in the middle. A step says who sends what to whom, and what everybody
 // holds after it. Whether the thief gets in is worked out from what they hold, never
 // written in. No page and no network, so the tests share it.
-import { FAKE, IDP, MAIL, NOTES, PASSWORD, SITE, WHO, accepts, answer, hashed, hex, mayUse, stepAt, tokenHolds } from "./make.js?v=si1";
+import { FAKE, IDP, MAIL, NOTES, PASSWORD, SITE, WHO, accepts, answer, hashed, hex, mayUse, stepAt, tokenHolds } from "./make.js?v=si2";
 
 export const PARTIES = { phone: "Phone", you: "You", thief: "Fake site", site: "Web site", notes: "Notes", idp: "Example ID", server: "File server", dc: "Domain controller" };
 export const WAYS = { password: "A password", code: "Password and code", push: "Password and phone", passkey: "A passkey", other: "Another account", windows: "Windows (Kerberos)", ntlm: "Windows (NTLM)" };

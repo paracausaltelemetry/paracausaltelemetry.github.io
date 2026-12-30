@@ -129,7 +129,8 @@ export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
                 { id: "quantum", name: "Quantum", href: "/quantum/", note: "Turn a qubit, link two, and break a small RSA key. Then see what a large machine would change, and by when.", verb: "Turn one", more: ["/quantum/#change", "What changes"] },
                 { id: "linux", name: "Inside Linux", href: "/linux/", note: "Sign in to a small server, run something, and watch what starts, what it may open and what gets written down.", verb: "Open it up", more: ["/linux/#logs", "Follow a log"] },
                 { id: "windows", name: "Inside Windows", href: "/windows/", note: "Start up an office computer, open something you should not have, and see who may open what and which parts the logs miss.", verb: "Open it up", more: ["/windows/#logs", "Follow a record"] },
-                { id: "signing-in", name: "Signing in", href: "/signing-in/", note: "Sign in with a password, a code, a passkey or Kerberos, then put a thief in the middle. See what they get, and how long it goes on working.", verb: "Follow one", more: ["/signing-in/#read-own", "Paste a token"] }
+                { id: "signing-in", name: "Signing in", href: "/signing-in/", note: "Sign in with a password, a code, a passkey or Kerberos, then put a thief in the middle. See what they get, and how long it goes on working.", verb: "Follow one", more: ["/signing-in/#read-own", "Paste a token"] },
+                { id: "signals", name: "Invisible signals", href: "/signals/", note: "Turn a dial from a door badge to a satellite, and see what each signal gives away. Then jam GPS, or lead it into a river.", verb: "Turn the dial", more: ["/signals/#read-own", "Paste an aircraft's message"] }
               ].map(tool).join("\n              ")}
             </ul>
           </div>`;

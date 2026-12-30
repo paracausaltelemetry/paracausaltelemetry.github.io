@@ -238,6 +238,7 @@ OVERLAPS = """() => {
 def sizes(browser: Browser, widths: tuple) -> None:
     for width in widths:
         page = open_page(browser, "/signing-in/", {"width": width, "height": 800})
+        page.add_style_tag(content=".si-main { letter-spacing: 0.012em; }")  # Text is a little wider on Linux than on Windows.
         for way in WAYS:
             button(page, "ways", way).click()
             for _ in range(2):

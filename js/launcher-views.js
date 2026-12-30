@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob11";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob12";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -230,7 +230,23 @@ const signin = (pen, w, h, t, ink) => {
   pen.globalAlpha = going; pen.fillStyle = ink.accent; pen.fillRect(left, y(2), Math.round(wide * full), Math.round(high)); if (full === 1) { pen.fillStyle = ink.back; pen.font = `600 ${Math.round(Math.min(high * 0.48, wide * 0.16))}px ${ink.font}`; pen.fillText(thin ? "Cookie" : "Your cookie", left + wide / 2, y(2) + high / 2 + 1); } pen.textAlign = "left";
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5] };
+// Invisible signals: a radio dial going from stop to stop, with the air falling past the needle.
+const AIR = [["Ships", 162e6], ["Car keys", 433.92e6], ["Aircraft", 1090e6], ["Bluetooth", 2440e6], ["Wi-Fi", 5500e6]];
+const chance = (a, b, c) => { let n = Math.imul(a + 37, 374761393) ^ Math.imul(b + 11, 668265263) ^ Math.imul(c + 5, 1274126177); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+// What each stop looks like: x is how many squares from its middle, row which line of the air it is.
+const SOUND = [
+  (x, row) => Math.abs(Math.abs(x) - 6) < 2 && chance(row >> 1, x < 0 ? 1 : 2, 90) < 0.3, (x, row) => Math.abs(x) < 2 && row % 19 < 5 && row % 2 === 0, (x, row) => Math.abs(x) < 5 && chance(row, 3, 91) < 0.42,
+  (x, row) => Math.abs(x - Math.floor(chance(row, 4, 92) * 27) + 13) < 2, (x, row) => Math.abs(x) < 12 && chance(Math.floor(row / 4), 5, 93) < 0.62 && row % 4 !== 3
+];
+const signals = (pen, w, h, t, ink) => {
+  const cell = 4, wide = Math.ceil(w / cell), step = Math.round(clamp(w / 9, 34, 62)), top = Math.round(Math.min(46, h * 0.34)), tall = Math.ceil((h - top) / cell), last = AIR.length - 1;
+  const turn = (t / 3) % (last * 2), at = turn > last ? last * 2 - turn : turn, back = turn > last, whole = Math.floor(at), slid = clamp(((at - whole) - (back ? 0 : 0.6)) / 0.4), place = whole + slid * slid * (3 - 2 * slid), near = Math.round(place), fall = Math.floor(t * 9);
+  pen.fillStyle = ink.text; pen.globalAlpha = 0.85; for (let y = 0; y < tall; y++) for (let x = 0; x < wide; x++) { const along = Math.round((x - wide / 2) + place * step), one = clamp(Math.round(along / step), 0, last), row = fall - y + 400; if (chance(along, row, 7) < (SOUND[one](along - one * step, row) ? 0.86 : 0.055)) pen.fillRect(x * cell, top + y * cell, cell - 1, cell - 1); }
+  const hz = AIR[Math.floor(place)][1] * (AIR[Math.min(last, Math.floor(place) + 1)][1] / AIR[Math.floor(place)][1]) ** (place % 1), x = Math.round(w / 2); pen.globalAlpha = 1; pen.fillStyle = ink.accent; pen.fillRect(x - 1, top - 4, 2, h - top + 4); pen.beginPath(); pen.moveTo(x - 7, top - 5); pen.lineTo(x + 7, top - 5); pen.lineTo(x, top + 4); pen.fill();
+  pen.textBaseline = "middle"; pen.fillStyle = ink.text; pen.font = `600 ${Math.round(Math.min(26, w / 7, top * 0.62))}px ${ink.font}`; pen.fillText(hz < 1e9 ? `${(hz / 1e6).toFixed(1)} MHz` : `${(hz / 1e9).toFixed(2)} GHz`, 14, top / 2); if (w > 300) { pen.textAlign = "right"; pen.fillStyle = ink.muted; pen.font = `500 16px ${ink.font}`; pen.fillText(AIR[near][0], w - 14, top / 2); pen.textAlign = "left"; }
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2] };
 
 /* ---------- in the page itself ---------- */
 
