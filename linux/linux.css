@@ -52,7 +52,7 @@
 
 /* ---------- what is said about one thing ---------- */
 .lx-about-one h3 { font-size: 1.25rem; }
-.lx-about-one h3 code { font-size: 1.1rem; }
+.lx .lx-about-one h3 code { font: 600 1.1rem/1.35 var(--font-mono); font-variant-ligatures: none; overflow-wrap: anywhere; }
 .lx-about-one > p { max-width: 66ch; margin-top: 0.6rem; line-height: 1.55; text-wrap: pretty; }
 .lx-about-one > .lx-kind { margin-top: 0; color: var(--muted); }
 .lx-facts { margin: 0.8rem 0 0; border-top: 1px solid var(--line); }
@@ -217,6 +217,7 @@
 .lx-from .is-memory::before { display: inline-block; width: 11px; height: 11px; margin-right: 0.5rem; border: 1.5px solid var(--text); background: var(--lx-fine); content: ""; }
 
 @media (max-width: 39.99rem) {
+  .lx-tries button { max-width: none; }
   .lx-tabs a { flex-basis: auto; padding: 0 0.3rem; }
   .lx-guides i { width: 18px; }
   .lx-guides :is(.is-branch, .is-past)::before { width: 9px; }

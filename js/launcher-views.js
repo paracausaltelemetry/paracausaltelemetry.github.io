@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob9";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob10";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -208,7 +208,18 @@ const linux = (pen, w, h, t, ink) => {
   TREE.forEach(([name, level], i) => { pen.globalAlpha = here[i]; pen.fillStyle = lit.has(i) ? ink.accent : ink.text; pen.fillRect(x(level), y(i) - dot / 2, dot, dot); pen.fillStyle = ink.text; if (!thin || level < 2) pen.fillText(name, x(level) + dot + 8, y(i) + 1); });
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4] };
+// Inside Windows: the same things, asked for by four people in turn. A full square is a yes.
+const ASKING = [["r.lopez", "r.lopez"], ["a colleague", "m.chen"], ["an administrator", "admin"], ["SYSTEM", "SYSTEM"]], BRIEF = ["Apps", "Shared", "r.lopez", "SAM", "HKLM"], KEPT = [["Program Files", "R", "R", "RW", "RW"], ["ProgramData", "RW", "RW", "RW", "RW"], ["Users\\r.lopez", "RW", "", "RW", "RW"], ["config\\SAM", "", "", "RW", "RW"], ["HKLM\\SAM\\SAM", "", "", "", "RW"]];
+const windows = (pen, w, h, t, ink) => {
+  const thin = w < 170, HOLD = 2.4, turn = Math.floor(t / HOLD), who = turn % ASKING.length, before = (turn + ASKING.length - 1) % ASKING.length, into = t - turn * HOLD; const high = Math.min(27, (h - 16) / (KEPT.length + 1.4)), size = Math.min(thin ? 12 : 14, high - 6), box = Math.round(high * 0.62), wide = Math.min(w - 24, 300), left = Math.round((w - wide) / 2), top = Math.round((h - high * (KEPT.length + 1.4)) / 2);
+  pen.textBaseline = "middle"; pen.font = `600 ${size + 1}px ${ink.font}`; pen.globalAlpha = 1; pen.fillStyle = ink.accent; pen.fillRect(left, top + high / 2 - 5, 10, 10); pen.fillStyle = ink.text; pen.fillText(ASKING[who][thin ? 1 : 0], left + 18, top + high / 2 + 1); pen.font = `500 ${size}px ${ink.font}`;
+  KEPT.forEach(([name, ...may], i) => {
+    const y = top + high * (i + 1.4), k = turn ? clamp((into - 0.15 - i * 0.12) / 0.2) : 1; pen.globalAlpha = 0.22; pen.fillStyle = ink.text; pen.fillRect(left, Math.round(y), wide, 1); pen.globalAlpha = 1; pen.fillText(thin ? BRIEF[i] : name, left, y + high / 2 + 1);
+    ["R", "W"].forEach((letter, j) => { const x = left + wide - (2 - j) * (box + 4) + 4, yy = Math.round(y + (high - box) / 2); const old = may[before].includes(letter) ? 1 : 0, now = may[who].includes(letter) ? 1 : 0, full = old + (now - old) * k; pen.globalAlpha = 0.4; pen.strokeStyle = ink.text; pen.lineWidth = 1; pen.strokeRect(x + 0.5, yy + 0.5, box - 1, box - 1); pen.globalAlpha = full; pen.fillStyle = ink.text; pen.fillRect(x, yy, box, box); if (full < 0.5) return; pen.globalAlpha = 1; pen.fillStyle = ink.back; pen.textAlign = "center"; pen.font = `600 ${box - 5}px ${ink.font}`; pen.fillText(letter, x + box / 2, yy + box / 2 + 1); pen.textAlign = "left"; pen.font = `500 ${size}px ${ink.font}`; });
+  });
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4] };
 
 /* ---------- in the page itself ---------- */
 

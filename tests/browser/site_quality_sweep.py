@@ -74,6 +74,11 @@ ROUTES = (
     "/linux/#files/etc/shadow",
     "/linux/#logs-sudo",
     "/linux/#tools-ps",
+    # Inside Windows: a bad attachment, the longest path, a log with every place showing, and the widest table.
+    "/windows/#running-bad",
+    "/windows/#files/HKLM/SAM/SAM",
+    "/windows/#logs-usb",
+    "/windows/#tools",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

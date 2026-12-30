@@ -1,6 +1,6 @@
 // Certificates (/certificates/): takes any certificate or request apart, field by
 // field, and says what each part is for. No page and no network, so the tests share it.
-import { Misread, body, flagsOf, hex, isOwn, number, oidOf, parse, pem, textOf, timeOf, unbase, want, whole } from "./der.js?v=ct2";
+import { Misread, body, flagsOf, hex, isOwn, number, oidOf, parse, pem, textOf, timeOf, unbase, want, whole } from "./der.js?v=ct3";
 
 export const DAY = 864e5;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

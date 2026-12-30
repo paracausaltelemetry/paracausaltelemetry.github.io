@@ -1,0 +1,76 @@
+/* Inside Windows (/windows/): what is different from Inside Linux, whose styles
+   (/linux/linux.css) this page loads first. Solid means Windows itself, half full means an
+   administrator's rights, and hollow means anything less. */
+.lx-dot.is-admin, .lx-key .is-admin::before { background: linear-gradient(0deg, var(--text) 50%, transparent 50%); }
+.is-on > .lx-dot.is-admin { background: linear-gradient(0deg, var(--lx-hot) 50%, transparent 50%); }
+.lx-guides .is-lost::before { position: absolute; top: 50%; left: 5px; width: 13px; margin-top: -2px; border-bottom: 2px dotted var(--muted); content: ""; }
+.lx-key .is-lost::before { width: 14px; height: 0; margin-bottom: 4px; border: 0; border-bottom: 2px dotted var(--muted); }
+.lx-name { overflow: hidden; flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; }
+.lx-name:has(+ .wn-inside) { flex-shrink: 0; }
+.wn-inside { overflow: hidden; flex: 0 1 auto; min-width: 0; margin-left: 0.6rem; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- the list that says who may do what ---------- */
+.lx-facts dd { overflow-wrap: anywhere; }
+.wn-top { padding: 0.45rem 0.7rem 0.3rem; font: 700 1.06rem/1.25 var(--font-mono); }
+.wn-list { margin-top: 0.9rem !important; border-top: 1px solid var(--line-strong); }
+.wn-list li { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 1.15fr); gap: 0 0.8rem; padding: 0.42rem 0.6rem; border-bottom: 1px solid var(--line-strong); color: var(--muted); line-height: 1.35; }
+.wn-list b { font-weight: 500; }
+.wn-list small { grid-column: 2; font-size: 0.93rem; }
+.wn-list .is-on { background: var(--lx-hot-soft); box-shadow: inset 3px 0 0 var(--lx-hot); color: var(--text); }
+.wn-list .is-aside { background: var(--lx-hatch); }
+.lx-ask .wn-people button { font: inherit; }
+
+/* ---------- the registry, and its files ---------- */
+.lx-lab.wn-lab { display: block; padding-left: 18px; }
+.wn-hives { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5px clamp(1.6rem, 5vw, 3.6rem); }
+.wn-hives > * { position: relative; display: grid; align-content: center; grid-row: var(--row); min-height: 36px; padding: 0.32rem 0.55rem; border: 1px solid var(--line-strong); background: var(--bg); line-height: 1.3; }
+.wn-key { grid-column: 1; }
+.wn-file { grid-column: 2; }
+.wn-hives b { overflow-wrap: anywhere; font: 600 0.92rem/1.35 var(--font-mono); }
+.wn-hives span { display: block; color: var(--muted); font-size: 0.92rem; }
+.wn-hives .is-memory { background: var(--lx-hatch); }
+.wn-hives .is-empty { border-style: dashed; background: none; color: var(--muted); }
+.wn-sign { margin-top: 0.5rem; }
+.lx-lab .is-shortcut { stroke: var(--text); stroke-dasharray: 2 4; }
+.wn-heads { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.6rem, 5vw, 3.6rem); margin-bottom: 0.4rem; padding-left: 18px !important; color: var(--muted); }
+
+/* ---------- what is written down ---------- */
+.lx-carry.is-policy { margin-left: 16px; }
+.lx-carry.is-eventlog { margin-left: 32px; }
+.wn-flow .lx-places { grid-template-columns: minmax(0, 1fr); margin-left: 52px !important; }
+.wn-flow .lx-places span { min-width: 0; overflow-wrap: anywhere; }
+.wn-flow .is-text button { border-style: dashed; }
+.lx-flow path.is-stopped { stroke-dasharray: 5 5; }
+.lx-lower [data-part="missed"]:empty { display: none; }
+.wn-record p { display: flex; flex-wrap: wrap; gap: 0 0.7rem; max-width: none; margin: 0; line-height: 1.45; }
+.wn-record time { color: var(--muted); font: 400 0.92rem/1.6 var(--font-mono); }
+.wn-record p span { flex: 1 1 14rem; }
+.wn-record dl { margin: 0.25rem 0 0.2rem; font: 400 0.9rem/1.5 var(--font-mono); font-variant-ligatures: none; }
+.wn-record dl > div { display: grid; grid-template-columns: 11.6rem minmax(0, 1fr); gap: 0.8rem; }
+.wn-record dt { color: var(--muted); }
+.wn-record dd { margin: 0; overflow-wrap: anywhere; }
+.wn-admin { margin-top: 0.5rem !important; color: var(--muted); }
+
+@media (max-width: 39.99rem) {
+  .lx-guides .is-lost::before { width: 9px; }
+  .wn-record dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wn-record dl > div + div { margin-top: 0.2rem; }
+  .wn-hives b { font-size: 0.86rem; }
+}
+@media (max-width: 26rem) {
+  .lx-tree .wn-inside ~ .lx-user, .lx-name:has(+ .wn-inside) .wn-ext { display: none; }
+  .wn-inside { margin-left: 0.4rem; }
+}
+@media (max-width: 23rem) {
+  .lx-guides .is-lost::before { left: 4px; width: 7px; }
+  .lx-facts > div { grid-template-columns: 5.6rem minmax(0, 1fr); }
+  .wn-list li { grid-template-columns: minmax(0, 1fr); }
+  .wn-list small { grid-column: 1; }
+}
+@media (min-width: 60rem) {
+  .wn-tries { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wn-tries button { max-width: none; }
+  .lx-carry.is-policy { grid-area: 1 / 2 / 3 / 3; align-self: start; }
+  .lx-carry.is-eventlog { grid-area: 1 / 3 / var(--logs) / 4; }
+  .wn-flow .lx-places li.is-text { margin-top: 0; }
+}

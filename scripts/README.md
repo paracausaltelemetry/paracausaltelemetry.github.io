@@ -23,6 +23,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-certificates.mjs`: Certificates, how a browser knows who it is talking to (then run `node tests/certificates/run.mjs`)
 - `build-quantum.mjs`: Quantum, the basics and what they break (then run `node tests/quantum/run.mjs`)
 - `build-linux.mjs`: Inside Linux, one small server opened up (then run `node tests/linux/run.mjs`)
+- `build-windows.mjs`: Inside Windows, one office computer opened up (then run `node tests/windows/run.mjs`)
 - `build-space-desk.mjs`: Space desk, the live satellites (then run `node tests/space-desk/run.mjs`)
 - `build-internet-weather.mjs`: Internet weather, the live map (then run `node tests/internet-weather/run.mjs`)
 - `build-watchfloor.mjs`: which pages mention each CVE, for Watchfloor (after changing a writeup, guide or dossier)
