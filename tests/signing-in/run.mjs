@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BEFORE, DAY, MARKS, NEVER, SINCE, STOLEN, along, inWords, standing, summary, until, useless } from "../../signing-in/after.js?v=si3";
-import { FAKE, SITE, accepts, answer, codeAt, hashed, hex, letters, makeWorld, mayUse, newKey, stepAt, token, tokenHolds, url64 } from "../../signing-in/make.js?v=si3";
-import { CLAIMS, Misread, read } from "../../signing-in/read.js?v=si3";
-import { ANSWERS, ATTACKS, KINDS, outcome, score } from "../../signing-in/stops.js?v=si3";
-import { PARTIES, THINGS, WAYS, ending, follow } from "../../signing-in/ways.js?v=si3";
+import { BEFORE, DAY, MARKS, NEVER, SINCE, STOLEN, along, inWords, standing, summary, until, useless } from "../../signing-in/after.js?v=si4";
+import { FAKE, SITE, accepts, answer, codeAt, hashed, hex, letters, makeWorld, mayUse, newKey, stepAt, token, tokenHolds, url64 } from "../../signing-in/make.js?v=si4";
+import { CLAIMS, Misread, read } from "../../signing-in/read.js?v=si4";
+import { ANSWERS, ATTACKS, KINDS, outcome, score } from "../../signing-in/stops.js?v=si4";
+import { PARTIES, THINGS, WAYS, ending, follow } from "../../signing-in/ways.js?v=si4";
 
 /*
  * Signing in (/signing-in/): the rules and the words, with no page. Run

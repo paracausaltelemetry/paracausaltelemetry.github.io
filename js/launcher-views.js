@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob13";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob14";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -259,7 +259,25 @@ const boxes = (pen, w, h, t, ink) => {
   pen.globalAlpha = 1; pen.fillStyle = ink.text; pen.fillRect(x - 1.5, from, 3, to - from); pen.fillRect(x - 5, from - 5, 10, 10); if (to > end - 1) pen.fillRect(x - 9, end - 2, 18, 4);
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7] };
+// Active Directory: a way up from one person to everything. Each time it is cut, the longer way is found, until there is none.
+const RUNGS = [1, 3, 5], TIES = [["20", "12"], ["11", "00"], ["12", "00"], ["21", "10"], ["23", "11"], ["24", "12"], ["20", "21"], ["21", "22"], ["22", "23"], ["23", "24"], ["10", "11"], ["11", "12"]];
+const CLIMBS = [[0.3, 3.9, 0, ["20", "12", "00"]], [4.1, 8.3, 1, ["20", "21", "22", "23", "11", "00"]], [8.5, 12.4, 3, ["20", "21", "22", "23", "11", "10"]]]; // from, to, how many ties are cut, the way
+const sign = (pen, id, x, y) => {
+  pen.lineWidth = 1.5; if (id[0] === "1") { pen.strokeRect(x - 7, y - 7, 14, 6); pen.strokeRect(x - 7, y + 1, 14, 6); return; }
+  if ("12".includes(id[1])) { pen.strokeRect(x - 8, y - 6, 16, 10); pen.beginPath(); pen.moveTo(x - 4, y + 7); pen.lineTo(x + 4, y + 7); pen.stroke(); return; } pen.beginPath(); pen.arc(x, y - 3.5, 3.5, 0, TAU); pen.stroke(); pen.beginPath(); pen.arc(x, y + 8, 6.5, Math.PI, 0); pen.stroke();
+};
+const ladder = (pen, w, h, t, ink) => {
+  const now = t % 12.6, [begin, end, cut, way] = CLIMBS.find(([, last]) => now < last + 0.2) ?? CLIMBS[2], wide = Math.min(w - 28, 340), left = Math.round((w - wide) / 2), high = Math.min(36, (h - 24) * 0.21), apart = wide < 170 ? 6 : 14, gap = Math.min(44, (h - 28 - high * 3) / 2), top = Math.round((h - high * 3 - gap * 2) / 2), gone = clamp((end - now) / 0.25), steps = clamp((now - begin) / 0.5, 0, way.length - 1);
+  const box = (id) => { const row = Number(id[0]), long = (wide - apart * (RUNGS[row] - 1)) / RUNGS[row]; return [Math.round(left + Number(id[1]) * (long + apart)), Math.round(top + row * (high + gap)), Math.round(long), Math.round(high)]; }, middle = (id) => { const [x, y, long, tall] = box(id); return [x + long / 2, y + tall / 2]; };
+  pen.strokeStyle = ink.text; pen.lineWidth = 1.5; pen.globalAlpha = 0.3; TIES.slice(cut).forEach(([a, b]) => { pen.beginPath(); pen.moveTo(...middle(a)); pen.lineTo(...middle(b)); pen.stroke(); });
+  pen.strokeStyle = ink.accent; pen.lineWidth = 4; pen.globalAlpha = gone; for (let k = 0; k < steps; k++) { const [x, y] = middle(way[k]), [x2, y2] = middle(way[k + 1]), part = Math.min(1, steps - k); pen.beginPath(); pen.moveTo(x, y); pen.lineTo(x + (x2 - x) * part, y + (y2 - y) * part); pen.stroke(); }
+  RUNGS.forEach((many, row) => { for (let i = 0; i < many; i++) {
+    const id = `${row}${i}`, [x, y, long, tall] = box(id), at = way.indexOf(id), full = at < 0 ? 0 : (at === 0 ? 1 : clamp((steps - at + 0.12) / 0.12)) * (at === 0 ? 1 : gone); pen.globalAlpha = 1; pen.fillStyle = ink.back; pen.fillRect(x, y, long, tall); pen.globalAlpha = 0.13; pen.fillStyle = ink.text; pen.fillRect(x, y, long, tall); pen.globalAlpha = full; pen.fillStyle = ink.accent; pen.fillRect(x, y, long, tall);
+    pen.globalAlpha = 1; pen.fillStyle = pen.strokeStyle = full > 0.5 ? ink.back : ink.text; if (row && long > 20) sign(pen, id, Math.round(x + long / 2), Math.round(y + tall / 2)); else if (!row) { pen.textBaseline = "middle"; pen.textAlign = "center"; pen.font = `600 ${Math.round(Math.min(17, tall * 0.56, long * 0.155))}px ${ink.font}`; pen.fillText("Everything", x + long / 2, y + tall / 2 + 1); pen.textAlign = "left"; }
+  } });
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4] };
 
 /* ---------- in the page itself ---------- */
 

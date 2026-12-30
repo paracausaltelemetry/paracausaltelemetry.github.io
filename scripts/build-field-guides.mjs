@@ -306,7 +306,7 @@ const hubPage = () => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/field-guides/guide-page.js?v=fg23"></script>
+    <script type="module" src="/field-guides/guide-page.js?v=fg24"></script>
   </body>
 </html>
 `;
@@ -381,7 +381,7 @@ const guidePage = (guide) => {
       </main>
       ${renderFooter()}
     </div>
-    <script type="module" src="/field-guides/guide-page.js?v=fg23"></script>
+    <script type="module" src="/field-guides/guide-page.js?v=fg24"></script>
   </body>
 </html>
 `;

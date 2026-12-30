@@ -1,7 +1,7 @@
 // Packets (/packets/): follows one message from a laptop to a web site. Every stop
 // has the real bytes at that point, so the page only ever draws what is in them.
-import { ETHERTYPE, REQUEST, WHO, ascii, ethernet, ipv4, noise, record, tcp, udp, wireguard } from "./build.js?v=pk7";
-import { commas, read } from "./read.js?v=pk7";
+import { ETHERTYPE, REQUEST, WHO, ascii, ethernet, ipv4, noise, record, tcp, udp, wireguard } from "./build.js?v=pk8";
+import { commas, read } from "./read.js?v=pk8";
 
 const { laptop, router, isp, edge, site, vpn } = WHO;
 export const PLACES = { laptop: "Laptop", switch: "Switch", router: "Router", net: "Internet", vpn: "VPN server", beyond: "Internet", site: "Web site" };

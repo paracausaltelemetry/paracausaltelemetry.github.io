@@ -2,14 +2,14 @@
 // read.js, which hold every rule and every word. The keys, codes and tokens are made in this
 // browser each time the page opens. A pasted token stays here too, and is never put in the
 // address. Red means that a thief has it or gets in, and nothing else.
-import { initCommandPalette } from "../js/command-palette.js?v=search19";
+import { initCommandPalette } from "../js/command-palette.js?v=search20";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { BEFORE, MARKS, SINCE, STOLEN, along, inWords, summary, until, useless } from "./after.js?v=si3";
-import { IDP, WHO, letters, makeWorld, token, url64 } from "./make.js?v=si3";
-import { Misread, clock, read } from "./read.js?v=si3";
-import { ANSWERS, ATTACKS, KINDS, outcome } from "./stops.js?v=si3";
-import { THINGS, WAYS, ending, follow } from "./ways.js?v=si3";
+import { BEFORE, MARKS, SINCE, STOLEN, along, inWords, summary, until, useless } from "./after.js?v=si4";
+import { IDP, WHO, letters, makeWorld, token, url64 } from "./make.js?v=si4";
+import { Misread, clock, read } from "./read.js?v=si4";
+import { ANSWERS, ATTACKS, KINDS, outcome } from "./stops.js?v=si4";
+import { THINGS, WAYS, ending, follow } from "./ways.js?v=si4";
 
 const $ = (id) => document.getElementById(id); const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

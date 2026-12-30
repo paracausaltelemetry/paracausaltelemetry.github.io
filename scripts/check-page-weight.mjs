@@ -49,6 +49,7 @@ const ROUTES = {
   "/signing-in/": 500,
   "/signals/": 500,
   "/vms-and-containers/": 500,
+  "/active-directory/": 500,
   // Talk slide viewer. Every slide image is counted although all but the
   // first are lazy, so this is the whole deck rather than first paint.
   "/talks/fake-people-real-consequences/": 3000

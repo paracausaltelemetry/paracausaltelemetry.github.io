@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "label": "Active Directory",
+      "type": "Active Directory",
+      "detail": "Who controls what in a company, drawn",
+      "href": "/active-directory/",
+      "terms": [
+        "ad",
+        "ad ds",
+        "active directory domain services",
+        "windows domain",
+        "domain",
+        "ldap",
+        "directory",
+        "domain admin",
+        "active directory security"
+      ]
+    },
+    {
+      "label": "What is on the list",
+      "type": "Active Directory",
+      "detail": "Every person, computer and group, and who can change each",
+      "href": "/active-directory/#list",
+      "terms": [
+        "ou",
+        "organisational unit",
+        "organizational unit",
+        "acl",
+        "dacl",
+        "object permissions",
+        "delegation",
+        "bloodhound",
+        "adminsdholder",
+        "machine account quota",
+        "ms-ds-machineaccountquota"
+      ]
+    },
+    {
+      "label": "krbtgt",
+      "type": "Active Directory",
+      "detail": "The account whose password signs every ticket",
+      "href": "/active-directory/#list-krbtgt",
+      "terms": [
+        "krbtgt password",
+        "golden ticket key"
+      ]
+    },
+    {
+      "label": "Which Group Policy wins",
+      "type": "Active Directory",
+      "detail": "Computer, site, domain, folder: the last one to speak",
+      "href": "/active-directory/#rules-ws-0412",
+      "terms": [
+        "gpo",
+        "group policy",
+        "lsdou",
+        "policy order",
+        "enforced",
+        "block inheritance",
+        "resultant set of policy",
+        "rsop",
+        "gpresult",
+        "sysvol"
+      ]
+    },
+    {
+      "label": "Where a password rule has to be",
+      "type": "Active Directory",
+      "detail": "Only the domain's own policy counts for people on the list",
+      "href": "/active-directory/#rules-dc1-password",
+      "terms": [
+        "domain password policy",
+        "minimum password length",
+        "default domain policy",
+        "fine-grained password policy"
+      ]
+    },
+    {
+      "label": "How domain controllers keep up",
+      "type": "Active Directory",
+      "detail": "Turn an account off, and see when the branch hears",
+      "href": "/active-directory/#copies-leaver",
+      "terms": [
+        "replication",
+        "ad replication",
+        "sites and services",
+        "site link",
+        "pdc emulator",
+        "fsmo",
+        "disabled account still works",
+        "domain controller",
+        "dc"
+      ]
+    },
+    {
+      "label": "Asking for a copy of everything",
+      "type": "Active Directory",
+      "detail": "Who a domain controller hands the passwords to",
+      "href": "/active-directory/#copies-copy",
+      "terms": [
+        "dcsync",
+        "replicating directory changes",
+        "ds-replication-get-changes-all"
+      ]
+    },
+    {
+      "label": "When a domain controller is stolen",
+      "type": "Active Directory",
+      "detail": "Every password, or only the branch's",
+      "href": "/active-directory/#copies-stolen",
+      "terms": [
+        "rodc",
+        "read-only domain controller",
+        "ntds.dit"
+      ]
+    },
+    {
+      "label": "What falls with a domain",
+      "type": "Active Directory",
+      "detail": "Forests, trusts and the cloud",
+      "href": "/active-directory/#others",
+      "terms": [
+        "forest",
+        "forest trust",
+        "trust direction",
+        "sid filtering",
+        "child domain",
+        "entra connect",
+        "hybrid identity",
+        "security boundary"
+      ]
+    },
+    {
+      "label": "The way up",
+      "type": "Active Directory",
+      "detail": "From one tricked person to everything, and seven things that stop it",
+      "href": "/active-directory/#way",
+      "terms": [
+        "attack path",
+        "attack paths",
+        "lateral movement",
+        "privilege escalation",
+        "tiering",
+        "tier 0",
+        "tiered administration",
+        "enterprise access model",
+        "laps",
+        "gmsa",
+        "domain compromise"
+      ]
+    }
+  ]
+}

@@ -97,6 +97,12 @@ ROUTES = (
     "/vms-and-containers/#container-program",
     "/vms-and-containers/#image-byte",
     "/vms-and-containers/#out-vm-key",
+    # Active Directory: the fullest record, the longest set of rules, the slow copies, a fallen domain, and a way up.
+    "/active-directory/#list-r.lopez",
+    "/active-directory/#rules-kiosk1",
+    "/active-directory/#copies-leaver",
+    "/active-directory/#others-corp",
+    "/active-directory/#way-t.berg",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",
