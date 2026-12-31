@@ -1,6 +1,6 @@
 // Packets (/packets/): reads a packet back. Each layer gives its fields, where they
 // sit to the bit, what the value means, and the filters that would find it.
-import { checksum } from "./build.js?v=pk8";
+import { checksum } from "./build.js?v=pk9";
 
 export class Misread extends Error {}
 class Short extends Error {}

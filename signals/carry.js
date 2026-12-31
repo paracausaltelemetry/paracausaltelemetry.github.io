@@ -1,7 +1,7 @@
 // What you give away: two listeners, one at the station and one by the office, and what you
 // carry past both of them. Whether they can tell that it was you is worked out from what each
 // thing calls itself at each place. No page in here, so the tests can check it.
-import { hash } from "./stations.js?v=sg3";
+import { hash } from "./stations.js?v=sg4";
 
 const letters = (seed, many) => Array.from({ length: many }, (_, k) => "0123456789ABCDEF"[Math.floor(hash(seed, k, 77) * 16)]).join("");
 /** An address the way radios write one. One that never changes is from the range set aside for examples. A made-up one says so in its second digit: 2, 6, A or E. */

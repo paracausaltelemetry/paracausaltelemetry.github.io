@@ -1,11 +1,11 @@
 // Internet weather (/internet-weather/): the page around the map. The rules
 // and the words are in model.js, the drawing in map.js. Names and descriptions
 // come from outside, so they only ever go on the page as text.
-import { initCommandPalette } from "../js/command-palette.js?v=search20";
+import { initCommandPalette } from "../js/command-palette.js?v=search21";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { TYPES, VIEWS, age, because, big, count, countryOf, dayName, forecast, hereFrom, inText, join, nameOf, number, percent, reach, readMap, readScans, reportOn, sortOutages, span, versus } from "./model.js?v=iw11";
-import { WeatherMap } from "./map.js?v=iw11";
+import { TYPES, VIEWS, age, because, big, count, countryOf, dayName, forecast, hereFrom, inText, join, nameOf, number, percent, reach, readMap, readScans, reportOn, sortOutages, span, versus } from "./model.js?v=iw12";
+import { WeatherMap } from "./map.js?v=iw12";
 
 const $ = (id) => document.getElementById(id); const make = (tag, text = "", props = {}) => Object.assign(document.createElement(tag), { textContent: text, ...props });
 const BRANCH = "https://raw.githubusercontent.com/paracausaltelemetry/paracausaltelemetry.github.io/internet-weather-data/", SAVED = "/internet-weather/data/";
@@ -160,6 +160,6 @@ async function load() {
   tellToday(); tellOutages(); tellAttacks(); tellRoutes(); tellScans(); if (view === "country") tellCountry(); if (!reading) setStage(staged, 0);
 }
 sky.recolour(); route(); document.fonts?.ready.then(wake);
-Promise.all([getJson("/internet-weather/map.json?v=iw11", 30_000), getJson("/internet-weather/ports.json?v=iw11", 30_000)]).then(async ([land, names]) => { map = readMap(land); ports = names; sky.setMap(map); findHere(); await load(); $("iw-wait").hidden = true; route(); })
+Promise.all([getJson("/internet-weather/map.json?v=iw12", 30_000), getJson("/internet-weather/ports.json?v=iw12", 30_000)]).then(async ([land, names]) => { map = readMap(land); ports = names; sky.setMap(map); findHere(); await load(); $("iw-wait").hidden = true; route(); })
   .catch(() => { $("iw-wait").textContent = "The map could not be loaded. Try again in a minute."; });
 setInterval(() => { if (!document.hidden) load(); }, 30 * 60_000); // left open, it keeps up

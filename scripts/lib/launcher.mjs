@@ -132,7 +132,8 @@ export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
                 { id: "signing-in", name: "Signing in", href: "/signing-in/", note: "Sign in with a password, a code, a passkey or Kerberos, then put a thief in the middle. See what they get, and how long it goes on working.", verb: "Follow one", more: ["/signing-in/#read-own", "Paste a token"] },
                 { id: "signals", name: "Invisible signals", href: "/signals/", note: "Turn a dial from a door badge to a satellite, and see what each signal gives away. Then jam GPS, or lead it into a river.", verb: "Turn the dial", more: ["/signals/#read-own", "Paste an aircraft's message"] },
                 { id: "vms-and-containers", name: "VMs and containers", href: "/vms-and-containers/", note: "Two apps share one computer, and somebody breaks into one. See what stands between them, and which ways out work.", verb: "Compare them", more: ["/vms-and-containers/#container-docker", "Build a container"] },
-                { id: "active-directory", name: "Active Directory", href: "/active-directory/", note: "Look round a company's list as three of its people, and see who can change what. Then follow a thief up it, and cut them off.", verb: "Look round", more: ["/active-directory/#way", "Follow the way up"] }
+                { id: "active-directory", name: "Active Directory", href: "/active-directory/", note: "Look round a company's list as three of its people, and see who can change what. Then follow a thief up it, and cut them off.", verb: "Look round", more: ["/active-directory/#way", "Follow the way up"] },
+                { id: "dns", name: "DNS", href: "/dns/", note: "Follow a name as it is looked up, and see who can read it on the way. Then put in a lie, and find what stops it.", verb: "Follow one", more: ["/dns/#hidden", "Find a hidden message"] }
               ].map(tool).join("\n              ")}
             </ul>
           </div>`;

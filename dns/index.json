@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "label": "DNS",
+      "type": "DNS",
+      "detail": "How a name is found, read, faked and used, drawn",
+      "href": "/dns/",
+      "terms": [
+        "domain name system",
+        "name lookup",
+        "dns lookup",
+        "name resolution",
+        "dns security",
+        "domain name",
+        "nameserver"
+      ]
+    },
+    {
+      "label": "Follow a name",
+      "type": "DNS",
+      "detail": "Who is asked, in which order, and who remembers",
+      "href": "/dns/#lookup",
+      "terms": [
+        "recursive resolver",
+        "authoritative server",
+        "root server",
+        "dns cache",
+        "ttl",
+        "time to live",
+        "cname",
+        "nxdomain",
+        "negative caching",
+        "qname minimisation"
+      ]
+    },
+    {
+      "label": "Who can read which sites you visit",
+      "type": "DNS",
+      "detail": "Your network, your provider, the resolver, a VPN",
+      "href": "/dns/#seen",
+      "terms": [
+        "doh",
+        "dot",
+        "dns over https",
+        "dns over tls",
+        "dns privacy",
+        "oblivious doh",
+        "odoh",
+        "encrypted client hello",
+        "ech",
+        "sni",
+        "vpn privacy"
+      ]
+    },
+    {
+      "label": "How a DNS answer is faked",
+      "type": "DNS",
+      "detail": "Six places to put in a lie, and five things that stop it",
+      "href": "/dns/#faked",
+      "terms": [
+        "dns hijacking",
+        "dns spoofing",
+        "dns hijack",
+        "kaminsky",
+        "hosts file",
+        "registrar",
+        "registry lock",
+        "sea turtle",
+        "rogue dns server"
+      ]
+    },
+    {
+      "label": "Subdomain takeover",
+      "type": "DNS",
+      "detail": "A forgotten name that somebody else moves into",
+      "href": "/dns/#faked-record",
+      "terms": [
+        "dangling dns",
+        "dangling cname",
+        "subdomailing",
+        "subdomain hijacking"
+      ]
+    },
+    {
+      "label": "DNSSEC",
+      "type": "DNS",
+      "detail": "Signed records, checked in your browser",
+      "href": "/dns/#faked-road",
+      "terms": [
+        "dnskey",
+        "rrsig",
+        "ds record",
+        "chain of trust",
+        "signed zone",
+        "ksk",
+        "zsk"
+      ]
+    },
+    {
+      "label": "SPF, DKIM and DMARC",
+      "type": "DNS",
+      "detail": "Who may send mail as you, with seven letters to judge",
+      "href": "/dns/#mail",
+      "terms": [
+        "spf",
+        "dkim",
+        "dmarc",
+        "spf dkim dmarc",
+        "email authentication",
+        "email spoofing",
+        "p=reject",
+        "p=none",
+        "alignment",
+        "dmarc policy"
+      ]
+    },
+    {
+      "label": "Messages hidden in names",
+      "type": "DNS",
+      "detail": "How much fits, how long it takes, and what shows",
+      "href": "/dns/#hidden",
+      "terms": [
+        "dns exfiltration",
+        "exfiltration over dns",
+        "dns tunnel detection",
+        "base32",
+        "covert channel"
+      ]
+    }
+  ]
+}

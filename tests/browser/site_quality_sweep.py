@@ -103,6 +103,12 @@ ROUTES = (
     "/active-directory/#copies-leaver",
     "/active-directory/#others-corp",
     "/active-directory/#way-t.berg",
+    # DNS: the longest way round, a VPN, a lie that gets through, the letters, and a hidden message.
+    "/dns/#lookup-alias",
+    "/dns/#seen-vpn",
+    "/dns/#faked-memory",
+    "/dns/#mail-list",
+    "/dns/#hidden-mailbox",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",
