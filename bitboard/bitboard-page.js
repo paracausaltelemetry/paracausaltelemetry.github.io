@@ -2,10 +2,10 @@
 // drawing that is worked out from it, the answers, and how they were reached.
 // The sums are in model.js. What is typed stays in this browser: it goes in the
 // address after the #, which is never sent, and the text view leaves it out.
-import { initCommandPalette } from "../js/command-palette.js?v=search23";
+import { initCommandPalette } from "../js/command-palette.js?v=search24";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import * as m from "./model.js?v=bb14";
+import * as m from "./model.js?v=bb15";
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...inside) => {

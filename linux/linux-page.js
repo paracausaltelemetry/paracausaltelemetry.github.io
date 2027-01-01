@@ -1,13 +1,13 @@
 // Inside Linux (/linux/): draws four views of one small server. What runs is in machine.js,
 // where things are kept in files.js, what is written down in logs.js and what the tools
 // print in tools.js. Nothing here is sent anywhere.
-import { initCommandPalette } from "../js/command-palette.js?v=search23";
+import { initCommandPalette } from "../js/command-palette.js?v=search24";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { FILES, LAB, LAB_STEPS, PEOPLE, fileAt, lab, labCan, letters, rights, tellLab, which, why } from "./files.js?v=lx9";
-import { EVENTS, PLACES, RULES, speakers, tellLeft, ways, written } from "./logs.js?v=lx9";
-import { ACTIONS, KINDS, PROGRAMS, line, play, tree } from "./machine.js?v=lx9";
-import { TOOLS, commandOf, output } from "./tools.js?v=lx9";
+import { FILES, LAB, LAB_STEPS, PEOPLE, fileAt, lab, labCan, letters, rights, tellLab, which, why } from "./files.js?v=lx10";
+import { EVENTS, PLACES, RULES, speakers, tellLeft, ways, written } from "./logs.js?v=lx10";
+import { ACTIONS, KINDS, PROGRAMS, line, play, tree } from "./machine.js?v=lx10";
+import { TOOLS, commandOf, output } from "./tools.js?v=lx10";
 
 const $ = (id) => document.getElementById(id); const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

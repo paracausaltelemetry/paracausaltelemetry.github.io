@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob17";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob18";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -277,21 +277,20 @@ const ladder = (pen, w, h, t, ink) => {
   } });
 };
 
-// DNS: a name is found from its end to its start. Each part says who to ask for the next, and the answer is kept until it runs out.
-const NAMES = ["www", "shop", "example"], ASKED = [2, 1, 0];
-const lookup = (pen, w, h, t, ink) => {
-  const now = t % 8.4, wide = Math.min(w - 28, 330), left = Math.round((w - wide) / 2), gap = wide < 170 ? 5 : 8, long = Math.round((wide - gap * 2) / 3), high = Math.round(Math.min(46, h * 0.27, Math.max(28, long * 1.1))), space = Math.round(Math.min(58, h - 28 - high * 2)), top = Math.round((h - high * 2 - space) / 2), low = top + high + space, going = clamp((8.2 - now) / 0.3), size = Math.round(Math.min(17, high * 0.46, long * 0.2));
-  const trip = Math.min(2, Math.floor((now - 0.3) / 0.95)), into = (now - 0.3) / 0.95 - trip, asks = now >= 0.3 && now < 3.15, middle = (k) => left + k * (long + gap) + long / 2, from = (k) => left + wide / 2 + (k - 1) * Math.min(16, wide * 0.08), bend = Math.round(top + high + space / 2) + 0.5;
-  const word = (text, x, y, big = size) => { pen.font = `600 ${big}px ${ink.font}`; pen.fillText(text, x, y); }; pen.textBaseline = "middle"; pen.textAlign = "center"; pen.lineWidth = 1.5;
-  NAMES.forEach((name, k) => {
-    const x = left + k * (long + gap), turn = ASKED.indexOf(k), here = asks && turn === trip, known = !here && now >= 0.3 && (turn < trip || !asks) ? going : 0; const path = [[from(k), low], [from(k), bend], [middle(k), bend], [middle(k), top + high]];
-    pen.globalAlpha = here ? 1 : 0.35; pen.strokeStyle = here ? ink.accent : ink.text; pen.lineWidth = here ? 3 : 1.5; pen.beginPath(); path.forEach(([a, b], i) => pen[i ? "lineTo" : "moveTo"](a, b)); pen.stroke();
-    pen.globalAlpha = 0.13; pen.fillStyle = ink.text; pen.fillRect(x, top, long, high); pen.globalAlpha = here ? 1 : known; pen.fillStyle = here ? ink.accent : ink.text; pen.fillRect(x, top, long, high); pen.globalAlpha = 1; pen.fillStyle = here || known > 0.5 ? ink.back : ink.text; if (long > 26) word(name, x + long / 2, top + high / 2 + 1);
-    if (here) { const parts = path.slice(1).map((b, i) => Math.hypot(b[0] - path[i][0], b[1] - path[i][1])), all = parts.reduce((a, b) => a + b, 0); let far = all * (into < 0.5 ? into * 2 : 2 - into * 2), i = 0; while (i < 2 && far > parts[i]) far -= parts[i++]; const share = parts[i] ? far / parts[i] : 0, [a, b] = path[i], [c, d] = path[i + 1]; pen.fillStyle = ink.accent; pen.fillRect(a + (c - a) * share - 5, b + (d - b) * share - 5, 10, 10); }
-  });
-  // What the resolver keeps, and the time it has left.
-  const across = Math.round(Math.max(wide * 0.62, Math.min(wide, 96))), at = Math.round(left + (wide - across) / 2), found = clamp((now - 3.15) / 0.2) * going, rest = clamp((8.2 - now) / 5);
-  pen.globalAlpha = 1; pen.strokeStyle = ink.text; pen.lineWidth = 1.5; pen.strokeRect(at + 0.75, low + 0.75, across - 1.5, high - 1.5); pen.globalAlpha = found; pen.fillStyle = ink.text; word("203.0.113.80", at + across / 2, low + high / 2 - 1, Math.round(Math.min(17, high * 0.46, across * 0.125))); pen.fillRect(at, low + high - 5, across * rest, 5); pen.textAlign = "left";
+// DNS: five servers answer for one name. One that lies is enough to make it false. One that is left is enough to keep it up.
+const answers = (pen, w, h, t, ink) => {
+  const now = t % 9.6, many = 5, wide = Math.min(w - 32, 300), left = Math.round((w - wide) / 2), side = Math.round(Math.min(34, Math.max(12, wide * 0.13), h * 0.2)), step = (wide - side) / (many - 1), high = Math.round(Math.min(46, h * 0.26)), space = Math.round(Math.min(62, h - 28 - high - side)), top = Math.round((h - high - space - side) / 2), low = top + high + space, liar = 1;
+  const lie = clamp((now - 0.8) / 0.5) * clamp((4.1 - now) / 0.4), told = clamp((now - 1.3) / 0.7) * clamp((4.1 - now) / 0.4), back = clamp((9.4 - now) / 0.4), out = [0, 4, 2, 1], gone = (k) => (out.includes(k) ? clamp((now - 4.9 - out.indexOf(k) * 0.55) / 0.25) * back : 0), middle = (k) => left + k * step + side / 2;
+  for (let k = 0; k < many; k += 1) {
+    const x = Math.round(left + k * step), off = gone(k), end = [left + wide / 2 + (k - 2) * wide * 0.09, top + high], from = [middle(k), low];
+    pen.strokeStyle = ink.text; pen.lineWidth = 1.5; pen.globalAlpha = 0.4 * (1 - off); pen.beginPath(); pen.moveTo(...from); pen.lineTo(...end); pen.stroke();
+    if (k === liar && told) { pen.strokeStyle = ink.accent; pen.lineWidth = 3; pen.globalAlpha = clamp((4.1 - now) / 0.4); const part = clamp((now - 1.3) / 0.6); pen.beginPath(); pen.moveTo(...from); pen.lineTo(from[0] + (end[0] - from[0]) * part, from[1] + (end[1] - from[1]) * part); pen.stroke(); }
+    pen.globalAlpha = 1 - off; pen.fillStyle = ink.text; pen.fillRect(x, low, side, side); if (k === liar) { pen.globalAlpha = lie; pen.fillStyle = ink.accent; pen.fillRect(x, low, side, side); }
+    pen.globalAlpha = 0.55 * off; pen.strokeStyle = ink.text; pen.lineWidth = 1.5; pen.strokeRect(x + 0.75, low + 0.75, side - 1.5, side - 1.5);
+  }
+  const across = Math.round(Math.max(wide * 0.62, Math.min(wide, 110))), at = Math.round(left + (wide - across) / 2), wrong = clamp((now - 1.8) / 0.2) * clamp((4.1 - now) / 0.4);
+  pen.globalAlpha = 1; pen.fillStyle = ink.back; pen.fillRect(at, top, across, high); pen.fillStyle = ink.text; pen.fillRect(at, top, across, high); pen.globalAlpha = wrong; pen.fillStyle = ink.accent; pen.fillRect(at, top, across, high);
+  pen.globalAlpha = 1; pen.fillStyle = ink.back; pen.textBaseline = "middle"; pen.textAlign = "center"; pen.font = `600 ${Math.round(Math.min(17, high * 0.46, across * (wide < 150 ? 0.16 : 0.11)))}px ${ink.font}`; pen.fillText(wide < 150 ? "example.org" : "www.example.org", at + across / 2, top + high / 2 + 1); pen.textAlign = "left";
 };
 
 // The cloud: whoever asks has to get past four gates. The first request does. The second is stopped, and one no is enough.
@@ -319,7 +318,7 @@ const arriving = (pen, w, h, t, ink) => {
   if (past < 1) { pen.globalAlpha = going; pen.fillStyle = ink.text; pen.fillRect(Math.round(run + long * past), first - 3, 1.5, rows + 6); } pen.globalAlpha = 1;
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [lookup, 4.1], cloud: [gates, 7], "web-pages": [arriving, 5.6] };
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [answers, 2.6], cloud: [gates, 7], "web-pages": [arriving, 5.6] };
 
 /* ---------- in the page itself ---------- */
 

@@ -2,7 +2,7 @@
 // a policy may have a say, and decide() in policy.js says how far it gets and why. This holds the
 // people, what they ask for, the policies that can be switched on, and the words. No page in
 // here, so tests/cloud/run.mjs can check every combination.
-import { decide } from "./policy.js?v=cl2";
+import { decide } from "./policy.js?v=cl3";
 
 export const SHOP = "111122223333", BOOKS = "444455556666", COPIES = "777788889999";
 const ORDERS = "arn:aws:s3:::shop-orders/*";

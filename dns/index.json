@@ -4,7 +4,7 @@
     {
       "label": "DNS",
       "type": "DNS",
-      "detail": "How a name is found, read, faked and used, drawn",
+      "detail": "Who can answer for a name, and who could forge one",
       "href": "/dns/",
       "terms": [
         "domain name system",
@@ -13,119 +13,90 @@
         "name resolution",
         "dns security",
         "domain name",
-        "nameserver"
-      ]
-    },
-    {
-      "label": "Follow a name",
-      "type": "DNS",
-      "detail": "Who is asked, in which order, and who remembers",
-      "href": "/dns/#lookup",
-      "terms": [
-        "recursive resolver",
+        "nameserver",
+        "name server",
         "authoritative server",
-        "root server",
-        "dns cache",
-        "ttl",
-        "time to live",
-        "cname",
-        "nxdomain",
-        "negative caching",
-        "qname minimisation"
-      ]
-    },
-    {
-      "label": "Who can read which sites you visit",
-      "type": "DNS",
-      "detail": "Your network, your provider, the resolver, a VPN",
-      "href": "/dns/#seen",
-      "terms": [
-        "doh",
-        "dot",
-        "dns over https",
-        "dns over tls",
-        "dns privacy",
-        "oblivious doh",
-        "odoh",
-        "encrypted client hello",
-        "ech",
-        "sni",
-        "vpn privacy"
-      ]
-    },
-    {
-      "label": "How a DNS answer is faked",
-      "type": "DNS",
-      "detail": "Six places to put in a lie, and five things that stop it",
-      "href": "/dns/#faked",
-      "terms": [
         "dns hijacking",
-        "dns spoofing",
-        "dns hijack",
-        "kaminsky",
-        "hosts file",
-        "registrar",
-        "registry lock",
-        "sea turtle",
-        "rogue dns server"
+        "dns spoofing"
       ]
     },
     {
-      "label": "Subdomain takeover",
+      "label": "Why a name rests on servers its owner never chose",
       "type": "DNS",
-      "detail": "A forgotten name that somebody else moves into",
-      "href": "/dns/#faked-record",
+      "detail": "How a server given as a name brings in others",
+      "href": "/dns/#server-names",
       "terms": [
-        "dangling dns",
-        "dangling cname",
-        "subdomailing",
-        "subdomain hijacking"
+        "glue record",
+        "glue",
+        "delegation",
+        "transitive trust",
+        "bailiwick",
+        "recursive resolver",
+        "root server"
+      ]
+    },
+    {
+      "label": "How many DNS providers to have",
+      "type": "DNS",
+      "detail": "What each one more prevents, and what it admits",
+      "href": "/dns/#how-many",
+      "terms": [
+        "secondary dns",
+        "dns redundancy",
+        "dns provider",
+        "second dns provider",
+        "dns outage"
+      ]
+    },
+    {
+      "label": "A name server with a typing mistake",
+      "type": "DNS",
+      "detail": "Mastercard, 2020 to 2025, and why nobody noticed",
+      "href": "/dns/#hidden-faults",
+      "terms": [
+        "mastercard dns",
+        "lame delegation",
+        "dangling name server",
+        "expired name server"
+      ]
+    },
+    {
+      "label": "How many tries a false certificate takes",
+      "type": "DNS",
+      "detail": "From one place, and from six",
+      "href": "/dns/#tries",
+      "terms": [
+        "domain validation",
+        "multi perspective",
+        "mpic",
+        "multi-perspective issuance corroboration",
+        "mis-issued certificate"
       ]
     },
     {
       "label": "DNSSEC",
       "type": "DNS",
-      "detail": "Signed records, checked in your browser",
-      "href": "/dns/#faked-road",
+      "detail": "What signing takes away, and when it does nothing",
+      "href": "/dns/#signatures",
       "terms": [
         "dnskey",
         "rrsig",
         "ds record",
-        "chain of trust",
         "signed zone",
         "ksk",
-        "zsk"
+        "zsk",
+        "dns signatures"
       ]
     },
     {
-      "label": "SPF, DKIM and DMARC",
+      "label": "Who could forge thirty well-known names",
       "type": "DNS",
-      "detail": "Who may send mail as you, with seven letters to judge",
-      "href": "/dns/#mail",
+      "detail": "GOV.UK, Google, Cambridge, the WHO and others, measured",
+      "href": "/dns/#thirty",
       "terms": [
-        "spf",
-        "dkim",
-        "dmarc",
-        "spf dkim dmarc",
-        "email authentication",
-        "email spoofing",
-        "p=reject",
-        "p=none",
-        "alignment",
-        "dmarc policy"
-      ]
-    },
-    {
-      "label": "Messages hidden in names",
-      "type": "DNS",
-      "detail": "How much fits, how long it takes, and what shows",
-      "href": "/dns/#hidden",
-      "terms": [
-        "dns exfiltration",
-        "exfiltration over dns",
-        "dns tunnel detection",
-        "base32",
-        "covert channel"
+        "dns measurements",
+        "dns survey",
+        "dns dependencies"
       ]
     }
   ]

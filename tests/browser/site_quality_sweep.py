@@ -103,12 +103,11 @@ ROUTES = (
     "/active-directory/#copies-leaver",
     "/active-directory/#others-corp",
     "/active-directory/#way-t.berg",
-    # DNS: the longest way round, a VPN, a lie that gets through, the letters, and a hidden message.
-    "/dns/#lookup-alias",
-    "/dns/#seen-vpn",
-    "/dns/#faked-memory",
-    "/dns/#mail-list",
-    "/dns/#hidden-mailbox",
+    # DNS: the most servers, the most organisations, a name kept by one company, and the table.
+    "/dns/#european-union.europa.eu",
+    "/dns/#www.cam.ac.uk",
+    "/dns/#www.google.com",
+    "/dns/#thirty",
     # The cloud: whose job, a refusal, a supplier's way in, everything a key opens, and what was written down.
     "/cloud/#job-system",
     "/cloud/#rights-dev-log",

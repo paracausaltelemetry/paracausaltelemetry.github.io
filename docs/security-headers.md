@@ -62,6 +62,15 @@ fallback and raw markdown bodies.
 CISA's exploited list and the CVE Program's records. NVD, EPSS and the report
 feeds are read by a GitHub Action, never by the browser, so they need no entry.
 
+**Still to add: `https://dns.google`.** The DNS page (`/dns/`) looks up any name that a
+visitor types there. Until the Cloudflare rule allows it, its thirty measured names work and
+any other says that the resolver could not be reached. Once it is added, put it in the value
+above and take this note out. The new `connect-src`:
+
+```
+connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://dns.google
+```
+
 ## DNS checklist
 
 - Confirm SPF, DKIM, and DMARC (`p=reject` once aligned) for

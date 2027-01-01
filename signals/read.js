@@ -1,6 +1,6 @@
 // Takes a radio message apart: from an aircraft, a ship, Bluetooth or Wi-Fi. No page in here,
 // so the tests can check it. Nothing is sent anywhere.
-import { LETTERS, check24, slices, sum } from "./make.js?v=sg6";
+import { LETTERS, check24, slices, sum } from "./make.js?v=sg7";
 
 export class Misread extends Error {}
 const take = (text, from, many) => parseInt(text.slice(from, from + many), 2), signed = (text, from, many) => { const n = take(text, from, many); return n >= 2 ** (many - 1) ? n - 2 ** many : n; };

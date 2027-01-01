@@ -1,9 +1,9 @@
 // Certificates (/certificates/): how a site gets a certificate, step by step, with the
 // real thing at each one: the keys, the request, the draft and the certificate. No page
 // and no network, so the tests share it.
-import { letters } from "./der.js?v=ct10";
-import { SITE, newKey, random, request, sha256 } from "./make.js?v=ct10";
-import { LIMITS, colons, day, limitOn, open } from "./read.js?v=ct10";
+import { letters } from "./der.js?v=ct11";
+import { SITE, newKey, random, request, sha256 } from "./make.js?v=ct11";
+import { LIMITS, colons, day, limitOn, open } from "./read.js?v=ct11";
 
 export const PARTIES = { visitor: "Visitor", owner: "Web site", dns: "Its DNS", ca: "The CA", logs: "Public logs" };
 const url64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

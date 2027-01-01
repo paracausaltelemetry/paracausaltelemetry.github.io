@@ -1,12 +1,12 @@
 // Quantum (/quantum/): draws five views of what is in qubits.js, share.js, shor.js and
 // change.js, which hold every sum and every word. Nothing here is sent anywhere.
-import { initCommandPalette } from "../js/command-palette.js?v=search23";
+import { initCommandPalette } from "../js/command-palette.js?v=search24";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { DATES, ESTIMATES, LARGEST, SIZES, exposed, tellExposed } from "./change.js?v=qt10";
-import { ONE, STEPS, TWO, act, angleOf, chances, odds, own, percent, repeat, start, tellOne, tellTwo } from "./qubits.js?v=qt10";
-import { caught, send, tally, tellPhoton } from "./share.js?v=qt10";
-import { KEYS, bases, finish, first, period, power, powers, read, spectrum, tell, undo, width } from "./shor.js?v=qt10";
+import { DATES, ESTIMATES, LARGEST, SIZES, exposed, tellExposed } from "./change.js?v=qt11";
+import { ONE, STEPS, TWO, act, angleOf, chances, odds, own, percent, repeat, start, tellOne, tellTwo } from "./qubits.js?v=qt11";
+import { caught, send, tally, tellPhoton } from "./share.js?v=qt11";
+import { KEYS, bases, finish, first, period, power, powers, read, spectrum, tell, undo, width } from "./shor.js?v=qt11";
 
 const $ = (id) => document.getElementById(id); const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

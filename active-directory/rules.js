@@ -1,7 +1,7 @@
 // Active Directory (/active-directory/): Group Policy. Which policies a computer reads, in which
 // order, and what it ends up with. The order comes from the folders in directory.js, and the
 // last one to speak wins. No page in here, so tests/active-directory/run.mjs can check it.
-import { ACCOUNTS, FIND, OBJECTS, TOP, above, may } from "./directory.js?v=di4";
+import { ACCOUNTS, FIND, OBJECTS, TOP, above, may } from "./directory.js?v=di5";
 
 export const SETTINGS = [["firewall", "Firewall"], ["lock", "Screen lock"], ["usb", "USB drives"], ["scripts", "Script logs"], ["password", "Shortest password"]];
 /** A policy, where it is linked, and what it says. What it does not mention, it leaves alone. */
