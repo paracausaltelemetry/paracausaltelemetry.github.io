@@ -4,40 +4,25 @@
     {
       "label": "Packets",
       "type": "Packets",
-      "detail": "Follow a message across a network, or take a packet apart byte by byte",
+      "detail": "Nobody can read the page you opened. They can weigh it. Every page on the NHS's site, and then a packet reader",
       "href": "/packets/",
       "terms": [
         "packets",
         "packet",
         "network packet",
-        "encapsulation",
-        "osi model",
-        "osi",
-        "tcp/ip model",
-        "network layers",
+        "traffic analysis",
+        "website fingerprinting",
+        "what does https hide",
+        "padding",
+        "side channel",
         "how networks work"
-      ]
-    },
-    {
-      "label": "Follow a packet",
-      "type": "Packets",
-      "detail": "How a message is wrapped, carried and unwrapped, and what each machine reads",
-      "href": "/packets/#follow",
-      "terms": [
-        "encapsulation",
-        "decapsulation",
-        "nat",
-        "router",
-        "switch",
-        "ttl",
-        "packet journey"
       ]
     },
     {
       "label": "What HTTPS hides, and what it does not",
       "type": "Packets",
-      "detail": "Who on the way can read the message and the addresses",
-      "href": "/packets/#follow-https",
+      "detail": "The words, and not the length, the address or the name of the site",
+      "href": "/packets/#why",
       "terms": [
         "https",
         "tls",
@@ -48,14 +33,28 @@
     {
       "label": "What a VPN hides, and from whom",
       "type": "Packets",
-      "detail": "A packet inside a packet, and who can open it",
-      "href": "/packets/#follow-vpn",
+      "detail": "A packet inside a packet, and what still shows",
+      "href": "/packets/#read-vpn",
       "terms": [
         "vpn",
         "tunnel",
         "tunnelling",
         "wireguard",
         "what does a vpn hide"
+      ]
+    },
+    {
+      "label": "How a message is packed",
+      "type": "Packets",
+      "detail": "A label inside a label inside a label, and who reads each one",
+      "href": "/packets/#labels",
+      "terms": [
+        "encapsulation",
+        "decapsulation",
+        "osi model",
+        "osi",
+        "tcp/ip model",
+        "network layers"
       ]
     },
     {
@@ -217,7 +216,19 @@
         "sni",
         "server name indication",
         "ja3",
-        "ja4"
+        "ja4",
+        "encrypted client hello"
+      ]
+    },
+    {
+      "label": "TLS record",
+      "type": "Packets",
+      "detail": "The start of a sealed page, with its length on the outside",
+      "href": "/packets/#read-page-tls",
+      "terms": [
+        "tls record",
+        "application data",
+        "tls header"
       ]
     },
     {

@@ -1,18 +1,18 @@
 // Bitboard (/bitboard/): the figure at the top, the map, and the address of the page. The sums are
 // in table.js and model.js, and the five converters are in tools.js: this only draws. What is
 // typed stays in this browser. It goes in the address after the #, which is never sent anywhere.
-import { initCommandPalette } from "../js/command-palette.js?v=search26";
+import { initCommandPalette } from "../js/command-palette.js?v=search27";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { LIMIT, block, described, holding, judge, naming, readTyped, spot, sums, told, unpackRoutes } from "./table.js?v=bb17";
-import { Misread, write as address } from "./model.js?v=bb17";
-import { $, answers, button, h, tools } from "./tools.js?v=bb17";
+import { LIMIT, block, described, holding, judge, naming, readTyped, spot, sums, told, unpackRoutes } from "./table.js?v=bb18";
+import { Misread, write as address } from "./model.js?v=bb18";
+import { $, answers, button, h, tools } from "./tools.js?v=bb18";
 
 initTheme();
 initSiteHeader();
 initCommandPalette();
 
-const at = (name) => new URL(`${name}?v=bb17`, import.meta.url);
+const at = (name) => new URL(`${name}?v=bb18`, import.meta.url);
 const files = new Map();
 let names = {}, typed = readTyped($("typed").value), routes = [], asked = 0;
 const nameOf = (owner) => naming(names)(owner);

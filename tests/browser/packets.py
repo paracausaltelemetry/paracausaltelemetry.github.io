@@ -1,5 +1,6 @@
-"""Browser journeys for Packets (/packets/): the three views, with every packet
-already checked in tests/packets/run.mjs. Run one part with: python packets.py read
+"""Browser journeys for Packets (/packets/): the figure, the packet reader and the sizes, worked as a
+reader would work them. The lengths, the packets and the sums are already checked in
+tests/packets/run.mjs. Run one part with: python packets.py figure
 """
 import os
 import re
@@ -8,237 +9,241 @@ import sys
 from playwright.sync_api import Browser, Page, expect, sync_playwright
 
 BASE = os.environ.get("PACKETS_BASE_URL", "http://127.0.0.1:8765").rstrip("/")
-DESKTOP = {"width": 1366, "height": 768}
+DESKTOP = {"width": 1366, "height": 900}
 PHONE = {"width": 390, "height": 844}
 
 
-def open_page(browser: Browser, path: str = "/packets/", size: dict = DESKTOP, **kept) -> Page:
-    context = browser.new_context(viewport=size, has_touch=size is PHONE, permissions=["clipboard-read", "clipboard-write"], **kept)
+def open_page(browser: Browser, where: str = "", size: dict = DESKTOP, **kept) -> Page:
+    context = browser.new_context(viewport=size, reduced_motion="reduce", permissions=["clipboard-read", "clipboard-write"], **kept)
     page = context.new_page()
-    page.problems = []
+    page.set_default_timeout(8000)
+    page.problems, page.asked = [], []
     page.on("pageerror", lambda error: page.problems.append(str(error)))
     page.on("console", lambda message: page.problems.append(message.text) if message.type == "error" else None)
-    page.goto(f"{BASE}{path}", wait_until="load")
-    expect(page.locator("body.pk-ready")).to_be_attached()
+    page.on("request", lambda request: page.asked.append(request.url))
+    page.goto(f"{BASE}/packets/{where}", wait_until="load")
+    expect(page.locator("body.pk-ready")).to_be_attached(timeout=15000)
     return page
 
 
 def finish(page: Page, what: str) -> None:
     assert not page.problems, (what, page.problems)
+    host = BASE.split("/")[2]
+    outside = [url for url in page.asked if url.startswith("http") and url.split("/")[2] != host]
+    assert not outside, (what, "asked somebody else", outside)
     page.context.close()
 
 
-def part(page: Page, name: str):
-    return page.locator(f'.pk-view:visible [data-part="{name}"]')
+def piece(page: Page, name: str, label: str = ""):
+    return page.locator(f'.seal-label[aria-label^="{label}"]' if label else "#read-tape").get_by_role("button", name=re.compile(f"^{name}: ")).first
 
 
-def boxes(page: Page) -> list:
-    return page.locator('[data-part="packet"] .pk-box > p:first-child > strong').all_text_contents()
+def lit(page: Page) -> str:
+    return page.locator(".seal-piece.is-lit > span").inner_text()
 
 
-def on_the_line(page: Page) -> bool:
-    """The square is in the middle of the cell that this stop is about."""
-    return page.evaluate("""() => { const d = document.querySelector('.pk-dot').getBoundingClientRect(), c = document.querySelector('.pk-cell[aria-current]').getBoundingClientRect(); const x = d.left + d.width / 2, y = d.top + d.height / 2; return x > c.left && x < c.right && Math.abs(y - (c.top + c.height / 2)) < 2; }""")
-
-
-def check_follow(browser: Browser) -> None:
-    """One message, wrapped, carried and opened, with the real bytes at each stop."""
-    page = open_page(browser, reduced_motion="reduce")
-    expect(part(page, "count")).to_have_text("1 of 11")
-    expect(part(page, "back")).to_be_disabled()
-    assert boxes(page) == ["HTTP"] and on_the_line(page)
-    for wanted in (["TCP", "HTTP"], ["IPv4", "TCP", "HTTP"], ["Ethernet", "IPv4", "TCP", "HTTP"]):
-        part(page, "next").click()
-        assert boxes(page) == wanted and on_the_line(page), (boxes(page), wanted)
-    expect(part(page, "total")).to_have_text("120 bytes in all, and 62 of them are the message.")
-    # A router changes the hardware addresses, the source address and the TTL.
-    page.get_by_role("button", name=re.compile("^Router, IP:")).click()
-    expect(part(page, "title")).to_have_text("The router changes the envelope")
-    assert page.locator('[data-part="packet"] .is-new').all_text_contents() == ["00:00:5e:00:53:a1", "00:00:5e:00:53:a2", "203.0.113.9", "63"]
-    assert page.locator('[data-part="sees"] .is-here th').text_content() == "Your own network"
-    # Arrow keys carry on from there, and the message is whole at the end.
-    page.keyboard.press("ArrowRight")
-    expect(page.locator(".pk-cell[aria-current]")).to_be_focused()
-    page.keyboard.press("End")
-    expect(part(page, "title")).to_have_text("The message arrives")
-    expect(part(page, "next")).to_be_disabled()
-    assert boxes(page) == ["HTTP"] and on_the_line(page)
-    assert part(page, "sees").locator("td:last-child").all_text_contents() == ["Readable"] * 3
-
-    # HTTPS seals the message, and a VPN seals the packet and moves who can tell.
-    page.get_by_role("button", name="HTTPS", exact=True).click()
-    expect(page).to_have_url(re.compile("#follow-https$"))
-    assert part(page, "sees").locator("td:last-child").all_text_contents() == ["Sealed", "Sealed", "Readable"]
-    page.get_by_role("button", name="A VPN", exact=True).click()
-    expect(page).to_have_url(re.compile("#follow-https-vpn$"))
-    expect(part(page, "count")).to_have_text("21 of 21")
-    assert part(page, "sees").locator("td:nth-child(3) b").all_text_contents() == ["The VPN server", "The VPN server", "The web site", "The web site", "The web site"]
-    page.get_by_role("button", name=re.compile("^Internet, Outer IP:")).click()
-    assert boxes(page) == ["Ethernet", "IPv4", "UDP", "WireGuard", "Sealed"] and on_the_line(page)
-    page.get_by_role("button", name="HTTPS", exact=True).click()
-    expect(part(page, "title")).to_have_text("More routers hand it along")
-    assert part(page, "sees").locator("td:last-child").all_text_contents() == ["Sealed", "Sealed", "Readable", "Readable", "Readable"]
-
-    # The packet at this stop can be opened and read.
-    page.get_by_role("button", name="Read every byte of it").click()
-    expect(page.locator('[data-view="read"]')).to_be_visible()
-    assert page.locator('[data-part="layers"] b').all_text_contents() == ["Ethernet", "IPv4", "UDP", "WireGuard", "Sealed"]
-    page.go_back()
-    expect(page.locator('[data-view="follow"]')).to_be_visible()
-    finish(page, "follow")
-
-    # Playing moves it along by itself, and stops when asked.
+def check_figure(browser: Browser) -> None:
+    """A page is named by its length, and hidden by filling it up."""
     page = open_page(browser)
-    page.clock.install()
-    part(page, "play").click()
-    page.clock.run_for(9500)
-    expect(part(page, "count")).to_have_text("3 of 11")
-    part(page, "play").click()
-    page.clock.run_for(20000)
-    expect(part(page, "count")).to_have_text("3 of 11")
-    expect(part(page, "play")).to_have_text("Play")
-    finish(page, "play")
+    said, crux = page.locator("#said"), page.locator("#crux")
+    expect(said).to_contain_text("it is 12,888 bytes long.")
+    expect(crux).to_have_text("No other page on the site is.")
+    page.fill("#first", "depression")
+    expect(page.locator("#found li").first).to_be_visible()
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("Enter")
+    expect(page.locator("#first")).to_have_value("Depression in adults")
+    expect(said).to_contain_text("6,858 bytes")
+    page.locator("#next button").first.click()
+    expect(crux).to_have_text("Only one page on the site can be where you are now.")
+    page.focus("#pad")
+    for _ in range(4):
+        page.keyboard.press("ArrowRight")
+    expect(page.locator("#much")).to_contain_text("the next 128 bytes, which adds 0.8%")
+    expect(crux).to_have_text("You could be on any of 22 pages.")
+    page.locator("#back button").click()
+    expect(crux).to_have_text("So are 115 other pages.")
+    # The words in the text put the figure on what they are about, and leave the address alone.
+    page.locator("[data-pad='1024']").first.click()
+    expect(page.locator("#much")).to_contain_text("1,024")
+    page.fill("#first", "zzzz")
+    expect(page.locator("#found")).to_contain_text("No page has that in its title.")
+    page.keyboard.press("Escape")
+    expect(page.locator("#first")).to_have_value("Asthma")
+    page.fill("#first", "<img src=x onerror=alert(1)>")
+    assert page.locator("main img").count() == 0, "what is typed stays text"
+    assert page.url.endswith("/packets/"), page.url
+    finish(page, "figure")
 
 
 def check_read(browser: Browser) -> None:
-    """Every field lights its own bytes, and every byte finds its field."""
-    page = open_page(browser, "/packets/#read")
-    lit = lambda: page.locator('[data-part="hex"] .is-lit').all_text_contents()
-    detail = part(page, "detail")
-    expect(detail.locator("h3")).to_contain_text("SYN flag")
-    assert lit() == ["02"]
-    assert page.locator(".pk-eight .is-own").all_text_contents() == ["1"]
-    page.get_by_role("button", name="Copy tcpdump: tcp[13] & 0x02 != 0").click()
+    """Every byte is there once, and every field says what it is."""
+    page = open_page(browser)
+    told, said = page.locator(".seal-told"), page.locator("#read-said")
+    expect(said).to_have_text("Anybody it passes can read 59 of its 1,514 bytes, and the rest is sealed.")
+    expect(told.locator(".seal-big")).to_contain_text("Length 12,914 bytes")
+    page.select_option("#read-which", "syn")
+    expect(page).to_have_url(re.compile("#read-syn$"))
+    expect(told.locator(".seal-big")).to_contain_text("SYN flag")
+    assert page.locator(".seal-bits i").count() == 8 and page.locator(".seal-bits i.is-on").count() == 1
+    expect(told).to_contain_text("Not set: CWR, ECE, URG, ACK, PSH, RST, FIN.")
+    told.get_by_role("button", name=re.compile("tcpdump filter")).click()
+    expect(page.locator("#copied")).to_contain_text("Copied")
     assert page.evaluate("navigator.clipboard.readText()") == "tcp[13] & 0x02 != 0"
-    page.get_by_role("button", name="Destination port: 443").click()
-    assert lit() == ["01", "bb"]
-    expect(detail).to_contain_text("443 is HTTPS")
+    # Pressing holds one, pointing shows another, and leaving goes back to the one that is held.
+    piece(page, "Destination port").click()
+    expect(told).to_contain_text("443")
     page.keyboard.press("ArrowRight")
-    expect(page.get_by_role("button", name=re.compile("^Sequence number"))).to_be_focused()
-    # Pointing shows a field, and leaving goes back to the picked one.
-    page.get_by_role("button", name="Window: 64240").hover()
-    expect(detail.locator("h3")).to_contain_text("Window")
-    page.locator(".pk-layer h3").hover()
-    expect(detail.locator("h3")).to_contain_text("Sequence number")
-    # A byte in another layer opens that layer.
-    page.locator('[data-part="hex"] i').nth(22).click()
-    expect(part(page, "name")).to_have_text("IPv4")
-    expect(detail.locator("h3")).to_contain_text("Time to live (TTL)")
-    # The words stay on the screen while the fields are picked.
-    box = page.locator(".pk-below").bounding_box()
-    assert box["y"] + box["height"] <= DESKTOP["height"] + 1 or page.evaluate("getComputedStyle(document.querySelector('.pk-below')).position") == "sticky"
+    assert lit(page) == "Sequence number" and page.evaluate("document.activeElement.matches('.is-lit')")
+    piece(page, "Window").hover()
+    assert lit(page) == "Window"
+    page.locator("#read-said").hover()
+    expect(page.locator(".seal-piece.is-lit > span")).to_have_text("Sequence number")
+    assert page.locator('.seal-piece[tabindex="0"]').count() == 1, "one stop for the tab key"
+    # Every example has all of its bytes, and only sealed ones hide them.
+    for value, sealed in (("hello", False), ("vpn", True), ("dns", False), ("arp", False), ("vxlan", False), ("page", True)):
+        page.select_option("#read-which", value)
+        assert bool(page.locator(".seal-piece.is-sealed").count()) == sealed, value
+        assert all(text.strip() for text in page.locator(".seal-piece > b").all_inner_texts()), value
+    finish(page, "reading")
 
-    # At the top of the page those words leave the first fields in sight, however short the window.
-    for width, height in ((697, 619), (390, 844), (1366, 768), (1100, 720)):
-        page.set_viewport_size({"width": width, "height": height})
-        page.evaluate("scrollTo(0, 0)")
-        above, below = part(page, "fields").bounding_box(), (detail if width < 1024 else page.locator(".pk-below")).bounding_box()
-        assert below["y"] >= above["y"] + 120, (width, height, above, below)
-    page.set_viewport_size(DESKTOP)
+    # Links in the text and older addresses open what they name.
+    page = open_page(browser)
+    page.get_by_role("link", name="a browser's first words to a secure site").click()
+    expect(told := page.locator(".seal-told")).to_contain_text("www.example.com")
+    page.select_option("#read-which", "ping")
+    page.wait_for_timeout(350)
+    page.get_by_role("link", name="a browser's first words to a secure site").click()
+    expect(told).to_contain_text("www.example.com")
+    finish(page, "links in the text")
+    for where, which, name in (("#read-vxlan-vxlan", "vxlan", "Network"), ("#read-http-ethernet", "http", "Destination"), ("#follow-https-vpn", "vpn", None), ("#follow", "http", None), ("#read-arp-arp", "arp", None), ("#read-nothing", "own", None)):
+        page = open_page(browser, where)
+        expect(page.locator("#read-which")).to_have_value(which)
+        page.wait_for_timeout(250)
+        top = page.evaluate("document.getElementById('read-tool').getBoundingClientRect().top")
+        assert 60 <= top < 400, (where, top)
+        assert name is None or lit(page) == name, (where, lit(page))
+        finish(page, where)
 
-    # Every example opens on the part it is there to show.
-    for value, layer in (("hello", "TLS"), ("dns", "DNS"), ("arp", "ARP"), ("vpn", "WireGuard"), ("vxlan", "VXLAN"), ("vlan", "VLAN tag"), ("ipv6", "IPv6")):
-        part(page, "which").select_option(value)
-        expect(part(page, "name")).to_have_text(layer)
-        expect(page).to_have_url(re.compile(f"#read-{value}-"))
-    finish(page, "examples")
 
-    # A pasted packet is read here, stays out of the address, and says what is wrong.
-    page = open_page(browser, "/packets/#read-own")
-    part(page, "bytes").fill("4500 003c 1c46 4000 4006 b1e6 ac10 0a63 ac10 0a0c")
-    expect(part(page, "name")).to_have_text("IPv4")
-    page.get_by_role("button", name=re.compile("^Header checksum")).click()
-    expect(detail_of(page)).to_contain_text("It adds up")
-    page.wait_for_timeout(400)
-    assert page.url.endswith("#read-own")
-    part(page, "bytes").fill("this is not a packet")
-    expect(part(page, "note")).to_contain_text("is not a hex digit")
-    expect(part(page, "reading")).to_have_class(re.compile("is-stuck"))
-    part(page, "bytes").fill("4500 003c 1c46 4000 4006 b1e7 ac10 0a63 ac10 0a0c")
-    page.get_by_role("button", name=re.compile("^Header checksum")).click()
-    expect(detail_of(page)).to_contain_text("It does not add up")
+def check_paste(browser: Browser) -> None:
+    """A pasted packet is read here, stays out of the address, and says what is wrong."""
+    page = open_page(browser, "#read-own")
+    said, told = page.locator("#read-said"), page.locator(".seal-told")
+    expect(said).to_have_text("Paste one below.")
+    page.fill("#read-bytes", "4500 003c 1c46 4000 4006 b1e6 ac10 0a63 ac10 0a0c")
+    expect(said).to_contain_text("It is 20 bytes long")
+    piece(page, "Header checksum").click()
+    expect(told).to_contain_text("It adds up")
+    page.fill("#read-bytes", "this is not a packet")
+    expect(said).to_contain_text("is not a hex digit")
+    expect(page.locator("#read-apart")).to_have_class(re.compile("is-stuck"))
+    page.fill("#read-bytes", "4500 003c 1c46 4000 4006 b1e7 ac10 0a63 ac10 0a0c")
+    piece(page, "Header checksum").click()
+    expect(told).to_contain_text("It does not add up")
+    # Another example and back again: what was pasted is still there.
+    page.select_option("#read-which", "syn")
+    expect(page.locator("#read-own")).to_be_hidden()
+    page.select_option("#read-which", "own")
+    expect(page.locator("#read-bytes")).to_be_focused()
+    expect(said).to_contain_text("It is 20 bytes long")
+    page.wait_for_timeout(350)
+    assert page.url.endswith("#read-own"), page.url
     finish(page, "pasting")
 
 
-def detail_of(page: Page):
-    return part(page, "detail")
-
-
 def check_fit(browser: Browser) -> None:
-    """What is left for data, with the packets drawn to scale."""
-    page = open_page(browser, "/packets/#fit")
-    value = lambda name: page.locator(".pk-answer", has=page.locator(".pk-name", has_text=re.compile(f"^{re.escape(name)}$"))).locator(".pk-value")
-    expect(value("Data in each packet")).to_contain_text("1460")
-    expect(value("Biggest ping, on Windows")).to_contain_text("ping -f -l 1472 example.com")
-    page.get_by_role("button", name="WireGuard").click()
-    expect(value("MTU for the tunnel")).to_contain_text("1440")
-    page.get_by_role("button", name="IPv6").click()
-    expect(value("MTU for the tunnel")).to_contain_text("1420")
-    expect(value("Biggest ping, on Windows")).to_have_count(0)
+    """What is left for the message, with the packets drawn to scale."""
+    page = open_page(browser, "#fit")
+    said = page.locator("#fit-said")
+    value = lambda name: page.locator("#fit-sums > div", has=page.locator("dt", has_text=re.compile(f"^{re.escape(name)}$"))).locator("button")
+    expect(said).to_have_text("That takes 3 packets, and 120 bytes of labels.")
+    expect(value("Most data in a packet (MSS)")).to_have_text("1460")
+    page.select_option("#fit-tunnel", "wireguard")
+    expect(value("MTU to give the tunnel")).to_have_text("1440")
+    page.select_option("#fit-six", "6")
+    expect(value("MTU to give the tunnel")).to_have_text("1420")
+    expect(value("To test it from Windows")).to_have_count(0)
     expect(page).to_have_url(re.compile("#fit=1500,6,wireguard,4000$"))
-    # The bars are to scale: the data takes its share of the first one.
-    bar = page.locator(".pk-bar p").first.bounding_box()["width"]
-    room = page.locator(".pk-bar .is-room").first.bounding_box()["width"]
+    bar, room = (page.locator(where).first.bounding_box()["width"] for where in ("#fit-bars li", "#fit-bars b"))
     assert abs(room / bar - 1360 / 1500) < 0.02, (room, bar)
-    step = page.locator(".pk-how button").nth(1)
-    step.click()
-    page.mouse.move(0, 0)
-    page.wait_for_timeout(300)
-    assert page.locator(".pk-bar .is-room").first.evaluate("(e) => getComputedStyle(e).opacity") == "0.2"
-    page.get_by_role("button", name="A photo, 1 MB").click()
-    expect(part(page, "key")).to_contain_text("736 packets.")
-    expect(page.locator(".pk-more")).to_have_text("and 730 more, the last with 400")
-    page.locator("#pk-mtu").fill("900")
-    expect(part(page, "note")).to_contain_text("IPv6 needs every link to carry at least 1,280 bytes")
-    page.locator("#pk-mtu").fill("1280")
-    expect(page.locator(".pk-how .is-watch")).to_contain_text("It will not work.")
-    page.locator("#pk-size").fill("2 MB")
-    expect(part(page, "key")).to_contain_text("to deliver 2,000,000")
-    expect(page).to_have_url(re.compile("#fit=1280,6,wireguard,2000000$"))
-    page.reload()
-    expect(page.locator("#pk-size")).to_have_value("2,000,000")
-    finish(page, "fit")
-
-
-def check_sizes(browser: Browser) -> None:
-    """Nothing sticks out or is too small to press, from the narrowest phone to a desktop."""
-    page = open_page(browser, "/packets/", PHONE)
-    faults = """() => { const out = [], desk = document.querySelector('.pk').getBoundingClientRect(); for (const e of document.querySelectorAll('.pk *')) { if (!e.offsetParent || e.closest('.visually-hidden, thead')) continue; const r = e.getBoundingClientRect(); if (r.width && (r.right > desk.right + 1 || r.left < desk.left - 1)) out.push(['outside', e.className || e.tagName]); if (e.matches('button, select, input, a') && (r.width < 24 || r.height < 24)) out.push(['small', e.getAttribute('aria-label') || e.textContent, r.width, r.height]); if (e.matches('button') && e.scrollWidth > e.clientWidth + 1) out.push(['spills', e.textContent]); } return [document.documentElement.scrollWidth - innerWidth, out.slice(0, 5)]; }"""
-    for view in ("follow-https-vpn", "read-syn", "read-hello", "read-vxlan", "fit=1500,4,wireguard,1000000"):
-        for width in (320, 390, 520, 700, 768, 820, 890, 1023, 1024, 1087, 1088, 1184, 1366):
-            page.set_viewport_size({"width": width, "height": 844})
-            page.evaluate("(hash) => { location.hash = hash; }", view)
-            page.wait_for_timeout(50)
-            over, found = page.evaluate(faults)
-            assert over <= 0 and not found, (view, width, over, found)
-    # On a phone the words about a field stay in sight under the fields.
-    page.set_viewport_size(PHONE)
-    page.evaluate("() => { location.hash = 'read-syn'; }")
-    page.locator('[data-part="fields"]').evaluate("(e) => e.scrollIntoView({ behavior: 'instant' })")
-    box = part(page, "detail").bounding_box()
-    assert box["y"] < PHONE["height"] and box["y"] + box["height"] <= PHONE["height"] + 1, box
+    page.fill("#fit-size", "2 MB")
+    expect(said).to_contain_text("1,471 packets")
+    expect(page.locator("#fit-bars .is-more")).to_contain_text("and 1,466 more, the last with 800")
+    page.fill("#fit-mtu", "1280")
+    expect(said).to_contain_text("will not work")
+    page.fill("#fit-mtu", "900")
+    expect(said).to_contain_text("1,280")
+    expect(page.locator("#fit-drawn")).to_have_class(re.compile("is-stuck"))
+    page.fill("#fit-size", "")
+    page.fill("#fit-mtu", "1,500")
+    expect(page.locator("#fit-drawn")).to_have_class(re.compile("is-stuck"))
     finish(page, "sizes")
 
-    # Without scripts the page still says what each header is for.
-    context = browser.new_context(java_script_enabled=False, viewport=PHONE)
+    page = open_page(browser, "#fit=1280,6,vxlan,2000000")
+    expect(page.locator("#fit-size")).to_have_value("2,000,000")
+    expect(page.locator("#fit-tunnel")).to_have_value("vxlan")
+    page.get_by_role("link", name="A single byte").click()
+    expect(page.locator("#fit-said")).to_have_text("That fits in one packet, with 40 bytes of labels.")
+    page.get_by_role("link", name="through WireGuard").click()
+    expect(page.locator("#fit-said")).to_have_text("That fits in one packet, with 100 bytes of labels.")
+    finish(page, "sizes from the address")
+
+
+def check_look(browser: Browser) -> None:
+    """It fits every width, in both themes, and every control can be pressed with a thumb."""
+    for width in (320, 390, 700, 800, 1023, 1024, 1366, 1920):
+        scheme = "dark" if width % 4 else "light"
+        page = open_page(browser, "", {"width": width, "height": 800}, color_scheme=scheme)
+        page.locator("#next button").first.click()
+        for which, size in (("hello", "1"), ("vxlan", "4,000"), ("vpn", "1,234,567,890"), ("dns", "1,500")):
+            page.select_option("#read-which", which)
+            page.fill("#fit-size", size)
+            page.select_option("#fit-tunnel", "ipsec" if which == "vpn" else "none")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{width}px {which} scrolls sideways"
+            small = page.evaluate("""[...document.querySelectorAll('main button, main input, main select, main textarea')]
+                .filter((one) => { const box = one.getBoundingClientRect(); return box.width && (box.height < 24 || box.width < 24); })
+                .map((one) => one.id || one.textContent)""")
+            assert not small, (width, which, small)
+            over = page.evaluate("""[...document.querySelectorAll('.seal-tool *, .seal-live *')].filter((one) => { const box = one.getBoundingClientRect(); return box.width && box.right > innerWidth + 1 && !one.closest('.visually-hidden'); }).map((one) => one.className || one.tagName)""")
+            assert not over, (width, which, over[:6])
+        # The words about a field are beside it, or right under its line.
+        piece(page, "Protocol", "IPv4").click()
+        page.wait_for_timeout(60)
+        words, field = page.locator(".seal-told").bounding_box(), page.locator(".seal-piece.is-lit").bounding_box()
+        assert 0 <= words["y"] < 800 and (words["x"] >= field["x"] + field["width"] if width >= 1024 else 0 <= words["y"] - field["y"] - field["height"] < 60), (width, words, field)
+        finish(page, f"{width}px")
+
+
+def check_without(browser: Browser) -> None:
+    """The text, the chart and the first sentence are there without JavaScript, and the tools work without the list."""
+    context = browser.new_context(viewport=PHONE, java_script_enabled=False)
     page = context.new_page()
     page.goto(f"{BASE}/packets/", wait_until="load")
-    assert page.locator(".pk-table tbody tr").count() == 11 and page.locator("noscript").count() == 1
+    expect(page.locator("#said")).to_contain_text("it is 12,888 bytes long.")
+    expect(page.locator("noscript p").first).to_be_visible()
+    expect(page.locator("#essay svg").first).to_be_visible()
+    context.close()
+
+    context = browser.new_context(viewport=DESKTOP)
+    context.route(re.compile(r"pages\.json"), lambda route: route.abort())
+    page = context.new_page()
+    page.goto(f"{BASE}/packets/", wait_until="load")
+    expect(page.locator("#much")).to_contain_text("did not arrive")
+    page.select_option("#read-which", "syn")
+    expect(page.locator(".seal-told")).to_contain_text("SYN flag")
+    page.select_option("#fit-tunnel", "gre")
+    expect(page.locator("#fit-sum")).to_contain_text("GRE")
     context.close()
 
 
-CHECKS = {"follow": check_follow, "read": check_read, "fit": check_fit, "sizes": check_sizes}
+CHECKS = {"figure": check_figure, "read": check_read, "paste": check_paste, "fit": check_fit, "look": check_look, "without": check_without}
 
-
-def main() -> None:
+if __name__ == "__main__":
     wanted = sys.argv[1:] or list(CHECKS)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         for name in wanted:
             CHECKS[name](browser)
-            print(f"Packets: {name} passed", flush=True)
+            print(f"packets: {name} passed")
         browser.close()
-
-
-if __name__ == "__main__":
-    main()

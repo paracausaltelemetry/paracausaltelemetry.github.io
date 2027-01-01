@@ -41,7 +41,7 @@ const ROUTES = {
   "/space-desk/": 1500,
   "/internet-weather/": 700,
   "/bitboard/": 500,
-  "/packets/": 500,
+  "/packets/": 750, // the length of every page on nhs.uk, 112 KB once compressed
   "/certificates/": 500,
   "/quantum/": 500,
   "/linux/": 500,
@@ -66,6 +66,7 @@ const FETCH_PAYLOADS = {
   "/writeups/": ["writeups/index.json"],
   "/breakpoint/": ["breakpoint/levels/python.json"],
   "/breakpoint/bingo/": ["breakpoint/bingo/ports.json"],
+  "/packets/": ["packets/pages.json"],
   "/watchfloor/": ["watchfloor/data/kev.json", "watchfloor/data/latest.json", "watchfloor/on-site.json", "threat-actors/index.json"],
   "/internet-weather/": ["internet-weather/map.json", "internet-weather/ports.json", "internet-weather/data/scans.json", "internet-weather/data/weather.json"],
   "/space-desk/": ["space-desk/data/satellites.json", "space-desk/land.json"],

@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { APART, PLACES, START, THINGS, both, heard } from "../../signals/carry.js?v=sg9";
-import { FOUND, JAMS, OVER, SKY, STEPS, along, code, listen, second, tells, where } from "../../signals/gps.js?v=sg9";
-import { EXAMPLES, check24, flight, goodbye, headphones, network, place, ship, slices, speed, sum, tag } from "../../signals/make.js?v=sg9";
-import { Misread, read } from "../../signals/read.js?v=sg9";
-import { ANSWERS, ASKS, MARKS, STATIONS, glow, hzAt, hzWords, onScale, waveWords } from "../../signals/stations.js?v=sg9";
+import { APART, PLACES, START, THINGS, both, heard } from "../../signals/carry.js?v=sg10";
+import { FOUND, JAMS, OVER, SKY, STEPS, along, code, listen, second, tells, where } from "../../signals/gps.js?v=sg10";
+import { EXAMPLES, check24, flight, goodbye, headphones, network, place, ship, slices, speed, sum, tag } from "../../signals/make.js?v=sg10";
+import { Misread, read } from "../../signals/read.js?v=sg10";
+import { ANSWERS, ASKS, MARKS, STATIONS, glow, hzAt, hzWords, onScale, waveWords } from "../../signals/stations.js?v=sg10";
 import { TOWN } from "../../js/launcher-town.js?v=1";
 
 /*

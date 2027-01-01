@@ -50,9 +50,8 @@ ROUTES = (
     "/bitboard/#size",
     "/bitboard/#time=757382400",
     "/bitboard/#mode",
-    # Packets: the longest journey, a layer with flags, a layer as a list, and a tunnel.
+    # Packets: the essay, a layer with flags, one with long pieces, two tunnels and the sizes.
     "/packets/",
-    "/packets/#follow-https-vpn",
     "/packets/#read-syn",
     "/packets/#read-hello",
     "/packets/#read-vxlan",

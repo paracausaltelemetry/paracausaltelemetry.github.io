@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob20";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob21";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -152,17 +152,16 @@ const bitboard = (pen, w, h, t, ink) => {
   pen.globalAlpha = 1; pen.fillStyle = ink.text; pen.fillRect(Math.round(x(length)) - 1, top - 6, 2, tall + 8);
 };
 
-// Packets: down through the laptop, along the wire, and up as far as each machine
-// reads. The envelope grows on the way down, and is opened on the way up.
+// Packets: every square is a page, stood by its length. One is alone until the
+// pages are filled up to the same few lengths, and then it is one of a crowd.
+const hill = (high, lone, fills) => { const all = fills.map((wide) => { const have = {}; return high.flatMap((n, i) => Array.from({ length: n }, () => { const group = Math.floor(i / wide), at = have[group] = (have[group] ?? -1) + 1; return { group, x: group * wide + (at % wide), y: Math.floor(at / wide) }; })); }); const one = high.slice(0, lone).reduce((sum, n) => sum + n, 0); return { cols: high.length, rows: Math.max(...high), all, lit: all.map((set) => set.map(({ group }) => group === set[one].group)) }; };
+const HILLS = [hill([1, 3, 4, 6, 7, 9, 10, 10, 9, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 1, 1, 0, 0, 0], 19, [1, 4, 12]), hill([1, 3, 4, 5, 5, 4, 3, 2, 1, 0, 1, 0], 10, [1, 4, 6])];
 const packets = (pen, w, h, t, ink) => {
-  const thin = w < 170; const tall = thin ? [4, 2, 4] : [4, 1, 2, 2, 4]; const rows = 4, gap = 3; const row = Math.min((h - 36) / rows, 34), wide = Math.min((w - 32) / (tall.length * 1.45), 78), room = tall.length > 1 ? Math.min((w - 32 - wide * tall.length) / (tall.length - 1), wide * 0.8) : 0;
-  const left = (w - wide * tall.length - room * (tall.length - 1)) / 2, foot = (h + row * rows) / 2; const x = (i) => left + i * (wide + room), y = (level) => foot - row * (level + 0.5);
-  const way = [[x(0) + wide / 2, y(3)], [x(0) + wide / 2, y(0)]]; tall.forEach((n, i) => { if (!i) return; const last = i === tall.length - 1; if (last) way.push([x(i) + wide / 2, y(0)], [x(i) + wide / 2, y(3)]); else if (n > 1) way.push([x(i) + wide * 0.28, y(0)], [x(i) + wide * 0.28, y(n - 1)], [x(i) + wide * 0.72, y(n - 1)], [x(i) + wide * 0.72, y(0)]); });
-  const sizes = way.map(([a, b], i) => (i ? Math.hypot(a - way[i - 1][0], b - way[i - 1][1]) : 0)), whole = sizes.reduce((sum, n) => sum + n, 0); let gone = clamp((t % 6) / 5) * whole, at = way[0]; const trail = [way[0]];
-  for (let i = 1; i < way.length; i++) { if (gone >= sizes[i]) { gone -= sizes[i]; at = way[i]; trail.push(at); continue; } const k = gone / sizes[i]; at = [way[i - 1][0] + (way[i][0] - way[i - 1][0]) * k, way[i - 1][1] + (way[i][1] - way[i - 1][1]) * k]; trail.push(at); break; }
-  tall.forEach((n, i) => { for (let level = 0; level < n; level++) { const here = at[0] >= x(i) && at[0] <= x(i) + wide && Math.abs(at[1] - y(level)) <= row / 2; pen.globalAlpha = here ? 1 : 0.14; pen.fillStyle = here ? ink.accent : ink.text; pen.fillRect(x(i), foot - row * (level + 1), wide, row - gap); } });
-  const draw = (points, alpha, dash) => { pen.globalAlpha = alpha; pen.strokeStyle = ink.text; pen.lineWidth = 1.5; pen.setLineDash(dash); pen.beginPath(); points.forEach(([a, b], i) => (i ? pen.lineTo(a, b - gap / 2) : pen.moveTo(a, b - gap / 2))); pen.stroke(); pen.setLineDash([]); };
-  draw(way, 0.45, [2, 4]); draw(trail, 1, []); pen.globalAlpha = 1; pen.fillStyle = ink.back; pen.fillRect(at[0] - 7, at[1] - gap / 2 - 7, 14, 14); pen.fillStyle = ink.text; pen.fillRect(at[0] - 5, at[1] - gap / 2 - 5, 10, 10);
+  const { cols, rows, all, lit } = HILLS[w < 170 ? 1 : 0], at = t % 10, [from, to, since] = at < 2 ? [0, 0, 0] : at < 4.6 ? [0, 1, 2] : at < 7.4 ? [1, 2, 4.6] : [2, 0, 7.4], k = clamp((at - since) / 0.9), ease = k * k * (3 - 2 * k), now = k < 0.5 ? from : to;
+  const step = Math.min((w - 32) / cols, (h - 30) / (rows + 1)), size = step - Math.max(1.5, step * 0.18), left = (w - step * cols) / 2, foot = (h + step * rows) / 2;
+  // Each kind is filled in one go, so that squares passing over each other do not glow.
+  for (const on of [false, true]) { pen.beginPath(); all[to].forEach((end, i) => { if (lit[now][i] !== on) return; const start = all[from][i]; pen.rect(left + step * (start.x + (end.x - start.x) * ease), foot - step * (1 + start.y + (end.y - start.y) * ease), size, size); }); pen.globalAlpha = on ? 1 : 0.34; pen.fillStyle = on && now === 0 ? ink.accent : ink.text; pen.fill(); }
+  pen.globalAlpha = 0.45; pen.fillStyle = ink.text; pen.fillRect(left, foot + 4, step * cols, 1.5); pen.globalAlpha = 1;
 };
 
 // Certificates: each card carries its own key, and the key that signed it. The links
