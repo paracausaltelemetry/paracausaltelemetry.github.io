@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob16";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob17";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -304,7 +304,22 @@ const gates = (pen, w, h, t, ink) => {
   if (!through) { pen.globalAlpha = clamp(at / 0.3) * going; pen.fillStyle = ink.accent; pen.fillRect(Math.round(x) - 6, mid - 6, 12, 12); } pen.globalAlpha = 1;
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [lookup, 4.1], cloud: [gates, 7] };
+// Web pages: each file comes in on its own line, and its part of the page is there when it has. The last one shows you nothing.
+const arriving = (pen, w, h, t, ink) => {
+  // Side by side, or on a phone the page above and its files below.
+  const now = t % 8, going = clamp((7.4 - now) / 0.4), small = w < 190, wide = Math.min(w - 28, 340), left = Math.round((w - wide) / 2), tall = Math.round(Math.min(h - 26, small ? 148 : 116)), top = Math.round((h - tall) / 2), page = small ? wide : Math.round(wide * 0.42), high = small ? Math.round(tall * 0.55) : tall, bar = Math.max(9, Math.round(high * 0.12)), run = small ? left : left + page + Math.round(wide * 0.08), long = left + wide - run, first = small ? top + high + 12 : top, rows = top + tall - first;
+  pen.strokeStyle = ink.text; pen.lineWidth = 1.5; pen.globalAlpha = 1; pen.strokeRect(left + 0.75, top + 0.75, page - 1.5, high - 1.5); pen.globalAlpha = 0.45; pen.fillStyle = ink.text; pen.fillRect(left, top + bar, page, 1.5);
+  const inside = high - bar - 2, at = (x, y, a, b, alpha) => { pen.globalAlpha = alpha * going; pen.fillRect(Math.round(left + page * x), Math.round(top + bar + 2 + inside * y), Math.round(page * a), Math.max(3, Math.round(inside * b))); };
+  // Each file: when it is asked for, when it starts to come, when it is there, and what it puts on the page.
+  const files = [[0, 0.16, 0.34, () => { at(0.08, 0.1, 0.5, 0.09, 1); at(0.08, 0.68, 0.8, 0.045, 0.55); at(0.08, 0.76, 0.62, 0.045, 0.55); }], [0.3, 0.42, 0.78, () => at(0.08, 0.26, 0.84, 0.35, 0.4)], [0.3, 0.38, 0.58, () => at(0.08, 0.85, 0.34, 0.1, 1)], [0.34, 0.5, 0.66, () => at(0.74, 0.1, 0.18, 0.09, 1)], [0.44, 0.84, 0.92, null]], past = clamp((now - 0.5) / 4.6), step = rows / files.length, thick = Math.max(6, Math.round(step * 0.42));
+  files.forEach(([asked, comes, there, draw], k) => {
+    const y = Math.round(first + step * (k + 0.5)), x = (part) => Math.round(run + long * part), till = (part) => x(Math.min(part, Math.max(past, asked))); pen.fillStyle = draw ? ink.text : ink.accent; pen.globalAlpha = 0.18 * going; pen.fillRect(x(comes), y - thick / 2, x(there) - x(comes), thick);
+    if (past > asked) { pen.globalAlpha = 0.7 * going; pen.fillRect(x(asked), y - 1, till(comes) - x(asked), 2); } if (past > comes) { pen.globalAlpha = going; pen.fillRect(x(comes), y - thick / 2, till(there) - x(comes), thick); } pen.fillStyle = ink.text; if (draw && past >= there) draw();
+  });
+  if (past < 1) { pen.globalAlpha = going; pen.fillStyle = ink.text; pen.fillRect(Math.round(run + long * past), first - 3, 1.5, rows + 6); } pen.globalAlpha = 1;
+};
+
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [lookup, 4.1], cloud: [gates, 7], "web-pages": [arriving, 5.6] };
 
 /* ---------- in the page itself ---------- */
 

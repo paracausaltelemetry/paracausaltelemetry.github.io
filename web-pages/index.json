@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "label": "How a web page works",
+      "type": "Web pages",
+      "detail": "What your browser fetches, who checks, and what keeps sites apart",
+      "href": "/web-pages/",
+      "terms": [
+        "web page",
+        "web pages",
+        "how a website works",
+        "how websites work",
+        "how browsers work",
+        "web security",
+        "browser security"
+      ]
+    },
+    {
+      "label": "Opening a web page, file by file",
+      "type": "Web pages",
+      "detail": "Nine files from three companies, and what is on the screen at each moment",
+      "href": "/web-pages/#load",
+      "terms": [
+        "waterfall",
+        "critical rendering path",
+        "render blocking",
+        "defer async",
+        "page load",
+        "third party scripts",
+        "browser cache"
+      ]
+    },
+    {
+      "label": "Who checks what a page sends",
+      "type": "Web pages",
+      "detail": "Change the price, the number or the address, and see what the shop does",
+      "href": "/web-pages/#checks",
+      "terms": [
+        "client side validation",
+        "server side validation",
+        "hidden field",
+        "parameter tampering",
+        "price tampering",
+        "broken access control"
+      ]
+    },
+    {
+      "label": "What one site may ask of another",
+      "type": "Web pages",
+      "detail": "Whether it is sent, whether your cookie goes along, and who may read the answer",
+      "href": "/web-pages/#sites",
+      "terms": [
+        "same origin policy",
+        "same origin",
+        "cors",
+        "samesite",
+        "samesite cookie",
+        "third party cookies",
+        "clickjacking",
+        "sec-fetch-site",
+        "cross origin"
+      ]
+    },
+    {
+      "label": "What a stranger's script could do",
+      "type": "Web pages",
+      "detail": "Type a comment, and see what a browser makes of it",
+      "href": "/web-pages/#stranger",
+      "terms": [
+        "html escaping",
+        "output encoding",
+        "html sanitizer",
+        "stored xss example",
+        "dom tree"
+      ]
+    },
+    {
+      "label": "A script from another company",
+      "type": "Web pages",
+      "detail": "What happens on the day that somebody changes it",
+      "href": "/web-pages/#let",
+      "terms": [
+        "third party javascript",
+        "subresource integrity",
+        "sri",
+        "integrity hash",
+        "web skimming",
+        "magecart",
+        "polyfill"
+      ]
+    },
+    {
+      "label": "Read the headers of a website",
+      "type": "Web pages",
+      "detail": "Paste them, and see in plain words what is left open",
+      "href": "/web-pages/#says",
+      "terms": [
+        "security headers",
+        "http headers",
+        "header checker",
+        "content security policy",
+        "csp",
+        "csp evaluator",
+        "hsts",
+        "x-frame-options",
+        "frame-ancestors",
+        "referrer policy",
+        "permissions policy",
+        "nosniff"
+      ]
+    }
+  ]
+}

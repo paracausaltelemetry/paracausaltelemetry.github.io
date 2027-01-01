@@ -1,7 +1,7 @@
 // DNS (/dns/): who can tell that you looked for a name. Every message goes past a row of places.
 // What each place learns is worked out from what is sealed, up to where, and whose address is on
 // the outside. No page in here, so tests/dns/run.mjs can check it.
-import { ZONE } from "./lookup.js?v=dn2";
+import { ZONE } from "./lookup.js?v=dn3";
 
 export const SITE = "www.shop.example", ADDRESS = ZONE.shop.records[0].said;
 export const PLACE = {

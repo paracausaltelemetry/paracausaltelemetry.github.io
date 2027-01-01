@@ -26,13 +26,14 @@ export const commandItems = [
   { label: "Active Directory", detail: "The list that a company runs on: who can change what, which policy wins, how the copies keep up, and the way up from one person to everything", href: "/active-directory/", terms: ["active directory", "ad", "ad ds", "windows domain"] },
   { label: "DNS", detail: "How a name is looked up, who can read it on the way, how an answer is faked, what it does for mail, and messages hidden in names", href: "/dns/", terms: ["dns", "domain name system", "name resolution"] },
   { label: "The cloud", detail: "Who may do what in a cloud account, how files are left open, what a stolen key opens and what ends it, and what is written down", href: "/cloud/", terms: ["cloud", "cloud security", "cloud account"] },
+  { label: "How a web page works", detail: "What a browser fetches, what a visitor can change, what one site may do with another, and what a stranger's script could reach", href: "/web-pages/", terms: ["web page", "web pages", "web security", "browser security"] },
   { label: "Field guides", detail: "Working references for MSSP tools, starting with Google SecOps UDM search", href: "/field-guides/", terms: ["field guides", "secops", "chronicle", "udm", "siem", "mssp"] },
   { label: "Threat Actors", detail: "Source-resolved CTI dossiers, designations, campaigns, TTPs, and indicators", href: "/#threat-actors" }
 ];
 
 // writeups and talk slides carry "words": the distinctive words of their
 // text, so a search for a tool or technique finds the page that uses it
-const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json", "/internet-weather/index.json", "/bitboard/index.json", "/packets/index.json", "/certificates/index.json", "/quantum/index.json", "/linux/index.json", "/windows/index.json", "/signing-in/index.json", "/signals/index.json", "/vms-and-containers/index.json", "/active-directory/index.json", "/dns/index.json", "/cloud/index.json"];
+const INDEXES = ["/writeups/search.json", "/talks/index.json", "/threat-actors/index.json", "/links/index.json", "/field-guides/index.json", "/cpts/index.json", "/observer/index.json", "/breakpoint/index.json", "/outbreaks/index.json", "/space-desk/index.json", "/internet-weather/index.json", "/bitboard/index.json", "/packets/index.json", "/certificates/index.json", "/quantum/index.json", "/linux/index.json", "/windows/index.json", "/signing-in/index.json", "/signals/index.json", "/vms-and-containers/index.json", "/active-directory/index.json", "/dns/index.json", "/cloud/index.json", "/web-pages/index.json"];
 const LIMIT = 9;
 const PER_SECTION = 4;
 

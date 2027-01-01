@@ -2,15 +2,15 @@
 // check.js, sign.js and journey.js, which hold every rule and every word. The keys are
 // made in this browser each time the page opens. A pasted certificate stays here too,
 // and is never put in the address.
-import { initCommandPalette } from "../js/command-palette.js?v=search22";
+import { initCommandPalette } from "../js/command-palette.js?v=search23";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { CASES, check, scene, verdict } from "./check.js?v=ct9";
-import { hex } from "./der.js?v=ct9";
-import { PARTIES, journey } from "./journey.js?v=ct9";
-import { SITE, makeWorld, request, sha256 } from "./make.js?v=ct9";
-import { DAY, Misread, colons, day, describe, listed, notices, open, pem, plural, sameName, signedBy, unpaste } from "./read.js?v=ct9";
-import { apart, bitsOf, hashOf, holds, newSeal, nudge, stamp, unseal } from "./sign.js?v=ct9";
+import { CASES, check, scene, verdict } from "./check.js?v=ct10";
+import { hex } from "./der.js?v=ct10";
+import { PARTIES, journey } from "./journey.js?v=ct10";
+import { SITE, makeWorld, request, sha256 } from "./make.js?v=ct10";
+import { DAY, Misread, colons, day, describe, listed, notices, open, pem, plural, sameName, signedBy, unpaste } from "./read.js?v=ct10";
+import { apart, bitsOf, hashOf, holds, newSeal, nudge, stamp, unseal } from "./sign.js?v=ct10";
 
 const $ = (id) => document.getElementById(id); const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

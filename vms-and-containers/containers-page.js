@@ -1,14 +1,14 @@
 // VMs and containers (/vms-and-containers/): draws five views of what is in stacks.js,
 // guest.js, walls.js, image.js and out.js, which hold every rule and every word. A solid
 // block is the wall between two apps. Red means that somebody has got through.
-import { initCommandPalette } from "../js/command-palette.js?v=search22";
+import { initCommandPalette } from "../js/command-palette.js?v=search23";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { ACTS, PAGES, PARTS, PROGRAM, TABLES, give, owner, real } from "./guest.js?v=vc4";
-import { CHANGES, make, see, short } from "./image.js?v=vc4";
-import { ENDS, HOMES, REACH, ROADS, outcome } from "./out.js?v=vc4";
-import { KINDS, WAYS, between, spans, starts } from "./stacks.js?v=vc4";
-import { CAN, PRESETS, WALLS, can, preset, verdict, why } from "./walls.js?v=vc4";
+import { ACTS, PAGES, PARTS, PROGRAM, TABLES, give, owner, real } from "./guest.js?v=vc5";
+import { CHANGES, make, see, short } from "./image.js?v=vc5";
+import { ENDS, HOMES, REACH, ROADS, outcome } from "./out.js?v=vc5";
+import { KINDS, WAYS, between, spans, starts } from "./stacks.js?v=vc5";
+import { CAN, PRESETS, WALLS, can, preset, verdict, why } from "./walls.js?v=vc5";
 
 const $ = (id) => document.getElementById(id), SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

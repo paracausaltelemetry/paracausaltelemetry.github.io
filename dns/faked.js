@@ -2,7 +2,7 @@
 // your screen is one line of places. A lie goes in at one of them, and everything after it is
 // told the lie, until something on the way refuses it. No page in here, so tests/dns/run.mjs can
 // check it.
-import { check, newKey, pointer, same, sign } from "./wire.js?v=dn2";
+import { check, newKey, pointer, same, sign } from "./wire.js?v=dn3";
 
 export const LINE = [
   { id: "account", name: "The owner's account", what: "where the name was bought" },

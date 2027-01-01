@@ -2,15 +2,15 @@
 // log.js, and puts a pasted policy into words with policy.js. They hold every rule and every
 // word. Blue (red in light mode) is what is being looked at, solid is yours or is written down,
 // hatching is found nowhere, and red is a stranger or a thief who gets in, and nothing else.
-import { initCommandPalette } from "../js/command-palette.js?v=search22";
+import { initCommandPalette } from "../js/command-palette.js?v=search23";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { TROUBLE, answer } from "./job.js?v=cl1";
-import { EVENTS, PLACES, about, flip, found, where, words as logWords } from "./log.js?v=cl1";
-import { THING, ends, play, verdict } from "./open.js?v=cl1";
-import { EXAMPLES, explain } from "./policy.js?v=cl1";
-import { ASK, GATES, PERSON, ask, empty, gates, words, written } from "./rights.js?v=cl1";
-import { START, STEPS, after, along, holds, left, opens, person, reach } from "./stolen.js?v=cl1";
+import { TROUBLE, answer } from "./job.js?v=cl2";
+import { EVENTS, PLACES, about, flip, found, where, words as logWords } from "./log.js?v=cl2";
+import { THING, ends, play, verdict } from "./open.js?v=cl2";
+import { EXAMPLES, explain } from "./policy.js?v=cl2";
+import { ASK, GATES, PERSON, ask, empty, gates, words, written } from "./rights.js?v=cl2";
+import { START, STEPS, after, along, holds, left, opens, person, reach } from "./stolen.js?v=cl2";
 
 const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

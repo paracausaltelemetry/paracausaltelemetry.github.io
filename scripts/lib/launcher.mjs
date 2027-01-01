@@ -134,7 +134,8 @@ export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
                 { id: "vms-and-containers", name: "VMs and containers", href: "/vms-and-containers/", note: "Two apps share one computer, and somebody breaks into one. See what stands between them, and which ways out work.", verb: "Compare them", more: ["/vms-and-containers/#container-docker", "Build a container"] },
                 { id: "active-directory", name: "Active Directory", href: "/active-directory/", note: "Look round a company's list as three of its people, and see who can change what. Then follow a thief up it, and cut them off.", verb: "Look round", more: ["/active-directory/#way", "Follow the way up"] },
                 { id: "dns", name: "DNS", href: "/dns/", note: "Follow a name as it is looked up, and see who can read it on the way. Then put in a lie, and find what stops it.", verb: "Follow one", more: ["/dns/#hidden", "Find a hidden message"] },
-                { id: "cloud", name: "The cloud", href: "/cloud/", note: "Ask for something, and see which of four gates says no. Then lose a key, and find out what it opens and what ends it.", verb: "Ask for something", more: ["/cloud/#stolen", "Follow a stolen key"] }
+                { id: "cloud", name: "The cloud", href: "/cloud/", note: "Ask for something, and see which of four gates says no. Then lose a key, and find out what it opens and what ends it.", verb: "Ask for something", more: ["/cloud/#stolen", "Follow a stolen key"] },
+                { id: "web-pages", name: "Web pages", href: "/web-pages/", note: "Watch one come together, file by file. Then change the price before you send it, and see what the page next door can do.", verb: "Open a page", more: ["/web-pages/#says", "Read a site's headers"] }
               ].map(tool).join("\n              ")}
             </ul>
           </div>`;

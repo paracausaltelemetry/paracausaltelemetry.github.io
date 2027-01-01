@@ -2,8 +2,8 @@
 // its owner may, and may become others. Which of the seven things that opens is asked of
 // decide() in policy.js, one by one. Then what the thief has by then, how long each of those
 // works, and which of your steps ends it. No page in here, so tests/cloud/run.mjs can check it.
-import { decide } from "./policy.js?v=cl1";
-import { COPIES, SHOP, policy } from "./rights.js?v=cl1";
+import { decide } from "./policy.js?v=cl2";
+import { COPIES, SHOP, policy } from "./rights.js?v=cl2";
 
 const role = (name) => `arn:aws:iam::${SHOP}:role/${name}`, allow = (Action, Resource) => ({ Effect: "Allow", Action, Resource });
 const WHO = {

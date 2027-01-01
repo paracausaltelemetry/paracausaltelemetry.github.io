@@ -115,6 +115,12 @@ ROUTES = (
     "/cloud/#open-supplier",
     "/cloud/#stolen-code",
     "/cloud/#log-copy",
+    # Web pages: one file, another person's order, a stranger who reads, a quote that gets out, and a careless site.
+    "/web-pages/#load-count",
+    "/web-pages/#checks-order",
+    "/web-pages/#sites-stranger-read",
+    "/web-pages/#stranger-box-quote",
+    "/web-pages/#says-looks",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

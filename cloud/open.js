@@ -2,8 +2,8 @@
 // a role for a supplier. Somebody tries to get at each in a few ways, and each guard is asked in
 // turn. Who gets through is worked out from what the guards really check, so none of it is
 // written in. No page in here, so tests/cloud/run.mjs can check every combination.
-import { decide } from "./policy.js?v=cl1";
-import { SHOP, policy } from "./rights.js?v=cl1";
+import { decide } from "./policy.js?v=cl2";
+import { SHOP, policy } from "./rights.js?v=cl2";
 
 const TOOL = "444455556666", STRANGER = "123456789012", NUMBER = "shop-7f3a", OFFICE = "198.51.100.0/24";
 const everybody = (name) => decide({ who: { kind: "anybody" }, action: "s3:GetObject", on: "arn:aws:s3:::shop-orders/10492.json", owner: SHOP }, { thing: name }).allowed;
