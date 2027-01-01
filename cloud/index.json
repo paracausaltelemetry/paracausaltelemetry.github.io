@@ -4,131 +4,114 @@
     {
       "label": "The cloud",
       "type": "The cloud",
-      "detail": "Who may do what, what is left open, what a stolen key opens",
+      "detail": "What the star in a policy lets in, and what you can still be sure of",
       "href": "/cloud/",
       "terms": [
         "cloud",
         "cloud security",
-        "cloud computing",
+        "aws security",
         "cloud account",
-        "how the cloud works"
+        "cloud access policies"
       ]
     },
     {
-      "label": "Whose job it is in the cloud",
+      "label": "IAM policy: what one allows now, and what it allowed then",
       "type": "The cloud",
-      "detail": "Which parts are yours, in four ways of running the same shop",
-      "href": "/cloud/#job",
-      "terms": [
-        "shared responsibility model",
-        "shared responsibility",
-        "iaas",
-        "paas",
-        "saas",
-        "iaas paas saas",
-        "serverless"
-      ]
-    },
-    {
-      "label": "Who may do what in the cloud",
-      "type": "The cloud",
-      "detail": "How policies add up, gate by gate, and why one no is enough",
-      "href": "/cloud/#rights",
-      "terms": [
-        "iam policy evaluation",
-        "policy evaluation",
-        "explicit deny",
-        "implicit deny",
-        "permissions boundary",
-        "service control policy",
-        "scp",
-        "resource policy",
-        "bucket policy",
-        "cross account access"
-      ]
-    },
-    {
-      "label": "Read a cloud policy in plain words",
-      "type": "The cloud",
-      "detail": "Paste one, and see what it allows and what to look at twice",
-      "href": "/cloud/#read",
+      "detail": "Amazon's ready-made policies, or one of your own",
+      "href": "/cloud/#live",
       "terms": [
         "iam policy",
-        "policy reader",
-        "explain policy",
         "iam policy explained",
-        "policy json",
-        "trust policy",
-        "principal star"
+        "aws managed policies",
+        "read a policy",
+        "policy reader",
+        "policy drift",
+        "amazonec2fullaccess"
       ]
     },
     {
-      "label": "How a file in the cloud is left open",
+      "label": "The star in a cloud policy",
       "type": "The cloud",
-      "detail": "Three ways it happens, and what stops each of them",
-      "href": "/cloud/#open-file",
+      "detail": "Who decides what it means, and how 473 actions became 1,207",
+      "href": "/cloud/#the-star",
       "terms": [
-        "open bucket",
-        "open buckets",
+        "wildcard",
+        "wildcard permissions",
+        "policy wildcard",
+        "iam wildcard",
+        "ec2 star",
+        "iam actions"
+      ]
+    },
+    {
+      "label": "Two ways for a policy to go out of date",
+      "type": "The cloud",
+      "detail": "Allow by name and it falls short. Allow by star and it grows",
+      "href": "/cloud/#two-ways",
+      "terms": [
+        "readonlyaccess",
+        "fail-safe defaults",
+        "default deny",
+        "allow list",
+        "saltzer and schroeder"
+      ]
+    },
+    {
+      "label": "When a list of permissions no longer fits",
+      "type": "The cloud",
+      "detail": "6,144 characters, and 10,313 needed",
+      "href": "/cloud/#the-list",
+      "terms": [
+        "least privilege",
+        "iam policy size",
+        "policy size limit",
+        "6144",
+        "custom role",
+        "azure contributor"
+      ]
+    },
+    {
+      "label": "Everything except three things",
+      "type": "The cloud",
+      "detail": "PowerUserAccess, and the 518 ways to hand out access that it keeps",
+      "href": "/cloud/#everything-except",
+      "terms": [
+        "poweruseraccess",
+        "power user access",
+        "notaction",
+        "permissions management"
+      ]
+    },
+    {
+      "label": "Permissions that make permissions",
+      "type": "The cloud",
+      "detail": "Why no program can always say who could end up with what",
+      "href": "/cloud/#reach",
+      "terms": [
+        "privilege escalation in the cloud",
+        "iam privilege escalation",
+        "safety problem",
+        "harrison ruzzo ullman",
+        "take-grant",
+        "access matrix"
+      ]
+    },
+    {
+      "label": "What can be proved about a cloud account",
+      "type": "The cloud",
+      "detail": "Questions about who, a data perimeter, and a star in a Deny",
+      "href": "/cloud/#certain",
+      "terms": [
+        "zelkova",
+        "data perimeter",
+        "service control policy",
+        "scp",
+        "resource control policy",
+        "rcp",
+        "explicit deny",
         "block public access",
-        "signed link",
-        "bucket acl",
-        "leaky bucket"
-      ]
-    },
-    {
-      "label": "How a cloud database is left open",
-      "type": "The cloud",
-      "detail": "Straight at it, or through a copy of its disk",
-      "href": "/cloud/#open-database",
-      "terms": [
-        "public database",
-        "security group",
-        "public snapshot",
-        "exposed database"
-      ]
-    },
-    {
-      "label": "A way in for a supplier",
-      "type": "The cloud",
-      "detail": "A role they can become, and who else can",
-      "href": "/cloud/#open-supplier",
-      "terms": [
-        "external id",
-        "confused deputy",
-        "third party role",
-        "assume role",
-        "cross account role",
-        "qubole"
-      ]
-    },
-    {
-      "label": "What a stolen cloud key opens",
-      "type": "The cloud",
-      "detail": "What it can do, who it can become, and what ends it",
-      "href": "/cloud/#stolen",
-      "terms": [
-        "stolen access key",
-        "stolen cloud key",
-        "passrole",
-        "revoke sessions",
-        "rotate credentials",
-        "session token",
-        "blast radius"
-      ]
-    },
-    {
-      "label": "What a cloud account writes down",
-      "type": "The cloud",
-      "detail": "Ten steps of a thief, and where each of them can be found",
-      "href": "/cloud/#log",
-      "terms": [
-        "cloudtrail data events",
-        "event history",
-        "data events",
-        "cloud logging",
-        "stoplogging",
-        "organization trail"
+        "access analyzer",
+        "automated reasoning"
       ]
     }
   ]

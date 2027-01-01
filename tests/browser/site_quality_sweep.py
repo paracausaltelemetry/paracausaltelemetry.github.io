@@ -108,12 +108,10 @@ ROUTES = (
     "/dns/#www.cam.ac.uk",
     "/dns/#www.google.com",
     "/dns/#thirty",
-    # The cloud: whose job, a refusal, a supplier's way in, everything a key opens, and what was written down.
-    "/cloud/#job-system",
-    "/cloud/#rights-dev-log",
-    "/cloud/#open-supplier",
-    "/cloud/#stolen-code",
-    "/cloud/#log-copy",
+    # The cloud: the policy with exceptions, the longest one, and a heading by address.
+    "/cloud/#PowerUserAccess",
+    "/cloud/#AdministratorAccess",
+    "/cloud/#certain",
     # Web pages: one file, another person's order, a stranger who reads, a quote that gets out, and a careless site.
     "/web-pages/#load-count",
     "/web-pages/#checks-order",

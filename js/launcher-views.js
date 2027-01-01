@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob18";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob19";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -293,14 +293,17 @@ const answers = (pen, w, h, t, ink) => {
   pen.globalAlpha = 1; pen.fillStyle = ink.back; pen.textBaseline = "middle"; pen.textAlign = "center"; pen.font = `600 ${Math.round(Math.min(17, high * 0.46, across * (wide < 150 ? 0.16 : 0.11)))}px ${ink.font}`; pen.fillText(wide < 150 ? "example.org" : "www.example.org", at + across / 2, top + high / 2 + 1); pen.textAlign = "left";
 };
 
-// The cloud: whoever asks has to get past four gates. The first request does. The second is stopped, and one no is enough.
-const gates = (pen, w, h, t, ink) => {
-  const now = t % 8.6, again = now >= 4.2, at = again ? now - 4.2 : now, going = clamp(((again ? 4.3 : 4.1) - at) / 0.35), wide = Math.min(w - 28, 330), left = Math.round((w - wide) / 2), mid = Math.round(h / 2), box = Math.round(Math.min(44, h * 0.3, wide * 0.2)), tall = Math.round(Math.min(h - 28, 104, wide * 0.85)), thin = Math.max(5, Math.round(wide * 0.03)), run = wide - box, gate = (k) => Math.round(left + run * (0.17 + 0.22 * k)), near = Math.min(20, run * 0.1);
-  const stop = gate(2) - 10, far = left + run * clamp((at - 0.3) / 2.5), x = again ? Math.min(stop, far) : far, held = again && far >= stop, through = !again && far >= left + run, open = Math.min(15, tall * 0.2);
-  pen.fillStyle = ink.text; pen.globalAlpha = 0.3; pen.fillRect(left, mid - 1, run, 2); pen.globalAlpha = going; pen.fillRect(left, mid - 3, x - left, 6);
-  for (let k = 0; k < 4; k += 1) { const wait = again && k >= 2, part = wait ? 0 : clamp((x - gate(k) + near + 8) / near) * going, hole = Math.round(part * open), here = held && k === 2; pen.globalAlpha = here ? 1 : 0.35 + 0.65 * part; pen.fillStyle = here && going > 0.5 ? ink.accent : ink.text; const half = Math.round(tall / 2); pen.fillRect(gate(k), mid - half, thin, half - hole); pen.fillRect(gate(k), mid + hole, thin, half - hole); }
-  const end = left + run; pen.globalAlpha = 1; pen.strokeStyle = ink.text; pen.lineWidth = 1.5; pen.strokeRect(end + 0.75, mid - box / 2 + 0.75, box - 1.5, box - 1.5); if (through) { pen.globalAlpha = going; pen.fillStyle = ink.text; pen.fillRect(end, mid - box / 2, box, box); }
-  if (!through) { pen.globalAlpha = clamp(at / 0.3) * going; pen.fillStyle = ink.accent; pen.fillRect(Math.round(x) - 6, mid - 6, 12, 12); } pen.globalAlpha = 1;
+// The cloud: the line stays as it was written. What it allows goes on growing.
+const spreading = (pen, w, h, t, ink) => {
+  const now = t % 9, wide = Math.min(w - 32, 330), pitch = Math.max(9, Math.min(14, Math.round(wide / 23))), side = pitch - 3, row = Math.floor((wide + 3) / pitch), size = Math.round(Math.min(17, Math.max(13, wide * 0.055))), rows = Math.max(3, Math.min(8, Math.floor((h - 30 - size - 14) / pitch)));
+  const left = Math.round((w - row * pitch + 3) / 2), top = Math.round((h - size - 14 - rows * pitch + 3) / 2), all = row * rows, old = Math.round(all * 0.39), past = clamp((now - 0.9) / 5.2), back = clamp((8.8 - now) / 0.5);
+  pen.globalAlpha = 1; pen.fillStyle = ink.text; pen.textBaseline = "top"; pen.textAlign = "left"; pen.font = `600 ${size}px ${ink.font}`; pen.fillText("Allow ec2:*", left, top);
+  for (let k = 0; k < all; k += 1) {
+    // They come in a few at a time, and not evenly.
+    const due = k < old ? 0 : (Math.floor(((k - old) / (all - old)) * 13) / 13) * 0.94 + 0.02, here = k < old ? 1 : clamp((past - due) / 0.035) * back; if (!here) continue;
+    pen.globalAlpha = here; pen.fillStyle = k < old ? ink.text : ink.accent; pen.fillRect(left + (k % row) * pitch, top + size + 14 + Math.floor(k / row) * pitch, side, side);
+  }
+  pen.globalAlpha = 1;
 };
 
 // Web pages: each file comes in on its own line, and its part of the page is there when it has. The last one shows you nothing.
@@ -318,7 +321,7 @@ const arriving = (pen, w, h, t, ink) => {
   if (past < 1) { pen.globalAlpha = going; pen.fillStyle = ink.text; pen.fillRect(Math.round(run + long * past), first - 3, 1.5, rows + 6); } pen.globalAlpha = 1;
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [answers, 2.6], cloud: [gates, 7], "web-pages": [arriving, 5.6] };
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [answers, 2.6], cloud: [spreading, 7], "web-pages": [arriving, 5.6] };
 
 /* ---------- in the page itself ---------- */
 

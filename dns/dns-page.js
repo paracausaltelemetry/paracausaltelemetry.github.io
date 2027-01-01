@@ -1,9 +1,9 @@
 // The live figure on /dns/: who a name rests on, and what happens if one of them lies or goes
 // quiet. The sums are in reason.js and the asking in walk.js. This only draws and fetches.
-import { walk, isGlued, ROOT } from "./walk.js?v=dn4";
-import { canForge, canLose, forgedZones, foundZones, serversOf, shareForged, wayTo, isForged, openZone } from "./reason.js?v=dn4";
-import { runs } from "./who-runs.js?v=dn4";
-import { initCommandPalette } from "../js/command-palette.js?v=search24";
+import { walk, isGlued, ROOT } from "./walk.js?v=dn5";
+import { canForge, canLose, forgedZones, foundZones, serversOf, shareForged, wayTo, isForged, openZone } from "./reason.js?v=dn5";
+import { runs } from "./who-runs.js?v=dn5";
+import { initCommandPalette } from "../js/command-palette.js?v=search25";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
 
@@ -20,7 +20,7 @@ const h = (tag, props = {}, ...inside) => {
 const tree = $("tree");
 const sky = tree.querySelector("svg");
 const list = tree.querySelector("ol");
-const V = "dn4";
+const V = "dn5";
 let measured = new Map();
 let day = "";
 let graph = null;

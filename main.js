@@ -2,9 +2,9 @@ import { portfolio } from "./content.js?v=276fa973-launch";
 import { initPlatform } from "./js/platform.js?v=276fa973-static";
 import { initTheme } from "./js/theme.js?v=276fa973-signal4";
 import { initLatest } from "./js/latest.js?v=276fa973-by";
-import { initCommandPalette } from "./js/command-palette.js?v=search24";
+import { initCommandPalette } from "./js/command-palette.js?v=search25";
 import { initHeroDither } from "./js/hero-dither.js?v=276fa973-idle";
-import { initLauncher } from "./js/launcher.js?v=22";
+import { initLauncher } from "./js/launcher.js?v=23";
 import { initSiteHeader } from "./js/site-header.js?v=276fa973-header2";
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -1,13 +1,13 @@
 // Inside Windows (/windows/): draws four views of one office computer. What runs is in
 // machine.js, where things are kept in files.js, what is written down in logs.js and what
 // the commands print in tools.js. Nothing here is sent anywhere.
-import { initCommandPalette } from "../js/command-palette.js?v=search24";
+import { initCommandPalette } from "../js/command-palette.js?v=search25";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { BOXES, HIVES, LAB, PEOPLE, counts, fileAt, inBox, lab, labCan, loaded, rights, tellLab, why } from "./files.js?v=wn9";
-import { EVENTS, PLACES, POLICY, speakers, tellLeft, unasked, ways, written } from "./logs.js?v=wn9";
-import { ACTIONS, KINDS, PROGRAMS, level, line, play, tree } from "./machine.js?v=wn9";
-import { TOOLS, commandOf, output } from "./tools.js?v=wn9";
+import { BOXES, HIVES, LAB, PEOPLE, counts, fileAt, inBox, lab, labCan, loaded, rights, tellLab, why } from "./files.js?v=wn10";
+import { EVENTS, PLACES, POLICY, speakers, tellLeft, unasked, ways, written } from "./logs.js?v=wn10";
+import { ACTIONS, KINDS, PROGRAMS, level, line, play, tree } from "./machine.js?v=wn10";
+import { TOOLS, commandOf, output } from "./tools.js?v=wn10";
 
 const $ = (id) => document.getElementById(id); const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

@@ -3,14 +3,14 @@
 // is being looked at or was changed, and red is a stranger or a thief who gets something, and
 // nothing else. What is typed here is read by the browser without running it, and is only ever
 // written out again as text.
-import { initCommandPalette } from "../js/command-palette.js?v=search24";
+import { initCommandPalette } from "../js/command-palette.js?v=search25";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { CHECKS, KINDS as REQUESTS, TRY, changed, missing, request, serve } from "./checks.js?v=wb2";
-import { EXAMPLES as SAID, ask as would, explain, words as saidWords } from "./headers.js?v=wb2";
-import { FILE, START as FIRST, about, fetchAll, seconds, screen, words as loadWords } from "./load.js?v=wb2";
-import { ASK, FROM, START as SET, compare, words as siteWords } from "./sites.js?v=wb2";
-import { EXAMPLES, LET, PLACES, ZONES, allowed, letIn, line as written, programs, words as typedWords } from "./stranger.js?v=wb2";
+import { CHECKS, KINDS as REQUESTS, TRY, changed, missing, request, serve } from "./checks.js?v=wb3";
+import { EXAMPLES as SAID, ask as would, explain, words as saidWords } from "./headers.js?v=wb3";
+import { FILE, START as FIRST, about, fetchAll, seconds, screen, words as loadWords } from "./load.js?v=wb3";
+import { ASK, FROM, START as SET, compare, words as siteWords } from "./sites.js?v=wb3";
+import { EXAMPLES, LET, PLACES, ZONES, allowed, letIn, line as written, programs, words as typedWords } from "./stranger.js?v=wb3";
 
 const h = (tag, props = {}, ...inside) => {
   const node = document.createElement(tag);

@@ -1,7 +1,7 @@
 // The two drawings in the industrial guide that can be worked: the levels of a
 // plant, and a small made-up controller to talk to. guide-page.js loads this
 // only when a guide has one of them. Both are complete without scripts.
-import { PUMP, START, TANK, plain, settles, talk } from "./modbus.js?v=fg28";
+import { PUMP, START, TANK, plain, settles, talk } from "./modbus.js?v=fg29";
 
 // The stack of levels: pick a way through it, and it is drawn on the board, a
 // line from box to box, with its steps beside it. The page without scripts has

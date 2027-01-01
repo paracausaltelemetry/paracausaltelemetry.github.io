@@ -1,5 +1,5 @@
 import { createFacets } from "./facets.js?v=276fa973-1";
-import { search, suggest } from "./search.js?v=ow23";
+import { search, suggest } from "./search.js?v=ow24";
 import { highlightElement } from "../highlight.js?v=276fa973";
 import { renderInside, renderOpened, renderRecord, renderWalk } from "./walk.js?v=ow8";
 

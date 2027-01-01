@@ -1,122 +1,148 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { LAYERS, TROUBLE, WAYS, answer, isYours } from "../../cloud/job.js";
-import { EVENTS, PLACES, SWITCHES as LOGS, WHEN, about, flip, found, where, words as logWords } from "../../cloud/log.js";
-import { THING, THINGS as LEFT, ends, follow, play, verdict } from "../../cloud/open.js";
-import { EXAMPLES, decide, explain, fits } from "../../cloud/policy.js";
-import { ASKS, GATES, PEOPLE, SWITCHES, ask, empty, gates, papers, policy, words, written } from "../../cloud/rights.js";
-import { MARKS, START, STARTS, STEPS, SWITCHES as CUTS, THINGS, after, along, holds, left, opens, person, reach } from "../../cloud/stolen.js";
+import { readFileSync } from "node:fs";
+import { asLines, copyAfter, covered, fits, growth, hasStar, readPolicy, since, unpack } from "../../cloud/drift.js";
+import { blocksOf, layOut, placeOf, squareAt } from "../../cloud/field.js";
 
 /*
- * The cloud (/cloud/): the rules behind the five views, with no page. Whose job each part is, held
- * against Microsoft's own table. Who may do what, held against the examples in Amazon's own pages
- * and against a second set of rules written out another way. Then what is left open, what a stolen
- * key opens and what ends it, and what is written down. Run `node tests/cloud/run.mjs`.
+ * The cloud (/cloud/): what a policy allows, and how much of it is newer than the policy. Every
+ * policy is counted again with a second way of matching, written without the page's, and both are
+ * held against the count that came with the data. Then the patterns, reading what somebody typed,
+ * where the squares go, and the page itself. Run `node tests/cloud/run.mjs`. It asks nobody anything.
  */
 let count = 0;
 const ok = (value, note) => { assert.ok(value, note); count += 1; };
 const same = (a, b, note) => { assert.deepEqual(a, b, note); count += 1; };
-const sentence = (one) => ok(/^[A-Z0-9].*[.]$/s.test(one) && !/undefined|null|NaN|\u2013|\u2014|\s\s/.test(one), one);
-/** Every way of pressing a set of switches. */
-const ways = (ids) => Array.from({ length: 2 ** ids.length }, (_, n) => new Set(ids.filter((_, k) => n & (1 << k))));
-let seed = 7; const random = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }, pick = (all) => all[Math.floor(random() * all.length)];
+const file = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const json = (path) => JSON.parse(file(path));
 
-/* ---------- stars and question marks ---------- */
-for (const [pattern, text, want] of [["*", "", true], ["s3:*", "s3:GetObject", true], ["s3:*Object*", "s3:PutObjectAcl", true], ["a?c", "abc", true], ["a?c", "ac", false], ["*log*", "my-logs", true], ["*log", "my-logs", false], ["a*b*c", "a--b--c", true], ["a*b*c", "a--c--b", false], ["", "", true], ["", "a", false], ["a.c", "abc", false], ["**a", "ba", true]]) same(fits(pattern, text), want, `${pattern} on ${text}`);
-for (let k = 0; k < 3000; k += 1) { const make = (letters, long) => Array.from({ length: Math.floor(random() * long) }, () => pick(letters)).join(""), pattern = make(["a", "b", "*", "?", "."], 7), text = make(["a", "b", "."], 8); same(fits(pattern, text), new RegExp(`^${pattern.replaceAll(".", "\\.").replaceAll("*", ".*").replaceAll("?", ".")}$`).test(text), `${pattern} on ${text}`); }
-const began = Date.now(); ok(!fits(`${"*a".repeat(3000)}b`, "a".repeat(9000)) && Date.now() - began < 2000, "a pattern full of stars does not hold up the page");
+const data = json("cloud/actions.json"), first = json("cloud/first.json"), { policies, attachable } = json("cloud/policies.json"), { reading } = json("cloud/reading.json");
+const actions = unpack(data), { dates } = data;
 
-/* ---------- Amazon's own examples ---------- */
-const carlos = { kind: "role", account: "111111111111", arn: "arn:aws:iam::111111111111:role/Demo" }, demo = policy({ Effect: "Allow", Action: "s3:ListAllMyBuckets", Resource: "*" }, { Effect: "Allow", Action: "s3:*Object*", Resource: "arn:aws:s3:::amzn-s3-demo-bucket-production/*" }, { Effect: "Deny", Action: "s3:*", Resource: ["arn:aws:s3:::*log*", "arn:aws:s3:::*log*/*"] });
-const production = policy({ Effect: "Allow", Action: ["s3:GetObject*", "s3:PutObject*", "s3:ReplicateObject", "s3:RestoreObject"], Principal: { AWS: carlos.arn }, Resource: "arn:aws:s3:::amzn-s3-demo-bucket-production/*" }), cross = (action, on, thing) => decide({ who: carlos, action, on, owner: "222222222222" }, { own: demo, thing });
-const logs = cross("s3:PutObject", "arn:aws:s3:::amzn-s3-demo-bucket-production-logs/a", null); same([logs.allowed, logs.by, logs.why], [false, "own", "no"], "Carlos may not write to the logs");
-ok(cross("s3:PutObject", "arn:aws:s3:::amzn-s3-demo-bucket-production/a", production).allowed, "but he may to production"); same(cross("s3:DeleteObject", "arn:aws:s3:::amzn-s3-demo-bucket-production/a", production).by, "thing", "and not delete there"); ok(!cross("s3:PutObject", "arn:aws:s3:::amzn-s3-demo-bucket-production/a", null).allowed, "without the bucket's yes it is a no");
-const shirley = { kind: "user", account: "123456789012", arn: "arn:aws:iam::123456789012:user/shirley" }, boundary = policy({ Effect: "Allow", Action: ["s3:*", "cloudwatch:*", "ec2:*"], Resource: "*" }); const made = decide({ who: shirley, action: "iam:CreateUser", on: "*", owner: shirley.account }, { own: policy({ Effect: "Allow", Action: "iam:CreateUser", Resource: "*" }), ceiling: boundary }); same([made.allowed, made.by, made.why], [false, "ceiling", "beyond"], "Shirley's boundary does not have it");
-// A user who is named on the thing is let in whatever the ceiling says. A role is not.
-const grant = (arn) => policy({ Effect: "Allow", Principal: { AWS: arn }, Action: "s3:GetObject", Resource: "*" }), none = policy({ Effect: "Allow", Action: "ec2:*", Resource: "*" }), at = (who, thing, more = {}) => decide({ who, action: "s3:GetObject", on: "arn:aws:s3:::b/x", owner: who.account }, { thing, ...more }), worker = { kind: "role", account: "123456789012", arn: "arn:aws:iam::123456789012:role/examplerole" };
-ok(at(shirley, grant(shirley.arn), { ceiling: none }).allowed); ok(!at(worker, grant(worker.arn), { ceiling: none }).allowed); ok(at(worker, grant(worker.arn)).allowed); ok(!at(worker, grant("arn:aws:iam::123456789012:root")).allowed, "naming the account only hands it on"); ok(at(worker, grant("*"), { ceiling: none }).allowed, "everybody means them, too"); ok(at(worker, grant("123456789012"), { own: policy({ Effect: "Allow", Action: "s3:*", Resource: "*" }) }).allowed);
-// Conditions: a fact that is missing fails, unless the question is whether it is not so.
-const old = (issued) => decide({ who: worker, action: "s3:GetObject", on: "x", owner: worker.account, context: issued ? { "aws:TokenIssueTime": issued } : {} }, { own: policy({ Effect: "Allow", Action: "*", Resource: "*" }, { Effect: "Deny", Action: "*", Resource: "*", Condition: { DateLessThan: { "aws:TokenIssueTime": "2014-05-07T23:47:00Z" } } }) }).allowed;
-same([old("2014-05-07T20:00:00Z"), old("2014-05-08T00:00:00Z"), old(null)], [false, true, true], "ending sessions ends the old ones, not the new ones, and no key that lasts");
-const when = (Condition, context) => decide({ who: worker, action: "a:B", on: "x", owner: worker.account, context }, { own: policy({ Effect: "Allow", Action: "a:b", Resource: "*", Condition }) }).allowed; same([when({ IpAddress: { ip: "198.51.100.0/24" } }, { ip: "198.51.100.77" }), when({ IpAddress: { ip: "198.51.100.0/24" } }, { ip: "198.51.101.1" }), when({ NotIpAddress: { ip: "198.51.100.0/24" } }, {}), when({ IpAddress: { ip: "198.51.100.0/24" } }, {}), when({ StringEqualsIfExists: { a: "b" } }, {}), when({ StringNotEquals: { a: ["b", "c"] } }, { a: "c" }), when({ StringLike: { a: "b*" }, Bool: { m: "true" } }, { a: "bc", m: true })], [true, false, true, false, true, false, true]); assert.throws(() => when({ Nonsense: { a: "b" } }, {})); count += 1;
+// The list: every action once, each with a copy that it was first seen in.
+same([...dates].sort(), dates, "the copies are in order");
+same(new Set(dates).size, dates.length, "one copy to a day");
+same(new Set(actions.map((one) => one.name.toLowerCase())).size, actions.length, "every action is there once");
+ok(actions.every((one) => one.first >= 0 && one.first < dates.length && "rwpu".includes(one.level) && /^[a-z0-9-]+:[A-Za-z0-9-]+$/.test(one.name)), "every action has a copy and a level");
+same(data.totals.length, dates.length);
+same(data.totals.at(-1), actions.length, "the last copy is the list as it is now");
+const grew = growth(actions, dates.length);
+ok(grew.every((many, k) => many <= data.totals[k] && (!k || many >= grew[k - 1])), "what is left of each copy is no more than it held");
+for (const [service, packed] of Object.entries(first.services)) same(packed, data.services[service], `${service} is the same in both files`);
+same([first.dates, first.totals, first.measured], [dates, data.totals, data.measured]);
 
-/* ---------- and a second set of rules, written from the same page another way ---------- */
-const ACTIONS = ["s3:Get", "s3:Put", "iam:Make"], ON = ["r:one", "r:two"], ME = [{ kind: "role", account: "1", arn: "me" }, { kind: "user", account: "1", arn: "me" }, { kind: "root", account: "1", arn: "me" }, { kind: "role", account: "2", arn: "me" }, { kind: "anybody" }];
-const paper = (onThing) => (random() < 0.25 ? null : policy(...Array.from({ length: 1 + Math.floor(random() * 2) }, () => ({ Effect: random() < 0.25 ? "Deny" : "Allow", [random() < 0.15 ? "NotAction" : "Action"]: pick(["*", "s3:*", "s3:Get", "iam:*", ["s3:Put", "iam:Make"]]), Resource: pick(["*", "r:one", "r:*"]), ...(onThing && { Principal: pick(["*", { AWS: "me" }, { AWS: "1" }, { AWS: ["2", "x"] }, { AWS: "*" }, { AWS: "other" }]) }) }))));
-const said = (one, effect, who, does, thing, onThing) => (one?.Statement ?? []).filter((s) => { const hit = (names, text) => [names].flat().some((n) => new RegExp(`^${n.replaceAll("*", ".*")}$`).test(text)); if (s.Effect !== effect || !hit(s.Resource, thing) || (s.NotAction ? hit(s.NotAction, does) : !hit(s.Action, does))) return false; if (!onThing) return true; const names = s.Principal === "*" ? ["*"] : [s.Principal.AWS].flat(); return names.includes("*") || (who.kind !== "anybody" && (names.includes(who.arn) || names.includes(who.account))); }).map((s) => (!onThing ? "it" : s.Principal === "*" || [s.Principal.AWS].flat().includes("*") ? "all" : [s.Principal.AWS].flat().includes(who.arn) ? "me" : "account"));
-const second = (who, does, thing, all) => {
-  const home = who.account === "1", person = who.kind !== "anybody", plain = person && who.kind !== "root", bound = home || !person, no = (one, t) => said(one, "Deny", who, does, thing, t).length > 0, yes = (one, t) => said(one, "Allow", who, does, thing, t);
-  if (no(all.thing, true) || (bound && no(all.limits)) || (plain && (no(all.own) || no(all.ceiling)))) return false; if (bound && all.limits && !yes(all.limits).length) return false; const there = yes(all.thing, true), mine = yes(all.own).length > 0, under = !all.ceiling || yes(all.ceiling).length > 0;
-  if (!person) return there.includes("all"); if (!home) return there.length > 0 && mine && under; if (who.kind === "root") return true; if (there.includes("all") || (there.includes("me") && who.kind === "user")) return true; return (mine || there.includes("me")) && under;
+// A second way of matching, one letter at a time, with no regular expressions.
+const glob = (pattern, name) => {
+  let p = 0, k = 0, star = -1, from = 0;
+  while (k < name.length) {
+    if (p < pattern.length && (pattern[p] === "?" || (pattern[p] !== "*" && pattern[p] === name[k]))) { p += 1; k += 1; }
+    else if (pattern[p] === "*") { star = p; from = k; p += 1; }
+    else if (star >= 0) { p = star + 1; from += 1; k = from; }
+    else return false;
+  }
+  while (pattern[p] === "*") p += 1;
+  return p === pattern.length;
 };
-let yeses = 0; for (let k = 0; k < 12000; k += 1) { const who = pick(ME), does = pick(ACTIONS), thing = pick(ON), all = { limits: paper(), thing: paper(true), own: paper(), ceiling: paper() }, got = decide({ who, action: does, on: thing, owner: "1" }, all); same(got.allowed, second(who, does, thing, all), JSON.stringify([who, does, thing, all, got])); yeses += got.allowed; } ok(yeses > 1500 && yeses < 10500, `a fair mix of answers (${yeses})`);
-
-/* ---------- whose job ---------- */
-// Microsoft's table: customer data, settings and identities are the customer's everywhere. The rest is theirs from some column on.
-const TABLE = { data: 4, settings: 4, people: 4, code: 3, system: 2, machine: 1, building: 1 }; for (const [layer, many] of Object.entries(TABLE)) same(WAYS.filter((way) => isYours(way.id, layer)).length, many, layer);
-same(WAYS.map((way) => LAYERS.filter((layer) => isYours(way.id, layer.id)).length), [9, 6, 4, 3], "the steps go down"); same(Object.keys(TROUBLE).sort(), LAYERS.map((one) => one.id).sort(), "something goes wrong with each layer");
-for (const { id } of LAYERS) { const got = answer(id); ok(got.title && !/[.]$/.test(got.title)); sentence(got.verdict); for (const one of got.parts) { sentence(one.text); ok(one.who); } if (got.real) sentence(got.real); same(got.parts.length, isYours("whole", id) ? 1 : 2); }
-
-/* ---------- who may do what ---------- */
-const all = ways(SWITCHES.map((one) => one.id)), OPEN = { dev: ["read", "wipe", "rights", "log"], server: ["read"], books: [], first: ["read", "wipe", "rights", "log"] };
-for (const who of PEOPLE) for (const what of ASKS) for (const on of all) {
-  const got = ask(who.id, what.id, on), says = words(who.id, what.id, on), steps = gates(who.id, what.id, on);
-  let want = OPEN[who.id].includes(what.id); if (on.has("limit") && what.id === "log") want = false; if (on.has("keep") && what.id === "wipe") want = false; if (who.id === "dev" && on.has("ceiling") && !what.file) want = false; if (who.id === "books" && what.id === "read") want = on.has("share");
-  same(got.allowed, want, `${who.id} ${what.id} ${[...on]}`); ok(says.title.startsWith(want ? "Allowed: " : "Refused: ")); sentence(says.say); ok(says.say.length < 260, says.say); same(steps.map((one) => one.id), GATES.map((one) => one.id)); same(steps.filter((one) => one.stops).length, want ? 0 : 1, "it ends at one gate"); ok(want ? steps.every((one) => one.past) : steps.findIndex((one) => one.stops) === steps.filter((one) => one.past).length, "and gets past all before it"); for (const one of steps) ok(one.words && !/undefined/.test(one.words));
-  for (const gate of GATES) { const text = written(who.id, what.id, on, gate.id); if (text) { ok(text.every((one) => JSON.parse(one.text).Effect)); ok(text.filter((one) => one.here).length <= 1); } else sentence(empty(who.id, what.id, gate.id)); }
+const lower = actions.map((one) => one.name.toLowerCase());
+const marked = (patterns) => {
+  const on = new Uint8Array(lower.length);
+  for (const pattern of patterns.map((one) => one.toLowerCase())) for (let k = 0; k < lower.length; k += 1) if (!on[k] && glob(pattern, lower[k])) on[k] = 1;
+  return on;
+};
+same([glob("a*c", "abbc"), glob("a*c", "abcb"), glob("*", ""), glob("a?c", "abc"), glob("a?c", "ac"), glob("*b*b", "abab"), glob("*b*b", "aba")], [true, false, true, true, false, true, false]);
+ok(policies.length === 352 && attachable > policies.length, "how many have grown");
+for (const one of policies) {
+  const mine = covered(actions, readPolicy(asLines(one))), fresh = since(mine, copyAfter(dates, one.edited));
+  const allow = marked(one.allow), outs = (one.except ?? []).map(marked), deny = marked(one.deny ?? []);
+  const theirs = actions.filter((_, k) => (allow[k] || outs.some((out) => !out[k])) && !deny[k]);
+  same(mine.length, one.now, `${one.name} allows ${one.now}`);
+  same(theirs.length, one.now, `${one.name}, counted the other way`);
+  ok(mine.every((action, k) => action === theirs[k]), `${one.name}: the very same actions`);
+  const born = dates.findIndex((day) => day >= one.edited), limit = born < 0 ? dates.length - 1 : born;
+  same([fresh.length, theirs.filter((action) => action.first > limit).length], [one.new, one.new], `${one.name} has gained ${one.new}`);
+  ok(one.new > 0 && /^v\d+$/.test(one.version) && one.edited <= data.measured, one.name);
+  // What is new came in through a star or an exception, because a name written out was there to be written.
+  const typed = new Set(one.allow.filter((name) => !hasStar(name)).map((name) => name.toLowerCase()));
+  same(fresh.filter((action) => !typed.has(action.name.toLowerCase())).length, one.byStar ?? one.new, `${one.name}: what its wording let in`);
 }
-same(written("dev", "log", new Set(["limit"]), "limits").map((one) => one.here), [false, true], "the piece that settled it"); same(papers("server", "read", new Set(["ceiling"])).ceiling, null, "only developers have a ceiling");
+same(new Set(policies.map((one) => one.name)).size, policies.length, "no policy twice");
 
-/* ---------- a policy in plain words ---------- */
-const told = Object.fromEntries(EXAMPLES.map((one) => [one.id, explain(one.text)])); for (const one of Object.values(told)) { ok(one.rows.length && !one.wrong); sentence(one.kind); for (const row of one.rows) { ok(row.does.every((d) => d.words) && row.on.every((o) => o.words)); for (const note of row.notes) sentence(note.text); } for (const note of one.notes) sentence(note.text); }
-same([told.public.wide, told.server.wide, told.supplier.wide, told.build.wide, told.deploy.wide], [true, false, false, true, true], "which of them open too much"); same(told.public.rows[0].who, ["anybody at all, signed in or not"]); same(told.public.rows[0].on[0].words, "every file in amzn-s3-demo-bucket"); same(told.server.rows[2].when, ["there is no sealed connection (HTTPS)"]); ok(!told.server.rows[2].yes && /wins over every yes/.test(told.server.rows[2].notes[0].text));
-same(told.supplier.rows[0].when, ["the external ID they give is shop-7f3a", "the address they come from is in 198.51.100.0/24"]); same(told.supplier.rows[0].notes, []); ok(/which project/.test(told.build.rows[0].notes[0].text)); ok(/hand any role/.test(told.deploy.rows[0].notes[0].text)); ok(told.deploy.rows[1].notes.some((note) => /without \/\*/.test(note.text)), "a slip that is often made"); same(told.server.rows[0].does.map((one) => one.words), ["read files", "write files"]);
-const one = (statement) => explain(JSON.stringify({ Version: "2012-10-17", Statement: statement })), notes = (statement) => one(statement).rows[0].notes.map((note) => note.text).join(" ");
-ok(/the account/.test(notes({ Effect: "Allow", Action: "*", Resource: "*" }))); ok(/everything except this list/.test(notes({ Effect: "Allow", NotAction: "iam:*", Resource: "*" }))); ok(/except the ones named/.test(notes({ Effect: "Allow", NotPrincipal: { AWS: "111122223333" }, Action: "s3:*", Resource: "*" }))); ok(/end in \/\*/.test(notes({ Effect: "Allow", Action: "s3:GetObject", Resource: "arn:aws:s3:::shop" }))); ok(/has been deleted/.test(notes({ Effect: "Allow", Principal: { AWS: "AIDACKCEVSQ6C2EXAMPLE" }, Action: "s3:GetObject", Resource: "arn:aws:s3:::shop/*" }))); ok(/external ID/.test(notes({ Effect: "Allow", Principal: { AWS: "arn:aws:iam::444455556666:root" }, Action: "sts:AssumeRole" }))); ok(/change who may do what/.test(notes({ Effect: "Allow", Action: ["iam:Put*"], Resource: "*" }))); same(notes({ Effect: "Allow", Action: "s3:GetObject", Resource: "arn:aws:s3:::shop/*" }), ""); ok(/if the condition holds/.test(notes({ Effect: "Allow", Principal: "*", Action: "s3:GetObject", Resource: "arn:aws:s3:::shop/*", Condition: { StringEquals: { "aws:PrincipalOrgID": "o-example" } } })));
-ok(explain(JSON.stringify({ Statement: { Effect: "Deny", Action: "*", Resource: "*" } })).notes.length === 2, "no version, and no yes"); const wrapped = JSON.stringify({ Policy: EXAMPLES[0].text }); ok(explain(wrapped).rows.length === 1, "as the command line gives it"); ok(explain(JSON.stringify({ PolicyVersion: { Document: JSON.parse(EXAMPLES[1].text) } })).rows.length === 3); ok(explain(JSON.stringify({ Role: { AssumeRolePolicyDocument: JSON.parse(EXAMPLES[2].text) } })).kind.includes("become a role"));
-same(explain("  "), { empty: true }); for (const bad of ["{", "[]", "{}", "7", "null", '"x"', '{"Statement":[]}', '{"Statement":[7]}', "x".repeat(300000), "-----BEGIN PRIVATE KEY-----", '{"Policy":"{"}']) { const got = explain(bad); ok(got.wrong && !got.rows, bad.slice(0, 20)); sentence(got.wrong); }
-for (const odd of [{ Effect: "Allow" }, { Effect: "Allow", Action: 7, Resource: [null, 3] }, { Effect: "Allow", Principal: { AWS: [5] }, Action: "x", Condition: { Bool: null } }, { Effect: "Allow", Principal: 5, Action: "s3:GetObject" }, { Effect: "Allow", Action: ["DescribeThings", "ec2:Describe*", "sqs:*", "made-up:DoIt*"], Resource: "arn:aws:iam::111122223333:role/*" }]) ok(one(odd).rows.length === 1, JSON.stringify(odd)); same(one({ Effect: "Allow", Action: ["ec2:Describe*", "sqs:SendMessage"], Resource: "arn:aws:iam::111122223333:role/*" }).rows[0].does.map((d) => d.words), ["see anything about servers and networks (EC2)", "send message, in queues (SQS)"]); same(one({ Effect: "Allow", Action: "*", Resource: "arn:aws:iam::111122223333:role/*" }).rows[0].on[0].words, "every role, in account 111122223333");
+// A policy written today has gained nothing, and the earlier it was written the more it has.
+const all = covered(actions, readPolicy("*"));
+same(all.length, actions.length, "a star is everything");
+same(since(all, copyAfter(dates, "2099-01-01")).length, 0);
+ok(dates.every((day, k) => !k || since(all, copyAfter(dates, day)).length <= since(all, copyAfter(dates, dates[k - 1])).length), "growth only goes one way");
+same([copyAfter(dates, "2000-01-01"), copyAfter(dates, dates[3]), copyAfter(["2020-01-01", "2020-03-01"], "2020-01-02")], [0, 3, 1], "the first copy on or after a day");
 
-/* ---------- left open ---------- */
-for (const thing of LEFT) {
-  const ids = thing.guards.filter((guard) => !guard.always).map((guard) => guard.id), every = ways(ids); ok(thing.guards.every((guard) => guard.name && guard.what)); for (const one of thing.tries) sentence(one.say);
-  for (const on of every) {
-    const got = play(thing.id, on), line = verdict(thing.id, on), bad = got.filter((one) => one.bad && one.gets); same(line.open, bad.length); sentence(line.say); ok(!/undefined/.test(line.title)); same(line.works, got.every((one) => one.bad || one.gets)); ok(line.works || on.has("gone"), "the shop goes on");
-    for (const one of got) { ok(ends(thing.id, one)); same(one.steps.filter((step) => step.stops).length, one.gets ? 0 : 1); for (const id of ids) if (!on.has(id) && one.bad) { const more = follow(thing.id, one.id, new Set([...on, id])); ok(one.gets || !more.gets, "a guard never lets anybody in"); } }
-  }
-  const shut = play(thing.id, new Set(ids)); ok(shut.every((one) => one.bad !== one.gets || on(one, ids)), thing.id); function on(one, all2) { return all2.includes("gone") && !one.bad; }
+// The patterns, as Amazon matches them.
+for (const [pattern, name, want] of [["ec2:*", "ec2:RunInstances", true], ["EC2:run*", "ec2:RunInstances", true], ["ec2:*", "ec2-instance-connect:OpenTunnel", false], ["ec2*", "ec2-instance-connect:OpenTunnel", true], ["s3:Get?bject", "s3:GetObject", true], ["s3:Get?", "s3:Get", false], ["s3:GetObject", "s3:GetObjectAcl", false], ["s3:*Object", "s3:GetObjectAcl", false], ["*", "iam:PassRole", true], ["*:Get*", "s3:GetObject", true]]) {
+  same(fits(pattern)(name), want, `${pattern} and ${name}`);
+  same(glob(pattern.toLowerCase(), name.toLowerCase()), want, `${pattern} and ${name}, the other way`);
 }
-const who = (thing, ...on) => play(thing, new Set(on)).filter((one) => one.gets).map((one) => one.id); same(who("file", "block", "lists"), ["link"], "a new bucket still has signed links"); same(who("file"), ["policy", "list", "link"]); same(who("file", "key"), ["link"]); same(who("file", "lists"), ["policy", "link"]); same(who("database", "wall"), ["shop", "copy"]); same(who("supplier", "name"), ["work", "other", "inside"]); same(who("supplier", "name", "number"), ["work", "inside"], "a number does not stop a thief who has it"); same(who("supplier", "number"), ["work", "inside"]); same(who("supplier", "place"), ["work", "other"]); same(who("supplier", "gone"), []); ok(THING.supplier.written(new Set(["name", "number", "place"]))[0][1].includes("sts:ExternalId"));
-for (const thing of LEFT) for (const [, , on] of thing.starts) { const text = thing.written(new Set(on)); ok(text.length && text.every(([name, what]) => name && what)); }
+const some = ["s3:GetObject", "s3:PutObject", "iam:PassRole", "ec2:RunInstances"].map((name) => ({ name, service: name.split(":")[0], first: 0 }));
+const names = (text) => covered(some, readPolicy(text)).map((one) => one.name);
+same(names("not iam:*"), ["s3:GetObject", "s3:PutObject", "ec2:RunInstances"], "everything except");
+same(names("not iam:*\nnot s3:*"), ["ec2:RunInstances"], "one exception with two families");
+same(names("*\ndeny s3:put*"), ["s3:GetObject", "iam:PassRole", "ec2:RunInstances"], "a refusal wins");
+same(names("not iam:*\niam:PassRole").length, 4, "what an exception leaves out can be allowed by name");
 
-/* ---------- a stolen key ---------- */
-const cuts = ways(CUTS.map((one) => one.id)); for (const { id } of STARTS) {
-  for (const on of cuts) {
-    const got = reach(id, on), line = opens(id, on); same(line.many, got.open.length); sentence(line.say); ok(got.open.includes("pictures") || id === "server"); same(got.first, START[id].who); ok(got.open.every((thing) => got.by[thing] === got.first || got.steps.includes(got.by[thing]))); if (on.has("limit")) ok(!got.open.includes("log")); if (on.has("away")) ok(!got.open.includes("copies")); if (on.has("tight")) ok(got.open.length <= 2 && !got.steps.length);
-    for (const { id: more } of CUTS) if (!on.has(more)) ok(opens(id, new Set([...on, more])).many <= line.many, "no switch opens anything");
-    const held = holds(id, on), steps = STEPS[id].map(([step]) => step); ok(held.length >= 2); same(held.some((one) => one.id === "user"), got.open.includes("people"), "a new user only if they may make one"); for (const one of held) { sentence(one.why); ok(one.ends.length && one.ends.every((step) => steps.includes(step)), one.id); ok(along(one.hours) > 0 && along(one.hours) <= 1); }
-    for (const done of ways(steps)) { const line2 = left(id, on, done), still = after(id, on, done).filter((one) => !one.over); same(line2.many, still.length); sentence(line2.say); ok(!/undefined|Infinity/.test(line2.title), line2.title); } same(left(id, on, new Set(steps)).many, 0, "together they end everything");
-  }
-}
-const still = (start, ...done) => after(start, new Set(), new Set(done)).filter((one) => !one.over).map((one) => one.id); same(reach("code", new Set()).steps, ["admin"]); same(reach("code", new Set(["pass"])).steps, ["web"]); same(opens("code", new Set()).many, 7); same(opens("code", new Set(["tight"])).many, 1); same(opens("server", new Set()).many, 4);
-same(still("code", "password"), ["key", "session", "machine", "copied", "user"], "a new password changes nothing"); same(still("code", "off"), ["session", "machine", "copied", "user"], "nor does turning off the key end what came of it"); same(still("code", "refuse", "revoke"), ["machine", "user"]); same(still("server", "stop"), ["copied"]); same(still("server", "revoke"), ["fresh"]); same(still("laptop", "wipe"), ["signin", "role", "user"]); same(still("laptop", "signin"), ["role", "user"]);
-same([along(0), along(6), along(12), along(36), along(Infinity)], [0, 0.25, 0.5, 0.75, 1]); ok(along(8) > 0.25 && along(8) < 0.5); same(MARKS.length, 5); for (const id of ["build", "web", "dev", "admin"]) ok(person(id).name && person(id).what);
+// What somebody typed or pasted.
+ok(actions.every((one) => readPolicy(one.name).any?.[0] === one.name), "every action can be typed");
+const wrong = (text, about) => { const read = readPolicy(text); ok(read.wrong && about.test(read.wrong), `${String(text).slice(0, 40)}: ${read.wrong}`); };
+wrong("", /Write a pattern/);
+wrong("   \n ", /Write a pattern/);
+wrong("ec2 run", /is not an action/);
+wrong("RunInstances", /is not an action/);
+wrong("deny s3:*", /only takes things away/);
+wrong("{\"Statement\":", /not complete JSON/);
+wrong("{}", /no statement/);
+wrong("[]", /no statement/);
+wrong("{\"Statement\":[null,{\"Effect\":\"Maybe\",\"Action\":\"s3:*\"}]}", /no statement/);
+wrong("{\"Effect\":\"Allow\",\"Action\":[5]}", /is not an action/);
+wrong("x".repeat(200_001), /too long/);
+for (const key of ["AKIA" + "ABCDEFGHIJKLMNOP", "ASIA" + "ABCDEFGHIJKLMNOP", "aws_secret_" + "access_key = x", "-----BEGIN RSA PRIVATE " + "KEY-----"]) wrong(key, /looks like a key/);
+same(readPolicy(" 'ec2:*', \"s3:Get*\"\n").any, ["ec2:*", "s3:Get*"], "quotes and commas are let go");
+const pasted = (statement) => readPolicy(JSON.stringify({ Version: "2012-10-17", Statement: statement }));
+const flat = pasted([{ Effect: "Allow", Action: "s3:*", Resource: "*" }, { Effect: "Deny", Action: ["s3:Delete*"], Resource: "*" }]);
+same([flat.effect, flat.any, flat.minus, flat.notes], ["Allow", ["s3:*"], ["s3:Delete*"], []], "a flat refusal comes off");
+const sometimes = pasted([{ Effect: "Allow", Action: "s3:*", Resource: "*", Condition: {} }, { Effect: "Deny", Action: "s3:Delete*", Resource: "arn:aws:s3:::amzn-s3-demo-bucket" }]);
+same([sometimes.minus, sometimes.notes.length], [[], 2], "what only holds sometimes is said, and not counted");
+same(pasted({ Effect: "Deny", NotAction: "iam:*", Resource: "*" }), { effect: "Deny", any: [], except: [["iam:*"]], minus: [], notes: [] }, "a policy that only refuses");
+const two = pasted([{ Effect: "Allow", NotAction: ["iam:*"], Resource: "*" }, { Effect: "Allow", NotAction: ["s3:*"], Resource: "*" }]);
+same(covered(some, two).length, 4, "two exceptions each let in what the other leaves out");
+same(readPolicy("{\"PolicyVersion\":{\"Document\":{\"Statement\":{\"Effect\":\"Allow\",\"Action\":\"s3:*\"}}}}").any, ["s3:*"], "as Amazon's own tool prints it");
 
-/* ---------- what is written down ---------- */
-ok(EVENTS.every((one, k) => !k || one.time > EVENTS[k - 1].time), "in order"); same(EVENTS.length, 10); for (const on of ways(LOGS.map((one) => one.id))) for (const [day] of WHEN) {
-  if ((on.has("files") || on.has("above")) && !on.has("trail")) continue; const line = logWords(on, day), got = found(on, day); same(line.many, got.length); sentence(line.say); ok(!got.includes("keys") && !got.includes("table"), "some things no log of the account can show");
-  for (const event of EVENTS) { const at2 = where(event.id, on, day), says = about(event.id, on, day); sentence(says.note); ok(says.where && (says.where === "Nowhere") === !got.includes(event.id), says.where); same(Object.keys(at2), PLACES.map((one) => one.id)); if (day === "late") ok(!at2.history && !at2.alarm); if (event.kind !== "account") ok(!at2.history); }
-  if (day === "week") same(got.includes("stop") && got.includes("user"), true, "the history cannot be stopped");
+// Where the squares go: each has a place of its own, pointing at it finds it, and they all fit.
+for (const [text, width, height] of [["ec2:*", 720, 540], ["ec2:*\ncloudwatch:*\nautoscaling:*\nelasticloadbalancing:*", 720, 540], ["*", 720, 540], ["*", 328, 460], ["s3:GetObject", 300, 460], ["not iam:*", 1100, 540]]) {
+  const mine = covered(actions, readPolicy(text)), laid = layOut(blocksOf(mine), width, height), taken = new Set();
+  for (const block of laid.blocks) block.actions.forEach((one, k) => {
+    const [x, y] = placeOf(laid, block, k);
+    if (squareAt(laid, x + laid.side / 2, y + laid.side / 2) !== one || x + laid.side > width || y + laid.side > laid.height) throw new Error(`${one.name} is not where it is drawn`);
+    taken.add(`${x} ${y}`);
+  });
+  same(taken.size, mine.length, `${text} at ${width}: a square each`);
+  ok(laid.blocks.every((block) => block.actions.every((one, k) => !k || one.first >= block.actions[k - 1].first)), `${text}: the oldest first`);
+  ok(laid.height <= height || laid.pitch <= 3, `${text} at ${width} fits`);
 }
-same(found(new Set(), "week"), ["who", "buckets", "stop", "user", "servers"]); same(found(new Set(["trail"]), "late"), ["who", "buckets", "stop"]); same(found(new Set(["trail", "above"]), "late"), ["who", "buckets", "stop", "user", "servers"]); same([...flip(new Set(), "files")].sort(), ["files", "trail"]); same([...flip(new Set(["trail", "files", "above", "network"]), "trail")], ["network"]); ok(/refused/.test(about("stop", new Set(["trail", "above"]), "week").note));
+same([squareAt(layOut(blocksOf(some), 300, 300), -5, 40), squareAt(layOut(blocksOf(some), 300, 300), 5, 2)], [null, null], "nothing is there to point at");
 
-/* ---------- the page ---------- */
-if (existsSync(new URL("../../cloud/index.html", import.meta.url))) {
-  const file = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"), page = file("cloud/index.html"), script = file("cloud/cloud-page.js"), text = [page, script, ...["policy", "rights", "job", "open", "stolen", "log"].map((name) => file(`cloud/${name}.js`))].join("\n");
-  ok(!/[\u2013\u2014]/.test(text), "no long dashes"); ok(!/https?:\/\/(?!paracausaltelemetry\.com|www\.w3\.org\/2000\/svg)[^"'\s]*/.test(script), "the script talks to nobody"); ok(!/innerHTML|insertAdjacentHTML|outerHTML/.test(script), "nothing that was pasted becomes part of the page"); const catalog = file("observer/data/catalog.json"); for (const [, id] of page.matchAll(/\/observer\/\?id=([\w-]+)/g)) ok(catalog.includes(`"${id}"`), `Observer has ${id}`);
-  const inside = { job: LAYERS.map((one) => one.id), rights: PEOPLE.flatMap((a) => ASKS.map((b) => `${a.id}-${b.id}`)), open: LEFT.map((one) => one.id), stolen: STARTS.map((one) => one.id), log: EVENTS.map((one) => one.id), read: [] }; for (const [, id] of `${page}${file("cloud/index.json")}${text}`.matchAll(/\/cloud\/#([\w.-]+)"/g)) { const [view, ...rest] = id.split("-"); ok(inside[view] && (!rest.length || inside[view].includes(rest.join("-"))), id); }
-  for (const [, path] of page.matchAll(/href="\/((?:signing-in|packets|certificates|internet-weather|threat-actors|field-guides|active-directory|dns|vms-and-containers)\/[^"#?]*)/g)) ok(existsSync(new URL(`../../${path}index.html`, import.meta.url)), path);
-  // Account numbers, addresses and keys are ones set aside for examples.
-  for (const [number] of text.matchAll(/\b\d{12}\b/g)) ok(["111122223333", "444455556666", "777788889999", "123456789012"].includes(number), number); for (const [address] of text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)) ok(/^(203\.0\.113\.|198\.51\.100\.|169\.254\.169\.254|0\.0\.0\.0)/.test(address), address);
-}
-console.log(`Cloud: ${count} checks passed`);
+// The page: every link into it lands, every policy it names was counted, and nothing unsafe or stale is left.
+const page = file("cloud/index.html"), script = file("cloud/cloud-page.js"), entries = json("cloud/index.json").entries;
+const ids = [...page.matchAll(/ id="([^"]+)"/g)].map((one) => one[1]);
+same(new Set(ids).size, ids.length, "every id is used once");
+for (const { href } of entries) ok(!href.includes("#") || ids.includes(href.split("#")[1]), `${href} is on the page`);
+for (const [, id] of script.matchAll(/\$\("([a-z-]+)"\)/g)) ok(ids.includes(id), `the script's #${id} is on the page`);
+for (const [, name] of page.matchAll(/data-policy="([^"]+)"/g)) ok(policies.some((one) => one.name === name), `${name} was counted`);
+for (const id of ids) ok(!policies.some((one) => one.name === id), `#${id} is not also a policy`);
+const box = /<textarea id="patterns"[^>]*>([^<]*)</.exec(page)[1], start = policies.find((one) => one.name === /id="name" list="names" value="([^"]+)"/.exec(page)[1]);
+same(box, asLines(start), "the box starts with the policy that it names");
+same(covered(unpack(first), readPolicy(box)).length, start.now, "the small file is enough for the first policy");
+same([...page.matchAll(/<circle class="is-policy/g)].length, policies.length, "a dot for each policy");
+ok(reading.length === dates.length && reading.every(([day], k) => day === dates[k]), "the second chart has every copy");
+const files = ["cloud/drift.js", "cloud/field.js"].map(file);
+const tokens = new Set([page, script].flatMap((text) => [...text.matchAll(/(?:cloud\.css|cloud-page\.js|drift\.js|field\.js)\?v=(\w+)/g)].map((one) => one[1])));
+same(tokens.size, 1, "one token for all its files");
+ok(!/innerHTML|insertAdjacentHTML|outerHTML|eval\(/.test(script), "what is typed is only ever set as text");
+ok(!/https?:\/\/(?!www\.w3\.org)/.test(script), "the script asks nobody else");
+for (const text of [page, script, ...files, JSON.stringify(entries)]) ok(!/[\u2013\u2014]/.test(text), "no long dashes");
+ok(/Parliament/.test(file("cloud/licences.txt")) && /MIT License/.test(file("cloud/licences.txt")), "the licences are kept with the counts");
+console.log(`The cloud: ${count} checks on ${policies.length} policies and ${actions.length} actions pass.`);
