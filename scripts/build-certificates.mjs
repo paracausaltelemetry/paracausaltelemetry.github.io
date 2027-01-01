@@ -23,7 +23,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const FOLDER = "certificates", SITE = "https://paracausaltelemetry.com", PATH = `/${FOLDER}/`;
-const V = "ct15"; // the page's scripts name it too
+const V = "ct16"; // the page's scripts name it too
 const file = unpack(JSON.parse(readFileSync(resolve(ROOT, FOLDER, "measured.json"), "utf8")));
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 // Must stay byte-identical to the other pages' inline theme script: the CSP allows it by hash.

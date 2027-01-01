@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob22";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob23";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -178,16 +178,17 @@ const certificates = (pen, w, h, t, ink) => {
   pen.globalAlpha = 1; pen.fillStyle = ink.text; pen.fillRect(Math.round(today) - 1, top - 7, 2, step * rows.length + 12);
 };
 
-// Quantum: an arrow, the chance of each answer as a square, and what looking gave.
-const TURN = 0.45, THROW = 0.11;
+// Quantum: every answer is a chain of arrows. They start out all pointing the same way, and then each
+// takes its own turn: the wrong ones curl up, and the few that hold the rhythm of the key stand.
+const chainsOf = (many, rhythm) => Array.from({ length: many }, (_, y) => Array.from({ length: Math.ceil(many / rhythm) }, (__, i) => { const turn = (rhythm * i * y) % many; return ((turn * 2 > many ? turn - many : turn) / many) * TAU; }));
+const ANSWERS = [{ all: chainsOf(128, 6), lit: [21, 22, 106, 107] }, { all: chainsOf(64, 4), lit: [16, 48] }];
 const quantum = (pen, w, h, t, ink) => {
-  const thin = w < 170; const size = Math.min(h / 2 - 16, thin ? w / 2 - 14 : w * 0.24), cx = thin ? w / 2 : Math.round(w * 0.3), cy = h / 2; const turn = t * TURN, a = Math.cos(turn), b = Math.sin(turn); const grey = ink.muted;
-  const square = (x, y, side, colour) => { pen.globalAlpha = 0.72; pen.fillStyle = colour; pen.fillRect(x, y, side, side); }; const near = Math.abs(a) * size, far = Math.abs(b) * size; square(a < 0 ? cx - near : cx, b < 0 ? cy - near : cy, near, grey); square(a < 0 ? cx : cx - far, b < 0 ? cy : cy - far, far, ink.accent);
-  pen.strokeStyle = ink.text; pen.lineWidth = 1; pen.globalAlpha = 0.35; pen.beginPath(); pen.arc(cx, cy, size, 0, TAU); pen.moveTo(cx - size - 6, cy); pen.lineTo(cx + size + 6, cy); pen.moveTo(cx, cy - size - 6); pen.lineTo(cx, cy + size + 6); pen.stroke();
-  pen.globalAlpha = 1; pen.lineWidth = 3; pen.beginPath(); pen.moveTo(cx, cy); pen.lineTo(cx + a * (size - 8), cy - b * (size - 8)); pen.stroke(); pen.fillStyle = ink.text; pen.beginPath(); for (const [along, off] of [[size, 0], [size - 13, 6], [size - 13, -6]]) pen.lineTo(cx + a * along + b * off, cy - b * along + a * off); pen.fill(); if (thin) return;
-  // Each small square is one look, at the odds the arrow gave at that moment.
-  const left = cx + size + Math.max(24, w * 0.07), cell = Math.max(9, Math.min(15, Math.floor((w - left - 20) / 9))), across = Math.max(4, Math.min(10, Math.floor((w - left - 20) / cell))), down = Math.floor((size * 2) / cell), many = across * down, now = Math.floor(t / THROW), top = Math.round(cy - down * cell / 2);
-  for (let i = 0; i < many; i++) { const look = now - ((now - i) % many + many) % many; const one = seeded(look * 7919)() < Math.sin(look * THROW * TURN) ** 2; pen.fillStyle = one ? ink.accent : grey; pen.globalAlpha = look === now ? 1 : 0.8; const grow = look === now ? 1 : 0; pen.fillRect(left + i % across * cell - grow, top + Math.floor(i / across) * cell - grow, cell - 3 + grow * 2, cell - 3 + grow * 2); }
+  const { all, lit } = ANSWERS[w < 260 ? 1 : 0], at = t % 9, k = at < 0.7 ? 0 : at < 2.5 ? (at - 0.7) / 1.8 : at < 7.8 ? 1 : 1 - (at - 7.8) / 1.2, grown = k * k * (3 - 2 * k);
+  const arrows = all[0].length, foot = Math.round(h * 0.76), long = (foot - 16) / arrows, side = w < 170 ? 24 : 16, x = (y) => side + (y * (w - side * 2)) / (all.length - 1), sum = (list, part) => list.reduce(([a, b], turn) => [a + Math.cos(turn * part), b + Math.sin(turn * part)], [0, 0]);
+  const chain = (y) => { let [a, b] = sum(all[y], grown); if (Math.hypot(a, b) < 0.3) [a, b] = sum(all[y], grown * 0.97); const up = Math.atan2(b, a); let along = x(y), high = foot; pen.moveTo(along, high); for (const turn of all[y]) { along += Math.sin(turn * grown - up) * long; high -= Math.cos(turn * grown - up) * long; pen.lineTo(along, high); } };
+  pen.lineJoin = "round"; pen.globalAlpha = 0.3; pen.fillStyle = ink.text; pen.fillRect(8, foot, w - 16, 1);
+  pen.strokeStyle = ink.text; pen.lineWidth = 1; pen.globalAlpha = 0.5; pen.beginPath(); all.forEach((_, y) => { if (!lit.includes(y)) chain(y); }); pen.stroke();
+  pen.strokeStyle = ink.accent; pen.lineWidth = 2; pen.globalAlpha = 1; pen.beginPath(); lit.forEach(chain); pen.stroke();
 };
 
 // Inside Linux: somebody signs in, runs two commands and leaves, and the way back to number 1 stays lit.
@@ -314,7 +315,7 @@ const arriving = (pen, w, h, t, ink) => {
   if (past < 1) { pen.globalAlpha = going; pen.fillStyle = ink.text; pen.fillRect(Math.round(run + long * past), first - 3, 1.5, rows + 6); } pen.globalAlpha = 1;
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [answers, 2.6], cloud: [spreading, 7], "web-pages": [arriving, 5.6] };
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1], quantum: [quantum, 3], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [answers, 2.6], cloud: [spreading, 7], "web-pages": [arriving, 5.6] };
 
 /* ---------- in the page itself ---------- */
 

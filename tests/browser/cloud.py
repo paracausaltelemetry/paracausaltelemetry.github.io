@@ -16,6 +16,8 @@ OLD = re.compile(r"was last edited on 27 November 2018\. It allows 1,207 actions
 
 def open_page(browser: Browser, where: str = "", size: dict = DESKTOP, motion: str = "reduce", **kept) -> Page:
     context = browser.new_context(viewport=size, reduced_motion=motion, **kept)
+    # A frame's time can be a little before the moment that asked for it. Here it always is.
+    context.add_init_script("const own = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (then) => own((time) => then(time - 20));")
     page = context.new_page()
     page.set_default_timeout(15000)
     page.problems, page.asked = [], []

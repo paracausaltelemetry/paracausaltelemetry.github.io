@@ -1,5 +1,6 @@
-"""Browser journeys for Quantum (/quantum/): the five views, with every sum already
-checked in tests/quantum/run.mjs. Run one part with: python quantum.py share
+"""Browser journeys for Quantum (/quantum/): the figure worked as a reader would work it, and the line
+about the reader's own visit. The chances are already checked in tests/quantum/run.mjs, and here the
+dice are held to them. Run one part with: python quantum.py figure
 """
 import os
 import re
@@ -8,232 +9,224 @@ import sys
 from playwright.sync_api import Browser, Page, expect, sync_playwright
 
 BASE = os.environ.get("QUANTUM_BASE_URL", "http://127.0.0.1:8765").rstrip("/")
-DESKTOP = {"width": 1366, "height": 768}
+DESKTOP = {"width": 1366, "height": 900}
 PHONE = {"width": 390, "height": 844}
 
 
-def open_page(browser: Browser, path: str = "/quantum/", size: dict = DESKTOP, **kept) -> Page:
-    context = browser.new_context(viewport=size, has_touch=size is PHONE, **kept)
+def open_page(browser: Browser, where: str = "", size: dict = DESKTOP, calm: bool = True) -> Page:
+    context = browser.new_context(viewport=size, reduced_motion="reduce" if calm else "no-preference")
+    # A frame's time can be a little before the moment that asked for it. Here it always is.
+    context.add_init_script("const own = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (then) => own((time) => then(time - 20));")
     page = context.new_page()
-    page.problems = []
+    page.set_default_timeout(8000)
+    page.problems, page.asked = [], []
     page.on("pageerror", lambda error: page.problems.append(str(error)))
     page.on("console", lambda message: page.problems.append(message.text) if message.type == "error" else None)
-    page.goto(f"{BASE}{path}", wait_until="load")
-    expect(page.locator("body.qt-ready")).to_be_attached()
+    page.on("request", lambda request: page.asked.append(request.url))
+    page.goto(f"{BASE}/quantum/{where}", wait_until="load")
+    expect(page.locator("body.qt-ready")).to_be_attached(timeout=15000)
     return page
 
 
 def finish(page: Page, what: str) -> None:
     assert not page.problems, (what, page.problems)
+    host = BASE.split("/")[2]
+    outside = [url for url in page.asked if url.startswith("http") and url.split("/")[2] != host]
+    assert not outside, (what, "asked somebody else", outside)
     page.context.close()
 
 
-def part(page: Page, name: str):
-    return page.locator(f'.qt-view:visible [data-part="{name}"]')
+def put(page: Page, lock: str, when: str = "after", slip: int = 0) -> None:
+    for name, value in (("lock", lock), ("when", when), ("slip", str(slip))):
+        page.select_option(f"#{name}", value)
 
 
-def counts(page: Page) -> list:
-    return [int(text.replace(",", "")) for text in part(page, "counts").locator("li > span:last-child").all_inner_texts()]
+def ink(page: Page, name: str) -> int:
+    """How many dots of the drawing are in this colour."""
+    return page.evaluate("""(name) => {
+      const field = document.getElementById('field'), probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      probe.fillStyle = getComputedStyle(document.body).getPropertyValue(name); probe.fillRect(0, 0, 1, 1); const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+      const all = field.getContext('2d').getImageData(0, 0, field.width, field.height).data; let many = 0;
+      for (let i = 0; i < all.length; i += 4) if (all[i + 3] > 120 && Math.abs(all[i] - r) + Math.abs(all[i + 1] - g) + Math.abs(all[i + 2] - b) < 40) many += 1;
+      return many; }""", name)
 
 
-def gate(page: Page, name: str) -> None:
-    part(page, "gates").get_by_role("button", name=name).click()
+def check_figure(browser: Browser) -> None:
+    """The sentence says how often a look does it, and the looks agree with it."""
+    page = open_page(browser)
+    crux, count = page.locator("#crux"), page.locator("#count")
+    for lock, slip, words in (("15", 0, "50 times in 100"), ("15", 3, "42 times in 100"), ("21", 0, "28 times in 100"), ("21", 1, "23 times in 100"), ("21", 2, "8 times in 100"), ("21", 3, "6 times in 100, as a guess would")):
+        put(page, lock, "after", slip)
+        expect(crux).to_have_text(f"gives the key away {words}")
+        for _ in range(10):
+            page.click("#look-more")
+        expect(count).to_contain_text("Of 1,000 looks")
+        won = int(re.search(r"looks, ([\d,]+)", count.inner_text())[1].replace(",", "")) / 10
+        # Five in a hundred either way is more than three times as far as chance should take a thousand looks.
+        assert abs(won - int(words.split()[0])) < 5.5, (lock, slip, won)
+    put(page, "none")
+    expect(crux).to_have_text("tells you nothing")
+    page.click("#look")
+    expect(count).to_have_text("1 look, and nothing learned.")
+    expect(page.locator("#run")).to_contain_text("nothing to spoil")
+    put(page, "21", "now")
+    expect(crux).to_have_text("gives you one step, picked by chance")
+    page.click("#look-more")
+    expect(count).to_have_text("100 looks, and nothing learned.")
+    expect(page.locator("#told b")).to_contain_text("It came out as step")
+    finish(page, "figure")
 
 
-def check_one(browser: Browser) -> None:
-    """An arrow can be turned, stepped and looked at, and a thousand runs agree with it."""
-    page = open_page(browser, reduced_motion="reduce")
-    expect(part(page, "tries").get_by_role("button", name="Half and half", exact=True)).to_have_attribute("aria-pressed", "true")
-    first = counts(page)
-    assert sum(first) == 1000 and all(400 < n < 600 for n in first), first
-    page.get_by_role("button", name="Half and half, twice").click()
-    expect(page).to_have_url(re.compile("#one-twice$"))
-    assert counts(page) == [1000, 0]
-    page.get_by_role("button", name="Look in between").click()
-    assert all(400 < n < 600 for n in counts(page))
-    page.get_by_role("button", name="A hidden sign").click()
-    assert counts(page) == [0, 1000]
-    # Stepping back through what was done shows the arrow as it was.
-    expect(part(page, "trail").locator("li")).to_have_count(4)
-    part(page, "trail").get_by_role("button", name="The start").click()
-    expect(part(page, "turn")).to_have_value("0")
-    part(page, "trail").get_by_role("button", name=re.compile("Step 2")).click()
-    expect(part(page, "turn")).to_have_value("315")
-    assert page.locator(".qt-dial .is-minus").count() == 1
-    # Looking settles it, and it says the same again.
-    part(page, "clear").click()
-    gate(page, "Half and half")
-    gate(page, "Look at it")
-    expect(part(page, "words")).to_contain_text("Now it points straight at")
-    saw = part(page, "trail").locator("[aria-current]").inner_text()
-    gate(page, "Look at it")
-    expect(part(page, "trail").locator("[aria-current]")).to_have_text(saw)
-    part(page, "undo").click()
-    expect(part(page, "trail").locator("li")).to_have_count(3)
-    for _ in range(6):
-        gate(page, "Swap 0 and 1")
-    expect(part(page, "gates").get_by_role("button", name="Swap 0 and 1")).to_be_disabled()
-    # Dragged by hand, and with the keys: the squares say how likely each is.
-    part(page, "clear").click()
-    part(page, "dial").evaluate("node => node.scrollIntoView({ block: 'center', behavior: 'instant' })")
-    box = part(page, "dial").bounding_box()
-    middle = (box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-    page.mouse.move(middle[0] + 100, middle[1])
-    page.mouse.down()
-    page.mouse.move(middle[0] + 100, middle[1] - 173.2, steps=4)
-    page.mouse.up()
-    expect(part(page, "turn")).to_have_value("60")
-    expect(part(page, "words")).to_contain_text("the chance of seeing 0 is 25%, and of seeing 1 is 75%")
-    areas = page.evaluate("() => ['.qt-zero', '.qt-one'].map((name) => document.querySelector(name).getAttribute('width') ** 2)")
-    assert abs(areas[0] - 0.25) < 1e-6 and abs(areas[1] - 0.75) < 1e-6, areas
-    part(page, "turn").press("ArrowRight")
-    expect(part(page, "turn")).to_have_value("61")
-    finish(page, "one")
-
-
-def check_two(browser: Browser) -> None:
-    """Two that are linked always agree, and have no arrow of their own."""
-    page = open_page(browser, "/quantum/#two")
-    expect(part(page, "words")).to_contain_text("This is entanglement")
-    expect(part(page, "arrows").locator(".qt-none")).to_have_count(2)
-    expect(part(page, "four").locator(".qt-cell")).to_have_count(4)
-    seen = counts(page)
-    assert seen[1] == seen[2] == 0 and sum(seen) == 1000 and min(seen[0], seen[3]) > 400, seen
-    gate(page, "Look at the second")
-    assert re.fullmatch("Second is [01]", part(page, "trail").locator("[aria-current]").inner_text())
-    expect(part(page, "four").locator(".qt-cell.is-empty")).to_have_count(3)
-    expect(part(page, "arrows").locator(".qt-none")).to_have_count(0)
-    page.get_by_role("button", name="Linked, and opposite").click()
-    seen = counts(page)
-    assert seen[0] == seen[3] == 0, seen
-    page.get_by_role("button", name="Linked, and undone").click()
-    assert counts(page) == [1000, 0, 0, 0]
-    page.get_by_role("button", name="Two separate ones").click()
-    assert min(counts(page)) > 180, counts(page)
-    # An address opens the same thing, and going back returns to it.
-    page.locator('.qt-tabs [data-go="share"]').click()
-    expect(page.locator('[data-view="share"]')).to_be_visible()
-    page.go_back()
-    expect(page.locator('[data-view="two"]')).to_be_visible()
-    finish(page, "two")
-
-
-def check_share(browser: Browser) -> None:
-    """With nobody listening the two keys match. With somebody listening a quarter do not."""
-    page = open_page(browser, "/quantum/#share")
-    expect(part(page, "table").locator("button")).to_have_count(16)
-    expect(part(page, "title")).to_have_text(re.compile("^All .* agree$|^Nothing kept yet$"))
-    part(page, "lots").click()
-    expect(part(page, "count")).to_contain_text("1,016 photons sent")
-    expect(part(page, "title")).to_have_text(re.compile("^All .* agree$"))
-    assert part(page, "mine").inner_text() == part(page, "yours").inner_text()
-    page.get_by_role("button", name="Somebody is listening").click()
-    expect(page).to_have_url(re.compile("#share-listened$"))
-    part(page, "lots").click()
-    expect(part(page, "verdict")).to_have_class(re.compile("is-bad"))
-    wrong, kept = [int(n.replace(",", "")) for n in re.findall(r"[\d,]+", part(page, "title").inner_text())]
-    assert 0.18 < wrong / kept < 0.32, (wrong, kept)
-    assert page.locator(".qt-spy").count() == 16
-    # One photon at a time, with the keys.
-    cells = part(page, "table").locator("button")
-    cells.nth(0).click()
-    for i in range(1, 16):
+def check_answers(browser: Browser) -> None:
+    """Every answer can be reached with the keyboard, and says what it is worth."""
+    page = open_page(browser)
+    field, told = page.locator("#field"), page.locator("#told")
+    field.focus()
+    page.keyboard.press("Home")
+    expect(told).to_contain_text("It is no use.")
+    said = {0: told.inner_text()}
+    for at in range(1, 128):
         page.keyboard.press("ArrowRight")
-        expect(cells.nth(i)).to_be_focused()
-        words, look = part(page, "words").inner_text(), cells.nth(i).get_attribute("class")
-        assert ("Somebody has been listening" in words) == ("is-off" in look) and ("throw this one away" in words) == ("is-dropped" in look), (words, look)
-    page.get_by_role("link", name="what changes", exact=True).click()
-    expect(page.locator('[data-view="change"]')).to_be_visible()
-    finish(page, "share")
+        said[at] = told.inner_text()
+        assert field.get_attribute("aria-valuenow") == str(at), at
+    page.keyboard.press("ArrowRight")
+    expect(field).to_have_attribute("aria-valuenow", "127")
+    assert not [at for at, words in said.items() if not re.search(rf"^Answer {at}\n", words) or re.search(r"undefined|NaN|\bnull\b", words)], said
+    assert "so the rhythm is 6" in said[21] and "They share 3 and 7 with 21" in said[21] and "The key is open." in said[21], said[21]
+    assert "because 2/6 looks just the same" in said[43], said[43]
+    assert "and 12 steps do come back to 1. But that is 2 times round" in said[11], said[11]
+    assert "The rhythm is 6, but 18 steps come back to 1 as well. Halfway leaves 8" in said[7], said[7]
+    assert sum("The key is open." in words for words in said.values()) > 4
+    # The mouse reads them too, and only when it is really moved.
+    box = field.bounding_box()
+    page.mouse.move(box["x"] + box["width"] * 0.3, box["y"] + 60)
+    first = told.inner_text()
+    page.mouse.move(box["x"] + box["width"] * 0.7, box["y"] + 60)
+    assert told.inner_text() != first
+    finish(page, "answers")
 
 
-def check_break(browser: Browser) -> None:
-    """Every small key falls in the end, and the private key that comes out works."""
-    page = open_page(browser, "/quantum/#break-15-7")
-    expect(part(page, "repeats")).to_have_text("It repeats every 4.")
-    wanted = {"15": "15 is 3 times 5", "21": "21 is 3 times 7", "33": "33 is 3 times 11", "35": "35 is 5 times 7", "55": "55 is 5 times 11"}
-    for key, words in wanted.items():
-        part(page, "n").select_option(key)
-        expect(part(page, "key")).not_to_have_class(re.compile("is-open"))
-        for _ in range(40):
-            part(page, "look").click()
-            if part(page, "title").inner_text() != "Not this time":
-                break
-        expect(part(page, "title")).to_have_text(words)
-        expect(part(page, "key")).to_have_class(re.compile("is-open"))
-        expect(part(page, "unlock")).to_contain_text("back into 2.")
-    part(page, "n").select_option("15")
-    part(page, "a").select_option("7")
-    expect(part(page, "repeats")).to_have_text("It repeats every 4.")
-    expect(page).to_have_url(re.compile("#break-15-7$"))
-    # With some numbers it never works, and it says why.
-    part(page, "n").select_option("33")
-    part(page, "a").select_option("2")
-    for _ in range(3):
-        part(page, "look").click()
-        expect(part(page, "title")).to_have_text("Not this time")
-    finish(page, "break")
+def check_drawing(browser: Browser) -> None:
+    """Red is for what gives the key away, and for nothing else."""
+    page = open_page(browser)
+    for lock, when, slip, red in (("21", "after", 0, True), ("15", "after", 0, True), ("none", "after", 0, False), ("21", "now", 0, False)):
+        put(page, lock, when, slip)
+        have = ink(page, "--signal")
+        assert (have > 40) is red, (lock, when, have)
+        assert ink(page, "--text") > 40, (lock, when)
+    put(page, "21")
+    expect(page.locator("#marks span")).to_have_text(["0", "1/6", "2/6", "3/6", "4/6", "5/6"])
+    dark = ink(page, "--signal")
+    page.evaluate("document.body.classList.toggle('light-mode')")
+    page.wait_for_timeout(200)
+    assert dark > 40 and ink(page, "--signal") > 40, "the drawing did not change with the theme"
+    finish(page, "drawing")
+
+    # Without a wish for less movement, the arrows begin straight and then take their own turns.
+    page = open_page(browser, calm=False)
+    page.locator("#field").scroll_into_view_if_needed()
+    page.wait_for_timeout(1800)
+    still = page.evaluate("document.getElementById('field').toDataURL()")
+    page.wait_for_timeout(400)
+    assert still == page.evaluate("document.getElementById('field').toDataURL()"), "it never comes to rest"
+    page.select_option("#lock", "15")
+    page.wait_for_timeout(250)
+    moving = page.evaluate("document.getElementById('field').toDataURL()")
+    page.wait_for_timeout(1500)
+    assert moving != page.evaluate("document.getElementById('field').toDataURL()"), "it did not move"
+    finish(page, "movement")
 
 
-def check_change(browser: Browser) -> None:
-    """The two sliders say how long is too late."""
-    page = open_page(browser, "/quantum/#change")
-    year = page.evaluate("new Date().getFullYear()")
-    expect(part(page, "until")).to_have_text(str(year + 15))
-    part(page, "secret").fill("30")
-    part(page, "change").fill("15")
-    expect(part(page, "until")).to_have_text(str(year + 45))
-    expect(part(page, "said")).to_contain_text(f"before {year + 45} is too early for you")
-    expect(part(page, "sizes").locator("li")).to_have_count(6)
-    expect(part(page, "estimates").locator("li")).to_have_count(4)
-    part(page, "secret").fill("1")
-    part(page, "change").fill("1")
-    apart = page.evaluate("() => { const [a, b, c] = ['.qt-now', '.qt-safe', '.qt-until'].map((name) => document.querySelector(name).getBoundingClientRect()); return [b.left - a.right, c.left - b.right]; }")
-    assert min(apart) > 0, apart
-    page.set_viewport_size(PHONE)
-    part(page, "secret").fill("2")
-    boxes = page.evaluate("() => [...document.querySelectorAll('.qt-safe, .qt-until, .qt-line li')].map((one) => { const box = one.getBoundingClientRect(); return [box.left, box.right, box.bottom - 18, box.bottom]; })")
-    assert not [1 for i, a in enumerate(boxes) for b in boxes[:i] if a[0] < b[1] and b[0] < a[1] and a[2] < b[3] and b[2] < a[3]], boxes
-    finish(page, "change")
-    # Without JavaScript the table is still there to read.
-    context = browser.new_context(java_script_enabled=False)
+def check_words(browser: Browser) -> None:
+    """The words in the text set the figure, and the older addresses still lead somewhere."""
+    page = open_page(browser)
+    links = page.locator("a.turn-see")
+    assert links.count() >= 6, links.count()
+    for at in range(links.count()):
+        one = links.nth(at)
+        name = one.inner_text()
+        want = one.evaluate("(one) => ({ ...one.dataset })")
+        one.click()
+        expect(page.locator("#lock")).to_have_value(want.get("lock") or "21")
+        expect(page.locator("#when")).to_have_value(want.get("when") or "after")
+        expect(page.locator("#slip")).to_have_value(want.get("slip") or "0")
+        top = page.evaluate("document.getElementById('figure').getBoundingClientRect().top")
+        assert 0 <= top < 160, (name, top)
+    assert page.url.endswith("/quantum/"), page.url
+    for was, now in (("one", "all"), ("two-same", "all"), ("share-listened", "left-out"), ("break-55-2", "figure"), ("change", "do")):
+        page.evaluate("(to) => { scrollTo(0, 0); location.hash = to; }", was)
+        page.wait_for_timeout(120)
+        top = page.evaluate("(id) => document.getElementById(id).getBoundingClientRect().top", now)
+        end = page.evaluate("scrollY + innerHeight >= document.documentElement.scrollHeight - 2")
+        assert 0 <= top < 200 or end, (was, now, top)
+    finish(page, "words")
+
+
+def check_visit(browser: Browser) -> None:
+    """How the reader's own visit was sealed: from one line of the answer, and never their address."""
+    for kind, words in (("X25519MLKEM768", "your browser and ours agreed on X25519MLKEM768"), ("X25519", "This page came to you the old way, by X25519."), (None, None)):
+        context = browser.new_context(viewport=DESKTOP, ignore_https_errors=True)
+
+        def serve(route):
+            url = route.request.url.split("site.test", 1)[1]
+            if url.startswith("/cdn-cgi/trace"):
+                route.fulfill(status=200 if kind else 404, content_type="text/plain", body=f"fl=1\nip=203.0.113.77\nts=1\ntls=TLSv1.3\nkex={kind}\n" if kind else "")
+            else:
+                got = context.request.get(f"{BASE}{url}")
+                route.fulfill(status=got.status, headers={"content-type": got.headers.get("content-type", "")}, body=got.body())
+
+        context.route("https://site.test/**", serve)
+        page = context.new_page()
+        page.goto("https://site.test/quantum/", wait_until="load")
+        expect(page.locator("body.qt-ready")).to_be_attached(timeout=15000)
+        if words:
+            expect(page.locator("#visit")).to_contain_text(words)
+        else:
+            page.wait_for_timeout(300)
+            expect(page.locator("#visit")).to_be_hidden()
+        assert "203.0.113.77" not in page.content(), "the reader's address is on the page"
+        assert page.evaluate("JSON.stringify({ ...localStorage })").count("203.0.113") == 0
+        context.close()
+
+
+def check_look(browser: Browser) -> None:
+    """Nothing runs off the side, nothing jumps, and everything is large enough to hit."""
+    for width in (320, 390, 768, 1366, 1920):
+        page = open_page(browser, size={"width": width, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        small = page.evaluate("[...document.querySelectorAll('main button, main select, #field')].filter((one) => { const box = one.getBoundingClientRect(); return box.width < 24 || box.height < 24; }).map((one) => one.id)")
+        assert not small, (width, small)
+        where = lambda: page.evaluate("document.getElementById('essay').getBoundingClientRect().top + scrollY")
+        was = where()
+        for lock, when, slip in (("15", "after", 2), ("none", "after", 0), ("21", "now", 0), ("21", "after", 3)):
+            put(page, lock, when, slip)
+            page.click("#look-more")
+            assert abs(where() - was) < 2, (width, lock, when, slip, where() - was)
+        over = page.evaluate("[...document.querySelectorAll('#marks span')].filter((one) => { const box = one.getBoundingClientRect(); return box.left < 0 || box.right > innerWidth; }).length")
+        assert not over, (width, over)
+        finish(page, f"{width}px")
+
+
+def check_without(browser: Browser) -> None:
+    """The text and the charts are there without JavaScript."""
+    context = browser.new_context(viewport=PHONE, java_script_enabled=False)
     page = context.new_page()
-    page.goto(f"{BASE}/quantum/")
-    expect(page.locator(".qt-table")).to_contain_text("ML-KEM")
-    expect(page.locator("noscript p, .qt-note").first).to_be_visible()
+    page.goto(f"{BASE}/quantum/", wait_until="load")
+    expect(page.locator("#crux")).to_have_text("gives the key away 28 times in 100")
+    expect(page.locator("noscript p").first).to_be_visible()
+    expect(page.locator("#visit")).to_be_hidden()
+    assert page.locator("main svg circle").count() == 6
+    assert page.locator("#essay h2").count() == 8
     context.close()
 
 
-def check_sizes(browser: Browser) -> None:
-    """Nothing sticks out, and everything can be tapped, on any screen."""
-    for size in (DESKTOP, {"width": 820, "height": 1180}, {"width": 697, "height": 619}, PHONE, {"width": 320, "height": 640}):
-        page = open_page(browser, size=size)
-        for path in ("#one", "#one-sign", "#two", "#two-look", "#share", "#share-listened", "#break-55-2", "#change"):
-            page.evaluate("(hash) => { location.hash = hash; }", path)
-            expect(page.locator(f'[data-view="{path[1:].split("-")[0]}"]')).to_be_visible()
-            page.wait_for_timeout(60)
-            over = page.evaluate("document.documentElement.scrollWidth - innerWidth")
-            assert over <= 0, (size, path, over)
-            small = page.evaluate("""() => [...document.querySelectorAll('.qt-main :is(button, select, input, a, summary)')].filter((one) => one.offsetParent && !one.closest('.qt-sources ul')).map((one) => [one, one.getBoundingClientRect()]).filter(([one, box]) => box.width < 24 || box.height < 24).filter(([one]) => !(one.tagName === 'A' && one.closest('p'))).map(([one, box]) => `${one.outerHTML.slice(0, 80)} ${Math.round(box.width)}x${Math.round(box.height)}`)""")
-            assert not small, (size, path, small)
-            cut = page.evaluate("""() => [...document.querySelectorAll('.qt-view:not([hidden]) :is(button, h3, p, li, span, b, code, td)')].filter((one) => one.offsetParent && !one.querySelector('input') && one.scrollWidth > one.clientWidth + 1 && getComputedStyle(one).display !== 'inline').map((one) => one.outerHTML.slice(0, 120))""")
-            assert not cut, (size, path, cut)
-        finish(page, f"size {size}")
+CHECKS = {"figure": check_figure, "answers": check_answers, "drawing": check_drawing, "words": check_words, "visit": check_visit, "look": check_look, "without": check_without}
 
-
-PARTS = {"one": check_one, "two": check_two, "share": check_share, "break": check_break, "change": check_change, "sizes": check_sizes}
-
-
-def main() -> None:
-    wanted = sys.argv[1:] or list(PARTS)
+if __name__ == "__main__":
+    wanted = sys.argv[1:] or list(CHECKS)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         for name in wanted:
-            PARTS[name](browser)
-            print(f"{name}: ok")
+            CHECKS[name](browser)
+            print(f"quantum: {name} passed")
         browser.close()
-    print("Quantum browser journeys passed.")
-
-
-if __name__ == "__main__":
-    main()

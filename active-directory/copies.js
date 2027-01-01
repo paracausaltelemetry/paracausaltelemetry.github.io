@@ -2,7 +2,7 @@
 // whole list, and tell each other what changed. When a change arrives, which of two changes
 // wins and who is given a copy are worked out here, from the waits that Windows comes with. No
 // page in here, so tests/active-directory/run.mjs can check it.
-import { FIND, OBJECTS, TOP, may } from "./directory.js?v=di9";
+import { FIND, OBJECTS, TOP, may } from "./directory.js?v=di10";
 
 export const SITES = { head: "Head office", branch: "The branch" };
 /** The first one is told about every new password at once (it holds the role called PDC emulator). */

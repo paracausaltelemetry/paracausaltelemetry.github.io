@@ -4,7 +4,7 @@
     {
       "label": "Quantum",
       "type": "Quantum",
-      "detail": "What a qubit is, and what a large machine would break",
+      "detail": "A quantum computer tries every answer at once. It can only tell you one. Drawn arrow by arrow",
       "href": "/quantum/",
       "terms": [
         "quantum",
@@ -12,84 +12,120 @@
         "quantum computer",
         "quantum theory",
         "qubit",
-        "quantum threat"
-      ]
-    },
-    {
-      "label": "One qubit",
-      "type": "Quantum",
-      "detail": "Turn it, look at it, and see why it is not a coin",
-      "href": "/quantum/#one",
-      "terms": [
-        "qubit",
         "superposition",
-        "hadamard",
-        "measurement",
-        "interference",
-        "quantum gate"
-      ]
-    },
-    {
-      "label": "Two qubits, and entanglement",
-      "type": "Quantum",
-      "detail": "Link two, and look at one",
-      "href": "/quantum/#two",
-      "terms": [
-        "entanglement",
-        "entangled",
-        "bell state",
-        "cnot",
-        "spooky action"
-      ]
-    },
-    {
-      "label": "Quantum key distribution",
-      "type": "Quantum",
-      "detail": "Share a key with photons, and catch whoever listens",
-      "href": "/quantum/#share",
-      "terms": [
-        "quantum key distribution",
-        "qkd",
-        "bb84",
-        "quantum cryptography",
-        "photon"
+        "quantum threat"
       ]
     },
     {
       "label": "Shor's algorithm",
       "type": "Quantum",
-      "detail": "Break a small RSA key, step by step",
-      "href": "/quantum/#break",
+      "detail": "Find the rhythm in 15 or 21, and see why the wrong answers cancel",
+      "href": "/quantum/#figure",
       "terms": [
         "shor",
         "shor's algorithm",
         "factoring",
+        "factor 15",
+        "factor 21",
         "break rsa",
         "period finding",
-        "quantum fourier transform"
+        "quantum fourier transform",
+        "interference"
       ]
     },
     {
-      "label": "Post-quantum cryptography",
+      "label": "Grover's algorithm, and why AES is safe",
       "type": "Quantum",
-      "detail": "What breaks, what takes its place, and by when",
-      "href": "/quantum/#change",
+      "detail": "A lock with no pattern leaves a quantum computer only the square root",
+      "href": "/quantum/#rhythm",
+      "terms": [
+        "grover",
+        "grover's algorithm",
+        "aes quantum",
+        "aes-128 quantum",
+        "quantum search"
+      ]
+    },
+    {
+      "label": "Why public keys have a pattern to find",
+      "type": "Quantum",
+      "detail": "What lets two strangers agree a secret is what the machine reads",
+      "href": "/quantum/#why",
+      "terms": [
+        "why rsa is breakable",
+        "hidden subgroup",
+        "discrete logarithm"
+      ]
+    },
+    {
+      "label": "How near a quantum computer is to breaking RSA",
+      "type": "Quantum",
+      "detail": "What it would take, on paper, from a billion qubits to 23,000",
+      "href": "/quantum/#slips",
+      "terms": [
+        "q-day",
+        "crqc",
+        "logical qubit",
+        "physical qubits",
+        "quantum error correction",
+        "rsa-2048 quantum",
+        "gate fidelity"
+      ]
+    },
+    {
+      "label": "Harvest now, decrypt later",
+      "type": "Quantum",
+      "detail": "Why key agreement had to change first, and which of 113 sites have",
+      "href": "/quantum/#kept",
+      "terms": [
+        "harvest now decrypt later",
+        "store now decrypt later",
+        "x25519mlkem768",
+        "post-quantum key agreement",
+        "venona"
+      ]
+    },
+    {
+      "label": "ML-KEM, and the locks that did not last",
+      "type": "Quantum",
+      "detail": "Lattices, SIKE, Rainbow, and why both keys are used together",
+      "href": "/quantum/#new",
+      "terms": [
+        "ml-kem",
+        "kyber",
+        "lattice",
+        "learning with errors",
+        "sike",
+        "rainbow signature",
+        "fips 203",
+        "hybrid key exchange"
+      ]
+    },
+    {
+      "label": "Post-quantum cryptography: what to change",
+      "type": "Quantum",
+      "detail": "Servers first, then whatever has to be believed for twenty years",
+      "href": "/quantum/#do",
       "terms": [
         "post-quantum cryptography",
         "post quantum",
         "pqc",
         "quantum safe",
         "quantum resistant",
-        "ml-kem",
-        "kyber",
         "ml-dsa",
         "dilithium",
-        "slh-dsa",
-        "harvest now decrypt later",
-        "q-day",
-        "crqc",
-        "fips 203",
-        "x25519mlkem768"
+        "pqc migration"
+      ]
+    },
+    {
+      "label": "Quantum key distribution",
+      "type": "Quantum",
+      "detail": "What it is not, and what the NCSC says",
+      "href": "/quantum/#left-out",
+      "terms": [
+        "quantum key distribution",
+        "qkd",
+        "quantum cryptography"
       ]
     }
   ]

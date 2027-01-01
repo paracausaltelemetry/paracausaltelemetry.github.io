@@ -17,6 +17,8 @@ VIEWS = ["The list", "The rules", "The copies", "The neighbours", "The way up"]
 
 def open_page(browser: Browser, path: str = "", size: dict = DESKTOP, **kept) -> Page:
     context = browser.new_context(viewport=size, has_touch=size is PHONE, **kept)
+    # A frame's time can be a little before the moment that asked for it. Here it always is.
+    context.add_init_script("const own = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (then) => own((time) => then(time - 20));")
     page = context.new_page()
     page.problems = []
     page.on("pageerror", lambda error: page.problems.append(str(error)))

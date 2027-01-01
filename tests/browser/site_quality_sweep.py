@@ -60,12 +60,7 @@ ROUTES = (
     # Certificates: the figure, and a place to paste one.
     "/certificates/",
     "/certificates/#read-own",
-    # Quantum: every view, with a listener, and the largest small key.
-    "/quantum/#one-sign",
-    "/quantum/#two",
-    "/quantum/#share-listened",
-    "/quantum/#break-55-2",
-    "/quantum/#change",
+    "/quantum/",
     # Inside Linux: a sign-in, one file, a log with every place showing, and a tool.
     "/linux/#running-signin",
     "/linux/#files/etc/shadow",

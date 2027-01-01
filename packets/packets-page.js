@@ -1,10 +1,10 @@
 // Packets (/packets/): the live figure. A page is opened, and every page that could look the same from
 // outside is lit. The sums are in weigh.js, and the two tools further down in tools.js.
-import { initCommandPalette } from "../js/command-palette.js?v=search28";
+import { initCommandPalette } from "../js/command-palette.js?v=search29";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { $, changed, h, open } from "./tools.js?v=pk16";
-import { cost, fits, packets, padded, unpack } from "./weigh.js?v=pk16";
+import { $, changed, h, open } from "./tools.js?v=pk17";
+import { cost, fits, packets, padded, unpack } from "./weigh.js?v=pk17";
 
 initTheme(); initSiteHeader(); initCommandPalette();
 
@@ -20,7 +20,7 @@ document.addEventListener("click", (event) => { const link = event.target.closes
 
 const n = (count) => count.toLocaleString("en-GB");
 const ROOM = 1460, WRAP = 26, STEPS = [1, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192], ROWS = 4;
-const list = await fetch(new URL("pages.json?v=pk16", import.meta.url)).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null);
+const list = await fetch(new URL("pages.json?v=pk17", import.meta.url)).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null);
 if (!list) { $("much").textContent = "The list of pages did not arrive, so the drawing is missing. Load this page again to get it."; document.body.classList.add("pk-ready"); throw new Error("packets: pages.json did not arrive"); }
 const pages = unpack(list);
 let walk = [pages.findIndex((page) => page.path === "/conditions/asthma/")], block = 1, now = [];

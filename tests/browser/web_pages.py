@@ -16,6 +16,8 @@ VIEWS = ["Opening a page", "Who checks", "From another site", "A stranger's scri
 
 def open_page(browser: Browser, path: str = "", size: dict = DESKTOP, **kept) -> Page:
     context = browser.new_context(viewport=size, has_touch=size is PHONE, **kept)
+    # A frame's time can be a little before the moment that asked for it. Here it always is.
+    context.add_init_script("const own = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (then) => own((time) => then(time - 20));")
     page = context.new_page()
     page.set_default_timeout(8000)
     page.problems = []

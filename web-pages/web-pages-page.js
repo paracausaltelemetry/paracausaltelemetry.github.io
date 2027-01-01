@@ -3,14 +3,14 @@
 // is being looked at or was changed, and red is a stranger or a thief who gets something, and
 // nothing else. What is typed here is read by the browser without running it, and is only ever
 // written out again as text.
-import { initCommandPalette } from "../js/command-palette.js?v=search28";
+import { initCommandPalette } from "../js/command-palette.js?v=search29";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { CHECKS, KINDS as REQUESTS, TRY, changed, missing, request, serve } from "./checks.js?v=wb6";
-import { EXAMPLES as SAID, ask as would, explain, words as saidWords } from "./headers.js?v=wb6";
-import { FILE, START as FIRST, about, fetchAll, seconds, screen, words as loadWords } from "./load.js?v=wb6";
-import { ASK, FROM, START as SET, compare, words as siteWords } from "./sites.js?v=wb6";
-import { EXAMPLES, LET, PLACES, ZONES, allowed, letIn, line as written, programs, words as typedWords } from "./stranger.js?v=wb6";
+import { CHECKS, KINDS as REQUESTS, TRY, changed, missing, request, serve } from "./checks.js?v=wb7";
+import { EXAMPLES as SAID, ask as would, explain, words as saidWords } from "./headers.js?v=wb7";
+import { FILE, START as FIRST, about, fetchAll, seconds, screen, words as loadWords } from "./load.js?v=wb7";
+import { ASK, FROM, START as SET, compare, words as siteWords } from "./sites.js?v=wb7";
+import { EXAMPLES, LET, PLACES, ZONES, allowed, letIn, line as written, programs, words as typedWords } from "./stranger.js?v=wb7";
 
 const h = (tag, props = {}, ...inside) => {
   const node = document.createElement(tag);
@@ -30,7 +30,7 @@ const load = (() => {
   const p = part("load"), on = new Set(FIRST), rows = Object.fromEntries([...p("files").querySelectorAll("button")].map((one) => [one.dataset.id, one])), LONG = 5200; let id = "script", all = fetchAll(on), wide = 1500, t = 0, moving = 0, played = false;
   const SEEN = [["words", "Now there is something to read."], ["letters", "The words are in the shop's own letters."], ["photo", "The picture is there."], ["buttons", "Now the buttons work."], ["pay", "Now you can pay."], ["basket", "It knows what is in your basket."]];
   const at = (when) => {
-    t = Math.min(when, all.end); const now = screen(all, t), last = SEEN.filter(([key]) => now[key]).sort(([a], [b]) => all.marks[a] - all.marks[b]).pop(), came = all.files.find((one) => one.id === "page").first <= t;
+    t = Math.max(0, Math.min(when, all.end)); const now = screen(all, t), last = SEEN.filter(([key]) => now[key]).sort(([a], [b]) => all.marks[a] - all.marks[b]).pop(), came = all.files.find((one) => one.id === "page").first <= t;
     p("fall").style.setProperty("--t", t / wide); p("window").className = `web-window${Object.entries(now).filter(([, yes]) => yes).map(([key]) => ` has-${key}`).join("")}${t >= all.end ? " is-done" : ""}`; p("window").style.setProperty("--t", t / all.end);
     const says = t >= all.end ? "That is all of it." : last ? last[1] : came ? "Files are coming in, and you see nothing yet." : "Nothing has come yet."; p("now").replaceChildren(h("b", {}, seconds(t)), ` ${says}`); p("time").value = String(Math.round(t)); p("time").setAttribute("aria-valuetext", `${seconds(t)}. ${says}`);
     for (const one of all.files) rows[one.id].classList.toggle("is-later", one.asked > t);

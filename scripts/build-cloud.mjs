@@ -21,7 +21,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com", PATH = "/cloud/";
-const V = "cl7"; // the page's scripts name it too
+const V = "cl8"; // the page's scripts name it too
 
 const json = (file) => JSON.parse(readFileSync(resolve(ROOT, "cloud", file), "utf8"));
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");

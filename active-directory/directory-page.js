@@ -1,14 +1,14 @@
 // Active Directory (/active-directory/): draws five views of what is in directory.js, rules.js,
 // copies.js, neighbours.js and way.js, which hold every rule and every word. Red means that
 // somebody has got in who should not have, and nothing else.
-import { initCommandPalette } from "../js/command-palette.js?v=search28";
+import { initCommandPalette } from "../js/command-palette.js?v=search29";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { ASKERS, CONTROLLERS, LINKS as OFFICES, SITES, STORIES, STORY, ask, at, clock, holds, play, secrets, signIn, stolen, words } from "./copies.js?v=di9";
-import { DOES, FIND, KINDS, OBJECTS, TOP, VIEWERS, can, changes, given, holders, inside, reach, value } from "./directory.js?v=di9";
-import { PLACES, RESULTS, START, after, lets, trustWords } from "./neighbours.js?v=di9";
-import { LEVELS, POLICIES, POLICY, SETTINGS, TARGETS, about, explain, order, settle } from "./rules.js?v=di9";
-import { BANDS, FIX, FIXES, NODE, NODES, STARTS, open, spread, verdict, way } from "./way.js?v=di9";
+import { ASKERS, CONTROLLERS, LINKS as OFFICES, SITES, STORIES, STORY, ask, at, clock, holds, play, secrets, signIn, stolen, words } from "./copies.js?v=di10";
+import { DOES, FIND, KINDS, OBJECTS, TOP, VIEWERS, can, changes, given, holders, inside, reach, value } from "./directory.js?v=di10";
+import { PLACES, RESULTS, START, after, lets, trustWords } from "./neighbours.js?v=di10";
+import { LEVELS, POLICIES, POLICY, SETTINGS, TARGETS, about, explain, order, settle } from "./rules.js?v=di10";
+import { BANDS, FIX, FIXES, NODE, NODES, STARTS, open, spread, verdict, way } from "./way.js?v=di10";
 
 const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {
@@ -90,7 +90,7 @@ const copies = (() => {
     const x = spot(time); p("lanes").style.setProperty("--at", x); p("time").value = Math.round(x * 800); p("time").setAttribute("aria-valuetext", `${clock(time)} later`); p("clock").textContent = time < 1 ? "At once" : `${clock(time)} later`;
     for (const { id: name } of CONTROLLERS) { const node = p("lanes").querySelector(`[data-state="${name}"]`), now = at(held, name, time), told = id === "both" ? { say: now.value === "old" ? "The old number" : `Number ends ${now.value}` } : signIn(held, name, time); node.textContent = told.say; node.classList.toggle("is-red", Boolean(told.wrong)); }
   };
-  const play_ = () => { cancelAnimationFrame(playing); const goal = STORY[id].stop; if (calm.matches) { time = goal; tick(); return; } const from = performance.now(), end = spot(goal), step = (now) => { const part = Math.min(1, (now - from) / 1500); time = part === 1 ? goal : moment(end * part); tick(); if (part < 1) playing = requestAnimationFrame(step); }; playing = requestAnimationFrame(step); };
+  const play_ = () => { cancelAnimationFrame(playing); const goal = STORY[id].stop; if (calm.matches) { time = goal; tick(); return; } const from = performance.now(), end = spot(goal), step = (now) => { const part = Math.max(0, Math.min(1, (now - from) / 1500)); /* a frame's time can be a little before the click */ time = part === 1 ? goal : moment(end * part); tick(); if (part < 1) playing = requestAnimationFrame(step); }; playing = requestAnimationFrame(step); };
   const draw = (fresh = false) => {
     const story = STORY[id], timed = Boolean(story.writes); press(p("stories"), id); press(p("links"), link); press(p("askers"), asker); p("twice").setAttribute("aria-pressed", String(twice)); p("kept").setAttribute("aria-pressed", String(kept)); p().dataset.story = id;
     p("timed").hidden = !timed; p("vault").hidden = timed; p("offices").hidden = !timed || id === "password"; p("twice").hidden = id !== "both"; p("asks").hidden = id !== "copy"; p("kept").hidden = id !== "stolen"; cancelAnimationFrame(playing);

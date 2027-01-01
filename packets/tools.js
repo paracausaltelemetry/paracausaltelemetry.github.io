@@ -1,8 +1,8 @@
 // Packets' two tools: take a packet apart, and what the labels cost. The sums and the words are in
 // read.js and fit.js: this only draws. A pasted packet stays in this browser and out of the address.
-import { EXAMPLES } from "./build.js?v=pk16";
-import { TUNNELS, Unfit, answers, fit, readBytes, says, sum } from "./fit.js?v=pk16";
-import { Misread, commas, pairs, read, startOf, tape, unpaste } from "./read.js?v=pk16";
+import { EXAMPLES } from "./build.js?v=pk17";
+import { TUNNELS, Unfit, answers, fit, readBytes, says, sum } from "./fit.js?v=pk17";
+import { Misread, commas, pairs, read, startOf, tape, unpaste } from "./read.js?v=pk17";
 
 export const $ = (id) => document.getElementById(id);
 export const h = (tag, props = {}, ...inside) => {

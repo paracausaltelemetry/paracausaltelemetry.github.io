@@ -1,10 +1,10 @@
 // Certificates (/certificates/): the live figure. 106 cancelled certificates, a line for each, and which
 // of them a program still lets in. The sums are in cancelled.js, and the reader further down in reader.js.
-import { initCommandPalette } from "../js/command-palette.js?v=search28";
+import { initCommandPalette } from "../js/command-palette.js?v=search29";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { LIMITS, WHY, count, did, line, unpack } from "./cancelled.js?v=ct15";
-import { $, h, reader } from "./reader.js?v=ct15";
+import { LIMITS, WHY, count, did, line, unpack } from "./cancelled.js?v=ct16";
+import { $, h, reader } from "./reader.js?v=ct16";
 
 initTheme(); initSiteHeader(); initCommandPalette();
 
@@ -14,7 +14,7 @@ const arrive = () => { if (/^#read-/.test(location.hash)) $("read").scrollIntoVi
 const own = () => { if (location.hash === "#read-own" && $("read-which").value !== "own") { $("read-which").value = "own"; $("read-which").dispatchEvent(new Event("change")); } arrive(); };
 window.addEventListener("hashchange", own); reader(); arrive();
 
-const answer = await fetch(new URL("measured.json?v=ct15", import.meta.url)).then((got) => (got.ok ? got.json() : null)).catch(() => null);
+const answer = await fetch(new URL("measured.json?v=ct16", import.meta.url)).then((got) => (got.ok ? got.json() : null)).catch(() => null);
 if (!answer) { $("told").textContent = "The measurements did not arrive, so the drawing cannot be changed. Load this page again to get them."; document.body.classList.add("ct-ready"); throw new Error("certificates: measured.json did not arrive"); }
 const file = unpack(answer), n = (many) => many.toLocaleString("en-GB"), short = (name) => name.split(/ \d|,/)[0];
 const day = (time) => new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

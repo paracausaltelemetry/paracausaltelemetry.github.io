@@ -1,6 +1,6 @@
 // Certificates' reader: takes one apart, field by field. The reading and the words are in read.js, and
 // this only draws. What is pasted stays in this browser and out of the address.
-import { Misread, colons, day, describe, fate, listed, notices, open, plural, signedBy, unpaste } from "./read.js?v=ct15";
+import { Misread, colons, day, describe, fate, listed, notices, open, plural, signedBy, unpaste } from "./read.js?v=ct16";
 
 export const $ = (id) => document.getElementById(id);
 export const h = (tag, props = {}, ...inside) => {
@@ -27,7 +27,7 @@ async function show(c, above) {
 export function reader() {
   const box = $("read-text"), which = $("read-which"), note = (text) => { $("read-note").textContent = text; $("read-note").hidden = !text; $("read-out").classList.toggle("is-stuck", Boolean(text)); };
   const own = () => { if (!box.value.trim()) { note("Paste a certificate to begin. It usually starts with -----BEGIN CERTIFICATE-----."); return; } try { const all = unpaste(box.value).map(open); note(""); void show(all[0], all[1]); } catch (error) { if (!(error instanceof Misread)) throw error; note(error.message); } };
-  const example = async () => { try { const got = await fetch(new URL("slipped.pem?v=ct15", import.meta.url)); if (!got.ok) throw new Error("no answer"); const text = await got.text(); if (which.value === "own") return; note(""); await show(open(unpaste(text)[0])); } catch { if (which.value !== "own") note("The example did not arrive. You can still paste one."); } };
+  const example = async () => { try { const got = await fetch(new URL("slipped.pem?v=ct16", import.meta.url)); if (!got.ok) throw new Error("no answer"); const text = await got.text(); if (which.value === "own") return; note(""); await show(open(unpaste(text)[0])); } catch { if (which.value !== "own") note("The example did not arrive. You can still paste one."); } };
   const turn = () => { const mine = which.value === "own"; $("read-paste").hidden = !mine; if (mine) { own(); box.focus(); } else void example(); };
   which.addEventListener("change", turn); box.addEventListener("input", own); if (location.hash === "#read-own") which.value = "own"; if (which.value === "own") { $("read-paste").hidden = false; own(); } else void example();
 }
