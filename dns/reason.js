@@ -1,6 +1,6 @@
 // What a graph of servers means: who could answer falsely, and whose silence would matter.
 // The two are the same sum with one word changed. No page in here.
-import { ROOT, isGlued } from "./walk.js?v=dn5";
+import { ROOT, isGlued } from "./walk.js?v=dn6";
 
 const byName = (graph) => new Map(graph.zones.map((zone) => [zone.name, zone]));
 export const serversOf = (graph) => [...new Set(graph.zones.filter((zone) => zone.name !== ROOT).flatMap((zone) => zone.servers))].sort();

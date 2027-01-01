@@ -1,13 +1,13 @@
 // Packets (/packets/): draws three views of what is in build.js, read.js, journey.js
 // and fit.js, which hold every rule and every word about a packet. A pasted packet
 // stays in this browser, and is never put in the address.
-import { initCommandPalette } from "../js/command-palette.js?v=search25";
+import { initCommandPalette } from "../js/command-palette.js?v=search26";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { EXAMPLES } from "./build.js?v=pk13";
-import { TUNNELS, Unfit, answers, explain, fit, share } from "./fit.js?v=pk13";
-import { PLACES, ROWS, journey, moral, ownerOf, readers } from "./journey.js?v=pk13";
-import { Misread, bitsOf, commas, pairs, read, rows, startOf, unpaste } from "./read.js?v=pk13";
+import { EXAMPLES } from "./build.js?v=pk14";
+import { TUNNELS, Unfit, answers, explain, fit, share } from "./fit.js?v=pk14";
+import { PLACES, ROWS, journey, moral, ownerOf, readers } from "./journey.js?v=pk14";
+import { Misread, bitsOf, commas, pairs, read, rows, startOf, unpaste } from "./read.js?v=pk14";
 
 const $ = (id) => document.getElementById(id); const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

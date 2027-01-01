@@ -4,7 +4,7 @@
     {
       "label": "Bitboard",
       "type": "Bitboard",
-      "detail": "Subnets and conversions, worked out on a board you can click",
+      "detail": "The internet believes whoever is most exact: every route, counted, with a subnet calculator and five converters",
       "href": "/bitboard/",
       "terms": [
         "bitboard",
@@ -12,13 +12,20 @@
         "conversion",
         "calculator",
         "unit converter",
-        "units"
+        "units",
+        "bgp",
+        "bgp hijack",
+        "route hijack",
+        "longest match",
+        "longest prefix match",
+        "routing table",
+        "rpki"
       ]
     },
     {
       "label": "Subnet calculator",
       "type": "Bitboard",
-      "detail": "Work out a network from an address: range, mask, broadcast and hosts, for IPv4 and IPv6",
+      "detail": "The network, mask, range and size of an address, for IPv4 and IPv6, and whose route leads to it",
       "href": "/bitboard/#subnet",
       "terms": [
         "subnet",
@@ -31,13 +38,15 @@
         "broadcast address",
         "ip calculator",
         "ipv6",
-        "prefix"
+        "prefix",
+        "who owns an address",
+        "asn"
       ]
     },
     {
       "label": "Are two addresses on one network?",
       "type": "Bitboard",
-      "detail": "Compare two addresses bit by bit",
+      "detail": "Compare two addresses bit by bit, and move the cut",
       "href": "/bitboard/#same",
       "terms": [
         "same subnet",
@@ -49,7 +58,7 @@
     {
       "label": "Cut a network into subnets",
       "type": "Bitboard",
-      "detail": "Halve a network, or fit teams of different sizes",
+      "detail": "Equal pieces, or teams of different sizes",
       "href": "/bitboard/#split",
       "terms": [
         "vlsm",
@@ -96,7 +105,7 @@
     {
       "label": "Base64, hex and URL encoding",
       "type": "Bitboard",
-      "detail": "Encode or decode text, and see how Base64 is made",
+      "detail": "Encode or decode text, and the three ways a word can be spelt in Base64",
       "href": "/bitboard/#text",
       "terms": [
         "base64",
@@ -108,7 +117,8 @@
         "encodedcommand",
         "defang",
         "refang",
-        "ascii"
+        "ascii",
+        "yara base64"
       ]
     },
     {

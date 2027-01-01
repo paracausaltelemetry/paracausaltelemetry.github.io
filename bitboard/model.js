@@ -110,53 +110,6 @@ export const network = ({ version = 4, value, prefix }) => {
 };
 export const cidr = ({ version = 4, value, prefix }) => `${write(value & maskOf(prefix, bitsOf(version)), version)}/${prefix}`;
 
-// The blocks of the same size on either side of this one, inside the network
-// that ends at the dot (or, for IPv6, the hex digit pair) before the line.
-export const neighbours = (net) => {
-  if (!net.prefix) return null;
-  const parent = Math.floor((net.prefix - 1) / 8) * 8, inside = network({ ...net, prefix: parent });
-  return { parent: inside, count: 2 ** (net.prefix - parent), at: Number((net.first - inside.first) / net.size), block: (i) => inside.first + BigInt(i) * net.size };
-};
-
-const NUMBERS = ["first", "second", "third", "fourth"];
-const timesTwo = (n) => (n <= 8 ? ` (${Array(n).fill(2).join(" × ")})` : "");
-const listed = (starts) => (starts.length <= 8 ? starts.join(", ") : `${starts.slice(0, 4).join(", ")} and so on up to ${starts.at(-1)}`);
-// How this one is worked out, a step at a time. show names the part of the
-// board that a step is about.
-export const explainNetwork = (net) => {
-  const { version, prefix, bits, size, first, last, value } = net; const left = bits - prefix; const steps = [];
-  if (!prefix) return [{ show: "host", text: `/0 puts the line before the first bit, so nothing is fixed and every IPv${version} address is in it. Routers use it for "anywhere else".` }];
-  steps.push(left ? { show: "line", text: `/${prefix} draws a line after ${prefix === 1 ? "the first bit" : `bit ${prefix}`}. The ${prefix} on the left name the network. The ${left} on the right ${left === 1 ? "names" : "name"} the machine.` } : { show: "network", text: `/${prefix} fixes every bit, so this is one address and nothing else. Firewall rules and routes use it to mean a single machine.` });
-  if (left) steps.push({ show: "host", text: `${plural(left, "bit")} can count to ${left > 40 ? `2 to the power ${left}` : commas(size)}${timesTwo(left)}, so every /${prefix} holds that many addresses.` });
-  if (version === 4 && left) {
-    const at = Math.floor(prefix / 8), over = prefix % 8;
-    if (over) {
-      const step = 2 ** (8 - over), mine = Number((value >> BigInt(24 - at * 8)) & 255n), start = mine - mine % step;
-      steps.push({ show: `octet-${at}`, text: `The line cuts the ${NUMBERS[at]} number, where blocks start every ${step}: ${listed(Array.from({ length: 256 / step }, (_, i) => i * step))}. ${mine} ${mine === start ? "is one of those starts" : `falls in the one that starts at ${start}`}.` });
-    } else steps.push({ show: "line", text: `The line falls on a dot. The ${at === 1 ? "first number stays" : `first ${["", "", "two", "three"][at]} numbers stay`} the same, and the rest can be anything.` });
-  }
-  if (version === 4 && left > 1) steps.push({ show: "ends", text: `The first address, with every machine bit 0, is the name of the network. The last, with every machine bit 1, reaches everyone on it. That leaves ${commas(net.hosts)} to give out.` });
-  if (version === 4 && left === 1) steps.push({ show: "ends", text: "Two addresses are just enough for a cable between two routers, so both are used and there is no broadcast." });
-  if (version === 6 && left) steps.push(prefix === 64 ? { show: "host", text: "/64 is the usual size for one IPv6 network. The second half is left for each machine to fill in for itself." } : prefix < 64 ? { show: "line", text: `One IPv6 network is usually a /64, and this holds ${64 - prefix > 30 ? `2 to the power ${64 - prefix}` : commas(2 ** (64 - prefix))} of those.` } : { show: "line", text: "One IPv6 network is usually a /64. Anything longer is for a link between routers, or one machine." });
-  if (left) steps.push({ show: "network", text: `A machine here sends straight to ${write(first, version)} up to ${write(last, version)}. Anything else goes to its router.` });
-  return steps;
-};
-
-// Two addresses: how far they agree, and so whether they share a network.
-export const compare = (a, b) => {
-  if (a.version !== b.version) no("One is IPv4 and the other is IPv6, so they can never share a network.");
-  const bits = bitsOf(a.version); let same = 0;
-  while (same < bits && ((a.value ^ b.value) >> BigInt(bits - 1 - same) & 1n) === 0n) same++;
-  return { version: a.version, bits, prefix: a.prefix, same, together: same >= a.prefix, smallest: { ...a, prefix: same }, one: network({ ...a }), other: network({ ...b, prefix: a.prefix }) };
-};
-
-export const explainPair = ({ version, bits, prefix, same, together, smallest }) => [
-  { show: "same", text: same === bits ? "Compare the two from the left. Every bit matches: they are the same address." : same ? `Compare the two from the left. The first ${same === 1 ? "bit matches" : `${same} bits match`}, and bit ${same + 1} is different.` : "Compare the two from the left. They differ at the very first bit." },
-  { show: "network", text: `/${prefix} means the first ${plural(prefix, "bit")} must match for two machines to be on the same network. ${together ? "They do." : "They do not."}` },
-  { show: "all", text: together ? "So the first machine sends straight to the second, and no router is involved." : "So the first machine hands anything for the second to its router." },
-  { show: "all", text: `The smallest network that holds both is ${cidr(smallest)}${same < (version === 4 ? 8 : 16) ? ", which is far too big to be one real network" : ""}.` }
-];
-
 // Cutting a network up: a list of sizes in order, each starting where the last one ended.
 export const MOST_PIECES = 64;
 export const pieces = (whole, sizes) => {
@@ -167,12 +120,6 @@ export const pieces = (whole, sizes) => {
   }
   if (at !== end) no("Those sizes do not fill the network.");
   return out;
-};
-export const halve = (list, i) => { const one = list[i]; if (one.prefix >= bitsOf(one.version) || list.length >= MOST_PIECES) return list; const prefix = one.prefix + 1; return [...list.slice(0, i), { ...one, prefix }, { ...one, prefix, value: one.value + (1n << BigInt(bitsOf(one.version) - prefix)) }, ...list.slice(i + 1)]; };
-export const join = (list, i, whole) => {
-  const one = list[i]; if (one.prefix <= whole.prefix) return list;
-  const prefix = one.prefix - 1, mask = maskOf(prefix, bitsOf(one.version)), value = one.value & mask; const inside = (p) => p.prefix > prefix && (p.value & mask) === value;
-  const from = list.findIndex(inside); return [...list.slice(0, from), { ...one, prefix, value }, ...list.filter((p, k) => k > from && !inside(p))];
 };
 export const equalParts = (whole, count) => {
   const by = Math.log2(count); const prefix = whole.prefix + by;
@@ -252,29 +199,19 @@ export const terms = (value, width) => {
 };
 const WORDS = ["", "one", "two", "three"]; const PLACES = { 16: ["", "sixteens", "256s", "4,096s"], 8: ["", "eights", "64s", "512s"] };
 const added = (part) => [8, 4, 2, 1].filter((worth) => part & worth);
-// What one digit or one switch is, for the line under the picture.
+// What one digit or one bit is, for the line under the picture.
 export const aboutDigit = ({ low, part, digit, bits, short }, each) => {
   const worths = added(part); const sum = worths.length > 1 ? `: ${worths.join(" + ")} = ${part}` : part > 1 ? `: only the ${part} is on` : "";
   const place = low / each, size = PLACES[2 ** each][place]; const far = !low || !part ? "" : size ? ` It is in the ${size}, so here it is worth ${commas(BigInt(part) << BigInt(low))}.` : low < 40 ? ` In this place it is worth ${commas(BigInt(part) << BigInt(low))}.` : "";
-  const lead = short ? ` Only ${WORDS[each - short]} ${each - short === 1 ? "switch is" : "switches are"} left over for it.` : "";
+  const lead = short ? ` Only ${WORDS[each - short]} ${each - short === 1 ? "bit is" : "bits are"} left over for it.` : "";
   return `${digit} is ${bits}${sum}.${far}${lead}`;
 };
-export const aboutBit = (value, bit) => { const worth = bit < 40 ? commas(1n << BigInt(bit)) : `2 to the power ${bit}`; return value >> BigInt(bit) & 1n ? `This switch is on, so its ${worth} is part of the total.` : `This switch is off. Turn it on to add ${worth}.`; };
+export const aboutBit = (value, bit) => { const worth = bit < 40 ? commas(1n << BigInt(bit)) : `2 to the power ${bit}`; return value >> BigInt(bit) & 1n ? `This bit is on, so its ${worth} is part of the total.` : `This bit is off. Turn it on to add ${worth}.`; };
 
-export const explainNumber = (value, width) => {
-  const { hex, signed, negative, little } = numberForms(value, width); const steps = []; const sum = terms(value, width), parts = sum.map((one) => one.text);
-  const example = (each) => { const all = cut(value, width, each); return all.findLast((one) => added(one.part).length > 1) ?? all.findLast((one) => one.part) ?? all.at(-1); };
-  const made = (one) => (added(one.part).length > 1 ? `${one.digit}${one.part > 9 ? ` is ${one.part}, which` : ""} is ${added(one.part).join(" + ")}, so its switches are ${one.bits}` : `${one.digit} is ${one.bits}`);
-  steps.push({ show: "hex", text: `Hex to binary: swap each digit for its own four switches, worth 8, 4, 2 and 1. Here ${made(example(4))}.` });
-  steps.push({ show: "decimal", text: `Binary to decimal: ${!sum.length ? "add up what is on. Nothing is, so this is 0." : `each switch is worth twice the one on its right. Add up the ones that are on: ${sum.at(-1).more ? `${parts.slice(0, -1).join(" + ")} and ${parts.at(-1)} make` : sum.length > 1 ? `${parts.join(" + ")} =` : "here that is just"} ${commas(value)}.`}` });
-  if (sum.length > 1) {
-    let left = value; const takes = numberForms(value, width).set.reverse().slice(0, 3).map((bit) => { const was = left; left -= 1n << BigInt(bit); return `${commas(was)} \u2212 ${commas(1n << BigInt(bit))} = ${commas(left)}`; });
-    steps.push({ show: "decimal", text: `Decimal to binary: take away the biggest worth that fits, turn that switch on, and go again until nothing is left. ${takes.join(", then ")}${left ? ", and so on" : ""}.` });
-  }
-  steps.push({ show: "octal", text: `Binary to octal: cut the same switches into threes, starting from the right, worth 4, 2 and 1. Here ${made(example(3))}.` });
-  if (negative) steps.push({ show: "top", text: `The first switch is on. A program that allows numbers below zero reads this one as ${commas(signed)}, by taking ${width === 64 ? "2 to the power 64" : commas(1n << BigInt(width))} away.` });
-  if (width > 8) steps.push({ show: "bytes", text: `Intel, AMD and most Arm machines keep the smallest byte first, so in a memory dump ${hex} reads ${little}. Network packets send it the way it is written.` });
-  return steps;
+// The same digits read in the other bases, for those where they mean anything.
+export const otherBases = (text, base) => {
+  const clean = text.trim().replace(/[\s_,]/g, "").replace(/^0[xbo]/i, "");
+  return Object.keys(BASES).filter((one) => one !== base && LOOKS[one].test(clean)).map((one) => ({ base: one, value: BigInt(AS[one] + clean) })).filter((one) => one.value <= ones(64));
 };
 
 /* ---------- text ---------- */
@@ -317,23 +254,21 @@ export const say = (bytes) => {
 };
 export const textForms = (bytes) => { const { text, as } = say(bytes); return { text, as, base64: toBase64(bytes), hex: toHex(bytes), url: toUrl(bytes), binary: Array.from(bytes, (b) => b.toString(2).padStart(8, "0")).join(" "), powershell: text === null ? null : toBase64(utf16(text)) }; };
 
-// Three bytes at a time: what the drawing shows. letters says which character each byte belongs to.
-export const group = (bytes, at) => {
-  const three = [...bytes.slice(at * 3, at * 3 + 3)]; const bits = three.map((b) => b.toString(2).padStart(8, "0")).join("").padEnd(24, " ");
-  const four = [0, 1, 2, 3].map((i) => { const part = bits.slice(i * 6, i * 6 + 6); if (!part.trim()) return { value: null, letter: "=" }; const value = parseInt(part.replaceAll(" ", "0"), 2); return { value, letter: ALPHABET[value] }; });
-  return { three, bits, four };
+// Base64 cuts bytes into sixes, and the two only agree every three bytes. So some bytes inside a
+// longer run have three spellings. lead is how many bytes stand in front of them in their three.
+// The characters that the neighbours have a part in are left out.
+export const spellings = (bytes) => [0, 1, 2].map((lead) => {
+  const whole = toBase64([...Array(lead).fill(0), ...bytes]);
+  return whole.slice([0, 2, 3][lead], Math.floor(((lead + bytes.length) * 8) / 6));
+});
+// The same as a drawing: each character with the bits it is made of. known is false when a
+// neighbour, or nothing yet, supplies some of them.
+export const tape = (bytes, lead, most) => {
+  const bits = Array.from({ length: most * 8 }, (_, i) => { const byte = bytes[Math.floor(i / 8) - lead]; return byte === undefined ? null : (byte >> (7 - (i % 8))) & 1; });
+  const sixes = Array.from({ length: Math.floor(bits.length / 6) }, (_, i) => { const six = bits.slice(i * 6, i * 6 + 6), known = !six.includes(null); return { known, some: six.some((bit) => bit !== null), letter: known ? ALPHABET[parseInt(six.join(""), 2)] : "" }; });
+  return { bits, sixes };
 };
 export const lettersOf = (bytes) => { const { text, as } = say(bytes); if (text === null) return Array.from(bytes, () => ({ letter: "", from: true, long: 1 })); const out = []; for (const ch of text) { const long = as === "utf-16" ? ch.length * 2 : new TextEncoder().encode(ch).length; for (let i = 0; i < long; i++) out.push({ letter: ch, from: !i, long }); } return out; };
-export const explainText = (bytes) => {
-  const { as } = say(bytes); const spare = bytes.length % 3; const steps = [];
-  steps.push({ show: "bytes", text: as === "data" ? "These bytes are not text, so they are likely part of a file, a key or something encrypted." : as === "utf-16" ? "Every other byte is zero. That is UTF-16, which Windows uses, with two bytes for most letters." : "Each plain English letter is one byte, which is eight bits. An accent takes two and an emoji takes four." });
-  steps.push({ show: "bits", text: "Base64 takes three bytes, 24 bits, and cuts them into four sixes instead of three eights." });
-  steps.push({ show: "four", text: "Six bits can count to 64, so each six picks one of 64 safe characters: A to Z, a to z, 0 to 9, + and /." });
-  steps.push({ show: "pad", text: spare ? `The last group has only ${plural(spare, "byte")}, so ${spare === 1 ? "two = signs fill" : "one = sign fills"} it up to four characters.` : "The bytes divide by three exactly, so no = signs are needed at the end." });
-  steps.push({ show: "all", text: `Four characters for three bytes makes it a third longer: ${plural(bytes.length, "byte")} in, ${commas(Math.ceil(bytes.length / 3) * 4)} characters out. Anyone can turn it back, so it hides nothing.` });
-  return steps;
-};
-
 // Links and addresses written so that nobody opens one by mistake, and back again.
 export const defang = (text) => text.replace(/\S+/g, (word) => {
   if (!hasLink(word)) return word;
@@ -371,16 +306,6 @@ export const inUnits = (bits, power, binary, places = 4) => {
 export const bestPower = (bits, binary) => { let power = 0; while (power < 6 && bits >= (binary ? 1024n : 1000n) ** BigInt(power + 1) * 8n) power++; return power; };
 export const sizeForms = (bits) => { const top = Math.max(1, bestPower(bits, false)); return { bytes: commas((bits + 4n) / 8n), bits: commas(bits), rows: Array.from({ length: Math.min(top, 6) }, (_, i) => i + 1).slice(-3).map((power) => ({ power, thousand: inUnits(bits, power, false), binary: inUnits(bits, power, true) })) }; };
 export const gap = (power) => (1.024 ** power - 1) * 100;
-export const explainSize = (bits) => {
-  const power = Math.max(1, bestPower(bits, false)); const [ten, two] = [unitName(power, false), unitName(power, true)];
-  return [
-    { show: "top", text: `Disk makers, network kit and phones count in thousands: 1 ${ten} is 1,000${power > 1 ? ` ${unitName(power - 1, false)}` : " bytes"}.` },
-    { show: "low", text: `Memory comes in powers of two, so it counts in 1,024s: 1 ${two} is 1,024${power > 1 ? ` ${unitName(power - 1, true)}` : " bytes"}. Windows counts this way too, but still writes ${ten.toUpperCase()}.` },
-    { show: "all", text: `At this size the two are ${gap(power).toFixed(1)}% apart. The gap grows with every step up: ${gap(1).toFixed(1)}% at a kilobyte, ${gap(4).toFixed(0)}% at a terabyte.` },
-    { show: "speed", text: "Speeds are sold in bits and files are measured in bytes. There are eight bits in a byte, so 100 Mbit/s moves 12.5 MB each second." }
-  ];
-};
-export const SPEEDS = ["56 kbit/s", "1 Mbit/s", "20 Mbit/s", "100 Mbit/s", "1 Gbit/s", "10 Gbit/s"];
 const LENGTHS = [["year", 31_557_600], ["day", 86_400], ["hour", 3600], ["minute", 60], ["second", 1]];
 export const inWords = (seconds) => {
   if (seconds < 0.001) return "less than a thousandth of a second"; if (seconds < 1) return plural(Math.round(seconds * 1000), "millisecond"); if (seconds < 10) return `${Number(seconds.toFixed(1))} second${seconds.toFixed(1) === "1.0" ? "" : "s"}`;
@@ -413,6 +338,8 @@ export const readDate = (text) => {
   const off = /^[+-]/.test(zone ?? "") ? (zone[0] === "-" ? -1 : 1) * (Number(zone.slice(1, 3)) * 60 + Number(zone.slice(-2))) : 0;
   return { moment: BigInt(date.getTime() + ((Number(h) * 60 + Number(m) - off) * 60 + Number(s)) * 1000) * 1_000_000n + BigInt(part.padEnd(9, "0") || 0), zoned: Boolean(zone) };
 };
+// The pairs of clocks that could both have written the same number, for dates from 1990 to 2060.
+export const confused = () => CLOCKS.flatMap((a, i) => CLOCKS.slice(i + 1).filter((b) => count(a, EARLY) <= count(b, LATE) && count(b, EARLY) <= count(a, LATE)).map((b) => [a.id, b.id]));
 // A number on its own could be from any clock, so offer each one that lands on
 // a likely day, nearest to now first.
 export const readMoment = (text, now, clock) => {
@@ -430,18 +357,8 @@ export const iso = (moment) => {
   const part = ((moment % SECOND) + SECOND) % SECOND, d = new Date(Number((moment - part) / 1_000_000n)); const small = pad(part, 9).replace(/0+$/, "");
   return `${pad(d.getUTCFullYear(), 4)}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}${small ? `.${small}` : ""}`;
 };
-export const explainMoment = (moment, clock) => {
-  const c = CLOCKS.find((one) => one.id === clock) ?? CLOCKS[0], gone = count(c, moment);
-  return [
-    { show: c.id, text: `Every clock here counts from a day somebody chose. ${c.name}: ${gone < 0n ? `this moment came before 1 January ${c.year}, so the count is below zero` : `${commas(gone)} ${c.unit} since ${c.year === 1 ? "the first day of the year 1" : `1 January ${c.year}`}`}.` },
-    { show: "digits", text: "The length gives most of them away. For a date near now, Apple time has 9 digits, Unix seconds 10, milliseconds 13, microseconds 16, Chrome time 17, and FILETIME and .NET ticks 18." },
-    { show: "unix", text: "Some old programs keep Unix seconds in 32 bits with a sign. Those run out at 03:14:07 on 19 January 2038." },
-    { show: "zone", text: "None of these numbers has a time zone: they all count from midnight UTC. A date in a log does have one, so check which before you line two logs up." }
-  ];
-};
 
 /* ---------- file permissions ---------- */
-export const WHO = ["owner", "group", "everyone else"];
 export const readMode = (text) => {
   const clean = text.trim(); if (!clean) no("Type a mode, such as 644 or rwxr-xr-x.");
   if (/^0?[0-7]{3,4}$/.test(clean)) return parseInt(clean, 8) & 0o7777;
@@ -452,33 +369,29 @@ export const readMode = (text) => {
 };
 export const writeMode = (mode) => Array.from({ length: 9 }, (_, i) => { const on = mode >> (8 - i) & 1, who = Math.floor(i / 3); if (i % 3 < 2) return on ? "rw"[i % 3] : "-"; const special = mode & (0o4000 >> who); return special ? (who === 2 ? (on ? "t" : "T") : on ? "s" : "S") : on ? "x" : "-"; }).join("");
 export const octal = (mode) => mode.toString(8).padStart(mode > 0o777 ? 4 : 3, "0");
-const series = (all) => (all.length < 2 ? all.join("") : `${all.slice(0, -1).join(", ")} and ${all.at(-1)}`);
-export const canDo = (digit, folder) => { const acts = (folder ? [[4, "list it"], [2, "add and delete files in it"], [1, "go into it"]] : [[4, "read it"], [2, "change it"], [1, "run it"]]).filter(([bit]) => digit & bit).map(([, act]) => act); return acts.length ? series(acts) : "do nothing with it"; };
-export const explainMode = (mode, folder = false) => {
-  const digits = [mode >> 6 & 7, mode >> 3 & 7, mode & 7]; const steps = [];
-  const sum = (d) => [4, 2, 1].filter((bit) => d & bit).join(" + ") || "nothing"; steps.push({ show: "sums", text: `Read is worth 4, write 2 and run 1. Add up what is on for each person: ${digits.map((d) => (d ? `${sum(d)}${[1, 2, 4].includes(d) ? "" : ` = ${d}`}` : "0")).join(", then ")}. That is ${digits.join("")}.` });
-  steps.push({ show: "who", text: digits[0] === digits[1] && digits[1] === digits[2] ? `Everyone can ${canDo(digits[0], folder)}.` : digits[1] === digits[2] ? `The owner can ${canDo(digits[0], folder)}. Everyone else can ${canDo(digits[1], folder)}.` : `The owner can ${canDo(digits[0], folder)}. The group can ${canDo(digits[1], folder)}. Everyone else can ${canDo(digits[2], folder)}.` });
-  if (mode & 0o4000) steps.push({ show: "special", watch: true, text: folder ? "Setuid does nothing on a Linux folder." : digits[0] & 1 ? "Setuid is on. Whoever runs this file runs it as its owner. When the owner is root, a flaw in it hands over the machine." : "Setuid is on but the owner cannot run it, so it does nothing. ls shows a capital S." });
-  if (mode & 0o2000) steps.push({ show: "special", text: folder ? "Setgid is on. New files in this folder take the folder's group, which suits a shared one." : digits[1] & 1 ? "Setgid is on. Whoever runs this file runs it with its group's rights." : "Setgid is on but the group cannot run it, so it does nothing here. ls shows a capital S." });
-  if (mode & 0o1000) steps.push({ show: "special", text: folder ? "The sticky bit is on. People can delete only their own files here, which is how /tmp works." : "The sticky bit is meant for folders. On a file, only some older systems used it." });
-  if (mode & 2 && !(folder && mode & 0o1000)) steps.push({ show: "who", watch: true, text: folder ? "Anyone on the machine can add or delete files here. If a program that runs as root reads this folder, that is a way in." : "Anyone on the machine can change this file. If root ever runs it, that is a way in." });
-  return steps;
+export const series = (all, last = "and") => (all.length < 2 ? all.join("") : `${all.slice(0, -1).join(", ")} ${last} ${all.at(-1)}`);
+// To add or delete a file somebody has to be let into the folder as well.
+export const canDo = (digit, folder) => {
+  const acts = (folder ? [[4, "list it"], [3, "add and delete files in it"], [1, "go into it"]] : [[4, "read it"], [2, "change it"], [1, "run it"]]).filter(([bits]) => (digit & bits) === bits).map(([, act]) => act);
+  return acts.length ? series(acts) : "do nothing with it";
+};
+// Linux takes the first three bits that fit: the owner's, then the group's, then everybody
+// else's. So somebody can have fewer rights for being named more exactly.
+export const whoCan = (mode, folder) => {
+  const [owner, group, others] = [mode >> 6 & 7, mode >> 3 & 7, mode & 7], can = (digit) => canDo(digit, folder);
+  const lines = owner === group && group === others ? [`Everybody can ${can(owner)}.`] : group === others ? [`The owner can ${can(owner)}. Everybody else can ${can(group)}.`] : [`The owner can ${can(owner)}. The group can ${can(group)}. Everybody else can ${can(others)}.`];
+  const shut = (mine, theirs) => (theirs & ~mine) !== 0;
+  if (shut(owner, group) || shut(owner, others)) lines.push("The owner is held to less than somebody else has, for being the owner.");
+  else if (shut(group, others)) lines.push("The group is held to less than everybody else has, for being the group.");
+  if (mode & 0o4000) lines.push(folder ? "Setuid does nothing on a folder." : owner & 1 ? "Setuid is on, so whoever runs it does so as its owner." : "Setuid is on, but the owner cannot run it, which ls shows as a capital S.");
+  if (mode & 0o2000) lines.push(folder ? "Setgid is on, so new files in it take the folder's group." : group & 1 ? "Setgid is on, so whoever runs it does so with its group's rights." : "Setgid is on, but the group cannot run it, which ls shows as a capital S.");
+  if (mode & 0o1000) lines.push(folder ? "The sticky bit is on, so people can delete only their own files in it." : "The sticky bit means nothing to Linux on a file.");
+  if (others & 2 && !(folder && (mode & 0o1000 || !(others & 1)))) lines.push(folder ? "Anybody on the machine can put something in it or take something out." : mode & 0o111 ? "Anybody on the machine can change it, and whoever runs it next runs the changes." : "Anybody on the machine can change it.");
+  return lines.join(" ");
 };
 
-/* ---------- which view something belongs to ---------- */
+/* ---------- text that is really something else, wrapped up ---------- */
 const fits = (test) => { try { return Boolean(test()); } catch (error) { if (error instanceof Misread) return false; throw error; } };
-export const guess = (text, now) => {
-  const clean = text.trim(); const out = []; if (!clean) return out;
-  if (/^[\da-f.:]+(%\w+)?(\s*\/\s*[\d.]+)?$/i.test(clean) && /[.:]/.test(clean) && fits(() => readAddress(clean))) out.push("subnet");
-  if (/^\S+\s*(?:-|to)\s*\S+$/.test(clean) && fits(() => { const [a, b] = clean.split(/\s*(?:-|\bto\b)\s*/); return /[.:]/.test(a) && cover(readAddress(a), readAddress(b)); })) out.push("range");
-  if (fits(() => readDate(clean)) || (/^\d{9,18}$/.test(clean) && fits(() => readMoment(clean, now)))) out.push("time");
-  if (/^[\d.,]+\s*[kmgtpe]?i?(?:b|bits?|bytes?)$/i.test(clean) && /[a-z]/i.test(clean) && !/^0b/i.test(clean) && fits(() => readSize(clean))) out.push("size");
-  if (/^-?(?:0x[\da-f]+|0b[01]+|0o[0-7]+|\d+|[\da-f]+h)$/i.test(clean) && fits(() => readNumber(clean))) out.push("number");
-  if (/^[-dl]?(?:[r-][w-][xsStT-]){3}$/.test(clean)) out.push("mode");
-  if (!out.length) out.push("text");
-  return out;
-};
-// Text that is really something else, wrapped up.
 export const looksLike = (text) => {
   const clean = text.trim(); if (clean.length < 8) return null;
   if (/%[0-9a-f]{2}/i.test(clean) && !/\s/.test(clean)) return "url";

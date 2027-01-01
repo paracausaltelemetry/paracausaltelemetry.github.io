@@ -3,7 +3,7 @@
 // takes links away, and the way is worked out again. Links that come from a right or from a
 // group have to be so in directory.js, and the tests check it. No page in here, so
 // tests/active-directory/run.mjs can.
-import { FIND, TOP, groupsOf } from "./directory.js?v=di6";
+import { FIND, TOP, groupsOf } from "./directory.js?v=di7";
 
 export const BANDS = [["top", "Whoever runs these runs everything"], ["servers", "Servers, and what looks after them"], ["office", "People and their computers"]];
 export const NODES = [

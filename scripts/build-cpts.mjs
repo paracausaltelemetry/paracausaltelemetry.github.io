@@ -30,7 +30,7 @@ const TOOLS = resolve(CONTENT, "tools");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "cpts21";
-const JS_V = "cpts30";
+const JS_V = "cpts31";
 const errors = [];
 
 const esc = (value = "") => String(value)

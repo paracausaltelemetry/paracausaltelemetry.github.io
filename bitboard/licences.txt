@@ -1,0 +1,11 @@
+The routes behind this page come from RouteViews, at the University of Oregon:
+
+University of Oregon RouteViews Project, https://www.routeviews.org/
+DOI 10.7264/1y7v-2d90
+Licensed under Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+
+The files used are the tables of routes of 1 January 2002 (00:27 UTC) and 1 January 2027 (00:00 UTC), and the changes of 24 February 2008 from 18:39 to 21:26 UTC.
+
+What was changed: only IPv4 routes that at least 10 of the 28 reporting networks held are kept, from /8 to /24, outside the blocks that are set aside. Each is stored as its first address, its length and the network that most of them gave as its origin. Everything else was left out. The result is in routes/, map.bin, counted.json and evening.json, and scripts/measure-routes.py makes it.
+
+The names of the networks (names.json) are from Wikidata, https://www.wikidata.org/, which puts its data in the public domain (CC0 1.0), https://creativecommons.org/publicdomain/zero/1.0/

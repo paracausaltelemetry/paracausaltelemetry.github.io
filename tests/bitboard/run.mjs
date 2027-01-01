@@ -1,11 +1,12 @@
-// Checks Bitboard's sums against answers that are known: the examples printed in
-// the standards, Node's own Buffer and Date, and every prefix worked out the slow
-// way. Then that the page, its search entries and its links are right.
-// Run: node tests/bitboard/run.mjs
-import { existsSync, readFileSync } from "node:fs";
+// Checks Bitboard's sums. First the routes: every one is counted again, with a second way of
+// looking up an address. Then model.js, against answers that are known: the examples printed in
+// the standards, Node's own Buffer and Date, and every prefix worked out the slow way. Last, that
+// the page, its search entries and its links are right. Run: node tests/bitboard/run.mjs
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as m from "../../bitboard/model.js";
+import * as m from "../../bitboard/model.js?v=bb17";
+import { LIMIT, described, holding, howMany, judge, naming, readTyped, setAside, spot, sums, told, unpackRoutes } from "../../bitboard/table.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 let checks = 0, failures = 0;
@@ -20,7 +21,6 @@ const net = (words) => m.network(m.readAddress(words));
 {
   const n = net("192.168.10.77/26");
   same("a /26", [n.first, n.from, n.to, n.last, n.mask].map((v) => m.write4(v)).concat(String(n.hosts), String(n.size)), ["192.168.10.64", "192.168.10.65", "192.168.10.126", "192.168.10.127", "255.255.255.192", "62", "64"]);
-  same("its neighbours", [m.cidr(m.neighbours(n).parent), m.neighbours(n).count, m.neighbours(n).at], ["192.168.10.0/24", 4, 1]);
   same("a mask in place of the size", net("192.168.10.77 255.255.255.192").prefix, 26);
   same("a wildcard mask", net("10.0.0.0/0.0.0.255").prefix, 24);
   same("every address", [net("8.8.8.8/0").first, String(net("8.8.8.8/0").hosts)], [0n, "4294967294"]);
@@ -49,22 +49,18 @@ for (const [address, words] of [["fe80::1", "Link-local"], ["fd12::1", "Private"
 refuses("two runs of zeros", () => net("2001::1::2/64"), "only one run"); refuses("nine groups", () => net("1:2:3:4:5:6:7:8:9/64"), "eight groups"); refuses("a bad group", () => net("2001:xyz::/64"), "hex digits");
 
 /* ---------- comparing, cutting up and covering ---------- */
-const pair = (a, b) => m.compare(m.readAddress(a), m.readAddress(b));
-same("two in one network", [pair("192.168.10.77/24", "192.168.10.200").together, pair("192.168.10.77/24", "192.168.10.200").same], [true, 24]); same("the same two, cut finer", pair("192.168.10.77/26", "192.168.10.200").together, false); same("the smallest that holds both", m.cidr(pair("10.0.0.255/24", "10.0.1.0").smallest), "10.0.0.0/23"); same("one address twice", pair("10.0.0.1/24", "10.0.0.1").same, 32); refuses("one of each kind", () => pair("10.0.0.1/8", "::1"), "never share");
 {
   const whole = m.readAddress("10.20.0.0/24"); const names = (list) => list.map(m.cidr);
   same("four equal parts", names(m.equalParts(whole, 4)), ["10.20.0.0/26", "10.20.0.64/26", "10.20.0.128/26", "10.20.0.192/26"]);
-  let cut = m.halve(m.pieces(whole, [24]), 0); cut = m.halve(cut, 1); same("halved, then the second half halved", names(cut), ["10.20.0.0/25", "10.20.0.128/26", "10.20.0.192/26"]); same("joined again", names(m.join(cut, 2, whole)), ["10.20.0.0/25", "10.20.0.128/25"]); same("joining takes in every piece of the half", names(m.join(cut, 0, whole)), ["10.20.0.0/24"]);
   same("teams, biggest first", m.fitTeams(whole, [10, 50, 20, 2]).map((p) => [m.cidr(p), p.need ?? "spare"]), [["10.20.0.0/26", 50], ["10.20.0.64/27", 20], ["10.20.0.96/28", 10], ["10.20.0.112/30", 2], ["10.20.0.116/30", "spare"], ["10.20.0.120/29", "spare"], ["10.20.0.128/25", "spare"]]);
   refuses("too many people", () => m.fitTeams(whole, [100, 100, 100]), "no room"); refuses("one team too big", () => m.fitTeams(whole, [255]), "does not fit"); refuses("sizes that do not fit", () => m.pieces(whole, [26, 25, 26]), "do not fit"); refuses("sizes that fall short", () => m.pieces(whole, [25]), "do not fill");
-  for (let i = 0; i < 60; i++) { let list = m.pieces(whole, [24]); for (let k = 0; k < 12; k++) list = random() < 0.7 ? m.halve(list, Math.floor(random() * list.length)) : m.join(list, Math.floor(random() * list.length), whole); same("any cut still fills the network", names(m.pieces(whole, list.map((p) => p.prefix))), names(list)); }
 }
 const covered = (a, b) => m.cover(m.readAddress(a), m.readAddress(b)).map(m.cidr);
 same("a range", covered("10.0.0.5", "10.0.0.20"), ["10.0.0.5/32", "10.0.0.6/31", "10.0.0.8/29", "10.0.0.16/30", "10.0.0.20/32"]); same("a range that is one block", covered("10.0.0.0", "10.0.255.255"), ["10.0.0.0/16"]); same("the whole internet", covered("0.0.0.0", "255.255.255.255"), ["0.0.0.0/0"]); same("one address", covered("::1", "::1"), ["::1/128"]); refuses("a range that goes backwards", () => covered("10.0.0.9", "10.0.0.1"), "come before");
 for (let i = 0; i < 200; i++) { const [a, b] = [random(), random()].sort().map((r) => BigInt(Math.floor(r * 2 ** 32))); const list = m.cover({ version: 4, value: a }, { version: 4, value: b }).map((p) => m.network(p)); same("a range is covered exactly, with no gaps", [list[0].first, list.at(-1).last, list.every((n, k) => !k || n.first === list[k - 1].last + 1n)], [a, b, true]); }
 
 /* ---------- numbers ---------- */
-const steps443 = []; // every line the picture can show, checked with the steps below
+const lines = []; // every sentence the page can say, read through at the end
 for (const [words, value, base] of [["443", 443n, "decimal"], ["0x1BB", 443n, "hex"], ["1bbh", 443n, "hex"], ["0b1_1011_1011", 443n, "binary"], ["0o673", 443n, "octal"], ["ff", 255n, "hex"], ["65,535", 65535n, "decimal"], ["18446744073709551615", 2n ** 64n - 1n, "decimal"]]) same(`${words} as a number`, [m.readNumber(words).value, m.readNumber(words).base], [value, base]);
 same("the same digits, read as binary", m.readNumber("11000000", "binary").value, 192n); same("-1 fills eight bits", [m.readNumber("-1").value, m.readNumber("-1").width], [255n, 8]); same("-129 needs sixteen", [m.readNumber("-129").value, m.readNumber("-129").width], [65407n, 16]); same("-2147483648", m.readNumber("-2147483648").width, 32);
 refuses("a number that is too long", () => m.readNumber("18446744073709551616"), "64 bits"); refuses("a word", () => m.readNumber("hello"), "Hex uses"); refuses("a 2 in binary", () => m.readNumber("0b12"), "only 0 and 1");
@@ -77,11 +73,10 @@ for (const width of m.WIDTHS) for (let i = 0; i < 60; i++) {
   same(`${value} cut into threes`, [BigInt(`0o${three.map((one) => one.digit).join("")}`), three.map((one) => one.bits).join(""), three.slice(1).every((one) => one.high - one.low === 2 && !one.short)], [value, value.toString(2).padStart(width, "0"), true]);
   same(`every bit of ${value} is in one digit of each`, Array.from({ length: width }, (_, bit) => [four, three].map((all) => all.filter((one) => one.low <= bit && bit <= one.high).length).join("")).every((n) => n === "11"), true);
   if (!sum.at(-1)?.more) same(`${value} adds up`, sum.reduce((total, one) => total + BigInt(one.text.replaceAll(",", "")), 0n), value); else same(`${value} adds up, with some kept back`, 4 + parseInt(sum.at(-1).text), m.numberForms(value, width).set.length);
-  steps443.push(...four.map((one) => m.aboutDigit(one, 4)), ...three.map((one) => m.aboutDigit(one, 3)), ...Array.from({ length: width }, (_, bit) => m.aboutBit(value, bit)));
+  lines.push(...four.map((one) => m.aboutDigit(one, 4)), ...three.map((one) => m.aboutDigit(one, 3)), ...Array.from({ length: width }, (_, bit) => m.aboutBit(value, bit)));
 }
-same("what the line says about a digit", [m.aboutDigit(m.cut(443n, 16, 4)[3], 4), m.aboutDigit(m.cut(443n, 16, 4)[2], 4), m.aboutDigit(m.cut(443n, 16, 4)[1], 4), m.aboutDigit(m.cut(443n, 16, 4)[0], 4), m.aboutDigit(m.cut(443n, 16, 3)[3], 3), m.aboutDigit(m.cut(65535n, 16, 3)[0], 3), m.aboutDigit(m.cut(192n, 8, 3)[0], 3)], ["B is 1011: 8 + 2 + 1 = 11.", "B is 1011: 8 + 2 + 1 = 11. It is in the sixteens, so here it is worth 176.", "1 is 0001. It is in the 256s, so here it is worth 256.", "0 is 0000.", "6 is 110: 4 + 2 = 6. It is in the 64s, so here it is worth 384.", "1 is 1. In this place it is worth 32,768. Only one switch is left over for it.", "3 is 11: 2 + 1 = 3. It is in the 64s, so here it is worth 192. Only two switches are left over for it."]);
-same("what it says about a switch", [m.aboutBit(443n, 8), m.aboutBit(443n, 6)], ["This switch is on, so its 256 is part of the total.", "This switch is off. Turn it on to add 64."]);
-same("the steps for 443", m.explainNumber(443n, 16).slice(0, 4).map((s) => s.text), ["Hex to binary: swap each digit for its own four switches, worth 8, 4, 2 and 1. Here B is 11, which is 8 + 2 + 1, so its switches are 1011.", "Binary to decimal: each switch is worth twice the one on its right. Add up the ones that are on: 256 + 128 + 32 + 16 + 8 + 2 + 1 = 443.", "Decimal to binary: take away the biggest worth that fits, turn that switch on, and go again until nothing is left. 443 \u2212 256 = 187, then 187 \u2212 128 = 59, then 59 \u2212 32 = 27, and so on.", "Binary to octal: cut the same switches into threes, starting from the right, worth 4, 2 and 1. Here 3 is 2 + 1, so its switches are 011."]);
+same("what the line says about a digit", [m.aboutDigit(m.cut(443n, 16, 4)[3], 4), m.aboutDigit(m.cut(443n, 16, 4)[2], 4), m.aboutDigit(m.cut(443n, 16, 4)[1], 4), m.aboutDigit(m.cut(443n, 16, 4)[0], 4), m.aboutDigit(m.cut(443n, 16, 3)[3], 3), m.aboutDigit(m.cut(65535n, 16, 3)[0], 3), m.aboutDigit(m.cut(192n, 8, 3)[0], 3)], ["B is 1011: 8 + 2 + 1 = 11.", "B is 1011: 8 + 2 + 1 = 11. It is in the sixteens, so here it is worth 176.", "1 is 0001. It is in the 256s, so here it is worth 256.", "0 is 0000.", "6 is 110: 4 + 2 = 6. It is in the 64s, so here it is worth 384.", "1 is 1. In this place it is worth 32,768. Only one bit is left over for it.", "3 is 11: 2 + 1 = 3. It is in the 64s, so here it is worth 192. Only two bits are left over for it."]);
+same("what it says about a bit", [m.aboutBit(443n, 8), m.aboutBit(443n, 6)], ["This bit is on, so its 256 is part of the total.", "This bit is off. Turn it on to add 64."]);
 same("a letter", [m.numberForms(65n, 8).character, m.numberForms(10n, 8).character, m.numberForms(200n, 8).character], ["A", "new line", null]);
 
 /* ---------- text ---------- */
@@ -90,7 +85,7 @@ for (const [plain, coded] of [["", ""], ["f", "Zg=="], ["fo", "Zm8="], ["foo", "
 for (let i = 0; i < 120; i++) { const bytes = Uint8Array.from({ length: Math.floor(random() * 40) }, () => Math.floor(random() * 256)), b = Buffer.from(bytes); same("any bytes to Base64 and back", [m.toBase64(bytes), [...m.fromBase64(b.toString("base64url"))]], [b.toString("base64"), [...bytes]]); same("any bytes to hex and back", [m.toHex(bytes).replaceAll(" ", ""), [...m.fromHex(b.toString("hex"))]], [b.toString("hex"), [...bytes]]); same("any bytes to a URL and back", [...m.fromUrl(m.toUrl(bytes))], [...bytes]); }
 same("a URL is written as the browser does it", m.toUrl(m.readBytes("a b/ü?&", "text")), encodeURIComponent("a b/ü?&")); same("the form PowerShell takes", m.textForms(m.readBytes("whoami", "text")).powershell, Buffer.from("whoami", "utf16le").toString("base64")); same("and read back", m.say(m.fromBase64("dwBoAG8AYQBtAGkA")), { text: "whoami", as: "utf-16" }); same("bytes that are not text", m.say(Uint8Array.of(0xff, 0xfe, 0x01, 0x80, 0x99)).as, "data"); same("hex with slashes", m.say(m.fromHex("\\x68\\x69")).text, "hi");
 refuses("a stray letter in Base64", () => m.fromBase64("ab$d"), '"$"'); refuses("Base64 cut short", () => m.fromBase64("abcde"), "groups of four"); refuses("odd hex", () => m.fromHex("abc"), "left over"); refuses("a broken %", () => m.fromUrl("50%"), "two hex digits");
-same("a group of three", m.group(m.readBytes("Man", "text"), 0).four.map((f) => [f.value, f.letter]), [[19, "T"], [22, "W"], [5, "F"], [46, "u"]]); same("a group with one byte", m.group(m.readBytes("M", "text"), 0).four.map((f) => f.letter).join(""), "TQ=="); same("an accent is two bytes", m.lettersOf(m.readBytes("aé", "text")).map((l) => [l.letter, l.from]), [["a", true], ["é", true], ["é", false]]);
+same("an accent is two bytes", m.lettersOf(m.readBytes("aé", "text")).map((l) => [l.letter, l.from]), [["a", true], ["é", true], ["é", false]]);
 for (const [plain, safe] of [["https://login.example.com/a.php?x=1.2", "hxxps://login[.]example[.]com/a.php?x=1.2"], ["198.51.100.7", "198[.]51[.]100[.]7"], ["Mail bob@example.org now.", "Mail bob[@]example[.]org now."], ["Version 1.2 is out. Update.", "Version 1.2 is out. Update."]]) { same(`${plain} made safe`, m.defang(plain), safe); same("and put back", m.refang(safe), plain); }
 same("a hash is noticed", [m.hashIn("d41d8cd98f00b204e9800998ecf8427e"), m.hashIn("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"), m.hashIn("cafe")], ["MD5", "SHA-256", null]);
 for (const [words, kind] of [["aGVsbG8gd29ybGQ=", "base64"], ["dwBoAG8AYQBtAGkA", "base64"], ["68 65 6c 6c 6f 21 21 21", "hex"], ["%2Fetc%2Fpasswd", "url"], ["hello there friend", null], ["password", null], ["12345678", null], ["Internationalisation", null]]) same(`"${words}" looks like ${kind}`, m.looksLike(words), kind);
@@ -116,25 +111,90 @@ for (const [seconds, words] of [[0.25, "250 milliseconds"], [1, "1 second"], [2.
 /* ---------- permissions ---------- */
 for (let mode = 0; mode < 0o10000; mode++) if (m.readMode(m.writeMode(mode)) !== mode || m.readMode(m.octal(mode)) !== mode) same(`mode ${mode.toString(8)} there and back`, m.readMode(m.writeMode(mode)), mode);
 for (const [digits, letters] of [["644", "rw-r--r--"], ["755", "rwxr-xr-x"], ["4755", "rwsr-xr-x"], ["1777", "rwxrwxrwt"], ["2750", "rwxr-s---"], ["4644", "rwSr--r--"], ["000", "---------"]]) same(`${digits} in letters`, [m.writeMode(m.readMode(digits)), m.octal(m.readMode(letters))], [letters, digits]);
-same("a line out of ls", m.octal(m.readMode("-rwsr-xr-x.")), "4755"); refuses("an 8", () => m.readMode("684"), "stops at 7"); refuses("letters in the wrong place", () => m.readMode("xwr------"), "nine letters"); same("setuid is pointed out", m.explainMode(0o4755).filter((s) => s.watch).length, 1); same("so is a file anyone can change", m.explainMode(0o666).filter((s) => s.watch).length, 1); same("/tmp is fine", m.explainMode(0o1777, true).filter((s) => s.watch).length, 0);
+same("a line out of ls", m.octal(m.readMode("-rwsr-xr-x.")), "4755"); refuses("an 8", () => m.readMode("684"), "stops at 7"); refuses("letters in the wrong place", () => m.readMode("xwr------"), "nine letters");
+// A second way to say who may do what: ask for each person in turn, as path_resolution(7) does.
+for (let mode = 0; mode < 0o1000; mode++) {
+  const may = (who) => mode >> { owner: 6, group: 3, other: 0 }[who] & 7, said = m.whoCan(mode, false); lines.push(said, m.whoCan(mode, true), m.whoCan(mode | 0o7000, false), m.whoCan(mode | 0o7000, true));
+  const held = (may("group") | may("other")) & ~may("owner") ? "for being the owner" : may("other") & ~may("group") ? "for being the group" : "";
+  same(`${m.octal(mode)}: who is held to less`, [/for being the owner/.test(said), /for being the group/.test(said)], [held === "for being the owner", held === "for being the group"]);
+}
+same("077 gives its owner nothing", m.whoCan(0o77, false).startsWith("The owner can do nothing with it. Everybody else can read it, change it and run it. The owner is held to less"), true);
+same("/tmp is fine", /Anybody on the machine/.test(m.whoCan(0o1777, true)), false); same("without the sticky bit it is not", /Anybody on the machine/.test(m.whoCan(0o777, true)), true); same("write without run does nothing in a folder", m.canDo(2, true), "do nothing with it");
 
-/* ---------- sending things to the right view ---------- */
-{
-  const now = BigInt(Date.UTC(2026, 11, 28)) * 1_000_000n;
-  for (const [words, first] of [["10.0.0.1/8", "subnet"], ["2001:db8::1", "subnet"], ["10.0.0.5 - 10.0.0.20", "range"], ["1798454771", "time"], ["2026-12-28 18:06", "time"], ["1.5 GB", "size"], ["0x1bb", "number"], ["443", "number"], ["-rwsr-xr-x", "mode"], ["dwBoAG8AYQBtAGkA", "text"], ["hello", "text"]]) same(`"${words}" belongs to ${first}`, m.guess(words, now)[0], first);
+/* ---------- the three spellings, and the clocks ---------- */
+// Any word, put anywhere in any message, is spelt in one of the three ways, and no longer way would do.
+for (let i = 0; i < 400; i++) {
+  const word = Buffer.from(Array.from({ length: 3 + Math.floor(random() * 9) }, () => 33 + Math.floor(random() * 90))), before = Buffer.from(Array.from({ length: Math.floor(random() * 9) }, () => Math.floor(random() * 256))), after = Buffer.from(Array.from({ length: Math.floor(random() * 9) }, () => Math.floor(random() * 256)));
+  const spelt = m.spellings(new Uint8Array(word))[before.length % 3]; same("the word is found", Buffer.concat([before, word, after]).toString("base64").includes(spelt), true);
+}
+same("YARA's own example", m.spellings(m.readBytes("This program cannot", "text")), ["VGhpcyBwcm9ncmFtIGNhbm5vd", "RoaXMgcHJvZ3JhbSBjYW5ub3", "UaGlzIHByb2dyYW0gY2Fubm90"]);
+for (const lead of [0, 1, 2]) { const { bits, sixes } = m.tape(m.readBytes("password", "text"), lead, 6); same(`the drawing spells it too, ${lead} later`, [bits.length, sixes.length, m.spellings(m.readBytes("password", "text"))[lead].startsWith(sixes.filter((one) => one.known).map((one) => one.letter).join(""))], [48, 8, true]); }
+same("only one pair of clocks can be confused", m.confused(), [["unix", "apple"]]);
+
+/* ---------- what can be typed in the figure ---------- */
+const shape = (words) => { const t = readTyped(words); return [t.how ?? "", m.cidr(t), (t.parts ?? []).map(m.cidr).join(" ")]; };
+same("two addresses", [readTyped("192.168.10.77/26, 192.168.10.200").same, readTyped("192.168.10.77 192.168.10.200").prefix, readTyped("8.8.8.8 8.8.8.8").same, readTyped("1.1.1.1 129.1.1.1").same], [24, 24, 32, 0]); same("an address and a mask are one", readTyped("10.0.0.1 255.255.0.0").prefix, 16);
+same("a range", shape("10.0.0.5 to 10.0.0.20"), ["range", "10.0.0.0/24", "10.0.0.5/32 10.0.0.6/31 10.0.0.8/29 10.0.0.16/30 10.0.0.20/32"]); same("with a dash, and backwards", shape("10.0.0.20-10.0.0.5")[2], shape("10.0.0.5 to 10.0.0.20")[2]);
+same("equal pieces", shape("10.20.0.0/24 into 4")[2], "10.20.0.0/26 10.20.0.64/26 10.20.0.128/26 10.20.0.192/26"); same("pieces by size", shape("10.20.0.0/24 into /25, /26, /26")[2], "10.20.0.0/25 10.20.0.128/26 10.20.0.192/26"); same("for teams", shape("10.20.0.0/24 for 10, 50, 20, 2")[2], shape("10.20.0.0/24 for 50, 20, 10, 2")[2]); same("IPv6 is cut too", shape("2001:db8::/48 into 4")[2], "2001:db8::/50 2001:db8:0:4000::/50 2001:db8:0:8000::/50 2001:db8:0:c000::/50");
+for (const [words, why] of [["10.0.0.0/24 into 3", "twos, fours, eights"], ["10.0.0.0/24 into", "how many pieces"], ["10.0.0.0/24 for lots", "how many machines"], ["10.0.0.0/24 for 300", "does not fit"], ["10.0.0.1 2001:db8::1", "never share"], ["", "Type an address"], ["hello", ""]]) refuses(`"${words}"`, () => readTyped(words), why);
+same("the ends of a range are its own, and a network keeps two back", [described(readTyped("10.0.0.5 to 10.0.0.20"))[2].ends, described(readTyped("10.0.0.0/24 into 2"))[0].ends], ["10.0.0.8 to 10.0.0.15", "10.0.0.1 to 10.0.0.126"]); same("large numbers", [howMany(2n ** 64n), howMany(65536n)], ["2 to the power 64", "65,536"]);
+for (let i = 0; i < 200; i++) { // teams: everybody has room, nothing overlaps, and every block starts where it may
+  const needs = Array.from({ length: 1 + Math.floor(random() * 6) }, () => 1 + Math.floor(random() * 120)); let typed; try { typed = readTyped(`10.7.0.0/22 for ${needs.join(", ")}`); } catch (error) { if (error instanceof m.Misread) continue; throw error; }
+  const nets = typed.parts.map((one) => ({ ...m.network(one), need: one.need })); same("the pieces fill it", [nets[0].first, nets.at(-1).last, nets.every((one, k) => !k || one.first === nets[k - 1].last + 1n), nets.every((one) => one.first % one.size === 0n), nets.every((one) => !one.need || one.hosts >= BigInt(one.need))], [m.readAddress("10.7.0.0/22").value, m.readAddress("10.7.3.255/32").value, true, true, true]);
 }
 
-/* ---------- the words ---------- */
-const now = BigInt(Date.UTC(2026, 11, 28)) * 1_000_000n; const steps = [];
-for (let p = 0; p <= 32; p++) steps.push(...m.explainNetwork(net(`172.16.200.9/${p}`))); for (let p = 0; p <= 128; p++) steps.push(...m.explainNetwork(net(`2001:db8:9::7/${p}`)));
-for (const w of m.WIDTHS) for (const v of [0n, 1n, 200n, (1n << BigInt(w)) - 1n]) steps.push(...m.explainNumber(v, w)); for (const t of ["", "M", "Ma", "Man", "é"]) steps.push(...m.explainText(m.readBytes(t, "text"))); for (const s of ["1 B", "3 kB", "1.5 GB", "7 PB"]) steps.push(...m.explainSize(m.readSize(s).bits)); for (const c of m.CLOCKS) steps.push(...m.explainMoment(now, c.id)); for (let mode = 0; mode < 0o10000; mode += 7) steps.push(...m.explainMode(mode), ...m.explainMode(mode, true));
-steps.push(...steps443.map((text) => ({ show: "line", text }))); same("no step has a hole in it", steps.filter((s) => !s.show || !/^[A-Z./0-9].*[.]$/.test(s.text) || /undefined|NaN|null\b|\bn\b|—|–|  /.test(s.text)).map((s) => s.text).slice(0, 4), []);
-same("nothing says 1 of many", steps.filter((s) => /\b1 (bits|bytes|addresses|switches)\b/.test(s.text)).map((s) => s.text).slice(0, 4), []);
+/* ---------- every route ---------- */
+const folder = resolve(ROOT, "bitboard"), json = (name) => JSON.parse(readFileSync(resolve(folder, name), "utf8")), counted = json("counted.json"), names = json("names.json"), nameOf = naming(names);
+const files = readdirSync(resolve(folder, "routes")), all = [], own = new Map();
+for (const file of files) { const first = Number.parseInt(file, 10), routes = unpackRoutes(new Uint8Array(readFileSync(resolve(folder, "routes", file))), first); own.set(first, routes); for (const one of routes) all.push(one); }
+all.sort((a, b) => a.start - b.start || a.length - b.length);
+{
+  const longest = new Uint8Array(2 ** 24), owners = new Set(); let full = 0, inside = 0, within = 0, wrong = 0; const over = [];
+  for (const one of all) {
+    const size = 2 ** (32 - one.length); if (one.start % size || one.length < 8 || one.length > LIMIT[4]) wrong += 1;
+    while (over.length && over.at(-1).start + 2 ** (32 - over.at(-1).length) <= one.start) over.pop();
+    if (over.length) { inside += 1; if (over.at(-1).owner === one.owner) within += 1; }
+    over.push(one); owners.add(one.owner); if (one.length === 24) full += 1;
+    longest.fill(one.length, one.start / 256, (one.start + size) / 256); // in order of length inside one another, so the last is the longest
+  }
+  same("every route is a real block", wrong, 0); same("no route is there twice", new Set(all.map((one) => one.start * 64 + one.length)).size, all.length);
+  let blocks = 0, exact = 0; for (const one of longest) { if (one) blocks += 1; if (one === 24) exact += 1; }
+  same("the counts that the text rests on", { routes: all.length, slash24: full, inside, same: within, blocks, limit: exact }, Object.fromEntries(["routes", "slash24", "inside", "same", "blocks", "limit"].map((name) => [name, counted[name]])));
+  same("how many networks", owners.size - Number(owners.has(0)), counted.networks - 1); // the routes with no single origin are packed as 0
+  const map = readFileSync(resolve(folder, "map.bin")); let off = 0; same("a dot for each 65,536", map.length, 65536);
+  for (let i = 0; i < 65536; i++) { let sum = 0, many = 0; for (let k = i * 256; k < i * 256 + 256; k++) if (longest[k]) { sum += longest[k]; many += 1; } if (Math.abs(map[i] - (many ? Math.max(1, (sum / many) * 10) : 0)) > 0.5001) off += 1; } same("the map agrees with the routes", off, 0);
+  // Which routes hold an address, asked the slow way: compare the first bits as words.
+  const bits = (value) => value.toString(2).padStart(32, "0"), pick = [...own.keys()];
+  for (let i = 0; i < 40; i++) { const first = pick[Math.floor(random() * pick.length)], value = first * 2 ** 24 + Math.floor(random() * 2 ** 24); same(`the routes over ${m.write4(BigInt(value))}`, holding(own.get(first), BigInt(value)).map((one) => `${one.start}/${one.length}`), own.get(first).filter((one) => bits(one.start).slice(0, one.length) === bits(value).slice(0, one.length)).map((one) => `${one.start}/${one.length}`).sort((a, b) => a.split("/")[1] - b.split("/")[1])); }
+}
+// Every sentence that the figure can say, at every cut.
+const look = (words) => { const typed = readTyped(words), first = Number(typed.value >> 24n); return { typed, routes: typed.version !== 6 && own.has(first) ? holding(own.get(first), typed.value) : [] }; };
+const say = (words) => { const { typed, routes } = look(words); return { ...told(typed, routes, nameOf), ...(typed.parts ? {} : judge(typed, routes, nameOf)) }; };
+same("Hetzner", [say("162.55.80.10/24").said, say("162.55.80.10/24").state, say("162.55.80.10/16").state, say("162.55.80.10/12").state, say("162.55.80.10/25").state], ["is in a block of 65,536 that Hetzner announces.", "wins", "ties", "loses", "long"]);
+same("Google is as exact as it can be", [say("8.8.8.8").crux, look("8.8.8.8").routes.map((one) => one.length)], ["Nobody can be more exact than that.", [9, 12, 24]]); same("YouTube is in its /22 again", look("208.65.153.238").routes.map((one) => [one.length, one.owner]), [[22, 43515]]);
+same("nobody's, and set aside", [say("10.1.2.3").calm, /set aside/.test(say("192.0.2.1").said), /IPv6/.test(say("2600::1").said), setAside(m.readAddress("8.8.8.8").value)], [true, true, true, null]);
+for (let i = 0; i < 600; i++) { const words = `${Array.from({ length: 4 }, () => Math.floor(random() * 256)).join(".")}/${Math.floor(random() * 33)}`, { said, crux, words: verdict } = say(words); lines.push(`It ${said}`, crux, verdict); }
+for (const words of ["2a01:4f8:12::9/56", "2a01:4f8:12::9/32", "fe80::1/64", "::1/128", "192.168.10.77/26, 192.168.10.200", "192.168.10.77/20, 192.168.10.200", "10.0.0.1 to 10.0.0.1", "10.0.0.5 to 10.0.0.20", "10.20.0.0/24 for 50, 20", "10.20.0.0/24 into 4", "2001:db8::/48 into 2"]) { const { said, crux, words: verdict } = say(words); lines.push(`It ${said}`, ...[crux, verdict].filter(Boolean)); }
+same("no sentence has a hole in it", lines.filter((one) => !/^[A-Z./0-9].*[.]$/.test(one) || /undefined|NaN|null\b|object|\u2014|\u2013| {2}/.test(one)).slice(0, 4), []); same("nothing says 1 of many", lines.filter((one) => /\b1 (bits|addresses|blocks|networks)\b/.test(one)).slice(0, 4), []);
+for (const words of ["162.55.80.10/24", "10.0.0.1/31", "10.0.0.1/32", "2a01:4f8:12::9/56", "fe80::3656:78ff:fe9a:bcde/64"]) same(`the answers for ${words}`, sums(readTyped(words)).every(([name, value]) => /^[A-Z]/.test(name) && value && !/undefined|NaN/.test(value)), true);
+// The fold: every dot has one place, and the next number is always next door.
+{ const seen = new Set(); let far = 0, [x, y] = spot(0); for (let i = 0; i < 65536; i++) { const [a, b] = spot(i); seen.add(b * 256 + a); if (i && Math.abs(a - x) + Math.abs(b - y) !== 1) far += 1; [x, y] = [a, b]; } same("the map folds without a gap", [seen.size, far], [65536, 0]); }
+
+/* ---------- the evening of 24 February 2008 ---------- */
+{
+  const { steps, peers } = json("evening.json"); const clock = (time) => new Date(time * 1000).toISOString().slice(11, 19);
+  same("the changes are in order, and nobody is counted twice", [steps.every((one, i) => !i || one[0] > steps[i - 1][0]), steps.every(([, them, us]) => them + us <= peers)], [true, true]); const most = Math.max(...steps.map((one) => one[1])), first = steps.find((one) => one[1] > 0), all42 = steps.find((one) => one[1] === most);
+  same("fifty-five seconds", [most, clock(first[0]), clock(all42[0]), all42[0] - first[0]], [42, "18:47:57", "18:48:52", 55]);
+}
 
 /* ---------- the page ---------- */
-if (existsSync(resolve(ROOT, "bitboard/index.html"))) {
-  const page = readFileSync(resolve(ROOT, "bitboard/index.html"), "utf8"); const { entries } = JSON.parse(readFileSync(resolve(ROOT, "bitboard/index.json"), "utf8"));
-  for (const { href } of entries) { const id = href.split("#")[1]; if (id) same(`${href} is a view on the page`, page.includes(`data-view="${id}"`), true); }
-  for (let p = 0; p <= 32; p++) same(`/${p} is in the table`, page.includes(`<td>${m.write4(m.maskOf(p))}</td>`), true);
-}
+const page = readFileSync(resolve(folder, "index.html"), "utf8").replaceAll("\r\n", "\n"), { entries } = JSON.parse(readFileSync(resolve(folder, "index.json"), "utf8")), ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+same("no id is there twice", ids.filter((id, i) => ids.indexOf(id) !== i), []);
+const OLDER = ["same", "split", "range"]; // the page turns these into something in the box
+for (const { href } of entries) { const id = href.split("#")[1]; if (id) same(`${href} leads somewhere`, ids.includes(id) || OLDER.includes(id), true); } for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) same(`#${id} leads somewhere`, ids.includes(id), true);
+// Every part that the scripts ask for by name, and every example in the text.
+for (const file of ["bitboard-page.js", "tools.js"]) { const script = readFileSync(resolve(folder, file), "utf8"); for (const [, id] of script.matchAll(/\$\("([a-z-]+)"\)/g)) same(`${file} finds #${id}`, ids.includes(id), true); same(`${file} asks for one version`, new Set([...script.matchAll(/\?v=(bb\d+)/g)].map(([, token]) => token)).size, 1); }
+for (const id of ["number", "text", "size", "time", "mode"]) for (const part of ["typed", "said", "sums"]) same(`#${id}-${part}`, ids.includes(`${id}-${part}`), true);
+for (const [, words, , where] of page.matchAll(/data-ask="([^"]+)"( data-in="([a-z]+)")?/g)) { checks += 1; try { if (where === "time") m.readMoment(words, BigInt(Date.now()) * 1_000_000n); else if (where === "mode") m.readMode(words); else readTyped(words); } catch (error) { failures += 1; console.error(`  FAIL the example "${words}": ${error.message}`); } }
+same("the sentence written in the page is the one that is worked out", [page.includes(say("162.55.80.10/24").said), page.includes(say("162.55.80.10/24").crux)], [true, true]); same("no dashes", /[\u2013\u2014]/.test(page.replace(/<script[\s\S]*?<\/script>/g, "")), false); same("the licences are there", existsSync(resolve(folder, "licences.txt")), true);
 console.log(`Bitboard: ${checks} checks, ${failures} failure(s)`); process.exit(failures ? 1 : 0);

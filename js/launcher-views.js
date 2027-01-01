@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob19";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob20";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -141,17 +141,15 @@ const observer = (pen, w, h, t, ink) => {
   }
 };
 
-// Bitboard: an address counting up, with the line between network and machine.
+// Bitboard: an address, the routes that hold it, and one more whose length keeps changing. The
+// longest is the one in colour, whoever it belongs to.
+const HELD = [9, 16], ADDRESS = [162, 55, 80, 10].flatMap((part) => Array.from({ length: 8 }, (_, i) => part >> (7 - i) & 1));
 const bitboard = (pen, w, h, t, ink) => {
-  const thin = w < 170; const start = [192, 168, 10, 77]; const now = [...start.slice(0, 3), 64 + (13 + Math.floor(t * 2.2)) % 64]; const right = thin ? 0 : 58, across = thin ? 4 : 8, down = 32 / across;
-  const step = Math.floor(Math.min((w - (thin ? 20 : 32) - right) / across, (h - 24) / down)), size = step - 3; const left = Math.round((w - step * across + 3 - right) / 2), top = Math.round((h - step * down + 3) / 2);
-  pen.textBaseline = "middle"; pen.textAlign = "right"; pen.font = `600 ${Math.min(17, size)}px ${ink.font}`; pen.fillStyle = ink.text;
-  if (!thin) now.forEach((part, r) => { pen.globalAlpha = r === 3 ? 1 : 0.62; pen.fillText(String(part), left + step * 8 + 50, top + r * step + size / 2 + 1); });
-  for (let i = 0; i < 32; i++) {
-    const on = now[i >> 3] >> (7 - i % 8) & 1, net = i < 26;
-    pen.fillStyle = net ? ink.accent : ink.text; pen.globalAlpha = on ? 1 : net ? 0.2 : 0.12; pen.fillRect(left + i % across * step, top + Math.floor(i / across) * step, size, size);
-  }
-  pen.textAlign = "left";
+  const step = (w - 32) / 32, left = 16, tall = Math.min(h - 28, 168), row = tall / 4, top = (h - tall) / 2, size = Math.min(row * 0.62, 26), thick = Math.max(6, Math.min(row * 0.34, 13));
+  const swing = clamp(0.5 - 0.62 * Math.cos(t * 0.85 + 2.3)), length = Math.round(11 + 13 * swing), x = (bit) => left + bit * step, bars = [...HELD, length], longest = Math.max(...bars);
+  ADDRESS.forEach((on, i) => { pen.fillStyle = ink.text; pen.globalAlpha = (on ? 1 : 0.2) * (i < length ? 1 : 0.45); pen.fillRect(x(i), top, step - Math.min(2, step * 0.3), size); });
+  bars.forEach((long, i) => { const wins = long === longest && (i === 2 || length < longest); pen.globalAlpha = wins ? 1 : 0.34; pen.fillStyle = wins ? ink.accent : ink.text; pen.fillRect(left, top + row * (i + 1) + (row - thick) / 2, long * step, thick); });
+  pen.globalAlpha = 1; pen.fillStyle = ink.text; pen.fillRect(Math.round(x(length)) - 1, top - 6, 2, tall + 8);
 };
 
 // Packets: down through the laptop, along the wire, and up as far as each machine

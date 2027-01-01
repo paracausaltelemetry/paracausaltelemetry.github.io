@@ -118,7 +118,7 @@ export const renderLauncher = (tracks, heatmap, outbreaks, bingo) => {
                 { id: "space-desk", name: "Space desk", href: "/space-desk/", note: "Every working satellite, where it is now, and twelve with a security story.", verb: "Open the globe", more: ["/space-desk/#sky", "See your sky"] },
                 { id: "watchfloor", name: "Watchfloor", href: "/watchfloor/", note: "Flaws under attack, new critical CVEs and the latest threat research.", verb: "Open", more: ["/watchfloor/wall/", "Wall screen"], form: search({ action: "/watchfloor/", id: "watchfloor-q", label: "Look up a CVE or a product", placeholder: "CVE or product", button: "Look up" }) },
                 { id: "observer", name: "Observer", href: "/observer/", note: "Look up ports, Windows events, ATT&CK techniques and artefacts.", verb: "Open", form: search({ action: "/observer/", id: "observer-q", label: "Search Observer", placeholder: "Port or event", button: "Search" }) },
-                { id: "bitboard", name: "Bitboard", href: "/bitboard/", note: "Subnets, number bases, Base64, sizes, timestamps and permissions, worked out in front of you.", verb: "Open the board", more: ["/bitboard/#time", "Convert a timestamp"] }
+                { id: "bitboard", name: "Bitboard", href: "/bitboard/", note: "Who any address belongs to, and how to cut a network up. Then hex, Base64, sizes, timestamps and permissions.", verb: "Open the board", more: ["/bitboard/#time", "Convert a timestamp"] }
               ].map(tool).join("\n              ")}
             </ul>
             <h3 id="launch-how">How it works</h3>

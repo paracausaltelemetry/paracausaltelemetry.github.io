@@ -1,7 +1,7 @@
 // Signing in (/signing-in/): takes a token (a JWT) or a cookie apart, and says in plain
 // words what each part is for and what is worth noticing. Nothing is checked against
 // anybody's server and nothing is sent. No page, so the tests share it.
-import { un64 } from "./make.js?v=si9";
+import { un64 } from "./make.js?v=si10";
 
 export class Misread extends Error {}
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

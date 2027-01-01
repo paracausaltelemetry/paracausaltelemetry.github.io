@@ -37,9 +37,10 @@ ROUTES = (
     "/internet-weather/",
     "/internet-weather/#scans",
     "/internet-weather/#country-gb",
-    # Bitboard: every view, as each has a drawing of its own.
+    # Bitboard: the figure in each of its forms, then the converters.
     "/bitboard/",
     "/bitboard/#subnet=2001:db8:12::9/56",
+    "/bitboard/#subnet=8.8.8.8",
     "/bitboard/#same",
     "/bitboard/#split",
     "/bitboard/#range",
