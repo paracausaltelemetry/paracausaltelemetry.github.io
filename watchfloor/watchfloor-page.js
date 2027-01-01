@@ -1,8 +1,8 @@
 // Watchfloor (/watchfloor/): draws the lists, the CVE window and the reader's
 // own stack. What the data means is worked out in model.js. Text from outside
 // is only ever set as text, never as HTML.
-import { initCommandPalette } from "../js/command-palette.js?v=search21";
-import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
+import { initCommandPalette } from "../js/command-palette.js?v=search22";
+import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
 import { initHeroDither } from "../js/hero-dither.js?v=276fa973-idle";
 import { byMonth, chance, cveId, daysAgo, explainVector, inStack, longDate, pick, priority, productOf, readRecord, recordUrl, several, severity, ticket, toCsv } from "./model.js?v=wf3";

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 import os
 import re
 
@@ -133,7 +134,7 @@ def check_launcher(browser: Browser) -> None:
     assert boards.evaluate_all("all => all.map((b) => [document.getElementById(b.getAttribute('aria-labelledby')).textContent, ...[...b.querySelectorAll('h4')].map((h) => h.textContent)])") == [
         ["Games and activities", "Breakpoint", "Ports bingo", "Operation Heatmap", "Outbreaks"],
         ["Utilities", "Internet weather", "Space desk", "Watchfloor", "Observer", "Bitboard"],
-        ["How it works", "Packets", "Certificates", "Quantum", "Inside Linux", "Inside Windows", "Signing in", "Invisible signals", "VMs and containers", "Active Directory", "DNS"],
+        ["How it works", "Packets", "Certificates", "Quantum", "Inside Linux", "Inside Windows", "Signing in", "Invisible signals", "VMs and containers", "Active Directory", "DNS", "The cloud"],
     ]
     assert page.locator(".launch-tracks .launch-track").all_text_contents() == ["Python", "Warm-ups", "Bash", "Bug hunts", "PowerShell", "Investigations"]
     resume = page.locator("#launch-resume")
@@ -223,6 +224,8 @@ def check_navigation_states(browser: Browser) -> None:
     for route, active in cases:
         page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
         assert_core_navigation(page, active)
+        # The footer gives the year it is, whenever the page was built.
+        expect(page.locator(".footer-note span").last).to_have_text(str(datetime.date.today().year))
     context.close()
 
 

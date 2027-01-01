@@ -2,7 +2,7 @@
 // may hold any words, so it can carry something out. What that looks like from the outside is
 // worked out here: how many names it takes, how long, and what makes them stand out. No page in
 // here, so tests/dns/run.mjs can check it.
-import { LONGEST_NAME, LONGEST_PART, fits, parts } from "./wire.js?v=dn1";
+import { LONGEST_NAME, LONGEST_PART, fits, parts } from "./wire.js?v=dn2";
 
 export const THIEF = "status-sync.example";
 const LETTERS = "abcdefghijklmnopqrstuvwxyz234567";

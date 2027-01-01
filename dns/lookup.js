@@ -1,7 +1,7 @@
 // DNS (/dns/): following a name. Four small zones, a computer and a resolver that each remember
 // what they were told, and the rules for who has to be asked. The questions are worked out, never
 // written in. No page in here, so tests/dns/run.mjs can check it.
-import { message, parts } from "./wire.js?v=dn1";
+import { message, parts } from "./wire.js?v=dn2";
 
 const MINUTE = 60, HOUR = 3600, DAY = 86400;
 /** Who answers for what. The two days are the root's own, and the rest is what this shop chose. */

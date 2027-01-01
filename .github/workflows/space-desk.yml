@@ -8,7 +8,8 @@ name: Refresh Space desk
 #
 # CelesTrak's usage policy: one request per update, never within two hours, and
 # stop at any answer that is not a 200. The script asks once and does not try
-# again. If this job fails, read the reason before running it by hand:
+# again, and a request that failed is noted in the list, so that the next run
+# keeps its two hours too. If this job fails, read the reason before running it by hand:
 # repeating a refused request can get GitHub's address blocked.
 
 on:
@@ -51,7 +52,11 @@ jobs:
             cp space-desk/data/satellites.json "$RUNNER_TEMP/data/"
           fi
 
+      # If it is turned down, the time it asked is still saved and the monthly copy
+      # still made, from the last list, and the job fails at the end.
       - name: Fetch
+        id: orbits
+        continue-on-error: true
         run: node scripts/fetch-space-desk.mjs "$RUNNER_TEMP/data"
 
       # The script asks once a week and says nothing in between. If it is turned
@@ -88,6 +93,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Say so if the orbits could not be fetched
+        if: steps.orbits.outcome == 'failure'
+        run: |
+          echo "::error::CelesTrak did not give the orbits. See the Fetch step. The last list is kept, and it is asked again at the next run."
+          exit 1
 
       - name: Say so if the owners could not be fetched
         if: steps.owners.outcome == 'failure'

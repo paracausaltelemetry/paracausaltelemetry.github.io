@@ -6,8 +6,8 @@
 // here it opens where there is room beside the article, and marks the section
 // being read.
 import { enhanceMarkdownBody } from "./markdown.js?v=276fa973-lean";
-import { initCommandPalette } from "./command-palette.js?v=search21";
-import { initSiteHeader } from "./site-header.js?v=276fa973-header";
+import { initCommandPalette } from "./command-palette.js?v=search22";
+import { initSiteHeader } from "./site-header.js?v=276fa973-header2";
 import { initTheme } from "./theme.js?v=276fa973";
 
 const initContents = () => {

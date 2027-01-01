@@ -109,6 +109,12 @@ ROUTES = (
     "/dns/#faked-memory",
     "/dns/#mail-list",
     "/dns/#hidden-mailbox",
+    # The cloud: whose job, a refusal, a supplier's way in, everything a key opens, and what was written down.
+    "/cloud/#job-system",
+    "/cloud/#rights-dev-log",
+    "/cloud/#open-supplier",
+    "/cloud/#stolen-code",
+    "/cloud/#log-copy",
     # Links: collection switcher, sticky category bar, filter and a long
     # link list, on its default collection and on Red Teaming.
     "/links/",

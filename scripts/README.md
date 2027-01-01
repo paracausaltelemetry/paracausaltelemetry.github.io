@@ -29,6 +29,7 @@ Run after editing the source. CI runs them with `--check`.
 - `build-vms-and-containers.mjs`: VMs and containers, what keeps two apps apart on one computer (then run `node tests/vms-and-containers/run.mjs`)
 - `build-active-directory.mjs`: Active Directory, who controls what in a company (then run `node tests/active-directory/run.mjs`)
 - `build-dns.mjs`: DNS, how a name is found, read, faked and used (then run `node tests/dns/run.mjs`)
+- `build-cloud.mjs`: the cloud, who may do what in it and what is left open (then run `node tests/cloud/run.mjs`)
 - `build-space-desk.mjs`: Space desk, the live satellites (then run `node tests/space-desk/run.mjs`)
 - `build-internet-weather.mjs`: Internet weather, the live map (then run `node tests/internet-weather/run.mjs`)
 - `build-watchfloor.mjs`: which pages mention each CVE, for Watchfloor (after changing a writeup, guide or dossier)

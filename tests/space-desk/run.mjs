@@ -136,14 +136,16 @@ same("land where there is land", [[52.5, -1.5], [40, -100], [-25, 135], [0, 25],
   const run = (answer, old = before, more = []) => {
     writeFileSync(file, JSON.stringify(old)); writeFileSync(hook, `let asked = 0; globalThis.fetch = async () => { asked += 1; ${answer} }; process.on("exit", () => console.log("asked", asked));`);
     const done = spawnSync(process.execPath, ["--import", `file://${hook.replaceAll("\\", "/").replace(/^(?=\w:)/, "/")}`, resolve(ROOT, "scripts/fetch-space-desk.mjs"), folder, ...more], { encoding: "utf8" });
-    return { code: done.status, asked: Number(/asked (\d+)/.exec(done.stdout)?.[1]), kept: readFileSync(file, "utf8") === JSON.stringify(old), say: done.stderr + done.stdout, left: readdirSync(folder).length };
+    return { code: done.status, asked: Number(/asked (\d+)/.exec(done.stdout)?.[1]), kept: JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), asked: undefined }) === JSON.stringify({ ...old, asked: undefined }), noted: Date.now() - Date.parse(JSON.parse(readFileSync(file, "utf8")).asked ?? 0) < 60_000, say: done.stderr + done.stdout, left: readdirSync(folder).length };
   };
   for (const [what, answer] of [["a 403", "return new Response('no', { status: 403 });"], ["a 500", "return new Response('', { status: 500 });"], ["a web page", "return new Response('<html>busy</html>');"], ["a list cut short", `return new Response(${JSON.stringify(csv)});`], ["no answer", "throw new Error('timed out');"]]) {
-    const { code, asked, kept, left } = run(answer); same(`${what}: asked once, failed, and kept the last list`, [code, asked, kept, left], [1, 1, true, 2]);
+    const { code, asked, kept, left, noted } = run(answer); same(`${what}: asked once, failed, kept the last list and noted when`, [code, asked, kept, left, noted], [1, 1, true, 2, true]);
+    const turned = JSON.parse(readFileSync(file, "utf8")); for (const more of [[], ["--owners"]]) { const next = run("return new Response('');", turned, more); same(`${what}: not asked again soon after${more.length ? ", for the owners either" : ""}`, [next.code, next.asked, next.kept], [0, 0, true]); }
+    const later = run(answer, { ...turned, asked: new Date(Date.now() - 3 * 3_600_000).toISOString() }); same(`${what}: asked again once two hours have gone by`, [later.code, later.asked], [1, 1]);
   }
   const soon = run("return new Response('');", { ...saved, checked: new Date(Date.now() - 3_600_000).toISOString() }); same("within two hours it does not ask at all", [soon.code, soon.asked, soon.kept], [0, 0, true]);
   const many = `const row = ${JSON.stringify(csv.split("\n")[1])}.split(","); row[2] = new Date().toISOString().slice(0, -1); const rows = [${JSON.stringify(csv.split("\n")[0])}]; for (let k = 1; k <= 10500; k += 1) { row[11] = String(k); rows.push(row.join(",")); } return new Response(rows.join("\\n"));`;
-  const good = run(many); same("a good answer replaces the list", [good.code, good.asked, good.kept, JSON.parse(readFileSync(file, "utf8")).id.length], [0, 1, false, 10500]);
+  const good = run(many); same("a good answer replaces the list", [good.code, good.asked, good.kept, JSON.parse(readFileSync(file, "utf8")).id.length], [0, 1, false, 10500]); expect("and the note of the request goes with it", !("asked" in JSON.parse(readFileSync(file, "utf8"))));
   { const now = JSON.parse(readFileSync(file, "utf8")); const by = ownersIn(now); same("and the owners already known stay", [by.get(900), now.ownersAsked], [ownersIn(saved).get(900), saved.ownersAsked]); }
   // Owners: once a week, and a refusal is not met with another request.
   const last = () => JSON.parse(readFileSync(file, "utf8")); const long = { ...saved, ownersAsked: "2026-01-01T00:00:00.000Z" };

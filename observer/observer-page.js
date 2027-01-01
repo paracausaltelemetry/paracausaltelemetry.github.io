@@ -1,8 +1,8 @@
-import { initCommandPalette } from "../js/command-palette.js?v=search21";
-import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
+import { initCommandPalette } from "../js/command-palette.js?v=search22";
+import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { loadObserverStore } from "../js/observer/data.js?v=ow20";
-import { initObserver } from "../js/observer/render.js?v=ow20";
+import { loadObserverStore } from "../js/observer/data.js?v=ow21";
+import { initObserver } from "../js/observer/render.js?v=ow21";
 
 document.addEventListener("DOMContentLoaded", async () => {
   initCommandPalette();

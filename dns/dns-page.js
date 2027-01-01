@@ -1,14 +1,14 @@
 // DNS (/dns/): draws five views of what is in lookup.js, seen.js, faked.js, mail.js and
 // hidden.js, which hold every rule and every word. Blue (red in light mode) is the step being
 // looked at, hatching is sealed, solid can be read, and red is a lie or a thief and nothing else.
-import { initCommandPalette } from "../js/command-palette.js?v=search21";
-import { initSiteHeader } from "../js/site-header.js?v=276fa973-header";
+import { initCommandPalette } from "../js/command-palette.js?v=search22";
+import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
-import { LIE, PORTS, chain, chainWords, evenChance, makeChain, play, verdict } from "./faked.js?v=dn1";
-import { LOAD, SIGNS, hourOf, measure, readable, words as hiddenWords } from "./hidden.js?v=dn1";
-import { NAME, ZONE, follow, lasts, say, words } from "./lookup.js?v=dn1";
-import { ENDS, LETTER, LETTERS, SHOP, advice, explain, judge, records } from "./mail.js?v=dn1";
-import { PLACE, WAY, because, glimpse, learns, messages, told } from "./seen.js?v=dn1";
+import { LIE, PORTS, chain, chainWords, evenChance, makeChain, play, verdict } from "./faked.js?v=dn2";
+import { LOAD, SIGNS, hourOf, measure, readable, words as hiddenWords } from "./hidden.js?v=dn2";
+import { NAME, ZONE, follow, lasts, say, words } from "./lookup.js?v=dn2";
+import { ENDS, LETTER, LETTERS, SHOP, advice, explain, judge, records } from "./mail.js?v=dn2";
+import { PLACE, WAY, because, glimpse, learns, messages, told } from "./seen.js?v=dn2";
 
 const SVG = "http://www.w3.org/2000/svg";
 const h = (tag, props = {}, ...inside) => {

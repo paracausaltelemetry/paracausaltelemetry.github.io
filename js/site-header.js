@@ -1,4 +1,7 @@
 export function initSiteHeader() {
+  const year = document.querySelector(".footer-note span:last-child");
+  if (year) year.textContent = String(new Date().getFullYear());
+
   const header = document.querySelector("[data-site-header], .site-header");
   const menu = header?.querySelector("[data-site-menu], .header-actions");
   if (!(header instanceof HTMLElement) || !(menu instanceof HTMLElement) || document.body.classList.contains("site-menu-ready")) return;

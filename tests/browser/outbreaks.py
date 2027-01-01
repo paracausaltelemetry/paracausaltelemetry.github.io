@@ -99,6 +99,8 @@ def check_addresses(browser: Browser) -> None:
     """Each exhibit has an address, Back works, and the page lands in the right place."""
     for exhibit in ("cascade", "sql-slammer", "notpetya"):
         page = open_page(browser, f"/outbreaks/#{exhibit}", size={"width": 1440, "height": 900})
+        # The page glides to the exhibit. A click in its last few frames makes Chromium glide on, and nobody is that quick.
+        page.evaluate("new Promise((done) => { let last = -1, still = 0; const look = setInterval(() => { still = scrollY === last ? still + 1 : 0; last = scrollY; if (still > 5) { clearInterval(look); done(); } }, 50); })")
         page.get_by_role("button", name=PATHS[exhibit][0]).click()
         page.wait_for_timeout(1200)
         screen = page.locator("#ob-screen").bounding_box()

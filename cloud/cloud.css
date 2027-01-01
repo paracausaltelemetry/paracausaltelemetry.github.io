@@ -1,0 +1,329 @@
+/* The cloud (/cloud/): one framed desk, five views. Blue (red in light mode) is what is being
+   looked at. Solid is yours, or is written down, hatching is found nowhere, and red is a stranger
+   or a thief who gets in, and nothing else. */
+.cloud-main { width: var(--content-width); margin: 0 auto; padding: 1.5rem 0 4rem; --cloud-soft: color-mix(in srgb, var(--text) 7%, transparent); --cloud-mid: color-mix(in srgb, var(--text) 24%, transparent); --cloud-red: color-mix(in srgb, var(--danger) 17%, transparent); --cloud-fill: color-mix(in srgb, var(--danger) 87%, #000); --cloud-on-red: #fff; --cloud-look: var(--accent-blue); --cloud-on-look: var(--accent-blue-ink); --cloud-hatch: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text) 30%, transparent) 0 1.5px, transparent 1.5px 6px); }
+.cloud-main .learn-breadcrumbs { margin-bottom: 0.9rem; }
+.cloud-main :where(p, ul, ol, dl, dd, h2, h3, h4, table) { margin: 0; padding: 0; }
+.cloud-main :where(ul, ol) { list-style: none; }
+.cloud-main button { font: inherit; cursor: pointer; }
+.cloud-main :is(button, a, textarea, summary):focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.cloud-main [hidden] { display: none !important; }
+.cloud { border: 1px solid var(--line-strong); background: var(--bg); scroll-margin-top: calc(var(--header-offset, var(--header-height)) + 0.8rem); }
+.cloud h3 { font-size: 1.08rem; }
+.cloud code { font: 500 0.95rem/1.45 var(--font-mono); font-variant-ligatures: none; overflow-wrap: anywhere; }
+
+.cloud-intro { padding: 1.1rem 1.4rem 1rem; }
+.cloud-intro h1 { margin: 0; font-size: clamp(2.1rem, 1.5rem + 2vw, 2.9rem); line-height: 1.05; }
+.cloud-intro p { max-width: 68ch; margin-top: 0.5rem; color: var(--muted); line-height: 1.5; text-wrap: pretty; }
+.cloud-tabs { display: flex; border-block: 1px solid var(--line-strong); }
+.cloud-tabs a { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-height: 46px; padding: 0 0.6rem; border-right: 1px solid var(--line-strong); color: var(--muted); font-weight: 500; text-align: center; text-decoration: none; }
+.cloud-tabs a:last-child { border-right: 0; }
+.cloud-tabs a:hover { color: var(--text); }
+.cloud-tabs a[aria-current] { background: var(--surface); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent-blue); }
+.cloud-tabs a:focus-visible { outline-offset: -3px; }
+.cloud-note { padding: 0.8rem 1.4rem; color: var(--muted); line-height: 1.5; }
+.cloud-title { font-size: 1.45rem !important; line-height: 1.2; text-wrap: balance; }
+.cloud-title:focus { outline: none; }
+.cloud-point { padding: 0.8rem 0.95rem 0.85rem; background: var(--cloud-soft); color: var(--muted); line-height: 1.5; text-wrap: pretty; }
+
+/* ---------- choosing ---------- */
+.cloud-pick h3 { margin-bottom: 0.4rem; color: var(--muted); font: 400 0.95rem/1.3 var(--font-body); }
+.cloud-pick > div { display: flex; flex-wrap: wrap; gap: 3px; }
+.cloud-choices { padding: 1.1rem 1.4rem 0; }
+.cloud-choices { display: flex; flex-wrap: wrap; gap: 0.9rem 1.6rem; }
+.cloud-pick button { min-height: 44px; padding: 0.3rem 0.78rem; border: 0; background: var(--cloud-soft); color: var(--text); line-height: 1.25; text-align: left; }
+.cloud-pick button:hover { background: var(--cloud-mid); }
+.cloud-pick button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.cloud-pick small { display: block; color: var(--muted); font-size: 0.86rem; }
+.cloud-pick button[aria-pressed="true"] small { color: inherit; opacity: 0.8; }
+
+.cloud-main .cloud-switch { position: relative; padding-left: 2.35rem; }
+.cloud-switch::before { position: absolute; top: 50%; left: 0.8rem; width: 0.95rem; height: 0.95rem; margin-top: -0.475rem; box-shadow: inset 0 0 0 1.5px currentColor; content: ""; }
+.cloud-switch[aria-pressed="true"]::before { background: linear-gradient(currentColor, currentColor) center / 0.5rem 0.5rem no-repeat; }
+
+
+/* ---------- a drawing and its words ---------- */
+.cloud-ask { max-width: 80ch; padding: 1.1rem 1.4rem 0; line-height: 1.5; text-wrap: pretty; }
+.cloud-two { display: grid; gap: 1.5rem; padding: 1.2rem 1.4rem 1.6rem; }
+.cloud-two > * { min-width: 0; }
+.cloud-told > :is(p, h3, h4, dl, div):not(:first-child) { margin-top: 0.7rem; }
+.cloud-told p { line-height: 1.55; text-wrap: pretty; }
+.cloud-told div > p { margin-top: 0.5rem; }
+.cloud-told p > b { font-weight: 600; }
+.cloud-told h4 { font: 600 1.05rem/1.35 var(--font-display); }
+.cloud-told > .cloud-point:not(:first-child) { margin-top: 1.1rem; }
+.cloud-point h4 { color: var(--text); }
+.cloud-point h4 + p { margin-top: 0.3rem; }
+.cloud-told > p > a { display: inline-flex; align-items: center; min-height: 28px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.18em; }
+.cloud-told > p > a:hover { text-decoration-color: currentColor; }
+.cloud-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-top: 0.9rem; color: var(--muted); font-size: 0.95rem; }
+.cloud-key li { display: flex; align-items: center; gap: 0.5rem; }
+.cloud-key li::before { flex: none; width: 1.7rem; height: 0.95rem; background: var(--text); content: ""; }
+.cloud-key .is-lost::before { background: var(--cloud-hatch); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+/* ---------- whose job ---------- */
+.cloud-heads, .cloud-layer { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 3.2rem); gap: 0 4px; }
+.cloud-heads { align-items: end; padding-bottom: 0.5rem; }
+.cloud-heads > div:first-child { grid-column: 2; }
+.cloud-heads h3 { font: 500 0.78rem/1.2 var(--font-body); text-align: center; }
+.cloud-heads p { display: none; color: var(--muted); font-size: 0.9rem; line-height: 1.3; text-align: center; }
+.cloud-layer { position: relative; width: 100%; min-height: 54px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--text); text-align: left; }
+.cloud-what { display: grid; align-content: center; padding: 0.3rem 0.6rem 0.3rem 0; line-height: 1.25; }
+.cloud-what b { font: 600 1.02rem/1.25 var(--font-display); }
+.cloud-what small { color: var(--muted); font-size: 0.9rem; }
+.cloud-layer i { display: grid; place-items: center; font-style: normal; font-size: 0.86rem; transition: background 0.2s ease; }
+.cloud-layer i span { opacity: 0; }
+.cloud-layer .is-yours { background: var(--text); color: var(--bg); }
+.cloud-layer .is-theirs { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); }
+.cloud-layer:hover .cloud-what b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.cloud-layer[aria-pressed="true"] i span { opacity: 1; }
+.cloud-layer[aria-pressed="true"] .is-yours { background: var(--cloud-look); color: var(--cloud-on-look); }
+.cloud-layer[aria-pressed="true"] .is-theirs { box-shadow: inset 0 0 0 2px var(--cloud-look); }
+.cloud-layer[aria-pressed="true"] .cloud-what small { color: var(--text); }
+.cloud-layer[aria-pressed="true"] .cloud-what { box-shadow: inset 3px 0 0 var(--cloud-look); padding-left: 0.7rem; }
+.cloud-verdict { color: var(--muted); font-size: 1.05rem; }
+.cloud-who { display: grid; gap: 4px; }
+.cloud-who > div { padding: 0.65rem 0.9rem 0.75rem; box-shadow: inset 0 0 0 1px var(--line-strong); line-height: 1.5; }
+.cloud-who .is-yours { background: var(--cloud-soft); box-shadow: inset 4px 0 0 var(--text); }
+.cloud-who dt { display: flex; flex-wrap: wrap; gap: 0 0.7rem; }
+.cloud-who dt b { font-weight: 600; }
+.cloud-who dt span { color: var(--muted); }
+.cloud-who dd { margin-top: 0.15rem; text-wrap: pretty; }
+
+/* ---------- who may do what: a request goes along the wire, and ends where the block is ---------- */
+.cloud-path { display: grid; gap: 4px; padding: 1.3rem 1.4rem 0; }
+.cloud-gate, .cloud-answer { position: relative; display: grid; align-content: start; gap: 0.35rem; padding: 0.75rem 0.7rem 0.8rem 3.3rem; }
+.cloud-gate { background: var(--cloud-soft); }
+.cloud-wire { position: absolute; inset: 0 auto -4px 0; width: 2.6rem; }
+.cloud-wire::before, .cloud-wire::after { position: absolute; left: 50%; content: ""; }
+.cloud-wire::before { inset-block: 0; width: 2px; margin-left: -1px; background: var(--line-strong); }
+.is-past > .cloud-wire::before { width: 6px; margin-left: -3px; background: var(--text); }
+.is-stop > .cloud-wire::before { bottom: auto; width: 6px; height: 1.5rem; margin-left: -3px; background: var(--text); }
+.is-stop > .cloud-wire::after { top: 1.5rem; width: 2rem; height: 0.65rem; margin-left: -1rem; background: var(--cloud-look); }
+.cloud-gate .cloud-name { display: grid; min-height: 30px; padding: 0; border: 0; background: none; color: var(--text); line-height: 1.25; text-align: left; }
+.cloud-name b { font: 600 1.05rem/1.25 var(--font-display); text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.cloud-name:hover b, .cloud-name[aria-pressed="true"] b { text-decoration-color: currentColor; }
+.cloud-name small { color: var(--muted); font-size: 0.9rem; }
+.cloud-says { width: fit-content; padding: 0.1rem 0.55rem 0.15rem; box-shadow: inset 0 0 0 1px var(--line-strong); font-weight: 500; }
+.is-quiet > .cloud-says { padding-left: 0; box-shadow: none; color: var(--muted); font-weight: 400; }
+.is-it > .cloud-says { background: var(--cloud-look); box-shadow: none; color: var(--cloud-on-look); }
+.cloud-main .cloud-gate .cloud-switch { width: fit-content; min-height: 40px; padding: 0.3rem 0.7rem 0.3rem 2.1rem; border: 0; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); line-height: 1.2; text-align: left; }
+.cloud-gate .cloud-switch::before { left: 0.65rem; }
+.cloud-gate .cloud-switch:hover { box-shadow: inset 0 0 0 1px var(--text); }
+.cloud-main .cloud-gate .cloud-switch[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.cloud-answer { align-content: center; min-height: 3.4rem; }
+.cloud-answer b { width: fit-content; padding: 0.35rem 0.9rem 0.4rem; box-shadow: inset 0 0 0 1px var(--line-strong); font: 600 1.15rem/1.2 var(--font-display); }
+.cloud-answer .cloud-wire { bottom: 50%; }
+.cloud-answer.is-past b { background: var(--text); color: var(--bg); }
+.cloud-paper h3 { margin-bottom: 0.4rem; color: var(--muted); font: 400 0.95rem/1.3 var(--font-body); }
+.cloud-paper > p { color: var(--muted); line-height: 1.5; text-wrap: pretty; }
+.cloud-paper pre { margin: 0 0 3px; padding: 0.55rem 0.8rem 0.6rem; background: var(--cloud-soft); white-space: pre-wrap; }
+.cloud-paper pre.is-here { box-shadow: inset 4px 0 0 var(--cloud-look); }
+.cloud-main .cloud-paper code { font-size: 0.9rem; }
+.cloud-read { padding: 1.3rem 0 0; border-top: 1px solid var(--line-strong); scroll-margin-top: calc(var(--header-offset, var(--header-height)) + 0.8rem); }
+.cloud-read > :not(.cloud-two) { padding-inline: 1.4rem; }
+.cloud-read > .cloud-pick { margin-top: 0.9rem; }
+.cloud-under { margin-top: 0.3rem; color: var(--muted); line-height: 1.5; }
+.cloud-main textarea { display: block; width: 100%; padding: 0.7rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 0; background: var(--bg-deep); color: var(--text); font: 500 0.9rem/1.45 var(--font-mono); font-variant-ligatures: none; resize: vertical; }
+.cloud-plain > .cloud-under { margin: 0 0 0.6rem; }
+.cloud-plain > ol { display: grid; gap: 4px; }
+.cloud-plain > ol > li { padding: 0.7rem 0.95rem 0.85rem; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.cloud-plain h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8rem; font: 600 1.15rem/1.3 var(--font-display); }
+.cloud-plain h4 small { color: var(--muted); font: 400 0.92rem/1.3 var(--font-body); overflow-wrap: anywhere; }
+.cloud-plain dl { display: grid; gap: 0.25rem; margin-top: 0.3rem; line-height: 1.45; }
+.cloud-plain dl > div { display: grid; grid-template-columns: 4.3rem minmax(0, 1fr); gap: 0 0.7rem; }
+.cloud-plain dt { color: var(--muted); }
+.cloud-plain dd { overflow-wrap: anywhere; }
+.cloud-notes { display: grid; gap: 3px; margin-top: 0.6rem; }
+.cloud-notes li { padding: 0.45rem 0.75rem 0.5rem; background: var(--cloud-soft); line-height: 1.45; text-wrap: pretty; }
+.cloud-notes li.is-wide { box-shadow: inset 4px 0 0 var(--text); font-weight: 500; }
+
+/* ---------- left open: each try comes down its own lane, through the guards, to what is at the bottom ---------- */
+.cloud-lanes { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(var(--n), minmax(0, 1fr)); align-content: start; }
+.cloud-main .cloud-try { grid-row: 1; grid-column: var(--l); align-self: end; min-height: 62px; padding: 0.35rem 0.15rem 0.45rem; border: 0; background: none; color: var(--text); font-size: 0.84rem; line-height: 1.2; text-align: center; }
+.cloud-try:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.cloud-main .cloud-try[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--text); font-weight: 600; }
+.cloud-main .cloud-guard { grid-row: var(--r); grid-column: 1; display: grid; align-content: center; min-height: 66px; margin: 2px 0; padding: 0.35rem 0.5rem 0.4rem 2.2rem; border: 0; background: var(--cloud-soft); color: var(--text); font-weight: 500; line-height: 1.22; text-align: left; }
+.cloud-guard small { color: var(--muted); font-size: 0.88rem; font-weight: 400; }
+.cloud-guard b { font-weight: 500; }
+.cloud-main .cloud-guard.is-fixed { padding-left: 0.7rem; background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.cloud-guard.cloud-switch::before { left: 0.7rem; }
+button.cloud-guard:hover { background: var(--cloud-mid); }
+.cloud-main .cloud-guard[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.cloud-guard[aria-pressed="true"] small { color: inherit; opacity: 0.8; }
+.cloud-cell { --tone: var(--cloud-fill); position: relative; grid-row: var(--r); grid-column: var(--l); }
+.cloud-cell.is-good { --tone: var(--text); }
+.cloud-cell::before, .cloud-cell::after { position: absolute; content: ""; }
+.cloud-cell::before { inset-block: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--line-strong); }
+.cloud-cell.is-through::before { width: 12px; margin-left: -6px; background: var(--tone); }
+.cloud-cell.is-stop::before { bottom: 50%; width: 12px; margin-left: -6px; background: var(--tone); }
+.cloud-cell:is(.is-shut, .is-open)::after { top: 50%; right: 12%; left: 12%; height: 12px; margin-top: -6px; }
+.cloud-cell.is-shut::after { background: var(--text); }
+/* A guard that is off: the two halves of its bar stand open beside the lane. */
+.cloud-cell:is(.is-open, .is-pass)::after { top: 50%; right: 12%; left: 12%; height: 12px; margin-top: -6px; background: linear-gradient(90deg, var(--line-strong) calc(50% - 11px), transparent 0 calc(50% + 11px), var(--line-strong) 0); }
+.cloud-cell.is-pass::after { background: linear-gradient(90deg, var(--text) calc(50% - 11px), transparent 0 calc(50% + 11px), var(--text) 0); }
+.cloud-goal { grid-row: var(--r); grid-column: 1; align-self: center; padding: 0.6rem 0.7rem 0.6rem 0; line-height: 1.25; text-align: right; }
+.cloud-goal b { display: block; font: 600 1.05rem/1.25 var(--font-display); text-wrap: balance; }
+.cloud-end { grid-row: var(--r); grid-column: var(--l); display: grid; place-items: center; min-height: 46px; margin: 0 2px; padding: 0.2rem; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--muted); font-size: 0.84rem; font-weight: 500; line-height: 1.15; text-align: center; }
+.cloud-end.is-in { background: var(--text); box-shadow: none; color: var(--bg); }
+.cloud-end.is-in.is-bad { background: var(--cloud-fill); color: var(--cloud-on-red); }
+.cloud-written > div { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 0 0.9rem; padding: 0.4rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.cloud-written dt { color: var(--muted); }
+.cloud-written > .is-code { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+.cloud-main .cloud-written code { font-size: 0.86rem; }
+
+/* ---------- a stolen key ---------- */
+.cloud-verdict-line { max-width: 78ch; padding: 1.2rem 1.4rem 0; }
+.cloud-verdict-line p { margin-top: 0.4rem; line-height: 1.55; text-wrap: pretty; }
+.cloud-map { position: relative; display: grid; gap: 14px; padding: 1.1rem 1.4rem 1.6rem; }
+.cloud-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--cloud-fill); stroke-width: 2; pointer-events: none; }
+.cloud-map svg .is-step { stroke-width: 5; }
+.cloud-card { padding: 0.75rem 0.95rem 0.85rem; background: var(--cloud-fill); color: var(--cloud-on-red); line-height: 1.35; }
+.cloud-card span { font-size: 0.95rem; }
+.cloud-card h3 { margin-top: 0.1rem; line-height: 1.25; }
+.cloud-next:empty { display: none; }
+.cloud-things { display: grid; gap: 4px; }
+.cloud-things li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 0.8rem; min-height: 54px; padding: 0.35rem 0.85rem 0.4rem; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--muted); line-height: 1.25; }
+.cloud-things b { color: var(--text); font: 600 1.02rem/1.25 var(--font-display); }
+.cloud-things span { grid-row: 2; font-size: 0.95rem; }
+.cloud-things small { grid-row: 1 / span 2; grid-column: 2; font-size: 0.9rem; }
+.cloud-things li.is-in { background: var(--cloud-red); box-shadow: inset 0 0 0 2px var(--cloud-fill); color: var(--text); }
+.cloud-ends { padding-top: 1.3rem; border-top: 1px solid var(--line-strong); }
+.cloud-ends > :not(.cloud-two) { padding-inline: 1.4rem; }
+.cloud-ends > .cloud-pick { margin-top: 0.7rem; }
+.cloud-pick button:disabled { opacity: 0.45; cursor: default; }
+.cloud-bars li { padding: 0.5rem 0; }
+.cloud-bars li > p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; line-height: 1.35; }
+.cloud-bars b { font-weight: 500; }
+.cloud-bars li span { color: var(--muted); }
+.cloud-bars li > i { display: block; height: 18px; margin-top: 0.3rem; background: linear-gradient(90deg, var(--line-strong) 1px, transparent 0) 0 0 / 25% 100%, var(--cloud-soft); }
+.cloud-bars em { display: block; width: calc(var(--long) * 100%); height: 100%; background: var(--cloud-fill); transition: width 0.35s ease; }
+.cloud-bars em.is-endless { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+.cloud-bars .is-over b { color: var(--muted); text-decoration: line-through; }
+.cloud-marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); color: var(--muted); font-size: 0.88rem; }
+.cloud-marks span:last-child { grid-row: 1; grid-column: 4; justify-self: end; }
+.cloud-marks span:nth-child(4) { grid-row: 1; grid-column: 4; }
+
+/* ---------- what is written down ---------- */
+.cloud-tops, .cloud-hour button { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 4.6rem); gap: 0 4px; }
+.cloud-tops { align-items: end; padding: 0 0 0.4rem; color: var(--muted); font-size: 0.82rem; line-height: 1.2; }
+.cloud-tops span:not(:first-child) { text-align: center; }
+.cloud-hour ol { display: grid; gap: 4px; }
+.cloud-hour button { width: 100%; min-height: 48px; padding: 0; border: 0; background: var(--cloud-soft); color: var(--text); text-align: left; }
+.cloud-hour button:hover { background: var(--cloud-mid); }
+.cloud-hour button[aria-pressed="true"] { outline: 2px solid var(--cloud-look); outline-offset: 0; }
+.cloud-hour .cloud-what { display: block; align-self: center; padding: 0.35rem 0.6rem 0.4rem 0.7rem; }
+.cloud-hour .cloud-what b { font: 500 1rem/1.3 var(--font-body); }
+.cloud-hour time { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.cloud-hour i { align-self: stretch; margin: 4px 0; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.cloud-hour i:last-child { margin-right: 4px; }
+.cloud-hour i.is-there { background: var(--text); box-shadow: none; }
+.cloud-hour button.is-lost { background: var(--cloud-hatch); }
+.cloud-hour button.is-lost .cloud-what b { padding: 0 0.15rem; background: var(--bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cloud-hour button.is-lost time { padding: 0 0.15rem; background: var(--bg); }
+.cloud-hour button.is-lost i { background: var(--bg); }
+.cloud-where { color: var(--text); font-weight: 500; }
+
+/* ---------- under the desk ---------- */
+.cloud-below { margin-top: 2.6rem; color: var(--muted); line-height: 1.6; }
+.cloud-below h2 { margin-bottom: 0.5rem; color: var(--text); font-size: 1.3rem; }
+.cloud-below p { max-width: 78ch; }
+.cloud-below code { font: 500 0.92em/1.4 var(--font-mono); overflow-wrap: anywhere; }
+.cloud-table { display: block; width: 100%; margin-top: 1.1rem; border-top: 1px solid var(--line); line-height: 1.45; }
+.cloud-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cloud-table tbody { display: block; }
+.cloud-table tr { display: grid; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.cloud-table :is(th, td) { padding: 0; text-align: left; }
+.cloud-table tbody th { color: var(--text); font: 600 1rem/1.4 var(--font-display); }
+.cloud-sources { margin-top: 0.8rem; }
+.cloud-sources summary { width: fit-content; min-height: 28px; line-height: 28px; cursor: pointer; }
+.cloud-sources ul { columns: 20rem; column-gap: 2.4rem; }
+:is(.cloud-sources, .cloud-table) a { display: inline-flex; align-items: center; min-height: 28px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.18em; }
+:is(.cloud-sources, .cloud-table) a:hover { text-decoration-color: currentColor; }
+
+.cloud-below h2 + p { margin-top: 0.2rem; }
+.cloud-below > p a { display: inline-block; min-width: 28px; padding-block: 3px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.18em; }
+
+/* ---------- small ---------- */
+@media (max-width: 619px) {
+  .cloud-intro, .cloud-choices, .cloud-ask, .cloud-two, .cloud-path, .cloud-read > :not(.cloud-two), .cloud-verdict-line, .cloud-map, .cloud-ends > :not(.cloud-two) { padding-inline: 1rem; }
+  .cloud-tabs { display: grid; grid-template-columns: 1fr 1.15fr 0.8fr 1.05fr 1.35fr; }
+  .cloud-tabs a { padding: 0.4rem 0.1rem; font-size: 0.9rem; line-height: 1.2; }
+  /* What goes wrong is said again once a layer is picked, so the rows stay short. */
+  .cloud-layer .cloud-what small { display: none; }
+  .cloud-layer .cloud-what { padding-right: 0; }
+  /* A guard is a strip across all the lanes, and its bars are right under it. */
+  .cloud-lanes { grid-template-rows: auto repeat(var(--g), auto 36px); grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .cloud-main .cloud-try { grid-column: calc(var(--l) - 1); }
+  .cloud-main .cloud-guard { z-index: 1; grid-row: calc(var(--r) * 2 - 2); grid-column: 1 / -1; min-height: 50px; margin: 0; background: color-mix(in srgb, var(--text) 7%, var(--bg)); }
+  .cloud-main .cloud-guard.is-fixed { background: var(--bg); }
+  .cloud-cell { grid-row: calc(var(--r) * 2 - 2) / span 2; grid-column: calc(var(--l) - 1); }
+  .cloud-cell:is(.is-shut, .is-open, .is-pass)::after { top: auto; bottom: 12px; margin: 0; }
+  .cloud-cell.is-stop::before { bottom: 18px; }
+  .cloud-end { grid-row: calc(var(--r) * 2 - 2); grid-column: calc(var(--l) - 1); }
+  .cloud-goal { grid-row: calc(var(--r) * 2 - 1); grid-column: 1 / -1; padding: 0.5rem 0 0; text-align: center; }
+  .cloud-tops, .cloud-hour button { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 4px; }
+  .cloud-tops span:first-child { display: none; }
+  .cloud-hour .cloud-what { grid-column: 1 / -1; padding-bottom: 0; }
+  .cloud-hour i { height: 18px; margin: 4px 0; }
+  .cloud-hour i:nth-of-type(1) { margin-left: 4px; }
+  .cloud-tops { font-size: 0.9rem; }
+  .cloud-marks span:last-child { display: none; }
+  .cloud-pick button { flex: 1 1 auto; max-width: 100%; }
+  .cloud-table.is-names td { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .cloud-table.is-names td::before { color: var(--text); content: "Amazon"; }
+  .cloud-table.is-names td:nth-child(3)::before { content: "Microsoft"; }
+  .cloud-table.is-names td:nth-child(4)::before { content: "Google"; }
+}
+@media (max-width: 359px) {
+  .cloud-tabs a { font-size: 0.78rem; }
+  .cloud-heads, .cloud-layer { grid-template-columns: minmax(0, 1fr) repeat(4, 2.5rem); gap: 0 3px; }
+  .cloud-heads h3 { margin-inline: -2px; font-size: 0.66rem; letter-spacing: -0.02em; }
+  .cloud-layer i { font-size: 0.72rem; }
+  .cloud-layer .cloud-what b { font-size: 0.82rem; }
+  .cloud-main .cloud-try, .cloud-end { font-size: 0.74rem; }
+  .cloud-written > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- with room ---------- */
+@media (min-width: 620px) {
+  .cloud-table { display: table; border-collapse: collapse; }
+  .cloud-table thead { position: static; display: table-header-group; width: auto; height: auto; clip-path: none; }
+  .cloud-table tbody { display: table-row-group; }
+  .cloud-table tr { display: table-row; }
+  .cloud-table :is(th, td) { padding: 0.6rem 1.4rem 0.6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cloud-table tbody th { width: 26%; }
+  .cloud-table.is-names :is(th, td) { width: 25%; }
+  .cloud-table.is-four tbody :is(th, td:last-child) { width: 18%; }
+  .cloud-table.is-four td:nth-child(2) { width: 9.5rem; }
+  .cloud-table thead th { color: var(--muted); font-weight: 400; }
+  .cloud-heads, .cloud-layer { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); }
+  .cloud-heads h3 { font: 600 1.02rem/1.25 var(--font-display); }
+  .cloud-heads p { display: block; margin-top: 0.15rem; }
+  .cloud-heads > div { padding-inline: 0.2rem; }
+  .cloud-layer i { font-size: 0.98rem; }
+  .cloud-main .cloud-try, .cloud-end { font-size: 0.98rem; }
+  .cloud-tops { font-size: 0.95rem; }
+  .cloud-things { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .cloud-path { grid-template-columns: repeat(4, minmax(0, 1fr)) 8.6rem; gap: 0 4px; }
+  .cloud-gate, .cloud-answer { padding: 3.6rem 0.85rem 0.95rem; }
+  .cloud-wire { inset: 0 -4px auto 0; width: auto; height: 2.9rem; }
+  .cloud-wire::before { inset: 50% 0 auto; width: auto; height: 2px; margin: -1px 0 0; }
+  .is-past > .cloud-wire::before { width: auto; height: 6px; margin: -3px 0 0; }
+  .is-stop > .cloud-wire::before { right: auto; bottom: auto; width: 1.6rem; height: 6px; margin: -3px 0 0; }
+  .is-stop > .cloud-wire::after { top: 50%; left: 1.6rem; width: 0.65rem; height: 2rem; margin: -1rem 0 0; }
+  .cloud-answer { align-content: start; padding: 0.35rem 0 0 1.9rem; }
+  .cloud-answer .cloud-wire { inset: 0 auto auto 0; width: 1.9rem; }
+  .cloud-answer b { width: auto; text-align: center; }
+  .cloud-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 52px; }
+  .cloud-map.is-short { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 110px; }
+  .cloud-from, .cloud-next { align-self: center; display: grid; gap: 12px; }
+  .cloud-map .cloud-things { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1000px) {
+  .cloud-two { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.4rem; }
+  .cloud-two.is-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .cloud-main * { transition: none !important; } }

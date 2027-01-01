@@ -1,7 +1,7 @@
 // Certificates (/certificates/): makes real keys and real certificates, in the
 // browser, each time the page opens. So no private key is kept anywhere, a check can
 // really pass or fail, and the dates are always about today. No page and no network.
-import { bits, flags, int, join, marked, nothing, octets, oid, plain, seq, set, time, utf8, yes } from "./der.js?v=ct8";
+import { bits, flags, int, join, marked, nothing, octets, oid, plain, seq, set, time, utf8, yes } from "./der.js?v=ct9";
 
 const subtle = () => { if (!globalThis.crypto?.subtle) throw new Error("no crypto"); return globalThis.crypto.subtle; };
 export const DAY = 864e5; // A site signs with P-256 and SHA-256. A CA uses the next size up, as its keys have to last for years.
