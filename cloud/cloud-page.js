@@ -1,8 +1,8 @@
 // The live figure on /cloud/: what a policy allowed when it was written, and what it allows now.
 // The counting is in drift.js and the places of the squares in field.js. This only draws.
-import { asLines, copyAfter, covered, growth, readPolicy, since, unpack } from "./drift.js?v=cl6";
-import { blocksOf, layOut, placeOf, squareAt } from "./field.js?v=cl6";
-import { initCommandPalette } from "../js/command-palette.js?v=search27";
+import { asLines, copyAfter, covered, growth, readPolicy, since, unpack } from "./drift.js?v=cl7";
+import { blocksOf, layOut, placeOf, squareAt } from "./field.js?v=cl7";
+import { initCommandPalette } from "../js/command-palette.js?v=search28";
 import { initSiteHeader } from "../js/site-header.js?v=276fa973-header2";
 import { initTheme } from "../js/theme.js?v=276fa973";
 

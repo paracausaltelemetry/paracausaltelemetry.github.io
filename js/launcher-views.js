@@ -2,7 +2,7 @@
 // behind it: still at first, it moves for a few seconds when it comes into view
 // and for as long as its tile is pointed at. None of it is live data. With
 // reduced motion set, every window stays still.
-import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob21";
+import { PALETTE, GREY, LIME, WHITE, YELLOW, glyph } from "/outbreaks/pixels.js?v=ob22";
 import { TOWN } from "./launcher-town.js?v=1";
 
 const TAU = Math.PI * 2;
@@ -164,22 +164,18 @@ const packets = (pen, w, h, t, ink) => {
   pen.globalAlpha = 0.45; pen.fillStyle = ink.text; pen.fillRect(left, foot + 4, step * cols, 1.5); pen.globalAlpha = 1;
 };
 
-// Certificates: each card carries its own key, and the key that signed it. The links
-// are checked from the web site back up to the root.
-const keyOf = (seed) => { const random = seeded(seed); return Array.from({ length: 6 }, () => { const half = Array.from({ length: 3 }, () => random() < 0.5); return [...half, ...half.toReversed()]; }); };
-const CHAIN = [keyOf(4), keyOf(19), keyOf(33)];
+// Certificates: a line for each cancelled one, from the day it was issued to the day it runs out,
+// and what is left of it in colour where it still gets in. A shorter limit takes the colour away.
+const LIVES = ((random) => Array.from({ length: 26 }, () => { const life = [398, 398, 398, 200, 200, 90][Math.floor(random() * 6)]; return { from: -Math.round(life * (0.04 + random() * 0.88)), life, known: random() < 0.15 }; }).toSorted((a, b) => a.from + a.life - b.from - b.life))(seeded(11));
+const LIMITS = [398, 200, 100, 47, 398], FIRST = Math.min(...LIVES.map((one) => one.from)), LAST = Math.max(...LIVES.map((one) => one.from + one.life));
 const certificates = (pen, w, h, t, ink) => {
-  // Side by side where there is room. In a narrow window they stand in a pile, and swap sides so the links stay straight.
-  const pile = w < 170, unit = Math.max(2, Math.floor(pile ? Math.min((w - 16) / 15, (h - 16) / 30) : Math.min((w - 32) / 56, (h - 40) / 10))), key = unit * 6, pad = unit * (pile ? 1 : 2), gap = unit * (pile ? 3 : 5); const pair = key * 2 + pad * 3, high = key + pad * 2, sizes = pile ? [pair, pair, pair] : [high, pair, pair];
-  const left = Math.round((w - (pile ? pair : high + pair * 2 + gap * 2)) / 2), top = Math.round((h - (pile ? high * 3 + gap * 2 : high)) / 2); const card = (i) => (pile ? [left, top + i * (high + gap)] : [left + (i ? high + gap + (i - 1) * (pair + gap) : 0), top]); const far = pair - pad - key;
-  const own = (i) => { const [x, y] = card(i); return [x + (pile ? (i % 2 ? pad : far) : i ? far : pad), y + pad]; }, by = (i) => { const [x, y] = card(i); return [x + (pile && i % 2 ? far : pad), y + pad]; };
-  const at = (t % 5) / 0.9, done = (link) => clamp(at - (1 - link)); const small = unit - (unit > 3 ? 1 : 0); // the lower link first
-  const print = (rows, [x, y], lit) => { pen.fillStyle = lit ? ink.accent : ink.text; rows.forEach((row, r) => row.forEach((on, i) => { pen.globalAlpha = (on ? 1 : 0.1) * (lit ? 1 : 0.55); pen.fillRect(x + i * unit, y + r * unit, small, small); })); };
-  CHAIN.forEach((rows, i) => {
-    const [x, y] = card(i); pen.globalAlpha = 0.5; pen.strokeStyle = ink.text; pen.lineWidth = 1; pen.strokeRect(x + 0.5, y + 0.5, sizes[i] - 1, high - 1); if (i) print(CHAIN[i - 1], by(i), done(i - 1) > 0); print(rows, own(i), i < 2 && done(i) >= 1); if (i > 1) return;
-    const [x1, y1] = own(i), [x2, y2] = by(i + 1), half = key / 2; const from = pile ? [x2 + half, y2 - 1] : [x2 - 1, y2 + half], to = pile ? [x1 + half, y1 + key] : [x1 + key, y1 + half], k = done(i);
-    pen.globalAlpha = 0.4; pen.setLineDash([2, 3]); pen.beginPath(); pen.moveTo(...from); pen.lineTo(...to); pen.stroke(); pen.setLineDash([]); if (!k) return; pen.globalAlpha = 1; pen.strokeStyle = ink.accent; pen.lineWidth = 3; pen.beginPath(); pen.moveTo(...from); pen.lineTo(from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k); pen.stroke();
+  const rows = w < 170 ? LIVES.filter((_, i) => i % 2) : LIVES, step = Math.floor(clamp((h - 28) / rows.length, 3, 9)), thick = Math.max(2, step - Math.max(1.5, step * 0.34)), top = Math.round((h - step * rows.length) / 2);
+  const at = (t % 9) / 1.8, now = Math.floor(at), k = clamp((at - now) / 0.45), ease = k * k * (3 - 2 * k), was = LIMITS[now ? now - 1 : 4], limit = was + (LIMITS[now] - was) * ease, x = (day) => 16 + (w - 32) * (day - FIRST) / (LAST - FIRST), today = x(0);
+  rows.forEach(({ from, life, known }, i) => {
+    const y = top + step * i, end = x(from + Math.min(life, limit)); pen.fillStyle = ink.text; pen.globalAlpha = 0.3; pen.fillRect(x(from), y, Math.min(end, today) - x(from), thick);
+    if (end > today) { pen.globalAlpha = known ? 0.3 : 1; pen.fillStyle = known ? ink.text : ink.accent; pen.fillRect(today, y, end - today, thick); }
   });
+  pen.globalAlpha = 1; pen.fillStyle = ink.text; pen.fillRect(Math.round(today) - 1, top - 7, 2, step * rows.length + 12);
 };
 
 // Quantum: an arrow, the chance of each answer as a square, and what looking gave.
@@ -318,7 +314,7 @@ const arriving = (pen, w, h, t, ink) => {
   if (past < 1) { pen.globalAlpha = going; pen.fillStyle = ink.text; pen.fillRect(Math.round(run + long * past), first - 3, 1.5, rows + 6); } pen.globalAlpha = 1;
 };
 
-const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1.35], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [answers, 2.6], cloud: [spreading, 7], "web-pages": [arriving, 5.6] };
+const DRAWINGS = { heatmap: [heatmap(), 3.4], outbreaks: [outbreaks, 3.4], "internet-weather": [weather, 2], "space-desk": [globe, 0], watchfloor: [watchfloor, 0], observer: [observer, 2.2], bitboard: [bitboard, 0], packets: [packets, 2.4], certificates: [certificates, 1], quantum: [quantum, 2.1], linux: [linux, 2.4], windows: [windows, 1.4], "signing-in": [signin, 5], signals: [signals, 6.2], "vms-and-containers": [boxes, 7], "active-directory": [ladder, 2.4], dns: [answers, 2.6], cloud: [spreading, 7], "web-pages": [arriving, 5.6] };
 
 /* ---------- in the page itself ---------- */
 

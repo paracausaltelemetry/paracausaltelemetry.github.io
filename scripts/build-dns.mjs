@@ -22,7 +22,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com", PATH = "/dns/";
-const V = "dn7"; // the page's scripts name it too
+const V = "dn8"; // the page's scripts name it too
 
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const link = (href, words) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${words}</a>`;

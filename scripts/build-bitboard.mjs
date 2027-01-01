@@ -23,7 +23,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com", PATH = "/bitboard/";
-const V = "bb18"; // the page's scripts name it too
+const V = "bb19"; // the page's scripts name it too
 
 const read = (file) => readFileSync(resolve(ROOT, "bitboard", file)), json = (file) => JSON.parse(read(file));
 const now = json("counted.json"), { steps, peers, recorded } = json("evening.json");

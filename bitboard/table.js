@@ -1,7 +1,7 @@
 // Bitboard's figure: the routes that hold an address, what a cut anywhere in it would do, and how
 // to cut a network up. There is no page and no network here, so the builder, the page and the
 // tests share it. The sums underneath are in model.js.
-import { Misread, cardIn, cidr, commas, cover, equalParts, fitTeams, kindOf, maskOf, network, pieces, readAddress, write, write4, writeLong6 } from "./model.js?v=bb18";
+import { Misread, cardIn, cidr, commas, cover, equalParts, fitTeams, kindOf, maskOf, network, pieces, readAddress, write, write4, writeLong6 } from "./model.js?v=bb19";
 
 export const LIMIT = { 4: 24, 6: 48 }; // the longest prefix that most networks pass on
 const no = (words) => { throw new Misread(words); };

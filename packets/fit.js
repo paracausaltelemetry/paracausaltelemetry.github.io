@@ -1,5 +1,5 @@
 // Packets (/packets/): what the labels cost, and what is left for the message. No page.
-import { commas } from "./read.js?v=pk15";
+import { commas } from "./read.js?v=pk16";
 
 export class Unfit extends Error {}
 export const LEAST = 576, GREATEST = 9216;

@@ -1,6 +1,6 @@
 // Certificates (/certificates/): takes any certificate or request apart, field by
 // field, and says what each part is for. No page and no network, so the tests share it.
-import { Misread, body, flagsOf, hex, isOwn, number, oidOf, parse, pem, textOf, timeOf, unbase, want, whole } from "./der.js?v=ct14";
+import { Misread, body, flagsOf, hex, isOwn, number, oidOf, parse, textOf, timeOf, unbase, want, whole } from "./der.js?v=ct15";
 
 export const DAY = 864e5;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -13,7 +13,7 @@ const colons = (bytes) => hex(bytes, ":");
 const evenly = (n) => { const text = n.toString(16); return (text.length % 2 ? `0${text}` : text).replace(/..(?=.)/g, "$&:"); };
 
 /* ---------- the numbers that stand for things ---------- */
-const PARTS = { "2.5.4.3": "CN", "2.5.4.6": "C", "2.5.4.7": "L", "2.5.4.8": "ST", "2.5.4.10": "O", "2.5.4.11": "OU", "2.5.4.5": "serialNumber", "2.5.4.9": "street", "2.5.4.17": "postalCode", "2.5.4.15": "businessCategory", "2.5.4.97": "organizationIdentifier", "0.9.2342.19200300.100.1.25": "DC", "0.9.2342.19200300.100.1.1": "UID", "1.2.840.113549.1.9.1": "emailAddress" };
+const PARTS = { "2.5.4.3": "CN", "2.5.4.6": "C", "2.5.4.7": "L", "2.5.4.8": "ST", "2.5.4.10": "O", "2.5.4.11": "OU", "2.5.4.5": "serialNumber", "2.5.4.9": "street", "2.5.4.17": "postalCode", "2.5.4.15": "businessCategory", "2.5.4.97": "organizationIdentifier", "1.3.6.1.4.1.311.60.2.1.1": "jurisdictionL", "1.3.6.1.4.1.311.60.2.1.2": "jurisdictionST", "1.3.6.1.4.1.311.60.2.1.3": "jurisdictionC", "0.9.2342.19200300.100.1.25": "DC", "0.9.2342.19200300.100.1.1": "UID", "1.2.840.113549.1.9.1": "emailAddress" };
 const CURVES = { "1.2.840.10045.3.1.7": ["P-256", 256], "1.3.132.0.34": ["P-384", 384], "1.3.132.0.35": ["P-521", 521] };
 // Each way of signing: what it is called, the hash it uses, and the family of key.
 const SEALS = {
@@ -21,8 +21,8 @@ const SEALS = {
   "1.2.840.113549.1.1.11": ["RSA with SHA-256", "SHA-256", "rsa"], "1.2.840.113549.1.1.12": ["RSA with SHA-384", "SHA-384", "rsa"], "1.2.840.113549.1.1.13": ["RSA with SHA-512", "SHA-512", "rsa"], "1.2.840.113549.1.1.5": ["RSA with SHA-1", "SHA-1", "rsa"], "1.2.840.113549.1.1.4": ["RSA with MD5", "MD5", "rsa"], "1.2.840.113549.1.1.10": ["RSA-PSS", "", "pss"],
   "1.3.101.112": ["Ed25519", "", "ed"], "1.3.101.113": ["Ed448", "", ""]
 };
-const USES = { "1.3.6.1.5.5.7.3.1": "web sites and other servers", "1.3.6.1.5.5.7.3.2": "signing in as a client", "1.3.6.1.5.5.7.3.3": "signing programs", "1.3.6.1.5.5.7.3.4": "email", "1.3.6.1.5.5.7.3.8": "time stamps", "1.3.6.1.5.5.7.3.9": "answering whether a certificate is withdrawn", "1.3.6.1.4.1.311.20.2.2": "signing in with a smart card", "2.5.29.37.0": "anything at all" };
-const KEY_USES = ["signing", "proving something was signed", "wrapping other keys", "encrypting data", "agreeing a key", "signing certificates", "signing lists of withdrawn ones", "encrypting only", "decrypting only"];
+const USES = { "1.3.6.1.5.5.7.3.1": "web sites and other servers", "1.3.6.1.5.5.7.3.2": "signing in as a client", "1.3.6.1.5.5.7.3.3": "signing programs", "1.3.6.1.5.5.7.3.4": "email", "1.3.6.1.5.5.7.3.8": "time stamps", "1.3.6.1.5.5.7.3.9": "answering whether a certificate is cancelled", "1.3.6.1.4.1.311.20.2.2": "signing in with a smart card", "2.5.29.37.0": "anything at all" };
+const KEY_USES = ["signing", "proving something was signed", "wrapping other keys", "encrypting data", "agreeing a key", "signing certificates", "signing lists of cancelled ones", "encrypting only", "decrypting only"];
 const POLICIES = { "2.23.140.1.2.1": "only the domain was checked", "2.23.140.1.2.2": "the organisation was checked as well", "2.23.140.1.2.3": "a person was checked as well", "2.23.140.1.1": "extended checks on the organisation", "2.5.29.32.0": "any" };
 
 /* ---------- opening one ---------- */
@@ -61,7 +61,6 @@ export const open = (bytes) => {
   out.usage = usage ? flagsOf(ext("2.5.29.15").body, usage) : null; out.uses = uses ? uses.kids.map((one) => oidOf(ext("2.5.29.37").body, one)) : null; out.name = short(out.who) || out.names[0] || "(no name)"; out.issuer = out.by ? short(out.by) : null;
   out.selfmade = out.kind === "certificate" && hex(whole(bytes, out.byNode)) === hex(whole(bytes, out.whoNode)); out.days = out.to ? Math.round((out.to - out.from) / DAY) : 0; return out;
 };
-export const sameName = (child, parent) => hex(whole(child.bytes, child.byNode)) === hex(whole(parent.bytes, parent.whoNode));
 
 /* ---------- checking a signature ---------- */
 const HASH_IDS = { "1.3.14.3.2.26": "SHA-1", "2.16.840.1.101.3.4.2.1": "SHA-256", "2.16.840.1.101.3.4.2.2": "SHA-384", "2.16.840.1.101.3.4.2.3": "SHA-512" };
@@ -79,13 +78,6 @@ export const verify = async (bytes, { seal, signature }, key) => {
 };
 export const signedBy = (child, parent) => verify(child.says, { seal: { ...child.seal, bytes: child.bytes }, signature: child.signature }, parent.key);
 
-/* ---------- names ---------- */
-// A star stands for one whole part of a name, on the left, and nothing more (RFC 9525, 6.3).
-export const covers = (pattern, wanted) => {
-  const [a, b] = [pattern, wanted].map((one) => one.toLowerCase().replace(/\.$/, "")); if (a === b) return true; if (!a.startsWith("*.")) return false; const rest = a.slice(1);
-  return b.endsWith(rest) && b.length > rest.length && !b.slice(0, -rest.length).includes(".") && rest.slice(1).includes(".");
-};
-
 /* ---------- field by field ---------- */
 // The longest a public CA may give a site's certificate, by the day it was issued.
 export const LIMITS = [["2020-09-01", 398], ["2026-03-15", 200], ["2027-03-15", 100], ["2029-03-15", 47]];
@@ -97,12 +89,12 @@ const EXT = {
   "2.5.29.37": ["What it is good for", (b, node) => listed(node.kids.map((one) => USES[oidOf(b, one)] ?? oidOf(b, one))), "Called extended key usage. A certificate for email is no use to a web site. In a Windows domain, one that is good for signing in as a client can act as a password, so look closely at who can get one."],
   "2.5.29.14": ["This key's number", (b, node) => colons(body(b, node)), "A short name for the key inside, so that a certificate signed with it can point back here."],
   "2.5.29.35": ["The signer's key number", (b, node) => { const own = node.kids.find((one) => isOwn(one, 0)); return own ? colons(body(b, own)) : "Given another way"; }, "Which of the CA's keys signed this. It matches \"this key's number\" in the certificate above, and is a quick way to find it. The proof is the signature."],
-  "2.5.29.31": ["Where withdrawn ones are listed", (b, node) => listed(node.kids.flatMap((one) => one.kids.filter((kid) => isOwn(kid, 0)).flatMap((kid) => kid.kids.flatMap((full) => full.kids.map((name) => generalName(b, name)))))) || "Given another way", "The CA's list of serial numbers that it has taken back (a CRL). Browsers rarely fetch it themselves. They are sent a digest of all of them instead."],
-  "1.3.6.1.5.5.7.1.1": ["More about the signer", (b, node) => listed(node.kids.map((one) => `${{ "1.3.6.1.5.5.7.48.1": "ask", "1.3.6.1.5.5.7.48.2": "its certificate" }[oidOf(b, one.kids[0])] ?? "other"}: ${generalName(b, one.kids[1])}`)), "Where to fetch the certificate above this one, if a site forgets to send it. Older ones also say where to ask if this one is withdrawn (OCSP)."],
+  "2.5.29.31": ["Where cancelled ones are listed", (b, node) => listed(node.kids.flatMap((one) => one.kids.filter((kid) => isOwn(kid, 0)).flatMap((kid) => kid.kids.flatMap((full) => full.kids.map((name) => generalName(b, name)))))) || "Given another way", "The CA's list of the serial numbers that it has cancelled (a CRL). Browsers rarely fetch it themselves. Firefox is sent a digest of them all, and Chrome a short list of its own."],
+  "1.3.6.1.5.5.7.1.1": ["More about the signer", (b, node) => listed(node.kids.map((one) => `${{ "1.3.6.1.5.5.7.48.1": "ask", "1.3.6.1.5.5.7.48.2": "its certificate" }[oidOf(b, one.kids[0])] ?? "other"}: ${generalName(b, one.kids[1])}`)), "Where to fetch the certificate above this one, if a site forgets to send it. Older ones also say where to ask whether this one is cancelled (OCSP)."],
   "2.5.29.32": ["How the owner was checked", (b, node) => listed(node.kids.map((one) => { const id = oidOf(b, one.kids[0]); return POLICIES[id] ? POLICIES[id][0].toUpperCase() + POLICIES[id].slice(1) : id; })), "The CA's rules for giving this one out. For most sites it only checked who controls the domain, and says nothing about whether they are honest."],
   "1.3.6.1.4.1.11129.2.4.2": ["Promises from public logs", (b, node) => { const all = promisesOf(body(b, node)); return all ? `${all.length}, made on ${listed([...new Set(all.map((one) => day(one.when)))])}` : "Unreadable"; }, "Each log has promised to publish this certificate, so that nobody can make one in secret. Chrome wants two for a certificate of up to 180 days, and three for a longer one."],
   "1.3.6.1.4.1.11129.2.4.3": ["Draft", () => "Do not accept", "This is a draft for the logs, not a certificate for use. The mark makes every program refuse it."],
-  "1.3.6.1.5.5.7.1.24": ["What the server must do", (b, node) => (node.kids.some((one) => Number(number(b, one)) === 5) ? "Prove that it is not withdrawn" : "Support certain parts of TLS"), "Also called must-staple."],
+  "1.3.6.1.5.5.7.1.24": ["What the server must do", (b, node) => (node.kids.some((one) => Number(number(b, one)) === 5) ? "Prove that it is not cancelled" : "Support certain parts of TLS"), "Also called must-staple."],
   "2.5.29.30": ["Which names it may sign for", (b, node) => listed(node.kids.map((group) => `${group.tag ? "never" : "only"} ${listed(group.kids.map((one) => generalName(b, one.kids[0])))}`)), "A CA with this can only sign for these names, however badly it is run."],
   "1.3.6.1.4.1.311.20.2": ["Windows template", (b, node) => textOf(b, node), "Which template in Active Directory this was made from."],
   "1.3.6.1.4.1.311.21.7": ["Windows template", (b, node) => oidOf(b, node.kids[0]), "Which template in Active Directory this was made from, by number."],
@@ -118,7 +110,7 @@ export const describe = (c) => {
   const field = (id, name, node, value, about) => ({ id, name, from: node.from, end: node.end, value, about }); const { bytes } = c; const asks = c.kind === "request";
   const says = [
     c.versionNode ? field("version", "Version", c.versionNode, String(c.version), asks ? "Always 1 for a request." : "3 is the one that has room for the extensions, and every site's certificate needs those.") : null,
-    asks ? null : field("serial", "Serial number", c.serialNode, evenly(BigInt(`0x${c.serial || 0}`)), "The CA's own number for this one, and what goes on the list if it is withdrawn. At least 64 bits of it are random, so nobody can guess what the CA is about to sign."),
+    asks ? null : field("serial", "Serial number", c.serialNode, evenly(BigInt(`0x${c.serial || 0}`)), "The CA's own number for this one, and what goes on the list if it is cancelled. At least 64 bits of it are random, so nobody can guess what the CA is about to sign."),
     asks ? null : field("inner", "To be signed with", c.inner.node, c.inner.name, "The same is said again beside the signature, and the two must match. This copy is covered by the signature, so nobody can swap the method for a weaker one."),
     asks ? null : field("by", "Issuer", c.byNode, written(c.by) || "(empty)", c.selfmade ? "The same as the subject, so it vouches for itself. That is normal for a root, and proves nothing by itself." : "The CA that vouches for this. The next certificate up the chain must have exactly this name as its subject."),
     asks ? null : field("dates", "Good between", c.datesNode, `${day(c.from)} and ${day(c.to)}`, `${plural(c.days, "day")}, from ${clock(c.from)} to ${clock(c.to)}.`),
@@ -141,7 +133,7 @@ export const describe = (c) => {
 export const notices = (c, now = new Date()) => {
   const out = []; const say = (watch, text) => out.push({ watch, text }); if (c.kind === "request") { if (!c.names.length) say(true, "It lists no names. Most CAs take them from the order, but some will refuse it."); return out; }
   const left = Math.floor((c.to - now) / DAY), site = !c.ca && (!c.uses || c.uses.includes("1.3.6.1.5.5.7.3.1")); const most = limitOn(c.from);
-  if (now > c.to) say(true, `Out of date since ${day(c.to)}.`); else if (now < c.from) say(true, `Not good until ${day(c.from)}.`); else if (left < 30 && !c.ca) say(true, left ? `Only ${plural(left, "day")} left.` : "It runs out today.");
+  if (now > c.to) say(true, `Out of date since ${day(c.to)}.`); else if (now < c.from) say(true, `Not good until ${day(c.from)}.`); else if (left < Math.min(30, c.days / 3) && !c.ca) say(true, left ? `Only ${plural(left, "day")} left.` : "It runs out today.");
   if (c.exts.some((one) => one.id === "1.3.6.1.4.1.11129.2.4.3")) say(true, "This is a draft for the public logs. No program will accept it.");
   if (/SHA-1|MD5/.test(c.seal.name) && !c.selfmade) say(true, `Signed with ${c.seal.hash}, which browsers have refused for years.`);
   if (c.key.family === "rsa" && c.key.size < 2048) say(true, `The key is only ${commas(c.key.size)} bits. 2,048 is the least that a public CA may accept.`);
@@ -152,6 +144,14 @@ export const notices = (c, now = new Date()) => {
   if (site && !c.selfmade && !c.exts.some((one) => /^1\.3\.6\.1\.4\.1\.11129\.2\.4\.[23]$/.test(one.id))) say(false, "It holds no promise from a public log. That is normal for a company's own CA. From a public one, Chrome would refuse it."); return out;
 };
 
+// What would happen if it were cancelled this minute, which is the question this page is about.
+export const fate = (c, now) => {
+  const left = Math.floor((c.to - now) / DAY), says = describe(c).flatMap((part) => part.fields), value = (id) => says.find((one) => one.id === id)?.value ?? "";
+  const ask = /(?:^|, | and )ask: (\S+?)(?=,| and |$)/.exec(value("1.3.6.1.5.5.7.1.1"))?.[1], listAt = value("2.5.29.31");
+  if (now > c.to) return `It ran out on ${day(c.to)}, so anything that checks certificates refuses it now, whether or not anybody cancelled it.`;
+  return `If its key were copied today and it were cancelled within the hour, a program that does not look would still accept it for another ${plural(left, "day")}. ${ask && listAt ? `One that does look can ask at ${ask}, or fetch the list at ${listAt}.` : listAt ? `One that does look has to fetch the list at ${listAt}. There is nobody to ask.` : ask ? `One that does look can ask at ${ask}.` : "It gives no way to find out, so no program could look."}`;
+};
+
 /* ---------- what somebody pasted ---------- */
 export const unpaste = (text) => {
   const found = [...text.matchAll(/-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/g)]; if (/PRIVATE KEY-----/.test(text)) throw new Misread("There is a private key in there. It has not left this browser, but take it out: a private key should never be pasted anywhere.");
@@ -160,4 +160,4 @@ export const unpaste = (text) => {
   if (/^[0-9a-f:]+$/i.test(bare) && /^30:?8/i.test(bare)) { const digits = bare.replace(/:/g, ""); if (digits.length % 2) throw new Misread("There is half a byte at the end."); return [Uint8Array.from(digits.match(/../g), (pair) => parseInt(pair, 16))]; }
   if (/^MI[A-Za-z0-9+/]+=*$/.test(bare)) return [unbase(bare)]; throw new Misread("This does not look like a certificate. One usually starts with -----BEGIN CERTIFICATE-----.");
 };
-export { Misread, colons, pem };
+export { Misread, colons };

@@ -30,9 +30,9 @@ const CONTENT = resolve(ROOT, "breakpoint", "content");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
 const CSS_V = "bp11";
-const JS_V = "bp35";
+const JS_V = "bp36";
 const DATA_V = "bp11";
-const BINGO_V = "bingo21"; // bingo-page.js names it too, for bingo.js and ports.json
+const BINGO_V = "bingo22"; // bingo-page.js names it too, for bingo.js and ports.json
 
 const esc = (value = "") => String(value)
   .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")

@@ -67,6 +67,7 @@ const FETCH_PAYLOADS = {
   "/breakpoint/": ["breakpoint/levels/python.json"],
   "/breakpoint/bingo/": ["breakpoint/bingo/ports.json"],
   "/packets/": ["packets/pages.json"],
+  "/certificates/": ["certificates/measured.json", "certificates/slipped.pem"],
   "/watchfloor/": ["watchfloor/data/kev.json", "watchfloor/data/latest.json", "watchfloor/on-site.json", "threat-actors/index.json"],
   "/internet-weather/": ["internet-weather/map.json", "internet-weather/ports.json", "internet-weather/data/scans.json", "internet-weather/data/weather.json"],
   "/space-desk/": ["space-desk/data/satellites.json", "space-desk/land.json"],

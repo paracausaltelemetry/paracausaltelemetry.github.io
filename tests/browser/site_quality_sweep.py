@@ -57,12 +57,9 @@ ROUTES = (
     "/packets/#read-vxlan",
     "/packets/#read-ipv6",
     "/packets/#fit=1500,4,wireguard,4000",
-    # Certificates: a chain that holds, one with a gap, the ladder, and a page of fields.
+    # Certificates: the figure, and a place to paste one.
     "/certificates/",
-    "/certificates/#check-gap",
-    "/certificates/#sign",
-    "/certificates/#get",
-    "/certificates/#read-site",
+    "/certificates/#read-own",
     # Quantum: every view, with a listener, and the largest small key.
     "/quantum/#one-sign",
     "/quantum/#two",

@@ -21,7 +21,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com";
-const V = "qt14"; // the page's scripts name it too
+const V = "qt15"; // the page's scripts name it too
 
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 // Must stay byte-identical to the other pages' inline theme script: the CSP allows it by hash.
@@ -107,7 +107,7 @@ const VIEWS = [
             </div>
             <div class="qt-notes">
               <div><h3>You may have some of it already</h3><p>Chrome has offered ML-KEM since version 131, and OpenSSH has used it by default since version 10. Both use it together with X25519, so whoever listens has to break the two. OpenSSL can do it from version 3.5.</p><p>To ask a web site: <code>openssl s_client <span>-connect www.example.com:443</span> <span>-groups X25519MLKEM768</span></code></p><p>To see what your SSH can do: <code>ssh -Q kex</code></p></div>
-              <div><h3>Certificates come next</h3><p>Signatures grow the most, and a web site sends several. So Chrome is not planning to add ordinary certificates with the new signatures to its list. It is testing another kind, where one signature covers many certificates at once, and means to open a new list of roots for those in 2027. How it works today is on <a href="/certificates/">the certificates page</a>.</p></div>
+              <div><h3>Certificates come next</h3><p>Signatures grow the most, and a web site sends several. So Chrome is not planning to add ordinary certificates with the new signatures to its list. It is testing another kind, where one signature covers many certificates at once, and means to open a new list of roots for those in 2027. How hard one is to take back today is on <a href="/certificates/">the certificates page</a>.</p></div>
             </div>`)
 ];
 

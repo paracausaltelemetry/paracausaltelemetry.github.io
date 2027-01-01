@@ -1,4 +1,4 @@
-import { buildIndex } from "./search.js?v=ow26";
+import { buildIndex } from "./search.js?v=ow27";
 
 const CATALOG_URL = "/observer/data/catalog.json";
 let storePromise = null;

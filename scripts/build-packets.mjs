@@ -25,7 +25,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com", PATH = "/packets/";
-const V = "pk15"; // the page's scripts name it too
+const V = "pk16"; // the page's scripts name it too
 
 const json = (file) => JSON.parse(readFileSync(resolve(ROOT, "packets", file), "utf8"));
 const pages = unpack(json("pages.json")), now = json("counted.json");

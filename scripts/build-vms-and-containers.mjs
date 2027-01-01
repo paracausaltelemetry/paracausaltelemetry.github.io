@@ -23,7 +23,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com", PATH = "/vms-and-containers/";
-const V = "vc9"; // the page's scripts name it too
+const V = "vc10"; // the page's scripts name it too
 
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 // Must stay byte-identical to the other pages' inline theme script: the CSP allows it by hash.

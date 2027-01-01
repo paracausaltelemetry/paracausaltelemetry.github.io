@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as m from "../../bitboard/model.js?v=bb18";
+import * as m from "../../bitboard/model.js?v=bb19";
 import { LIMIT, described, holding, howMany, judge, naming, readTyped, setAside, spot, sums, told, unpackRoutes } from "../../bitboard/table.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");

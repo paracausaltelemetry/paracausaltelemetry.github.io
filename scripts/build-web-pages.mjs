@@ -21,7 +21,7 @@ import { SHARE_IMAGE } from "./lib/share-image.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const SITE = "https://paracausaltelemetry.com", PATH = "/web-pages/";
-const V = "wb5"; // the page's scripts name it too
+const V = "wb6"; // the page's scripts name it too
 
 const esc = (value = "") => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 // Must stay byte-identical to the other pages' inline theme script: the CSP allows it by hash.
@@ -256,7 +256,7 @@ const page = `<!DOCTYPE html>
         <section class="web-below" aria-labelledby="web-real">
           <h2 id="web-real">What is real here</h2>
           <p>The shop and its files are made up, and the times of the first drawing are worked out for a line of 30 megabits a second. The rest is how browsers really decide: Chromium was asked more than 1,500 of the same questions, and it answered as this page does. What is said of Firefox and Safari is from their makers, as they come. What you type is read by your browser without running any of it, and is sent nowhere.</p>
-          <p>How the message itself gets there is in <a href="/packets/">Packets</a>, how the browser knows that it is the right shop in <a href="/certificates/">Certificates</a>, and how the cookie is earned in <a href="/signing-in/">Signing in</a>.</p>
+          <p>How the message itself gets there is in <a href="/packets/">Packets</a>, what shows the browser that it is the right shop, and what happens when that is taken back, in <a href="/certificates/">Certificates</a>, and how the cookie is earned in <a href="/signing-in/">Signing in</a>.</p>
           <details class="web-sources"><summary>Sources</summary><ul>${SOURCES.map(([label, href]) => `<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a></li>`).join("")}</ul></details>
         </section>
       </main>

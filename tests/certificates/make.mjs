@@ -1,8 +1,43 @@
-// Certificates (/certificates/): makes real keys and real certificates, in the
-// browser, each time the page opens. So no private key is kept anywhere, a check can
-// really pass or fail, and the dates are always about today. No page and no network.
-import { bits, flags, int, join, marked, nothing, octets, oid, plain, seq, set, time, utf8, yes } from "./der.js?v=ct14";
+// Makes real keys and certificates for the tests, so that the reader on /certificates/ is tried on files
+// whose every byte is known. Nothing here is on the site. First DER, the way a certificate is put into
+// bytes: a type, a length and what it holds. Then the certificates.
 
+/* ---------- DER ---------- */
+export const join = (...parts) => {
+  const all = parts.flat(Infinity).map((one) => (typeof one === "number" ? [one] : one)); const out = new Uint8Array(all.reduce((sum, one) => sum + one.length, 0)); let at = 0;
+  for (const one of all) { out.set(one, at); at += one.length; } return out;
+};
+const lengthOf = (n) => { if (n < 128) return [n]; const out = []; for (let left = n; left; left = Math.floor(left / 256)) out.unshift(left % 256); return [0x80 | out.length, ...out]; };
+export const wrap = (tag, ...inside) => { const body = join(...inside); return join(tag, lengthOf(body.length), body); };
+export const letters = (text) => new TextEncoder().encode(text);
+
+export const seq = (...inside) => wrap(0x30, ...inside), set = (...inside) => wrap(0x31, ...inside);
+export const octets = (...inside) => wrap(0x04, ...inside), bits = (body, spare = 0) => wrap(0x03, spare, body);
+export const yes = () => wrap(0x01, 0xff), nothing = () => wrap(0x05);
+export const utf8 = (text) => wrap(0x0c, letters(text)), printable = (text) => wrap(0x13, letters(text)), ia5 = (text) => wrap(0x16, letters(text));
+// A tag of its own meaning: [0], [1] and so on, holding other things or a plain value.
+export const marked = (n, ...inside) => wrap(0xa0 | n, ...inside), plain = (n, ...inside) => wrap(0x80 | n, ...inside);
+// A whole number, never read as negative: a leading 0 goes on when the first bit is set.
+export const int = (value) => {
+  let body = value instanceof Uint8Array ? [...value] : []; if (!(value instanceof Uint8Array)) for (let left = BigInt(value); left; left >>= 8n) body.unshift(Number(left & 255n));
+  while (body.length > 1 && !body[0]) body.shift(); if (!body.length) body = [0]; return wrap(0x02, body[0] & 0x80 ? [0, ...body] : body);
+};
+export const oid = (dotted) => {
+  const [first, second, ...rest] = dotted.split(".").map(Number);
+  return wrap(0x06, [first * 40 + second, ...rest].flatMap((n) => { const out = [n % 128]; for (let left = Math.floor(n / 128); left; left = Math.floor(left / 128)) out.unshift(128 | left % 128); return out; }));
+};
+const two = (n) => String(n).padStart(2, "0");
+// Two figures for the year until 2049, and four from then on (RFC 5280, 4.1.2.5).
+export const time = (date) => {
+  const year = date.getUTCFullYear(); const rest = `${two(date.getUTCMonth() + 1)}${two(date.getUTCDate())}${two(date.getUTCHours())}${two(date.getUTCMinutes())}${two(date.getUTCSeconds())}Z`;
+  return year < 2050 ? wrap(0x17, letters(two(year % 100) + rest)) : wrap(0x18, letters(year + rest));
+};
+// Named bits, first one on the left, with the empty ones at the end left off.
+export const flags = (...on) => { const last = Math.max(...on); const body = new Uint8Array((last >> 3) + 1); for (const n of on) body[n >> 3] |= 0x80 >> n % 8; return bits(body, 7 - last % 8); };
+
+export const pem = (bytes, label = "CERTIFICATE") => { let raw = ""; for (const b of bytes) raw += String.fromCharCode(b); return `-----BEGIN ${label}-----\n${btoa(raw).replace(/.{64}(?=.)/g, "$&\n")}\n-----END ${label}-----\n`; };
+
+/* ---------- certificates ---------- */
 const subtle = () => { if (!globalThis.crypto?.subtle) throw new Error("no crypto"); return globalThis.crypto.subtle; };
 export const DAY = 864e5; // A site signs with P-256 and SHA-256. A CA uses the next size up, as its keys have to last for years.
 const KINDS = { "P-256": ["SHA-256", "1.2.840.10045.4.3.2"], "P-384": ["SHA-384", "1.2.840.10045.4.3.3"] };
@@ -54,26 +89,17 @@ export const certificate = async (says) => {
 // A request: the same name and key, signed with the key itself to show whoever asks has it (RFC 2986).
 export const request = async (names, key) => { const says = seq(int(0), nameOf({ common: names[0] }), key.spki, marked(0, seq(oid("1.2.840.113549.1.9.14"), set(seq(extension("2.5.29.17", dnsNames(names))))))); return seal(says, key); };
 
-/* ---------- a small world to check ---------- */
+/* ---------- a small world to read ---------- */
 export const SITE = "www.example.com", OTHER = "www.example.net";
-export const CAS = { root: { organisation: "Example Trust", common: "Example Root" }, middle: { organisation: "Example Trust", common: "Example Issuing CA" }, unknown: { common: "Homemade CA" }, company: { organisation: "Your company", common: "Company Root" } };
-const spell = (text) => new TextEncoder().encode(text);
-// The same bytes with one name written over another of the same length: what a forger can do without a key.
-export const forge = (bytes, was, now) => { const out = bytes.slice(), a = spell(was), b = spell(now); if (a.length !== b.length) throw new Error("not the same length"); for (let i = 0; i + a.length <= out.length; i++) if (a.every((c, n) => out[i + n] === c)) out.set(b, i); return out; };
-
+const ROOT = { organisation: "Example Trust", common: "Example Root" }, MIDDLE = { organisation: "Example Trust", common: "Example Issuing CA" };
 export const makeWorld = async (now = new Date()) => {
   const at = (days) => new Date(Math.floor((now.getTime() + days * DAY) / 1000) * 1000);
-  const [root, middle, site, other, thief, unknown, company, ...logs] = await Promise.all(["P-384", "P-384", "P-256", "P-256", "P-256", "P-384", "P-384", "P-256", "P-256"].map(newKey));
-  const top = { who: CAS.root, by: CAS.root, key: root, byKey: root, from: at(-3300), to: at(5800), ca: {} };
-  const own = { who: { common: SITE }, names: [SITE, "example.com"], by: CAS.middle, key: site, byKey: middle, from: at(-30), to: at(60), logs };
-  const serial = random(16); serial[0] = serial[0] & 0x7f | 0x40; own.serial = serial;
-  const lone = (name, key) => ({ who: CAS[name], by: CAS[name], key, byKey: key, from: at(-400), to: at(3250), ca: {} });
-  const names = ["root", "middle", "site", "wild", "other", "bare", "selfmade", "unknownRoot", "unknownSite", "companyRoot", "companySite", "byOther", "draft"];
-  const made = await Promise.all([
-    certificate(top), certificate({ who: CAS.middle, by: CAS.root, key: middle, byKey: root, from: at(-500), to: at(1325), ca: { path: 0 } }), certificate(own), certificate({ ...own, serial: undefined, who: { common: "*.example.com" }, names: ["*.example.com"] }),
-    certificate({ ...own, serial: undefined, who: { common: OTHER }, names: [OTHER], key: other }), certificate({ ...own, logs: [] }), certificate({ who: { common: SITE }, names: [SITE], by: { common: SITE }, key: thief, byKey: thief, from: at(-2), to: at(363) }),
-    certificate(lone("unknown", unknown)), certificate({ ...own, by: CAS.unknown, key: thief, byKey: unknown, logs: [] }), certificate(lone("company", company)), certificate({ ...own, by: CAS.company, key: thief, byKey: company, from: at(-1), to: at(30), logs: [] }),
-    certificate({ ...own, by: { common: OTHER }, key: thief, byKey: other, logs: [] }), certificate({ ...own, draft: true })
-  ]);
-  return { now, keys: { root, middle, site, other, thief, unknown, company }, logs, certs: Object.fromEntries(names.map((name, i) => [name, made[i]])) };
+  const [root, middle, site, other, ...logs] = await Promise.all(["P-384", "P-384", "P-256", "P-256", "P-256", "P-256"].map(newKey));
+  const serial = random(16); serial[0] = serial[0] & 0x7f | 0x40; // the draft has the same one
+  const own = { who: { common: SITE }, names: [SITE, "example.com"], by: MIDDLE, key: site, byKey: middle, from: at(-30), to: at(60), logs, serial };
+  const made = {
+    root: { who: ROOT, by: ROOT, key: root, byKey: root, from: at(-3300), to: at(5800), ca: {} }, middle: { who: MIDDLE, by: ROOT, key: middle, byKey: root, from: at(-500), to: at(1325), ca: { path: 0 } }, site: own, draft: { ...own, draft: true }, bare: { ...own, logs: [] },
+    wild: { ...own, serial: undefined, who: { common: "*.example.com" }, names: ["*.example.com"] }, other: { ...own, serial: undefined, who: { common: OTHER }, names: [OTHER], key: other }, selfmade: { who: { common: SITE }, names: [SITE], by: { common: SITE }, key: other, byKey: other, from: at(-2), to: at(363) }
+  };
+  return { now, keys: { root, middle, site, other }, logs, certs: Object.fromEntries(await Promise.all(Object.entries(made).map(async ([name, says]) => [name, await certificate(says)]))) };
 };

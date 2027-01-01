@@ -1,7 +1,7 @@
 // Bitboard's five converters: numbers, text, sizes, dates and file permissions. The sums are in
 // model.js: this only draws. Nothing typed here is sent anywhere, and the text is kept out of the
 // address of the page too.
-import * as m from "./model.js?v=bb18";
+import * as m from "./model.js?v=bb19";
 
 export const $ = (id) => document.getElementById(id);
 export const h = (tag, props = {}, ...inside) => {
